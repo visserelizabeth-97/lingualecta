@@ -223,3 +223,19 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Question mix: L1 H·slot·A·7 · L2 2·slot·J·6 · L3 1·slot·4·D · L4 C·slot·9·I · L5 B·slot·3·G · L6 E·slot·A·7 · L7 H·slot·2·1 · L8 D·slot·4·6. No format more than twice.
 - Drawings are generic: no logos or copied product designs; the brand names appear only in the text. Finds go to Discoveries. New fox look: Racer (the Captain outfit recoloured red).
 - Build: /home/claude/build/marchi (art.py, gen.py → emit.py → content.js, build.py); app patch /home/claude/build/app/patch_marchi.py.
+
+## 27 Dec 2026: photos from Wikimedia Commons (via the user's laptop) and upgraded animations
+- Photos downloaded on the user's Mac (~/Pictures/LinguaLecta photos, with credits.json) and added as images/ph-*.jpg, credited in PHOTOS:
+  - Brands course covers: Nutella jars, moka, dry pasta, Vespa, Fiat 500, Lettera 22, the Dolomites near Agordo.
+  - Brands course story pages: a row of Nutella jars, inside a moka, Barilla's 1968 factory page, a second Vespa, the Ferrari 125 S engine, the Programma 101. The hazelnut reveal uses real hazelnuts.
+  - CRISPR 2: a piglet and Anopheles gambiae as covers.
+  - The app's course cards use them too.
+  - Left out: people's photos, the unclear embryo photo, the glasses case, the 500 with a driver.
+- Animations (each respects reduced motion):
+  - Brands map: pins drop in, unvisited pins pulse, confetti when all 8 are found.
+  - Moka: flames flicker, bubbles rise, water climbs the tube, coffee fills the top, steam; there's also a "Guarda" autoplay.
+  - Scooter: colour fades in place; "Vai!" drives it off and back, with spinning wheels and puffs.
+  - Typewriter: keys strike, letters stamp, the carriage slides, the bell rings.
+  - Timeline: brands pop in, with a play button.
+- New animations: Pompeii L4 "Il giorno del Vesuvio" (an hour slider from 12:00 to the next morning: cloud, falling ash, roofs, ash layer, surge). CRISPR L4 "Le forbici con il GPS" (Cas9 slides, matches the guide, cuts). CRISPR 2 L2 "Un gene che si copia da solo" (6 generations, normal inheritance next to the gene drive).
+- Sources: /home/claude/build/anim (ix.css, anim.css, eruzione.js, cas9.js, drive.js); photo list in /home/claude/build/photos_dec27.json.
