@@ -1050,6 +1050,8 @@ b.gmit{font-weight:700;color:var(--accent)}
 .ixtrack{position:relative}.ixticks{position:absolute;left:9px;right:9px;top:24px;height:8px;pointer-events:none}.ixticks span{position:absolute;width:2px;height:8px;background:#c9b48a;border-radius:1px}
 @media (prefers-reduced-motion: reduce){.ixcoffee{transform:scaleY(0)}.ixcoffee.full{transform:scaleY(.42)}.ixspout{opacity:0}.ixspout.on{opacity:1}}
 
+.ixhint{margin:10px 2px 0;font-size:13px;color:#8a7d6e;text-align:center}
+
 /* eruption, Cas9 and gene-drive animations (27 Dec 2026) */
 @media (prefers-reduced-motion: no-preference){
   .eru-ash circle{animation:eruash 2s linear infinite}@keyframes eruash{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(170px);opacity:.2}}
@@ -2812,7 +2814,7 @@ function c9HTML(){
   return `<div class="ix" id="ixc9"><div class="ixhead"><span class="ixk">Esplora · passo dopo passo</span><b>Le forbici con il GPS</b><span class="ixc">${s+1}/4</span></div>
   <svg viewBox="0 0 400 200" class="ixsvg" id="c9svg" role="img" aria-label="Cas9 con la sua guida scorre lungo il DNA, trova le stesse lettere e taglia.">${c9Scene(s)}</svg>
   <div class="ixinfo ixin"><div><b data-say="${C9TXT[s][0]}">${C9TXT[s][0]}</b><i>${C9TXT[s][1]}</i></div></div>
-  <div class="ixbtns"><button class="ixbtn ghost" onclick="c9Go(-1)" ${s===0?"disabled":""}>‹ Indietro</button>${s<3?`<button class="ixbtn" onclick="c9Go(1)">Avanti ›</button>`:`<button class="ixbtn" onclick="C9.s=0;c9Go(0)">↺ Da capo</button>`}</div></div>`;
+  <p class="ixhint">Tocca «Avanti» qui sotto.</p></div>`;
 }
 window.c9Go = function(d){
   const prevS = C9.s; C9.s = Math.max(0, Math.min(3, C9.s + d)); const el = document.getElementById("ixc9"); if(!el) return;
@@ -2820,10 +2822,42 @@ window.c9Go = function(d){
   el.querySelector("#c9svg").innerHTML = c9Scene(C9.s, prevS);
   el.querySelector(".ixc").textContent = (C9.s+1)+"/4";
   const info = el.querySelector(".ixinfo"); info.innerHTML = `<div><b data-say="${C9TXT[C9.s][0]}">${C9TXT[C9.s][0]}</b><i>${C9TXT[C9.s][1]}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin");
-  el.querySelector(".ixbtns").innerHTML = `<button class="ixbtn ghost" onclick="c9Go(-1)" ${C9.s===0?"disabled":""}>‹ Indietro</button>${C9.s<3?`<button class="ixbtn" onclick="c9Go(1)">Avanti ›</button>`:`<button class="ixbtn" onclick="C9.s=0;c9Go(0)">↺ Da capo</button>`}`;
-  try{ say(C9TXT[C9.s][0]); }catch(e){}
+  const h = el.querySelector(".ixhint"); if(h) h.textContent = C9.s<3 ? "Tocca «Avanti» qui sotto." : "Fatto! Ora puoi continuare.";
+  if(S.sound) try{ say(C9TXT[C9.s][0]); }catch(e){}
 };
 FIG.cas9 = ()=>c9HTML();
+
+/* ===== step-by-step cards driven by the bottom button, like the DNA zoom (27 Dec 2026) =====
+   While a story page holds one of these cards, the big bottom button says "Avanti" and moves the card on;
+   the small button beside it goes back. When the card reaches its last step, the button becomes Continua again. */
+const STEPPERS = {};
+if(typeof MOKA!=="undefined") STEPPERS.mokaIx = { n:()=>MOKA.length, get:()=>IX.step, label:"Avanti",
+  set:k=>{ IX.step = k; const el = document.getElementById("ixmoka"); if(el) el.outerHTML = mokaHTML(); if(S.sound) try{ say(MOKA[k][0]); }catch(e){} } };
+if(typeof C9!=="undefined") STEPPERS.cas9 = { n:()=>4, get:()=>C9.s, label:"Avanti", set:k=>c9Go(k - C9.s) };
+if(typeof GD!=="undefined") STEPPERS.driveIx = { n:()=>6, get:()=>GD.g, label:"Prossima generazione", set:k=>gdGo(k - GD.g) };
+if(typeof ERU!=="undefined") STEPPERS.eruzione = { n:()=>ERUTXT.length, label:"Avanti",
+  get:()=>{ let i = 0; ERUTXT.forEach((x,k)=>{ if(ERU.h >= x[0]) i = k; }); return i; },
+  set:k=>eruTo(ERUTXT[k][0]) };
+function stepFig(){ const st = STEPS[S.step]; if(!st || st.type!=="story") return null; const b = st.blocks.find(b=>b.k==="fig" && STEPPERS[b.f]); return b ? STEPPERS[b.f] : null; }
+function zoomHere(){ const sp = stepFig(); if(!sp) return false; ZOOM.length = sp.n(); ZI = sp.get(); return true; }
+function zoomLabel(){ const sp = stepFig(); return (sp ? sp.label : "Avanti") + ' <span aria-hidden="true">›</span>'; }
+function zoomGo(k){
+  const sp = stepFig(); if(!sp) return;
+  k = Math.max(0, Math.min(sp.n()-1, k)); if(k === sp.get()) return;
+  try{ SFX.tap(); }catch(e){}
+  sp.set(k); ZI = sp.get();
+  try{ updateChrome(); }catch(e){}
+  const zo = document.getElementById("zout"); if(zo){ zo.textContent = "‹"; zo.setAttribute("aria-label","Indietro"); }
+  const card = document.querySelector(`section.step[data-i="${S.step}"] .ix`);
+  if(card) try{ const r = card.getBoundingClientRect(), topH = document.getElementById("top").offsetHeight, cta = document.querySelector(".cta"), ctaH = cta ? cta.offsetHeight : 96;
+    if(r.top < topH || r.bottom > innerHeight - ctaH) scrollTo({ top: r.top + scrollY - topH - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }catch(e){}
+}
+/* the eruption moves hour by hour to the next stage */
+window.eruTo = function(target){
+  clearInterval(ERU.t); let reduce = false; try{ reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  if(reduce || target < ERU.h) return eruSet(target);
+  ERU.t = setInterval(()=>{ if(ERU.h >= target || !document.getElementById("ixeru")) return clearInterval(ERU.t); eruSet(ERU.h + 1); }, 260);
+};
 /* ============================================================
    Extra lesson question formats from the board "Question formats for LinguaLecta lessons" (25 Dec 2026):
    H Scopri la foto (tessere) · J Tocca sulla foto (toccafoto) · B Chi è più grande? (confronto)
@@ -3863,7 +3897,7 @@ function updateChrome(){
   const zm = zoomHere() && ZI < ZOOM.length-1;
   cta.classList.toggle("zooming", zoomHere());
   const zo = $("#zout"); if(zo) zo.hidden = !(zoomHere() && ZI > 0);
-  goBtn.innerHTML = zm ? 'Zoom in <span aria-hidden="true">+</span>' : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
+  goBtn.innerHTML = zm ? (typeof zoomLabel==="function" ? zoomLabel() : 'Zoom in <span aria-hidden="true">+</span>') : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
 }
 
 /* Grammar Spotlight followed by a fox chat: the learner reads the spotlight, taps Continua, and the chat appears right under it (the spotlight stays on screen).

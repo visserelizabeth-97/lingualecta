@@ -1031,6 +1031,8 @@ b.gmit{font-weight:700;color:var(--accent)}
 .gd-m.gone{opacity:0}
 
 @media (prefers-reduced-motion: reduce){.c9-l{transform:translateX(-10px)}.c9-r{transform:translateX(10px)}}
+
+.ixhint{margin:10px 2px 0;font-size:13px;color:#8a7d6e;text-align:center}
 </style>
 </head>
 <body>
@@ -2042,10 +2044,10 @@ function eruHTML(){
   <svg viewBox="0 0 400 240" class="ixsvg" id="erusvg" role="img" aria-label="Il Vesuvio esplode: una nuvola sale, la cenere cade sulla città e la copre.">${eruScene(ERU.h)}</svg>
   <input type="range" class="ixrange" min="0" max="20" step="1" value="${ERU.h}" oninput="eruSet(this.value)" aria-label="Ora">
   <div class="ixinfo ixin"><div><b data-say="${it}">${it}</b><i>${en}</i></div></div>
-  <div class="ixbtns"><button class="ixbtn" onclick="eruPlay()">▶ Guarda il giorno</button></div></div>`;
+  <p class="ixhint">Tocca «Avanti» qui sotto, o trascina la barra.</p></div>`;
 }
 window.eruSet = function(v){
-  ERU.h = +v; const el = document.getElementById("ixeru"); if(!el) return;
+  ERU.h = +v; const el = document.getElementById("ixeru"); if(!el) return; try{ updateChrome(); }catch(e){}
   el.querySelector("#erusvg").innerHTML = eruScene(ERU.h); el.querySelector(".ixrange").value = ERU.h;
   const [_, it, en] = eruTxt(ERU.h), info = el.querySelector(".ixinfo");
   if(info.dataset.it !== it){ info.dataset.it = it; info.innerHTML = `<div><b data-say="${it}">${it}</b><i>${en}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin"); }
@@ -2057,6 +2059,38 @@ window.eruPlay = function(){
   ERU.t = setInterval(()=>{ if(ERU.h >= 20 || !document.getElementById("ixeru")) return clearInterval(ERU.t); eruSet(ERU.h + 1); }, 700);
 };
 FIG.eruzione = ()=>eruHTML();
+
+/* ===== step-by-step cards driven by the bottom button, like the DNA zoom (27 Dec 2026) =====
+   While a story page holds one of these cards, the big bottom button says "Avanti" and moves the card on;
+   the small button beside it goes back. When the card reaches its last step, the button becomes Continua again. */
+const STEPPERS = {};
+if(typeof MOKA!=="undefined") STEPPERS.mokaIx = { n:()=>MOKA.length, get:()=>IX.step, label:"Avanti",
+  set:k=>{ IX.step = k; const el = document.getElementById("ixmoka"); if(el) el.outerHTML = mokaHTML(); if(S.sound) try{ say(MOKA[k][0]); }catch(e){} } };
+if(typeof C9!=="undefined") STEPPERS.cas9 = { n:()=>4, get:()=>C9.s, label:"Avanti", set:k=>c9Go(k - C9.s) };
+if(typeof GD!=="undefined") STEPPERS.driveIx = { n:()=>6, get:()=>GD.g, label:"Prossima generazione", set:k=>gdGo(k - GD.g) };
+if(typeof ERU!=="undefined") STEPPERS.eruzione = { n:()=>ERUTXT.length, label:"Avanti",
+  get:()=>{ let i = 0; ERUTXT.forEach((x,k)=>{ if(ERU.h >= x[0]) i = k; }); return i; },
+  set:k=>eruTo(ERUTXT[k][0]) };
+function stepFig(){ const st = STEPS[S.step]; if(!st || st.type!=="story") return null; const b = st.blocks.find(b=>b.k==="fig" && STEPPERS[b.f]); return b ? STEPPERS[b.f] : null; }
+function zoomHere(){ const sp = stepFig(); if(!sp) return false; ZOOM.length = sp.n(); ZI = sp.get(); return true; }
+function zoomLabel(){ const sp = stepFig(); return (sp ? sp.label : "Avanti") + ' <span aria-hidden="true">›</span>'; }
+function zoomGo(k){
+  const sp = stepFig(); if(!sp) return;
+  k = Math.max(0, Math.min(sp.n()-1, k)); if(k === sp.get()) return;
+  try{ SFX.tap(); }catch(e){}
+  sp.set(k); ZI = sp.get();
+  try{ updateChrome(); }catch(e){}
+  const zo = document.getElementById("zout"); if(zo){ zo.textContent = "‹"; zo.setAttribute("aria-label","Indietro"); }
+  const card = document.querySelector(`section.step[data-i="${S.step}"] .ix`);
+  if(card) try{ const r = card.getBoundingClientRect(), topH = document.getElementById("top").offsetHeight, cta = document.querySelector(".cta"), ctaH = cta ? cta.offsetHeight : 96;
+    if(r.top < topH || r.bottom > innerHeight - ctaH) scrollTo({ top: r.top + scrollY - topH - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }catch(e){}
+}
+/* the eruption moves hour by hour to the next stage */
+window.eruTo = function(target){
+  clearInterval(ERU.t); let reduce = false; try{ reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  if(reduce || target < ERU.h) return eruSet(target);
+  ERU.t = setInterval(()=>{ if(ERU.h >= target || !document.getElementById("ixeru")) return clearInterval(ERU.t); eruSet(ERU.h + 1); }, 260);
+};
 /* ============================================================
    Extra lesson question formats from the board "Question formats for LinguaLecta lessons" (25 Dec 2026):
    H Scopri la foto (tessere) · J Tocca sulla foto (toccafoto) · B Chi è più grande? (confronto)
@@ -3096,7 +3130,7 @@ function updateChrome(){
   const zm = zoomHere() && ZI < ZOOM.length-1;
   cta.classList.toggle("zooming", zoomHere());
   const zo = $("#zout"); if(zo) zo.hidden = !(zoomHere() && ZI > 0);
-  goBtn.innerHTML = zm ? 'Zoom in <span aria-hidden="true">+</span>' : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
+  goBtn.innerHTML = zm ? (typeof zoomLabel==="function" ? zoomLabel() : 'Zoom in <span aria-hidden="true">+</span>') : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
 }
 
 /* Grammar Spotlight followed by a fox chat: the learner reads the spotlight, taps Continua, and the chat appears right under it (the spotlight stays on screen).

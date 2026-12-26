@@ -239,3 +239,7 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
   - Timeline: brands pop in, with a play button.
 - New animations: Pompeii L4 "Il giorno del Vesuvio" (an hour slider from 12:00 to the next morning: cloud, falling ash, roofs, ash layer, surge). CRISPR L4 "Le forbici con il GPS" (Cas9 slides, matches the guide, cuts). CRISPR 2 L2 "Un gene che si copia da solo" (6 generations, normal inheritance next to the gene drive).
 - Sources: /home/claude/build/anim (ix.css, anim.css, eruzione.js, cas9.js, drive.js); photo list in /home/claude/build/photos_dec27.json.
+
+## 27 Dec 2026: step-by-step cards use the bottom button
+- The moka (Brands), Cas9 (CRISPR), gene-drive (CRISPR 2) and eruption (Pompeii) cards no longer have their own Indietro/Avanti buttons. The big bottom button now says "Avanti ›" ("Prossima generazione ›" for the gene drive) and moves the card on, the way "Zoom in +" works in the DNA course. A small "‹" next to it goes back, and the button turns back into Continua at the last step.
+- Shared code: build/anim/stepper.js (STEPPERS registry, which overrides the zoomHere/zoomGo stubs). The DNA course keeps its "Zoom in +" label.
