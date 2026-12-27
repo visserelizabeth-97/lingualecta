@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Al bar con la volpe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#ad4c20}a:hover{color:#7d3514}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f2e8; font-family: Inter, system-ui, sans-serif; color: #1f1a15; display: flex; flex-direction: column; padding: 12px 22px 28px">
+  <div style="display: flex; align-items: center; gap: 10px; height: 44px">
+    <button aria-label="Chiudi" style="width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1a15" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div style="flex: 1; height: 8px; border-radius: 8px; background: #e2d7c4; overflow: hidden"><div style="{{ barStyle }}"></div></div>
+  </div>
+  <div style="margin-top: 12px; display: flex; gap: 8px">
+    <button onClick="{{ sayPage }}" aria-label="Ascolta" style="width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid #e2d7c4; background: #fffcf6; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f1a15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></button>
+    <button onClick="{{ toggleEn }}" aria-pressed="{{ en }}" style="{{ enStyle }}">EN</button>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding-top: 20px">
+    <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="1">
+      <sc-if value="{{ m.fox }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 10px; align-items: flex-end; animation: rise .3s ease both">
+          <img src="/_blob/151e4bd2faaea29c07cee0a6fb45881a" alt="La volpe" style="width: 44px; height: 44px; flex: none">
+          <button onClick="{{ m.tap }}" style="max-width: 270px; text-align: left; padding: 12px 16px; border-radius: 20px 20px 20px 6px; background: #fffcf6; border: 1px solid #e2d7c4; font-size: 18px; line-height: 1.4">
+            {{ m.it }}
+            <sc-if value="{{ m.showEn }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 4px; font-size: 14px; color: #7a6d60">{{ m.en }}</span></sc-if>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ m.me }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ m.tap }}" style="align-self: flex-end; max-width: 270px; text-align: left; padding: 12px 16px; border-radius: 20px 20px 6px 20px; background: #f1e8d8; border: 1px solid #e6d9c2; font-size: 18px; line-height: 1.4; animation: rise .3s ease both">
+          {{ m.it }}
+          <sc-if value="{{ m.showEn }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 4px; font-size: 14px; color: #7a6d60">{{ m.en }}</span></sc-if>
+        </button>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ asking }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px">
+      <sc-for list="{{ options }}" as="o" hint-placeholder-count="3">
+        <button onClick="{{ o.pick }}" disabled="{{ o.off }}" style="{{ o.style }}">{{ o.it }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <button onClick="{{ reset }}" style="margin-top: 16px; height: 56px; border: 0; border-radius: 18px; background: #ad4c20; color: #fff; font-weight: 600; font-size: 17px; opacity: {{ ctaOpacity }}">Continua</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, wrong: [], open: [], en: false }; }
+  componentDidMount() { setTimeout(() => this.say(this.scene()[0].fox.it), 600); }
+  scene() {
+    return [
+      {
+        "fox": {
+          "it": "Buongiorno! Cosa prendi?",
+          "en": "Good morning! What would you like?"
+        },
+        "opts": [
+          {
+            "it": "Un caffè, per favore.",
+            "en": "A coffee, please.",
+            "ok": true
+          },
+          {
+            "it": "Arrivederci!",
+            "en": "Goodbye!"
+          },
+          {
+            "it": "Mi chiamo Luca.",
+            "en": "My name is Luca."
+          }
+        ]
+      },
+      {
+        "fox": {
+          "it": "Ecco il caffè! Altro?",
+          "en": "Here's your coffee! Anything else?"
+        },
+        "opts": [
+          {
+            "it": "Buonanotte!",
+            "en": "Good night!"
+          },
+          {
+            "it": "No, grazie. Quanto costa?",
+            "en": "No, thanks. How much is it?",
+            "ok": true
+          },
+          {
+            "it": "Ho freddo.",
+            "en": "I'm cold."
+          }
+        ]
+      },
+      {
+        "fox": {
+          "it": "Un euro e cinquanta. Buona giornata!",
+          "en": "One euro fifty. Have a nice day!"
+        },
+        "opts": []
+      }
+    ];
+  }
+  renderVals() {
+    const S = this.scene(), { step, wrong, open } = this.state, en = !!this.state.en;
+    const done = step >= S.length - 1;
+    const flip = (k) => this.setState({ open: this.state.open.includes(k) ? this.state.open.filter(x => x !== k) : this.state.open.concat(k) });
+    const msgs = [];
+    for (let i = 0; i <= step; i++) {
+      const f = S[i].fox, kf = 'f' + i;
+      msgs.push({ fox: true, me: false, it: f.it, en: f.en, showEn: en || open.includes(kf), tap: () => { this.say(f.it); flip(kf); } });
+      if (i < step) {
+        const a = S[i].opts.find(o => o.ok), km = 'm' + i;
+        msgs.push({ fox: false, me: true, it: a.it, en: a.en, showEn: en || open.includes(km), tap: () => { this.say(a.it); flip(km); } });
+      }
+    }
+    const base = 'max-width: 300px; min-height: 50px; padding: 11px 16px; border-radius: 20px 20px 6px 20px; text-align: left; font-size: 17px; font-weight: 500; transition: all .2s; ';
+    const options = S[step].opts.map((o, i) => {
+      const bad = wrong.includes(i);
+      return { it: o.it, off: bad,
+        style: base + (bad ? 'background: #fbe9df; border: 2px solid #9a3412; color: #9a3412' : 'background: #fffcf6; border: 2px solid #e2d7c4'),
+        pick: () => {
+          if (this.state.step !== step || this.state.wrong.includes(i)) return;
+          if (o.ok) { this.setState({ step: step + 1, wrong: [] }); this.say([o.it, S[step + 1].fox.it]); }
+          else { this.setState({ wrong: this.state.wrong.concat(i) }); this.say(o.it); }
+        } };
+    });
+    return {
+      msgs, options, asking: !done, en,
+      barStyle: 'width: ' + (Math.round(100 * step / (S.length - 1))) + '%; height: 100%; background: #c4612f; border-radius: 8px; transition: width .3s',
+      enStyle: 'height: 44px; min-width: 56px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; ' + (en ? 'background: #1f1a15; color: #fff; border: 1px solid #1f1a15' : 'background: #fffcf6; border: 1px solid #e2d7c4'),
+      toggleEn: () => this.setState({ en: !en }),
+      sayPage: () => this.say(S[step].fox.it),
+      ctaOpacity: done ? 1 : 0.4,
+      reset: () => { if (done) { this.setState({ step: 0, wrong: [], open: [] }); this.say(S[0].fox.it); } }
+    };
+  }
+  say(t) { try { speechSynthesis.cancel(); [].concat(t).forEach(x => { const u = new SpeechSynthesisUtterance(x); u.lang = 'it-IT'; speechSynthesis.speak(u); }); } catch (e) {} }
+}
+</script>
+</body>
+</html>

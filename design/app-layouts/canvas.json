@@ -1,0 +1,566 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "CourseLessons.dc.html": {
+   "h": 790,
+   "title": "Tap X: the lessons",
+   "w": 390,
+   "x": 940,
+   "y": 10500
+  },
+  "CourseStart.dc.html": {
+   "h": 844,
+   "title": "Tap a course: the lesson starts",
+   "w": 390,
+   "x": 470,
+   "y": 10500
+  },
+  "DiscA.dc.html": {
+   "h": 844,
+   "title": "Discoveries A · trophy cabinet",
+   "w": 390,
+   "x": 0,
+   "y": 2600
+  },
+  "DiscB.dc.html": {
+   "h": 844,
+   "title": "Discoveries B · sticker album",
+   "w": 390,
+   "x": 470,
+   "y": 2600
+  },
+  "DiscC.dc.html": {
+   "h": 1220,
+   "title": "Discoveries C · museum",
+   "w": 390,
+   "x": 0,
+   "y": 3950
+  },
+  "DiscCookbook.dc.html": {
+   "h": 1120,
+   "title": "Tap the cookbook: it opens big",
+   "w": 390,
+   "x": 940,
+   "y": 5700
+  },
+  "DiscD.dc.html": {
+   "h": 1340,
+   "is_interactive": true,
+   "title": "Discoveries D · explorer's study",
+   "w": 390,
+   "x": 470,
+   "y": 3950
+  },
+  "DiscE.dc.html": {
+   "h": 844,
+   "title": "Discoveries E · no section titles",
+   "w": 390,
+   "x": 0,
+   "y": 5700
+  },
+  "DiscF.dc.html": {
+   "h": 844,
+   "title": "Discoveries F · two small titles",
+   "w": 390,
+   "x": 470,
+   "y": 5700
+  },
+  "DiscG.dc.html": {
+   "h": 1000,
+   "title": "Discoveries G · closer to your reference",
+   "w": 390,
+   "x": 1880,
+   "y": 8900
+  },
+  "DiscObject.dc.html": {
+   "h": 844,
+   "title": "Tap an object: its card",
+   "w": 390,
+   "x": 1410,
+   "y": 5700
+  },
+  "HomeC.dc.html": {
+   "h": 990,
+   "title": "Home C · fox says Continue",
+   "w": 390,
+   "x": 0,
+   "y": 8900
+  },
+  "HomeCurrent.dc.html": {
+   "h": 844,
+   "title": "Home A · now in the pull request",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "HomeD.dc.html": {
+   "h": 990,
+   "title": "Home D · fox says For you",
+   "w": 390,
+   "x": 470,
+   "y": 8900
+  },
+  "HomeE.dc.html": {
+   "h": 990,
+   "title": "Home E · logo + plain Continue",
+   "w": 390,
+   "x": 3290,
+   "y": 8900
+  },
+  "HomeF.dc.html": {
+   "h": 1000,
+   "title": "Home F · fox top-left, phrase of the day",
+   "w": 390,
+   "x": 3760,
+   "y": 8900
+  },
+  "HomeSpaceA.dc.html": {
+   "h": 844,
+   "title": "Home · A · fox in the header",
+   "w": 390,
+   "x": 0,
+   "y": 13000
+  },
+  "HomeSpaceB.dc.html": {
+   "h": 844,
+   "title": "Home · B · fox on the card",
+   "w": 390,
+   "x": 470,
+   "y": 13000
+  },
+  "ItalianClean.dc.html": {
+   "h": 844,
+   "title": "Italian · clean type",
+   "w": 390,
+   "x": 1410,
+   "y": 8900
+  },
+  "ItalianNew.dc.html": {
+   "h": 844,
+   "title": "Italian · new page",
+   "w": 390,
+   "x": 2350,
+   "y": 8900
+  },
+  "ItalianPractise.dc.html": {
+   "h": 844,
+   "title": "Italian · tap Practise",
+   "w": 390,
+   "x": 2820,
+   "y": 8900
+  },
+  "LibA.dc.html": {
+   "h": 844,
+   "title": "Library A · photo cards, IT + EN bar",
+   "w": 390,
+   "x": 0,
+   "y": 1300
+  },
+  "LibB.dc.html": {
+   "h": 844,
+   "title": "Library B · two-column tiles",
+   "w": 390,
+   "x": 470,
+   "y": 1300
+  },
+  "LibC.dc.html": {
+   "h": 844,
+   "title": "Library C · series shelves",
+   "w": 390,
+   "x": 940,
+   "y": 1300
+  },
+  "LibClean.dc.html": {
+   "h": 844,
+   "title": "Library · clean type",
+   "w": 390,
+   "x": 940,
+   "y": 8900
+  },
+  "Main.dc.html": {
+   "h": 844,
+   "title": "Home B · white bars on Trending",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Phrase1.dc.html": {
+   "h": 600,
+   "title": "Phrase 1 · tap: English below",
+   "w": 390,
+   "x": 0,
+   "y": 14400
+  },
+  "Phrase2.dc.html": {
+   "h": 600,
+   "title": "Phrase 2 · tap: the card flips",
+   "w": 390,
+   "x": 470,
+   "y": 14400
+  },
+  "Phrase3.dc.html": {
+   "h": 600,
+   "title": "Phrase 3 · tap: word by word",
+   "w": 390,
+   "x": 940,
+   "y": 14400
+  },
+  "TabIcons.dc.html": {
+   "h": 560,
+   "title": "Discoveries icon · 3 options",
+   "w": 390,
+   "x": 0,
+   "y": 12200
+  },
+  "TopicPage.dc.html": {
+   "h": 1300,
+   "title": "Topic page · Natura",
+   "w": 390,
+   "x": 0,
+   "y": 10500
+  },
+  "Phrase3Clean.dc.html": {
+   "x": 1410,
+   "y": 15100,
+   "w": 390,
+   "h": 600,
+   "title": "Phrase 3 · cleaner"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-13T14:05:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "t1",
+  "t2",
+  "t3",
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "t4",
+  "n8",
+  "n9",
+  "t5",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "t7",
+  "n15",
+  "n16",
+  "n17",
+  "n18",
+  "t9",
+  "n21",
+  "t10",
+  "n22",
+  "t11",
+  "n23",
+  "n19",
+  "t8",
+  "n20",
+  "n24"
+ ],
+ "notes": {
+  "n1": {
+   "fill": "gray",
+   "text": "A: what is in the pull request now. Text sits on the photo.",
+   "w": 390,
+   "x": 0,
+   "y": 874
+  },
+  "n10": {
+   "fill": "orange",
+   "text": "E: no section titles. The top row is clearly a set of collections (each has a progress bar), the grid below is your objects. Cleanest.",
+   "w": 390,
+   "x": 0,
+   "y": 6574
+  },
+  "n11": {
+   "fill": "orange",
+   "text": "F: two small titles, Collezioni and Oggetti, and all six collections visible at once.",
+   "w": 390,
+   "x": 470,
+   "y": 6574
+  },
+  "n12": {
+   "fill": "orange",
+   "text": "The cookbook opens big: recipes you unlocked at the top, locked ones greyed with the lesson that unlocks them. The real 11 recipes from the pasta course.",
+   "w": 390,
+   "x": 940,
+   "y": 6850
+  },
+  "n13": {
+   "fill": "orange",
+   "text": "An object's card: the object big, the fact in Italian + English, and the lesson where you found it (tap to open it).",
+   "w": 390,
+   "x": 1410,
+   "y": 6574
+  },
+  "n14": {
+   "fill": "orange",
+   "text": "G: your layout, kept close. Collections at the top with progress bars (tap one to open it big, like the cookbook above), Fox Looks (three unlocked, five locked), and Objects as pinned cards on a cork board with their names; tap one for its card and the lesson where you found it. Clean type (Inter) throughout. Tap an object for its card and the lesson where you found it.",
+   "w": 390,
+   "x": 1880,
+   "y": 9930
+  },
+  "n15": {
+   "fill": "orange",
+   "text": "No logo. Streak top-right next to the profile: a bigger flame and the number. No greeting. The fox says Continue above the card, so Trending is visible right away. Scroll down for Practise Italian: one big Review (mixes everything) plus Words, Grammar and Phrases on their own. Numbers are examples.",
+   "w": 390,
+   "x": 0,
+   "y": 9920
+  },
+  "n16": {
+   "fill": "orange",
+   "text": "When nothing is in progress, the fox says For you! above the recommended course.",
+   "w": 390,
+   "x": 470,
+   "y": 9920
+  },
+  "n17": {
+   "fill": "orange",
+   "text": "Clean type: Inter for all titles, words and labels (bold, slightly tight). Only the LinguaLecta logo keeps the serif. The same goes for Discoveries G above.",
+   "w": 860,
+   "x": 940,
+   "y": 9774
+  },
+  "n18": {
+   "fill": "orange",
+   "text": "Italian tab: fox with a phrase of the day (every word tappable, listen, save), one big Practise button (12 to review), three counters (Words 42 · Grammar 4 · Phrases 9), the three most recently saved words. Basic A1/A2 words are no longer listed; they come up inside Practise. Tap Practise: the fox asks what to practise; Everything is first and highlighted, then Words, Grammar, Phrases, Your mistakes.",
+   "w": 860,
+   "x": 2350,
+   "y": 9774
+  },
+  "n19": {
+   "fill": "orange",
+   "text": "E: LinguaLecta logo with the fox top-left, streak and profile on the right, and just the heading Continue (the fox doesn't speak). F: the fox sits top-left with the phrase of the day (words tappable, Good luck! underneath); Continue as a plain heading.",
+   "w": 860,
+   "x": 3290,
+   "y": 9930
+  },
+  "n2": {
+   "fill": "orange",
+   "text": "B: Trending tiles get a white bar with the Italian title and the English below. Calmer, easier to read.",
+   "w": 390,
+   "x": 470,
+   "y": 874
+  },
+  "n20": {
+   "fill": "orange",
+   "size": 24,
+   "text": "Topic page: photo header with the topic name, then every course as a big cover card (same as Continue on Home): lessons count, progress bar if started, play button. Coming soon courses as small grey tiles.\n\nTap a course: the next lesson opens straight away.\n\nTap X in the lesson: the course page with the lessons (current one highlighted with Continue, done ones ticked, later ones Soon) and the discoveries from this course on a small cork board.",
+   "w": 420,
+   "x": 1410,
+   "y": 10500
+  },
+  "n21": {
+   "fill": "orange",
+   "size": 24,
+   "text": "1. Diamond: a cut gem, the treasure you find. In the app now.\n2. Treasure chest: matches the chest you open in the lessons.\n3. Compass: exploring, finding new things.\n\nThe Discoveries tab is shown selected (orange) in each tab bar.",
+   "w": 420,
+   "x": 470,
+   "y": 12200
+  },
+  "n22": {
+   "fill": "orange",
+   "size": 24,
+   "text": "A: the fox and his bubble move into the header row, next to the streak and profile. The cover card starts right below; Trending moves up by about 60 px.\n\nB: the header keeps only the streak and profile. The fox sits on the top edge of the cover card, half on the photo, with his bubble beside him. Saves about 30 px and ties the fox to the course.",
+   "w": 420,
+   "x": 940,
+   "y": 13000
+  },
+  "n23": {
+   "fill": "orange",
+   "size": 24,
+   "text": "In all three, Ascolta is gone: tapping the phrase plays the whole phrase aloud and shows what it means.\n\n1: the English appears under the phrase in a small panel. Simplest.\n2: the card flips to the English side (Italian small underneath); tap again to flip back.\n3: every word gets its meaning underneath, with the whole English sentence below. Teaches the most.",
+   "w": 420,
+   "x": 1410,
+   "y": 14400
+  },
+  "n3": {
+   "fill": "orange",
+   "text": "A: today's big photo cards, with Italian and English together on the white bar.",
+   "w": 390,
+   "x": 0,
+   "y": 2174
+  },
+  "n4": {
+   "fill": "orange",
+   "text": "B: two columns of smaller tiles. More topics on one screen.",
+   "w": 390,
+   "x": 470,
+   "y": 2174
+  },
+  "n5": {
+   "fill": "orange",
+   "text": "C: shelves per topic with the series inside, like a streaming app. Ready for Series → Courses → Lessons.",
+   "w": 390,
+   "x": 940,
+   "y": 2174
+  },
+  "n6": {
+   "fill": "orange",
+   "text": "A: each series is a cabinet with a seal you earn when it is full. Courses show their lessons as coins: gold when found, empty when not.",
+   "w": 390,
+   "x": 0,
+   "y": 3474
+  },
+  "n7": {
+   "fill": "orange",
+   "text": "B: an album. Series covers at the top, the open series below as sticker pages; empty spots show the shape of what is still missing.",
+   "w": 390,
+   "x": 470,
+   "y": 3474
+  },
+  "n8": {
+   "fill": "orange",
+   "text": "C: museum. Fox medallions (ring = wearing now, half-gold ring = closest to unlock), collection cards, then a dark gallery wall with every object on its own plinth.",
+   "w": 390,
+   "x": 0,
+   "y": 5200
+  },
+  "n9": {
+   "fill": "orange",
+   "text": "D: explorer's study. Tap a fox on the clothes rail to dress it; a locked one shows what unlocks it. Collections stand on a shelf; finds are pinned to a corkboard, tied by red thread per series.",
+   "w": 390,
+   "x": 470,
+   "y": 5320
+  },
+  "t1": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Home",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t10": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Home · less space above the fox",
+   "w": 240,
+   "x": 0,
+   "y": 12817
+  },
+  "t11": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Phrase of the day · tap for the whole meaning",
+   "w": 240,
+   "x": 0,
+   "y": 14100
+  },
+  "t2": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Library",
+   "w": 240,
+   "x": 0,
+   "y": 1000
+  },
+  "t3": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Discoveries · Series → Courses → Lessons",
+   "w": 240,
+   "x": 0,
+   "y": 2300
+  },
+  "t4": {
+   "kind": "title1",
+   "maxW": 860,
+   "text": "Discoveries · fox outfits, collections, gallery",
+   "w": 240,
+   "x": 0,
+   "y": 3700
+  },
+  "t5": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Discoveries · collections + objects (cleaner version of your reference)",
+   "w": 240,
+   "x": 0,
+   "y": 5400
+  },
+  "t7": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Home with the fox · clean type everywhere",
+   "w": 240,
+   "x": 0,
+   "y": 8600
+  },
+  "t8": {
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "Topic page · course starts right away · X shows the lessons",
+   "w": 240,
+   "x": 0,
+   "y": 10200
+  },
+  "t9": {
+   "kind": "title1",
+   "maxW": 1330,
+   "text": "Discoveries tab icon",
+   "w": 240,
+   "x": 0,
+   "y": 11900
+  },
+  "n24": {
+   "x": 1880,
+   "y": 15100,
+   "w": 420,
+   "size": 24,
+   "fill": "orange",
+   "text": "Phrase 3, cleaner: no Ascolta; the Save button stays. Before: just the phrase and a quiet 'Tap to translate'. After the tap the phrase plays (small sound bars next to the label), each word gets its meaning underneath in light grey, and the whole meaning appears once in orange."
+  }
+ },
+ "order": [
+  "HomeCurrent.dc.html",
+  "Main.dc.html",
+  "LibA.dc.html",
+  "LibB.dc.html",
+  "LibC.dc.html",
+  "DiscA.dc.html",
+  "DiscB.dc.html",
+  "DiscC.dc.html",
+  "DiscD.dc.html",
+  "DiscE.dc.html",
+  "DiscF.dc.html",
+  "DiscCookbook.dc.html",
+  "DiscObject.dc.html",
+  "DiscG.dc.html",
+  "HomeC.dc.html",
+  "HomeD.dc.html",
+  "LibClean.dc.html",
+  "ItalianClean.dc.html",
+  "ItalianNew.dc.html",
+  "ItalianPractise.dc.html",
+  "HomeE.dc.html",
+  "HomeF.dc.html",
+  "TopicPage.dc.html",
+  "CourseStart.dc.html",
+  "CourseLessons.dc.html",
+  "TabIcons.dc.html",
+  "HomeSpaceA.dc.html",
+  "HomeSpaceB.dc.html",
+  "Phrase1.dc.html",
+  "Phrase2.dc.html",
+  "Phrase3.dc.html",
+  "Phrase3Clean.dc.html"
+ ],
+ "pages": [],
+ "title": "LinguaLecta app layouts"
+}

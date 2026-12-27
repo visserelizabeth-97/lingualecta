@@ -1,0 +1,82 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T15:10:42Z"
+ },
+ "title": "LinguaLecta streak",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1110,
+   "title": "Streak: rules and rewards"
+  },
+  "Rules.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 1040,
+   "h": 1450,
+   "title": "What unlocks what"
+  },
+  "Streak_page.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "Tap the flame"
+  },
+  "Home_pill.dc.html": {
+   "x": 470,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "Home · flame colours"
+  },
+  "Reward.dc.html": {
+   "x": 940,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "10-day streak · choose an animal"
+  },
+  "Saved.dc.html": {
+   "x": 1410,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "Missed a day · a freeze saves it"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Rules.dc.html",
+  "Streak_page.dc.html",
+  "Home_pill.dc.html",
+  "Reward.dc.html",
+  "Saved.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": 1320,
+   "kind": "title1",
+   "maxW": 1800,
+   "text": "In the app"
+  },
+  "s1": {
+   "x": 1880,
+   "y": 1560,
+   "w": 380,
+   "size": "m",
+   "fill": "orange",
+   "text": "All of this is in the app now: tap the flame on Home to open the streak page. Freezes, flame colours, the animals at 10/15/20 days, legendary creatures at 30/60/90 days, the Centurion look at 100 days and the golden ring at 365 days.\n\nAnimals from words and grammar need MASTERED words and patterns."
+  }
+ },
+ "designSystems": []
+}

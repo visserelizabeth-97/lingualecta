@@ -1,0 +1,130 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T00:50:00Z"
+ },
+ "title": "LinguaLecta words + grammar path",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1100,
+   "title": "Grammar follows the learner"
+  },
+  "PathA1.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1300,
+   "title": "The path · 15 steps"
+  },
+  "PathA2.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1380,
+   "title": "Next steps to write"
+  },
+  "Words.dc.html": {
+   "x": 0,
+   "y": 1720,
+   "w": 1440,
+   "h": 980,
+   "title": "Words: half yours, half core"
+  },
+  "CoreWords.dc.html": {
+   "x": 1520,
+   "y": 1720,
+   "w": 1440,
+   "h": 2080,
+   "title": "Core words · 200"
+  },
+  "Phrases.dc.html": {
+   "x": 3040,
+   "y": 1720,
+   "w": 1440,
+   "h": 1300,
+   "title": "Phrases: yours + everyday"
+  },
+  "GrammarPage.dc.html": {
+   "x": 0,
+   "y": 4220,
+   "w": 390,
+   "h": 844,
+   "title": "Grammar page",
+   "is_interactive": true
+  },
+  "Pattern.dc.html": {
+   "x": 470,
+   "y": 4220,
+   "w": 390,
+   "h": 844,
+   "title": "Tap a pattern",
+   "is_interactive": true
+  },
+  "Practice.dc.html": {
+   "x": 940,
+   "y": 4220,
+   "w": 390,
+   "h": 844,
+   "title": "Practise: 10 questions"
+  },
+  "SpotlightAgain.dc.html": {
+   "x": 1410,
+   "y": 4220,
+   "w": 390,
+   "h": 844,
+   "title": "In a lesson, met before"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "PathA1.dc.html",
+  "PathA2.dc.html",
+  "Words.dc.html",
+  "CoreWords.dc.html",
+  "Phrases.dc.html",
+  "GrammarPage.dc.html",
+  "Pattern.dc.html",
+  "Practice.dc.html",
+  "SpotlightAgain.dc.html"
+ ],
+ "notes": {
+  "title": {
+   "x": 0,
+   "y": -300,
+   "text": "Grammar",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "words": {
+   "x": 0,
+   "y": 1420,
+   "text": "Words and phrases",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "grammar": {
+   "x": 0,
+   "y": 3920,
+   "text": "Grammar in the app",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "gnote": {
+   "x": 1900,
+   "y": 4220,
+   "w": 420,
+   "text": "Built 20 Dec\n\n1. Every lesson has a grammar spot; ~70% get the learner's own step, the rest a story question.\n2. New step → repeat once → older step.\n3. Done only when every question is answered.\n4. Grammar page: Practise grammar (10), Your grammar (% / ✓), Next on your path, the whole path.\n5. Tap a step: its Spotlight + Practise this.\n6. Met before? In a lesson the Spotlight folds to one line (Ricordi?).",
+   "size": "m",
+   "fill": "blue"
+  }
+ },
+ "designSystems": []
+}

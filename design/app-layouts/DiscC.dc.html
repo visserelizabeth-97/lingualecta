@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discoveries C · museum</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#b4532a}a:hover{color:#8c3c1f}
+.rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1220px; overflow: hidden; background: #f7f2e8; color: #1f1a15; font-family: Inter, system-ui, sans-serif">
+<main style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 22px">
+  <h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 30px; line-height: 1.2">Discoveries</h1>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 21px">Your fox</h2>
+    <div class="rail" style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 4px">
+      <sc-for list="{{ foxes }}" as="f" hint-placeholder-count="5">
+        <a href="#" aria-label="{{ f.aria }}" style="flex: 0 0 86px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: #1f1a15">
+          <span style="{{ f.ring }}">
+            <span style="{{ f.disc }}"><img src="{{ f.img }}" alt="" style="{{ f.pic }}"></span>
+            <sc-if value="{{ f.locked }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%; background: #4a4037; border: 2px solid #f7f2e8; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.6"></path></svg></span></sc-if>
+          </span>
+          <span style="{{ f.lbl }}">{{ f.it }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 21px">Collections</h2>
+    <div class="rail" style="display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 14px">
+      <sc-for list="{{ cols }}" as="c" hint-placeholder-count="3">
+        <a href="#" style="flex: 0 0 116px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 18px; background: #fffcf6; box-shadow: 0 1px 2px rgba(60,40,20,.06), 0 8px 20px rgba(60,40,20,.09); text-decoration: none; color: #1f1a15">
+          <img src="{{ c.img }}" alt="" style="width: 80px; height: 80px; display: block">
+          <span style="font-family: Fraunces, Georgia, serif; font-size: 14px; font-weight: 600; line-height: 1.2">{{ c.it }}</span>
+          <span style="font-size: 12px; color: #7a6d60">{{ c.n }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 21px">Gallery</h2>
+    <div style="margin: 0 -4px; padding: 18px 14px 20px; border-radius: 24px; background: #24342e; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px">
+      <sc-for list="{{ finds }}" as="o" hint-placeholder-count="6">
+        <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 7px; text-decoration: none">
+          <span style="width: 100%; aspect-ratio: 1; border-radius: 16px; background: radial-gradient(circle at 50% 42%, #3d5a4e 0 46%, #2f453c 47%); box-shadow: inset 0 -9px 0 #293c34; display: grid; place-items: center"><img src="{{ o.img }}" alt="" style="width: 76%; height: 76%; display: block"></span>
+          <span style="font-size: 11.5px; line-height: 1.25; font-weight: 500; color: #f1e6cd; text-align: center">{{ o.it }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+</main>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #f7f2e8; border-top: 1px solid #e2d7c4; padding-bottom: 14px"><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0 8px; text-decoration: none; color: #4a4037; font-size: 12px; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h5v-6h4v6h5V9.5"></path></svg><span>Home</span></a><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0 8px; text-decoration: none; color: #4a4037; font-size: 12px; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h5v15H4z"></path><path d="M10 4.5h5v15h-5z"></path><path d="M16 6l4-1 3 14-4 1z"></path></svg><span>Library</span></a><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0 8px; text-decoration: none; color: #b4532a; font-size: 12px; font-weight: 500"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"></path></svg><span>Discoveries</span></a><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0 8px; text-decoration: none; color: #4a4037; font-size: 12px; font-weight: 500"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="6" width="20" height="14" rx="3.5" fill="#fff"></rect><path d="M6.5 6h3.2v14H6.5A3.5 3.5 0 0 1 3 16.5v-7A3.5 3.5 0 0 1 6.5 6z" fill="#009246"></path><path d="M16.3 6h3.2A3.5 3.5 0 0 1 23 9.5v7a3.5 3.5 0 0 1-3.5 3.5h-3.2z" fill="#ce2b37"></path><rect x="3" y="6" width="20" height="14" rx="3.5" fill="none" stroke="#4a4037" stroke-opacity=".35"></rect></svg><span>Italian</span></a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var B = '/_blob/';
+    var ringBase = 'position: relative; width: 76px; height: 76px; border-radius: 50%; padding: 3px; box-sizing: border-box; ';
+    var discBase = 'display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid #f7f2e8; box-sizing: border-box; ';
+    var picOn = 'width: 100%; height: 100%; display: block; transform: translateY(5px)';
+    var picOff = picOn + '; filter: grayscale(1) blur(2.5px); opacity: .55';
+    var F = [
+      ['La gladiatrice', 'ff316a751b23c7743e87ef8ac9a25bb1', 'worn'],
+      ["L'archeologa", '06e3719632410cbd9c69f0ffc29366f6', 'won'],
+      ['La cuoca', '34348667ac14c31c54afb9fd2001d657', 'won'],
+      ["L'astronauta", '0851bf0a8ddd6d14d3d750379b0be5e6', 'next'],
+      ['La scienziata', '6e648f22db9c599e48af6d7cf9d092c4', 'locked'],
+      ['La pirata', '14d3e646e39f3803ab66dfad152ff241', 'locked'],
+      ['La studiosa', 'c99f27f35f44aefdefde502001e3de96', 'locked']
+    ];
+    var foxes = F.map(function (x) {
+      var st = x[2], locked = (st === 'next' || st === 'locked');
+      var ringBg = st === 'worn' ? '#b4532a' : st === 'won' ? '#e2c88f' : st === 'next' ? 'conic-gradient(#e9b04a 0 50%, #e2d7c4 50% 100%)' : '#e2d7c4';
+      return {
+        it: x[0], img: B + x[1], locked: locked,
+        aria: x[0] + (st === 'worn' ? ', wearing now' : locked ? ', locked' : ''),
+        ring: ringBase + 'background: ' + ringBg,
+        disc: discBase + 'background: ' + (locked ? '#efe7d8' : '#fffcf6'),
+        pic: locked ? picOff : picOn,
+        lbl: locked ? 'font-size: 12px; font-weight: 500; color: #7a6d60; white-space: nowrap' : 'font-size: 12px; font-weight: 600; color: #1f1a15; white-space: nowrap'
+      };
+    });
+    var cols = [
+      ['Il ricettario', '6 ricette', '15becdd4c6b60684180e47588c79b9e5'],
+      ['La libreria', '4 libri', '060f4f88f3f4646e38e2ab25e63888ad'],
+      ['Il bestiario', '3 creature', '9c53c2549ed4131d0ebd0b5ff77e200e'],
+      ['Le mappe', '2 mappe', '323a268baa23812ef3302ed1caef40da'],
+      ['Le lettere', '5 lettere', 'b864ed129b80a4d1d178fcac9fc61811']
+    ].map(function (x) { return { it: x[0], n: x[1], img: B + x[2] }; });
+    var finds = [
+      ["L'elmo del gladiatore", 'b9b0dbc3255277e085108de95bc93aec'],
+      ['La moneta romana', 'c9c257d146ae045076855f6add9f4b82'],
+      ['Lo scarabeo', 'be3c9758832b6f1618e848abe33f6396'],
+      ['La lucerna', '6298d4a5316f6a3eb06229a4f0e701ad'],
+      ["L'anfora", 'f59e1c75ec9553c4f05bf935ee59805a'],
+      ['Il papiro', '26d057bd12029c3e75fd95fd2159c86f'],
+      ['La zanna di mammut', '2d588cb54bc41c9f62bc6e77f2a0a86c'],
+      ['La mano nella grotta', 'b5b838206354c1e16aa3d3f6e7214391'],
+      ["L'ammonite", 'c8bd42c5bd2399b1e6b2c0cc6f1bc1bc'],
+      ["L'uovo di drago", '39734d2d001b57b83856a064b241bbdd'],
+      ['La doppia elica', '5d50bcb9324b248012f4aa4de9e4226f'],
+      ['La bussola', 'd40445df009e4793f61e59e876113bbe']
+    ].map(function (x) { return { it: x[0], img: B + x[1] }; });
+    return { foxes: foxes, cols: cols, finds: finds };
+  }
+}
+</script>
+</body>
+</html>

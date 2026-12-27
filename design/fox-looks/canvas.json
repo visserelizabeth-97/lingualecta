@@ -1,0 +1,132 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 1520,
+      "title": "All fox looks",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Phone_start.dc.html": {
+      "h": 844,
+      "title": "Discoveries · fox looks at the start",
+      "w": 390,
+      "x": 0,
+      "y": 2000
+    },
+    "Pop_jungle.dc.html": {
+      "h": 844,
+      "title": "Tap a mystery look · Jungle Explorer",
+      "w": 390,
+      "x": 470,
+      "y": 2000
+    },
+    "Pop_wizard.dc.html": {
+      "h": 844,
+      "title": "Tap a mystery look · Wizard",
+      "w": 390,
+      "x": 940,
+      "y": 2000
+    },
+    "Animals.dc.html": {
+      "h": 1390,
+      "title": "All animal looks",
+      "w": 1440,
+      "x": 0,
+      "y": 3160
+    },
+    "Ani_locked.dc.html": {
+      "h": 844,
+      "title": "Tap a locked animal",
+      "w": 390,
+      "x": 0,
+      "y": 4760
+    },
+    "Ani_pick.dc.html": {
+      "h": 844,
+      "title": "Milestone reached · choose 1 of 3",
+      "w": 390,
+      "x": 470,
+      "y": 4760
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-14T09:45:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "s0",
+    "s1",
+    "t2",
+    "t3",
+    "s2"
+  ],
+  "notes": {
+    "s0": {
+      "fill": "orange",
+      "size": 24,
+      "text": "Rules\n• Open at the start: Adventurer and Scholar. Explorer is gone.\n• Every other look = one course. You get it when you finish the WHOLE course.\n• Locked: a plain grey silhouette with a question mark, no seal.\n• Its name is shown under it.\n• Tap it: a sheet with a big course photo, lesson count and an intriguing question from the course, then Start the course.\n• Looks whose course fits you best come first (no label).\n\nThis board is the master list of fox looks: new looks get added here.",
+      "w": 400,
+      "x": 1410,
+      "y": 2000
+    },
+    "s1": {
+      "fill": "green",
+      "size": 24,
+      "text": "Course photos are the app's own. Elon Musk has no photo of its own yet, so the Astronaut card uses a capsule photo as a stand-in.",
+      "w": 380,
+      "x": 1520,
+      "y": 0
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "In the app: silhouettes and the course sheet",
+      "w": 240,
+      "x": 0,
+      "y": 1700
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Animal looks",
+      "w": 240,
+      "x": 0,
+      "y": 3020
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "In the app: a locked animal and choosing one",
+      "w": 240,
+      "x": 0,
+      "y": 4620
+    },
+    "s2": {
+      "fill": "orange",
+      "size": 24,
+      "text": "Animal rules\n• The fox is yours from the start; the Arctic Fox comes with your first 20 mastered words.\n• Each milestone opens a confetti pop-up: choose 1 animal of its group. The others come at the next milestones of the same kind (100 and 150 mastered words, 40 and 60 mastered patterns, 15 and 20 streak days, 20, 30 and 40 courses).\n• Wolf, Hyena, Forest Hog: 10-day streak. Legendary creatures: 30-day streak, then 60, then 90. Phrases no longer unlock animals.\n• Your chosen animal wears the looks (\"Arctic Fox Looks\").\n• Any locked animal: Get it now · $1.50 (payments come later).\n• Full list of unlock rules: the LinguaLecta streak board.",
+      "w": 420,
+      "x": 940,
+      "y": 4760
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Phone_start.dc.html",
+    "Pop_jungle.dc.html",
+    "Pop_wizard.dc.html",
+    "Animals.dc.html",
+    "Ani_locked.dc.html",
+    "Ani_pick.dc.html"
+  ],
+  "pages": [],
+  "title": "Fox looks + animal looks"
+}

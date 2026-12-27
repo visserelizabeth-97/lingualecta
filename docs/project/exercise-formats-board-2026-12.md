@@ -1,0 +1,40 @@
+# Exercise formats board (13 Dec 2026)
+
+Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
+
+## Decisions from the user's review
+- Removed: "Ricorda, poi scegli" and the extra everyday-phrase cards (Fame da lupo, Freddo cane, Davvero, Vetro). Formats are renumbered 1–9.
+- Ascolta e scegli: a quiet "I can't listen right now" link skips the exercise and shows the answer.
+- Tocca la parola: the sentence reads like normal text, with small gaps between the tappable words.
+- Trova l'errore: no Grammar Spotlight strip on the exercise.
+- Scrivi la parola: no "La parola che manca" label.
+- Chi sono? (riddle): the fox says "Solve the riddle." in English. The main button is "Give me a hint" (next clue, then crosses out a wrong answer) until the right answer is chosen, then "Continua". Wrong taps say "prova ancora".
+- Fai una stima: short question ("Quanto era alto un mammut?"). Slider makes a mammoth grow next to a person; a moving hand shows the drag. Answer: about 3 m.
+- Era o aveva: 2 sentences only.
+- Quale foto: "Dov'è la casa di ossa?", with bigger, brighter photos.
+
+## Fox chat design (E, V and O share it)
+- The chat starts at the top of the screen, right under the fox.
+- The user usually answers the fox only twice (sometimes 3 at most). E, V and O each have 2 answers.
+- Reply options are neutral (light card, thin beige border, bubble shape on the right). Only a wrong reply turns red (and stays disabled); you try again.
+- The user's sent bubbles are a warm tint (#f1e8d8, border #e6d9c2), just slightly different from the fox's bubbles (#fffcf6, border #e2d7c4).
+- Audio: the fox speaks its first line by itself. Every reply you tap is read aloud (right or wrong), and after a right one the fox's next line follows.
+- Tap any bubble (the fox's or yours) to hear it again and toggle its English. The EN button shows all translations.
+- E (in a lesson): 2 options each time (the user's rule for lesson chats).
+- V (everyday phrases): only for practice outside the micro-lessons, opened from Home › Practise Italian › Phrases or from the Italian page › Practise. The fox is the barista; 3 options each time; useful real-life phrases (Un caffè, per favore · No, grazie. Quanto costa?).
+- O (grammar): 3 options each time; only one has correct grammar (era/erano, lunga/lunghe).
+
+## Grammar row (separate row, no Grammar Spotlight)
+- K · Il, la o le?: pick the article for 3 words (la proboscide, il mammut, le zanne).
+- L · Uno o tanti? (listening): hear a sentence and tap one mammoth or many. "mammut" never changes, so il/i and -va/-vano are the clue; these light up after the answer.
+- M · Cosa senti alla fine? (listening): "Le zanne erano ___." with lungo / lunga / lunghe; the answer shows the pattern.
+- N · Metti in ordine: same design as format 5. "I mammut avevano le zanne lunghe." with a trap tile, "aveva".
+- O · La volpe chiede: the fox chat (see above).
+- Both listening phones have "I can't listen right now".
+- Era o aveva (F) still sits in the "Grammar, speaking and photos" row.
+
+## Look (matches the repo's clean type)
+- Inter only, no Fraunces. Titles are 700 weight with -0.02em letter-spacing. English lines are not italic.
+- Repo colours: paper #f7f2e8, card #fffcf6, ink #1f1a15, muted #7a6d60, line #e2d7c4.
+- Flat buttons with no 3D bottom shadows. No separate sound toggle in the header.
+- The listen button is a round sound icon only; the word "Ascolta" is gone everywhere.

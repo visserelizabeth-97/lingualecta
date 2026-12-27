@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Completa la frase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#ad4c20}a:hover{color:#7d3514}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f2e8; font-family: Inter, system-ui, sans-serif; color: #1f1a15; display: flex; flex-direction: column; padding: 12px 22px 28px">
+  <div style="display: flex; align-items: center; gap: 10px; height: 44px">
+    <button aria-label="Chiudi" style="width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1a15" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div style="flex: 1; height: 8px; border-radius: 8px; background: #e2d7c4; overflow: hidden"><div style="width: 58%; height: 100%; background: #c4612f; border-radius: 8px"></div></div>
+  </div>
+  <div style="margin-top: 12px; display: flex; gap: 8px">
+    <button onClick="{{ sayPage }}" aria-label="Ascolta" style="width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid #e2d7c4; background: #fffcf6; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f1a15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg></button>
+    <button onClick="{{ toggleEn }}" aria-pressed="{{ en }}" style="{{ enStyle }}">EN</button>
+  </div>
+
+
+  <div style="margin-top: 56px; font-size: 27px; line-height: 1.5; font-weight: 500; letter-spacing: -.01em">
+    Il mammut aveva un <span style="{{ blankStyle }}">{{ blankText }}</span> speciale contro il freddo.
+  </div>
+  <sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 15px; color: #7a6d60">The mammoth had a special ___ against the cold.</p></sc-if>
+
+  <div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+    <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+      <button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.it }}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top: 26px; padding: 16px 18px; border-radius: 18px; background: {{ fbBg }}; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-weight: 600; color: {{ fbInk }}">{{ fbTitle }}</div>
+      <div style="font-size: 16px; line-height: 1.45">Il suo cappotto era di pelo lungo.</div>
+      <sc-if value="{{ en }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #7a6d60">Its coat was made of long fur.</div></sc-if>
+    </div>
+  </sc-if>
+
+  <div style="flex: 1"></div>
+  <button onClick="{{ reset }}" style="height: 56px; border: 0; border-radius: 18px; background: #ad4c20; color: #fff; font-weight: 600; font-size: 17px; opacity: {{ ctaOpacity }}">Continua</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: null }; }
+  renderVals() { return Object.assign(this.rv(), this.pageVals()); }
+  pageVals() {
+    const en = !!this.state.en;
+    return { en, toggleEn: () => this.setState({ en: !en }), sayPage: () => this.say('Il mammut aveva un cappotto speciale contro il freddo.'),
+      enStyle: "height: 44px; min-width: 56px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; " + (en ? "background: #1f1a15; color: #fff; border: 1px solid #1f1a15" : "background: #fffcf6; border: 1px solid #e2d7c4") };
+  }
+  rv() {
+    const words = [{ it: 'cappello' }, { it: 'cappotto', ok: true }, { it: 'cuscino' }];
+    const picked = this.state.picked, answered = picked !== null;
+    const right = answered && words.find(w => w.it === picked).ok;
+    const base = 'min-height: 52px; padding: 0 22px; border-radius: 14px; font-size: 18px; font-weight: 500; transition: all .2s; ';
+    const chips = words.map(w => {
+      let bg = '#fffcf6', bd = '#e2d7c4', op = 1;
+      if (answered) {
+        if (w.ok) { bg = '#e3f0e3'; bd = '#2f6b3f'; }
+        else if (w.it === picked) { bg = '#fbe9df'; bd = '#9a3412'; }
+        else op = 0.45;
+      }
+      return { ...w, style: base + 'background:' + bg + '; border: 2px solid ' + bd + '; opacity:' + op,
+        pick: () => { if (this.state.picked === null) { this.setState({ picked: w.it }); this.say('Il mammut aveva un cappotto speciale contro il freddo.'); } } };
+    });
+    const blankBase = 'display: inline-block; min-width: 120px; padding: 0 8px; text-align: center; border-bottom: 3px solid; ';
+    return {
+      chips, answered,
+      blankText: answered ? 'cappotto' : ' ',
+      blankStyle: blankBase + (answered ? 'border-color: #2f6b3f; color: #2f6b3f' : 'border-color: #c4612f'),
+      fbBg: right ? '#e3f0e3' : '#fbe9df', fbInk: right ? '#2f6b3f' : '#9a3412',
+      fbTitle: right ? 'Giusto!' : 'Quasi! Era: cappotto.',
+      ctaOpacity: answered ? 1 : 0.4,
+      reset: () => this.setState({ picked: null })
+    };
+  }
+  say(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'it-IT'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+}
+</script>
+</body>
+</html>

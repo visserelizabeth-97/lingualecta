@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phrases: yours + everyday</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B4501A}a:hover{color:#8A3C12}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #FBF8F3; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4501A">LinguaLecta · phrases plan</div>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 700; color: #1F1A14">Phrases: yours, plus six everyday situations</h1>
+<div style="font-size: 17px; line-height: 1.5; color: #6B6257; max-width: 1050px">More phrases become Everyday phrases: 48 phrases in 6 real-life situations, each one practised as a short scene with the fox. A phrase is easier to remember inside a situation than in a list.</div>
+</div>
+<div style="display: flex; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 0; min-width: 0; background: #FFFFFF; border: 2px solid #B4501A; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="font-size: 20px; font-weight: 700; color: #1F1A14">Your phrases</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; color: #1F1A14"><div>Saved from lessons and from the phrase of the day.</div><div>Practised fill-the-gap, like now.</div></div></div>
+<div style="flex: 1 1 0; min-width: 0; background: #FFFFFF; border: 2px solid #6A4C93; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="font-size: 20px; font-weight: 700; color: #1F1A14">Everyday phrases</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; color: #1F1A14"><div>6 situations, 8 phrases each, from the app&#39;s own everyday list.</div><div>Each situation is one fox scene (format V): the fox plays the barista, the shop owner, the stranger in the street.</div><div>A scene done = its phrases join review. Nothing is locked.</div></div></div>
+<div style="flex: 1 1 0; min-width: 0; background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px"><div style="font-size: 20px; font-weight: 700; color: #1F1A14">How they come back</div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.45; color: #1F1A14"><div>Practise phrases: half your phrases, half everyday phrases, same as words.</div><div>Review (mixed): at most 2 phrases per session, yours first.</div><div>The fox&#39;s phrase of the day comes from these 48, the next scene first.</div></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{sits}}" as="s" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 18px; font-weight: 700; color: #1F1A14">{{s.it}}</span>
+<span style="font-size: 13px; color: #6B6257">{{s.en}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E6DED2; padding-top: 10px">
+<sc-for list="{{s.ps}}" as="p" hint-placeholder-count="8">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 1.35"><span style="font-weight: 600; color: #6A4C93">{{p.it}}</span><span style="color: #6B6257; text-align: right">{{p.en}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1300}}'>
+class Component extends DCLogic {
+renderVals() {
+return { sits: [{"it": "Saluti", "en": "Hello and goodbye", "ps": [{"it": "Ciao!", "en": "Hi! / Bye!"}, {"it": "Buongiorno!", "en": "Good morning!"}, {"it": "Buonasera!", "en": "Good evening!"}, {"it": "Arrivederci!", "en": "Goodbye!"}, {"it": "A presto!", "en": "See you soon!"}, {"it": "Come stai?", "en": "How are you?"}, {"it": "Sto bene, grazie.", "en": "I'm fine, thanks."}, {"it": "Buona giornata!", "en": "Have a nice day!"}]}, {"it": "Conoscersi", "en": "Meeting someone", "ps": [{"it": "Mi chiamo...", "en": "My name is..."}, {"it": "Come ti chiami?", "en": "What's your name?"}, {"it": "Piacere!", "en": "Nice to meet you!"}, {"it": "Di dove sei?", "en": "Where are you from?"}, {"it": "Sono di...", "en": "I'm from..."}, {"it": "Abito a...", "en": "I live in..."}, {"it": "Che lavoro fai?", "en": "What do you do?"}, {"it": "Sto imparando l'italiano.", "en": "I'm learning Italian."}]}, {"it": "Al bar e al ristorante", "en": "Eating and drinking", "ps": [{"it": "Vorrei...", "en": "I'd like..."}, {"it": "Un tavolo per due, per favore.", "en": "A table for two, please."}, {"it": "Vorrei ordinare.", "en": "I'd like to order."}, {"it": "Prendo questo.", "en": "I'll have this."}, {"it": "Per me...", "en": "For me..."}, {"it": "È buonissimo!", "en": "It's delicious!"}, {"it": "Il conto, per favore.", "en": "The bill, please."}, {"it": "Posso pagare con la carta?", "en": "Can I pay by card?"}]}, {"it": "In negozio", "en": "Shopping", "ps": [{"it": "Quanto costa?", "en": "How much is it?"}, {"it": "È troppo caro.", "en": "It's too expensive."}, {"it": "Mi piace.", "en": "I like it."}, {"it": "Non mi piace.", "en": "I don't like it."}, {"it": "Preferisco...", "en": "I prefer..."}, {"it": "Basta così, grazie.", "en": "That's enough, thanks."}, {"it": "Grazie mille!", "en": "Thanks a lot!"}, {"it": "Prego.", "en": "You're welcome."}]}, {"it": "In giro", "en": "Finding your way", "ps": [{"it": "Dove si trova...?", "en": "Where is...?"}, {"it": "Dov'è il bagno?", "en": "Where's the toilet?"}, {"it": "Come arrivo a...?", "en": "How do I get to...?"}, {"it": "È lontano?", "en": "Is it far?"}, {"it": "A destra.", "en": "On the right."}, {"it": "A sinistra.", "en": "On the left."}, {"it": "Sempre dritto.", "en": "Straight on."}, {"it": "Andiamo!", "en": "Let's go!"}]}, {"it": "Quando non capisci", "en": "When you don't understand", "ps": [{"it": "Non capisco.", "en": "I don't understand."}, {"it": "Puoi ripetere?", "en": "Can you repeat that?"}, {"it": "Puoi parlare più lentamente?", "en": "Can you speak more slowly?"}, {"it": "Come si dice ... in italiano?", "en": "How do you say ... in Italian?"}, {"it": "Che cosa significa?", "en": "What does it mean?"}, {"it": "Scusi.", "en": "Excuse me. (formal)"}, {"it": "Non lo so.", "en": "I don't know."}, {"it": "Puoi aiutarmi?", "en": "Can you help me?"}]}] };
+}
+}
+</script>
+</body>
+</html>

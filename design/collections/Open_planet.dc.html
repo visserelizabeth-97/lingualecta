@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A planet opened</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#ad4c20}a:hover{color:#7d3514}
+@keyframes llspin{to{transform:rotate(360deg)}}
+.slowspin{animation:llspin 120s linear infinite}
+</style>
+</helmet>
+<div style="width: 390px; height: 900px; box-sizing: border-box; background: #070a1c; font-family: Inter, system-ui, sans-serif; color: #e6ecff; position: relative; overflow: hidden">
+
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 20%, #2a3a78, #0d1430 55%, #070a1c); "></div>
+<div style="position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 120px 80px, #cfe0ff, transparent), radial-gradient(1.5px 1.5px at 300px 50px, #fff, transparent), radial-gradient(1px 1px at 250px 160px, #fff, transparent), radial-gradient(1px 1px at 60px 200px, #fff, transparent); background-size: 390px 260px; opacity: .8"></div>
+<div style="position: relative; padding: 10px 20px 24px; color: #e6ecff">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 0 0 6px -10px"><div style="display: flex; align-items: center; gap: 6px"><button aria-label="Back to Il planetario" style="width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e6ecff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-size: 14px; font-weight: 600; color: #9fb4ff">Il planetario</span></div><button style="height: 36px; padding: 0 14px; border-radius: 99px; border: 1.5px solid #7f93e0; background: rgba(255,255,255,.06); color: #e6ecff; font-size: 13px; font-weight: 800; letter-spacing: .04em">EN</button></div>
+  <div style="height: 250px; display: grid; place-items: center; position: relative">
+    <div style="position: absolute; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,140,.25), transparent 65%)"></div>
+    <div style="width: 230px; height: 230px; position: relative"><svg width="100%" height="100%" viewBox="0 0 230 230" role="img" aria-label="Saturn with its rings">
+<defs>
+ <radialGradient id="satBody" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#fff3d2"/><stop offset=".45" stop-color="#e8c98a"/><stop offset=".85" stop-color="#a87a40"/><stop offset="1" stop-color="#5e3f1c"/></radialGradient>
+ <radialGradient id="satShade" cx=".3" cy=".25" r="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0b0f2a" stop-opacity=".75"/></radialGradient>
+ <linearGradient id="satRingA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b89a6a"/><stop offset=".3" stop-color="#efe0bd"/><stop offset=".7" stop-color="#d8c296"/><stop offset="1" stop-color="#8f764e"/></linearGradient>
+ <linearGradient id="satRingB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a86e"/><stop offset=".35" stop-color="#fff0cf"/><stop offset=".65" stop-color="#f1ddb0"/><stop offset="1" stop-color="#9c7c4c"/></linearGradient>
+ <clipPath id="satPlanet"><circle cx="115" cy="115" r="58"/></clipPath>
+ <clipPath id="satBack"><rect x="0" y="0" width="230" height="115"/></clipPath>
+ <clipPath id="satFront"><rect x="0" y="115" width="230" height="230"/></clipPath>
+ <radialGradient id="satHalo"><stop offset=".6" stop-color="#ffd98a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="115" cy="115" r="110" fill="url(#satHalo)"/>
+<g transform="rotate(-16 115 115)">
+ <g clip-path="url(#satBack)"><ellipse cx="115" cy="115" rx="108" ry="27" fill="none" stroke="url(#satRingA)" stroke-width="11"/><ellipse cx="115" cy="115" rx="98.5" ry="24.6" fill="none" stroke="#0d1430" stroke-width="2.2" opacity=".85"/><ellipse cx="115" cy="115" rx="88" ry="22" fill="none" stroke="url(#satRingB)" stroke-width="17"/><ellipse cx="115" cy="115" rx="73" ry="18.2" fill="none" stroke="#c9b28a" stroke-width="6" opacity=".35"/><ellipse cx="115" cy="115" rx="104" ry="26" fill="none" stroke="#fff6dc" stroke-width=".6" opacity=".6"/><ellipse cx="115" cy="115" rx="84" ry="21" fill="none" stroke="#fff6dc" stroke-width=".6" opacity=".5"/><ellipse cx="115" cy="115" rx="92" ry="23" fill="none" stroke="#8a6a3e" stroke-width=".7" opacity=".5"/></g>
+ <circle cx="115" cy="115" r="58" fill="url(#satBody)"/>
+ <g clip-path="url(#satPlanet)"><rect x="57" y="67.0" width="116" height="8.0" fill="#f3e2b4" opacity="0.6"/><rect x="57" y="79.0" width="116" height="6.0" fill="#c99a5a" opacity="0.55"/><rect x="57" y="91.0" width="116" height="10.0" fill="#f6e7c0" opacity="0.5"/><rect x="57" y="105.0" width="116" height="7.0" fill="#b8874a" opacity="0.5"/><rect x="57" y="115.0" width="116" height="12.0" fill="#efd9a6" opacity="0.45"/><rect x="57" y="129.0" width="116" height="6.0" fill="#c08c4e" opacity="0.5"/><rect x="57" y="139.0" width="116" height="9.0" fill="#e9cf98" opacity="0.5"/><rect x="57" y="151.0" width="116" height="6.0" fill="#a9773e" opacity="0.45"/><rect x="57" y="161.0" width="116" height="8.0" fill="#d9b77c" opacity="0.5"/>
+  <ellipse cx="115" cy="127" rx="96" ry="9" fill="#0b0f2a" opacity=".35"/>
+  <circle cx="115" cy="115" r="58" fill="url(#satShade)"/>
+  <path d="M69 97 a50 50 0 0 1 30 -26" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+ </g>
+ <g clip-path="url(#satFront)"><ellipse cx="115" cy="115" rx="108" ry="27" fill="none" stroke="url(#satRingA)" stroke-width="11"/><ellipse cx="115" cy="115" rx="98.5" ry="24.6" fill="none" stroke="#0d1430" stroke-width="2.2" opacity=".85"/><ellipse cx="115" cy="115" rx="88" ry="22" fill="none" stroke="url(#satRingB)" stroke-width="17"/><ellipse cx="115" cy="115" rx="73" ry="18.2" fill="none" stroke="#c9b28a" stroke-width="6" opacity=".35"/><ellipse cx="115" cy="115" rx="104" ry="26" fill="none" stroke="#fff6dc" stroke-width=".6" opacity=".6"/><ellipse cx="115" cy="115" rx="84" ry="21" fill="none" stroke="#fff6dc" stroke-width=".6" opacity=".5"/><ellipse cx="115" cy="115" rx="92" ry="23" fill="none" stroke="#8a6a3e" stroke-width=".7" opacity=".5"/></g>
+</g>
+</svg></div>
+  </div>
+  <div style="text-align: center; margin-bottom: 16px">
+    <span style="font-size: 11px; font-weight: 800; letter-spacing: .16em; color: #9fb4ff">SESTO PIANETA</span>
+    <h1 style="margin: 4px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -.02em; color: #fff">Saturno</h1>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px"><div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(159,180,255,.22)"><span style="display: block; font-size: 11px; color: #9fb4ff">Distanza dal Sole</span><b style="font-size: 15px; color: #fff">1,4 miliardi di km</b></div><div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(159,180,255,.22)"><span style="display: block; font-size: 11px; color: #9fb4ff">Un anno dura</span><b style="font-size: 15px; color: #fff">29 anni terrestri</b></div><div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(159,180,255,.22)"><span style="display: block; font-size: 11px; color: #9fb4ff">Un giorno dura</span><b style="font-size: 15px; color: #fff">circa 10 ore e mezza</b></div><div style="padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(159,180,255,.22)"><span style="display: block; font-size: 11px; color: #9fb4ff">Anelli</span><b style="font-size: 15px; color: #fff">di ghiaccio e roccia</b></div></div>
+  <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.55; color: #e6ecff">Nel 1610 Galileo lo guarda con il suo cannocchiale e pensa che abbia due «orecchie». Erano gli anelli!</p>
+  <span style="display: block; margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #9fb4ff">PAROLE</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 6px 10px; border-radius: 99px; background: rgba(159,180,255,.16); color: #dfe6ff; font-size: 13px; font-weight: 600">il pianeta</span><span style="padding: 6px 10px; border-radius: 99px; background: rgba(159,180,255,.16); color: #dfe6ff; font-size: 13px; font-weight: 600">gli anelli</span><span style="padding: 6px 10px; border-radius: 99px; background: rgba(159,180,255,.16); color: #dfe6ff; font-size: 13px; font-weight: 600">il cannocchiale</span><span style="padding: 6px 10px; border-radius: 99px; background: rgba(159,180,255,.16); color: #dfe6ff; font-size: 13px; font-weight: 600">lontano</span></div>
+  <div style="margin-top: 16px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #9fb4ff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9fb4ff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Trovato in: Gli dèi greci e romani · Lezione 3</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

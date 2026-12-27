@@ -1,0 +1,287 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "In_Atlas.dc.html": {
+      "h": 844,
+      "title": "Inside · Atlas",
+      "w": 390,
+      "x": 470,
+      "y": 1300
+    },
+    "In_Bestiary.dc.html": {
+      "h": 844,
+      "title": "Inside · Bestiary",
+      "w": 390,
+      "x": 940,
+      "y": 1300
+    },
+    "In_Cookbook.dc.html": {
+      "h": 844,
+      "title": "Inside · Cookbook (fresh start)",
+      "w": 390,
+      "x": 0,
+      "y": 1300
+    },
+    "In_Gallery.dc.html": {
+      "h": 844,
+      "title": "Inside · Gallery",
+      "w": 390,
+      "x": 1410,
+      "y": 2600
+    },
+    "In_Herbarium.dc.html": {
+      "h": 844,
+      "title": "Inside · Herbarium",
+      "w": 390,
+      "x": 940,
+      "y": 2600
+    },
+    "In_Laboratorium.dc.html": {
+      "h": 844,
+      "title": "Inside · Laboratorium",
+      "w": 390,
+      "x": 1880,
+      "y": 1300
+    },
+    "In_Planetarium.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Inside · Planetarium (tap + and − to zoom)",
+      "w": 390,
+      "x": 1410,
+      "y": 1300
+    },
+    "In_Time_machine.dc.html": {
+      "h": 844,
+      "title": "Inside · Time machine",
+      "w": 390,
+      "x": 470,
+      "y": 2600
+    },
+    "Locked_sign.dc.html": {
+      "h": 640,
+      "title": "The locked sign",
+      "w": 1000,
+      "x": 470,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "title": "Discoveries · all collections",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Open_artwork.dc.html": {
+      "h": 920,
+      "title": "Open an artwork · Cave canem",
+      "w": 390,
+      "x": 3290,
+      "y": 5200
+    },
+    "Open_beast.dc.html": {
+      "h": 920,
+      "title": "Open a beast · Il metalupo",
+      "w": 390,
+      "x": 940,
+      "y": 5200
+    },
+    "Open_element.dc.html": {
+      "h": 880,
+      "title": "Open an element · Il DNA",
+      "w": 390,
+      "x": 1880,
+      "y": 5200
+    },
+    "Open_moment.dc.html": {
+      "h": 920,
+      "title": "Open a moment · Lyuba",
+      "w": 390,
+      "x": 2350,
+      "y": 5200
+    },
+    "Open_place.dc.html": {
+      "h": 900,
+      "title": "Open a place · Pompei",
+      "w": 390,
+      "x": 470,
+      "y": 5200
+    },
+    "Open_planet.dc.html": {
+      "h": 900,
+      "title": "Open a planet · Saturno",
+      "w": 390,
+      "x": 1410,
+      "y": 5200
+    },
+    "Open_plant.dc.html": {
+      "h": 900,
+      "title": "Open a plant · Il basilico",
+      "w": 390,
+      "x": 2820,
+      "y": 5200
+    },
+    "Open_recipe.dc.html": {
+      "h": 1260,
+      "title": "Open a recipe · Pizza Margherita",
+      "w": 390,
+      "x": 0,
+      "y": 5200
+    },
+    "Planet_galaxy.dc.html": {
+      "h": 844,
+      "title": "Planetarium · the Milky Way",
+      "w": 390,
+      "x": 470,
+      "y": 6600
+    },
+    "Planet_universe.dc.html": {
+      "h": 844,
+      "title": "Planetarium · zoomed out: the universe",
+      "w": 390,
+      "x": 0,
+      "y": 6600
+    },
+    "Planet_zefira.dc.html": {
+      "h": 844,
+      "title": "Planetarium · Zefira, an imaginary galaxy",
+      "w": 390,
+      "x": 940,
+      "y": 6600
+    },
+    "Pop_item.dc.html": {
+      "h": 844,
+      "title": "Tap a locked item",
+      "w": 390,
+      "x": 0,
+      "y": 3900
+    },
+    "Pop_look.dc.html": {
+      "h": 844,
+      "title": "Tap a mystery fox look",
+      "w": 390,
+      "x": 470,
+      "y": 3900
+    },
+    "Tm_machine3.dc.html": {
+      "h": 1260,
+      "title": "Time machine C · v3: machine 1 + cogs, lightning, 7-era timeline",
+      "w": 390,
+      "x": 2350,
+      "y": 6600
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-14T01:06:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "s0",
+    "t3",
+    "s1",
+    "t4",
+    "t5"
+  ],
+  "notes": {
+    "s0": {
+      "fill": "orange",
+      "size": 24,
+      "text": "Every collection opens like the real thing, all in one typeface (Inter):\n• Cookbook: red cloth cover, an index with page numbers\n• Atlas: compass, old world map with pins, index of places\n• Bestiary: field guide with numbered plates and Latin names\n• Planetarium: night sky, the planets you found orbit slowly\n• Laboratorium: a periodic table of discoveries\n• Time machine: a glowing time-vortex timeline, moments grouped by era\n• Herbarium: pressed plants with tape and labels (redrawn basil and olive)\n• Gallery: red museum wall, gold frames, plaques\n\nNo locked collections: all are open from the start. No \"latest find\" card.\n\nLocked items show only their name, not the course. \"Per te\" items come first. Tap one: \"Found somewhere in this course\" with a big course photo and a question.\n\nCookbook shows a fresh start: only Pizza Margherita and Spaghetti alla carbonara. Tap a found item and it opens (bottom row): in Italian, with an EN button.",
+      "w": 420,
+      "x": 1550,
+      "y": 0
+    },
+    "s1": {
+      "fill": "green",
+      "size": 24,
+      "text": "Fox looks: only Adventurer and Scholar are open at the start. Every other look is a grey silhouette with a question mark until you finish its whole course.\n\nAll looks and their courses: see the board \"LinguaLecta fox looks\" in your LinguaLecta folder.",
+      "w": 420,
+      "x": 940,
+      "y": 3900
+    },
+    "t0": {
+      "kind": "title1",
+      "maxW": 1470,
+      "text": "Collections and the locked sign",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 2750,
+      "text": "Inside each collection · every one its own book",
+      "w": 240,
+      "x": 0,
+      "y": 1000
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1750,
+      "text": "New collections",
+      "w": 240,
+      "x": 0,
+      "y": 2300
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1360,
+      "text": "Tap anything locked → the course where it is found",
+      "w": 240,
+      "x": 0,
+      "y": 3600
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Tap something you found → it opens",
+      "w": 240,
+      "x": 0,
+      "y": 4900
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Zoom out in the Planetarium · the time machine",
+      "w": 240,
+      "x": -14,
+      "y": 6460
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Locked_sign.dc.html",
+    "In_Cookbook.dc.html",
+    "In_Atlas.dc.html",
+    "In_Bestiary.dc.html",
+    "In_Planetarium.dc.html",
+    "In_Laboratorium.dc.html",
+    "In_Time_machine.dc.html",
+    "In_Herbarium.dc.html",
+    "In_Gallery.dc.html",
+    "Pop_item.dc.html",
+    "Pop_look.dc.html",
+    "Open_recipe.dc.html",
+    "Open_place.dc.html",
+    "Open_beast.dc.html",
+    "Open_planet.dc.html",
+    "Open_element.dc.html",
+    "Open_moment.dc.html",
+    "Open_plant.dc.html",
+    "Open_artwork.dc.html",
+    "Planet_universe.dc.html",
+    "Planet_galaxy.dc.html",
+    "Planet_zefira.dc.html",
+    "Tm_machine3.dc.html"
+  ],
+  "pages": [],
+  "title": "LinguaLecta collections: inside views and locked sign"
+}

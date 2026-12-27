@@ -1,0 +1,600 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "F10_Scrivi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 · Scrivi la parola",
+      "w": 390,
+      "x": 1410,
+      "y": 3000
+    },
+    "F2_VeroFalso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "2 · Vero o falso",
+      "w": 390,
+      "x": 470,
+      "y": 1500
+    },
+    "F3_Completa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "3 · Completa la frase",
+      "w": 390,
+      "x": 0,
+      "y": 3000
+    },
+    "F5_Abbina.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "4 · Abbina le coppie",
+      "w": 390,
+      "x": 470,
+      "y": 3000
+    },
+    "F6_Ordina.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "5 · Metti in ordine",
+      "w": 390,
+      "x": 1410,
+      "y": 9000
+    },
+    "F7_Ascolta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 · Ascolta e scegli",
+      "w": 390,
+      "x": 0,
+      "y": 4500
+    },
+    "F8_Tocca.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 · Tocca la parola",
+      "w": 390,
+      "x": 940,
+      "y": 3000
+    },
+    "F9_Errore.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "8 · Trova l'errore",
+      "w": 390,
+      "x": 940,
+      "y": 9000
+    },
+    "G1_Grammatica.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "F · Era o aveva? (grammar)",
+      "w": 390,
+      "x": 0,
+      "y": 9000
+    },
+    "K1_Articoli.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "K · Il, la o le?",
+      "w": 390,
+      "x": 470,
+      "y": 9000
+    },
+    "K2_UnoTanti.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "L · Ascolta: uno o tanti?",
+      "w": 390,
+      "x": 2350,
+      "y": 9000
+    },
+    "K3_Finale.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "M · Cosa senti alla fine?",
+      "w": 390,
+      "x": 2820,
+      "y": 9000
+    },
+    "K4_Ordina.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "N · Metti in ordine",
+      "w": 390,
+      "x": 1880,
+      "y": 9000
+    },
+    "K5_VolpeGrammatica.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "O · La volpe chiede",
+      "w": 390,
+      "x": 3290,
+      "y": 9000
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "1 · Scegli la risposta",
+      "w": 390,
+      "x": 0,
+      "y": 1500
+    },
+    "P1_Ripeti.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "G · Ripeti a voce",
+      "w": 390,
+      "x": 470,
+      "y": 4500
+    },
+    "S1_Numero.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "A · Indovina il numero",
+      "w": 390,
+      "x": 0,
+      "y": 6000
+    },
+    "S2_Confronto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "B · Chi è più grande?",
+      "w": 390,
+      "x": 470,
+      "y": 6000
+    },
+    "S3_Indizi.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "C · Chi sono? (indizi)",
+      "w": 390,
+      "x": 940,
+      "y": 6000
+    },
+    "S4_Stima.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "D · Fai una stima",
+      "w": 390,
+      "x": 1410,
+      "y": 6000
+    },
+    "S5_Volpe.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "E · Parla con la volpe",
+      "w": 390,
+      "x": 1880,
+      "y": 6000
+    },
+    "T1_Tessere.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "H · Scopri la foto",
+      "w": 390,
+      "x": 0,
+      "y": 7500
+    },
+    "T2_QualeFoto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "I · Quale foto?",
+      "w": 390,
+      "x": 470,
+      "y": 7500
+    },
+    "T3_ToccaFoto.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "J · Tocca sulla foto",
+      "w": 390,
+      "x": 940,
+      "y": 7500
+    },
+    "V5_Memoria.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "V · Al bar con la volpe",
+      "w": 390,
+      "x": 0,
+      "y": 10500
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-13T09:41:58Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "n1",
+    "n2",
+    "n3",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "sA",
+    "sB",
+    "sC",
+    "sD",
+    "sE",
+    "r4_0",
+    "r4_1",
+    "r4_3",
+    "r4_4",
+    "r4_5",
+    "v4",
+    "k0",
+    "k1",
+    "k2",
+    "k3",
+    "k4",
+    "row0",
+    "row1",
+    "row2",
+    "row3",
+    "row4",
+    "row5",
+    "row6",
+    "ti",
+    "ins0",
+    "ins1",
+    "ins2",
+    "ins3",
+    "ins4",
+    "pti",
+    "pr0",
+    "pr1",
+    "pr2",
+    "pr3"
+  ],
+  "notes": {
+    "k0": {
+      "fill": "blue",
+      "text": "Simple grammar: pick the article for each word.\nil mammut · la proboscide · le zanne.",
+      "w": 390,
+      "x": 470,
+      "y": 9874
+    },
+    "k1": {
+      "fill": "blue",
+      "text": "Listening. 'mammut' never changes, so the little words tell you: il … dormiva = one, i … mangiavano = many.\nAfter the answer those words light up.",
+      "w": 390,
+      "x": 2350,
+      "y": 9874
+    },
+    "k2": {
+      "fill": "blue",
+      "text": "Listening. Hear the sentence, pick the ending you heard: lungo, lunga or lunghe.\nThe answer shows the pattern: il pelo lungo · la coda lunga · le zanne lunghe.",
+      "w": 390,
+      "x": 2820,
+      "y": 9874
+    },
+    "k3": {
+      "fill": "blue",
+      "text": "Same design as 5. One extra tile, 'aveva', is the trap: i mammut needs avevano.",
+      "w": 390,
+      "x": 1880,
+      "y": 9874
+    },
+    "k4": {
+      "fill": "blue",
+      "text": "Same chat design as E. You answer twice, with 3 replies each time; only one has correct grammar (era / erano, lunga / lunghe). A wrong one turns red.",
+      "w": 390,
+      "x": 3290,
+      "y": 9874
+    },
+    "n1": {
+      "fill": "green",
+      "text": "★ Recommended\nTrains: understanding the story.\nUsed by Readle and Duolingo Stories.\nWhere: right after a story page.\nEasy to build.",
+      "w": 390,
+      "x": 0,
+      "y": 2374
+    },
+    "n10": {
+      "fill": "gray",
+      "text": "Trains: spelling and active recall. Best for memory, but the hardest on a phone keyboard.\nAccents optional when checking.\nWhere: the last question of a lesson.",
+      "w": 390,
+      "x": 1410,
+      "y": 3874
+    },
+    "n2": {
+      "fill": "green",
+      "text": "★ Recommended\nTrains: understanding a whole sentence.\nThe fastest format: one tap, keeps the flow going.\nWhere: a quick fact check mid-story.\nEasy to build.",
+      "w": 390,
+      "x": 470,
+      "y": 2374
+    },
+    "n3": {
+      "fill": "green",
+      "text": "★ Recommended\nTrains: words in context (a cloze).\nClozemaster's whole method; Babbel's most common question.\nWhere: after a page with new words.\nEasy to build.\nWeight 1.5: picked a bit more often.",
+      "w": 390,
+      "x": 0,
+      "y": 3874
+    },
+    "n5": {
+      "fill": "gray",
+      "text": "Trains: fast word review.\nUsed by Duolingo and Busuu. Fun, but recognition only.\nWhere: end of a lesson, or a review bite on the next day.\nWeight 1.5: picked a bit more often.",
+      "w": 390,
+      "x": 470,
+      "y": 3874
+    },
+    "n6": {
+      "fill": "gray",
+      "text": "Trains: word order, building a sentence.\nDuolingo Stories calls it Arrange.\nGrammar slot: right after the Grammar Spotlight.",
+      "w": 390,
+      "x": 1410,
+      "y": 9874
+    },
+    "n7": {
+      "fill": "gray",
+      "text": "Trains: listening, telling similar words apart.\nDuolingo Stories calls it Select phrase.\nUses the phone's Italian voice, like Ascolta.\n'I can't listen right now' skips it and shows the answer.",
+      "w": 390,
+      "x": 0,
+      "y": 5374
+    },
+    "n8": {
+      "fill": "gray",
+      "text": "Trains: finding meaning inside a real sentence.\nDuolingo Stories calls it Point to phrase.\nVery light: one tap.",
+      "w": 390,
+      "x": 940,
+      "y": 3874
+    },
+    "n9": {
+      "fill": "gray",
+      "text": "Trains: noticing grammar (era · aveva).\nGrammar slot: right after the Grammar Spotlight.",
+      "w": 390,
+      "x": 940,
+      "y": 9874
+    },
+    "r4_0": {
+      "fill": "green",
+      "text": "★ Right after the Grammar Spotlight.\nTwo short sentences: tap era or aveva in each.",
+      "w": 390,
+      "x": 0,
+      "y": 9874
+    },
+    "r4_1": {
+      "fill": "teal",
+      "text": "Speaking, from LinguaJourney's Mission (listen and repeat).\nHear it, tap the mic, say it: the words you said turn green.\nNo microphone: 'L'ho detto' to check yourself.",
+      "w": 390,
+      "x": 470,
+      "y": 5374
+    },
+    "r4_3": {
+      "fill": "teal",
+      "text": "Photo tiles: tap tiles to uncover a mystery photo, guess when you know. Fewer tiles = more stars.\nNew fact: mammoth teeth were flat, to grind grass.",
+      "w": 390,
+      "x": 0,
+      "y": 8374
+    },
+    "r4_4": {
+      "fill": "teal",
+      "text": "Where is the bone house? Pick the photo.\nNew fact: in the Ice Age some houses were made of mammoth bones.",
+      "w": 390,
+      "x": 470,
+      "y": 8374
+    },
+    "r4_5": {
+      "fill": "teal",
+      "text": "Find the word on a real photo by tapping it.\nLike the dots in the lesson, turned around.",
+      "w": 390,
+      "x": 940,
+      "y": 8374
+    },
+    "sA": {
+      "fill": "teal",
+      "text": "Guess first, then the story tells you the real number.\nNew fact: a mammoth ate about 180 kg of plants a day.\nAny number fact works: weight, age, distance.",
+      "w": 390,
+      "x": 0,
+      "y": 6874
+    },
+    "sB": {
+      "fill": "teal",
+      "text": "Two things side by side; the answer surprises.\nNew fact: the woolly mammoth was about as big as an African elephant, not bigger.\nGreat for a photo or drawing page.",
+      "w": 390,
+      "x": 470,
+      "y": 6874
+    },
+    "sC": {
+      "fill": "teal",
+      "text": "The fox says 'Solve the riddle.' Clues appear one by one: 'Give me a hint' shows the next clue, then crosses out a wrong answer. Wrong taps just say 'prova ancora'; Continua appears once you get it right.\nNew fact: the trunk tip had two little 'fingers' to grab grass.",
+      "w": 390,
+      "x": 940,
+      "y": 6874
+    },
+    "sD": {
+      "fill": "teal",
+      "text": "Drag the slider: the mammoth grows next to a person. A moving hand shows what to do.\nNew fact: a woolly mammoth was about 3 m tall, almost twice your height.",
+      "w": 390,
+      "x": 1410,
+      "y": 6874
+    },
+    "sE": {
+      "fill": "teal",
+      "text": "Fox chat inside a lesson: you answer twice, with 2 replies each time. A wrong one turns red, so you try again.\nTap any bubble (the fox's or yours) to hear it and see the English.\nNew fact: mammoths pushed snow away with their tusks, and ate about 180 kg a day.",
+      "w": 390,
+      "x": 1880,
+      "y": 6874
+    },
+    "v4": {
+      "fill": "orange",
+      "text": "Not part of a lesson: opened from Home › Practise Italian › Phrases, or the Italian page › Practise.\nSame chat design as E. The fox is the barista and you answer twice, with 3 replies each time; a wrong one turns red.\nTap a bubble for the English. Phrases: Un caffè, per favore · No, grazie. Quanto costa?",
+      "w": 390,
+      "x": 0,
+      "y": 11374
+    },
+    "row0": {
+      "x": 0,
+      "y": 1190,
+      "text": "Understand the story · mix pool",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "row1": {
+      "x": 0,
+      "y": 2690,
+      "text": "Words · mix pool (3 and 4 are picked a bit more often)",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "row2": {
+      "x": 0,
+      "y": 4190,
+      "text": "Listen and speak · mix pool",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "row3": {
+      "x": 0,
+      "y": 5690,
+      "text": "Story games · every answer is a new fact · mix pool",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "row4": {
+      "x": 0,
+      "y": 7190,
+      "text": "Photos · mix pool",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "row5": {
+      "x": 0,
+      "y": 8690,
+      "text": "Grammar · the 1 question right after each Grammar Spotlight",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "row6": {
+      "x": 0,
+      "y": 10190,
+      "text": "Outside lessons · Home and Italian page only",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "ti": {
+      "x": 0,
+      "y": -300,
+      "text": "How a lesson picks its questions",
+      "kind": "title1",
+      "maxW": 3760
+    },
+    "ins0": {
+      "x": 0,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "blue",
+      "text": "1 · EVERY LESSON\n• Warm-up: tap the 4 word cards. Not counted.\n• Then exactly 4 questions.\n• Lesson with a Grammar Spotlight: 1 grammar question + 3 mix questions.\n• Lesson without one: 4 mix questions.\n• Questions sit between story cards, never two in a row (the grammar one may follow the Spotlight directly).\n• Never the same format twice in one lesson."
+    },
+    "ins1": {
+      "x": 740,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "purple",
+      "text": "2 · GRAMMAR QUESTION\n• Always directly under the Grammar Spotlight, practising that same pattern.\n• Picked from the Grammar row only (F, K, 8, 5, N, L, M, O).\n• Only formats that fit the pattern (e.g. Il, la o le? for articles, Cosa senti alla fine? for endings).\n• Rotate in a course: a grammar format is not used again until the others that fit have had a turn.\n• Not the same grammar format in two lessons in a row."
+    },
+    "ins2": {
+      "x": 1480,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "green",
+      "text": "3 · MIX QUESTIONS\n• Picked from every row marked 'mix pool' (story, words, listen and speak, story games, photos). Not from Grammar or Outside lessons.\n• Weight 1 for every format; 3 · Completa la frase and 4 · Abbina le coppie weight 1.5.\n• Only formats the lesson has content for (photo formats need a photo, D needs a number, listening needs a sentence).\n• The 3 or 4 mix questions come from at least 2 different rows.\n• At most 1 listening or speaking question per lesson."
+    },
+    "ins3": {
+      "x": 2220,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "orange",
+      "text": "4 · FAIR ACROSS A COURSE\n• Keep a count of how often each format is used in this course.\n• Chance = weight ÷ (1 + times used in this course), so unused formats come first.\n• Max 2 times per course for any format (3 and 4: max 3).\n• Not the same format in the same place in two lessons in a row.\n• Formats a course didn't use get a head start in the next course."
+    },
+    "ins4": {
+      "x": 2960,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "gray",
+      "text": "EXAMPLE · 4-LESSON COURSE (Ice Age)\nL1: 3 Completa · A Numero · F Era o aveva* · 6 Ascolta\nL2: 4 Abbina · 1 Scegli · K Il, la o le?* · I Quale foto\nL3: 2 Vero o falso · C Chi sono · N Metti in ordine* · 3 Completa\nL4: 7 Tocca · D Stima · O La volpe chiede* · 4 Abbina\n* = grammar question, right after the Spotlight.\n3 and 4 come twice, the rest once. 9, B, E, G, H, J start the next course."
+    },
+    "pti": {
+      "x": 3900,
+      "y": -300,
+      "kind": "title1",
+      "maxW": 2960,
+      "text": "How practice picks its questions"
+    },
+    "pr0": {
+      "x": 3900,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "blue",
+      "text": "P1 · WHAT PRACTICE USES\n• Formats: 4 Abbina · 6 Ascolta e scegli · 3 Completa la frase · 7 Tocca la parola · 9 Scrivi la parola · 5 / N Metti in ordine (with one trap tile) · 8 Trova l'errore · 1 Scegli · V Al bar con la volpe.\n• Not in practice: story games A–D and photos H–J (they need a story), 2 Vero o falso, the lesson chats E and O, G Ripeti a voce, F Era o aveva.\n• Same clean look as in the lessons; feedback card, then Continua."
+    },
+    "pr1": {
+      "x": 4640,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "green",
+      "text": "P2 · WORDS CLIMB FOUR STEPS\n1 · Abbina (4 words at once)\n2 · Ascolta e scegli\n3 · Completa or Tocca la parola, in the word's own sentence\n4 · Scrivi la parola (accents optional)\n• Right = one step up. After step 4 the word is Mastered and comes back now and then as Scrivi.\n• Small words (come, per, che…) are practised only inside their sentence."
+    },
+    "pr2": {
+      "x": 5380,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "purple",
+      "text": "P3 · GRAMMAR AND PHRASES\n• Grammar patterns: Completa la frase, Metti in ordine (one wrong tile), Trova l'errore. Typed questions become Scrivi.\n• Phrases: V Al bar con la volpe (the fox speaks first, you answer twice, 3 replies), Metti in ordine, Ascolta e scegli.\n• Mistakes come back in the format you missed them in."
+    },
+    "pr3": {
+      "x": 6120,
+      "y": -40,
+      "w": 700,
+      "size": "l",
+      "fill": "orange",
+      "text": "P4 · ONE ROUND (Review on Home · Everything)\n• At most 10 screens.\n• Order: your mistakes first → words (steps in order) → 2 grammar → 1 fox chat → end with a Scrivi.\n• Never the same format twice in a row; at most 2 listening per round.\n• 'I can't listen right now' skips without a penalty.\n• Words, Grammar, Phrases and Mistakes rounds use the same formats, only from that source."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "F2_VeroFalso.dc.html",
+    "F3_Completa.dc.html",
+    "F5_Abbina.dc.html",
+    "F8_Tocca.dc.html",
+    "F10_Scrivi.dc.html",
+    "F7_Ascolta.dc.html",
+    "P1_Ripeti.dc.html",
+    "S1_Numero.dc.html",
+    "S2_Confronto.dc.html",
+    "S3_Indizi.dc.html",
+    "S4_Stima.dc.html",
+    "S5_Volpe.dc.html",
+    "T1_Tessere.dc.html",
+    "T2_QualeFoto.dc.html",
+    "T3_ToccaFoto.dc.html",
+    "G1_Grammatica.dc.html",
+    "K1_Articoli.dc.html",
+    "F9_Errore.dc.html",
+    "F6_Ordina.dc.html",
+    "K4_Ordina.dc.html",
+    "K2_UnoTanti.dc.html",
+    "K3_Finale.dc.html",
+    "K5_VolpeGrammatica.dc.html",
+    "V5_Memoria.dc.html"
+  ],
+  "pages": [],
+  "title": "Question formats for LinguaLecta lessons"
+}

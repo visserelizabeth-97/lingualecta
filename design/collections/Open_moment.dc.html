@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A moment opened</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#ad4c20}a:hover{color:#7d3514}
+@keyframes llspin{to{transform:rotate(360deg)}}
+@keyframes llpulse{0%,100%{box-shadow:0 0 0 0 rgba(90,220,255,.7)}50%{box-shadow:0 0 0 8px rgba(90,220,255,0)}}
+.vortex{position:absolute;left:50%;top:150px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;animation:llspin 80s linear infinite;
+background:repeating-conic-gradient(from 0deg,rgba(80,170,255,.0) 0deg 10deg,rgba(80,170,255,.16) 14deg,rgba(80,170,255,0) 22deg,rgba(255,170,90,.08) 30deg,rgba(80,170,255,0) 40deg);
+-webkit-mask:radial-gradient(circle,transparent 4%,#000 20%,#000 60%,transparent 70%);mask:radial-gradient(circle,transparent 4%,#000 20%,#000 60%,transparent 70%)}
+.node{animation:llpulse 2.6s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 390px; height: 920px; box-sizing: border-box; background: #050a26; font-family: Inter, system-ui, sans-serif; color: #eef3ff; position: relative; overflow: hidden">
+
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 22%, #1f3fb0 0%, #0b1a5c 38%, #050a26 72%)"></div>
+<div class="vortex" style="top: 230px"></div>
+<div style="position: relative; padding: 10px 20px 24px; color: #eef3ff">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 0 0 6px -10px"><div style="display: flex; align-items: center; gap: 6px"><button aria-label="Back to La macchina del tempo" style="width: 44px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eef3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-size: 14px; font-weight: 600; color: #a9c4ff">La macchina del tempo</span></div><button style="height: 36px; padding: 0 14px; border-radius: 99px; border: 1.5px solid #5ad7ff; background: rgba(4,8,30,.5); color: #eef3ff; font-size: 13px; font-weight: 800; letter-spacing: .04em">EN</button></div>
+  <div style="height: 230px; display: grid; place-items: center; position: relative">
+    <div style="position: absolute; width: 210px; height: 210px; border-radius: 50%; border: 1px solid rgba(90,215,255,.6); box-shadow: 0 0 30px rgba(90,215,255,.5), inset 0 0 30px rgba(90,215,255,.35)"></div>
+    <div style="width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; box-shadow: 0 0 40px rgba(143,230,255,.7)"><div style="width: 120px; height: 120px"><svg width="100%" height="100%" viewBox="0 0 100 100" role="img" aria-label="Lyuba, the baby mammoth, curled up in the ice">
+<defs><linearGradient id="lyIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset=".5" stop-color="#b6e6f6"/><stop offset="1" stop-color="#7fc4e2"/></linearGradient>
+<radialGradient id="lyBody" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#9a6a46"/><stop offset=".7" stop-color="#6e4428"/><stop offset="1" stop-color="#4a2c18"/></radialGradient></defs>
+<rect x="4" y="14" width="92" height="74" rx="14" fill="url(#lyIce)" stroke="#e9fbff" stroke-width="1.5"/>
+<path d="M14 26 l10 6 M80 22 l-6 10 l8 4 M70 80 l8 -8" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none"/>
+<path d="M10 20 Q30 16 44 18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" fill="none"/>
+<g transform="translate(2 2)">
+<path d="M58 70 l-2 10 h6 l1 -9 M70 69 l1 10 h6 l-2 -11 M44 70 l-3 9 h6 l2 -8" fill="#5a3620"/>
+<ellipse cx="58" cy="58" rx="26" ry="16" fill="url(#lyBody)"/>
+<path d="M40 50 q4 -3 8 0 M50 46 q4 -3 8 0 M60 45 q4 -3 8 0 M70 47 q4 -3 7 1" stroke="#3e2414" stroke-width="1" fill="none" opacity=".6"/>
+<path d="M46 64 q6 3 12 0 M60 66 q6 2 11 -1" stroke="#3e2414" stroke-width=".9" fill="none" opacity=".55"/>
+<path d="M83 56 q6 1 6 6" stroke="#4a2c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="31" cy="50" r="14" fill="url(#lyBody)"/>
+<path d="M22 40 q8 -8 17 -2" stroke="#3e2414" stroke-width="1" fill="none" opacity=".6"/>
+<ellipse cx="38" cy="48" rx="5" ry="6.5" fill="#5a3620"/>
+<path d="M26 50 q2 1.4 4 0" stroke="#22140a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M21 56 C14 62 15 72 22 74 C28 76 31 70 27 67 C24 65 22 68 24 70" stroke="#6e4428" stroke-width="5.4" fill="none" stroke-linecap="round"/>
+<path d="M21 56 C15 62 16 71 22 73" stroke="#3e2414" stroke-width=".8" fill="none" opacity=".5" stroke-dasharray="1.4 1.6"/>
+</g>
+</svg></div></div>
+  </div>
+  <div style="text-align: center; margin-bottom: 16px">
+    <b style="display: block; font-size: 40px; font-weight: 800; color: #ffb547; text-shadow: 0 0 16px rgba(255,181,71,.7); font-variant-numeric: tabular-nums">42.000 anni fa</b>
+    <h1 style="margin: 2px 0 2px; font-size: 24px; font-weight: 700; color: #fff">Lyuba nel ghiaccio</h1>
+    <span style="font-size: 13px; color: #a9c4ff">Siberia · Preistoria</span>
+  </div>
+  <div style="padding: 14px; border-radius: 16px; background: rgba(4,8,30,.6); border: 1px solid rgba(90,215,255,.45); margin-bottom: 14px">
+    <p style="margin: 0; font-size: 15px; line-height: 1.55">Un piccolo mammut di un mese cade nel fango di un fiume e resta nel ghiaccio. Nel 2007 un pastore di renne la trova: è quasi intatta.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px">
+    <div style="padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(255,181,71,.5); background: rgba(255,181,71,.08)"><span style="display: block; font-size: 11px; color: #ffcf8a">Allora</span><b style="font-size: 14px">i mammut vivono in Siberia</b></div>
+    <div style="padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(90,215,255,.5); background: rgba(90,215,255,.08)"><span style="display: block; font-size: 11px; color: #8fe6ff">Oggi</span><b style="font-size: 14px">Lyuba è in un museo in Russia</b></div>
+  </div>
+  <span style="display: block; margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #5ad7ff">PAROLE</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 6px 10px; border-radius: 99px; background: rgba(90,215,255,.14); color: #dff6ff; font-size: 13px; font-weight: 600">il ghiaccio</span><span style="padding: 6px 10px; border-radius: 99px; background: rgba(90,215,255,.14); color: #dff6ff; font-size: 13px; font-weight: 600">il fango</span><span style="padding: 6px 10px; border-radius: 99px; background: rgba(90,215,255,.14); color: #dff6ff; font-size: 13px; font-weight: 600">intatto</span><span style="padding: 6px 10px; border-radius: 99px; background: rgba(90,215,255,.14); color: #dff6ff; font-size: 13px; font-weight: 600">il pastore</span></div>
+  <div style="margin-top: 16px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #a9c4ff"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a9c4ff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Trovato in: Gli animali dell'era glaciale · Lezione 1</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":920}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
