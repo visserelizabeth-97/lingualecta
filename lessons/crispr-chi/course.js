@@ -141,7 +141,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Le zanzare di Terni", en:"The mosquitoes of Terni", img:"../../images/ph-mosquito.jpg", pos:"50% 50%", alt:"Una zanzara della malaria, molto da vicino", credit:"CDC / James D. Gathany", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
+  next: { it:"Le zanzare di Terni", en:"The mosquitoes of Terni", img:"../../images/ph-mosquito.avif", pos:"50% 50%", alt:"Una zanzara della malaria, molto da vicino", credit:"CDC / James D. Gathany", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
   qEn:"A lab in Umbria, a gene that copies itself, and a disease that kills half a million people a year." },
   disc: { id:"crispr-chi/maiali:fact", it:"Il maiale senza PRRS", en:"The PRRS-proof pig",
   fact:"Togliendo un pezzo della proteina CD163, il virus PRRS non entra più nelle cellule del maiale. La FDA dice sì nel 2025.", factEn:"By removing a piece of the CD163 protein, the PRRS virus can no longer get into the pig's cells. The FDA said yes in 2025." },
@@ -210,7 +210,7 @@ zanzare: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/ig-direwolf-restoration.jpg", pos:"50% 50%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
+  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/ig-direwolf-restoration.avif", pos:"50% 50%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
     qEn:"Three white pups in Texas, twenty changes in fourteen genes, and a big question: is it really a dire wolf?" },
   disc: { id:"crispr-chi/zanzare:fact", it:"Il gene drive", en:"The gene drive",
     fact:"Un gene drive si copia da solo e passa a quasi tutti i figli. A Terni, nelle gabbie, fa sparire le zanzare della malaria in meno di un anno.", factEn:"A gene drive copies itself and passes to almost all the young. In Terni, in cages, it wipes out malaria mosquitoes in less than a year." },
@@ -347,7 +347,7 @@ gemelle: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.jpg", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.avif", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
     qEn:"Is it safe? Is it fair? Who pays? Three questions, the rules around the world, and your own answer." },
   disc: { id:"crispr-chi/gemelle:fact", it:"La linea rossa", en:"The red line",
     fact:"Nel 2018 He Jiankui cambia il DNA di due embrioni. Una modifica negli embrioni passa ai figli dei figli: per questo molti paesi la vietano.", factEn:"In 2018 He Jiankui changed the DNA of two embryos. A change in embryos passes to the children's children: that's why many countries ban it." },
@@ -491,14 +491,14 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  maiale:{ src:"../../images/ph-piglet.jpg", alt:"Un maialino in piedi in un prato, alla luce del tramonto", pos:"28% 50%", cap:"Un maialino.", credit:"Basile Morin", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg" },
-  zanzara:{ src:"../../images/ph-mosquito.jpg", alt:"Una zanzara Anopheles gambiae sulla pelle, molto da vicino", pos:"50% 50%", cap:"Anopheles gambiae, la zanzara della malaria.", credit:"CDC / James D. Gathany", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg" },
-  direwolf:{ src:"../../images/ig-direwolf-restoration.jpg", alt:"Un disegno di un metalupo che cammina", pos:"50% 50%", cap:"Il metalupo, come lo immaginano gli scienziati.", credit:"Erwin S. Christman", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
-  lion:{ src:"../../images/ig-lion.jpg", alt:"Foto 2", pos:"55% 40%", cap:"", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
-  mammut:{ src:"../../images/ig-mammut-909a3b.jpg", alt:"Foto 3", pos:"50% 50%", cap:"", credit:"Royal BC Museum, Wikimedia Commons", license:"CC BY-SA", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
-  skullwall:{ src:"../../images/ig-direwolf-wall.jpg", alt:"Un muro arancione con tanti crani di metalupo", pos:"50% 50%", cap:"Il muro dei crani di metalupo a La Brea, Los Angeles.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" },
+  maiale:{ src:"../../images/ph-piglet.avif", alt:"Un maialino in piedi in un prato, alla luce del tramonto", pos:"28% 50%", cap:"Un maialino.", credit:"Basile Morin", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg" },
+  zanzara:{ src:"../../images/ph-mosquito.avif", alt:"Una zanzara Anopheles gambiae sulla pelle, molto da vicino", pos:"50% 50%", cap:"Anopheles gambiae, la zanzara della malaria.", credit:"CDC / James D. Gathany", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg" },
+  direwolf:{ src:"../../images/ig-direwolf-restoration.avif", alt:"Un disegno di un metalupo che cammina", pos:"50% 50%", cap:"Il metalupo, come lo immaginano gli scienziati.", credit:"Erwin S. Christman", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
+  lion:{ src:"../../images/ig-lion.avif", alt:"Foto 2", pos:"55% 40%", cap:"", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
+  mammut:{ src:"../../images/ig-mammut-909a3b.avif", alt:"Foto 3", pos:"50% 50%", cap:"", credit:"Royal BC Museum, Wikimedia Commons", license:"CC BY-SA", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
+  skullwall:{ src:"../../images/ig-direwolf-wall.avif", alt:"Un muro arancione con tanti crani di metalupo", pos:"50% 50%", cap:"Il muro dei crani di metalupo a La Brea, Los Angeles.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" },
   embrione:{ src:"../../images/cc-embrione.svg", alt:"Disegno: un embrione di quattro cellule", pos:"50% 45%", cap:"Un embrione di poche cellule.", credit:"", license:"", url:"" },
-  atene:{ src:"../../images/2c742f916d27.jpg", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", pos:"50% 40%", cap:"La Scuola di Atene di Raffaello.", credit:"Raffaello, pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" }
+  atene:{ src:"../../images/2c742f916d27.avif", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", pos:"50% 40%", cap:"La Scuola di Atene di Raffaello.", credit:"Raffaello, pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" }
 };
 
 /* ============================================================
@@ -607,11 +607,11 @@ const LOOK_ART = {"d": "<linearGradient id=\"drS\" x1=\"0\" y1=\"0\" x2=\"0\" y2
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../crispr/", it:"CRISPR: le forbici del DNA", en:"CRISPR", img:"../../images/971d735c0dce.jpg" },
+  { href:"../crispr/", it:"CRISPR: le forbici del DNA", en:"CRISPR", img:"../../images/971d735c0dce.avif" },
   { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
-  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.jpg" },
-  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.jpg" },
-  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.jpg" }
+  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
+  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
+  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }
 ];
 
 /* ============================================================

@@ -1272,7 +1272,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"rosalind-franklin",
-     "src":"images/4a5134abd119.jpg",
+     "src":"images/4a5134abd119.avif",
      "title":"File:Rosalind Franklin.jpg",
      "creator":"MRC Laboratory of Molecular Biology",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
@@ -1298,7 +1298,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"crick-sketch",
-     "src":"images/60d1030afee2.jpg",
+     "src":"images/60d1030afee2.avif",
      "title":"File:Pencil sketch of the DNA double helix by Francis Crick Wellcome L0051225.jpg",
      "creator":"Wellcome Collection",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg",
@@ -1311,7 +1311,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"strawberry-dna",
-     "src":"images/c1b26b89792f.jpg",
+     "src":"images/c1b26b89792f.avif",
      "title":"File:DNA of a strawberry.jpg",
      "creator":"Lexonthewolf",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg",
@@ -1324,7 +1324,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"dna-base",
-     "src":"images/cfce5591d6c3.jpg",
+     "src":"images/cfce5591d6c3.avif",
      "title":"File:Template from Crick and Watson’s DNA molecular model, 1953. (9660573227).jpg",
      "creator":"Science Museum, London / Science and Society Picture Library",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg",
@@ -1337,7 +1337,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"helix-ai",
-     "src":"images/470e322e5a02.jpg",
+     "src":"images/470e322e5a02.avif",
      "title":"DNA double helix (illustration)",
      "creator":"Luca, made with AI",
      "sourceUrl":"",
@@ -1351,7 +1351,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"dna-helix",
-     "src":"images/492090f2b3d7.jpg",
+     "src":"images/492090f2b3d7.avif",
      "title":"A blue DNA double helix",
      "creator":"",
      "sourceUrl":"",
@@ -1365,7 +1365,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"dna-model-photo",
-     "src":"images/a019f0e37e7a.jpg",
+     "src":"images/a019f0e37e7a.avif",
      "title":"A DNA model in a museum case",
      "creator":"",
      "sourceUrl":"",
@@ -2819,7 +2819,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"rosalind-franklin",
-     "src":"images/4a5134abd119.jpg",
+     "src":"images/4a5134abd119.avif",
      "title":"File:Rosalind Franklin.jpg",
      "creator":"MRC Laboratory of Molecular Biology",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
@@ -2845,7 +2845,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"crick-sketch",
-     "src":"images/60d1030afee2.jpg",
+     "src":"images/60d1030afee2.avif",
      "title":"File:Pencil sketch of the DNA double helix by Francis Crick Wellcome L0051225.jpg",
      "creator":"Wellcome Collection",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg",
@@ -2858,7 +2858,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"strawberry-dna",
-     "src":"images/c1b26b89792f.jpg",
+     "src":"images/c1b26b89792f.avif",
      "title":"File:DNA of a strawberry.jpg",
      "creator":"Lexonthewolf",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg",
@@ -2871,7 +2871,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"dna-base",
-     "src":"images/cfce5591d6c3.jpg",
+     "src":"images/cfce5591d6c3.avif",
      "title":"File:Template from Crick and Watson’s DNA molecular model, 1953. (9660573227).jpg",
      "creator":"Science Museum, London / Science and Society Picture Library",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg",
@@ -2884,7 +2884,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"helix-ai",
-     "src":"images/470e322e5a02.jpg",
+     "src":"images/470e322e5a02.avif",
      "title":"DNA double helix (illustration)",
      "creator":"Luca, made with AI",
      "sourceUrl":"",
@@ -2898,7 +2898,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"dna-helix",
-     "src":"images/492090f2b3d7.jpg",
+     "src":"images/492090f2b3d7.avif",
      "title":"A blue DNA double helix",
      "creator":"",
      "sourceUrl":"",
@@ -2912,7 +2912,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"dna-model-photo",
-     "src":"images/a019f0e37e7a.jpg",
+     "src":"images/a019f0e37e7a.avif",
      "title":"A DNA model in a museum case",
      "creator":"",
      "sourceUrl":"",
@@ -4301,7 +4301,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"batteri-phages",
-     "src":"images/be344de0795a.jpg",
+     "src":"images/be344de0795a.avif",
      "title":"Phage.jpg",
      "creator":"Professor Graham Beards",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Phage.jpg",
@@ -4327,7 +4327,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"batteri-yogurt",
-     "src":"images/a255b5beaa98.jpg",
+     "src":"images/a255b5beaa98.avif",
      "title":"Yoghurt in bowl 011715.jpg",
      "creator":"Susan Slater",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg",
@@ -4340,7 +4340,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"batteri-scienziate",
-     "src":"images/971d735c0dce.jpg",
+     "src":"images/971d735c0dce.avif",
      "title":"Emmanuelle Charpentier and Jennifer Doudna.jpg",
      "creator":"Bianca Fioretti, Hallbauer & Fioretti (Charpentier); Duncan.Hull and The Royal Society (Doudna)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg",
@@ -5697,7 +5697,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"batteri-phages",
-     "src":"images/be344de0795a.jpg",
+     "src":"images/be344de0795a.avif",
      "title":"Phage.jpg",
      "creator":"Professor Graham Beards",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Phage.jpg",
@@ -5723,7 +5723,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"batteri-yogurt",
-     "src":"images/a255b5beaa98.jpg",
+     "src":"images/a255b5beaa98.avif",
      "title":"Yoghurt in bowl 011715.jpg",
      "creator":"Susan Slater",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg",
@@ -5736,7 +5736,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"batteri-scienziate",
-     "src":"images/971d735c0dce.jpg",
+     "src":"images/971d735c0dce.avif",
      "title":"Emmanuelle Charpentier and Jennifer Doudna.jpg",
      "creator":"Bianca Fioretti, Hallbauer & Fioretti (Charpentier); Duncan.Hull and The Royal Society (Doudna)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg",
@@ -6148,7 +6148,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr3-cas9",
-     "src":"images/c218e2d72a1f.jpg",
+     "src":"images/c218e2d72a1f.avif",
      "title":"Crystal Structure of Cas9 in Complex with Guide RNA and Target DNA.jpg",
      "creator":"Hiroshi Nishimasu, F. Ann Ran, Patrick D. Hsu, Silvana Konermann, Soraya I. Shehata, Naoshi Dohmae, Ryuichiro Ishitani, Feng Zhang, and Osamu Nureki",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg",
@@ -6161,7 +6161,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr3-toolbox",
-     "src":"images/f0a6697e9d72.jpg",
+     "src":"images/f0a6697e9d72.avif",
      "title":"Toolbox (49985663631).jpg",
      "creator":"Jim Griffin",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Toolbox_(49985663631).jpg",
@@ -6174,7 +6174,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr3-recipe",
-     "src":"images/9e3d7e5dbccf.jpg",
+     "src":"images/9e3d7e5dbccf.avif",
      "title":"Recipe for Aquavite.jpg",
      "creator":"A.-K. D.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Recipe_for_Aquavite.jpg",
@@ -6483,7 +6483,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr3-cas9",
-     "src":"images/c218e2d72a1f.jpg",
+     "src":"images/c218e2d72a1f.avif",
      "title":"Crystal Structure of Cas9 in Complex with Guide RNA and Target DNA.jpg",
      "creator":"Hiroshi Nishimasu, F. Ann Ran, Patrick D. Hsu, Silvana Konermann, Soraya I. Shehata, Naoshi Dohmae, Ryuichiro Ishitani, Feng Zhang, and Osamu Nureki",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg",
@@ -6496,7 +6496,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr3-toolbox",
-     "src":"images/f0a6697e9d72.jpg",
+     "src":"images/f0a6697e9d72.avif",
      "title":"Toolbox (49985663631).jpg",
      "creator":"Jim Griffin",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Toolbox_(49985663631).jpg",
@@ -6509,7 +6509,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr3-recipe",
-     "src":"images/9e3d7e5dbccf.jpg",
+     "src":"images/9e3d7e5dbccf.avif",
      "title":"Recipe for Aquavite.jpg",
      "creator":"A.-K. D.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Recipe_for_Aquavite.jpg",
@@ -6844,7 +6844,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr4-teosinte",
-     "src":"images/37b154f19ea0.jpg",
+     "src":"images/37b154f19ea0.avif",
      "title":"Teosinte and Modern Corn Comparison (3745571067).jpg",
      "creator":"Nicolle Rager Fuller, National Science Foundation",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Teosinte_and_Modern_Corn_Comparison_(3745571067).jpg",
@@ -6857,7 +6857,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr4-banana",
-     "src":"images/100dc76c324d.jpg",
+     "src":"images/100dc76c324d.avif",
      "title":"Starr-130120-1478-Musa acuminata-Cavendish Williams bunch-Hawea Pl Olinda-Maui (25086591122).jpg",
      "creator":"Forest & Kim Starr",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Starr-130120-1478-Musa_acuminata-Cavendish_Williams_bunch-Hawea_Pl_Olinda-Maui_(25086591122).jpg",
@@ -6870,7 +6870,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr4-rice",
-     "src":"images/cae7d0aa9e19.jpg",
+     "src":"images/cae7d0aa9e19.avif",
      "title":"Campo di riso presso Pavia.jpg",
      "creator":"FabioRomanoni (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Campo_di_riso_presso_Pavia.jpg",
@@ -7167,7 +7167,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr4-teosinte",
-     "src":"images/37b154f19ea0.jpg",
+     "src":"images/37b154f19ea0.avif",
      "title":"Teosinte and Modern Corn Comparison (3745571067).jpg",
      "creator":"Nicolle Rager Fuller, National Science Foundation",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Teosinte_and_Modern_Corn_Comparison_(3745571067).jpg",
@@ -7180,7 +7180,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr4-banana",
-     "src":"images/100dc76c324d.jpg",
+     "src":"images/100dc76c324d.avif",
      "title":"Starr-130120-1478-Musa acuminata-Cavendish Williams bunch-Hawea Pl Olinda-Maui (25086591122).jpg",
      "creator":"Forest & Kim Starr",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Starr-130120-1478-Musa_acuminata-Cavendish_Williams_bunch-Hawea_Pl_Olinda-Maui_(25086591122).jpg",
@@ -7193,7 +7193,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr4-rice",
-     "src":"images/cae7d0aa9e19.jpg",
+     "src":"images/cae7d0aa9e19.avif",
      "title":"Campo di riso presso Pavia.jpg",
      "creator":"FabioRomanoni (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Campo_di_riso_presso_Pavia.jpg",
@@ -7507,7 +7507,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr5-pig",
-     "src":"images/93599e3bac8e.jpg",
+     "src":"images/93599e3bac8e.avif",
      "title":"Cochon domestique (Sus scrofa domesticus) (2).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Cochon_domestique_(Sus_scrofa_domesticus)_(2).jpg",
@@ -7520,7 +7520,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr5-mosquito",
-     "src":"images/dd475deeac62.jpg",
+     "src":"images/dd475deeac62.avif",
      "title":"Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
      "creator":"CDC / James D. Gathany",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
@@ -7533,7 +7533,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr5-mammoth",
-     "src":"images/e04e937a173f.jpg",
+     "src":"images/e04e937a173f.avif",
      "title":"Mammoth model.JPG",
      "creator":"HTO",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Mammoth_model.JPG",
@@ -7546,7 +7546,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr5-wolf",
-     "src":"images/26286d15425b.jpg",
+     "src":"images/26286d15425b.avif",
      "title":"Scandinavian grey wolf Canis lupus.jpg",
      "creator":"Malene Thyssen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Scandinavian_grey_wolf_Canis_lupus.jpg",
@@ -7831,7 +7831,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr5-pig",
-     "src":"images/93599e3bac8e.jpg",
+     "src":"images/93599e3bac8e.avif",
      "title":"Cochon domestique (Sus scrofa domesticus) (2).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Cochon_domestique_(Sus_scrofa_domesticus)_(2).jpg",
@@ -7844,7 +7844,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr5-mosquito",
-     "src":"images/dd475deeac62.jpg",
+     "src":"images/dd475deeac62.avif",
      "title":"Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
      "creator":"CDC / James D. Gathany",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
@@ -7857,7 +7857,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr5-mammoth",
-     "src":"images/e04e937a173f.jpg",
+     "src":"images/e04e937a173f.avif",
      "title":"Mammoth model.JPG",
      "creator":"HTO",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Mammoth_model.JPG",
@@ -7870,7 +7870,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr5-wolf",
-     "src":"images/26286d15425b.jpg",
+     "src":"images/26286d15425b.avif",
      "title":"Scandinavian grey wolf Canis lupus.jpg",
      "creator":"Malene Thyssen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Scandinavian_grey_wolf_Canis_lupus.jpg",
@@ -8201,7 +8201,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr6-redcells",
-     "src":"images/82dc9afb5b15.jpg",
+     "src":"images/82dc9afb5b15.avif",
      "title":"Sicklecells.jpg",
      "creator":"NIDDK (US National Institutes of Health)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sicklecells.jpg",
@@ -8214,7 +8214,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr6-sickle-tool",
-     "src":"images/4075da4bb063.jpg",
+     "src":"images/4075da4bb063.avif",
      "title":"Sickle - কাস্তে - DSC00437.jpg",
      "creator":"ROCKY",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sickle_-_কাস্তে_-_DSC00437.jpg",
@@ -8526,7 +8526,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr6-redcells",
-     "src":"images/82dc9afb5b15.jpg",
+     "src":"images/82dc9afb5b15.avif",
      "title":"Sicklecells.jpg",
      "creator":"NIDDK (US National Institutes of Health)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sicklecells.jpg",
@@ -8539,7 +8539,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr6-sickle-tool",
-     "src":"images/4075da4bb063.jpg",
+     "src":"images/4075da4bb063.avif",
      "title":"Sickle - কাস্তে - DSC00437.jpg",
      "creator":"ROCKY",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sickle_-_কাস্তে_-_DSC00437.jpg",
@@ -8836,7 +8836,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr7-blast",
-     "src":"images/d3ffbbe2c7f8.jpg",
+     "src":"images/d3ffbbe2c7f8.avif",
      "title":"Blastocyst, day 5.JPG",
      "creator":"Ekem (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG",
@@ -9115,7 +9115,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr7-blast",
-     "src":"images/d3ffbbe2c7f8.jpg",
+     "src":"images/d3ffbbe2c7f8.avif",
      "title":"Blastocyst, day 5.JPG",
      "creator":"Ekem (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG",
@@ -9383,7 +9383,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr8-urna",
-     "src":"images/25d46434d334.jpg",
+     "src":"images/25d46434d334.avif",
      "title":"Urna e schede - referendum costituzionale 2016.jpg",
      "creator":"MMassimiliano (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Urna_e_schede_-_referendum_costituzionale_2016.jpg",
@@ -9396,7 +9396,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr8-blast",
-     "src":"images/d3ffbbe2c7f8.jpg",
+     "src":"images/d3ffbbe2c7f8.avif",
      "title":"Blastocyst, day 5.JPG",
      "creator":"Ekem (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG",
@@ -9649,7 +9649,7 @@ LLAPP.course("crispr",{
    "images":[
     {
      "id":"cr8-urna",
-     "src":"images/25d46434d334.jpg",
+     "src":"images/25d46434d334.avif",
      "title":"Urna e schede - referendum costituzionale 2016.jpg",
      "creator":"MMassimiliano (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Urna_e_schede_-_referendum_costituzionale_2016.jpg",
@@ -9662,7 +9662,7 @@ LLAPP.course("crispr",{
     },
     {
      "id":"cr8-blast",
-     "src":"images/d3ffbbe2c7f8.jpg",
+     "src":"images/d3ffbbe2c7f8.avif",
      "title":"Blastocyst, day 5.JPG",
      "creator":"Ekem (Wikimedia Commons)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG",

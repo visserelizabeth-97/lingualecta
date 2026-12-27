@@ -130,7 +130,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Il pomodoro arriva dall'America", en:"The tomato comes from America", img:"../../images/pizza-sanmarzano.jpg", pos:"50% 45%", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", credit:"Goldlocki · GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
+  next: { it:"Il pomodoro arriva dall'America", en:"The tomato comes from America", img:"../../images/pizza-sanmarzano.avif", pos:"50% 45%", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", credit:"Goldlocki · GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
   qEn:"For years Italians thought the tomato was poisonous. How did it end up on every pizza?" },
   disc: {
   id:"pizza/portafoglio:fact", it:"La pizza a portafoglio", en:"The folded street pizza",
@@ -209,7 +209,7 @@ pomodoro: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La Margherita", en:"A pizza for the queen?", img:"../../images/pizza-margherita.jpg", pos:"50% 50%", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", credit:"Stu Spivack · CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg",
+  next: { it:"La Margherita", en:"A pizza for the queen?", img:"../../images/pizza-margherita.avif", pos:"50% 50%", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", credit:"Stu Spivack · CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg",
     qEn:"Red, white and green: was the most famous pizza in the world really made for a queen?" },
   disc: { it:"Il pomo d'oro", en:"The golden apple", fact:"La parola «pomodoro» viene da «pomo d'oro».", factEn:"The word 'pomodoro' comes from 'pomo d'oro', golden apple." },
   words: [ { it:"il pomodoro", en:"the tomato" }, { it:"la pianta", en:"the plant" }, { it:"il veleno", en:"the poison" }, { it:"l'oro", en:"gold" } ]
@@ -300,7 +300,7 @@ margherita: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Facciamo la pizza", en:"Let's make a pizza", img:"../../images/pizza-forno.jpg", pos:"50% 60%", alt:"Un forno a legna rotondo, con il fuoco acceso e una pala", credit:"Zacatillo1 · CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg",
+  next: { it:"Facciamo la pizza", en:"Let's make a pizza", img:"../../images/pizza-forno.avif", pos:"50% 60%", alt:"Un forno a legna rotondo, con il fuoco acceso e una pala", credit:"Zacatillo1 · CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg",
     qEn:"Four ingredients, a very hot oven and ninety seconds: can you make a real Neapolitan pizza?" },
   disc: { it:"La lettera della regina", en:"The queen's letter", fact:"La lettera della regina a Esposito forse è falsa.", factEn:"The queen's letter to Esposito is probably a fake." },
   words: [ { it:"la regina", en:"the queen" }, { it:"il re", en:"the king" }, { it:"la bandiera", en:"the flag" }, { it:"il basilico", en:"basil" } ]
@@ -312,7 +312,7 @@ forno: {
     endFox:{ it:"Che profumo! Nello scrigno c'è una ricetta…", en:"What a smell! There's a recipe in the chest…" },
     app:{ id:"pizza/pizza:recipe", kind:"recipe", recipe:"pizza-napoletana", lessonId:"pizza/forno", title:"Pizza napoletana",
       fact:"Neapolitan pizza dough has just four ingredients: flour, water, salt and yeast. In a wood-fired oven it bakes in 60 to 90 seconds.", topic:"Cultura", place:"Napoli", era:"Oggi", href:"/courses/pizza",
-      image:{ src:"images/pizza-margherita.jpg", alt:"A Margherita pizza with tomato, mozzarella and basil leaves", title:"Pizza Margherita", creator:"Stu Spivack", license:"CC BY-SA 2.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" } } },
+      image:{ src:"images/pizza-margherita.avif", alt:"A Margherita pizza with tomato, mozzarella and basil leaves", title:"Pizza Margherita", creator:"Stu Spivack", license:"CC BY-SA 2.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" } } },
   warm: [
     { it:"la farina", en:"flour", c:["#d3a656","#a77a2c","#86601f"] },
     { it:"l'impasto", en:"the dough", c:["#e0a93a","#b47d1d","#8f6214"] },
@@ -451,13 +451,13 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  venditore:{ src:"../../images/pizza-venditore-1858.jpg", alt:"Una stampa antica a colori: un venditore di pizze con il cappello e una sciarpa, dietro un tavolo con le pizze, un coltello e una lanterna", pos:"50% 8%", cap:"Il pizzaiuolo, da «Usi e costumi di Napoli», 1858.", credit:"Francesco De Bourcard · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:BOURCARD(1858)_p2.172_-_IL_PIZZAIUOLO.jpg" },
-  sanmarzano:{ src:"../../images/pizza-sanmarzano.jpg", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 30%", cap:"Pomodori San Marzano sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
-  margherita:{ src:"../../images/pizza-margherita.jpg", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza Margherita.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" },
-  regina:{ src:"../../images/pizza-regina.jpg", alt:"Una vecchia foto in bianco e nero: la regina Margherita con una corona di perle e tante collane", pos:"50% 20%", cap:"La regina Margherita di Savoia, nell'Ottocento.", credit:"H. Le Lieure · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Queen_Margharitha_di_Savoia.jpg" },
-  pizzaiolo:{ src:"../../images/pizza-pizzaiolo.jpg", alt:"Un pizzaiolo con il cappello bianco mette la pizza nel forno a legna con una lunga pala", pos:"50% 40%", cap:"Un pizzaiolo al forno a legna.", credit:"Dimitri Neyt · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg" },
-  damichele:{ src:"../../images/pizza-da-michele.jpg", alt:"Una pizza napoletana vista dall'alto: pomodoro, mozzarella, una foglia di basilico e il bordo alto con macchie scure", pos:"50% 50%", cap:"Una pizza dell'Antica Pizzeria da Michele, a Napoli.", credit:"Leandro Neumann Ciuffo", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg" },
-  forno:{ src:"../../images/pizza-forno.jpg", alt:"Un forno a legna rotondo con piccole piastrelle rosse, il fuoco acceso dentro e una pala di metallo", pos:"50% 45%", cap:"Un forno a legna per la pizza.", credit:"Zacatillo1", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" }
+  venditore:{ src:"../../images/pizza-venditore-1858.avif", alt:"Una stampa antica a colori: un venditore di pizze con il cappello e una sciarpa, dietro un tavolo con le pizze, un coltello e una lanterna", pos:"50% 8%", cap:"Il pizzaiuolo, da «Usi e costumi di Napoli», 1858.", credit:"Francesco De Bourcard · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:BOURCARD(1858)_p2.172_-_IL_PIZZAIUOLO.jpg" },
+  sanmarzano:{ src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 30%", cap:"Pomodori San Marzano sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
+  margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza Margherita.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" },
+  regina:{ src:"../../images/pizza-regina.avif", alt:"Una vecchia foto in bianco e nero: la regina Margherita con una corona di perle e tante collane", pos:"50% 20%", cap:"La regina Margherita di Savoia, nell'Ottocento.", credit:"H. Le Lieure · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Queen_Margharitha_di_Savoia.jpg" },
+  pizzaiolo:{ src:"../../images/pizza-pizzaiolo.avif", alt:"Un pizzaiolo con il cappello bianco mette la pizza nel forno a legna con una lunga pala", pos:"50% 40%", cap:"Un pizzaiolo al forno a legna.", credit:"Dimitri Neyt · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg" },
+  damichele:{ src:"../../images/pizza-da-michele.avif", alt:"Una pizza napoletana vista dall'alto: pomodoro, mozzarella, una foglia di basilico e il bordo alto con macchie scure", pos:"50% 50%", cap:"Una pizza dell'Antica Pizzeria da Michele, a Napoli.", credit:"Leandro Neumann Ciuffo", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg" },
+  forno:{ src:"../../images/pizza-forno.avif", alt:"Un forno a legna rotondo con piccole piastrelle rosse, il fuoco acceso dentro e una pala di metallo", pos:"50% 45%", cap:"Un forno a legna per la pizza.", credit:"Zacatillo1", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" }
 };
 
 /* ============================================================
@@ -569,9 +569,9 @@ const LOOK_ART = {"d": "<linearGradient id=\"pzS\" x1=\"0\" y1=\"0\" x2=\"0\" y2
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.jpg" },
-  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.jpg" },
-  { href:"../../?go=courses/pompei", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.jpg" }
+  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" },
+  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
+  { href:"../../?go=courses/pompei", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" }
 ];
 
 /* ============================================================

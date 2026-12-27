@@ -1021,7 +1021,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -1049,7 +1049,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -1063,7 +1063,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -1077,7 +1077,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -1091,7 +1091,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -1105,7 +1105,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -1244,7 +1244,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -1258,7 +1258,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -2495,7 +2495,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -2523,7 +2523,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -2537,7 +2537,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -2551,7 +2551,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -2565,7 +2565,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -2579,7 +2579,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -2718,7 +2718,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -2732,7 +2732,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -4048,7 +4048,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -4076,7 +4076,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -4090,7 +4090,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -4104,7 +4104,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -4118,7 +4118,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -4132,7 +4132,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -4271,7 +4271,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -4285,7 +4285,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -5631,7 +5631,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -5659,7 +5659,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -5673,7 +5673,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -5687,7 +5687,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -5701,7 +5701,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -5715,7 +5715,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -5854,7 +5854,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -5868,7 +5868,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -7064,7 +7064,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -7092,7 +7092,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -7106,7 +7106,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -7120,7 +7120,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -7134,7 +7134,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -7148,7 +7148,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -7287,7 +7287,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -7301,7 +7301,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -8527,7 +8527,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -8555,7 +8555,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -8569,7 +8569,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -8583,7 +8583,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -8597,7 +8597,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -8611,7 +8611,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -8750,7 +8750,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -8764,7 +8764,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -10046,7 +10046,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -10074,7 +10074,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -10088,7 +10088,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -10102,7 +10102,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -10116,7 +10116,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -10130,7 +10130,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -10269,7 +10269,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -10283,7 +10283,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -11586,7 +11586,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -11614,7 +11614,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -11628,7 +11628,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -11642,7 +11642,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -11656,7 +11656,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -11670,7 +11670,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -11809,7 +11809,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -11823,7 +11823,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -12928,7 +12928,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -12956,7 +12956,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -12970,7 +12970,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -12984,7 +12984,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -12998,7 +12998,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -13012,7 +13012,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -13151,7 +13151,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -13165,7 +13165,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",
@@ -14348,7 +14348,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"wawel",
-     "src":"images/0b91e253b245.jpg",
+     "src":"images/0b91e253b245.avif",
      "title":"The Wawel dragon statue, Kraków",
      "creator":"",
      "sourceUrl":"",
@@ -14376,7 +14376,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-temple",
-     "src":"images/08645e6725f6.jpg",
+     "src":"images/08645e6725f6.avif",
      "title":"Feathered serpent, Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -14390,7 +14390,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"serpent-head",
-     "src":"images/26eec9c7dc76.jpg",
+     "src":"images/26eec9c7dc76.avif",
      "title":"Feathered-serpent head from Teotihuacan",
      "creator":"",
      "sourceUrl":"",
@@ -14404,7 +14404,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"dragon-ai",
-     "src":"images/91d11f87dbd9.jpg",
+     "src":"images/91d11f87dbd9.avif",
      "title":"A dragon imagined (AI image)",
      "creator":"",
      "sourceUrl":"",
@@ -14418,7 +14418,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"beowulf",
-     "src":"images/9fe9ef6b93a7.jpg",
+     "src":"images/9fe9ef6b93a7.avif",
      "title":"The first page of Beowulf",
      "creator":"",
      "sourceUrl":"",
@@ -14432,7 +14432,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"san-giorgio",
-     "src":"images/868ae8c9e424.jpg",
+     "src":"images/868ae8c9e424.avif",
      "title":"Saint George and the Dragon, Paolo Uccello",
      "creator":"",
      "sourceUrl":"",
@@ -14571,7 +14571,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"smaug-demaret",
-     "src":"images/3cda834bbcee.jpg",
+     "src":"images/3cda834bbcee.avif",
      "title":"Smaug par David Demaret",
      "creator":"David Demaret",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smaug_par_David_Demaret.jpg",
@@ -14585,7 +14585,7 @@ LLAPP.course("draghi",{
     },
     {
      "id":"naga-java",
-     "src":"images/e803fc315801.jpg",
+     "src":"images/e803fc315801.avif",
      "title":"Yogyakarta Indonesia Kraton-the-Sultans-Palace-03",
      "creator":"Photo by CEphoto, Uwe Aranas",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Kraton-the-Sultans-Palace-03.jpg",

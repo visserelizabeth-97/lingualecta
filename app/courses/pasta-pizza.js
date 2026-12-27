@@ -828,7 +828,7 @@ LLAPP.course("pasta-pizza",{
    "images":[
     {
      "id":"italy-map",
-     "src":"images/6f62a348ff29.jpg",
+     "src":"images/6f62a348ff29.avif",
      "title":"File:Italy relief location map.jpg",
      "creator":"Eric Gaba (Sting) and NordNordWest",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Italy_relief_location_map.jpg",
@@ -841,7 +841,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"marco-polo",
-     "src":"images/c1765d44412f.jpg",
+     "src":"images/c1765d44412f.avif",
      "title":"File:Marco Polo Mosaic from Palazzo Tursi.jpg",
      "creator":"Salviati",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg",
@@ -854,7 +854,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"pasta-factory",
-     "src":"images/c473c6dd433e.jpg",
+     "src":"images/c473c6dd433e.avif",
      "title":"File:Sommer, Giorgio (1834-1914) - n. 6204 - Napoli - Fabbrica di maccheroni.jpg",
      "creator":"Giorgio Sommer",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._6204_-_Napoli_-_Fabbrica_di_maccheroni.jpg",
@@ -867,7 +867,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"boys-spaghetti",
-     "src":"images/35d2587b99c4.jpg",
+     "src":"images/35d2587b99c4.avif",
      "title":"File:Napoli - Mangiamaccheroni (Boys eating spaghetti).jpg",
      "creator":"Anonymous",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Napoli_-_Mangiamaccheroni_(Boys_eating_spaghetti).jpg",
@@ -880,7 +880,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"pasta-shapes",
-     "src":"images/3a26ff78fef7.jpg",
+     "src":"images/3a26ff78fef7.avif",
      "title":"File:Formati di paste 01.JPG",
      "creator":"Viaggiatore",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Formati_di_paste_01.JPG",
@@ -893,7 +893,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"paccheri",
-     "src":"images/283e55e5dfe4.jpg",
+     "src":"images/283e55e5dfe4.avif",
      "title":"File:Paccheri di Gragnano.jpg",
      "creator":"Franz Conde",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Paccheri_di_Gragnano.jpg",
@@ -906,7 +906,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"orecchiette",
-     "src":"images/25ef5818d158.jpg",
+     "src":"images/25ef5818d158.avif",
      "title":"File:Orecchiette pugliesi.JPG",
      "creator":"Original uploader was Signorealex at it.wikipedia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Orecchiette_pugliesi.JPG",
@@ -919,7 +919,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"fusilli",
-     "src":"images/78b057793c90.jpg",
+     "src":"images/78b057793c90.avif",
      "title":"File:Fusilli pasta.jpg",
      "creator":"Luigi Chiesa",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Fusilli_pasta.jpg",
@@ -932,7 +932,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"spaghetti",
-     "src":"images/1be14b3af268.jpg",
+     "src":"images/1be14b3af268.avif",
      "title":"File:Faella Spaghetti.jpg",
      "creator":"Italy's Best Foods : Pasta Faella",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg",
@@ -945,7 +945,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"vongole",
-     "src":"images/9690873a7fc9.jpg",
+     "src":"images/9690873a7fc9.avif",
      "title":"File:Spaghetti alle vongole.jpg",
      "creator":"Flickr user: [2], retouched by AM",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg",
@@ -1883,7 +1883,7 @@ LLAPP.course("pasta-pizza",{
    "images":[
     {
      "id":"italy-map",
-     "src":"images/6f62a348ff29.jpg",
+     "src":"images/6f62a348ff29.avif",
      "title":"File:Italy relief location map.jpg",
      "creator":"Eric Gaba (Sting) and NordNordWest",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Italy_relief_location_map.jpg",
@@ -1896,7 +1896,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"marco-polo",
-     "src":"images/c1765d44412f.jpg",
+     "src":"images/c1765d44412f.avif",
      "title":"File:Marco Polo Mosaic from Palazzo Tursi.jpg",
      "creator":"Salviati",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg",
@@ -1909,7 +1909,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"pasta-factory",
-     "src":"images/c473c6dd433e.jpg",
+     "src":"images/c473c6dd433e.avif",
      "title":"File:Sommer, Giorgio (1834-1914) - n. 6204 - Napoli - Fabbrica di maccheroni.jpg",
      "creator":"Giorgio Sommer",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._6204_-_Napoli_-_Fabbrica_di_maccheroni.jpg",
@@ -1922,7 +1922,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"boys-spaghetti",
-     "src":"images/35d2587b99c4.jpg",
+     "src":"images/35d2587b99c4.avif",
      "title":"File:Napoli - Mangiamaccheroni (Boys eating spaghetti).jpg",
      "creator":"Anonymous",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Napoli_-_Mangiamaccheroni_(Boys_eating_spaghetti).jpg",
@@ -1935,7 +1935,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"pasta-shapes",
-     "src":"images/3a26ff78fef7.jpg",
+     "src":"images/3a26ff78fef7.avif",
      "title":"File:Formati di paste 01.JPG",
      "creator":"Viaggiatore",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Formati_di_paste_01.JPG",
@@ -1948,7 +1948,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"paccheri",
-     "src":"images/283e55e5dfe4.jpg",
+     "src":"images/283e55e5dfe4.avif",
      "title":"File:Paccheri di Gragnano.jpg",
      "creator":"Franz Conde",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Paccheri_di_Gragnano.jpg",
@@ -1961,7 +1961,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"orecchiette",
-     "src":"images/25ef5818d158.jpg",
+     "src":"images/25ef5818d158.avif",
      "title":"File:Orecchiette pugliesi.JPG",
      "creator":"Original uploader was Signorealex at it.wikipedia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Orecchiette_pugliesi.JPG",
@@ -1974,7 +1974,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"fusilli",
-     "src":"images/78b057793c90.jpg",
+     "src":"images/78b057793c90.avif",
      "title":"File:Fusilli pasta.jpg",
      "creator":"Luigi Chiesa",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Fusilli_pasta.jpg",
@@ -1987,7 +1987,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"spaghetti",
-     "src":"images/1be14b3af268.jpg",
+     "src":"images/1be14b3af268.avif",
      "title":"File:Faella Spaghetti.jpg",
      "creator":"Italy's Best Foods : Pasta Faella",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg",
@@ -2000,7 +2000,7 @@ LLAPP.course("pasta-pizza",{
     },
     {
      "id":"vongole",
-     "src":"images/9690873a7fc9.jpg",
+     "src":"images/9690873a7fc9.avif",
      "title":"File:Spaghetti alle vongole.jpg",
      "creator":"Flickr user: [2], retouched by AM",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg",

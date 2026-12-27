@@ -1005,7 +1005,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -1018,7 +1018,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -1031,7 +1031,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -1044,7 +1044,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -1057,7 +1057,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -1083,7 +1083,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -1096,7 +1096,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -1109,7 +1109,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -1122,7 +1122,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -1135,7 +1135,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -1148,7 +1148,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -1161,7 +1161,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -1174,7 +1174,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -1187,7 +1187,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -1201,7 +1201,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -1214,7 +1214,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -1227,7 +1227,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -1240,7 +1240,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -1253,7 +1253,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -1279,7 +1279,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -1390,7 +1390,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -2557,7 +2557,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -2570,7 +2570,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -2583,7 +2583,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -2596,7 +2596,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -2609,7 +2609,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -2635,7 +2635,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -2648,7 +2648,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -2661,7 +2661,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -2674,7 +2674,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -2687,7 +2687,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -2700,7 +2700,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -2713,7 +2713,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -2726,7 +2726,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -2739,7 +2739,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -2753,7 +2753,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -2766,7 +2766,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -2779,7 +2779,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -2792,7 +2792,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -2805,7 +2805,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -2831,7 +2831,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -2942,7 +2942,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -3937,7 +3937,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -3950,7 +3950,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -3963,7 +3963,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -3976,7 +3976,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -3989,7 +3989,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -4015,7 +4015,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -4028,7 +4028,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -4041,7 +4041,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -4054,7 +4054,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -4067,7 +4067,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -4080,7 +4080,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -4093,7 +4093,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -4106,7 +4106,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -4119,7 +4119,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -4133,7 +4133,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -4146,7 +4146,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -4159,7 +4159,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -4172,7 +4172,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -4185,7 +4185,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -4211,7 +4211,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -4322,7 +4322,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -5394,7 +5394,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -5407,7 +5407,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -5420,7 +5420,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -5433,7 +5433,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -5446,7 +5446,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -5472,7 +5472,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -5485,7 +5485,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -5498,7 +5498,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -5511,7 +5511,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -5524,7 +5524,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -5537,7 +5537,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -5550,7 +5550,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -5563,7 +5563,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -5576,7 +5576,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -5590,7 +5590,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -5603,7 +5603,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -5616,7 +5616,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -5629,7 +5629,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -5642,7 +5642,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -5668,7 +5668,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -5779,7 +5779,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -6815,7 +6815,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -6828,7 +6828,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -6841,7 +6841,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -6854,7 +6854,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -6867,7 +6867,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -6893,7 +6893,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -6906,7 +6906,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -6919,7 +6919,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -6932,7 +6932,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -6945,7 +6945,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -6958,7 +6958,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -6971,7 +6971,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -6984,7 +6984,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -6997,7 +6997,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -7011,7 +7011,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -7024,7 +7024,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -7037,7 +7037,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -7050,7 +7050,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -7063,7 +7063,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -7089,7 +7089,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -7200,7 +7200,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -8273,7 +8273,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -8286,7 +8286,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -8299,7 +8299,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -8312,7 +8312,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -8325,7 +8325,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -8351,7 +8351,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -8364,7 +8364,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -8377,7 +8377,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -8390,7 +8390,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -8403,7 +8403,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -8416,7 +8416,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -8429,7 +8429,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -8442,7 +8442,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -8455,7 +8455,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -8469,7 +8469,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -8482,7 +8482,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -8495,7 +8495,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -8508,7 +8508,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -8521,7 +8521,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -8547,7 +8547,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -8658,7 +8658,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -9725,7 +9725,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -9738,7 +9738,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -9751,7 +9751,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -9764,7 +9764,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -9777,7 +9777,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -9803,7 +9803,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -9816,7 +9816,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -9829,7 +9829,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -9842,7 +9842,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -9855,7 +9855,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -9868,7 +9868,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -9881,7 +9881,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -9894,7 +9894,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -9907,7 +9907,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -9921,7 +9921,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -9934,7 +9934,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -9947,7 +9947,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -9960,7 +9960,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -9973,7 +9973,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -9999,7 +9999,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -10110,7 +10110,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -11228,7 +11228,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -11241,7 +11241,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -11254,7 +11254,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -11267,7 +11267,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -11280,7 +11280,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -11306,7 +11306,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -11319,7 +11319,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -11332,7 +11332,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -11345,7 +11345,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -11358,7 +11358,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -11371,7 +11371,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -11384,7 +11384,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -11397,7 +11397,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -11410,7 +11410,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -11424,7 +11424,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -11437,7 +11437,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -11450,7 +11450,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -11463,7 +11463,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -11476,7 +11476,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -11502,7 +11502,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -11613,7 +11613,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -12617,7 +12617,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -12630,7 +12630,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -12643,7 +12643,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -12656,7 +12656,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -12669,7 +12669,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -12695,7 +12695,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -12708,7 +12708,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -12721,7 +12721,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -12734,7 +12734,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -12747,7 +12747,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -12760,7 +12760,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -12773,7 +12773,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -12786,7 +12786,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -12799,7 +12799,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -12813,7 +12813,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -12826,7 +12826,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -12839,7 +12839,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -12852,7 +12852,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -12865,7 +12865,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -12891,7 +12891,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -13002,7 +13002,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",
@@ -14062,7 +14062,7 @@ LLAPP.course("lego",{
    "images":[
     {
      "id":"ole-kirk",
-     "src":"images/1d94c7bdba33.jpg",
+     "src":"images/1d94c7bdba33.avif",
      "title":"Ole Kirk Christiansen, 1957.jpg",
      "creator":"LEGO History: Kristiansen or Christiansen at the Wayback Machine (archived 7 September 2015)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ole_Kirk_Christiansen,_1957.jpg",
@@ -14075,7 +14075,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-1940s",
-     "src":"images/d657e21729ec.jpg",
+     "src":"images/d657e21729ec.avif",
      "title":"History Collection of Lego House 04.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_04.jpg",
@@ -14088,7 +14088,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-trains",
-     "src":"images/ebb2880de4b5.jpg",
+     "src":"images/ebb2880de4b5.avif",
      "title":"History Collection of Lego House 03.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_03.jpg",
@@ -14101,7 +14101,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"wooden-bus",
-     "src":"images/06a51a349881.jpg",
+     "src":"images/06a51a349881.avif",
      "title":"History Collection of Lego House 07.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_07.jpg",
@@ -14114,7 +14114,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-1958",
-     "src":"images/3ada5a2ea07c.jpg",
+     "src":"images/3ada5a2ea07c.avif",
      "title":"Danmarks Tekniske Museum - Lego bricks.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Museum_-_Lego_bricks.jpg",
@@ -14140,7 +14140,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"brick-2x4",
-     "src":"images/aa22feede6a9.jpg",
+     "src":"images/aa22feede6a9.avif",
      "title":"Lego 2x4 brick.jpg",
      "creator":"Ziongarage",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_2x4_brick.jpg",
@@ -14153,7 +14153,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"color-bricks",
-     "src":"images/37acdfd2875d.jpg",
+     "src":"images/37acdfd2875d.avif",
      "title":"Lego Color Bricks.jpg",
      "creator":"Alan Chia",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
@@ -14166,7 +14166,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"minifig-parts",
-     "src":"images/225ba060b08d.jpg",
+     "src":"images/225ba060b08d.avif",
      "title":"Lego minifigure legs.jpg",
      "creator":"Achim Raschka",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg",
@@ -14179,7 +14179,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"classic-space",
-     "src":"images/5d5db95fd9e1.jpg",
+     "src":"images/5d5db95fd9e1.avif",
      "title":"Lego Classic Space diorama 06.jpg",
      "creator":"Joris",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Classic_Space_diorama_06.jpg",
@@ -14192,7 +14192,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"giant-minifig",
-     "src":"images/d581ef8c00bf.jpg",
+     "src":"images/d581ef8c00bf.avif",
      "title":"Legoland Billund - Minifigure Speedway 04.jpg",
      "creator":"Kigsz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg",
@@ -14205,7 +14205,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-hq",
-     "src":"images/75fab7239efc.jpg",
+     "src":"images/75fab7239efc.avif",
      "title":"Lego corporate headquarters 2024-08-02.jpg",
      "creator":"Quinntropy",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg",
@@ -14218,7 +14218,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"lego-house",
-     "src":"images/3791cbf6e429.jpg",
+     "src":"images/3791cbf6e429.avif",
      "title":"Lego House Billund.jpg",
      "creator":"MPhernambucq",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_House_Billund.jpg",
@@ -14231,7 +14231,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"snowspeeder",
-     "src":"images/4b8b87f9e8c5.jpg",
+     "src":"images/4b8b87f9e8c5.avif",
      "title":"LEGO Star Wars 7130 Snowspeeder (41080116380).jpg",
      "creator":"Jinko Cruz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LEGO_Star_Wars_7130_Snowspeeder_(41080116380).jpg",
@@ -14244,7 +14244,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"falcon",
-     "src":"images/3b7adee29349.jpg",
+     "src":"images/3b7adee29349.avif",
      "title":"75192 Millennium Falcon",
      "creator":"Brickset",
      "sourceUrl":"https://www.flickr.com/photos/brickset/37047098536",
@@ -14258,7 +14258,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"movie-bus",
-     "src":"images/34b01b834ef5.jpg",
+     "src":"images/34b01b834ef5.avif",
      "title":"London Bus with Lego Movie advert.JPG",
      "creator":"TheIntrepidTraveller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:London_Bus_with_Lego_Movie_advert.JPG",
@@ -14271,7 +14271,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"ideas-treehouse",
-     "src":"images/5f87ea658adc.jpg",
+     "src":"images/5f87ea658adc.avif",
      "title":"Lego ideas 21318-treehouse building 01.jpg",
      "creator":"SpiritedMichelle",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_ideas_21318-treehouse_building_01.jpg",
@@ -14284,7 +14284,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"tower-munich",
-     "src":"images/fd973fb8192c.jpg",
+     "src":"images/fd973fb8192c.avif",
      "title":"Höchster Legoturm der Welt in München 2009.JPG",
      "creator":"User:Mattes",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:H%C3%B6chster_Legoturm_der_Welt_in_M%C3%BCnchen_2009.JPG",
@@ -14297,7 +14297,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"miniland",
-     "src":"images/9f187ab1e6e9.jpg",
+     "src":"images/9f187ab1e6e9.avif",
      "title":"Miniland - Venise (Legoland).jpg",
      "creator":"Gzen92",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Miniland_-_Venise_(Legoland).jpg",
@@ -14310,7 +14310,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"legoland-1977",
-     "src":"images/4dc471ac0396.jpg",
+     "src":"images/4dc471ac0396.avif",
      "title":"Legoland Billund, 1977 (09).jpg",
      "creator":"Bahnfrend",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund,_1977_(09).jpg",
@@ -14336,7 +14336,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"duplo-proto",
-     "src":"images/1b29ff17f34d.jpg",
+     "src":"images/1b29ff17f34d.avif",
      "title":"History Collection of Lego House 10.jpg",
      "creator":"Leif Jørgensen",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:History_Collection_of_Lego_House_10.jpg",
@@ -14447,7 +14447,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"shark-minifig",
-     "src":"images/b48c999e3d21.jpg",
+     "src":"images/b48c999e3d21.avif",
      "title":"Lego Shark 4.jpg",
      "creator":"Sahaib3005",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Shark_4.jpg",

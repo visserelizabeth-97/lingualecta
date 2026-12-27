@@ -6,7 +6,7 @@ const IMG = "../../images/";
 const CRS = {
   dna:{ key:"lingualecta:dna:course", href:"../dna/", title:"How DNA Works", tag:"A castle lab, four letters and one famous photo", img:"066d314705ca.jpg", pos:"center 25%",
         lessons:[["castello","DNA in a castle"],["lettere","Four letters"],["elica","The spiral staircase"],["ricetta","The recipe book"],["errore","A misprint"]] },
-  crispr:{ key:"lingualecta:crispr:course", href:"../crispr/", title:"CRISPR", tag:"From bacteria in yogurt to the first CRISPR medicines", img:"971d735c0dce.jpg", pos:"center 30%",
+  crispr:{ key:"lingualecta:crispr:course", href:"../crispr/", title:"CRISPR", tag:"From bacteria in yogurt to the first CRISPR medicines", img:"971d735c0dce.avif", pos:"center 30%",
         lessons:[["yogurt","A war in the yogurt"],["saline","The salt pans of Alicante"],["memoria","The bacteria's memory"],["forbici","Scissors with GPS"],["taglio","Cut, stitch, correct"],["victoria","Victoria's cure"],["kj","Little KJ"],["piatto","CRISPR on your plate"]] }
 };
 const RECAP = {

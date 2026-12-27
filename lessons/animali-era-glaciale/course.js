@@ -59,7 +59,7 @@ const LESSONS = {
     pairs:[ { w:"era", m:"was", ex:"Il mammut era grande.", exEn:"The mammoth was big.", hl:["era"] }, { w:"aveva", m:"had", ex:"Il mammut aveva il pelo lungo.", exEn:"The mammoth had long fur.", hl:["aveva"] } ] },
   app:{ id:"animali-glaciali/mammut-lanoso:fact", kind:"fact", lessonId:"animali-glaciali/mammut-lanoso", title:"La zanna di mammut",
       fact:"A mammoth tusk could be up to four metres long.", topic:"Natura", place:"Siberia", era:"Era glaciale", href:"/courses/animali-glaciali",
-      image:{ src:"images/ig-mammut-909a3b.jpg", alt:"A life-size model of a woolly mammoth with long brown hair and curved tusks", title:"Woolly mammoth model Royal BC Museum in Victoria.jpg",
+      image:{ src:"images/ig-mammut-909a3b.avif", alt:"A life-size model of a woolly mammoth with long brown hair and curved tusks", title:"Woolly mammoth model Royal BC Museum in Victoria.jpg",
         creator:"Thomas Quine", license:"CC BY 2.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" } } },
   warm: [
   { it:"il mammut", en:"the mammoth", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -141,7 +141,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.jpg", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
+  next: { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.avif", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
   qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" },
   disc: {
   id:"animali-glaciali/mammut-lanoso:fact", it:"La zanna di mammut", en:"The mammoth tusk",
@@ -162,7 +162,7 @@ smilodonte: {
       pairs:[ { w:"il", m:"one · masculine", ex:"il gatto", exEn:"the cat" }, { w:"la", m:"one · feminine", ex:"la bocca", exEn:"the mouth" }, { w:"le", m:"many · feminine", ex:"le zampe", exEn:"the paws" } ] },
     app:{ id:"animali-glaciali/sciabola:beast", collectible:"bestiary", beast:"smilodonte", lessonId:"animali-glaciali/sciabola", title:"Lo smilodonte",
       fact:"The sabre-toothed cat was not a tiger: it was a big cat with teeth about 18 cm long.", topic:"Natura", place:"Los Angeles", era:"Era glaciale", href:"/courses/animali-glaciali",
-      image:{ src:"images/ig-smilo-model-nhm.jpg", alt:"A model of a sabre-toothed cat roaring", title:"Saber-toothed cat model, Natural History Museum, London", creator:"John Cummings", license:"CC BY-SA 3.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" } } },
+      image:{ src:"images/ig-smilo-model-nhm.avif", alt:"A model of a sabre-toothed cat roaring", title:"Saber-toothed cat model, Natural History Museum, London", creator:"John Cummings", license:"CC BY-SA 3.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" } } },
   warm: [
     { it:"i denti", en:"the teeth", c:["#c98a4b","#9c5d2a","#7a461f"] },
     { it:"la bocca", en:"the mouth", c:["#c4612f","#9a4423","#7b361c"] },
@@ -238,7 +238,7 @@ smilodonte: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il bradipo gigante", en:"The giant ground sloth", img:"../../images/ig-megatherium-model.jpg", pos:"50% 30%", alt:"Un modello di bradipo gigante, in piedi sulle zampe di dietro", credit:"Hunsvotti · CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg",
+  next: { it:"Il bradipo gigante", en:"The giant ground sloth", img:"../../images/ig-megatherium-model.avif", pos:"50% 30%", alt:"Un modello di bradipo gigante, in piedi sulle zampe di dietro", credit:"Hunsvotti · CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg",
     qEn:"It had huge claws… but it only ate leaves. So what were the claws for?" },
   disc: { it:"Lo smilodonte", en:"The sabre-toothed cat", fact:"Non era una tigre: era un grande gatto con denti lunghi 18 centimetri.", factEn:"It wasn't a tiger: it was a big cat with teeth 18 centimetres long." },
   words: [ { it:"i denti", en:"the teeth" }, { it:"la bocca", en:"the mouth" }, { it:"il lago", en:"the lake" }, { it:"il coltello", en:"the knife" }, { it:"il · la · le", en:"the" } ]
@@ -251,7 +251,7 @@ bradipo: {
       pairs:[ { w:"c'era", m:"there was", ex:"C'era un albero.", exEn:"There was a tree." }, { w:"c'erano", m:"there were", ex:"C'erano tante foglie.", exEn:"There were lots of leaves." } ] },
     app:{ id:"animali-glaciali/bradipo-gigante:claw", lessonId:"animali-glaciali/bradipo-gigante", icon:"artiglio", title:"L'artiglio del bradipo",
       fact:"Megalonyx means “great claw”: Thomas Jefferson first thought its claw belonged to a giant lion.", topic:"Natura", place:"America", era:"Era glaciale", href:"/courses/animali-glaciali",
-      image:{ src:"images/ig-megalonyx-skeleton.jpg", alt:"The skeleton of a giant ground sloth, Megalonyx, standing up", title:"Megalonyx jeffersonii - Natural History Museum of Utah", creator:"Daderot", license:"CC0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" } } },
+      image:{ src:"images/ig-megalonyx-skeleton.avif", alt:"The skeleton of a giant ground sloth, Megalonyx, standing up", title:"Megalonyx jeffersonii - Natural History Museum of Utah", creator:"Daderot", license:"CC0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" } } },
   warm: [
     { it:"il bradipo", en:"the sloth", c:["#8a6240","#5e4026","#4a321c"] },
     { it:"l'albero", en:"the tree", c:["#5f8a45","#3f6a2e","#2f5222"] },
@@ -328,7 +328,7 @@ bradipo: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il metalupo", en:"The dire wolf", img:"../../images/ig-direwolf-restoration.jpg", pos:"50% 45%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman · public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
+  next: { it:"Il metalupo", en:"The dire wolf", img:"../../images/ig-direwolf-restoration.avif", pos:"50% 45%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman · public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
     qEn:"A wolf bigger than any wolf today… but was it really a wolf?" },
   disc: { it:"L'artiglio del bradipo", en:"The giant sloth's claw", fact:"Megalonyx vuol dire «grande artiglio».", factEn:"Megalonyx means “great claw”." },
   words: [ { it:"il bradipo", en:"the sloth" }, { it:"l'albero", en:"the tree" }, { it:"le foglie", en:"the leaves" }, { it:"gli artigli", en:"the claws" }, { it:"c'era · c'erano", en:"there was · there were" } ]
@@ -341,7 +341,7 @@ metalupo: {
       pairs:[ { w:"più grande", m:"bigger", ex:"L'elefante è più grande del cane.", exEn:"The elephant is bigger than the dog." }, { w:"più forte", m:"stronger", ex:"Il leone è più forte del gatto.", exEn:"The lion is stronger than the cat." } ] },
     app:{ id:"animali-glaciali/metalupo:beast", collectible:"bestiary", beast:"metalupo", lessonId:"animali-glaciali/metalupo", title:"Il metalupo",
       fact:"More than 3,600 dire wolves were found in the La Brea Tar Pits. Their DNA shows they were not true wolves.", topic:"Natura", place:"Los Angeles", era:"Era glaciale", href:"/courses/animali-glaciali",
-      image:{ src:"images/ig-direwolf-restoration.jpg", alt:"A drawing of a dire wolf walking", title:"Aenocyon dirus restoration & skeleton", creator:"Erwin S. Christman", license:"Public domain", sourceUrl:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" } } },
+      image:{ src:"images/ig-direwolf-restoration.avif", alt:"A drawing of a dire wolf walking", title:"Aenocyon dirus restoration & skeleton", creator:"Erwin S. Christman", license:"Public domain", sourceUrl:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" } } },
   warm: [
     { it:"il lupo", en:"the wolf", c:["#7d6b5c","#4a3f38","#3a312b"] },
     { it:"il branco", en:"the pack", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -519,24 +519,24 @@ const CTX = new Set([
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  mammut:{ src:"../../images/ig-mammut-909a3b.jpg", alt:"Un modello a grandezza naturale di un mammut lanoso, con il pelo lungo e le zanne curve", cap:"Un modello di mammut lanoso.", credit:"Thomas Quine", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
-  lyuba:{ src:"../../images/ig-lyuba-7d1a2c.jpg", alt:"Una copia a grandezza naturale di Lyuba, il cucciolo di mammut, sdraiata su un fianco", cap:"Una copia di Lyuba: 85 cm, la grandezza di un cane grande.", credit:"Thomas Quine", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Baby_Mammoth_Lyuba.jpg" },
-  zanne:{ src:"../../images/ig-zanne-ab810f.jpg", alt:"Due grandi zanne di mammut, lunghe e curve, in un museo", credit:"Лапоть", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Mammoth_tusks_-_Rybinsk_museum-reserve.jpg", note:"cropped" },
-  pelo:{ src:"../../images/ig-pelo-2f0d65.jpg", alt:"Peli di mammut lunghi e sottili, color oro e marrone", credit:"James St. John", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Mammuthus_primigenius_mammoth_hair_(Upper_Pleistocene;_Yakutia,_northern_Siberia,_Russia)_(15460859952).jpg" },
-  testa:{ src:"../../images/ig-testa-f57428.jpg", alt:"La testa di un modello di mammut: le orecchie sono nascoste nel pelo", credit:"Thomas Quine", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg", note:"cropped" },
-  yuka:{ src:"../../images/ig-yuka-bf7ea5.jpg", alt:"Yuka, un giovane mammut trovato nel ghiaccio, con la pelle spessa e il pelo", pos:"72% 62%", credit:"Cyclonaut", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D1%91%D0%BD%D0%BE%D0%BA_%D0%AE%D0%BA%D0%B0.JPG" },
-  wrangel:{ src:"../../images/ig-wrangel-fea809.jpg", alt:"Tundra e colline basse sull'isola di Wrangel, con un fiume", cap:"L'isola di Wrangel oggi.", credit:"Grichanov I.Ya. & Khruleva O.A.", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Landscape_of_Wrangel_Island_Nature_Reserve_(Chukotka,_Russia)_1.png" },
-  labrea:{ src:"../../images/ig-labrea-lakepit.jpg", alt:"Il lago nero di La Brea a Los Angeles, con i modelli di un mammut bloccato nel catrame", cap:"Il lago nero oggi, con i modelli di mammut.", credit:"Jerrye & Roy Klotz MD", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:LA_BREA_TAR_PITS,_LOS_ANGELES.jpg" },
-  smilo:{ src:"../../images/ig-smilo-model-nhm.jpg", alt:"Un modello di smilodonte con la bocca aperta e i denti lunghi", credit:"John Cummings", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" },
-  skull:{ src:"../../images/ig-smilo-skull.jpg", alt:"Il cranio di uno smilodonte con i due denti lunghi", credit:"Dallas Krentzel", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Smilodon_skull_close_up_Page_museum.jpg" },
-  smiloq:{ src:"../../images/ig-smilo-model-nhm.jpg", pos:"30% 55%", alt:"Foto 2", credit:"John Cummings", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" },
-  tiger:{ src:"../../images/ig-tiger.jpg", pos:"60% 45%", alt:"Foto 1", credit:"Appaloosa", license:"CC BY 3.0", url:"https://commons.wikimedia.org/wiki/File:Portrait_Panthera_tigris_altaica_Leipzig_Zoo_2013.jpg" },
-  lion:{ src:"../../images/ig-lion.jpg", pos:"55% 40%", alt:"Foto 3", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
-  slothnow:{ src:"../../images/ig-sloth-today.jpg", alt:"Un bradipo di oggi appeso a un albero", cap:"Un bradipo di oggi, in Costa Rica.", credit:"Charles J. Sharp", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Brown-throated_sloth_(Bradypus_variegatus)_female.jpg" },
-  megaterio:{ src:"../../images/ig-megatherium-model.jpg", alt:"Un modello di megaterio in piedi sulle zampe di dietro, con artigli lunghi", credit:"Hunsvotti", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg" },
-  megalonyx:{ src:"../../images/ig-megalonyx-skeleton.jpg", alt:"Lo scheletro di un bradipo gigante, Megalonyx, in piedi", credit:"Daderot", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" },
-  direwolf:{ src:"../../images/ig-direwolf-restoration.jpg", alt:"Un disegno di un metalupo che cammina", cap:"Un metalupo, come era forse da vivo.", credit:"Erwin S. Christman", license:"pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
-  skullwall:{ src:"../../images/ig-direwolf-wall.jpg", alt:"Un muro arancione con tanti crani di metalupo", cap:"Il muro dei crani a La Brea.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" }
+  mammut:{ src:"../../images/ig-mammut-909a3b.avif", alt:"Un modello a grandezza naturale di un mammut lanoso, con il pelo lungo e le zanne curve", cap:"Un modello di mammut lanoso.", credit:"Thomas Quine", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
+  lyuba:{ src:"../../images/ig-lyuba-7d1a2c.avif", alt:"Una copia a grandezza naturale di Lyuba, il cucciolo di mammut, sdraiata su un fianco", cap:"Una copia di Lyuba: 85 cm, la grandezza di un cane grande.", credit:"Thomas Quine", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Baby_Mammoth_Lyuba.jpg" },
+  zanne:{ src:"../../images/ig-zanne-ab810f.avif", alt:"Due grandi zanne di mammut, lunghe e curve, in un museo", credit:"Лапоть", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Mammoth_tusks_-_Rybinsk_museum-reserve.jpg", note:"cropped" },
+  pelo:{ src:"../../images/ig-pelo-2f0d65.avif", alt:"Peli di mammut lunghi e sottili, color oro e marrone", credit:"James St. John", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Mammuthus_primigenius_mammoth_hair_(Upper_Pleistocene;_Yakutia,_northern_Siberia,_Russia)_(15460859952).jpg" },
+  testa:{ src:"../../images/ig-testa-f57428.avif", alt:"La testa di un modello di mammut: le orecchie sono nascoste nel pelo", credit:"Thomas Quine", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg", note:"cropped" },
+  yuka:{ src:"../../images/ig-yuka-bf7ea5.avif", alt:"Yuka, un giovane mammut trovato nel ghiaccio, con la pelle spessa e il pelo", pos:"72% 62%", credit:"Cyclonaut", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BC%D0%BE%D0%BD%D1%82%D1%91%D0%BD%D0%BE%D0%BA_%D0%AE%D0%BA%D0%B0.JPG" },
+  wrangel:{ src:"../../images/ig-wrangel-fea809.avif", alt:"Tundra e colline basse sull'isola di Wrangel, con un fiume", cap:"L'isola di Wrangel oggi.", credit:"Grichanov I.Ya. & Khruleva O.A.", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Landscape_of_Wrangel_Island_Nature_Reserve_(Chukotka,_Russia)_1.png" },
+  labrea:{ src:"../../images/ig-labrea-lakepit.avif", alt:"Il lago nero di La Brea a Los Angeles, con i modelli di un mammut bloccato nel catrame", cap:"Il lago nero oggi, con i modelli di mammut.", credit:"Jerrye & Roy Klotz MD", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:LA_BREA_TAR_PITS,_LOS_ANGELES.jpg" },
+  smilo:{ src:"../../images/ig-smilo-model-nhm.avif", alt:"Un modello di smilodonte con la bocca aperta e i denti lunghi", credit:"John Cummings", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" },
+  skull:{ src:"../../images/ig-smilo-skull.avif", alt:"Il cranio di uno smilodonte con i due denti lunghi", credit:"Dallas Krentzel", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Smilodon_skull_close_up_Page_museum.jpg" },
+  smiloq:{ src:"../../images/ig-smilo-model-nhm.avif", pos:"30% 55%", alt:"Foto 2", credit:"John Cummings", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" },
+  tiger:{ src:"../../images/ig-tiger.avif", pos:"60% 45%", alt:"Foto 1", credit:"Appaloosa", license:"CC BY 3.0", url:"https://commons.wikimedia.org/wiki/File:Portrait_Panthera_tigris_altaica_Leipzig_Zoo_2013.jpg" },
+  lion:{ src:"../../images/ig-lion.avif", pos:"55% 40%", alt:"Foto 3", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
+  slothnow:{ src:"../../images/ig-sloth-today.avif", alt:"Un bradipo di oggi appeso a un albero", cap:"Un bradipo di oggi, in Costa Rica.", credit:"Charles J. Sharp", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Brown-throated_sloth_(Bradypus_variegatus)_female.jpg" },
+  megaterio:{ src:"../../images/ig-megatherium-model.avif", alt:"Un modello di megaterio in piedi sulle zampe di dietro, con artigli lunghi", credit:"Hunsvotti", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg" },
+  megalonyx:{ src:"../../images/ig-megalonyx-skeleton.avif", alt:"Lo scheletro di un bradipo gigante, Megalonyx, in piedi", credit:"Daderot", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" },
+  direwolf:{ src:"../../images/ig-direwolf-restoration.avif", alt:"Un disegno di un metalupo che cammina", cap:"Un metalupo, come era forse da vivo.", credit:"Erwin S. Christman", license:"pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
+  skullwall:{ src:"../../images/ig-direwolf-wall.avif", alt:"Un muro arancione con tanti crani di metalupo", cap:"Il muro dei crani a La Brea.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" }
 };
 
 /* ============================================================
@@ -754,9 +754,9 @@ const LOOK_ART = {"d": "<linearGradient id=\"lIceP\" x1=\"0\" y1=\"0\" x2=\"0\" 
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../../?go=courses/era-glaciale", it:"L'era glaciale", en:"The Ice Age: the people who lived with the mammoths", img:"../../images/ig-hut-fbf363.jpg" },
-  { href:"../../?go=courses/isole-evoluzione", it:"Le isole dell'evoluzione", en:"Islands Where Evolution Went Wild", img:"../../images/ie-iguana-d26635.jpg" },
-  { href:"../../?go=courses/architetti-animali", it:"Gli architetti del mondo animale", en:"The World's Greatest Animal Architects", img:"../../images/aa-castoro-c83339.jpg" }
+  { href:"../../?go=courses/era-glaciale", it:"L'era glaciale", en:"The Ice Age: the people who lived with the mammoths", img:"../../images/ig-hut-fbf363.avif" },
+  { href:"../../?go=courses/isole-evoluzione", it:"Le isole dell'evoluzione", en:"Islands Where Evolution Went Wild", img:"../../images/ie-iguana-d26635.avif" },
+  { href:"../../?go=courses/architetti-animali", it:"Gli architetti del mondo animale", en:"The World's Greatest Animal Architects", img:"../../images/aa-castoro-c83339.avif" }
 ];
 
 /* ============================================================
