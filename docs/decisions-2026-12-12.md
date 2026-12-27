@@ -243,3 +243,6 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 ## 27 Dec 2026: step-by-step cards use the bottom button
 - The moka (Brands), Cas9 (CRISPR), gene-drive (CRISPR 2) and eruption (Pompeii) cards no longer have their own Indietro/Avanti buttons. The big bottom button now says "Avanti ›" ("Prossima generazione ›" for the gene drive) and moves the card on, the way "Zoom in +" works in the DNA course. A small "‹" next to it goes back, and the button turns back into Continua at the last step.
 - Shared code: build/anim/stepper.js (STEPPERS registry, which overrides the zoomHere/zoomGo stubs). The DNA course keeps its "Zoom in +" label.
+
+## 27 Dec 2026: no dot row on the Brands guess cards
+- The two "Guess" sliders in I marchi italiani (Barilla: kilos of pasta; Luxottica: Leonardo's age) no longer show the row of dots and the "= 10 chili / = 10 anni" key. Only the number and the slider stay. The card data sets `dots:false`; other courses keep their dot rows.
