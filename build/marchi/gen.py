@@ -1,0 +1,187 @@
+import json
+def P(it,en): return {"k":"p","it":it,"en":en}
+def story(title, pic=None, paras=(), label=False, cta="Continua"):
+    b=[{"k":"label" if label else "h","t":title}]
+    if pic: b.append(pic)
+    b+= [P(*x) for x in paras]
+    return {"type":"story","cta":cta,"blocks":b}
+def fig(f): return {"k":"fig","f":f}
+def slot(before,after,en,opts,good,bad,say,sayEn):
+    return {"type":"quiz","q":"slot","cta":"Continua","own":"__PG__","fallback":{"type":"quiz","q":"completa","cta":"Continua","before":before,"after":after,"en":en,"opts":opts,"ok":0,"good":good,"bad":bad,"say":say,"sayEn":sayEn}}
+Q=lambda **k: dict({"type":"quiz","cta":"Continua"},**k)
+L=[]
+# ---------- 1 Nutella ----------
+L.append(dict(id="nutella", it="Nutella", en="Nutella", hero="nutella", loot="vasetto",
+ warm=[("la nocciola","the hazelnut"),("il cacao","cocoa"),("spalmare","to spread"),("la crema","the cream, the spread")],
+ fox=("Guarda! Nello scrigno c'è un vasetto… pieno di crema di nocciole!","Look! There's a jar in the chest… full of hazelnut spread!"),
+ find=("La crema di Alba","The Alba spread","Nel 1946 Pietro Ferrero fa una pasta dolce con tante nocciole e poco cacao. Nel 1964 diventa la Nutella.","In 1946 Pietro Ferrero made a sweet paste with lots of hazelnuts and little cocoa. In 1964 it became Nutella.",
+   "In 1946, when cocoa was scarce, Pietro Ferrero made a hazelnut paste in Alba. It became Supercrema in 1951 and Nutella in 1964.","Cibo","Alba, Piemonte","1946 · 1964"),
+ steps=[
+  story("Alba, 1946", fig("mappa"), [("Benvenuto nel corso sui marchi italiani! In otto lezioni scopri come piccole botteghe italiane diventano famose in tutto il mondo. Tocca la mappa: ogni città ha il suo marchio.","Welcome to the course on Italian brands! In eight lessons you'll discover how small Italian workshops became famous all over the world. Tap the map: every town has its brand."),
+   ("Cominciamo da Alba, in Piemonte. È il 1946 e la guerra è appena finita.","Let's start in Alba, in Piedmont. It's 1946 and the war has just ended.")], label=True),
+  story("Poco cacao", None, [("Dopo la guerra il cacao costa moltissimo. Il cioccolato è un lusso.","After the war cocoa is very expensive. Chocolate is a luxury."),
+   ("Ma intorno ad Alba ci sono tante colline con gli alberi di un frutto speciale.","But around Alba there are lots of hills with trees of a special nut.")]),
+  Q(q="tessere", p="nocciole", title="Che cos'è?", opts=["Una nocciola","Una castagna","Un'oliva"], ok=0, fact="È una nocciola: in Piemonte ce ne sono tantissime.", factEn="It's a hazelnut: Piedmont is full of them."),
+  story("Il pane con la pasta dolce", None, [("Il pasticcere Pietro Ferrero ha un'idea: mescola tante nocciole, un po' di zucchero e poco cacao.","The pastry chef Pietro Ferrero has an idea: he mixes lots of hazelnuts, some sugar and a little cocoa."),
+   ("Nasce una pasta dolce, il Giandujot. Si taglia a fette e si mangia con il pane. Costa poco: piace agli operai e ai bambini.","A sweet paste is born, the Giandujot. You cut it into slices and eat it with bread. It's cheap: workers and children love it.")]),
+  slot("Pietro Ferrero mescola tante nocciole e poco",".","Pietro Ferrero mixes lots of hazelnuts and a little …",["cacao","sale","pepe"],"Giusto! Poco cacao.","No: poco cacao!","Pietro Ferrero mescola tante nocciole e poco cacao.","Pietro Ferrero mixes lots of hazelnuts and a little cocoa."),
+  story("Da spalmare", None, [("Nel 1951 la pasta diventa morbida: si chiama Supercrema e si spalma con il coltello.","In 1951 the paste becomes soft: it's called Supercrema and you spread it with a knife."),
+   ("Più tardi il figlio di Pietro, Michele, cambia la ricetta e il nome.","Later Pietro's son, Michele, changes the recipe and the name.")]),
+  Q(q="numero", ask="In che anno esce il primo vasetto di Nutella?", askEn="In which year does the first jar of Nutella come out?", opts=["1924","1964","2004"], unit="", ok=1, good="Giusto!", bad="Quasi!",
+    fact="Nel 1964! Il primo vasetto esce dalla fabbrica di Alba il 20 aprile.", factEn="In 1964! The first jar leaves the Alba factory on 20 April."),
+  story("In tutto il mondo", {"k":"photo","f":"nut2"}, [("Oggi la Nutella si mangia in tantissimi paesi. Ferrero fa anche altri dolci famosi.","Today Nutella is eaten in lots of countries. Ferrero also makes other famous sweets."),
+   ("Ma la storia comincia da un problema: poco cacao e tante nocciole.","But the story starts with a problem: little cocoa and lots of hazelnuts.")]),
+  Q(q="tocca", ask="Tocca la parola che vuol dire «hazelnuts».", toks=["Pietro","mescola","tante","nocciole","e","zucchero."], ok=3, en="Pietro mixes lots of hazelnuts and sugar.", good="Giusto! Nocciole = hazelnuts.", bad="No: nocciole = hazelnuts."),
+  story("Dalla crema al caffè", None, [("Dopo la colazione dolce, che cosa beve un italiano? Il caffè!","After a sweet breakfast, what does an Italian drink? Coffee!"),("Nella prossima lezione andiamo sul lago d'Orta, dove nasce la moka.","In the next lesson we go to Lake Orta, where the moka pot was born.")], cta="Finisci la lezione")]))
+# ---------- 2 Moka ----------
+L.append(dict(id="moka", it="La moka Bialetti", en="The Bialetti moka pot", hero="moka", loot="moka",
+ warm=[("il caffè","coffee"),("la caldaia","the boiler"),("l'acqua","water"),("il fuoco","the heat, the flame")],
+ fox=("Guarda! Nello scrigno c'è una piccola moka… e profuma di caffè!","Look! There's a little moka pot in the chest… and it smells of coffee!"),
+ find=("La moka","The moka pot","Nel 1933 Alfonso Bialetti inventa la moka: il caffè si fa in casa, sul fuoco.","In 1933 Alfonso Bialetti invented the moka pot: coffee made at home, on the stove.",
+   "In 1933 Alfonso Bialetti, in Omegna, designed the moka pot, so Italians could make espresso-style coffee at home.","Casa e cucina","Omegna, Piemonte","1933"),
+ steps=[
+  story("Omegna, 1933", fig("mokaIx"), [("Nella prima lezione abbiamo spalmato la crema di nocciole. Oggi facciamo il caffè, come in tante case italiane. Prova la moka: tocca «Avanti» in basso.","In the first lesson we spread hazelnut cream. Today we make coffee, as in lots of Italian homes. Try the moka: tap 'Avanti' at the bottom."),
+   ("A Omegna, sul lago d'Orta, Alfonso Bialetti lavora l'alluminio. Nel 1933 inventa una caffettiera nuova: la moka.","In Omegna, on Lake Orta, Alfonso Bialetti works with aluminium. In 1933 he invents a new coffee pot: the moka.")], label=True),
+  story("Un'idea dal bucato", None, [("Si racconta che Alfonso guarda la moglie che lava i vestiti in una pentola speciale: l'acqua calda sale da un tubo.","The story goes that Alfonso watches his wife washing clothes in a special pot: the hot water rises through a tube."),
+   ("Pensa: «E se faccio lo stesso con il caffè?»","He thinks: 'What if I do the same with coffee?'")]),
+  Q(q="vf", stmt="La moka nasce in America.", en="The moka pot was born in America.", ok="f", good="Giusto! È falso.", bad="No, è falso!", fact="Nasce in Piemonte, a Omegna, nel 1933.", factEn="It was born in Piedmont, in Omegna, in 1933."),
+  story("L'omino con i baffi", None, [("Dopo la guerra il figlio, Renato Bialetti, vende la moka in tutta Italia. In televisione c'è un omino con i baffi: tutti lo conoscono.","After the war his son, Renato Bialetti, sells the moka all over Italy. On television there's a little man with a moustache: everybody knows him."),
+   ("Presto in quasi ogni cucina italiana c'è una moka.","Soon almost every Italian kitchen has a moka.")]),
+  slot("In quasi ogni cucina italiana c'è una",".","In almost every Italian kitchen there's a …",["moka","Vespa","Ferrari"],"Giusto! Una moka.","No: una moka!","In quasi ogni cucina italiana c'è una moka.","In almost every Italian kitchen there's a moka."),
+  story("Un amore per sempre", None, [("Renato ama così tanto la moka che, quando muore nel 2016, la sua famiglia mette le sue ceneri in una grande moka.","Renato loves the moka so much that when he dies in 2016, his family puts his ashes in a big moka."),
+   ("La moka ha tre parti: la caldaia sotto, il filtro al centro e la parte di sopra per il caffè.","The moka has three parts: the boiler at the bottom, the filter in the middle and the top part for the coffee.")]),
+  Q(q="toccafoto", p="mokaD", ask="Tocca la caldaia, la parte dell'acqua.", en="Tap the boiler, the part for the water. Hint: it's at the bottom.", ats=[[50,58]], at=[50,58], r=15, label="La caldaia",
+    fact="La caldaia è la parte di sotto: lì metti l'acqua.", factEn="The boiler is the bottom part: that's where the water goes."),
+  story("Un caffè, per favore", {"k":"photo","f":"moka2"}, [("Oggi molti italiani usano le capsule. Ma la moka resta il simbolo del caffè di casa.","Today many Italians use capsules. But the moka is still the symbol of coffee at home."),
+   ("La domenica mattina, in tante case, si sente il suo rumore: il caffè è pronto!","On Sunday mornings, in lots of homes, you hear its sound: the coffee is ready!")]),
+  Q(q="ascolta", line="La moka fa il caffè in casa.", before="La moka fa il", after="in casa.", en="The moka makes coffee at home.", opts=["caffè","pane","vino"], ok=0, good="Giusto! Hai sentito bene.", bad="No: il caffè.", skipped="Nessun problema! Era: la moka fa il caffè in casa."),
+  story("Dal caffè alla pasta", None, [("La colazione è fatta. E il pranzo?","Breakfast is done. And lunch?"),("Nella prossima lezione andiamo a Parma, nella bottega di Pietro Barilla.","In the next lesson we go to Parma, to Pietro Barilla's shop.")], cta="Finisci la lezione")]))
+# ---------- 3 Barilla ----------
+L.append(dict(id="barilla", it="Barilla", en="Barilla", hero="barilla", loot="pasta",
+ warm=[("il negozio","the shop"),("la fabbrica","the factory"),("il pranzo","lunch"),("la scatola","the box")],
+ fox=("Guarda! Nello scrigno c'è una scatola blu… con gli spaghetti!","Look! There's a blue box in the chest… with spaghetti!"),
+ find=("La bottega di Parma","The Parma shop","Nel 1877 Pietro Barilla apre a Parma un negozio di pane e pasta. Oggi Barilla è il più grande produttore di pasta del mondo.","In 1877 Pietro Barilla opened a bread and pasta shop in Parma. Today Barilla is the world's biggest pasta maker.",
+   "In 1877 Pietro Barilla opened a bread and pasta shop in Parma. The family business grew into the world's largest pasta maker.","Cibo","Parma, Emilia-Romagna","1877"),
+ steps=[
+  story("Parma, 1877", fig("sBarilla"), [("Ora sai fare il caffè con la moka. Ma che cosa mangiamo a pranzo? La pasta, naturalmente!","Now you can make coffee with a moka. But what do we eat for lunch? Pasta, of course!"),
+   ("Nel 1877 Pietro Barilla apre un piccolo negozio a Parma. Vende pane e pasta fatti a mano.","In 1877 Pietro Barilla opens a small shop in Parma. He sells handmade bread and pasta.")], label=True),
+  Q(q="scegli", ask="Che cosa vende Pietro Barilla nel suo negozio?", askEn="What does Pietro Barilla sell in his shop?", opts=[{"it":"Pane e pasta","en":"Bread and pasta"},{"it":"Scarpe e borse","en":"Shoes and bags"},{"it":"Caffè e tè","en":"Coffee and tea"}], ok=0, good="Giusto!", bad="Quasi!", fact="Pane e pasta, fatti a mano nella sua bottega.", factEn="Bread and pasta, handmade in his shop."),
+  story("Dalla bottega alla fabbrica", {"k":"photo","f":"barilla68"}, [("I figli e poi i nipoti fanno crescere la bottega. Arriva una fabbrica grande, con le macchine.","His sons and then his grandsons make the shop grow. A big factory arrives, with machines."),
+   ("Oggi Barilla è il più grande produttore di pasta del mondo.","Today Barilla is the biggest pasta maker in the world.")]),
+  slot("Oggi Barilla è il più grande produttore di",".","Today Barilla is the biggest maker of …",["pasta","auto","occhiali"],"Giusto! Di pasta.","No: di pasta!","Oggi Barilla è il più grande produttore di pasta.","Today Barilla is the biggest maker of pasta."),
+  story("La pasta di tutti i giorni", None, [("In Italia la pasta si mangia quasi ogni giorno, a pranzo o a cena.","In Italy pasta is eaten almost every day, at lunch or dinner."),
+   ("Spaghetti, penne, farfalle: in un supermercato ci sono decine di forme.","Spaghetti, penne, farfalle: in a supermarket there are dozens of shapes.")]),
+  Q(q="abbina", title="Le parole di oggi", pairs=[["il negozio","shop"],["la fabbrica","factory"],["il pranzo","lunch"],["la scatola","box"]], order=[2,0,3,1], good="Perfetto! Quattro coppie su quattro.", goodEn="Perfect! Four pairs out of four."),
+  story("Quanta pasta?", None, [("Gli italiani sono i campioni del mondo della pasta.","Italians are the world champions of pasta."),
+   ("Ogni anno ne mangiano tantissima. Quanta, secondo te?","Every year they eat loads of it. How much, do you think?")]),
+  Q(q="stima", ask="Quanti chili di pasta mangia un italiano in un anno?", askEn="How many kilos of pasta does an Italian eat in a year?", min=0, max=50, step=1, start=5, truth=23, near=4, per=10, unit="chili", legend="= 10 chili", dots=False, pre="circa ", aria="Quanti chili?",
+    fact="Circa 23 chili! È molto più che in quasi tutti gli altri paesi.", factEn="About 23 kilos! That's much more than in almost any other country."),
+  story("Dalla pasta alla strada", None, [("Dopo pranzo, gli italiani escono. Ma come si muovono, dopo la guerra?","After lunch, Italians go out. But how do they get around, after the war?"),("Nella prossima lezione: uno scooter che sembra un insetto.","In the next lesson: a scooter that looks like an insect.")], cta="Finisci la lezione")]))
+# ---------- 4 Vespa ----------
+L.append(dict(id="vespa", it="Vespa", en="Vespa", hero="vespa", loot="scooter",
+ warm=[("la ruota","the wheel"),("il motore","the engine"),("il colore","the colour"),("guidare","to drive, to ride")],
+ fox=("Guarda! Nello scrigno c'è un piccolo scooter… di che colore è il tuo?","Look! There's a little scooter in the chest… what colour is yours?"),
+ find=("Lo scooter che ronza","The buzzing scooter","Nel 1946 la Piaggio di Pontedera presenta la Vespa. Il nome viene da Enrico Piaggio: «Sembra una vespa!»","In 1946 Piaggio of Pontedera presented the Vespa. The name came from Enrico Piaggio: 'It looks like a wasp!'",
+   "In 1946 Piaggio, in Pontedera, launched the Vespa, designed by the aircraft engineer Corradino D'Ascanio. 'It looks like a wasp!', said Enrico Piaggio.","Viaggi e motori","Pontedera, Toscana","1946"),
+ steps=[
+  story("Pontedera, 1946", {"k":"photo","f":"vespa1"}, [("Abbiamo visto il caffè e la pasta. Oggi saliamo su due ruote!","We've seen coffee and pasta. Today we get on two wheels!"),
+   ("Dopo la guerra le strade sono rotte e pochi hanno i soldi per un'auto. Gli italiani hanno bisogno di un mezzo semplice ed economico.","After the war the roads are broken and few people have the money for a car. Italians need a simple, cheap way to get around.")], label=True),
+  Q(q="riddle", title="Chi sono?", titleEn="Who am I? A vehicle is talking.", clues=["Ho due ruote piccole.","Il mio motore è nascosto sotto il sedile.","Quando passo faccio «bzzz», come un insetto."], cluesEn=["I have two small wheels.","My engine is hidden under the seat.","When I go by I go 'bzzz', like an insect."],
+    opts=["la Vespa","la Cinquecento","la moka"], ok=0, tag="Bravissimo!", solved="Sono la Vespa: piccola, veloce e un po' rumorosa!", solvedEn="I'm the Vespa: small, quick and a bit noisy!"),
+  story("Un ingegnere degli aerei", None, [("Enrico Piaggio chiede aiuto a Corradino D'Ascanio, un ingegnere che costruisce aerei. Lui non ama le moto: sono scomode e sporche.","Enrico Piaggio asks Corradino D'Ascanio for help, an engineer who builds aircraft. He doesn't like motorbikes: they're uncomfortable and dirty."),
+   ("Così disegna un mezzo diverso: si guida seduti, con il motore coperto. Anche con la gonna o con il vestito buono!","So he designs something different: you ride sitting down, with the engine covered. Even in a skirt or your best clothes!")]),
+  slot("D'Ascanio costruisce gli",".","D'Ascanio builds …",["aerei","forni","libri"],"Giusto! Gli aerei.","No: gli aerei!","D'Ascanio costruisce gli aerei.","D'Ascanio builds aircraft."),
+  story("«Sembra una vespa!»", fig("colori"), [("Quando Enrico Piaggio vede il primo modello, sente il rumore e guarda la forma. Dice: «Sembra una vespa!» Ecco il nome.","When Enrico Piaggio sees the first model, he hears the noise and looks at the shape. He says: 'It looks like a wasp!' And there's the name."),
+   ("Colora il tuo scooter: tocca un colore e ascolta.","Colour your scooter: tap a colour and listen.")]),
+  Q(q="scrivi", before="Enrico Piaggio dice: «Sembra una", after="!»", word="vespa", en="Enrico Piaggio says: 'It looks like a wasp!'", say="Enrico Piaggio dice: sembra una vespa!", sayEn="Enrico Piaggio says: it looks like a wasp!"),
+  story("Vacanze romane", None, [("Nel 1953 esce il film «Vacanze romane». Due attori famosi girano per Roma in Vespa.","In 1953 the film 'Roman Holiday' comes out. Two famous actors ride around Rome on a Vespa."),
+   ("Il mondo vuole la Vespa: oggi ne esistono milioni.","The world wants a Vespa: today there are millions of them.")]),
+  Q(q="foto", ask="Quale foto mostra uno scooter?", askEn="Which photo shows a scooter?", photos=["vespa","cinquecento","olivetti"], ok=0, fact="Questo: due ruote piccole e il sedile comodo.", factEn="This one: two small wheels and a comfortable seat."),
+  story("Dalle due ruote alle quattro", None, [("La Vespa è perfetta per una persona, o due. Ma una famiglia intera?","The Vespa is perfect for one person, or two. But a whole family?"),("Nella prossima lezione: una piccola auto per tutti.","In the next lesson: a small car for everyone.")], cta="Finisci la lezione")]))
+# ---------- 5 Cinquecento ----------
+L.append(dict(id="cinquecento", it="Fiat 500", en="Fiat 500", hero="cinquecento", loot="auto",
+ warm=[("l'auto","the car"),("piccolo","small"),("la famiglia","the family"),("il posto","the seat, the place")],
+ fox=("Guarda! Nello scrigno c'è una macchinina rotonda… e ci stanno quattro persone!","Look! There's a little round car in the chest… and four people fit in it!"),
+ find=("La piccola grande auto","The big little car","Il 4 luglio 1957 la Fiat presenta la Nuova 500. Fino al 1975 ne costruisce quasi quattro milioni.","On 4 July 1957 Fiat presented the Nuova 500. By 1975 it had built almost four million.",
+   "Fiat launched the Nuova 500, designed by Dante Giacosa, on 4 July 1957; 3,893,294 were built by 1975.","Viaggi e motori","Torino, Piemonte","1957 – 1975"),
+ steps=[
+  story("Torino, 1957", fig("s500"), [("Con la Vespa viaggiano una o due persone. Oggi arriva un'auto per tutta la famiglia.","On a Vespa one or two people travel. Today comes a car for the whole family."),
+   ("Il 4 luglio 1957 la Fiat presenta la Nuova 500, la «Cinquecento». La disegna l'ingegnere Dante Giacosa.","On 4 July 1957 Fiat presents the Nuova 500, the 'Cinquecento'. It's designed by the engineer Dante Giacosa.")], label=True),
+  Q(q="confronto", ask="Chi è più lungo: la Cinquecento o un autobus?", askEn="Which is longer: the Fiat 500 or a bus?",
+    a={"it":"la Cinquecento","en":"the Fiat 500","size":"circa 3 metri","art":'<svg viewBox="0 0 100 80" aria-hidden="true"><g transform="translate(30 30) scale(.4)"><path d="M12 66 q0 -12 12 -14 q8 -22 26 -24 q20 0 28 24 q12 2 12 14 v6 h-78z" fill="#f0b47a" stroke="#4a6a80" stroke-width="3"/><circle cx="28" cy="74" r="10" fill="#2b2f33"/><circle cx="74" cy="74" r="10" fill="#2b2f33"/></g></svg>'},
+    b={"it":"un autobus","en":"a bus","size":"circa 12 metri","art":'<svg viewBox="0 0 100 80" aria-hidden="true"><rect x="4" y="26" width="92" height="34" rx="6" fill="#f2c430" stroke="#8a6a22" stroke-width="2"/><g fill="#9fc7e0">'+''.join('<rect x="%d" y="32" width="12" height="12" rx="2"/>'%(10+k*16) for k in range(5))+'</g><circle cx="22" cy="62" r="7" fill="#2b2f33"/><circle cx="78" cy="62" r="7" fill="#2b2f33"/></svg>'},
+    ok=1, fact="L'autobus! La Cinquecento è lunga meno di tre metri: entra in ogni strada stretta.", factEn="The bus! The 500 is less than three metres long: it fits down every narrow street."),
+  story("La prima auto", None, [("La Cinquecento costa poco e consuma poco. Per milioni di italiani è la prima auto della famiglia.","The 500 costs little and uses little fuel. For millions of Italians it's the family's first car."),
+   ("La domenica si va al mare o in montagna, tutti insieme, stretti stretti.","On Sundays you go to the seaside or the mountains, all together, squeezed in tight.")]),
+  slot("La Cinquecento è la prima auto della",".","The 500 is the first car of the …",["famiglia","scuola","fabbrica"],"Giusto! Della famiglia.","No: della famiglia!","La Cinquecento è la prima auto della famiglia.","The 500 is the family's first car."),
+  story("Quasi quattro milioni", None, [("Dal 1957 al 1975 la Fiat costruisce quasi quattro milioni di Cinquecento.","From 1957 to 1975 Fiat builds almost four million 500s."),
+   ("Oggi una Cinquecento è anche in un museo di New York, come un'opera d'arte.","Today a 500 is even in a museum in New York, like a work of art.")]),
+  Q(q="completa", before="La Cinquecento è piccola, ma porta quattro", after=".", en="The 500 is small, but it carries four …", opts=["persone","case","alberi"], ok=0, good="Giusto! Quattro persone.", bad="No: quattro persone!", say="La Cinquecento è piccola, ma porta quattro persone.", sayEn="The 500 is small, but it carries four people."),
+  story("Piccola e simpatica", None, [("Gli italiani la chiamano con affetto: la Cinquecento. È piccola, rotonda e sorride.","Italians call it fondly: the Cinquecento. It's small, round and it smiles."),
+   ("Ripeti con me!","Say it with me!")]),
+  Q(q="ripeti", line="La Cinquecento è piccola e simpatica.", en="The 500 is small and friendly."),
+  story("Dalla piccola alla velocissima", None, [("La Cinquecento va piano. Ma in Emilia c'è chi costruisce auto velocissime.","The 500 goes slowly. But in Emilia there's someone who builds very fast cars."),("Nella prossima lezione: Maranello e il cavallino.","In the next lesson: Maranello and the little horse.")], cta="Finisci la lezione")]))
+# ---------- 6 Ferrari ----------
+L.append(dict(id="ferrari", it="Ferrari", en="Ferrari", hero="ferrari", loot="corsa",
+ warm=[("veloce","fast"),("la corsa","the race"),("il cavallo","the horse"),("rosso","red")],
+ fox=("Guarda! Nello scrigno c'è un'auto rossa… velocissima!","Look! There's a red car in the chest… a very fast one!"),
+ find=("Il cavallino rampante","The prancing horse","Il cavallino nero era sull'aereo dell'aviatore Francesco Baracca. Sua madre lo regala a Enzo Ferrari: «Ti porterà fortuna».","The black prancing horse was on the plane of the pilot Francesco Baracca. His mother gave it to Enzo Ferrari for luck.",
+   "Enzo Ferrari built the first car with his name in 1947 in Maranello. Its prancing horse came from the First World War pilot Francesco Baracca; Ferrari has raced in every Formula 1 season since 1950.","Viaggi e motori","Maranello, Emilia-Romagna","1947"),
+ steps=[
+  story("Maranello, 1947", {"k":"photo","f":"engine"}, [("Dopo la piccola Cinquecento, oggi conosci le auto più veloci d'Italia.","After the little 500, today you meet the fastest cars in Italy."),
+   ("Enzo Ferrari ama le corse: prima è pilota, poi dirige una squadra. Nel 1947, a Maranello, costruisce la prima auto con il suo nome.","Enzo Ferrari loves racing: first he's a driver, then he runs a team. In 1947, in Maranello, he builds the first car with his name.")], label=True),
+  Q(q="chat", turns=[{"fox":{"it":"Di che colore sono le Ferrari da corsa?","en":"What colour are the Ferrari racing cars?"},"opts":[{"it":"Rosse, come le auto da corsa italiane.","en":"Red, like Italian racing cars.","ok":True},{"it":"Verdi con i fiori.","en":"Green with flowers."}]},
+     {"fox":{"it":"E dove sono le fabbriche Ferrari?","en":"And where are the Ferrari factories?"},"opts":[{"it":"A Maranello, vicino a Modena.","en":"In Maranello, near Modena.","ok":True},{"it":"Sulla Luna.","en":"On the Moon."}]}],
+    end={"it":"Esatto! Rosse, e di Maranello.","en":"Exactly! Red, and from Maranello."}),
+  story("Il cavallino nero", None, [("Sulle Ferrari c'è un cavallino nero che salta. Viene dall'aereo di Francesco Baracca, un aviatore italiano della Prima guerra mondiale.","On Ferraris there's a little black horse that leaps. It comes from the plane of Francesco Baracca, an Italian pilot in the First World War."),
+   ("Nel 1923 la madre di Baracca dice a Enzo: «Metta il cavallino sulle sue auto: le porterà fortuna». Lo sfondo è giallo, il colore di Modena.","In 1923 Baracca's mother tells Enzo: 'Put the little horse on your cars: it will bring you luck.' The background is yellow, the colour of Modena.")]),
+  slot("Il cavallino viene dall'aereo di un",".","The little horse comes from the plane of a …",["aviatore","fornaio","pittore"],"Giusto! Di un aviatore.","No: di un aviatore!","Il cavallino viene dall'aereo di un aviatore.","The little horse comes from a pilot's plane."),
+  story("Il rosso delle corse", None, [("Una volta ogni paese aveva un colore per le corse. Il colore dell'Italia è il rosso.","Once every country had a racing colour. Italy's colour is red."),
+   ("Per questo le Ferrari da corsa sono quasi sempre rosse.","That's why Ferrari racing cars are almost always red.")]),
+  Q(q="numero", ask="In che anno esce la prima auto con il nome Ferrari?", askEn="In which year does the first car with the Ferrari name come out?", opts=["1907","1947","1987"], unit="", ok=1, good="Giusto!", bad="Quasi!",
+    fact="Nel 1947, a Maranello.", factEn="In 1947, in Maranello."),
+  story("Sempre in pista", None, [("La Formula 1 comincia nel 1950. La Ferrari corre in tutti i campionati, dal primo a oggi: nessun'altra squadra lo fa.","Formula 1 starts in 1950. Ferrari has raced in every championship, from the first until today: no other team has."),
+   ("I suoi tifosi si chiamano «tifosi» anche in inglese!","Its fans are called 'tifosi' even in English!")]),
+  Q(q="tocca", ask="Tocca la parola che vuol dire «little horse».", toks=["Sulla","Ferrari","c'è","un","cavallino","nero."], ok=4, en="On the Ferrari there's a little black horse.", good="Giusto! Cavallino = little horse.", bad="No: cavallino = little horse."),
+  story("Dalla pista all'ufficio", None, [("Velocità, motori e corse. Ma il «made in Italy» è anche tecnologia e idee.","Speed, engines and races. But 'made in Italy' is also technology and ideas."),("Nella prossima lezione: una fabbrica gentile e il primo computer da tavolo.","In the next lesson: a kind factory and the first desktop computer.")], cta="Finisci la lezione")]))
+# ---------- 7 Olivetti ----------
+L.append(dict(id="olivetti", it="Olivetti", en="Olivetti", hero="olivetti", loot="macchina",
+ warm=[("scrivere","to write"),("la macchina per scrivere","the typewriter"),("il lavoratore","the worker"),("il computer","the computer")],
+ fox=("Guarda! Nello scrigno c'è una macchina per scrivere… tic tic tic!","Look! There's a typewriter in the chest… tap tap tap!"),
+ find=("La Programma 101","The Programma 101","Nel 1965 Olivetti presenta la Programma 101, un computer che sta su una scrivania. La NASA la usa per preparare il viaggio sulla Luna.","In 1965 Olivetti presented the Programma 101, a computer that fits on a desk. NASA used it to plan the trip to the Moon.",
+   "Camillo Olivetti opened Italy's first typewriter factory in Ivrea in 1908. In 1965 the company's Programma 101 was hailed as the first desktop computer; NASA bought ten to plan Apollo 11.","Tecnologia","Ivrea, Piemonte","1908 · 1965"),
+ steps=[
+  story("Ivrea, 1908", fig("sOlivetti"), [("Dopo le auto veloci, oggi entriamo in un ufficio. Qui si scrive!","After the fast cars, today we go into an office. Here people write!"),
+   ("Nel 1908 Camillo Olivetti apre a Ivrea, in Piemonte, la prima fabbrica italiana di macchine per scrivere.","In 1908 Camillo Olivetti opens the first Italian typewriter factory in Ivrea, in Piedmont.")], label=True),
+  Q(q="tessere", p="olivetti", title="Che cos'è?", opts=["Una macchina per scrivere","Un pianoforte","Una cassa"], ok=0, fact="È una macchina per scrivere: ogni tasto è una lettera.", factEn="It's a typewriter: every key is a letter."),
+  story("Una fabbrica diversa", fig("tastiera"), [("Il figlio di Camillo, Adriano, vuole una fabbrica bella e gentile. Per i lavoratori ci sono biblioteche, asili per i bambini e case nuove.","Camillo's son, Adriano, wants a beautiful, kind factory. For the workers there are libraries, nurseries for the children and new homes."),
+   ("Prova la macchina per scrivere: scrivi una parola e poi tocca «Leggi».","Try the typewriter: type a word and then tap 'Leggi'.")]),
+  slot("Per i lavoratori ci sono biblioteche e",".","For the workers there are libraries and …",["asili","aerei","navi"],"Giusto! E asili.","No: biblioteche e asili!","Per i lavoratori ci sono biblioteche e asili.","For the workers there are libraries and nurseries."),
+  story("La Lettera 22", None, [("Nel 1950 arriva la Lettera 22: una macchina per scrivere leggera, da portare in viaggio. Molti scrittori e giornalisti la amano.","In 1950 the Lettera 22 arrives: a light typewriter to take on a trip. Many writers and journalists love it."),
+   ("Poi Olivetti prova una strada nuova: i computer.","Then Olivetti tries a new road: computers.")]),
+  Q(q="vf", stmt="La Programma 101 è grande come una stanza.", en="The Programma 101 is as big as a room.", ok="f", good="Giusto! È falso.", bad="No, è falso!", fact="No: sta su una scrivania. È uno dei primi computer da tavolo.", factEn="No: it sits on a desk. It's one of the first desktop computers."),
+  story("Il computer sulla scrivania", {"k":"photo","f":"p101"}, [("Nel 1965, a New York, Olivetti presenta la Programma 101. Gli americani dicono: è il primo computer da tavolo!","In 1965, in New York, Olivetti presents the Programma 101. The Americans say: it's the first desktop computer!"),
+   ("La NASA ne compra dieci per preparare il viaggio dell'Apollo 11 sulla Luna.","NASA buys ten of them to plan Apollo 11's trip to the Moon.")]),
+  Q(q="scegli", ask="Chi usa la Programma 101 per preparare il viaggio sulla Luna?", askEn="Who uses the Programma 101 to plan the trip to the Moon?", opts=[{"it":"La NASA","en":"NASA"},{"it":"La Ferrari","en":"Ferrari"},{"it":"La Barilla","en":"Barilla"}], ok=0, good="Giusto!", bad="Quasi!", fact="La NASA, per l'Apollo 11, nel 1969.", factEn="NASA, for Apollo 11, in 1969."),
+  story("Una città da visitare", None, [("Oggi Ivrea è patrimonio dell'UNESCO: una città costruita intorno a una fabbrica e alle persone.","Today Ivrea is a UNESCO World Heritage site: a town built around a factory and its people."),("Nell'ultima lezione: un bambino di Milano e milioni di occhiali.","In the last lesson: a boy from Milan and millions of pairs of glasses.")], cta="Finisci la lezione")]))
+# ---------- 8 Occhiali ----------
+L.append(dict(id="occhiali", it="Luxottica", en="Luxottica", hero="occhiali", loot="occhiali", last=True,
+ warm=[("gli occhiali","glasses"),("la montagna","the mountain"),("il laboratorio","the workshop"),("famoso","famous")],
+ fox=("Guarda! Nello scrigno ci sono degli occhiali da sole… per vedere il futuro!","Look! There are sunglasses in the chest… to see the future!"),
+ find=("Gli occhiali di Agordo","The glasses of Agordo","Nel 1961 Leonardo Del Vecchio, cresciuto in un orfanotrofio di Milano, apre ad Agordo un laboratorio di occhiali. Diventa Luxottica.","In 1961 Leonardo Del Vecchio, who grew up in a Milan orphanage, opened a glasses workshop in Agordo. It became Luxottica.",
+   "Leonardo Del Vecchio, raised in Milan's Martinitt orphanage, opened a workshop making parts for glasses in Agordo in 1961. It grew into Luxottica, the world's largest eyewear company.","Moda e design","Agordo, Veneto","1961"),
+ steps=[
+  story("Agordo, 1961", fig("sOcchiali"), [("Ultima lezione! Abbiamo visto crema, caffè, pasta, scooter, auto e computer. Oggi: gli occhiali.","Last lesson! We've seen spread, coffee, pasta, scooters, cars and computers. Today: glasses."),
+   ("Leonardo Del Vecchio nasce a Milano nel 1935. La sua famiglia è povera: da bambino vive in un orfanotrofio, i Martinitt. A quattordici anni comincia a lavorare.","Leonardo Del Vecchio is born in Milan in 1935. His family is poor: as a boy he lives in an orphanage, the Martinitt. At fourteen he starts work.")], label=True),
+  Q(q="stima", ask="Quanti anni ha Leonardo quando apre il suo laboratorio ad Agordo?", askEn="How old is Leonardo when he opens his workshop in Agordo?", min=0, max=60, step=1, start=10, truth=26, near=4, per=10, unit="anni", legend="= 10 anni", dots=False, pre="", aria="Quanti anni?",
+    fact="Ventisei anni: è il 1961.", factEn="Twenty-six: it's 1961."),
+  story("Un laboratorio in montagna", None, [("Ad Agordo, tra le montagne del Veneto, il comune regala la terra a chi apre una fabbrica.","In Agordo, in the mountains of the Veneto, the town gives land to anyone who opens a factory."),
+   ("Nel 1961 Leonardo apre un laboratorio con quattordici lavoratori. Prima fa piccoli pezzi di metallo per occhiali, poi occhiali interi.","In 1961 Leonardo opens a workshop with fourteen workers. First he makes small metal parts for glasses, then whole pairs.")]),
+  slot("Leonardo apre un laboratorio tra le",".","Leonardo opens a workshop among the …",["montagne","onde","nuvole"],"Giusto! Tra le montagne.","No: tra le montagne!","Leonardo apre un laboratorio tra le montagne.","Leonardo opens a workshop among the mountains."),
+  story("Il re degli occhiali", None, [("Il laboratorio si chiama Luxottica e cresce. Compra marchi famosi di occhiali da sole, anche americani.","The workshop is called Luxottica and it grows. It buys famous sunglasses brands, American ones too."),
+   ("Oggi è l'azienda di occhiali più grande del mondo. Il bambino dei Martinitt diventa uno degli uomini più ricchi d'Italia.","Today it's the biggest eyewear company in the world. The boy from the Martinitt becomes one of the richest men in Italy.")]),
+  Q(q="abbina", title="Le parole di oggi", pairs=[["gli occhiali","glasses"],["il sole","sun"],["la montagna","mountain"],["il laboratorio","workshop"]], order=[2,0,3,1], good="Perfetto! Quattro coppie su quattro.", goodEn="Perfect! Four pairs out of four."),
+  story("Tutti i marchi del corso", fig("anni"), [("Muovi la linea del tempo: in che anno nasce ogni marchio del corso?","Move the timeline: in which year was each brand in the course born?")]),
+  Q(q="ascolta", line="Gli occhiali italiani sono famosi in tutto il mondo.", before="Gli occhiali italiani sono famosi in tutto il", after=".", en="Italian glasses are famous all over the world.", opts=["mondo","mare","giorno"], ok=0, good="Giusto! Hai sentito bene.", bad="No: in tutto il mondo.", skipped="Nessun problema! Era: in tutto il mondo."),
+  story("Fine del viaggio", None, [("Nutella, moka, pasta, Vespa, Cinquecento, Ferrari, Olivetti e occhiali: dietro ogni marchio c'è una storia di famiglia e un'idea.","Nutella, moka, pasta, Vespa, 500, Ferrari, Olivetti and glasses: behind every brand there's a family story and an idea."),
+   ("La prossima volta che vedi questi nomi, ricordi la loro storia. Bravo!","Next time you see these names, you'll remember their story. Well done!")], cta="Finisci la lezione")]))

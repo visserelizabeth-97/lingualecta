@@ -1,0 +1,18 @@
+/* ============================================================
+   FACT NOTES (for reviewers)
+   - Bacteriophages ("phages", from Greek phagein = to eat) infect only bacteria; with ~10^31 they are the most numerous
+     biological entities, more than the stars in the observable universe. A phage injects its DNA, the cell makes new phages and
+     bursts (lysis). Phage attacks are a long-standing problem in dairy fermentation. A typical bacterium (E. coli) is ~2 µm long,
+     a tailed phage ~0.2 µm.
+   - Danisco (Danish food-ingredients company) made starter cultures for yogurt and cheese. Barrangou, Horvath et al., Science
+     315 (2007): Streptococcus thermophilus that survived phage attack had new spacers matching the phage.
+   - Francisco Mojica (University of Alicante) began his PhD in 1989 on Haloferax mediterranei (an archaeon, written here as
+     "microbo") from the Santa Pola salt marshes; found ~30-letter repeats; he and Ruud Jansen agreed on the name CRISPR in 2001
+     (published 2002). In 2003 he saw the spacers came from viruses; journals rejected the paper; published 2005 (J Mol Evol).
+     Pink salt ponds: halophilic archaea and Dunaliella algae; flamingos get their colour from carotenoids in their food.
+   - Mechanism: spacer acquisition, CRISPR RNA, Cas protein cuts matching DNA; spacers are inherited when the cell divides.
+   - Charpentier and Doudna met at a conference in San Juan, Puerto Rico, in March 2011 and walked in the old town; Jinek et al.,
+     Science, June 2012: Cas9 programmable with a ~20-letter guide. Nobel Prize in Chemistry 2020, the first science Nobel shared
+     only by women.
+   The Italian should be checked by a native speaker before wider release.
+   ============================================================ */

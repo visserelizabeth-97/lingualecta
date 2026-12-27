@@ -1,0 +1,142 @@
+anfiteatro: {
+  meta: { id:"anfiteatro", n:3, it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", key:"lingualecta:pompei:anfiteatro:v1",
+    hero:"amphi", found:"elmo", kind:"object", loot:"elmo", addSay:"Aggiunto alle tue scoperte!", nextId:"vesuvio",
+    endFox:{ it:"Guarda! Nello scrigno c'è un elmo da gladiatore… è pesante!", en:"Look! There's a gladiator's helmet in the chest… it's heavy!" },
+    app:{ id:"pompei/anfiteatro:fact", kind:"fact", lessonId:"pompei/anfiteatro", title:"L'elmo del gladiatore",
+      fact:"Pompeii's amphitheatre, built in 70 BC, is the oldest stone Roman amphitheatre we know. It held about 20,000 people; after a riot in AD 59, Rome banned games there for ten years.", topic:"Spettacoli", place:"Pompei, anfiteatro", era:"70 a.C. – 79 d.C.", href:"/courses/pompei",
+      image:{ src:"images/7413684858fb.jpg", alt:"A decorated bronze helmet with a wide brim and a face grille" } } },
+  warm: [
+    { it:"il gladiatore", en:"the gladiator", c:["#9a6b3a","#7a5229","#5d3e1f"] },
+    { it:"l'anfiteatro", en:"the amphitheatre", c:["#b5532e","#8c3c1f","#6e2f18"] },
+    { it:"combattere", en:"to fight", c:["#c0392b","#962d22","#73231a"] },
+    { it:"la rissa", en:"the brawl, the riot", c:["#5e6873","#47505a","#353c44"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"L'anfiteatro" },
+      { k:"fig", f:"arena" },
+      { k:"p", it:"Sui muri abbiamo letto i nomi dei gladiatori. Oggi andiamo a vederli!", en:"On the walls we read the names of gladiators. Today we go and watch them!" },
+      { k:"p", it:"In fondo alla città c'è l'anfiteatro. È costruito nel 70 avanti Cristo: è il più antico anfiteatro romano in pietra che conosciamo.", en:"At the edge of town is the amphitheatre. It was built in 70 BC: it's the oldest stone Roman amphitheatre we know." },
+      { k:"p", it:"È più vecchio del Colosseo di più di cento anni!", en:"It's more than a hundred years older than the Colosseum!" }
+    ]},
+    /* question 1 · format H "Scopri la foto" */
+    { type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore","Una pentola","Una lanterna"], ok:0,
+      fact:"È un elmo da gladiatore, trovato a Pompei. La griglia protegge il viso.", factEn:"It's a gladiator's helmet, found in Pompeii. The grille protects the face." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Lo spettacolo" },
+      { k:"p", it:"I gladiatori combattono davanti al pubblico. Ci sono anche cacce con animali selvatici.", en:"Gladiators fight in front of the crowd. There are also hunts with wild animals." },
+      { k:"p", it:"Spesso i gladiatori sono schiavi. Ma i più bravi diventano famosi, come i calciatori di oggi.", en:"Gladiators are often slaves. But the best ones become famous, like today's footballers." }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"I gladiatori combattono davanti al", after:".", en:"The gladiators fight in front of the …",
+        opts:["pubblico","forno","mare"], ok:0,
+        good:"Giusto! Davanti al pubblico.", bad:"No: davanti al pubblico!", say:"I gladiatori combattono davanti al pubblico.", sayEn:"The gladiators fight in front of the crowd." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"La rissa del 59" },
+      { k:"photo", f:"riot" },
+      { k:"p", it:"Nel 59 dopo Cristo arrivano all'anfiteatro anche i tifosi di Nocera, una città vicina.", en:"In AD 59 fans from Nuceria, a nearby town, also come to the amphitheatre." },
+      { k:"p", it:"Prima ci sono gli insulti, poi le pietre, poi le spade. Molti muoiono. Questo dipinto racconta la rissa.", en:"First there are insults, then stones, then swords. Many die. This painting tells the story of the riot." }
+    ]},
+    /* question 3 · format D "Fai una stima" */
+    { type:"quiz", q:"stima", cta:"Continua", ask:"Quante persone entrano nell'anfiteatro?", askEn:"How many people fit in the amphitheatre?",
+      min:0, max:40000, step:1000, start:5000, truth:20000, near:3000, per:5000, unit:"persone", legend:"= 5.000 persone", pre:"circa ", aria:"Quante persone?",
+      fact:"Circa ventimila: forse tutta la città!", factEn:"About twenty thousand: perhaps the whole town!" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Dieci anni di silenzio" },
+      { k:"p", it:"Il Senato di Roma punisce Pompei: niente gladiatori per dieci anni!", en:"The Senate in Rome punishes Pompeii: no gladiators for ten years!" },
+      { k:"p", it:"Ma nel 62 c'è un forte terremoto, e l'anfiteatro riapre prima.", en:"But in 62 there's a strong earthquake, and the amphitheatre reopens early." }
+    ]},
+    /* question 4 · format C "Chi sono?" */
+    { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A town is talking.",
+      clues:[ "Sono una città vicina a Pompei.", "Nel 59 i miei tifosi vanno all'anfiteatro.", "Dopo la rissa, Pompei è punita." ],
+      cluesEn:[ "I'm a town near Pompeii.", "In 59 my fans go to the amphitheatre.", "After the riot, Pompeii is punished." ],
+      opts:["Nocera","Roma","Napoli"], ok:0, tag:"Bravissimo!",
+      solved:"Sono Nocera: una vecchia rivale di Pompei!", solvedEn:"I'm Nuceria: an old rival of Pompeii!" },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"La montagna tranquilla" },
+      { k:"p", it:"Nel 62 la terra trema. Ma nessuno pensa alla montagna sopra la città: il Vesuvio.", en:"In 62 the ground shakes. But no one thinks about the mountain above the town: Vesuvius." },
+      { k:"p", it:"Nella prossima lezione: il giorno del Vesuvio.", en:"In the next lesson: the day of Vesuvius." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.jpg", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"", url:"",
+    qEn:"A cloud shaped like a pine tree, a seventeen-year-old who writes it all down, and his uncle who sails towards the volcano." },
+  disc: { id:"pompei/anfiteatro:fact", it:"L'elmo del gladiatore", en:"The gladiator's helmet",
+    fact:"L'anfiteatro di Pompei, del 70 avanti Cristo, è il più antico anfiteatro romano in pietra che conosciamo. Ci entrano circa ventimila persone.", factEn:"Pompeii's amphitheatre, from 70 BC, is the oldest stone Roman amphitheatre we know. About twenty thousand people fit inside." },
+  words: [ { it:"il gladiatore", en:"the gladiator" }, { it:"l'anfiteatro", en:"the amphitheatre" }, { it:"combattere", en:"to fight" }, { it:"la rissa", en:"the riot" } ]
+},
+vesuvio: {
+  meta: { id:"vesuvio", n:4, it:"Il giorno del Vesuvio", en:"The day of Vesuvius", key:"lingualecta:pompei:vesuvio:v1",
+    hero:"vesuvius", found:"lettera", kind:"object", loot:"lettera", addSay:"Aggiunta alle tue scoperte!", nextId:"calchi",
+    endFox:{ it:"Nello scrigno c'è una lettera di Plinio: «Ti racconto la morte di mio zio…»", en:"In the chest there's a letter from Pliny: 'I'll tell you about my uncle's death…'" },
+    app:{ id:"pompei/vesuvio:fact", kind:"fact", lessonId:"pompei/vesuvio", title:"La lettera di Plinio",
+      fact:"Pliny the Younger, aged 17, watched the eruption from Misenum and described it in two letters to the historian Tacitus: the first eyewitness account of an eruption.", topic:"Il Vesuvio", place:"Miseno · Pompei", era:"79 d.C.", href:"/courses/pompei",
+      image:{ src:"images/90b1b2eb8130.jpg", alt:"A stone relief of a Roman writer seated at a desk" } } },
+  warm: [
+    { it:"il vulcano", en:"the volcano", c:["#c0503a","#94392a","#742d21"] },
+    { it:"la cenere", en:"the ash", c:["#7d7468","#5f584f","#47423b"] },
+    { it:"la nuvola", en:"the cloud", c:["#6b7a86","#505c66","#3c454d"] },
+    { it:"scappare", en:"to run away, to escape", c:["#3f6fa3","#2a5079","#203e5e"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Anno 79 dopo Cristo" },
+      { k:"photo", f:"crater" },
+      { k:"p", it:"Fino ad ora abbiamo visto la vita di Pompei. Oggi arriva il giorno che cambia tutto.", en:"So far we've seen life in Pompeii. Today comes the day that changes everything." },
+      { k:"p", it:"Per i romani il Vesuvio è una montagna verde, con vigne e boschi. Nessuno sa che è un vulcano.", en:"For the Romans, Vesuvius is a green mountain with vineyards and woods. No one knows it's a volcano." },
+      { k:"p", it:"Ma nel 79 dopo Cristo, verso mezzogiorno, la montagna esplode.", en:"But in AD 79, around midday, the mountain explodes." }
+    ]},
+    /* question 1 · format I "Quale foto?" */
+    { type:"quiz", q:"foto", cta:"Continua", ask:"Quale dipinto mostra l'eruzione?", askEn:"Which painting shows the eruption?",
+      photos:["bryullov","riot","breadfresco"], ok:0,
+      fact:"Questo! «L'ultimo giorno di Pompei» di Karl Brjullov, del 1833: la gente scappa mentre le case cadono.", factEn:"This one! 'The Last Day of Pompeii' by Karl Bryullov, from 1833: people flee as the houses fall." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Una nuvola come un pino" },
+      { k:"photo", f:"pliny" },
+      { k:"p", it:"Dall'altra parte del golfo, a Miseno, un ragazzo di diciassette anni guarda il cielo. Si chiama Plinio il Giovane.", en:"On the other side of the bay, at Misenum, a seventeen-year-old boy looks at the sky. His name is Pliny the Younger." },
+      { k:"p", it:"Vede una nuvola enorme, alta e larga in cima, come un pino. Più tardi racconta tutto in due lettere.", en:"He sees an enormous cloud, tall and wide at the top, like a pine tree. Later he tells it all in two letters." }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Plinio vede una nuvola alta e larga, come un", after:".", en:"Pliny sees a tall, wide cloud, like a …",
+        opts:["pino","gatto","pane"], ok:0,
+        good:"Giusto! Come un pino.", bad:"No: come un pino!", say:"Plinio vede una nuvola alta e larga, come un pino.", sayEn:"Pliny sees a tall, wide cloud, like a pine tree." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Lo zio Plinio" },
+      { k:"p", it:"Suo zio, Plinio il Vecchio, comanda le navi romane a Miseno. Parte con le navi per aiutare le persone vicino al vulcano.", en:"His uncle, Pliny the Elder, commands the Roman fleet at Misenum. He sets off with the ships to help the people near the volcano." },
+      { k:"p", it:"Ma non torna: muore sulla spiaggia di Stabia.", en:"But he doesn't come back: he dies on the beach at Stabiae." }
+    ]},
+    /* question 3 · format B "Chi è più grande?" */
+    { type:"quiz", q:"confronto", cta:"Continua", ask:"Chi è più alto: il Vesuvio o la nuvola dell'eruzione?", askEn:"Which is taller: Vesuvius or the eruption cloud?",
+      a:{ it:"il Vesuvio", en:"Vesuvius", size:"circa 1.300 metri", art:'<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M10 74 L42 50 L58 50 L90 74Z" fill="#8a7f72"/><path d="M42 50 L50 46 L58 50" fill="#6b6259"/></svg>' },
+      b:{ it:"la nuvola", en:"the cloud", size:"più di 30 chilometri", art:'<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M36 76 L46 66 L54 66 L64 76Z" fill="#8a7f72"/><path d="M48 66 V22" stroke="#9a948c" stroke-width="8"/><ellipse cx="50" cy="16" rx="34" ry="12" fill="#b3ada5"/><ellipse cx="36" cy="12" rx="14" ry="8" fill="#c4bfb8"/><ellipse cx="62" cy="11" rx="16" ry="8" fill="#c4bfb8"/></svg>' },
+      ok:1, fact:"La nuvola! Sale nel cielo per più di trenta chilometri: molto più in alto degli aerei.", factEn:"The cloud! It rises more than thirty kilometres into the sky: far higher than planes fly." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Cenere e pietre" },
+      { k:"p", it:"Per ore cadono cenere e piccole pietre. I tetti crollano. Molte persone scappano.", en:"For hours ash and small stones fall. Roofs collapse. Many people run away." },
+      { k:"p", it:"La mattina dopo arriva una nuvola di gas caldissimo. Pompei sparisce sotto metri di cenere.", en:"The next morning a cloud of scorching gas arrives. Pompeii disappears under metres of ash." }
+    ]},
+    /* question 4 · format 1 "Scegli la risposta" */
+    { type:"quiz", q:"scegli", cta:"Continua", ask:"Chi racconta l'eruzione nelle sue lettere?", askEn:"Who describes the eruption in his letters?",
+      opts:[ { it:"Plinio il Giovane", en:"Pliny the Younger" }, { it:"Plinio il Vecchio", en:"Pliny the Elder" }, { it:"Un gladiatore", en:"A gladiator" } ], ok:0,
+      good:"Giusto!", bad:"Quasi!", fact:"Plinio il Giovane: le sue lettere sono il primo racconto di un'eruzione.", factEn:"Pliny the Younger: his letters are the first account of an eruption." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Una data misteriosa" },
+      { k:"p", it:"Per secoli la data è il 24 agosto. Ma nel 2018 gli archeologi trovano una scritta a carbone: forse l'eruzione è in autunno!", en:"For centuries the date was 24 August. But in 2018 archaeologists found a charcoal inscription: maybe the eruption was in autumn!" },
+      { k:"p", it:"Nella prossima lezione: che cosa resta sotto la cenere?", en:"In the next lesson: what is left under the ash?" }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/5b87f77d8fda.jpg", pos:"50% 50%", alt:"Una vecchia foto di un giardino romano con una vasca di marmo e operai sugli scavi", credit:"", url:"",
+    qEn:"Holes in the hardened ash, an archaeologist with a bucket of plaster, and a gold bracelet that DNA reread in 2024." },
+  disc: { id:"pompei/vesuvio:fact", it:"La lettera di Plinio", en:"Pliny's letter",
+    fact:"Plinio il Giovane, a diciassette anni, guarda l'eruzione da Miseno e la racconta in due lettere: è il primo racconto di un'eruzione.", factEn:"Pliny the Younger, at seventeen, watched the eruption from Misenum and described it in two letters: the first account of an eruption." },
+  words: [ { it:"il vulcano", en:"the volcano" }, { it:"la cenere", en:"the ash" }, { it:"la nuvola", en:"the cloud" }, { it:"scappare", en:"to run away" } ]
+},

@@ -1,0 +1,15 @@
+/* eruption, Cas9 and gene-drive animations (27 Dec 2026) */
+@media (prefers-reduced-motion: no-preference){
+  .eru-ash circle{animation:eruash 2s linear infinite}@keyframes eruash{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(170px);opacity:.2}}
+  .eru-glow{animation:eruglow .8s ease-in-out infinite alternate}@keyframes eruglow{to{opacity:.4}}
+  .eru-surge{animation:erusurge 2.4s ease-out both}@keyframes erusurge{from{transform:translateX(-180px) scaleX(.3);opacity:0}to{transform:none;opacity:.9}}
+  .c9-glow{animation:c9glow .9s ease-in-out infinite alternate}@keyframes c9glow{to{opacity:.3}}
+  .c9-snip{animation:c9snip .5s ease 2}@keyframes c9snip{50%{transform:translate(0,0) rotate(25deg)}}
+  .gd-m.flip{animation:gdflip .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes gdflip{from{transform:scale(.2)}}
+  .gd-m.die{animation:gddie .8s ease both}@keyframes gddie{from{opacity:1}to{opacity:0;transform:translateY(8px) scale(.6)}}
+  .c9-blob{animation:c9slide 1.2s cubic-bezier(.5,0,.3,1) both}@keyframes c9slide{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+  .c9-l{animation:c9l .6s ease forwards}.c9-r{animation:c9r .6s ease forwards}@keyframes c9l{to{transform:translateX(-10px)}}@keyframes c9r{to{transform:translateX(10px)}}
+}
+.gd-m.gone{opacity:0}
+
+@media (prefers-reduced-motion: reduce){.c9-l{transform:translateX(-10px)}.c9-r{transform:translateX(10px)}}

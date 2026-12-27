@@ -1,0 +1,83 @@
+let NEXT = { it:"I muri parlano", en:"The walls talk", img:"../../images/a9393a364074.jpg", pos:"50% 50%", alt:"Grandi lettere rosse dipinte su un vecchio muro", credit:"Katharine Sykes", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
+  qEn:"Election posters, love messages and insults: what the people of Pompeii wrote on their walls." };
+let DISCOVERY = { id:"pompei/mattina:fact", it:"Il pane di Pompei", en:"Pompeii bread",
+  fact:"A Pompei ci sono circa trentacinque panetterie. Il pane è rotondo e diviso in otto pezzi: alcuni sono rimasti nel forno per quasi duemila anni.", factEn:"Pompeii had about thirty-five bakeries. The bread was round and divided into eight pieces: some loaves stayed in the oven for almost two thousand years." };
+let WORDS = [ { it:"il pane", en:"the bread" }, { it:"il fornaio", en:"the baker" }, { it:"la strada", en:"the street" }, { it:"la pietra", en:"the stone" } ];
+let LESSON = { id:"mattina", n:1, it:"Una mattina a Pompei", en:"A morning in Pompeii", key:"lingualecta:pompei:mattina:v1",
+  hero:"forum", found:"pane", kind:"object", loot:"pane", nextId:"muri", addSay:"Aggiunto alle tue scoperte!",
+  endFox:{ it:"Guarda! Nello scrigno c'è un pane rotondo… di duemila anni fa!", en:"Look! There's a round loaf in the chest… from two thousand years ago!" },
+  app:{ id:"pompei/mattina:fact", kind:"fact", lessonId:"pompei/mattina", title:"Il pane di Pompei",
+    fact:"Pompeii had about thirty-five bakeries. Its round loaves, cut into eight pieces, were found still in the ovens.", topic:"Cibo e vita quotidiana", place:"Pompei", era:"I secolo d.C., prima del 79", href:"/courses/pompei",
+    image:{ src:"images/d2b663eb0e18.jpg", alt:"Ruins of a bakery in Pompeii: a brick oven and hourglass-shaped millstones" } } };
+
+const MORE = {
+muri: {
+  meta: { id:"muri", n:2, it:"I muri parlano", en:"The walls talk", key:"lingualecta:pompei:muri:v1",
+    hero:"graffiti", found:"manifesto", kind:"object", loot:"manifesto", addSay:"Aggiunto alle tue scoperte!", nextId:"anfiteatro",
+    endFox:{ it:"Guarda! Nello scrigno c'è un manifesto rosso: «Vota per me!»", en:"Look! There's a red poster in the chest: 'Vote for me!'" },
+    app:{ id:"pompei/muri:fact", kind:"fact", lessonId:"pompei/muri", title:"Il manifesto elettorale",
+      fact:"Pompeii was in the middle of an election campaign when it was buried: painted red notices on the walls ask people to vote for candidates.", topic:"Politica e scrittura", place:"Pompei, via dell'Abbondanza", era:"79 d.C.", href:"/courses/pompei",
+      image:{ src:"images/101ef148b38b.jpg", alt:"Big red painted letters across a long wall" } } },
+  warm: [
+    { it:"il muro", en:"the wall", c:["#b5532e","#8c3c1f","#6e2f18"] },
+    { it:"la scritta", en:"the writing, the inscription", c:["#c0392b","#962d22","#73231a"] },
+    { it:"votare", en:"to vote", c:["#3f6fa3","#2a5079","#203e5e"] },
+    { it:"il messaggio", en:"the message", c:["#8a5aa6","#6a4382","#503263"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Via dell'Abbondanza" },
+      { k:"photo", f:"electoral" },
+      { k:"p", it:"Nella prima lezione abbiamo visto il pane, le strade e il cibo. Oggi guardiamo i muri: a Pompei parlano!", en:"In the first lesson we saw the bread, the streets and the food. Today we look at the walls: in Pompeii they talk!" },
+      { k:"p", it:"Sui muri della città ci sono migliaia di scritte.", en:"On the town's walls there are thousands of inscriptions." },
+      { k:"p", it:"Alcune sono dipinte in rosso, con lettere grandi e belle. Sono manifesti per le elezioni!", en:"Some are painted in red, with big, beautiful letters. They're election posters!" }
+    ]},
+    /* question 1 · format 2 "Vero o falso" */
+    { type:"quiz", q:"vf", cta:"Continua", stmt:"Le grandi scritte rosse sono pubblicità per il pane.", en:"The big red inscriptions are adverts for bread.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Sono manifesti elettorali: chiedono di votare per qualcuno.", factEn:"They're election notices: they ask people to vote for someone." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Vota per me!" },
+      { k:"photo", f:"notice" },
+      { k:"p", it:"Pompei elegge ogni anno i suoi magistrati. Prima del voto, i muri si riempiono di nomi.", en:"Every year Pompeii elects its magistrates. Before the vote, the walls fill up with names." },
+      { k:"p", it:"Un manifesto dice, più o meno: «Tutti quelli che bevono fino a tardi votano per Vatia». Forse lo hanno scritto i suoi nemici!", en:"One notice says, more or less: 'All the late-night drinkers vote for Vatia.' Maybe his enemies wrote it!" }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Prima del voto, i muri si riempiono di", after:".", en:"Before the vote, the walls fill up with …",
+        opts:["nomi","fiori","finestre"], ok:0,
+        good:"Giusto! Di nomi.", bad:"No: di nomi!", say:"Prima del voto, i muri si riempiono di nomi.", sayEn:"Before the vote, the walls fill up with names." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Messaggi per tutti" },
+      { k:"photo", f:"redletters" },
+      { k:"p", it:"Ma non ci sono solo le elezioni. Sui muri le persone scrivono messaggi d'amore, saluti, conti e anche insulti.", en:"But it's not just elections. On the walls people write love messages, greetings, sums and even insults." },
+      { k:"p", it:"Qualcuno scrive: «Muro, ti ammiro: porti tante scritte noiose e non cadi!»", en:"Someone writes: 'Wall, I admire you: you carry so much boring writing and you don't fall down!'" }
+    ]},
+    /* question 3 · format 7 "Tocca la parola" */
+    { type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «walls».", toks:["Sui","muri","ci","sono","tante","scritte."], ok:1,
+      en:"On the walls there's lots of writing.", good:"Giusto! Muri = walls.", bad:"No: muri = walls." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Le scritte di un giorno" },
+      { k:"p", it:"Queste scritte sono come i nostri messaggi sul telefono: veloci, divertenti, a volte cattive.", en:"These inscriptions are like our phone messages: quick, funny, sometimes nasty." },
+      { k:"p", it:"Grazie al Vesuvio, sono rimaste sui muri per quasi duemila anni.", en:"Thanks to Vesuvius, they stayed on the walls for almost two thousand years." }
+    ]},
+    /* question 4 · format 6 "Ascolta e scegli" (listening) */
+    { type:"quiz", q:"ascolta", cta:"Continua",
+      line:"Sui muri ci sono messaggi d'amore.", before:"Sui muri ci sono messaggi d'", after:".", en:"On the walls there are love messages.",
+      opts:["amore","acqua","oro"], ok:0,
+      good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Dai muri all'arena" },
+      { k:"p", it:"Alcune scritte parlano anche dei gladiatori. Una dice: «Celado fa sospirare le ragazze!»", en:"Some inscriptions talk about gladiators too. One says: 'Celadus makes the girls sigh!'" },
+      { k:"p", it:"Nella prossima lezione andiamo all'anfiteatro.", en:"In the next lesson we go to the amphitheatre." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.jpg", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"", url:"",
+    qEn:"The oldest stone amphitheatre we know, twenty thousand fans, and a riot that closed the arena." },
+  disc: { id:"pompei/muri:fact", it:"Il manifesto elettorale", en:"The election poster",
+    fact:"Quando il Vesuvio esplode, a Pompei c'è una campagna elettorale: sui muri ci sono manifesti rossi con i nomi dei candidati.", factEn:"When Vesuvius erupts, Pompeii is in the middle of an election campaign: the walls carry red notices with the candidates' names." },
+  words: [ { it:"il muro", en:"the wall" }, { it:"la scritta", en:"the writing" }, { it:"votare", en:"to vote" }, { it:"il messaggio", en:"the message" } ]
+},

@@ -1,0 +1,138 @@
+gemelle: {
+  meta: { id:"gemelle", n:4, it:"Due gemelle in Cina", en:"Twin girls in China", key:"lingualecta:crispr-chi:gemelle:v1",
+    hero:"embrione", found:"embrione", kind:"lab", loot:"embrione", addSay:"Aggiunta al tuo laboratorio!", nextId:"decide",
+    endFox:{ it:"Nello scrigno c'è una linea rossa: è il confine che He Jiankui ha superato.", en:"In the chest there's a red line: it's the boundary He Jiankui crossed." },
+    lab:{ n:28, sym:"Em" } },
+  warm: [
+    { it:"l'embrione", en:"the embryo", c:["#d07a9a","#a8587a","#86455f"] },
+    { it:"le gemelle", en:"the twin girls", c:["#e0a03a","#b47d1d","#8f6214"] },
+    { it:"la prigione", en:"the prison", c:["#5e6873","#47505a","#353c44"] },
+    { it:"nascere", en:"to be born", c:["#4f9a5a","#2f7240","#245a32"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Hong Kong, novembre 2018" },
+      { k:"fig", f:"congresso" },
+      { k:"p", it:"Finora abbiamo parlato di animali. Oggi parliamo di persone: è la storia più discussa di CRISPR.", en:"So far we've talked about animals. Today we talk about people: it's the most debated story in CRISPR." },
+      { k:"p", it:"Nel novembre 2018 a Hong Kong c'è un grande congresso di scienziati.", en:"In November 2018 there's a big conference of scientists in Hong Kong." },
+      { k:"p", it:"Uno scienziato cinese, He Jiankui, fa un annuncio: «Sono nate due gemelle. Ho cambiato il loro DNA con CRISPR».", en:"A Chinese scientist, He Jiankui, makes an announcement: 'Twin girls have been born. I changed their DNA with CRISPR.'" }
+    ]},
+    /* question 1 · format 1 "Scegli la risposta" */
+    { type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa annuncia He Jiankui?", askEn:"What does He Jiankui announce?",
+      opts:[ { it:"Due gemelle con il DNA cambiato", en:"Twin girls with changed DNA" }, { it:"Una medicina contro la malaria", en:"A medicine against malaria" }, { it:"Un maiale che non si ammala", en:"A pig that doesn't get ill" } ], ok:0,
+      good:"Giusto!", bad:"Quasi!", fact:"Due gemelle: sono le prime persone nate con il DNA cambiato da CRISPR.", factEn:"Twin girls: the first people born with DNA changed by CRISPR." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il gene CCR5" },
+      { k:"fig", f:"embrione" },
+      { k:"p", it:"He ha cambiato il DNA degli embrioni, quando erano solo poche cellule.", en:"He changed the embryos' DNA when they were only a few cells." },
+      { k:"p", it:"Vuole chiudere una porta, il gene CCR5, per proteggere le bambine dal virus HIV. Il loro papà ha l'HIV.", en:"He wants to close a door, the CCR5 gene, to protect the girls from the HIV virus. Their dad has HIV." }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"He Jiankui cambia il DNA di due", after:".", en:"He Jiankui changes the DNA of two …",
+        opts:["gemelle","maiali","zanzare"], ok:0,
+        good:"Giusto! Due gemelle.", bad:"No: due gemelle!", say:"He Jiankui cambia il DNA di due gemelle.", sayEn:"He Jiankui changes the DNA of two twin girls." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Una linea rossa" },
+      { k:"p", it:"Il mondo è scioccato. Una modifica negli embrioni passa anche ai figli dei figli, per sempre.", en:"The world is shocked. A change in embryos also passes to the children's children, for ever." },
+      { k:"p", it:"E nessuno sa se è sicura. Le bambine non erano malate, e oggi ci sono altri modi per proteggersi dall'HIV.", en:"And no one knows if it's safe. The girls weren't ill, and today there are other ways to protect yourself from HIV." }
+    ]},
+    /* question 3 · format C "Chi sono?" */
+    { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something very small is talking.",
+      clues:[ "All'inizio sono solo poche cellule.", "Dopo nove mesi divento un bambino.", "Se cambi il mio DNA, cambi anche i miei figli." ],
+      cluesEn:[ "At the start I'm just a few cells.", "After nine months I become a baby.", "If you change my DNA, you change my children too." ],
+      opts:["un globulo rosso","un embrione","un virus"], ok:1, tag:"Bravissimo!",
+      solved:"Sono un embrione: il primo inizio di ogni persona.", solvedEn:"I'm an embryo: the very beginning of every person." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il processo" },
+      { k:"p", it:"Nel dicembre 2019 un tribunale cinese condanna He Jiankui a tre anni di prigione.", en:"In December 2019 a Chinese court sentences He Jiankui to three years in prison." },
+      { k:"p", it:"Esce nell'aprile 2022. Le bambine, dice lui, stanno bene. Ma nessuno può controllare.", en:"He comes out in April 2022. The girls, he says, are fine. But no one can check." }
+    ]},
+    /* question 4 · format 9 "Scrivi la parola" */
+    { type:"quiz", q:"scrivi", cta:"Continua", before:"He Jiankui va in prigione per tre", after:".", word:"anni",
+      en:"He Jiankui goes to prison for three years.", say:"He Jiankui va in prigione per tre anni.", sayEn:"He Jiankui goes to prison for three years." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"E adesso, chi decide?" },
+      { k:"p", it:"Gli scienziati, i governi o i cittadini? Chi decide che cosa si può fare con CRISPR?", en:"Scientists, governments or citizens? Who decides what can be done with CRISPR?" },
+      { k:"p", it:"Nell'ultima lezione tocca a te.", en:"In the last lesson it's your turn." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.jpg", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+    qEn:"Is it safe? Is it fair? Who pays? Three questions, the rules around the world, and your own answer." },
+  disc: { id:"crispr-chi/gemelle:fact", it:"La linea rossa", en:"The red line",
+    fact:"Nel 2018 He Jiankui cambia il DNA di due embrioni. Una modifica negli embrioni passa ai figli dei figli: per questo molti paesi la vietano.", factEn:"In 2018 He Jiankui changed the DNA of two embryos. A change in embryos passes to the children's children: that's why many countries ban it." },
+  words: [ { it:"l'embrione", en:"the embryo" }, { it:"le gemelle", en:"the twin girls" }, { it:"la prigione", en:"the prison" }, { it:"nascere", en:"to be born" } ]
+},
+decide: {
+  meta: { id:"decide", n:5, it:"Chi decide?", en:"Who decides?", key:"lingualecta:crispr-chi:decide:v1",
+    hero:"atene", found:"regole", kind:"lab", loot:"regole", addSay:"Aggiunte al tuo laboratorio!",
+    endFox:{ it:"Nello scrigno c'è una bilancia: da una parte i rischi, dall'altra le speranze.", en:"In the chest there's a pair of scales: risks on one side, hopes on the other." },
+    lab:{ n:29, sym:"Rg" } },
+  warm: [
+    { it:"decidere", en:"to decide", c:["#3f6fa3","#2a5079","#203e5e"] },
+    { it:"la regola", en:"the rule", c:["#8a5aa6","#6a4382","#503263"] },
+    { it:"giusto", en:"right, fair", c:["#4f9a5a","#2f7240","#245a32"] },
+    { it:"vietare", en:"to ban", c:["#c0503a","#94392a","#742d21"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Tocca a te" },
+      { k:"fig", f:"bilancia" },
+      { k:"p", it:"Ultima lezione! Hai visto maiali, zanzare, lupi e bambini. Oggi non c'è una sola risposta giusta.", en:"Last lesson! You've seen pigs, mosquitoes, wolves and babies. Today there's no single right answer." },
+      { k:"p", it:"CRISPR è uno strumento potente. È come un coltello: può servire per cucinare o per fare male.", en:"CRISPR is a powerful tool. It's like a knife: it can be used to cook or to hurt." },
+      { k:"p", it:"Per questo i paesi fanno delle regole. Ma ogni paese ha le sue.", en:"That's why countries make rules. But every country has its own." }
+    ]},
+    /* question 1 · format E "La volpe chiede" (fox chat) */
+    { type:"quiz", q:"chat", cta:"Continua",
+      turns:[ { fox:{ it:"In Italia si può cambiare il DNA di un embrione per far nascere un bambino?", en:"In Italy, can you change an embryo's DNA to have a baby?" },
+                opts:[ { it:"No, la legge lo vieta.", en:"No, the law bans it.", ok:true }, { it:"Sì, basta pagare.", en:"Yes, you just have to pay." } ] },
+              { fox:{ it:"E una medicina come quella di Victoria, che cambia le cellule del sangue?", en:"And a medicine like Victoria's, which changes blood cells?" },
+                opts:[ { it:"Sì: in Europa è approvata dal 2024.", en:"Yes: in Europe it has been approved since 2024.", ok:true }, { it:"No, CRISPR è sempre vietato.", en:"No, CRISPR is always banned." } ] } ],
+      end:{ it:"Esatto! Le regole dipendono da che cosa cambi: le cellule di un malato, o un embrione.", en:"Exactly! The rules depend on what you change: a patient's cells, or an embryo." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Tre domande" },
+      { k:"p", it:"Gli esperti fanno spesso tre domande. È sicuro? È giusto? E chi paga?", en:"Experts often ask three questions. Is it safe? Is it fair? And who pays?" },
+      { k:"p", it:"Una cura che costa due milioni di dollari, per esempio, è giusta se solo i ricchi possono averla?", en:"A cure that costs two million dollars, for example: is it fair if only rich people can have it?" }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Gli esperti chiedono: è sicuro? È giusto? E chi", after:"?", en:"Experts ask: is it safe? Is it fair? And who …?",
+        opts:["paga","mangia","dorme"], ok:0,
+        good:"Giusto! Chi paga?", bad:"No: chi paga?", say:"Gli esperti chiedono: è sicuro? È giusto? E chi paga?", sayEn:"Experts ask: is it safe? Is it fair? And who pays?" } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Le regole nel mondo" },
+      { k:"p", it:"Molti paesi vietano di cambiare il DNA degli embrioni per far nascere un bambino. Anche l'Italia lo vieta.", en:"Many countries ban changing embryos' DNA to have a baby. Italy bans it too." },
+      { k:"p", it:"Per le piante e gli animali, invece, le regole cambiano da paese a paese. Nel 2026 l'Europa approva nuove regole per le piante.", en:"For plants and animals, on the other hand, the rules vary from country to country. In 2026 Europe approves new rules for plants." }
+    ]},
+    /* question 3 · format 3 "Completa la frase" */
+    { type:"quiz", q:"completa", cta:"Continua",
+      before:"Molti paesi vietano di cambiare il DNA degli", after:".", en:"Many countries ban changing the DNA of …",
+      opts:["embrioni","pomodori","maiali"], ok:0,
+      good:"Giusto! Degli embrioni.", bad:"No: degli embrioni!", say:"Molti paesi vietano di cambiare il DNA degli embrioni.", sayEn:"Many countries ban changing the DNA of embryos." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"E tu?" },
+      { k:"p", it:"Un maiale che non si ammala? Zanzare che scompaiono? Un lupo che torna?", en:"A pig that doesn't get ill? Mosquitoes that disappear? A wolf that comes back?" },
+      { k:"p", it:"Non c'è una risposta per tutti. Ma ora conosci i fatti, e puoi decidere anche tu.", en:"There's no answer for everyone. But now you know the facts, and you can decide too." }
+    ]},
+    /* question 4 · format G "Ripeti a voce" (speaking) */
+    { type:"quiz", q:"ripeti", cta:"Continua", line:"Ora posso decidere anche io.", en:"Now I can decide too." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Fine del viaggio" },
+      { k:"p", it:"Dal DNA nel castello di Miescher fino alle domande di oggi: hai fatto un lungo viaggio!", en:"From DNA in Miescher's castle to today's questions: you've come a long way!" },
+      { k:"p", it:"Grazie, e alla prossima!", en:"Thank you, and see you next time!" }
+    ]},
+    { type:"end" }
+  ],
+  next: null,
+  disc: { id:"crispr-chi/decide:fact", it:"Le regole di CRISPR", en:"The rules of CRISPR",
+    fact:"Molti paesi, tra cui l'Italia, vietano di cambiare il DNA degli embrioni per far nascere un bambino. Le cure sulle cellule dei malati, invece, sono permesse se sono sicure.", factEn:"Many countries, Italy included, ban changing embryos' DNA to have a baby. Treatments on patients' cells, however, are allowed if they're safe." },
+  words: [ { it:"decidere", en:"to decide" }, { it:"la regola", en:"the rule" }, { it:"giusto", en:"right, fair" }, { it:"vietare", en:"to ban" } ]
+}
+};

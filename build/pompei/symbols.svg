@@ -1,0 +1,39 @@
+    <symbol id="pane" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="58" rx="38" ry="26" fill="#c98a3a" stroke="#8a5a22" stroke-width="3"/><ellipse cx="50" cy="52" rx="34" ry="20" fill="#dba35a"/>
+      <g stroke="#8a5a22" stroke-width="2.5" stroke-linecap="round"><path d="M50 33 V71 M17 52 H83 M27 38 L73 66 M73 38 L27 66"/></g>
+      <circle cx="50" cy="52" r="6" fill="#c98a3a" stroke="#8a5a22" stroke-width="2"/>
+    </symbol>
+    <symbol id="manifesto" viewBox="0 0 100 100">
+      <rect x="10" y="20" width="80" height="60" rx="3" fill="#efe3c6" stroke="#c9b48a" stroke-width="2.5"/>
+      <g font-family="Georgia,serif" font-weight="700" fill="#b0281e" text-anchor="middle"><text x="50" y="46" font-size="18">VATIAM</text><text x="50" y="68" font-size="14">AED · OVF</text></g>
+    </symbol>
+    <symbol id="elmo" viewBox="0 0 100 100">
+      <path d="M18 70 Q14 40 32 26 Q50 14 68 26 Q86 40 82 70 Z" fill="#c9a03a" stroke="#8a6a22" stroke-width="3"/>
+      <path d="M10 70 H90 Q86 80 50 80 Q14 80 10 70Z" fill="#b08a2a" stroke="#8a6a22" stroke-width="3"/>
+      <rect x="34" y="40" width="32" height="26" rx="4" fill="#5e4a2a"/><g stroke="#c9a03a" stroke-width="2"><path d="M34 48 H66 M34 56 H66 M42 40 V66 M50 40 V66 M58 40 V66"/></g>
+      <path d="M50 14 Q56 4 70 8" fill="none" stroke="#b5532e" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="lettera" viewBox="0 0 100 100">
+      <path d="M22 18 H78 V82 H22Z" fill="#f2e6c8" stroke="#b89a64" stroke-width="2.5"/>
+      <g stroke="#7d6a4a" stroke-width="2" stroke-linecap="round"><path d="M30 30 H70 M30 40 H66 M30 50 H70 M30 60 H62 M30 70 H56"/></g>
+      <path d="M14 18 Q22 10 30 18 M70 82 Q78 90 86 82" fill="none" stroke="#b89a64" stroke-width="3"/>
+      <circle cx="70" cy="70" r="8" fill="#b0281e"/>
+    </symbol>
+    <symbol id="bracciale" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="54" rx="34" ry="26" fill="none" stroke="#d9a62a" stroke-width="9"/>
+      <ellipse cx="50" cy="54" rx="34" ry="26" fill="none" stroke="#f2cf6a" stroke-width="3" stroke-dasharray="6 6"/>
+      <g transform="translate(78 40)"><ellipse rx="10" ry="7" fill="#d9a62a" stroke="#a07a1a" stroke-width="2"/><circle cx="3" cy="-2" r="1.6" fill="#3a2a10"/></g>
+      <g transform="translate(22 66)"><ellipse rx="10" ry="7" fill="#d9a62a" stroke="#a07a1a" stroke-width="2"/><circle cx="-3" cy="-2" r="1.6" fill="#3a2a10"/></g>
+    </symbol>
+    <symbol id="focaccia" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="66" rx="40" ry="14" fill="#c9cccd" stroke="#8f9598" stroke-width="2.5"/>
+      <ellipse cx="48" cy="58" rx="28" ry="10" fill="#dba35a" stroke="#a06a26" stroke-width="2"/>
+      <circle cx="38" cy="54" r="6" fill="#b8323a"/><ellipse cx="58" cy="55" rx="5" ry="3" fill="#7a4a2a"/><circle cx="48" cy="52" r="3" fill="#e8c450"/>
+      <path d="M78 34 H92 L89 50 Q85 54 81 50Z" fill="#c9c9c2" stroke="#8f9598" stroke-width="2"/><path d="M85 52 V62" stroke="#a7aaac" stroke-width="3"/>
+    </symbol>
+    <symbol id="pompline" viewBox="0 0 240 170">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 150 L90 60 L110 50 L130 60 L220 150"/><path d="M100 50 Q96 30 110 22 Q126 14 122 2"/>
+        <path d="M40 150 V120 M70 150 V112 M170 150 V112 M200 150 V120 M30 120 H80 M160 120 H210"/>
+      </g>
+    </symbol>

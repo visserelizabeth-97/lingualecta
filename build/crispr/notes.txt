@@ -1,0 +1,37 @@
+/* ============================================================
+   FACT NOTES (for reviewers)
+   - Bacteriophages ("phages", from Greek phagein = to eat) infect only bacteria; with ~10^31 they are the most numerous
+     biological entities, more than the stars in the observable universe. A phage injects its DNA, the cell makes new phages and
+     bursts (lysis). Phage attacks are a long-standing problem in dairy fermentation. A typical bacterium (E. coli) is ~2 µm long,
+     a tailed phage ~0.2 µm.
+   - Danisco (Danish food-ingredients company) made starter cultures for yogurt and cheese. Barrangou, Horvath et al., Science
+     315 (2007): Streptococcus thermophilus that survived phage attack had new spacers matching the phage.
+   - Francisco Mojica (University of Alicante) began his PhD in 1989 on Haloferax mediterranei (an archaeon, written here as
+     "microbo") from the Santa Pola salt marshes; found ~30-letter repeats; he and Ruud Jansen agreed on the name CRISPR in 2001
+     (published 2002). In 2003 he saw the spacers came from viruses; journals rejected the paper; published 2005 (J Mol Evol).
+     Pink salt ponds: halophilic archaea and Dunaliella algae; flamingos get their colour from carotenoids in their food.
+   - Mechanism: spacer acquisition, CRISPR RNA, Cas protein cuts matching DNA; spacers are inherited when the cell divides.
+   - Charpentier and Doudna met at a conference in San Juan, Puerto Rico, in March 2011 and walked in the old town; Jinek et al.,
+     Science, June 2012: Cas9 programmable with a ~20-letter guide. Nobel Prize in Chemistry 2020, the first science Nobel shared
+     only by women.
+   The Italian should be checked by a native speaker before wider release.
+   ============================================================
+
+ ============================================================
+   FACT NOTES (for reviewers)
+   - DNA repair after a Cas9 cut: the fast non-homologous end joining often adds or deletes a few letters, which switches a gene
+     off; with a template (homology-directed repair) a letter can be corrected, less often. Base editing (David Liu, 2016) changes
+     one letter without a double-strand cut; prime editing (2019) rewrites short stretches.
+   - Victoria Gray (Mississippi, mother of four) was treated in July 2019 in Nashville, the first US patient in the CRISPR trial
+     for sickle cell disease. The therapy (exa-cel, Casgevy) edits the patient's own blood stem cells outside the body to switch
+     fetal haemoglobin back on (it does not correct the sickle mutation); chemotherapy first, weeks in hospital. UK approval
+     16 Nov 2023 (world first), FDA 8 Dec 2023; US list price about $2.2 million.
+   - KJ Muldoon: born August 2024 in Philadelphia with CPS1 deficiency (ammonia builds up). A team at CHOP/Penn led by Rebecca
+     Ahrens-Nicklas and Kiran Musunuru made a personalised base-editing medicine in about six months, delivered in lipid
+     nanoparticles (~0.1 µm) that go mainly to the liver; first dose February 2025, two more after; home in June 2025
+     (Penn Medicine, NEJM, May 2025). A red blood cell is about 7–8 µm.
+   - The GABA tomato (Sanatech Seed, Japan) went on sale in 2021, the first CRISPR-edited food sold to the public; a part of one
+     gene (GAD3) was removed, no foreign DNA. The EU adopted new rules on plants from new genomic techniques in 2026 (NGT
+     category 1 treated like conventional plants; most rules apply from 2028).
+   The Italian should be checked by a native speaker before wider release.
+   ============================================================ */

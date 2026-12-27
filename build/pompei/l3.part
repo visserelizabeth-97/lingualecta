@@ -1,0 +1,143 @@
+calchi: {
+  meta: { id:"calchi", n:5, it:"Le forme nella cenere", en:"The shapes in the ash", key:"lingualecta:pompei:calchi:v1",
+    hero:"excav", found:"bracciale", kind:"object", loot:"bracciale", addSay:"Aggiunto alle tue scoperte!", nextId:"scavi",
+    endFox:{ it:"Nello scrigno c'è un bracciale d'oro a forma di serpente…", en:"In the chest there's a gold bracelet shaped like a snake…" },
+    app:{ id:"pompei/calchi:fact", kind:"fact", lessonId:"pompei/calchi", title:"Il bracciale d'oro",
+      fact:"From 1863 Giuseppe Fiorelli poured plaster into the hollows left in the ash. In the House of the Golden Bracelet an adult and a child were long thought to be mother and son; DNA in 2024 showed the adult was a man, not related to the child.", topic:"Archeologia", place:"Pompei, Casa del Bracciale d'Oro", era:"1863 · 2024", href:"/courses/pompei",
+      image:{ src:"images/b717fbaf5b69.jpg", alt:"A gold bracelet shaped like a coiled snake" } } },
+  warm: [
+    { it:"il gesso", en:"the plaster", c:["#9aa6b2","#7a8692","#5e6873"] },
+    { it:"il buco", en:"the hole", c:["#5e4128","#47301d","#352315"] },
+    { it:"la forma", en:"the shape", c:["#8a5aa6","#6a4382","#503263"] },
+    { it:"l'archeologo", en:"the archaeologist", c:["#a0724a","#7d5636","#5f4128"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Pompei, 1863" },
+      { k:"photo", f:"fiorelli" },
+      { k:"p", it:"Nell'ultima lezione la città scompare sotto la cenere. Oggi scopriamo che cosa resta.", en:"In the last lesson the town disappeared under the ash. Today we find out what is left." },
+      { k:"p", it:"Nel 1863 l'archeologo napoletano Giuseppe Fiorelli dirige gli scavi di Pompei.", en:"In 1863 the Neapolitan archaeologist Giuseppe Fiorelli is in charge of the Pompeii excavations." },
+      { k:"p", it:"Nella cenere dura trova dei buchi strani. Hanno la forma di una persona.", en:"In the hard ash he finds strange holes. They have the shape of a person." }
+    ]},
+    /* question 1 · format E "La volpe chiede" (fox chat) */
+    { type:"quiz", q:"chat", cta:"Continua",
+      turns:[ { fox:{ it:"Fiorelli, che cosa c'è in questi buchi?", en:"Fiorelli, what's in these holes?" },
+                opts:[ { it:"Il corpo non c'è più: è rimasta solo la forma.", en:"The body is gone: only the shape is left.", ok:true }, { it:"Ci sono monete d'oro.", en:"There are gold coins." } ] },
+              { fox:{ it:"E come fai a vedere la forma?", en:"And how can you see the shape?" },
+                opts:[ { it:"Verso il gesso liquido nel buco.", en:"I pour liquid plaster into the hole.", ok:true }, { it:"Guardo con una lente.", en:"I look with a magnifying glass." } ] } ],
+      end:{ it:"Che idea! Il gesso diventa duro e mostra la forma.", en:"What an idea! The plaster hardens and shows the shape." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il gesso" },
+      { k:"photo", f:"casts" },
+      { k:"p", it:"Fiorelli versa il gesso liquido nei buchi. Quando il gesso è duro, toglie la cenere.", en:"Fiorelli pours liquid plaster into the holes. When the plaster is hard, he removes the ash." },
+      { k:"p", it:"Appaiono le forme delle persone, con i vestiti e i sandali, nell'ultimo momento della loro vita.", en:"The shapes of people appear, with their clothes and sandals, at the last moment of their lives." }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Fiorelli versa il gesso liquido nei", after:".", en:"Fiorelli pours liquid plaster into the …",
+        opts:["buchi","forni","muri"], ok:0,
+        good:"Giusto! Nei buchi.", bad:"No: nei buchi!", say:"Fiorelli versa il gesso liquido nei buchi.", sayEn:"Fiorelli pours liquid plaster into the holes." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Più di cento calchi" },
+      { k:"p", it:"Oggi ci sono più di cento calchi di persone, e anche di animali, porte e mobili.", en:"Today there are more than a hundred casts of people, and of animals, doors and furniture too." },
+      { k:"p", it:"Dentro molti calchi ci sono ancora le ossa.", en:"Inside many casts the bones are still there." }
+    ]},
+    /* question 3 · format 9 "Scrivi la parola" */
+    { type:"quiz", q:"scrivi", cta:"Continua", before:"Fiorelli trova dei buchi nella", after:".", word:"cenere",
+      en:"Fiorelli finds holes in the ash.", say:"Fiorelli trova dei buchi nella cenere.", sayEn:"Fiorelli finds holes in the ash." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"La casa del bracciale" },
+      { k:"photo", f:"bracelet" },
+      { k:"p", it:"In una casa ci sono un adulto con un bracciale d'oro e un bambino. Per anni tutti pensano: è una mamma con il suo bambino.", en:"In one house there's an adult with a gold bracelet and a child. For years everyone thinks: it's a mother with her child." },
+      { k:"p", it:"Ma nel 2024 il DNA dice un'altra cosa: l'adulto è un uomo, e non è il padre del bambino.", en:"But in 2024 DNA tells a different story: the adult is a man, and he isn't the child's father." }
+    ]},
+    /* question 4 · format 3 "Completa la frase" */
+    { type:"quiz", q:"completa", cta:"Continua",
+      before:"Il DNA dice che l'adulto con il bracciale è un", after:".", en:"DNA says the adult with the bracelet is a …",
+      opts:["uomo","gatto","gladiatore"], ok:0,
+      good:"Giusto! È un uomo.", bad:"No: è un uomo!", say:"Il DNA dice che l'adulto con il bracciale è un uomo.", sayEn:"DNA says the adult with the bracelet is a man." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Le storie nella cenere" },
+      { k:"p", it:"I calchi ci ricordano che a Pompei vivevano persone vere, come noi.", en:"The casts remind us that real people, like us, lived in Pompeii." },
+      { k:"p", it:"Nell'ultima lezione: come ritroviamo Pompei, e che cosa troviamo ancora oggi.", en:"In the last lesson: how we found Pompeii again, and what we're still finding today." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/c03378667f17.jpg", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"", url:"",
+    qEn:"A king looking for treasure, an inscription with the town's name, four million visitors and a painting that looks like pizza." },
+  disc: { id:"pompei/calchi:fact", it:"Il bracciale d'oro", en:"The gold bracelet",
+    fact:"Nella Casa del Bracciale d'Oro tutti pensavano a una mamma con il suo bambino. Nel 2024 il DNA dice che l'adulto è un uomo, e non è il padre.", factEn:"In the House of the Golden Bracelet everyone thought it was a mother and her child. In 2024 DNA showed the adult was a man, and not the father." },
+  words: [ { it:"il gesso", en:"the plaster" }, { it:"il buco", en:"the hole" }, { it:"la forma", en:"the shape" }, { it:"l'archeologo", en:"the archaeologist" } ]
+},
+scavi: {
+  meta: { id:"scavi", n:6, it:"Pompei ritrovata", en:"Pompeii rediscovered", key:"lingualecta:pompei:scavi:v1", last:true,
+    hero:"via", found:"focaccia", kind:"object", loot:"focaccia", addSay:"Aggiunto alle tue scoperte!",
+    endFox:{ it:"Nello scrigno c'è un piatto d'argento con un pane rotondo… una pizza romana?", en:"In the chest there's a silver plate with a round flatbread… a Roman pizza?" },
+    app:{ id:"pompei/scavi:fact", kind:"fact", lessonId:"pompei/scavi", title:"L'antenato della pizza",
+      fact:"In 2023 the new digs in Regio IX found a still-life fresco of a silver plate with a round flatbread and fruit: perhaps a distant ancestor of pizza, without tomato or mozzarella.", topic:"Archeologia", place:"Pompei, Regio IX", era:"2023", href:"/courses/pompei",
+      image:{ src:"images/pm-natura.svg", alt:"Drawing: a silver plate with a round flatbread, fruit and a cup of wine" } } },
+  warm: [
+    { it:"lo scavo", en:"the excavation, the dig", c:["#a0724a","#7d5636","#5f4128"] },
+    { it:"il re", en:"the king", c:["#c9a03a","#a07d26","#7d611c"] },
+    { it:"il biglietto", en:"the ticket", c:["#3f7fbf","#2a5f99","#214a78"] },
+    { it:"il visitatore", en:"the visitor", c:["#4f9a5a","#2f7240","#245a32"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Napoli, 1748" },
+      { k:"photo", f:"crossroads" },
+      { k:"p", it:"Ultima lezione! Pompei resta sotto la cenere per quasi diciassette secoli. Poi qualcuno comincia a scavare.", en:"Last lesson! Pompeii stays under the ash for almost seventeen centuries. Then someone starts to dig." },
+      { k:"p", it:"Nel 1748 il re di Napoli, Carlo di Borbone, fa cominciare gli scavi. Cerca statue e tesori per il suo palazzo.", en:"In 1748 the king of Naples, Charles of Bourbon, has the excavations begun. He's looking for statues and treasures for his palace." },
+      { k:"p", it:"Nel 1763 gli operai trovano una scritta con il nome della città: è proprio Pompei!", en:"In 1763 the workers find an inscription with the town's name: it really is Pompeii!" }
+    ]},
+    /* question 1 · format G "Ripeti a voce" (speaking) */
+    { type:"quiz", q:"ripeti", cta:"Continua", line:"Pompei resta sotto la cenere.", en:"Pompeii stays under the ash." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Una città da visitare" },
+      { k:"photo", f:"basilica" },
+      { k:"p", it:"Più tardi gli archeologi lavorano con più attenzione. Fiorelli divide la città in nove regioni, con un numero per ogni casa.", en:"Later the archaeologists work more carefully. Fiorelli divides the town into nine regions, with a number for every house." },
+      { k:"p", it:"E apre Pompei ai visitatori di tutto il mondo, con il primo biglietto d'ingresso.", en:"And he opens Pompeii to visitors from all over the world, with the first entrance ticket." }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Fiorelli divide la città in nove", after:".", en:"Fiorelli divides the town into nine …",
+        opts:["regioni","forni","navi"], ok:0,
+        good:"Giusto! Nove regioni.", bad:"No: nove regioni!", say:"Fiorelli divide la città in nove regioni.", sayEn:"Fiorelli divides the town into nine regions." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Milioni di visitatori" },
+      { k:"p", it:"Oggi Pompei è uno dei luoghi più visitati d'Italia. Ogni anno arrivano milioni di persone.", en:"Today Pompeii is one of the most visited places in Italy. Millions of people come every year." },
+      { k:"p", it:"Per proteggere le rovine, dal 2024 possono entrare al massimo ventimila persone al giorno.", en:"To protect the ruins, since 2024 at most twenty thousand people a day can go in." }
+    ]},
+    /* question 3 · format A "Numero" */
+    { type:"quiz", q:"numero", cta:"Continua", ask:"Quanti visitatori arrivano a Pompei nel 2024, più o meno?", askEn:"About how many visitors came to Pompeii in 2024?",
+      opts:["40.000","400.000","4 milioni"], unit:"", ok:2, good:"Giusto!", bad:"Quasi!",
+      fact:"Più di quattro milioni: è un record!", factEn:"More than four million: a record!" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Una sorpresa nel 2023" },
+      { k:"photo", f:"natura" },
+      { k:"p", it:"Gli scavi continuano ancora oggi. Nel 2023 gli archeologi trovano un dipinto con un piatto d'argento.", en:"The excavations are still going on today. In 2023 archaeologists find a painting of a silver plate." },
+      { k:"p", it:"Sul piatto c'è un pane rotondo con la frutta. Sembra una pizza! Ma non può esserlo: mancano il pomodoro e la mozzarella.", en:"On the plate there's a round flatbread with fruit. It looks like a pizza! But it can't be: the tomato and mozzarella are missing." }
+    ]},
+    /* question 4 · format 4 "Abbina" */
+    { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
+      pairs:[ ["lo scavo","dig"], ["il re","king"], ["il biglietto","ticket"], ["il visitatore","visitor"] ], order:[2,0,3,1],
+      good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Fine del viaggio" },
+      { k:"p", it:"Pane, muri, gladiatori, il Vesuvio, i calchi e gli scavi: ora conosci Pompei!", en:"Bread, walls, gladiators, Vesuvius, the casts and the digs: now you know Pompeii!" },
+      { k:"p", it:"La prossima volta che vai a Napoli, prendi il treno per Pompei. Ti aspetta!", en:"Next time you go to Naples, take the train to Pompeii. It's waiting for you!" }
+    ]},
+    { type:"end" }
+  ],
+  next: null,
+  disc: { id:"pompei/scavi:fact", it:"L'antenato della pizza", en:"The ancestor of pizza",
+    fact:"Nel 2023 gli scavi trovano un dipinto con un pane rotondo e la frutta su un piatto d'argento: forse un lontano antenato della pizza.", factEn:"In 2023 the digs found a painting of a round flatbread with fruit on a silver plate: perhaps a distant ancestor of pizza." },
+  words: [ { it:"lo scavo", en:"the dig" }, { it:"il re", en:"the king" }, { it:"il biglietto", en:"the ticket" }, { it:"il visitatore", en:"the visitor" } ]
+}
+};

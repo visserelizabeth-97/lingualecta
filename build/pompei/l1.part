@@ -1,0 +1,66 @@
+
+/* lesson 1: Una mattina a Pompei */
+let STEPS = [
+  { type:"hero", cta:"Inizia" },
+  { type:"warmup", cta:"Continua" },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Pompei, anno 79" },
+      { k:"photo", f:"breadfresco" },
+      { k:"p", it:"Benvenuto nel corso su Pompei! In sei lezioni scopri una città romana, la sua vita di ogni giorno e il giorno terribile del Vesuvio.", en:"Welcome to the Pompeii course! In six lessons you'll discover a Roman town, its everyday life and the terrible day of Vesuvius." },
+      { k:"p", it:"Siamo a Pompei, una città romana vicino a Napoli. Qui vivono tra diecimila e ventimila persone.", en:"We're in Pompeii, a Roman town near Naples. Between ten and twenty thousand people live here." },
+      { k:"p", it:"È mattina presto e il sole non c'è ancora. Ma i fornai lavorano già.", en:"It's early morning and the sun isn't up yet. But the bakers are already at work." }
+  ]},
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Le pietre nella strada" },
+      { k:"photo", f:"stones" },
+      { k:"p", it:"Le strade di Pompei sono fatte di grandi pietre. Quando piove, l'acqua corre nella strada come un fiume.", en:"Pompeii's streets are made of big stones. When it rains, water runs down the street like a river." },
+      { k:"p", it:"Per attraversare senza bagnarsi i piedi, ci sono pietre alte in mezzo alla strada. I carri passano tra le pietre.", en:"To cross without getting your feet wet, there are tall stones in the middle of the street. Carts pass between the stones." }
+  ]},
+  /* question 1 · format J "Tocca sulla foto" */
+  { type:"quiz", q:"toccafoto", cta:"Continua", p:"stones", ask:"Tocca una pietra per attraversare la strada.", en:"Tap a stone for crossing the street. Hint: they're the tall blocks in the middle.",
+    ats:[[30,45],[50,44],[72,44]], at:[50,44], r:13, label:"Una pietra alta",
+    fact:"Le pietre alte sono tre, in fila: si cammina sopra senza toccare l'acqua.", factEn:"There are three tall stones in a row: you walk on them without touching the water." },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il pane" },
+      { k:"photo", f:"bakery" },
+      { k:"p", it:"Il fornaio accende il forno e cuoce il pane. Gli asini girano le macine e fanno la farina.", en:"The baker lights the oven and bakes the bread. Donkeys turn the millstones and make the flour." },
+      { k:"p", it:"Il pane di Pompei è rotondo e diviso in otto pezzi, come una torta. Gli archeologi lo hanno trovato ancora nel forno!", en:"Pompeii bread is round and divided into eight pieces, like a cake. Archaeologists found it still in the oven!" }
+  ]},
+  /* question 2 · format A "Numero" */
+  { type:"quiz", q:"numero", cta:"Continua", ask:"Quante panetterie ci sono a Pompei, più o meno?", askEn:"About how many bakeries are there in Pompeii?",
+    opts:["3","35","350"], unit:"panetterie", ok:1, good:"Giusto!", bad:"Quasi!",
+    fact:"Circa trentacinque: il pane è il cibo di tutti i giorni.", factEn:"About thirty-five: bread is everyday food." },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il cibo per strada" },
+      { k:"photo", f:"thermo" },
+      { k:"p", it:"A mezzogiorno molti romani non cucinano a casa. Mangiano per strada, al thermopolium: un bancone con grandi vasi pieni di cibo caldo.", en:"At midday many Romans don't cook at home. They eat in the street, at the thermopolium: a counter with big jars full of hot food." },
+      { k:"p", it:"Ci sono zuppe, lenticchie, pane e vino. È il fast food dei romani!", en:"There's soup, lentils, bread and wine. It's the Romans' fast food!" }
+  ]},
+  { type:"quiz", q:"slot", cta:"Continua", own:PG,
+    fallback:{ type:"quiz", q:"completa", cta:"Continua",
+      before:"A mezzogiorno molti romani mangiano per", after:".", en:"At midday many Romans eat in the …",
+      opts:["strada","mare","letto"], ok:0,
+      good:"Giusto! Per strada.", bad:"No: per strada!", say:"A mezzogiorno molti romani mangiano per strada.", sayEn:"At midday many Romans eat in the street." } },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il garum" },
+      { k:"photo", f:"garum" },
+      { k:"p", it:"I romani amano il garum, una salsa fatta con pesce e sale, lasciata al sole per settimane. Ha un odore fortissimo!", en:"The Romans love garum, a sauce made from fish and salt, left in the sun for weeks. It has a very strong smell!" },
+      { k:"p", it:"A Pompei un uomo diventa ricco con il garum: Aulo Umbricio Scauro. Sul pavimento di casa sua ci sono i suoi vasi, in un mosaico.", en:"In Pompeii one man gets rich with garum: Aulus Umbricius Scaurus. On the floor of his house there are his jars, in a mosaic." }
+  ]},
+  /* question 4 · format 4 "Abbina" */
+  { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
+    pairs:[ ["il pane","bread"], ["il fornaio","baker"], ["la strada","street"], ["la pietra","stone"] ], order:[2,0,3,1],
+    good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+  { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Una città che parla" },
+      { k:"p", it:"Pompei è piena di vita. E anche i muri hanno qualcosa da dire!", en:"Pompeii is full of life. And even the walls have something to say!" },
+      { k:"p", it:"Nella prossima lezione leggiamo i messaggi sui muri.", en:"In the next lesson we read the messages on the walls." }
+  ]},
+  { type:"end" }
+];
+let WARM = [
+  { it:"il pane", en:"the bread", c:["#c98a3a","#a06a26","#7d521c"] },
+  { it:"il fornaio", en:"the baker", c:["#b5532e","#8c3c1f","#6e2f18"] },
+  { it:"la strada", en:"the street", c:["#7d7468","#5f584f","#47423b"] },
+  { it:"la pietra", en:"the stone", c:["#6b7480","#4f5762","#3b4149"] }
+];

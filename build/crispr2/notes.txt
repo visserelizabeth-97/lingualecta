@@ -1,0 +1,18 @@
+/* ============================================================
+   FACT NOTES (for reviewers)
+   - DNA repair after a Cas9 cut: the fast non-homologous end joining often adds or deletes a few letters, which switches a gene
+     off; with a template (homology-directed repair) a letter can be corrected, less often. Base editing (David Liu, 2016) changes
+     one letter without a double-strand cut; prime editing (2019) rewrites short stretches.
+   - Victoria Gray (Mississippi, mother of four) was treated in July 2019 in Nashville, the first US patient in the CRISPR trial
+     for sickle cell disease. The therapy (exa-cel, Casgevy) edits the patient's own blood stem cells outside the body to switch
+     fetal haemoglobin back on (it does not correct the sickle mutation); chemotherapy first, weeks in hospital. UK approval
+     16 Nov 2023 (world first), FDA 8 Dec 2023; US list price about $2.2 million.
+   - KJ Muldoon: born August 2024 in Philadelphia with CPS1 deficiency (ammonia builds up). A team at CHOP/Penn led by Rebecca
+     Ahrens-Nicklas and Kiran Musunuru made a personalised base-editing medicine in about six months, delivered in lipid
+     nanoparticles (~0.1 µm) that go mainly to the liver; first dose February 2025, two more after; home in June 2025
+     (Penn Medicine, NEJM, May 2025). A red blood cell is about 7–8 µm.
+   - The GABA tomato (Sanatech Seed, Japan) went on sale in 2021, the first CRISPR-edited food sold to the public; a part of one
+     gene (GAD3) was removed, no foreign DNA. The EU adopted new rules on plants from new genomic techniques in 2026 (NGT
+     category 1 treated like conventional plants; most rules apply from 2028).
+   The Italian should be checked by a native speaker before wider release.
+   ============================================================ */

@@ -1,0 +1,57 @@
+
+/* lesson 1: Il maiale che non si ammala */
+let STEPS = [
+  { type:"hero", cta:"Inizia" },
+  { type:"warmup", cta:"Continua" },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Una fattoria" },
+      { k:"fig", f:"fattoria" },
+      { k:"p", it:"Benvenuto nel secondo corso su CRISPR! Ora sai che cosa può fare CRISPR. Ma che cosa deve fare? E chi lo decide? Cominciamo da una fattoria.", en:"Welcome to the second CRISPR course! Now you know what CRISPR can do. But what should it do? And who decides? Let's start on a farm." },
+      { k:"p", it:"In molte fattorie del mondo c'è un virus che fa ammalare i maiali. Si chiama PRRS.", en:"On many farms around the world there's a virus that makes pigs ill. It's called PRRS." },
+      { k:"p", it:"I maiali hanno la febbre e respirano male, e tanti maialini muoiono. Non c'è una medicina.", en:"The pigs get a fever and can't breathe well, and lots of piglets die. There's no medicine." }
+  ]},
+  /* question 1 · format H "Scopri la foto" */
+  { type:"quiz", q:"tessere", cta:"Continua", p:"maiale", title:"Chi è?", opts:["Un maialino","Una pecora","Un cane"], ok:0,
+    fact:"È un maialino: il protagonista di questa lezione!", factEn:"It's a piglet: the star of this lesson!" },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"La porta del virus" },
+      { k:"fig", f:"porta" },
+      { k:"p", it:"Il virus entra nelle cellule del maiale da una porta: una proteina che si chiama CD163.", en:"The virus gets into the pig's cells through a door: a protein called CD163." },
+      { k:"p", it:"Gli scienziati del Roslin Institute, in Scozia, hanno un'idea: con CRISPR tolgono un piccolo pezzo della porta.", en:"Scientists at the Roslin Institute, in Scotland, have an idea: with CRISPR they remove a small piece of the door." }
+  ]},
+  { type:"quiz", q:"slot", cta:"Continua", own:PG,
+    fallback:{ type:"quiz", q:"completa", cta:"Continua",
+      before:"Il virus entra nelle cellule da una", after:".", en:"The virus gets into the cells through a …",
+      opts:["porta","finestra","strada"], ok:0,
+      good:"Giusto! Da una porta.", bad:"No: da una porta!", say:"Il virus entra nelle cellule da una porta.", sayEn:"The virus gets into the cells through a door." } },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un maiale protetto" },
+      { k:"p", it:"Senza quel pezzo, la porta è chiusa per il virus. Il maiale sta bene e non si ammala.", en:"Without that piece, the door is closed to the virus. The pig is fine and doesn't get ill." },
+      { k:"p", it:"Il maiale non ha geni nuovi: ha solo un piccolo pezzo di DNA in meno.", en:"The pig has no new genes: it just has a small piece of DNA less." }
+  ]},
+  /* question 3 · format A "Numero" */
+  { type:"quiz", q:"numero", cta:"Continua", ask:"In che anno l'agenzia americana FDA dice sì a questi maiali?", askEn:"In which year does the American agency FDA say yes to these pigs?",
+    opts:["1995","2012","2025"], unit:"", ok:2, good:"Giusto!", bad:"Quasi!",
+    fact:"Nel 2025! Ad aprile la FDA dice che la modifica è sicura e funziona.", factEn:"In 2025! In April the FDA says the change is safe and works." },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Sì o no?" },
+      { k:"p", it:"Con questi maiali servono meno medicine, e gli animali soffrono meno.", en:"With these pigs fewer medicines are needed, and the animals suffer less." },
+      { k:"p", it:"Ma alcune persone non sono d'accordo. «Non voglio mangiare un animale modificato», dicono. E tu, che cosa pensi?", en:"But some people don't agree. 'I don't want to eat a modified animal,' they say. And what do you think?" }
+  ]},
+  /* question 4 · format 4 "Abbina" */
+  { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
+    pairs:[ ["il maiale","pig"], ["la fattoria","farm"], ["la febbre","fever"], ["la porta","door"] ], order:[2,0,3,1],
+    good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+  { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Dalla fattoria al laboratorio" },
+      { k:"p", it:"I maiali restano nella fattoria. Ma se una modifica può uscire e viaggiare da sola?", en:"The pigs stay on the farm. But what if a change can get out and travel on its own?" },
+      { k:"p", it:"Nella prossima lezione andiamo in Umbria, in un laboratorio pieno di zanzare.", en:"In the next lesson we go to Umbria, to a lab full of mosquitoes." }
+  ]},
+  { type:"end" }
+];
+let WARM = [
+  { it:"il maiale", en:"the pig", c:["#d9819a","#b8607b","#934a61"] },
+  { it:"la fattoria", en:"the farm", c:["#6f9a4a","#527a35","#3e5e28"] },
+  { it:"ammalarsi", en:"to get ill", c:["#c0503a","#94392a","#742d21"] },
+  { it:"la porta", en:"the door", c:["#a0724a","#7d5636","#5f4128"] }
+];

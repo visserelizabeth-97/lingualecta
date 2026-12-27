@@ -1,0 +1,27 @@
+/* the grammar steps' own examples, in the words of this course (passed to lessons/shared/ll-grammar.js as "own") */
+const PG = {
+ "g01.1":{ hl:["gladiatori","strade"], pairs:[ {w:"-o → -i", m:"one → many", ex:"un gladiatore, tanti gladiatori", exEn:"one gladiator, lots of gladiators", hl:["gladiatori"]}, {w:"-a → -e", m:"one → many", ex:"una strada, due strade", exEn:"one street, two streets", hl:["strade"]} ],
+   choices:["forno","forni"], rows:[ {a:"A Pompei ci sono tanti", b:"per il pane.", ok:"forni", en:"In Pompeii there are lots of ovens for bread."}, {a:"Il fornaio accende il", b:"prima dell'alba.", ok:"forno", en:"The baker lights the oven before dawn."} ],
+   order:{ head:"On the walls there are lots of messages.", words:["Sui","muri","ci","sono","tanti","messaggi."], trap:"messaggio", hlw:"messaggi" },
+   chat:[ { fox:{ it:"Che cosa c'è sui muri di Pompei?", en:"What is there on the walls of Pompeii?" }, opts:[ {it:"Tante scritte!", en:"Lots of writing!", ok:true}, {it:"Tante scritta.", en:"(many: scritte)"}, {it:"Tante scritti.", en:"(-a becomes -e: scritte)"} ] },
+         { fox:{ it:"E all'anfiteatro chi combatte?", en:"And who fights at the amphitheatre?" }, opts:[ {it:"I gladiatori.", en:"The gladiators.", ok:true}, {it:"I gladiatore.", en:"(many: gladiatori)"}, {it:"Le gladiatore.", en:"(i gladiatori)"} ] } ] },
+ "g41.1":{ pairs:[ {w:"il", m:"the · masculine", ex:"il pane", exEn:"the bread", hl:["il"]}, {w:"la", m:"the · feminine", ex:"la strada", exEn:"the street", hl:["la"]} ],
+   rows:[ {a:"", b:"strada è fatta di grandi pietre.", ok:"la", en:"The street is made of big stones."}, {a:"", b:"fornaio cuoce il pane.", ok:"il", en:"The baker bakes the bread."} ],
+   order:{ head:"The baker lights the oven.", words:["Il","fornaio","accende","il","forno."], trap:"la", hlw:"il" },
+   chat:[ { fox:{ it:"Che cosa vende il fornaio?", en:"What does the baker sell?" }, opts:[ {it:"Il pane.", en:"Bread.", ok:true}, {it:"La pane.", en:"(pane is masculine: il)"}, {it:"Lo pane.", en:"(il pane)"} ] },
+         { fox:{ it:"E dove mangiano i romani a mezzogiorno?", en:"And where do the Romans eat at midday?" }, opts:[ {it:"Per la strada, al thermopolium.", en:"In the street, at the thermopolium.", ok:true}, {it:"Per il strada.", en:"(strada is feminine: la)"}, {it:"Per lo strada.", en:"(la strada)"} ] } ] },
+ "g41.2":{ hl:["i","le"], pairs:[ {w:"i", m:"the · many, masculine", ex:"i gladiatori", exEn:"the gladiators", hl:["i"]}, {w:"le", m:"the · many, feminine", ex:"le pietre", exEn:"the stones", hl:["le"]} ],
+   rows:[ {a:"", b:"pietre aiutano ad attraversare la strada.", ok:"le", en:"The stones help you cross the street."}, {a:"", b:"gladiatori combattono nell'arena.", ok:"i", en:"The gladiators fight in the arena."} ],
+   order:{ head:"The archaeologists find the casts.", words:["Gli","archeologi","trovano","i","calchi."], trap:"le", hlw:"i" },
+   chat:[ { fox:{ it:"Che cosa trovano gli archeologi nella cenere?", en:"What do the archaeologists find in the ash?" }, opts:[ {it:"Le forme delle persone.", en:"The shapes of people.", ok:true}, {it:"I forme delle persone.", en:"(forme is feminine: le)"}, {it:"La forme.", en:"(many: le)"} ] },
+         { fox:{ it:"E chi viene a vedere Pompei oggi?", en:"And who comes to see Pompeii today?" }, opts:[ {it:"I visitatori di tutto il mondo.", en:"Visitors from all over the world.", ok:true}, {it:"Le visitatori.", en:"(masculine: i visitatori)"}, {it:"Gli visitatori.", en:"(i visitatori)"} ] } ] },
+ "g02.2":{ pairs:[ {w:"sono", m:"are", ex:"Le strade sono di pietra.", exEn:"The streets are made of stone.", hl:["sono"]}, {w:"hanno", m:"have", ex:"I gladiatori hanno l'elmo.", exEn:"The gladiators have helmets.", hl:["hanno"]} ] },
+ "g42.1":{ pairs:[ {w:"tre", m:"three", ex:"tre pietre", exEn:"three stones", hl:["tre"]}, {w:"otto", m:"eight", ex:"otto pezzi", exEn:"eight pieces", hl:["otto"]} ],
+   rows:[ {a:"Nella strada ci sono", b:"pietre alte.", ok:"tre", en:"In the street there are three tall stones."}, {a:"Il pane di Pompei è diviso in", b:"pezzi.", ok:"otto", en:"Pompeii bread is divided into eight pieces."} ] },
+ "g03.1":{ pairs:[ {w:"combatte", m:"fights · one", ex:"Il gladiatore combatte.", exEn:"The gladiator fights.", hl:["combatte"]}, {w:"combattono", m:"fight · many", ex:"I gladiatori combattono.", exEn:"The gladiators fight.", hl:["combattono"]} ],
+   order:{ head:"The Romans eat in the street.", words:["I","romani","mangiano","per","la","strada."], trap:"mangia", hlw:"mangiano" } },
+ "g42.4":{ chat:[ { fox:{ it:"Quante persone entrano nell'anfiteatro?", en:"How many people fit in the amphitheatre?" }, opts:[ {it:"Circa ventimila.", en:"About twenty thousand.", ok:true}, {it:"Circa venti.", en:"(far more: twenty thousand)"}, {it:"Circa venti milione.", en:"(ventimila)"} ] },
+         { fox:{ it:"E quanti visitatori arrivano a Pompei ogni anno?", en:"And how many visitors come to Pompeii every year?" }, opts:[ {it:"Più di quattro milioni.", en:"More than four million.", ok:true}, {it:"Più di quattro milione.", en:"(many: milioni)"}, {it:"Più di quattrocento.", en:"(far more: four million)"} ] } ],
+   order:{ head:"Four million visitors come every year.", words:["Ogni","anno","arrivano","quattro","milioni","di","visitatori."], trap:"milione", hlw:"milioni" } },
+ "g42.7":{ rows:[ {a:"Il Vesuvio esplode", b:"79 dopo Cristo.", ok:"nel", en:"Vesuvius erupts in AD 79."}, {a:"Gli scavi continuano", b:"1748.", ok:"dal", en:"The excavations have continued since 1748."} ] }
+};

@@ -1,0 +1,114 @@
+{
+ "nut1": {
+  "src": "images/ph-nut1.jpg",
+  "credit": "Benh LIEU SONG from Torcy, France",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:DSF2144_(8281618718).jpg",
+  "title": "DSF2144 (8281618718).jpg"
+ },
+ "nut2": {
+  "src": "images/ph-nut2.jpg",
+  "credit": "Benh LIEU SONG from Torcy, France",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:DSF2137_(8281616158).jpg",
+  "title": "DSF2137 (8281616158).jpg"
+ },
+ "hazel": {
+  "src": "images/ph-hazel.jpg",
+  "credit": "TonyTheTiger",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20130128_Hazelnut.jpg",
+  "title": "20130128 Hazelnut.jpg"
+ },
+ "moka1": {
+  "src": "images/ph-moka1.jpg",
+  "credit": "Coyau",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Moka_KILT._13.jpg",
+  "title": "Moka KILT. 13.jpg"
+ },
+ "moka2": {
+  "src": "images/ph-moka2.jpg",
+  "credit": "Kjoonlee",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Moka_pot_coffee_extraction.jpg",
+  "title": "Moka pot coffee extraction.jpg"
+ },
+ "spaghetti": {
+  "src": "images/ph-spaghetti.jpg",
+  "credit": "Syced",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Various_types_of_noodles-_Spaghetti,_somen,_udon,_fedelini,_soba.jpg",
+  "title": "Various types of noodles- Spaghetti, somen, udon, fedelini, soba.jpg"
+ },
+ "barilla68": {
+  "src": "images/ph-barilla68.jpg",
+  "credit": "Barilla, Archivio Storico Barilla - ICAR, Direzione Generale degli Archivi – MIBACT",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barilla,_stabilimento_di_Pedrignano,_Parma_1968_san_dl_SAN-IMG-00002033.jpg",
+  "title": "Barilla, stabilimento di Pedrignano, Parma 1968 san dl SAN-IMG-00002033.jpg"
+ },
+ "vespa1": {
+  "src": "images/ph-vespa1.jpg",
+  "credit": "Marco Ober",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Vespa_scooter_in_front_of_Rocca_Maggiore,_Assisi.jpg",
+  "title": "Red Vespa scooter in front of Rocca Maggiore, Assisi.jpg"
+ },
+ "vespa2": {
+  "src": "images/ph-vespa2.jpg",
+  "credit": "Livioandronico2013",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vespa_a_Todi.JPG",
+  "title": "Vespa a Todi.JPG"
+ },
+ "fiat2": {
+  "src": "images/ph-fiat2.jpg",
+  "credit": "Joe deSousa",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:1965_Fiat_500_(33222999550).jpg",
+  "title": "1965 Fiat 500 (33222999550).jpg"
+ },
+ "ferrari": {
+  "src": "images/ph-ferrari.jpg",
+  "credit": "pelican-actor",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1947_Ferrari_125_S.jpg",
+  "title": "1947 Ferrari 125 S.jpg"
+ },
+ "lettera": {
+  "src": "images/ph-lettera.jpg",
+  "credit": "Paul Lowry",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Olivetti_Lettera_22.jpg",
+  "title": "Olivetti Lettera 22.jpg"
+ },
+ "p101": {
+  "src": "images/ph-p101.jpg",
+  "credit": "VectorVoyager",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Olivetti-Programma101-Front-Triennale.jpg",
+  "title": "Olivetti-Programma101-Front-Triennale.jpg"
+ },
+ "agordo": {
+  "src": "images/ph-agordo.jpg",
+  "credit": "Nico Ragazzo",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:El_Cor_Dolomites_(210498535).jpeg",
+  "title": "El Cor Dolomites (210498535).jpeg"
+ },
+ "piglet": {
+  "src": "images/ph-piglet.jpg",
+  "credit": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg",
+  "title": "Standing piglet at golden hour in Don Det Laos.jpg"
+ },
+ "mosquito": {
+  "src": "images/ph-mosquito.jpg",
+  "credit": "CDC / James D. Gathany",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
+  "title": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg"
+ }
+}

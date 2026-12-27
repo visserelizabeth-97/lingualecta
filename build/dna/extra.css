@@ -1,0 +1,49 @@
+/* ===== DNA course (24 Dec 2026): zoom journey + base-pair game ===== */
+.hero .steam{display:none}
+.zoomfig{padding:16px 16px 18px;background:linear-gradient(#f3f8f5,#fff)}
+.zk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.zt{margin:4px 0 2px;font-size:22px}
+.zhint{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.zhint i{display:block}
+.zpic{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden;animation:zin .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zin{0%{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.zart{width:88%;height:auto}
+.zsc{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--muted)}
+.ztext{min-height:118px}
+.zl{margin:12px 0 2px}.zl b{font-size:22px;color:var(--ink)}.zl span{color:var(--muted);font-size:14px;margin-left:6px}
+.zit{font-size:18px;line-height:1.5;margin:4px 0 0}
+.zctl{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;margin-top:10px}
+.zctl input{width:100%;accent-color:var(--accent)}
+.zb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;color:var(--ink);cursor:pointer}
+.zb.in{background:var(--accent);border-color:var(--accent);color:#fff}
+.zb:disabled{opacity:.35}
+.zsteps{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.zsteps button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:13px;color:var(--muted);cursor:pointer}
+.zsteps button.seen{color:var(--accent)}
+.zsteps button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (prefers-reduced-motion: reduce){.zpic{animation:none}}
+.bpl{display:flex;justify-content:center;gap:8px;margin:16px 0 12px;flex-wrap:wrap}
+.bpr{display:grid;justify-items:center;gap:4px}
+.bpb{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font:800 19px var(--sans,system-ui);color:#fff;border:2px solid transparent}
+.bpb.slot{cursor:pointer;padding:0}
+.bpb.slot.empty{background:#fff;color:var(--muted);border:2px dashed var(--line)}
+.bpb.slot.act{border-color:var(--ink)}
+.bpb.slot.ok{box-shadow:0 0 0 3px var(--good)}
+.bpb.slot.no{box-shadow:0 0 0 3px #c0392b}
+.bpbond{width:2px;height:14px;background:repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 6px)}
+.bpk{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.bpkey{width:54px;height:54px;border-radius:14px;border:0;color:#fff;font:800 22px var(--sans,system-ui);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.bpkey:disabled{opacity:.4}
+.bpagain{margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 12px;font-size:14px;cursor:pointer}
+.zoomfig .qfb i{display:block;font-size:14px;color:var(--muted)}
+.zhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.zhead .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tocca.big{text-align:center;font-size:34px;letter-spacing:.06em}
+.tocca.big .tw{min-width:58px;padding:4px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:800}
+.chead,.course .chead{background:radial-gradient(120% 90% at 50% 0%,#2f8f6a,#0f3d33)}
+.lrow .n{color:#1f6a4e;background:#e3f4ec}
+.cdone{background:radial-gradient(120% 90% at 50% 0%,#2f8f6a,#0f3d33)!important}
+.cta.zooming{display:flex;gap:10px;align-items:center}
+.cta .zout{flex:none;width:58px;height:58px;border-radius:18px;border:1.5px solid var(--line);background:#fff;font-size:28px;color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer}
+.cta .zout[hidden]{display:none}
+.zoomfig .zhead{margin-bottom:10px}

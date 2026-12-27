@@ -1,0 +1,21 @@
+/* ============================================================
+   FACT NOTES (for reviewers)
+   - Friedrich Miescher (Swiss, 1844–1895) came to Tübingen in 1868 and worked in Felix Hoppe-Seyler's laboratory in the old
+     kitchen of Tübingen castle (Schloss Hohentübingen). He used pus from hospital bandages (white blood cells) and in 1869 isolated
+     a new substance from the cell nuclei, which he called "nuclein" (Dahm, Hum Genet 2008; University of Tübingen).
+   - DNA was shown to carry genetic information only from the 1940s–50s (Avery 1944, Hershey–Chase 1952): "more than seventy years".
+   - The DNA in one human cell is about 2 m long when unrolled; humans have 46 chromosomes; ~3 billion base pairs (haploid genome);
+     reading one letter per second takes ~95 years. A cell copies its DNA in a few hours (S phase).
+   - Base pairing A–T, C–G. The Italian alphabet has 21 letters, English 26.
+   - Photo 51: taken in May 1952 by Rosalind Franklin and her PhD student Raymond Gosling at King's College London. Maurice Wilkins
+     showed it to James Watson in January 1953 without Franklin's knowledge. Watson and Crick published the double helix in Nature,
+     25 April 1953; Crick's pencil sketch is in the Wellcome Collection. Franklin died in April 1958 aged 37; the 1962 Nobel Prize in
+     Physiology or Medicine went to Watson, Crick and Wilkins (the prize is not given after death).
+   - About 20,000 protein-coding genes; codons are three letters; ATG is the start codon. Any two people share about 99.9% of their
+     DNA; humans and chimpanzees about 98–99%. DNA can be extracted from strawberries with salt, washing-up liquid and alcohol.
+   - Sickle cell disease: one letter change in the haemoglobin (HBB) gene, GAG → GTG (A → T); red blood cells become stiff and
+     sickle-shaped, block small vessels, cause pain and carry less oxygen. About 7.7 million people lived with it in 2021 (GBD 2021),
+     mostly in sub-Saharan Africa, India and around the Mediterranean.
+   - The zoom journey and the base-pair game come from the old CRISPR course (chapter "Il libro della vita"), rebuilt for this page.
+   The Italian should be checked by a native speaker before wider release.
+   ============================================================ */

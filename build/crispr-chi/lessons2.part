@@ -1,0 +1,148 @@
+let NEXT = { it:"Le zanzare di Terni", en:"The mosquitoes of Terni", img:"../../images/cc-zanzara.svg", pos:"50% 50%", alt:"Disegno: una zanzara dentro una grande gabbia di rete", credit:"", url:"",
+  qEn:"A lab in Umbria, a gene that copies itself, and a disease that kills half a million people a year." };
+let DISCOVERY = { id:"crispr-chi/maiali:fact", it:"Il maiale senza PRRS", en:"The PRRS-proof pig",
+  fact:"Togliendo un pezzo della proteina CD163, il virus PRRS non entra più nelle cellule del maiale. La FDA dice sì nel 2025.", factEn:"By removing a piece of the CD163 protein, the PRRS virus can no longer get into the pig's cells. The FDA said yes in 2025." };
+let WORDS = [ { it:"il maiale", en:"the pig" }, { it:"la fattoria", en:"the farm" }, { it:"ammalarsi", en:"to get ill" }, { it:"la porta", en:"the door" } ];
+let LESSON = { id:"maiali", n:1, it:"Il maiale che non si ammala", en:"The pig that doesn't get ill", key:"lingualecta:crispr-chi:maiali:v1",
+  hero:"maiale", found:"maialino", kind:"lab", loot:"maialino", nextId:"zanzare", addSay:"Aggiunto al tuo laboratorio!",
+  endFox:{ it:"Guarda! Nello scrigno c'è un maialino… con una porta chiusa per i virus!", en:"Look! There's a piglet in the chest… with a door shut to viruses!" },
+  lab:{ n:25, sym:"Pr" } };
+
+const MORE = {
+zanzare: {
+  meta: { id:"zanzare", n:2, it:"Le zanzare di Terni", en:"The mosquitoes of Terni", key:"lingualecta:crispr-chi:zanzare:v1",
+    hero:"zanzara", found:"zanzara", kind:"lab", loot:"zanzara", addSay:"Aggiunta al tuo laboratorio!", nextId:"lupi",
+    endFox:{ it:"Guarda! Nello scrigno c'è una zanzara… ma è chiusa in una gabbia!", en:"Look! There's a mosquito in the chest… but it's shut in a cage!" },
+    lab:{ n:26, sym:"Gd" } },
+  warm: [
+    { it:"la zanzara", en:"the mosquito", c:["#4a5a6b","#36434f","#28323b"] },
+    { it:"la gabbia", en:"the cage", c:["#8a8278","#6b645c","#504b45"] },
+    { it:"la malattia", en:"the disease", c:["#c0503a","#94392a","#742d21"] },
+    { it:"scomparire", en:"to disappear", c:["#6a52a3","#523e82","#3d2e61"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Terni, Umbria" },
+      { k:"fig", f:"gabbie" },
+      { k:"p", it:"Nella prima lezione la modifica resta nella fattoria. Oggi conosci una modifica che può viaggiare da sola.", en:"In the first lesson the change stays on the farm. Today you meet a change that can travel on its own." },
+      { k:"p", it:"A Terni, in Umbria, c'è un laboratorio speciale. Dentro ci sono grandi gabbie piene di zanzare africane.", en:"In Terni, in Umbria, there's a special lab. Inside there are big cages full of African mosquitoes." },
+      { k:"p", it:"Queste zanzare portano la malaria, una malattia che uccide più di mezzo milione di persone ogni anno, soprattutto bambini in Africa.", en:"These mosquitoes carry malaria, a disease that kills more than half a million people every year, mostly children in Africa." }
+    ]},
+    /* question 1 · format 2 "Vero o falso" */
+    { type:"quiz", q:"vf", cta:"Continua", stmt:"Le zanzare di Terni sono libere e volano in città.", en:"The Terni mosquitoes are free and fly around town.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Restano chiuse nelle gabbie del laboratorio. E in Italia queste zanzare africane non possono vivere.", factEn:"They stay shut in the lab's cages. And these African mosquitoes can't survive in Italy." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Una regola rotta" },
+      { k:"fig", f:"drive" },
+      { k:"p", it:"Di solito un genitore passa un gene solo alla metà dei figli.", en:"Usually a parent passes a gene on to only half of its young." },
+      { k:"p", it:"Ma gli scienziati costruiscono un «gene drive»: un gene che si copia da solo. Così passa a quasi tutti i figli!", en:"But scientists build a 'gene drive': a gene that copies itself. That way it passes to almost all the young!" }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Il gene drive è un gene che si copia da", after:".", en:"A gene drive is a gene that copies …",
+        opts:["solo","sale","sole"], ok:0,
+        good:"Giusto! Si copia da solo.", bad:"No: da solo!", say:"Il gene drive è un gene che si copia da solo.", sayEn:"A gene drive is a gene that copies itself." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Niente uova" },
+      { k:"p", it:"Il gene drive di Terni cambia un gene che si chiama doublesex. Le femmine con il gene cambiato non fanno più uova.", en:"The Terni gene drive changes a gene called doublesex. Females with the changed gene can no longer lay eggs." },
+      { k:"p", it:"In meno di un anno, nelle grandi gabbie, le zanzare scompaiono tutte.", en:"In less than a year, in the big cages, the mosquitoes all disappear." },
+      { k:"p", it:"Ma attenzione: nel mondo non ci sono solo queste zanzare.", en:"But careful: these aren't the only mosquitoes in the world." }
+    ]},
+    /* question 3 · format D "Fai una stima" */
+    { type:"quiz", q:"stima", cta:"Continua", ask:"Quante specie di zanzare ci sono nel mondo?", askEn:"How many species of mosquito are there in the world?",
+      min:0, max:5000, step:100, start:500, truth:3500, near:500, per:500, unit:"specie", legend:"= 500 specie", pre:"circa ", aria:"Quante specie di zanzare?",
+      fact:"Circa 3.500! Ma solo una quarantina portano la malaria.", factEn:"About 3,500! But only about forty carry malaria." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Una scelta difficile" },
+      { k:"p", it:"Il gene drive può salvare tanti bambini. Ma una volta fuori, non si può fermare.", en:"A gene drive could save lots of children. But once it's out, it can't be stopped." },
+      { k:"p", it:"E gli uccelli e i pesci che mangiano le zanzare? Per ora le zanzare restano nelle gabbie di Terni.", en:"And what about the birds and fish that eat mosquitoes? For now the mosquitoes stay in the Terni cages." }
+    ]},
+    /* question 4 · format 6 "Ascolta e scegli" (listening) */
+    { type:"quiz", q:"ascolta", cta:"Continua",
+      line:"Le zanzare restano nelle gabbie.", before:"Le zanzare restano nelle", after:".", en:"The mosquitoes stay in the cages.",
+      opts:["gabbie","case","scuole"], ok:0,
+      good:"Giusto! Hai sentito bene.", bad:"No: nelle gabbie.", skipped:"Nessun problema! Era: le zanzare restano nelle gabbie." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Dall'insetto al lupo" },
+      { k:"p", it:"Far sparire un animale fa paura. E far tornare un animale che non c'è più?", en:"Making an animal disappear is frightening. And bringing back an animal that's gone?" },
+      { k:"p", it:"Nella prossima lezione incontri un lupo di diecimila anni fa.", en:"In the next lesson you meet a wolf from ten thousand years ago." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/ig-direwolf-restoration.jpg", pos:"50% 50%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
+    qEn:"Three white pups in Texas, twenty changes in fourteen genes, and a big question: is it really a dire wolf?" },
+  disc: { id:"crispr-chi/zanzare:fact", it:"Il gene drive", en:"The gene drive",
+    fact:"Un gene drive si copia da solo e passa a quasi tutti i figli. A Terni, nelle gabbie, fa sparire le zanzare della malaria in meno di un anno.", factEn:"A gene drive copies itself and passes to almost all the young. In Terni, in cages, it wipes out malaria mosquitoes in less than a year." },
+  words: [ { it:"la zanzara", en:"the mosquito" }, { it:"la gabbia", en:"the cage" }, { it:"la malattia", en:"the disease" }, { it:"scomparire", en:"to disappear" } ]
+},
+lupi: {
+  meta: { id:"lupi", n:3, it:"Il ritorno del metalupo", en:"The return of the dire wolf", key:"lingualecta:crispr-chi:lupi:v1",
+    hero:"direwolf", found:"lupo", kind:"lab", loot:"lupo", addSay:"Aggiunto al tuo laboratorio!", nextId:"gemelle",
+    endFox:{ it:"Guarda! Nello scrigno c'è un cucciolo bianco… è un lupo o un metalupo?", en:"Look! There's a white pup in the chest… is it a wolf or a dire wolf?" },
+    lab:{ n:27, sym:"Dw" } },
+  warm: [
+    { it:"il lupo", en:"the wolf", c:["#6b7480","#4f5762","#3b4149"] },
+    { it:"il cucciolo", en:"the pup, the puppy", c:["#c9a06a","#a37e4c","#7f6138"] },
+    { it:"bianco", en:"white", c:["#9aa6b2","#7a8692","#5e6873"] },
+    { it:"tornare", en:"to come back", c:["#3f7fbf","#2a5f99","#214a78"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Texas, aprile 2025" },
+      { k:"photo", f:"skullwall" },
+      { k:"p", it:"Le zanzare di Terni possono sparire. Oggi succede il contrario: un animale scomparso torna… forse.", en:"The Terni mosquitoes can disappear. Today the opposite happens: an extinct animal comes back… maybe." },
+      { k:"p", it:"Il metalupo vive in America fino a circa diecimila anni fa. Poi scompare. Ti ricordi? Lo hai incontrato nel corso sull'era glaciale.", en:"The dire wolf lived in America until about ten thousand years ago. Then it disappeared. Remember? You met it in the Ice Age course." },
+      { k:"p", it:"Nell'aprile 2025 un'azienda del Texas, Colossal, presenta tre cuccioli bianchi: Romolo, Remo e Khaleesi. «Sono metalupi!», dice.", en:"In April 2025 a company from Texas, Colossal, presents three white pups: Romulus, Remus and Khaleesi. 'They're dire wolves!' it says." }
+    ]},
+    /* question 1 · format I "Quale foto?" */
+    { type:"quiz", q:"foto", cta:"Continua", ask:"Qual è il metalupo, come lo immaginano gli scienziati?", askEn:"Which is the dire wolf, as scientists imagine it?",
+      photos:["direwolf","lion","mammut"], ok:0,
+      fact:"Questo! Un lupo grande e forte, con la testa larga.", factEn:"This one! A big, strong wolf with a wide head." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Venti modifiche" },
+      { k:"p", it:"Gli scienziati leggono il DNA di due metalupi antichi: un dente e un pezzo di cranio.", en:"The scientists read the DNA of two ancient dire wolves: a tooth and a piece of skull." },
+      { k:"p", it:"Poi prendono le cellule di un lupo grigio e con CRISPR fanno venti modifiche in quattordici geni.", en:"Then they take cells from a grey wolf and with CRISPR make twenty changes in fourteen genes." },
+      { k:"p", it:"Tre cagnoline fanno da mamme. Romolo e Remo nascono il primo ottobre 2024.", en:"Three dogs act as mothers. Romulus and Remus are born on 1 October 2024." }
+    ]},
+    { type:"quiz", q:"slot", cta:"Continua", own:PG,
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
+        before:"Con CRISPR gli scienziati fanno venti", after:".", en:"With CRISPR the scientists make twenty …",
+        opts:["modifiche","cuccioli","denti"], ok:0,
+        good:"Giusto! Venti modifiche.", bad:"No: venti modifiche!", say:"Con CRISPR gli scienziati fanno venti modifiche.", sayEn:"With CRISPR the scientists make twenty changes." } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Lupo o metalupo?" },
+      { k:"p", it:"I cuccioli sono grandi, forti e bianchi. Ma molti scienziati dicono: «Sono lupi grigi modificati, non veri metalupi».", en:"The pups are big, strong and white. But many scientists say: 'They're modified grey wolves, not real dire wolves.'" },
+      { k:"p", it:"Hanno venti modifiche, ma tutto il resto del loro DNA è di lupo grigio.", en:"They have twenty changes, but all the rest of their DNA is grey wolf." }
+    ]},
+    /* question 3 · format B "Chi è più grande?" */
+    { type:"quiz", q:"confronto", cta:"Continua", ask:"Chi è più grande: un metalupo o un lupo grigio?", askEn:"Which is bigger: a dire wolf or a grey wolf?",
+      a:{ it:"il metalupo", en:"the dire wolf", size:"circa 60 chili", art:'<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M10 52 q4 -16 20 -18 l34 -2 q8 -10 14 -10 l6 -8 2 9 q8 4 6 12 l-10 2 -4 10 v18 h-6 l-2 -14 -24 2 -2 12 h-6 l-2 -14 q-12 4 -18 -2z" fill="#8a8f96"/></svg>' },
+      b:{ it:"il lupo grigio", en:"the grey wolf", size:"circa 40 chili", art:'<svg viewBox="0 0 100 80" aria-hidden="true"><g transform="translate(50 50) scale(.75) translate(-50 -46)"><path d="M10 52 q4 -16 20 -18 l34 -2 q8 -10 14 -10 l6 -8 2 9 q8 4 6 12 l-10 2 -4 10 v18 h-6 l-2 -14 -24 2 -2 12 h-6 l-2 -14 q-12 4 -18 -2z" fill="#b3b8be"/></g></svg>' },
+      ok:0, fact:"Il metalupo! Era più pesante e aveva la testa più larga e i denti più forti.", factEn:"The dire wolf! It was heavier and had a wider head and stronger teeth." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Perché?" },
+      { k:"p", it:"Colossal dice: «Così impariamo a salvare gli animali in pericolo», come il lupo rosso, che oggi è quasi scomparso.", en:"Colossal says: 'This way we learn to save endangered animals,' like the red wolf, which today has almost disappeared." },
+      { k:"p", it:"Altri chiedono: «È giusto spendere tanti soldi per un animale che non c'è più?»", en:"Others ask: 'Is it right to spend so much money on an animal that no longer exists?'" }
+    ]},
+    /* question 4 · format 7 "Tocca la parola" */
+    { type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «pups».", toks:["Colossal","presenta","tre","cuccioli","bianchi."], ok:3,
+      en:"Colossal presents three white pups.", good:"Giusto! Cuccioli = pups.", bad:"No: cuccioli = pups." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Dagli animali alle persone" },
+      { k:"p", it:"Maiali, zanzare, lupi. E le persone? Si può cambiare il DNA di un bambino prima che nasca?", en:"Pigs, mosquitoes, wolves. And people? Can you change a baby's DNA before it's born?" },
+      { k:"p", it:"Nella prossima lezione: una storia vera, e molto discussa.", en:"In the next lesson: a true story, and a much-debated one." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Due gemelle in Cina", en:"Twin girls in China", img:"../../images/cc-embrione.svg", pos:"50% 50%", alt:"Disegno: un embrione di poche cellule", credit:"", url:"",
+    qEn:"Hong Kong, 2018: a scientist announces the first babies with edited DNA, and the world says no." },
+  disc: { id:"crispr-chi/lupi:fact", it:"Il metalupo di Colossal", en:"Colossal's dire wolf",
+    fact:"Nel 2025 Colossal presenta tre lupi grigi con venti modifiche in quattordici geni, per renderli simili al metalupo.", factEn:"In 2025 Colossal presents three grey wolves with twenty changes in fourteen genes, to make them like the dire wolf." },
+  words: [ { it:"il lupo", en:"the wolf" }, { it:"il cucciolo", en:"the pup" }, { it:"bianco", en:"white" }, { it:"tornare", en:"to come back" } ]
+},

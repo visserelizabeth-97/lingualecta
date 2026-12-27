@@ -1,0 +1,45 @@
+    <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f4f7"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ea"/></linearGradient>
+    <!-- a model of a phage on a little stand -->
+    <symbol id="fago" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="92" rx="24" ry="4.5" fill="#000" opacity=".12"/>
+      <rect x="34" y="84" width="32" height="7" rx="3" fill="#6b4f34"/>
+      <path d="M50 8 l16 10 v20 l-16 10 l-16 -10 v-20z" fill="#b8a5d9" stroke="#6a52a3" stroke-width="2.5"/>
+      <path d="M38 22 l12 -7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <rect x="46" y="48" width="8" height="20" fill="#6a52a3"/><path d="M44 50 h12 M44 56 h12 M44 62 h12" stroke="#8f7ac2" stroke-width="1.6"/>
+      <path d="M50 68 l-20 16 M50 68 l20 16 M50 68 l-9 16 M50 68 l9 16" stroke="#6a52a3" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <!-- a jar of pink salt -->
+    <symbol id="sale" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="91" rx="26" ry="4.5" fill="#000" opacity=".12"/>
+      <rect x="32" y="12" width="36" height="10" rx="3" fill="#8a6a4a"/>
+      <path d="M30 24 H70 Q74 24 74 30 V82 Q74 88 68 88 H32 Q26 88 26 82 V30 Q26 24 30 24Z" fill="url(#gGlass)" stroke="#8fb3bf" stroke-width="2"/>
+      <path d="M28 50 Q50 44 72 50 V82 Q72 86 68 86 H32 Q28 86 28 82Z" fill="#f2a7b8"/>
+      <g fill="#fbe1e7"><rect x="36" y="58" width="5" height="5" transform="rotate(20 38 60)"/><rect x="52" y="66" width="5" height="5" transform="rotate(-15 54 68)"/><rect x="60" y="56" width="4" height="4"/><rect x="42" y="74" width="4" height="4" transform="rotate(30 44 76)"/></g>
+      <path d="M33 32 Q30 44 32 56" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+    <!-- a little album with photos of viruses -->
+    <symbol id="album" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="91" rx="34" ry="5" fill="#000" opacity=".12"/>
+      <path d="M12 20 Q30 14 50 20 V84 Q30 78 12 84Z" fill="#fffaf0" stroke="#a8663a" stroke-width="2"/>
+      <path d="M88 20 Q70 14 50 20 V84 Q70 78 88 84Z" fill="#fffaf0" stroke="#a8663a" stroke-width="2"/>
+      <g transform="translate(18 28)"><rect width="24" height="20" rx="2" fill="#efe6f8" stroke="#cbb88f"/><path d="M12 4 l5 3 v6 l-5 3 l-5 -3 v-6z" fill="#b8a5d9" stroke="#6a52a3"/></g>
+      <g transform="translate(18 54)"><rect width="24" height="20" rx="2" fill="#e6f0f8" stroke="#cbb88f"/><circle cx="12" cy="10" r="6" fill="#7fb2d1" stroke="#3f6fa3"/></g>
+      <g transform="translate(58 28)"><rect width="24" height="20" rx="2" fill="#fbe9e6" stroke="#cbb88f"/><path d="M6 14 q6 -12 12 0" fill="none" stroke="#d9534f" stroke-width="2.5"/></g>
+      <g transform="translate(58 54)"><rect width="24" height="20" rx="2" fill="#fff" stroke="#cbb88f" stroke-dasharray="3 2"/><text x="12" y="14" text-anchor="middle" font-size="11" fill="#a8663a" font-weight="700">?</text></g>
+    </symbol>
+    <!-- scissors with a GPS pin -->
+    <symbol id="forbici" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="91" rx="30" ry="4.5" fill="#000" opacity=".12"/>
+      <path d="M30 22 L66 70" stroke="#9aa6b2" stroke-width="7" stroke-linecap="round"/><path d="M70 22 L34 70" stroke="#c3ccd4" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="50" cy="48" r="3.5" fill="#5a6470"/>
+      <circle cx="30" cy="78" r="10" fill="none" stroke="#2f8f6a" stroke-width="6"/><circle cx="70" cy="78" r="10" fill="none" stroke="#2f8f6a" stroke-width="6"/>
+      <path d="M78 4 c-8 0 -13 6 -13 13 c0 8 13 18 13 18 s13 -10 13 -18 c0 -7 -5 -13 -13 -13z" fill="#c0392b"/><circle cx="78" cy="16" r="4.5" fill="#fff"/>
+    </symbol>
+    <!-- course header: a pair of scissors -->
+    <symbol id="crisprline" viewBox="0 0 240 170">
+      <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+        <circle cx="70" cy="118" r="22"/><circle cx="70" cy="52" r="22"/>
+        <path d="M90 108 L200 40 M90 62 L200 130"/>
+        <path d="M150 85 h60" opacity=".5" stroke-dasharray="6 8"/>
+      </g>
+    </symbol>

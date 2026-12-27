@@ -1,0 +1,101 @@
+/* ===== CRISPR part 2 (25 Dec 2026) ===== */
+.hero .steam{display:none}
+.chead,.course .chead{background:radial-gradient(120% 90% at 50% 0%,#1f8073,#0d3d37)}
+.cdone{background:radial-gradient(120% 90% at 50% 0%,#1f8073,#0d3d37)!important}
+.lrow .n{color:#14594f;background:#e1f2ef}
+/* B · Chi è più grande? */
+.cfrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:14px}
+.cfvs{align-self:center;font-weight:700;color:var(--muted)}
+.cfc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;color:var(--ink);font:inherit}
+.cfc b{font-size:17px}.cfen{font-size:13px;color:var(--muted)}
+.cfart{width:100%;max-width:120px;aspect-ratio:5/4}.cfart svg{width:100%;height:100%}
+.cfsz{margin-top:4px;font-size:12px;font-weight:700;color:var(--accent)}
+.cfc.right{border-color:var(--good);background:#eef8f0}.cfc.wrong{border-color:#c0392b;background:#fbeeee}.cfc.dim{opacity:.55}
+/* 9 · Scrivi la parola */
+.xqwrite{display:flex;gap:8px;margin-top:12px}
+.xqin{flex:1;min-width:0;font:500 19px var(--sans,system-ui);padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.xqin:focus{outline:none;border-color:var(--accent)}
+.xqgo{border:0;border-radius:14px;padding:0 16px;background:var(--ink);color:#fff;font:600 15px var(--sans,system-ui);cursor:pointer}
+.xqhint{margin:8px 2px 0;font-size:13px;color:var(--muted)}
+.xqlink{border:0;background:none;padding:0;margin-left:6px;color:var(--accent);font:600 14px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
+/* G · Ripeti a voce */
+.rpcard{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.rpplay{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}
+.rpplay svg{width:24px;height:24px}
+.rpline{margin:0;font-size:21px;line-height:1.4;font-weight:600}
+.rpw.ok{color:var(--good)}.rpw.miss{color:var(--muted)}
+.rpbtns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.rpmic,.rpsaid{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 20px;font:600 16px var(--sans,system-ui);cursor:pointer}
+.rpmic{border:0;background:var(--ink);color:#fff}.rpmic svg{width:20px;height:20px}.rpmic.on{background:#c0392b;animation:rppulse 1.2s infinite}
+.rpsaid{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.rpskip{display:block;margin:10px auto 0;font-weight:500;color:var(--muted)}
+@keyframes rppulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.18)}}
+@media (prefers-reduced-motion: reduce){.rpmic.on{animation:none}}
+
+/* interactive cards (marchi italiani) */
+.ix{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:14px;margin:6px 0 14px;box-shadow:0 6px 18px rgba(60,40,20,.06)}
+.ixhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ixhead b{font-size:18px}
+.ixk{display:block;width:100%;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ixc{margin-left:auto;font-size:13px;font-weight:700;color:#6f6255}
+.ixsvg{width:100%;height:auto;display:block;border-radius:14px}
+.ixpin:focus{outline:none}.ixpin:focus circle{stroke-width:5}
+.ixinfo{display:flex;gap:12px;align-items:center;margin-top:10px;min-height:56px;padding:10px 12px;border-radius:14px;background:#f6efe4}
+.ixinfo b{display:block;font-size:16px;line-height:1.3}.ixinfo span{display:block;font-size:15px}.ixinfo i{display:block;font-size:13px;color:#6f6255;margin-top:2px}
+.ixart{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#fff;border-radius:12px}.ixart svg{width:40px;height:40px}
+.ixbtns{display:flex;gap:10px;margin-top:10px}.ixbtn{flex:1;height:46px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px}
+.ixbtn.ghost{background:#efe7d8;color:#3a3530}.ixbtn:disabled{opacity:.4}
+.ixstage{display:grid;place-items:center;background:linear-gradient(160deg,#f3f7f8,#dfecef);border-radius:14px;padding:8px}.ixbig{width:72%;height:auto}
+.ixcols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ixsw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:13px;font-weight:600}
+.ixsw span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.ixsw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.ixpaper{min-height:64px;padding:14px;border-radius:6px;background:#fffef8;border:1px solid #e6dcc8;font-family:"Courier New",ui-monospace,monospace;font-size:24px;letter-spacing:.06em;word-break:break-all;box-shadow:inset 0 -10px 0 #f6efe0}
+.ixph{font-size:15px;color:#a89c88;letter-spacing:0}.ixcaret{animation:ixblink 1s steps(1) infinite;color:#b5532e}@keyframes ixblink{50%{opacity:0}}
+.ixkeys{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 6px;border-radius:14px;background:#5b7f6e}
+.ixkeys>div{display:flex;gap:4px}.ixkey{width:29px;height:36px;border-radius:50%;border:0;background:#f2efe6;font:inherit;font-weight:700;font-size:14px;color:#2f4a3e;box-shadow:0 3px 0 #2f4a3e}
+.ixkey:active{transform:translateY(2px);box-shadow:0 1px 0 #2f4a3e}.ixkey.wide{width:auto;padding:0 14px;border-radius:18px}.ixkey.go{background:#f2c45c}
+.ixrange{width:100%;margin:6px 0 2px;accent-color:var(--accent);height:30px}
+.ixyl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ixyi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;background:#f3f0ea;opacity:.35;filter:grayscale(1);transition:all .25s}
+.ixyi.on{opacity:1;filter:none;background:#fff;border:1px solid var(--line)}.ixyi b{font-size:13px}.ixyi>span:last-child{font-size:12px;line-height:1.25}
+.ixyi .ixart{width:34px;height:34px}.ixyi .ixart svg{width:30px;height:30px}
+.ixscene{display:grid;place-items:center;padding:18px;border-radius:12px 12px 0 0}.ixscene svg{width:62%;height:auto}
+/* animation upgrade (27 Dec 2026) */
+@media (prefers-reduced-motion: no-preference){
+  .ixpin.drop{animation:ixdrop .55s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes ixdrop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+  .ixring{fill:none;stroke:#b5532e;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ixpulse 1.8s ease-out infinite}
+  @keyframes ixpulse{from{transform:scale(1);opacity:.7}to{transform:scale(2);opacity:0}}
+  .ixpin.act{animation:ixhop .5s ease}
+  @keyframes ixhop{40%{transform:translateY(-8px)}}
+  .ixin{animation:ixslide .4s ease both}@keyframes ixslide{from{opacity:0;transform:translateY(8px)}}
+  .pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes ixpop{from{transform:scale(.4)}}
+  .ixconf circle{animation:ixfall 1.4s ease-in both}@keyframes ixfall{from{transform:translateY(-30px);opacity:0}60%{opacity:1}to{transform:translateY(240px);opacity:0}}
+  .ixwaves path{animation:ixwave 3s ease-in-out infinite alternate}@keyframes ixwave{to{transform:translateX(12px)}}
+  .ixfire.on g{transform-box:fill-box;transform-origin:50% 100%;animation:ixflick .35s ease-in-out infinite alternate}
+  @keyframes ixflick{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+  .ixbub circle{animation:ixbub 1.6s ease-in infinite}@keyframes ixbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-40px);opacity:0}}
+  .ixrise{stroke-dasharray:6 6;animation:ixdash .6s linear infinite}.ixrise.b{stroke-dasharray:4 5}@keyframes ixdash{to{stroke-dashoffset:-12}}
+  .ixcoffee{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}.ixcoffee.full{animation:ixfill 2.6s ease forwards}@keyframes ixfill{from{transform:scaleY(0)}to{transform:scaleY(.42)}}
+  .ixspout{opacity:0;transition:opacity .4s}.ixspout.on{opacity:1;animation:ixgurgle .5s ease-in-out infinite alternate}@keyframes ixgurgle{to{transform:translateY(-3px)}}
+  .ixsteam path{opacity:0}.ixsteam.on path{animation:ixsteam 2.2s ease-out infinite}@keyframes ixsteam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+  .ixwater.drain{animation:ixdrain 2s ease both}@keyframes ixdrain{from{transform:translateY(-28px)}}
+  .ixstage.flash{animation:ixflash .5s ease}@keyframes ixflash{50%{filter:brightness(1.12) saturate(1.2)}}
+  .ixstage.go .ixmove{animation:ixdrive 2.4s cubic-bezier(.5,0,.5,1)}
+  @keyframes ixdrive{0%{transform:none}10%{transform:translateX(-6px)}45%{transform:translateX(130%)}46%{transform:translateX(-130%)}100%{transform:none}}
+  .ixstage.go .ixwheel{animation:ixspin .3s linear 8}@keyframes ixspin{to{transform:rotate(360deg)}}
+  .ixstage.go .ixpuff{animation:ixpuff 1s ease-out 2}.ixstage.go .ixpuff.b{animation-delay:.25s}
+  @keyframes ixpuff{0%{opacity:.8;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(-40px,-10px) scale(1.6)}}
+  .ixkey.hit{animation:ixstrike .18s ease}@keyframes ixstrike{50%{transform:translateY(4px) scale(.92);background:#fff}}
+  .ixnew{display:inline-block;animation:ixstamp .25s ease-out}@keyframes ixstamp{from{transform:scale(1.8) translateY(-6px);opacity:0}}
+  .ixding.on{animation:ixding 1s ease both}@keyframes ixding{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}80%{opacity:1}100%{opacity:0}}
+  .ixyi.pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1)}
+}
+.ixcheer{margin-top:10px;padding:10px 12px;border-radius:14px;background:#e6f3ea;color:#245a32;font-weight:700}.ixcheer i{display:block;font-weight:400;font-size:13px}
+.ixroad{position:relative;overflow:hidden}.ixmove{position:relative;display:grid;place-items:center}.ixlane{position:absolute;left:0;right:0;bottom:16px;height:3px;background:repeating-linear-gradient(90deg,#c9d6da 0 18px,transparent 18px 32px)}
+.ixpuff{position:absolute;left:18%;bottom:26%;width:16px;height:16px;border-radius:50%;background:#cfd6dc;opacity:0}
+.ixcarriage{position:relative;overflow:hidden;border-radius:8px;padding-top:10px}.ixroll{height:12px;margin:0 -4px 6px;border-radius:6px;background:linear-gradient(#3a4a42,#2f4a3e)}
+.ixcarriage .ixpaper{transition:transform .18s ease;margin-left:40%}.ixding{position:absolute;right:8px;top:2px;font-weight:800;color:#b5532e;opacity:0}
+.ixtrack{position:relative}.ixticks{position:absolute;left:9px;right:9px;top:24px;height:8px;pointer-events:none}.ixticks span{position:absolute;width:2px;height:8px;background:#c9b48a;border-radius:1px}
+@media (prefers-reduced-motion: reduce){.ixcoffee{transform:scaleY(0)}.ixcoffee.full{transform:scaleY(.42)}.ixspout{opacity:0}.ixspout.on{opacity:1}}
+
+.ixhint{margin:10px 2px 0;font-size:13px;color:#8a7d6e;text-align:center}

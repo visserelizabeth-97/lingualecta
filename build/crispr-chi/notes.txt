@@ -1,0 +1,8 @@
+/* ============================================================
+   NOTES — CRISPR: chi decide? (facts checked 26 Dec 2026)
+   - PRRS pigs: FDA approval of the CD163 exon 7 deletion (PIC / Genus, developed with the Roslin Institute), 29–30 Apr 2025.
+   - Gene drive: Target Malaria / Imperial College with Polo GGB, Terni; doublesex gene drive suppressed caged Anopheles gambiae populations within a year (Nature Communications 2021). About 3,500 mosquito species, about 40 carry malaria (Univ. of Padua). Malaria deaths: about 600,000 a year (WHO).
+   - Dire wolves: Colossal Biosciences, announced 7–8 Apr 2025; 20 edits in 14 genes of grey wolf cells; Romulus and Remus born 1 Oct 2024, Khaleesi later; dog surrogates; DNA from a 13,000-year-old tooth and a 72,000-year-old skull. Many experts call them modified grey wolves.
+   - He Jiankui: announced twin girls with edited CCR5 at the Hong Kong summit, Nov 2018; sentenced 30 Dec 2019 to 3 years; released Apr 2022. The twins' pseudonyms are not used.
+   - Italy: Law 40/2004 bans interventions that alter the genetic heritage of embryos. Casgevy: EU conditional approval Feb 2024. EU new genomic techniques rules for plants adopted 2026.
+   ============================================================ */
