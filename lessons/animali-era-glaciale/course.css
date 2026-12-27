@@ -1,0 +1,70 @@
+/* LinguaLecta course: Gli animali dell'era glaciale. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
+:root{
+  --paper:#f7f2ea; --card:#fffdf9; --ink:#231d19; --muted:#7a6e64; --line:#e8dfd2;
+  --accent:#b5532e; --accent-ink:#fff; --ice:#7fb8cf; --ice-deep:#2f6f8a; --good:#4f7a3a;
+  --night1:#0b1626; --night2:#16324a; --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+.map .wipe{transform:scale(0);animation:wipe 2.6s cubic-bezier(.3,.7,.3,1) 1.2s forwards}
+@keyframes wipe{to{transform:scale(1)}}
+.map .rangefill{animation:breathe 3.5s ease-in-out 4s infinite}
+.map .ring{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+.map .pinlab{font-family:var(--serif);font-weight:600;font-size:26px;fill:#fff;paint-order:stroke;stroke:rgba(15,34,52,.8);stroke-width:3px}
+.wmap{margin:6px -22px 8px;border-radius:0}
+.wrmap .lab{font-size:13px;stroke-width:2.5px}
+.wrmap .lab.small{font-size:11px;text-transform:none;letter-spacing:0;font-weight:400}
+.wrmap .lab.sea{fill:#bcd8e8;stroke:none;font-style:italic;text-transform:none;letter-spacing:.02em;font-weight:400;font-size:13px}
+.wrmap .pinlab.big{font-size:18px;opacity:0;animation:fadein .6s ease forwards}
+.wrmap .zoomin{animation:zoomin 1.8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zoomin{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.wrmap .islglow{transform-box:fill-box;transform-origin:center;opacity:0;animation:fadein .8s ease .9s forwards,glowp 2.4s ease-in-out 1.7s infinite}
+@keyframes glowp{50%{transform:scale(1.25)}}
+.tl3{position:relative;height:156px;margin:6px 0 18px}
+.tl3::before{content:"";position:absolute;left:13%;right:11%;top:78px;height:3px;border-radius:3px;background:#e2d6c1}
+.tli{position:absolute;top:56px;width:112px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.tli.up{top:auto;bottom:56px;flex-direction:column-reverse}
+.tld{width:44px;height:44px;margin:0 0 6px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.tli.up .tld{margin:6px 0 0}
+.tld svg{width:26px;height:26px}
+.tli.hot .tld{border-color:var(--accent);background:#fff3ec}
+.tli.hot .tld svg{width:32px;height:24px}
+.tlt{font-weight:600;font-size:15px;line-height:1.2}
+.tli.hot .tlt{color:var(--accent)}
+.tls{font-size:14px;color:var(--muted)}
+.mbtn.add{color:#fff;background:linear-gradient(180deg,#d4683a,var(--accent));box-shadow:0 4px 0 #8c3c1f;animation:none}
+.aurora{position:absolute;left:-20%;right:-20%;top:4%;height:46%;filter:blur(38px);opacity:.75;mix-blend-mode:screen}
+.aurora span{position:absolute;border-radius:50%}
+.aurora .a1{left:5%;top:10%;width:70%;height:38%;background:#3ad6a4;animation:drift 11s ease-in-out infinite alternate}
+.aurora .a2{left:40%;top:2%;width:60%;height:30%;background:#5a8cff;animation:drift 14s ease-in-out infinite alternate-reverse}
+.aurora .a3{left:20%;top:30%;width:55%;height:22%;background:#9a6bff;opacity:.6;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%) skewX(-8deg)}to{transform:translateX(8%) skewX(10deg)}}
+.land{position:absolute;left:0;right:0;bottom:0;height:48%}
+.land svg{position:absolute;bottom:0;width:100%;height:100%}
+.walker{position:absolute;bottom:39.5%;left:50%;width:62%;max-width:290px;transform:translateX(-50%);animation:walkin 3.4s cubic-bezier(.25,.7,.3,1) .3s both}
+.walker svg{width:100%;height:auto;display:block;animation:bob 1.1s ease-in-out 5 .3s}
+@keyframes walkin{from{transform:translateX(-120%);opacity:0}25%{opacity:1}to{transform:translateX(-50%)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.breath{position:absolute;right:2%;top:38%;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(3px);opacity:0;animation:breath 3.2s ease-out 4s infinite}
+@keyframes breath{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.8}100%{opacity:0;transform:translate(26px,-22px) scale(2.6)}}
+.playbig{width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(181,83,46,.28);display:grid;place-items:center;cursor:pointer}
+.go{width:100%;border:0;border-radius:18px;padding:17px 20px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 5px 0 #8c3c1f,0 10px 24px rgba(181,83,46,.25);transition:transform .08s,box-shadow .08s;display:flex;align-items:center;justify-content:center;gap:8px}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3c1f,0 4px 10px rgba(181,83,46,.2)}
+.go.ice{background:#fff;color:var(--night1);box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+
+/* ---------- lessons 2–4 (14 Dec 2026) ---------- */
+.amap{margin-top:8px}
+.tlr{margin:10px 0 18px;padding:14px 14px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.tlr-t{font-weight:700;font-size:17px;letter-spacing:-.01em;margin:0 0 8px}
+.tlr-row{margin:0 0 10px}
+.tlr-lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:14px}
+.tlr-lab b{font-weight:600}
+.tlr-lab span{color:var(--muted);font-size:13px}
+.tlr-track{position:relative;height:12px;border-radius:6px;background:#efe7da;margin-top:5px;overflow:hidden}
+.tlr-track i{position:absolute;top:0;bottom:0;border-radius:6px;transform-origin:left center;animation:tlgrow 1s cubic-bezier(.2,.8,.2,1) both}
+.tlr-row.us .tlr-lab b{color:#2f6f8a}
+@keyframes tlgrow{from{transform:scaleX(0)}to{transform:none}}
+.tlr-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.walker.lit svg{filter:brightness(.6) saturate(.85) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.cdone .go{background:#fff;color:#0b1626;box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}

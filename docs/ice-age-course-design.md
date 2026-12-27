@@ -1,6 +1,6 @@
 # Gli animali dell'era glaciale: the new lesson format
 
-Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali-era-glaciale/index.html). It is a single self-contained page. The main app links to it from the Nature topic (course id `animali-glaciali`, field `externalHref`).
+Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali-era-glaciale/index.html). Its content is in `course.js` in the same folder; the parts all courses share are in [`lessons/shared/`](../lessons/README.md). The main app links to it from the Nature topic (course id `animali-glaciali`, field `externalHref`).
 
 ## Course
 
