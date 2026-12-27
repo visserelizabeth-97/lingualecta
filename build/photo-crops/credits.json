@@ -1,0 +1,135 @@
+{
+ "nut1": {
+  "file": "cm-nut1.jpg",
+  "title": "DSF2144 (8281618718).jpg",
+  "artist": "Benh LIEU SONG from Torcy, France",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:DSF2144_(8281618718).jpg"
+ },
+ "nut2": {
+  "file": "cm-nut2.jpg",
+  "title": "DSF2137 (8281616158).jpg",
+  "artist": "Benh LIEU SONG from Torcy, France",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:DSF2137_(8281616158).jpg"
+ },
+ "hazel": {
+  "file": "cm-hazel.jpg",
+  "title": "20130128 Hazelnut.jpg",
+  "artist": "TonyTheTiger",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20130128_Hazelnut.jpg"
+ },
+ "moka1": {
+  "file": "cm-moka1.jpg",
+  "title": "Moka KILT. 13.jpg",
+  "artist": "Coyau",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Moka_KILT._13.jpg"
+ },
+ "moka2": {
+  "file": "cm-moka2.jpg",
+  "title": "Moka pot coffee extraction.jpg",
+  "artist": "Kjoonlee",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Moka_pot_coffee_extraction.jpg"
+ },
+ "vespa1": {
+  "file": "cm-vespa1.jpg",
+  "title": "Red Vespa scooter in front of Rocca Maggiore, Assisi.jpg",
+  "artist": "Marco Ober",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Vespa_scooter_in_front_of_Rocca_Maggiore,_Assisi.jpg"
+ },
+ "vespa2": {
+  "file": "cm-vespa2.jpg",
+  "title": "Vespa a Todi.JPG",
+  "artist": "Livioandronico2013",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vespa_a_Todi.JPG"
+ },
+ "fiat1": {
+  "file": "cm-fiat1.jpg",
+  "title": "0 Fiat 500 - Rome.JPG",
+  "artist": "Jean-Pol GRANDMONT",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:0_Fiat_500_-_Rome.JPG"
+ },
+ "fiat2": {
+  "file": "cm-fiat2.jpg",
+  "title": "1965 Fiat 500 (33222999550).jpg",
+  "artist": "Joe deSousa",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:1965_Fiat_500_(33222999550).jpg"
+ },
+ "ferrari": {
+  "file": "cm-ferrari.jpg",
+  "title": "1947 Ferrari 125 S.jpg",
+  "artist": "pelican-actor",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1947_Ferrari_125_S.jpg"
+ },
+ "lettera": {
+  "file": "cm-lettera.jpg",
+  "title": "Olivetti Lettera 22.jpg",
+  "artist": "Paul Lowry",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Olivetti_Lettera_22.jpg"
+ },
+ "p101": {
+  "file": "cm-p101.jpg",
+  "title": "Olivetti-Programma101-Front-Triennale.jpg",
+  "artist": "VectorVoyager",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Olivetti-Programma101-Front-Triennale.jpg"
+ },
+ "agordo": {
+  "file": "cm-agordo.jpg",
+  "title": "El Cor Dolomites (210498535).jpeg",
+  "artist": "Nico Ragazzo",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:El_Cor_Dolomites_(210498535).jpeg"
+ },
+ "glasses": {
+  "file": "cm-glasses.jpg",
+  "title": "Eyeglasses, and case (AM 1991.236-8).jpg",
+  "artist": "",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eyeglasses,_and_case_(AM_1991.236-8).jpg"
+ },
+ "piglet": {
+  "file": "cm-piglet.jpg",
+  "title": "Standing piglet at golden hour in Don Det Laos.jpg",
+  "artist": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg"
+ },
+ "mosquito": {
+  "file": "cm-mosquito.jpg",
+  "title": "Anopheles gambiae mosquito feeding (CDC PHIL 1354).jpg",
+  "artist": "CDC / James D. Gathany",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+ },
+ "embryo": {
+  "file": "cm-embryo.jpg",
+  "title": "Human embryos (four-cell stage) (27771482412).jpg",
+  "artist": "ZEISS Microscopy from Germany",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Human_embryos_(four-cell_stage)_(27771482412).jpg"
+ },
+ "spaghetti": {
+  "file": "cm-spaghetti.jpg",
+  "title": "Various types of noodles- Spaghetti, somen, udon, fedelini, soba.jpg",
+  "artist": "Syced",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Various_types_of_noodles-_Spaghetti,_somen,_udon,_fedelini,_soba.jpg"
+ },
+ "barilla68": {
+  "file": "cm-barilla68.jpg",
+  "title": "Barilla, stabilimento di Pedrignano, Parma 1968 san dl SAN-IMG-00002033.jpg",
+  "artist": "Barilla, Archivio Storico Barilla - ICAR, Direzione Generale degli Archivi – MIBACT",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barilla,_stabilimento_di_Pedrignano,_Parma_1968_san_dl_SAN-IMG-00002033.jpg"
+ }
+}

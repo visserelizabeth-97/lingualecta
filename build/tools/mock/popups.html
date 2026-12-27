@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#e9e4dc;font-family:Inter,system-ui,sans-serif;color:#1f1a15;padding:28px;display:flex;gap:28px;align-items:flex-start}
+.col{width:390px;flex:none}.cap{font-size:15px;font-weight:700;margin:0 0 4px}.cap2{font-size:13px;color:#6f6255;margin:0 0 12px;min-height:34px}
+.ph{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:#111;box-shadow:0 20px 50px rgba(40,25,10,.25)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.dim{position:absolute;inset:0;background:rgba(24,16,10,.58)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fffdf8;border-radius:28px 28px 0 0;padding:10px 20px 26px;display:flex;flex-direction:column;gap:16px}
+.grab{align-self:center;width:40px;height:5px;border-radius:3px;background:#ddd3c2}
+.x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:#f1ead9;display:grid;place-items:center;font-size:14px;color:#6f6255}
+.fox{display:flex;align-items:flex-end;gap:4px;margin-top:4px}
+.fox img{width:92px;height:92px;flex:none;margin-bottom:-6px}
+.bub{position:relative;flex:1;background:#fff;border:1.5px solid #e6dccb;border-radius:20px 20px 20px 6px;padding:13px 15px;margin-bottom:22px;box-shadow:0 4px 14px rgba(60,40,20,.08)}
+.bub:before{content:"";position:absolute;left:-9px;bottom:10px;width:16px;height:16px;background:#fff;border-left:1.5px solid #e6dccb;border-bottom:1.5px solid #e6dccb;transform:rotate(45deg) skew(8deg,8deg);border-radius:0 0 0 4px}
+.bub b{display:block;font-size:18px;line-height:1.3}
+.bub span{display:block;font-size:13.5px;line-height:1.4;color:#6f6255;margin-top:5px}
+.card{border-radius:22px;overflow:hidden;background:#1f1a15;box-shadow:0 14px 30px rgba(40,25,10,.25)}
+.photo{position:relative;height:200px}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(20,14,8,.92) 100%)}
+.chip{position:absolute;top:14px;left:14px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.92);font-size:11px;font-weight:800;letter-spacing:.06em}
+.done{position:absolute;top:14px;right:14px;padding:5px 10px 5px 8px;border-radius:99px;background:#2f8f6a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;display:flex;gap:5px;align-items:center}
+.t{position:absolute;left:18px;right:18px;bottom:14px;color:#fff}.t b{display:block;font-size:24px;line-height:1.15}.t span{font-size:13px;color:rgba(255,255,255,.8)}
+.prog{padding:14px 18px 16px;background:#2a221b;color:#fff7e8;font-size:13px}
+.prog .row{display:flex;justify-content:space-between;margin-bottom:8px}.prog .row span{color:#cdbfa8}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.bar i{display:block;height:100%;background:#3fae84;border-radius:9px}
+.go{height:54px;border-radius:16px;background:#ad4c20;color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.later{height:24px;text-align:center;font-size:14px;font-weight:600;color:#6f6255;margin-top:-4px}
+.mini{display:flex;gap:12px;align-items:center;padding:10px;border:1.5px solid #eee4d3;border-radius:18px;background:#fff}
+.mini img{width:62px;height:62px;border-radius:14px;object-fit:cover;flex:none}
+.mini div{flex:1;min-width:0}.mini b{display:block;font-size:15px}.mini small{display:block;font-size:12px;color:#6f6255;margin-top:2px}
+.mini .bar{background:#efe7d8;margin-top:8px;height:6px}
+.tick{width:28px;height:28px;border-radius:50%;background:#2f8f6a;display:grid;place-items:center;flex:none}
+.rc{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:#fff;border:1.5px solid #eee4d3}
+.rc .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:17px}
+.rc p{margin:0;font-size:15px;line-height:1.4}.rc p small{display:block;color:#6f6255;font-size:12.5px;margin-top:2px}
+.kick{font-size:11px;font-weight:800;letter-spacing:.16em;color:#2f8f6a}
+h3{margin:-6px 0 0;font-size:22px}
+</style></head><body>
+
+<div class="col"><p class="cap">A · DNA course not started</p><p class="cap2">Opening CRISPR part 1 without the DNA course.</p>
+<div class="ph"><img class="bg" src="../images/a255b5beaa98.jpg"><div class="dim"></div>
+<div class="sheet"><span class="grab"></span><span class="x">✕</span>
+ <div class="fox"><img src="../images/48a74b311806.svg"><div class="bub"><b>You might want to do this course first!</b><span>CRISPR changes DNA, so it really helps to know how DNA works.</span></div></div>
+ <div class="card"><div class="photo"><img src="../images/066d314705ca.jpg" style="object-position:center 25%"><span class="shade"></span><span class="chip">SCIENCE · 5 LESSONS</span><span class="t"><b>How DNA Works</b><span>A castle lab, four letters and one famous photo</span></span></div></div>
+ <div class="go">Start How DNA Works</div><div class="later">Continue to CRISPR anyway</div>
+</div></div></div>
+
+<div class="col"><p class="cap">B · DNA course half done</p><p class="cap2">Same pop-up, with your progress on the card.</p>
+<div class="ph"><img class="bg" src="../images/a255b5beaa98.jpg"><div class="dim"></div>
+<div class="sheet"><span class="grab"></span><span class="x">✕</span>
+ <div class="fox"><img src="../images/48a74b311806.svg"><div class="bub"><b>You're halfway through the DNA course!</b><span>Finish it first? The last two lessons are the ones CRISPR builds on.</span></div></div>
+ <div class="card"><div class="photo"><img src="../images/066d314705ca.jpg" style="object-position:center 25%"><span class="shade"></span><span class="chip">SCIENCE · 5 LESSONS</span><span class="t"><b>How DNA Works</b><span>Next: Lesson 4 · The recipe book</span></span></div>
+  <div class="prog"><div class="row"><b>3 of 5 lessons</b><span>about 12 min left</span></div><div class="bar"><i style="width:60%"></i></div></div></div>
+ <div class="go">Finish How DNA Works</div><div class="later">Continue to CRISPR anyway</div>
+</div></div></div>
+
+<div class="col"><p class="cap">C · DNA course done</p><p class="cap2">A short reminder, with an optional one-minute recap.</p>
+<div class="ph"><img class="bg" src="../images/a255b5beaa98.jpg"><div class="dim"></div>
+<div class="sheet"><span class="grab"></span><span class="x">✕</span>
+ <div class="fox"><img src="../images/48a74b311806.svg"><div class="bub"><b>Nice, you already know how DNA works!</b><span>Want a quick refresher before we start?</span></div></div>
+ <div class="card"><div class="photo"><img src="../images/066d314705ca.jpg" style="object-position:center 25%"><span class="shade"></span><span class="chip">SCIENCE · 5 LESSONS</span><span class="done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>DONE</span><span class="t"><b>How DNA Works</b><span>Finished on 21 December</span></span></div></div>
+ <div class="go">Quick recap · 1 min</div><div class="later">Skip, start CRISPR</div>
+</div></div></div>
+
+<div class="col"><p class="cap">D · The recap</p><p class="cap2">Three key ideas, then straight into the course.</p>
+<div class="ph"><img class="bg" src="../images/a255b5beaa98.jpg"><div class="dim"></div>
+<div class="sheet"><span class="grab"></span><span class="x">✕</span>
+ <span class="kick">QUICK RECAP · HOW DNA WORKS</span><h3>Remember these?</h3>
+ <div class="rc"><span class="n" style="background:#3f9a5a">A</span><p>DNA is written with only four letters.<small>A, T, C and G, in pairs: A with T, C with G.</small></p></div>
+ <div class="rc"><span class="n" style="background:#3f7fbf">2</span><p>A gene is a recipe.<small>It tells the cell how to make one protein.</small></p></div>
+ <div class="rc"><span class="n" style="background:#d9534f">!</span><p>One wrong letter can change everything.<small>Like the letter behind sickle cell disease.</small></p></div>
+ <div class="go">Got it, start CRISPR</div>
+</div></div></div>
+
+<div class="col"><p class="cap">E · CRISPR part 2</p><p class="cap2">Two earlier courses: each shows its photo and progress.</p>
+<div class="ph"><img class="bg" src="../images/cr2-sangue.svg"><div class="dim"></div>
+<div class="sheet"><span class="grab"></span><span class="x">✕</span>
+ <div class="fox"><img src="../images/48a74b311806.svg"><div class="bub"><b>You might want to finish part 1 first!</b><span>Part 2 uses the CRISPR scissors you meet in part 1.</span></div></div>
+ <div class="mini"><img src="../images/066d314705ca.jpg" style="object-position:center 25%"><div><b>How DNA Works</b><small>Done · 5 of 5 lessons</small></div><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></div>
+ <div class="mini" style="border-color:#ad4c20"><img src="../images/971d735c0dce.jpg" style="object-position:center 30%"><div><b>CRISPR, Part 1</b><small>2 of 4 lessons · next: The bacteria's memory</small><div class="bar"><i style="width:50%;background:#ad4c20"></i></div></div></div>
+ <div class="go">Finish CRISPR, Part 1</div><div class="later">Continue to part 2 anyway</div>
+</div></div></div>
+</body></html>
