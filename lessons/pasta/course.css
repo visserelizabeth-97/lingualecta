@@ -1,0 +1,63 @@
+/* LinguaLecta course: I segreti della pasta. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
+:root{
+  --paper:#f7f2ea; --card:#fffdf9; --ink:#231d19; --muted:#7a6e64; --line:#e8dfd2;
+  --accent:#b5532e; --accent-ink:#fff; --ice:#7fb8cf; --ice-deep:#2f6f8a; --good:#4f7a3a;
+  --night1:#0b1626; --night2:#16324a; --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+.mbtn.add{color:#fff;background:linear-gradient(180deg,#d4683a,var(--accent));box-shadow:0 4px 0 #8c3c1f;animation:none}
+.playbig{width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(181,83,46,.28);display:grid;place-items:center;cursor:pointer}
+.go{width:100%;border:0;border-radius:18px;padding:17px 20px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 5px 0 #8c3c1f,0 10px 24px rgba(181,83,46,.25);transition:transform .08s,box-shadow .08s;display:flex;align-items:center;justify-content:center;gap:8px}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3c1f,0 4px 10px rgba(181,83,46,.2)}
+.go.ice{background:#fff;color:var(--night1);box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+.cdone .go{background:#fff;color:#0b1626;box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+
+/* ===== pasta course (warm kitchen colours instead of the night sky) ===== */
+:root{ --night1:#2a1a10; --night2:#4a2c17; --ice:#e8b45a; --ice-deep:#9a5b2a; }
+.hero.photo{background:#2a1a10}
+.hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.25) 0%,rgba(20,12,6,0) 30%,rgba(20,12,6,.35) 58%,rgba(20,12,6,.88) 100%)}
+.go.ice{background:#fff;color:#2a1a10;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
+.course .chead{background:radial-gradient(120% 90% at 50% 0%,#a5612c,#4a2c17)}
+.course .chead svg{opacity:.22}
+/* the timeline */
+.ptl{position:relative;margin:14px 0 18px;padding-left:4px}
+.ptl::before{content:"";position:absolute;left:25px;top:20px;bottom:24px;width:3px;border-radius:2px;background:linear-gradient(#e8d6b8,#d9bf94)}
+.pti{position:relative;display:flex;gap:14px;align-items:flex-start;padding:8px 0;animation:ptin .6s cubic-bezier(.2,.9,.3,1.2) both}
+.ptd{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#fffdf9;border:2px solid #e2cfae;display:grid;place-items:center;color:#9a5b2a;position:relative;z-index:1;box-shadow:0 3px 8px rgba(90,60,20,.12)}
+.ptd svg{width:24px;height:24px}
+.pti.hot .ptd{background:#b5532e;border-color:#b5532e;color:#fff;box-shadow:0 0 0 6px rgba(181,83,46,.16)}
+.ptw{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink)}
+.pti.hot .ptw{color:#b5532e}
+.ptt{font-size:17px;margin-top:2px}
+.ptb .en{margin:2px 0 0}
+.shp{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:8px 8px 12px;text-align:center;box-shadow:0 2px 0 var(--line)}
+.shp img{width:100%;height:78px;object-fit:contain;display:block}
+.shp b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;margin-top:2px}
+.shp .le{display:block;font-size:13px;color:var(--muted);font-style:italic}
+.fig.sughi{background:none;padding:0;display:grid;gap:10px}
+.sg{display:grid;grid-template-columns:84px 14px 74px 1fr;align-items:center;gap:6px;background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:8px 12px 8px 8px;box-shadow:0 2px 0 var(--line)}
+.sg img{width:84px;height:56px;object-fit:contain}
+.sg svg{width:74px;height:50px}
+.sg .arr{font-size:20px;font-weight:700;color:var(--muted);text-align:center}
+.sg b{display:block;font-size:15px}
+.sg .le{display:block;font-size:13px;color:var(--muted)}
+.fig .bub circle{animation:bub 1.6s ease-in infinite}
+.fig .bub circle:nth-child(2){animation-delay:.4s}
+.fig .bub circle:nth-child(3){animation-delay:.8s}
+.fig .bub circle:nth-child(4){animation-delay:1.1s}
+.fig .bub circle:nth-child(5){animation-delay:1.3s}
+@keyframes bub{0%{transform:translateY(14px);opacity:0}30%{opacity:.9}100%{transform:translateY(-10px);opacity:0}}
+.photo.bare img{object-fit:cover}
+.lookfox svg{overflow:visible}
+@media (prefers-reduced-motion:reduce){
+  .hero.photo .himg,.hero.photo .steam i,.pti,.ingr,.fig .bub circle{animation:none}
+}
+.cdone{background:radial-gradient(120% 90% at 50% 0%,#b5682f,#3a2212);box-shadow:0 18px 40px rgba(58,34,18,.35)}
+.cdone .ck{color:#3a2212}
+.lookwrap{background:radial-gradient(circle at 50% 45%,rgba(255,225,170,.5),rgba(255,225,170,0) 68%)}
+.cdone .go{color:#3a2212;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
+.slot.got{background:linear-gradient(160deg,#f6e7cf,#e9cfa6)}
+.backlink{white-space:nowrap}
+.backlink svg{width:20px;height:20px;flex:none}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}

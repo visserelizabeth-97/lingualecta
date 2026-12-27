@@ -1,0 +1,158 @@
+/* LinguaLecta course: I marchi italiani. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
+:root{
+  --paper:#f7f2ea; --card:#fffdf9; --ink:#231d19; --muted:#7a6e64; --line:#e8dfd2;
+  --accent:#b5532e; --accent-ink:#fff; --ice:#7fb8cf; --ice-deep:#2f6f8a; --good:#4f7a3a;
+  --night1:#0b1626; --night2:#16324a; --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+.mbtn.add{color:#fff;background:linear-gradient(180deg,#d4683a,var(--accent));box-shadow:0 4px 0 #8c3c1f;animation:none}
+.playbig{width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(181,83,46,.28);display:grid;place-items:center;cursor:pointer}
+.go{width:100%;border:0;border-radius:18px;padding:17px 20px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 5px 0 #8c3c1f,0 10px 24px rgba(181,83,46,.25);transition:transform .08s,box-shadow .08s;display:flex;align-items:center;justify-content:center;gap:8px}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3c1f,0 4px 10px rgba(181,83,46,.2)}
+.go.ice{background:#fff;color:var(--night1);box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+.cdone .go{background:#fff;color:#0b1626;box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+
+/* ===== pasta course (warm kitchen colours instead of the night sky) ===== */
+:root{ --night1:#2a1a10; --night2:#4a2c17; --ice:#e8b45a; --ice-deep:#9a5b2a; }
+.hero.photo{background:#2a1a10}
+.hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.25) 0%,rgba(20,12,6,0) 30%,rgba(20,12,6,.35) 58%,rgba(20,12,6,.88) 100%)}
+.go.ice{background:#fff;color:#2a1a10;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
+.course .chead{background:radial-gradient(120% 90% at 50% 0%,#a5612c,#4a2c17)}
+.course .chead svg{opacity:.22}
+.photo.bare img{object-fit:cover}
+.lookfox svg{overflow:visible}
+.cdone{background:radial-gradient(120% 90% at 50% 0%,#b5682f,#3a2212);box-shadow:0 18px 40px rgba(58,34,18,.35)}
+.cdone .ck{color:#3a2212}
+.lookwrap{background:radial-gradient(circle at 50% 45%,rgba(255,225,170,.5),rgba(255,225,170,0) 68%)}
+.cdone .go{color:#3a2212;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
+.slot.got{background:linear-gradient(160deg,#f6e7cf,#e9cfa6)}
+.backlink{white-space:nowrap}
+.backlink svg{width:20px;height:20px;flex:none}
+.pkc svg,.pkc img{width:100%;height:40px;object-fit:contain;display:block}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.pzl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcfb img{display:block;width:100%;height:auto}
+.cpi svg{width:22px;height:22px}
+/* (pizza fold drawing styles, unused here) */
+.fig.fold{display:flex;align-items:center;justify-content:space-between;gap:4px;background:none;padding:0}
+.fig.fold .fd{flex:1;background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:8px 4px 10px;text-align:center;animation:ptin .5s ease both}
+.fig.fold svg{width:100%;height:64px;display:block}
+.fig.fold b{display:block;font-size:13px;line-height:1.15;margin-top:4px}
+.fig.fold .le{display:block;font-size:11px;color:var(--muted);font-style:italic}
+@media (prefers-reduced-motion:reduce){
+  .fig.fold .fd{animation:none}
+}
+.gmes svg{width:18px;height:18px}
+.tbtn svg{width:18px;height:18px}
+
+/* ===== CRISPR part 2 (25 Dec 2026) ===== */
+.hero .steam{display:none}
+.chead,.course .chead{background:radial-gradient(120% 90% at 50% 0%,#1f8073,#0d3d37)}
+.cdone{background:radial-gradient(120% 90% at 50% 0%,#1f8073,#0d3d37)!important}
+.lrow .n{color:#14594f;background:#e1f2ef}
+.cfart svg{width:100%;height:100%}
+.rpplay svg{width:24px;height:24px}
+.rpmic svg{width:20px;height:20px}
+.ixpin:focus{outline:none}
+.ixpin:focus circle{stroke-width:5}
+.ixart{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#fff;border-radius:12px}
+.ixart svg{width:40px;height:40px}
+.ixbtns{display:flex;gap:10px;margin-top:10px}
+.ixbtn{flex:1;height:46px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px}
+.ixbtn.ghost{background:#efe7d8;color:#3a3530}
+.ixbtn:disabled{opacity:.4}
+.ixstage{display:grid;place-items:center;background:linear-gradient(160deg,#f3f7f8,#dfecef);border-radius:14px;padding:8px}
+.ixbig{width:72%;height:auto}
+.ixcols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ixsw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:13px;font-weight:600}
+.ixsw span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.ixsw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.ixpaper{min-height:64px;padding:14px;border-radius:6px;background:#fffef8;border:1px solid #e6dcc8;font-family:"Courier New",ui-monospace,monospace;font-size:24px;letter-spacing:.06em;word-break:break-all;box-shadow:inset 0 -10px 0 #f6efe0}
+.ixph{font-size:15px;color:#a89c88;letter-spacing:0}
+.ixcaret{animation:ixblink 1s steps(1) infinite;color:#b5532e}
+@keyframes ixblink{50%{opacity:0}}
+.ixkeys{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 6px;border-radius:14px;background:#5b7f6e}
+.ixkeys>div{display:flex;gap:4px}
+.ixkey{width:29px;height:36px;border-radius:50%;border:0;background:#f2efe6;font:inherit;font-weight:700;font-size:14px;color:#2f4a3e;box-shadow:0 3px 0 #2f4a3e}
+.ixkey:active{transform:translateY(2px);box-shadow:0 1px 0 #2f4a3e}
+.ixkey.wide{width:auto;padding:0 14px;border-radius:18px}
+.ixkey.go{background:#f2c45c}
+.ixyl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ixyi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;background:#f3f0ea;opacity:.35;filter:grayscale(1);transition:all .25s}
+.ixyi.on{opacity:1;filter:none;background:#fff;border:1px solid var(--line)}
+.ixyi b{font-size:13px}
+.ixyi>span:last-child{font-size:12px;line-height:1.25}
+.ixyi .ixart{width:34px;height:34px}
+.ixyi .ixart svg{width:30px;height:30px}
+.ixscene{display:grid;place-items:center;padding:18px;border-radius:12px 12px 0 0}
+.ixscene svg{width:62%;height:auto}
+
+/* animation upgrade (27 Dec 2026) */
+@media (prefers-reduced-motion:no-preference){
+  .ixpin.drop{animation:ixdrop .55s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes ixdrop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+  .ixring{fill:none;stroke:#b5532e;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ixpulse 1.8s ease-out infinite}
+  @keyframes ixpulse{from{transform:scale(1);opacity:.7}to{transform:scale(2);opacity:0}}
+  .ixpin.act{animation:ixhop .5s ease}
+  @keyframes ixhop{40%{transform:translateY(-8px)}}
+  .pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes ixpop{from{transform:scale(.4)}}
+  .ixconf circle{animation:ixfall 1.4s ease-in both}
+  @keyframes ixfall{from{transform:translateY(-30px);opacity:0}60%{opacity:1}to{transform:translateY(240px);opacity:0}}
+  .ixwaves path{animation:ixwave 3s ease-in-out infinite alternate}
+  @keyframes ixwave{to{transform:translateX(12px)}}
+  .ixfire.on g{transform-box:fill-box;transform-origin:50% 100%;animation:ixflick .35s ease-in-out infinite alternate}
+  @keyframes ixflick{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+  .ixbub circle{animation:ixbub 1.6s ease-in infinite}
+  @keyframes ixbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-40px);opacity:0}}
+  .ixrise{stroke-dasharray:6 6;animation:ixdash .6s linear infinite}
+  .ixrise.b{stroke-dasharray:4 5}
+  @keyframes ixdash{to{stroke-dashoffset:-12}}
+  .ixcoffee{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+  .ixcoffee.full{animation:ixfill 2.6s ease forwards}
+  @keyframes ixfill{from{transform:scaleY(0)}to{transform:scaleY(.42)}}
+  .ixspout{opacity:0;transition:opacity .4s}
+  .ixspout.on{opacity:1;animation:ixgurgle .5s ease-in-out infinite alternate}
+  @keyframes ixgurgle{to{transform:translateY(-3px)}}
+  .ixsteam path{opacity:0}
+  .ixsteam.on path{animation:ixsteam 2.2s ease-out infinite}
+  @keyframes ixsteam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+  .ixwater.drain{animation:ixdrain 2s ease both}
+  @keyframes ixdrain{from{transform:translateY(-28px)}}
+  .ixstage.flash{animation:ixflash .5s ease}
+  @keyframes ixflash{50%{filter:brightness(1.12) saturate(1.2)}}
+  .ixstage.go .ixmove{animation:ixdrive 2.4s cubic-bezier(.5,0,.5,1)}
+  @keyframes ixdrive{0%{transform:none}10%{transform:translateX(-6px)}45%{transform:translateX(130%)}46%{transform:translateX(-130%)}100%{transform:none}}
+  .ixstage.go .ixwheel{animation:ixspin .3s linear 8}
+  @keyframes ixspin{to{transform:rotate(360deg)}}
+  .ixstage.go .ixpuff{animation:ixpuff 1s ease-out 2}
+  .ixstage.go .ixpuff.b{animation-delay:.25s}
+  @keyframes ixpuff{0%{opacity:.8;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(-40px,-10px) scale(1.6)}}
+  .ixkey.hit{animation:ixstrike .18s ease}
+  @keyframes ixstrike{50%{transform:translateY(4px) scale(.92);background:#fff}}
+  .ixnew{display:inline-block;animation:ixstamp .25s ease-out}
+  @keyframes ixstamp{from{transform:scale(1.8) translateY(-6px);opacity:0}}
+  .ixding.on{animation:ixding 1s ease both}
+  @keyframes ixding{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}80%{opacity:1}100%{opacity:0}}
+  .ixyi.pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1)}
+}
+.ixcheer{margin-top:10px;padding:10px 12px;border-radius:14px;background:#e6f3ea;color:#245a32;font-weight:700}
+.ixcheer i{display:block;font-weight:400;font-size:13px}
+.ixroad{position:relative;overflow:hidden}
+.ixmove{position:relative;display:grid;place-items:center}
+.ixlane{position:absolute;left:0;right:0;bottom:16px;height:3px;background:repeating-linear-gradient(90deg,#c9d6da 0 18px,transparent 18px 32px)}
+.ixpuff{position:absolute;left:18%;bottom:26%;width:16px;height:16px;border-radius:50%;background:#cfd6dc;opacity:0}
+.ixcarriage{position:relative;overflow:hidden;border-radius:8px;padding-top:10px}
+.ixroll{height:12px;margin:0 -4px 6px;border-radius:6px;background:linear-gradient(#3a4a42,#2f4a3e)}
+.ixcarriage .ixpaper{transition:transform .18s ease;margin-left:40%}
+.ixding{position:absolute;right:8px;top:2px;font-weight:800;color:#b5532e;opacity:0}
+.ixtrack{position:relative}
+.ixticks{position:absolute;left:9px;right:9px;top:24px;height:8px;pointer-events:none}
+.ixticks span{position:absolute;width:2px;height:8px;background:#c9b48a;border-radius:1px}
+@media (prefers-reduced-motion:reduce){
+  .ixcoffee{transform:scaleY(0)}
+  .ixcoffee.full{transform:scaleY(.42)}
+  .ixspout{opacity:0}
+  .ixspout.on{opacity:1}
+}
