@@ -149,7 +149,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/470e322e5a02.jpg", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla su uno sfondo scuro", credit:"Illustrazione (AI)", url:"",
+  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/470e322e5a02.avif", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla su uno sfondo scuro", credit:"Illustrazione (AI)", url:"",
   qEn:"The whole book of your body is written with just four letters. How?" },
   disc: {
   id:"dna/castello:fact", it:"La nucleina", en:"Nuclein",
@@ -226,7 +226,7 @@ lettere: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/4a5134abd119.jpg", pos:"50% 30%", alt:"Una foto in bianco e nero di Rosalind Franklin al microscopio", credit:"MRC Laboratory of Molecular Biology", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
+  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/4a5134abd119.avif", pos:"50% 30%", alt:"Una foto in bianco e nero di Rosalind Franklin al microscopio", credit:"MRC Laboratory of Molecular Biology", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
     qEn:"Nobody can see DNA. So how did a photo show its shape?" },
   disc: { id:"dna/lettere:fact", it:"Le quattro lettere", en:"The four letters",
     fact:"Il tuo DNA ha circa tre miliardi di lettere, ma solo quattro diverse: A, T, C e G.", factEn:"Your DNA has about three billion letters, but only four different ones: A, T, C and G." },
@@ -309,7 +309,7 @@ elica: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/c1b26b89792f.jpg", pos:"50% 50%", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata", credit:"Lexonthewolf", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg",
+  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/c1b26b89792f.avif", pos:"50% 50%", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata", credit:"Lexonthewolf", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg",
     qEn:"Your DNA is a cookbook. What does it cook?" },
   disc: { id:"dna/elica:fact", it:"La doppia elica", en:"The double helix",
     fact:"Nel 1952 Rosalind Franklin fotografa il DNA con i raggi X. La sua Foto 51 mostra la doppia elica.", factEn:"In 1952 Rosalind Franklin photographs DNA with X-rays. Her Photo 51 shows the double helix." },
@@ -389,7 +389,7 @@ ricetta: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cfce5591d6c3.jpg", pos:"50% 50%", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano", credit:"Science Museum, London", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg",
+  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cfce5591d6c3.avif", pos:"50% 50%", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano", credit:"Science Museum, London", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg",
     qEn:"Three billion letters, and one of them is wrong. Does it matter?" },
   disc: { id:"dna/ricetta:fact", it:"Il gene", en:"The gene",
     fact:"Un gene è una ricetta: dice alla cellula come fare una proteina. Tu hai circa ventimila geni.", factEn:"A gene is a recipe: it tells the cell how to make a protein. You have about twenty thousand genes." },
@@ -535,11 +535,11 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    ============================================================ */
 const PHOTOS = {
   miescher:{ src:"../../images/066d314705ca.jpg", alt:"Un vecchio ritratto in bianco e nero di Friedrich Miescher, un uomo con la barba e una giacca scura", pos:"50% 22%", cap:"Friedrich Miescher.", credit:"Fotografo sconosciuto · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Friedrich_Miescher.jpg" },
-  franklin:{ src:"../../images/4a5134abd119.jpg", alt:"Una foto in bianco e nero di Rosalind Franklin, una giovane donna con i capelli corti e scuri, che guarda nel microscopio", pos:"50% 30%", cap:"Rosalind Franklin, 1955.", credit:"MRC Laboratory of Molecular Biology", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg" },
-  crick:{ src:"../../images/60d1030afee2.jpg", alt:"Un disegno a matita di due fili a spirale che girano uno intorno all'altro, con piccole scritte e frecce", pos:"50% 50%", cap:"Il disegno della doppia elica di Francis Crick.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg" },
-  fragola:{ src:"../../images/c1b26b89792f.jpg", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
-  base:{ src:"../../images/cfce5591d6c3.jpg", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano, dal modello di Watson e Crick del 1953", pos:"50% 50%", cap:"Una «lettera» del modello di Watson e Crick, 1953.", credit:"Science Museum, London / Science and Society Picture Library", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg" },
-  elica:{ src:"../../images/470e322e5a02.jpg", alt:"Una doppia elica rosa e blu che brilla come il vetro, su uno sfondo scuro con piccoli punti di luce", pos:"50% 50%", cap:"Illustrazione: la doppia elica.", credit:"Illustrazione (AI)", license:"", url:"" },
+  franklin:{ src:"../../images/4a5134abd119.avif", alt:"Una foto in bianco e nero di Rosalind Franklin, una giovane donna con i capelli corti e scuri, che guarda nel microscopio", pos:"50% 30%", cap:"Rosalind Franklin, 1955.", credit:"MRC Laboratory of Molecular Biology", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg" },
+  crick:{ src:"../../images/60d1030afee2.avif", alt:"Un disegno a matita di due fili a spirale che girano uno intorno all'altro, con piccole scritte e frecce", pos:"50% 50%", cap:"Il disegno della doppia elica di Francis Crick.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg" },
+  fragola:{ src:"../../images/c1b26b89792f.avif", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
+  base:{ src:"../../images/cfce5591d6c3.avif", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano, dal modello di Watson e Crick del 1953", pos:"50% 50%", cap:"Una «lettera» del modello di Watson e Crick, 1953.", credit:"Science Museum, London / Science and Society Picture Library", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg" },
+  elica:{ src:"../../images/470e322e5a02.avif", alt:"Una doppia elica rosa e blu che brilla come il vetro, su uno sfondo scuro con piccoli punti di luce", pos:"50% 50%", cap:"Illustrazione: la doppia elica.", credit:"Illustrazione (AI)", license:"", url:"" },
   batterio:{ src:"../../images/a029546bf65a.jpg", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 50%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" }
 };
 
@@ -759,9 +759,9 @@ const LOOK_ART = {"d": "<linearGradient id=\"slC\" x1=\"0\" y1=\"0\" x2=\"0\" y2
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.jpg" },
-  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.jpg" },
-  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.jpg" }
+  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
+  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
+  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }
 ];
 
 /* ============================================================

@@ -263,7 +263,7 @@ saline: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.jpg", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
+  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.avif", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
     qEn:"A photo of the enemy, a copy, and a protein that patrols the cell." },
   disc: { id:"crispr1/saline:fact", it:"Il microbo del sale", en:"The salt microbe",
     fact:"Nelle saline di Santa Pola, Francisco Mojica trova nel DNA di un microbo delle lettere che si ripetono: CRISPR.", factEn:"In the salt pans of Santa Pola, Francisco Mojica finds repeating letters in a microbe's DNA: CRISPR." },
@@ -345,7 +345,7 @@ memoria: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/971d735c0dce.jpg", pos:"50% 30%", alt:"Due ritratti uno accanto all'altro: Emmanuelle Charpentier e Jennifer Doudna", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg",
+  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/971d735c0dce.avif", pos:"50% 30%", alt:"Due ritratti uno accanto all'altro: Emmanuelle Charpentier e Jennifer Doudna", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg",
     qEn:"Two scientists, a walk in Puerto Rico, and scissors you can send anywhere." },
   disc: { id:"crispr1/memoria:fact", it:"L'album CRISPR", en:"The CRISPR album",
     fact:"I batteri conservano un pezzo di ogni virus nel loro DNA. La proteina Cas usa questa «foto» per riconoscere il virus e tagliarlo.", factEn:"Bacteria keep a piece of every virus in their DNA. The Cas protein uses this 'photo' to recognise the virus and cut it." },
@@ -421,7 +421,7 @@ forbici: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/470e322e5a02.jpg", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla come il vetro", credit:"Illustrazione (AI)", url:"",
+  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/470e322e5a02.avif", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla come il vetro", credit:"Illustrazione (AI)", url:"",
     qEn:"After the cut: how a cell repairs DNA, and a pencil that changes a single letter." },
   disc: { id:"crispr1/forbici:fact", it:"Le forbici Cas9", en:"The Cas9 scissors",
     fact:"Con una guida di circa venti lettere, Cas9 può tagliare il DNA in un posto preciso. Nobel per la chimica 2020.", factEn:"With a guide of about twenty letters, Cas9 can cut DNA in a precise place. Nobel Prize in Chemistry 2020." },
@@ -643,7 +643,7 @@ kj: {
     ]},
     { type:"end" }
   ],
-  next: { it:"CRISPR nel piatto", en:"CRISPR on your plate", img:"../../images/pizza-sanmarzano.jpg", pos:"50% 60%", alt:"Pomodori lunghi su una pianta: alcuni rossi, altri ancora verdi", credit:"Goldlocki", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
+  next: { it:"CRISPR nel piatto", en:"CRISPR on your plate", img:"../../images/pizza-sanmarzano.avif", pos:"50% 60%", alt:"Pomodori lunghi su una pianta: alcuni rossi, altri ancora verdi", credit:"Goldlocki", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
     qEn:"A tomato from Japan, a new law in Europe, and a question at the market." },
   disc: { id:"crispr2/kj:fact", it:"La bolla di grasso", en:"The fat bubble",
     fact:"Nel 2025 KJ è il primo bambino curato con una medicina CRISPR fatta solo per lui. La medicina arriva al fegato dentro piccolissime bolle di grasso.", factEn:"In 2025 KJ is the first child treated with a CRISPR medicine made just for him. The medicine reaches the liver inside tiny bubbles of fat." },
@@ -790,16 +790,16 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  yogurt:{ src:"../../images/a255b5beaa98.jpg", alt:"Una piccola ciotola di vetro con yogurt bianco e un pezzo di frutta, su un tavolo di legno", pos:"50% 55%", cap:"Lo yogurt.", credit:"Susan Slater", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg" },
+  yogurt:{ src:"../../images/a255b5beaa98.avif", alt:"Una piccola ciotola di vetro con yogurt bianco e un pezzo di frutta, su un tavolo di legno", pos:"50% 55%", cap:"Lo yogurt.", credit:"Susan Slater", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg" },
   batterio:{ src:"../../images/a029546bf65a.jpg", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 15%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" },
-  fagi:{ src:"../../images/be344de0795a.jpg", alt:"Al microscopio elettronico: tanti piccoli virus con la testa rotonda e le gambe sottili, attaccati alla parete di un batterio", pos:"50% 50%", cap:"Fagi su un batterio.", credit:"Professor Graham Beards", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
-  scienziate:{ src:"../../images/971d735c0dce.jpg", alt:"Due ritratti uno accanto all'altro: a sinistra Emmanuelle Charpentier, con i capelli scuri e ricci; a destra Jennifer Doudna, con i capelli chiari", pos:"50% 30%", cap:"Emmanuelle Charpentier e Jennifer Doudna.", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg" },
-  elica:{ src:"../../images/470e322e5a02.jpg", alt:"Una doppia elica rosa e blu che brilla come il vetro, su uno sfondo scuro", pos:"50% 50%", cap:"Illustrazione: la doppia elica.", credit:"Illustrazione (AI)", license:"", url:"" },
+  fagi:{ src:"../../images/be344de0795a.avif", alt:"Al microscopio elettronico: tanti piccoli virus con la testa rotonda e le gambe sottili, attaccati alla parete di un batterio", pos:"50% 50%", cap:"Fagi su un batterio.", credit:"Professor Graham Beards", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
+  scienziate:{ src:"../../images/971d735c0dce.avif", alt:"Due ritratti uno accanto all'altro: a sinistra Emmanuelle Charpentier, con i capelli scuri e ricci; a destra Jennifer Doudna, con i capelli chiari", pos:"50% 30%", cap:"Emmanuelle Charpentier e Jennifer Doudna.", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg" },
+  elica:{ src:"../../images/470e322e5a02.avif", alt:"Una doppia elica rosa e blu che brilla come il vetro, su uno sfondo scuro", pos:"50% 50%", cap:"Illustrazione: la doppia elica.", credit:"Illustrazione (AI)", license:"", url:"" },
   sangue:{ src:"../../images/cr2-sangue.svg", alt:"Disegno: globuli rossi rotondi e alcuni globuli rossi a falce che scorrono nel sangue", pos:"50% 50%", cap:"Globuli rossi.", credit:"Disegno di LinguaLecta", license:"", url:"" },
   kj:{ src:"../../images/cr2-kj.svg", alt:"Disegno: tante piccole bolle luminose che viaggiano nel sangue verso il fegato", pos:"50% 50%", cap:"Le bolle verso il fegato.", credit:"Disegno di LinguaLecta", license:"", url:"" },
-  pomodori:{ src:"../../images/pizza-sanmarzano.jpg", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
-  spaghetti:{ src:"../../images/1be14b3af268.jpg", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina", pos:"50% 50%", cap:"Spaghetti.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
-  margherita:{ src:"../../images/pizza-margherita.jpg", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" }
+  pomodori:{ src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
+  spaghetti:{ src:"../../images/1be14b3af268.avif", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina", pos:"50% 50%", cap:"Spaghetti.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
+  margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" }
 };
 
 /* ============================================================
@@ -1081,11 +1081,11 @@ const LOOK_ART = {"d": "<linearGradient id=\"vhV\" x1=\"0\" y1=\"0\" x2=\"1\" y2
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../crispr-chi/", it:"CRISPR: chi decide?", en:"CRISPR 2: who decides?", img:"../../images/ig-direwolf-restoration.jpg" },
+  { href:"../crispr-chi/", it:"CRISPR: chi decide?", en:"CRISPR 2: who decides?", img:"../../images/ig-direwolf-restoration.avif" },
   { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
-  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.jpg" },
-  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.jpg" },
-  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.jpg" }
+  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
+  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
+  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }
 ];
 
 /* ============================================================

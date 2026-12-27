@@ -1827,7 +1827,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"italy-map",
-     "src":"images/6f62a348ff29.jpg",
+     "src":"images/6f62a348ff29.avif",
      "title":"File:Italy relief location map.jpg",
      "creator":"Eric Gaba (Sting) and NordNordWest",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Italy_relief_location_map.jpg",
@@ -1840,7 +1840,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"thermopolium-counter",
-     "src":"images/290e08a3ca1a.jpg",
+     "src":"images/290e08a3ca1a.avif",
      "title":"File:Thermopolium of Vetutius Placidus opening directly onto the south side of the Via dell'Abbondanza, Pompeii (15042641332).jpg",
      "creator":"Carole Raddato",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Thermopolium_of_Vetutius_Placidus_opening_directly_onto_the_south_side_of_the_Via_dell%27Abbondanza,_Pompeii_(15042641332).jpg",
@@ -1853,7 +1853,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"forum-vesuvius",
-     "src":"images/15e5f99bb491.jpg",
+     "src":"images/15e5f99bb491.avif",
      "title":"View of Pompeii and Mount Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -1867,7 +1867,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"forum-reconstruction",
-     "src":"images/f6e03406e84f.jpg",
+     "src":"images/f6e03406e84f.avif",
      "title":"Reconstruction of Pompeii",
      "creator":"Luca, made with AI",
      "sourceUrl":"",
@@ -1881,7 +1881,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"thermopolium-reconstruction",
-     "src":"images/fdc3d919d599.jpg",
+     "src":"images/fdc3d919d599.avif",
      "title":"Historical reconstruction at the thermopolium of Vetutius Placidus",
      "creator":"Giuseppe Ciaramella",
      "sourceUrl":"",
@@ -1895,7 +1895,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"thermopolium",
-     "src":"images/ab2327542884.jpg",
+     "src":"images/ab2327542884.avif",
      "title":"File:Thermopolium Lucius Vetutius Placidus Pompeii.jpg",
      "creator":"Jebulon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Thermopolium_Lucius_Vetutius_Placidus_Pompeii.jpg",
@@ -1908,7 +1908,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bakery",
-     "src":"images/d2b663eb0e18.jpg",
+     "src":"images/d2b663eb0e18.avif",
      "title":"File:The Pistrinum (bakery) on Vicolo Storto (Reg VII, Ins 2, 22) belonging to N. Popidius Priscus, Pompeii (14856682197).jpg",
      "creator":"Carole Raddato",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:The_Pistrinum_(bakery)_on_Vicolo_Storto_(Reg_VII,_Ins_2,_22)_belonging_to_N._Popidius_Priscus,_Pompeii_(14856682197).jpg",
@@ -1921,7 +1921,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bread-fresco",
-     "src":"images/3d037c88ded2.jpg",
+     "src":"images/3d037c88ded2.avif",
      "title":"File:Sale bread MAN Napoli Inv9071 n01.jpg",
      "creator":"Marie-Lan Nguyen (photo, 2011)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sale_bread_MAN_Napoli_Inv9071_n01.jpg",
@@ -1934,7 +1934,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"stepping-stones",
-     "src":"images/6714bfe97fd8.jpg",
+     "src":"images/6714bfe97fd8.avif",
      "title":"File:Wheel ruts Pompeii.JPG",
      "creator":"Dvortygirl",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Wheel_ruts_Pompeii.JPG",
@@ -3912,7 +3912,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"italy-map",
-     "src":"images/6f62a348ff29.jpg",
+     "src":"images/6f62a348ff29.avif",
      "title":"File:Italy relief location map.jpg",
      "creator":"Eric Gaba (Sting) and NordNordWest",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Italy_relief_location_map.jpg",
@@ -3925,7 +3925,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"thermopolium-counter",
-     "src":"images/290e08a3ca1a.jpg",
+     "src":"images/290e08a3ca1a.avif",
      "title":"File:Thermopolium of Vetutius Placidus opening directly onto the south side of the Via dell'Abbondanza, Pompeii (15042641332).jpg",
      "creator":"Carole Raddato",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Thermopolium_of_Vetutius_Placidus_opening_directly_onto_the_south_side_of_the_Via_dell%27Abbondanza,_Pompeii_(15042641332).jpg",
@@ -3938,7 +3938,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"forum-vesuvius",
-     "src":"images/15e5f99bb491.jpg",
+     "src":"images/15e5f99bb491.avif",
      "title":"View of Pompeii and Mount Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -3952,7 +3952,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"forum-reconstruction",
-     "src":"images/f6e03406e84f.jpg",
+     "src":"images/f6e03406e84f.avif",
      "title":"Reconstruction of Pompeii",
      "creator":"Luca, made with AI",
      "sourceUrl":"",
@@ -3966,7 +3966,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"thermopolium-reconstruction",
-     "src":"images/fdc3d919d599.jpg",
+     "src":"images/fdc3d919d599.avif",
      "title":"Historical reconstruction at the thermopolium of Vetutius Placidus",
      "creator":"Giuseppe Ciaramella",
      "sourceUrl":"",
@@ -3980,7 +3980,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"thermopolium",
-     "src":"images/ab2327542884.jpg",
+     "src":"images/ab2327542884.avif",
      "title":"File:Thermopolium Lucius Vetutius Placidus Pompeii.jpg",
      "creator":"Jebulon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Thermopolium_Lucius_Vetutius_Placidus_Pompeii.jpg",
@@ -3993,7 +3993,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bakery",
-     "src":"images/d2b663eb0e18.jpg",
+     "src":"images/d2b663eb0e18.avif",
      "title":"File:The Pistrinum (bakery) on Vicolo Storto (Reg VII, Ins 2, 22) belonging to N. Popidius Priscus, Pompeii (14856682197).jpg",
      "creator":"Carole Raddato",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:The_Pistrinum_(bakery)_on_Vicolo_Storto_(Reg_VII,_Ins_2,_22)_belonging_to_N._Popidius_Priscus,_Pompeii_(14856682197).jpg",
@@ -4006,7 +4006,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bread-fresco",
-     "src":"images/3d037c88ded2.jpg",
+     "src":"images/3d037c88ded2.avif",
      "title":"File:Sale bread MAN Napoli Inv9071 n01.jpg",
      "creator":"Marie-Lan Nguyen (photo, 2011)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Sale_bread_MAN_Napoli_Inv9071_n01.jpg",
@@ -4019,7 +4019,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"stepping-stones",
-     "src":"images/6714bfe97fd8.jpg",
+     "src":"images/6714bfe97fd8.avif",
      "title":"File:Wheel ruts Pompeii.JPG",
      "creator":"Dvortygirl",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Wheel_ruts_Pompeii.JPG",
@@ -5189,7 +5189,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5203,7 +5203,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -5216,7 +5216,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5230,7 +5230,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5244,7 +5244,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5272,7 +5272,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5286,7 +5286,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5300,7 +5300,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -5314,7 +5314,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5342,7 +5342,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -5370,7 +5370,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -5384,7 +5384,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5398,7 +5398,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -5412,7 +5412,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -5440,7 +5440,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -5454,7 +5454,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -5468,7 +5468,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -6751,7 +6751,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6765,7 +6765,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -6778,7 +6778,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6792,7 +6792,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6806,7 +6806,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6834,7 +6834,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6848,7 +6848,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6862,7 +6862,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -6876,7 +6876,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6904,7 +6904,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -6932,7 +6932,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -6946,7 +6946,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -6960,7 +6960,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -6974,7 +6974,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -7002,7 +7002,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -7016,7 +7016,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -7030,7 +7030,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -8045,7 +8045,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8059,7 +8059,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -8072,7 +8072,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8086,7 +8086,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8100,7 +8100,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8128,7 +8128,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8142,7 +8142,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8156,7 +8156,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -8170,7 +8170,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8198,7 +8198,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -8226,7 +8226,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -8240,7 +8240,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8254,7 +8254,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -8268,7 +8268,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -8296,7 +8296,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -8310,7 +8310,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -8324,7 +8324,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -9491,7 +9491,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9505,7 +9505,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -9518,7 +9518,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9532,7 +9532,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9546,7 +9546,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9574,7 +9574,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9588,7 +9588,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9602,7 +9602,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -9616,7 +9616,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9644,7 +9644,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -9672,7 +9672,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -9686,7 +9686,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9700,7 +9700,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -9714,7 +9714,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -9742,7 +9742,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -9756,7 +9756,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -9770,7 +9770,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -10852,7 +10852,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -10866,7 +10866,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -10879,7 +10879,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -10893,7 +10893,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -10907,7 +10907,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -10935,7 +10935,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -10949,7 +10949,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -10963,7 +10963,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -10977,7 +10977,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -11005,7 +11005,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -11033,7 +11033,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -11047,7 +11047,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -11061,7 +11061,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -11075,7 +11075,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -11103,7 +11103,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -11117,7 +11117,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -11131,7 +11131,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -12443,7 +12443,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12457,7 +12457,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -12470,7 +12470,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12484,7 +12484,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12498,7 +12498,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12526,7 +12526,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12540,7 +12540,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12554,7 +12554,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -12568,7 +12568,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12596,7 +12596,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -12624,7 +12624,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -12638,7 +12638,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12652,7 +12652,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -12666,7 +12666,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -12694,7 +12694,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -12708,7 +12708,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -12722,7 +12722,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -13686,7 +13686,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13700,7 +13700,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -13713,7 +13713,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13727,7 +13727,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13741,7 +13741,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13769,7 +13769,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13783,7 +13783,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13797,7 +13797,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -13811,7 +13811,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13839,7 +13839,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -13867,7 +13867,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -13881,7 +13881,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13895,7 +13895,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -13909,7 +13909,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -13937,7 +13937,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -13951,7 +13951,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -13965,7 +13965,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -15035,7 +15035,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15049,7 +15049,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -15062,7 +15062,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15076,7 +15076,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15090,7 +15090,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15118,7 +15118,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15132,7 +15132,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15146,7 +15146,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -15160,7 +15160,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15188,7 +15188,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -15216,7 +15216,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -15230,7 +15230,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15244,7 +15244,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -15258,7 +15258,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -15286,7 +15286,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -15300,7 +15300,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -15314,7 +15314,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -16187,7 +16187,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16201,7 +16201,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -16214,7 +16214,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16228,7 +16228,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16242,7 +16242,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16270,7 +16270,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16284,7 +16284,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16298,7 +16298,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -16312,7 +16312,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16340,7 +16340,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -16368,7 +16368,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -16382,7 +16382,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16396,7 +16396,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -16410,7 +16410,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -16438,7 +16438,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -16452,7 +16452,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -16466,7 +16466,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",
@@ -17503,7 +17503,7 @@ LLAPP.course("pompei",{
    "images":[
     {
      "id":"red-letters",
-     "src":"images/b7d1e87bebd4.jpg",
+     "src":"images/b7d1e87bebd4.avif",
      "title":"Painted red letters, Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17517,7 +17517,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"graffiti-wall",
-     "src":"images/a9393a364074.jpg",
+     "src":"images/a9393a364074.avif",
      "title":"Electoral Notices, Pompeii",
      "creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)",
      "sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
@@ -17530,7 +17530,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"electoral",
-     "src":"images/101ef148b38b.jpg",
+     "src":"images/101ef148b38b.avif",
      "title":"Election notice in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17544,7 +17544,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"notice-door",
-     "src":"images/18cb88db45dd.jpg",
+     "src":"images/18cb88db45dd.avif",
      "title":"Painted notices by a doorway in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17558,7 +17558,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"basilica",
-     "src":"images/58645b8fe39a.jpg",
+     "src":"images/58645b8fe39a.avif",
      "title":"The Basilica of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17586,7 +17586,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"via-abbondanza",
-     "src":"images/c03378667f17.jpg",
+     "src":"images/c03378667f17.avif",
      "title":"A street in Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17600,7 +17600,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"amphitheatre",
-     "src":"images/78061279c3a5.jpg",
+     "src":"images/78061279c3a5.avif",
      "title":"The amphitheatre of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17614,7 +17614,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"riot",
-     "src":"images/bf24049cec07.jpg",
+     "src":"images/bf24049cec07.avif",
      "title":"Fresco of the riot of AD 59",
      "creator":"",
      "sourceUrl":"",
@@ -17628,7 +17628,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"helmet",
-     "src":"images/7413684858fb.jpg",
+     "src":"images/7413684858fb.avif",
      "title":"Gladiator helmet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17656,7 +17656,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"vesuvius",
-     "src":"images/bb00af548d4a.jpg",
+     "src":"images/bb00af548d4a.avif",
      "title":"The forum of Pompeii and Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -17684,7 +17684,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pumice",
-     "src":"images/e367e0da67a4.jpg",
+     "src":"images/e367e0da67a4.avif",
      "title":"Pumice",
      "creator":"",
      "sourceUrl":"",
@@ -17698,7 +17698,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bryullov",
-     "src":"images/3d0d7a936424.jpg",
+     "src":"images/3d0d7a936424.avif",
      "title":"The Last Day of Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17712,7 +17712,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"pliny",
-     "src":"images/90b1b2eb8130.jpg",
+     "src":"images/90b1b2eb8130.avif",
      "title":"Relief of Pliny the Younger, Como",
      "creator":"",
      "sourceUrl":"",
@@ -17726,7 +17726,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"crater",
-     "src":"images/272b42ce61d4.jpg",
+     "src":"images/272b42ce61d4.avif",
      "title":"The crater of Vesuvius",
      "creator":"",
      "sourceUrl":"",
@@ -17754,7 +17754,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"fiorelli",
-     "src":"images/bddc71c8a8ea.jpg",
+     "src":"images/bddc71c8a8ea.avif",
      "title":"Giuseppe Fiorelli",
      "creator":"",
      "sourceUrl":"",
@@ -17768,7 +17768,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"bracelet",
-     "src":"images/b717fbaf5b69.jpg",
+     "src":"images/b717fbaf5b69.avif",
      "title":"Gold snake bracelet from Pompeii",
      "creator":"",
      "sourceUrl":"",
@@ -17782,7 +17782,7 @@ LLAPP.course("pompei",{
     },
     {
      "id":"excavation-old",
-     "src":"images/5b87f77d8fda.jpg",
+     "src":"images/5b87f77d8fda.avif",
      "title":"Excavations in Pompeii, old photograph",
      "creator":"",
      "sourceUrl":"",

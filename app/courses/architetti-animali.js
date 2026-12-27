@@ -312,7 +312,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-termitaio",
-     "src":"images/aa-termitaio-3af2e8.jpg",
+     "src":"images/aa-termitaio-3af2e8.avif",
      "title":"Macrotermes genus Selous Game Reserve 2011.jpg",
      "creator":"Awinch1001",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Macrotermes_genus_Selous_Game_Reserve_2011.jpg",
@@ -325,7 +325,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-termiti",
-     "src":"images/aa-termiti-0286b8.jpg",
+     "src":"images/aa-termiti-0286b8.avif",
      "title":"Macrotermes bellicosus minor soldier.jpg",
      "creator":"ETF89",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Macrotermes_bellicosus_minor_soldier.jpg",
@@ -338,7 +338,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-magnetico",
-     "src":"images/aa-magnetico-e79aee.jpg",
+     "src":"images/aa-magnetico-e79aee.avif",
      "title":"Litchfield National Park (AU), Magnetic Termite Mounds -- 2019 -- 3725.jpg",
      "creator":"Dietmar Rabich",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Litchfield_National_Park_(AU),_Magnetic_Termite_Mounds_--_2019_--_3725.jpg",
@@ -665,7 +665,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-termitaio",
-     "src":"images/aa-termitaio-3af2e8.jpg",
+     "src":"images/aa-termitaio-3af2e8.avif",
      "title":"Macrotermes genus Selous Game Reserve 2011.jpg",
      "creator":"Awinch1001",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Macrotermes_genus_Selous_Game_Reserve_2011.jpg",
@@ -678,7 +678,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-termiti",
-     "src":"images/aa-termiti-0286b8.jpg",
+     "src":"images/aa-termiti-0286b8.avif",
      "title":"Macrotermes bellicosus minor soldier.jpg",
      "creator":"ETF89",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Macrotermes_bellicosus_minor_soldier.jpg",
@@ -691,7 +691,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-cattedrale",
-     "src":"images/aa-cattedrale-5ab520.jpg",
+     "src":"images/aa-cattedrale-5ab520.avif",
      "title":"Flickr - brewbooks - Cathedral Termite Mound - Litchfield National Park.jpg",
      "creator":"brewbooks from near Seattle, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Flickr_-_brewbooks_-_Cathedral_Termite_Mound_-_Litchfield_National_Park.jpg",
@@ -1090,7 +1090,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-castoro",
-     "src":"images/aa-castoro-c83339.jpg",
+     "src":"images/aa-castoro-c83339.avif",
      "title":"Bever - Eurasian beaver - Castor fiber 2.jpg",
      "creator":"Bouke ten Cate",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Bever_-_Eurasian_beaver_-_Castor_fiber_2.jpg",
@@ -1103,7 +1103,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-tronco",
-     "src":"images/aa-tronco-cadb18.jpg",
+     "src":"images/aa-tronco-cadb18.avif",
      "title":"Tree gnawed at by european beaver 01.jpg",
      "creator":"Gzzz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Tree_gnawed_at_by_european_beaver_01.jpg",
@@ -1116,7 +1116,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-tana",
-     "src":"images/aa-tana-5e7059.jpg",
+     "src":"images/aa-tana-5e7059.avif",
      "title":"Beaver lodge (51464415003).jpg",
      "creator":"U.S. Fish and Wildlife Service - Midwest Region",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Beaver_lodge_(51464415003).jpg",
@@ -1129,7 +1129,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-diga",
-     "src":"images/aa-diga-48a64e.jpg",
+     "src":"images/aa-diga-48a64e.avif",
      "title":"Beaver Dam Bantam River 1.jpg",
      "creator":"Versageek",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Beaver_Dam_Bantam_River_1.jpg",
@@ -1456,7 +1456,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-castoro",
-     "src":"images/aa-castoro-c83339.jpg",
+     "src":"images/aa-castoro-c83339.avif",
      "title":"Bever - Eurasian beaver - Castor fiber 2.jpg",
      "creator":"Bouke ten Cate",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Bever_-_Eurasian_beaver_-_Castor_fiber_2.jpg",
@@ -1469,7 +1469,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-tronco",
-     "src":"images/aa-tronco-cadb18.jpg",
+     "src":"images/aa-tronco-cadb18.avif",
      "title":"Tree gnawed at by european beaver 01.jpg",
      "creator":"Gzzz",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Tree_gnawed_at_by_european_beaver_01.jpg",
@@ -1482,7 +1482,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-tana",
-     "src":"images/aa-tana-5e7059.jpg",
+     "src":"images/aa-tana-5e7059.avif",
      "title":"Beaver lodge (51464415003).jpg",
      "creator":"U.S. Fish and Wildlife Service - Midwest Region",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Beaver_lodge_(51464415003).jpg",
@@ -1495,7 +1495,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-diga",
-     "src":"images/aa-diga-48a64e.jpg",
+     "src":"images/aa-diga-48a64e.avif",
      "title":"Beaver Dam Bantam River 1.jpg",
      "creator":"Versageek",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Beaver_Dam_Bantam_River_1.jpg",
@@ -1833,7 +1833,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-tessitore",
-     "src":"images/aa-tessitore-c7fe1b.jpg",
+     "src":"images/aa-tessitore-c7fe1b.avif",
      "title":"Black-headed weaver (Ploceus cucullatus bohndorffi) male nest building.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Black-headed_weaver_(Ploceus_cucullatus_bohndorffi)_male_nest_building.jpg",
@@ -1846,7 +1846,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-socievoli",
-     "src":"images/aa-socievoli-f3bfd9.jpg",
+     "src":"images/aa-socievoli-f3bfd9.avif",
      "title":"119 Sociable weaver nests on an Acacia tree in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
      "creator":"Giles Laurent",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:119_Sociable_weaver_nests_on_an_Acacia_tree_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
@@ -1859,7 +1859,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-rondine",
-     "src":"images/aa-rondine-6bd363.jpg",
+     "src":"images/aa-rondine-6bd363.avif",
      "title":"Swallow August 2013-2.jpg",
      "creator":"Alvesgaspar",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Swallow_August_2013-2.jpg",
@@ -1872,7 +1872,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-pergolato",
-     "src":"images/aa-pergolato-01d57f.jpg",
+     "src":"images/aa-pergolato-01d57f.avif",
      "title":"Satin Bowerbird at Bower 6533.jpg",
      "creator":"JJ Harrison",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Satin_Bowerbird_at_Bower_6533.jpg",
@@ -2183,7 +2183,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-tessitore",
-     "src":"images/aa-tessitore-c7fe1b.jpg",
+     "src":"images/aa-tessitore-c7fe1b.avif",
      "title":"Black-headed weaver (Ploceus cucullatus bohndorffi) male nest building.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Black-headed_weaver_(Ploceus_cucullatus_bohndorffi)_male_nest_building.jpg",
@@ -2196,7 +2196,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-socievoli",
-     "src":"images/aa-socievoli-f3bfd9.jpg",
+     "src":"images/aa-socievoli-f3bfd9.avif",
      "title":"119 Sociable weaver nests on an Acacia tree in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
      "creator":"Giles Laurent",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:119_Sociable_weaver_nests_on_an_Acacia_tree_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
@@ -2209,7 +2209,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-pergolato",
-     "src":"images/aa-pergolato-01d57f.jpg",
+     "src":"images/aa-pergolato-01d57f.avif",
      "title":"Satin Bowerbird at Bower 6533.jpg",
      "creator":"JJ Harrison",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Satin_Bowerbird_at_Bower_6533.jpg",
@@ -2222,7 +2222,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-rondine",
-     "src":"images/aa-rondine-6bd363.jpg",
+     "src":"images/aa-rondine-6bd363.avif",
      "title":"Swallow August 2013-2.jpg",
      "creator":"Alvesgaspar",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Swallow_August_2013-2.jpg",
@@ -2575,7 +2575,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-ragnatela",
-     "src":"images/aa-ragnatela-4d61b8.jpg",
+     "src":"images/aa-ragnatela-4d61b8.avif",
      "title":"2016 Pajęczyna 2.jpg",
      "creator":"Jacek Halicki",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:2016_Paj%C4%99czyna_2.jpg",
@@ -2588,7 +2588,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-ragno",
-     "src":"images/aa-ragno-8b551d.jpg",
+     "src":"images/aa-ragno-8b551d.avif",
      "title":"Araneus diadematus, Livorno 1.JPG",
      "creator":"Lucarelli",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Araneus_diadematus,_Livorno_1.JPG",
@@ -2601,7 +2601,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-darwini",
-     "src":"images/aa-darwini-6b5dbc.jpg",
+     "src":"images/aa-darwini-6b5dbc.avif",
      "title":"Caerostris darwini web span.png",
      "creator":"Agnarsson, I.; Kuntner, M.; Blackledge, T. A.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Caerostris_darwini_web_span.png",
@@ -2916,7 +2916,7 @@ LLAPP.course("architetti-animali",{
    "images":[
     {
      "id":"aa-ragnatela",
-     "src":"images/aa-ragnatela-4d61b8.jpg",
+     "src":"images/aa-ragnatela-4d61b8.avif",
      "title":"2016 Pajęczyna 2.jpg",
      "creator":"Jacek Halicki",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:2016_Paj%C4%99czyna_2.jpg",
@@ -2929,7 +2929,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-ragno",
-     "src":"images/aa-ragno-8b551d.jpg",
+     "src":"images/aa-ragno-8b551d.avif",
      "title":"Araneus diadematus, Livorno 1.JPG",
      "creator":"Lucarelli",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Araneus_diadematus,_Livorno_1.JPG",
@@ -2942,7 +2942,7 @@ LLAPP.course("architetti-animali",{
     },
     {
      "id":"aa-darwini",
-     "src":"images/aa-darwini-6b5dbc.jpg",
+     "src":"images/aa-darwini-6b5dbc.avif",
      "title":"Caerostris darwini web span.png",
      "creator":"Agnarsson, I.; Kuntner, M.; Blackledge, T. A.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Caerostris_darwini_web_span.png",

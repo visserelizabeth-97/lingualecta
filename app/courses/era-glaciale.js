@@ -242,7 +242,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-ice",
-     "src":"images/ig-ice-aa5035.jpg",
+     "src":"images/ig-ice-aa5035.avif",
      "title":"Oceans Melting Greenland (35028286141).jpg",
      "creator":"NASA / Oceans Melting Greenland",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Oceans_Melting_Greenland_(35028286141).jpg",
@@ -255,7 +255,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-core",
-     "src":"images/ig-core-64f151.jpg",
+     "src":"images/ig-core-64f151.avif",
      "title":"The EastGRIP ice core in core buffer.jpg",
      "creator":"Helle Astrid Kjær",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:The_EastGRIP_ice_core_in_core_buffer.jpg",
@@ -530,7 +530,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-ice",
-     "src":"images/ig-ice-aa5035.jpg",
+     "src":"images/ig-ice-aa5035.avif",
      "title":"Oceans Melting Greenland (35028286141).jpg",
      "creator":"NASA / Oceans Melting Greenland",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Oceans_Melting_Greenland_(35028286141).jpg",
@@ -543,7 +543,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-core",
-     "src":"images/ig-core-64f151.jpg",
+     "src":"images/ig-core-64f151.avif",
      "title":"The EastGRIP ice core in core buffer.jpg",
      "creator":"Helle Astrid Kjær",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:The_EastGRIP_ice_core_in_core_buffer.jpg",
@@ -833,7 +833,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-mammut",
-     "src":"images/ig-mammut-909a3b.jpg",
+     "src":"images/ig-mammut-909a3b.avif",
      "title":"Woolly mammoth model Royal BC Museum in Victoria.jpg",
      "creator":"Thomas Quine",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg",
@@ -846,7 +846,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-molar",
-     "src":"images/ig-molar-0c7b15.jpg",
+     "src":"images/ig-molar-0c7b15.avif",
      "title":"Mammoth fossil tooth - Pleistocene, USA - 23202566565.jpg",
      "creator":"James St. John",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Mammoth_fossil_tooth_-_Pleistocene,_USA_-_23202566565.jpg",
@@ -859,7 +859,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-lyuba",
-     "src":"images/ig-lyuba-7d1a2c.jpg",
+     "src":"images/ig-lyuba-7d1a2c.avif",
      "title":"Baby Mammoth Lyuba.jpg",
      "creator":"Thomas Quine",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Baby_Mammoth_Lyuba.jpg",
@@ -1131,7 +1131,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-mammut",
-     "src":"images/ig-mammut-909a3b.jpg",
+     "src":"images/ig-mammut-909a3b.avif",
      "title":"Woolly mammoth model Royal BC Museum in Victoria.jpg",
      "creator":"Thomas Quine",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg",
@@ -1144,7 +1144,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-molar",
-     "src":"images/ig-molar-0c7b15.jpg",
+     "src":"images/ig-molar-0c7b15.avif",
      "title":"Mammoth fossil tooth - Pleistocene, USA - 23202566565.jpg",
      "creator":"James St. John",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Mammoth_fossil_tooth_-_Pleistocene,_USA_-_23202566565.jpg",
@@ -1157,7 +1157,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-lyuba",
-     "src":"images/ig-lyuba-7d1a2c.jpg",
+     "src":"images/ig-lyuba-7d1a2c.avif",
      "title":"Baby Mammoth Lyuba.jpg",
      "creator":"Thomas Quine",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Baby_Mammoth_Lyuba.jpg",
@@ -1453,7 +1453,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-smilo",
-     "src":"images/ig-smilo-87baa0.jpg",
+     "src":"images/ig-smilo-87baa0.avif",
      "title":"Smilodon fatalis skeleton.jpg",
      "creator":"TheUltimateGrass",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smilodon_fatalis_skeleton.jpg",
@@ -1466,7 +1466,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-labrea",
-     "src":"images/ig-labrea-00b827.jpg",
+     "src":"images/ig-labrea-00b827.avif",
      "title":"LA BREA TAR PITS, LOS ANGELES.jpg",
      "creator":"JERRYE AND ROY KLOTZ MD",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LA_BREA_TAR_PITS,_LOS_ANGELES.jpg",
@@ -1741,7 +1741,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-smilo",
-     "src":"images/ig-smilo-87baa0.jpg",
+     "src":"images/ig-smilo-87baa0.avif",
      "title":"Smilodon fatalis skeleton.jpg",
      "creator":"TheUltimateGrass",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Smilodon_fatalis_skeleton.jpg",
@@ -1754,7 +1754,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-labrea",
-     "src":"images/ig-labrea-00b827.jpg",
+     "src":"images/ig-labrea-00b827.avif",
      "title":"LA BREA TAR PITS, LOS ANGELES.jpg",
      "creator":"JERRYE AND ROY KLOTZ MD",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:LA_BREA_TAR_PITS,_LOS_ANGELES.jpg",
@@ -2038,7 +2038,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-hut",
-     "src":"images/ig-hut-fbf363.jpg",
+     "src":"images/ig-hut-fbf363.avif",
      "title":"Dwelling made with mammoth bones.jpg",
      "creator":"Momotarou2012",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Dwelling_made_with_mammoth_bones.jpg",
@@ -2051,7 +2051,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-propulsore",
-     "src":"images/ig-propulsore-e1deee.jpg",
+     "src":"images/ig-propulsore-e1deee.avif",
      "title":"Propulseur - Faon aux oiseaux.jpg",
      "creator":"Tylwyth Eldar",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Propulseur_-_Faon_aux_oiseaux.jpg",
@@ -2064,7 +2064,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-lascaux",
-     "src":"images/ig-lascaux-1092a6.jpg",
+     "src":"images/ig-lascaux-1092a6.avif",
      "title":"Lascaux painting.jpg",
      "creator":"Prehistoric painters (photo in the public domain)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg",
@@ -2336,7 +2336,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-hut",
-     "src":"images/ig-hut-fbf363.jpg",
+     "src":"images/ig-hut-fbf363.avif",
      "title":"Dwelling made with mammoth bones.jpg",
      "creator":"Momotarou2012",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Dwelling_made_with_mammoth_bones.jpg",
@@ -2349,7 +2349,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-propulsore",
-     "src":"images/ig-propulsore-e1deee.jpg",
+     "src":"images/ig-propulsore-e1deee.avif",
      "title":"Propulseur - Faon aux oiseaux.jpg",
      "creator":"Tylwyth Eldar",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Propulseur_-_Faon_aux_oiseaux.jpg",
@@ -2362,7 +2362,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-lascaux",
-     "src":"images/ig-lascaux-1092a6.jpg",
+     "src":"images/ig-lascaux-1092a6.avif",
      "title":"Lascaux painting.jpg",
      "creator":"Prehistoric painters (photo in the public domain)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg",
@@ -2651,7 +2651,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-rhino",
-     "src":"images/ig-rhino-ee8fe8.jpg",
+     "src":"images/ig-rhino-ee8fe8.avif",
      "title":"Coelodonta antiquitatis 1.jpg",
      "creator":"Wikipek",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Coelodonta_antiquitatis_1.jpg",
@@ -2664,7 +2664,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-wrangel",
-     "src":"images/ig-wrangel-fea809.jpg",
+     "src":"images/ig-wrangel-fea809.avif",
      "title":"Landscape of Wrangel Island Nature Reserve (Chukotka, Russia) 1.png",
      "creator":"Grichanov I.Ya. & Khruleva O.A.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Landscape_of_Wrangel_Island_Nature_Reserve_(Chukotka,_Russia)_1.png",
@@ -2677,7 +2677,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-giza",
-     "src":"images/ig-giza-b93612.jpg",
+     "src":"images/ig-giza-b93612.avif",
      "title":"Great Pyramid of Giza.jpg",
      "creator":"kallerna",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg",
@@ -2953,7 +2953,7 @@ LLAPP.course("era-glaciale",{
    "images":[
     {
      "id":"ig-rhino",
-     "src":"images/ig-rhino-ee8fe8.jpg",
+     "src":"images/ig-rhino-ee8fe8.avif",
      "title":"Coelodonta antiquitatis 1.jpg",
      "creator":"Wikipek",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Coelodonta_antiquitatis_1.jpg",
@@ -2966,7 +2966,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-wrangel",
-     "src":"images/ig-wrangel-fea809.jpg",
+     "src":"images/ig-wrangel-fea809.avif",
      "title":"Landscape of Wrangel Island Nature Reserve (Chukotka, Russia) 1.png",
      "creator":"Grichanov I.Ya. & Khruleva O.A.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Landscape_of_Wrangel_Island_Nature_Reserve_(Chukotka,_Russia)_1.png",
@@ -2979,7 +2979,7 @@ LLAPP.course("era-glaciale",{
     },
     {
      "id":"ig-giza",
-     "src":"images/ig-giza-b93612.jpg",
+     "src":"images/ig-giza-b93612.avif",
      "title":"Great Pyramid of Giza.jpg",
      "creator":"kallerna",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg",

@@ -89,7 +89,7 @@ const LESSONS = {
   endFox:{ it:"Guarda! Nello scrigno c'è un pane rotondo… di duemila anni fa!", en:"Look! There's a round loaf in the chest… from two thousand years ago!" },
   app:{ id:"pompei/mattina:fact", kind:"fact", lessonId:"pompei/mattina", title:"Il pane di Pompei",
     fact:"Pompeii had about thirty-five bakeries. Its round loaves, cut into eight pieces, were found still in the ovens.", topic:"Cibo e vita quotidiana", place:"Pompei", era:"I secolo d.C., prima del 79", href:"/courses/pompei",
-    image:{ src:"images/d2b663eb0e18.jpg", alt:"Ruins of a bakery in Pompeii: a brick oven and hourglass-shaped millstones" } } },
+    image:{ src:"images/d2b663eb0e18.avif", alt:"Ruins of a bakery in Pompeii: a brick oven and hourglass-shaped millstones" } } },
   warm: [
   { it:"il pane", en:"the bread", c:["#c98a3a","#a06a26","#7d521c"] },
   { it:"il fornaio", en:"the baker", c:["#b5532e","#8c3c1f","#6e2f18"] },
@@ -155,7 +155,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"I muri parlano", en:"The walls talk", img:"../../images/a9393a364074.jpg", pos:"50% 50%", alt:"Grandi lettere rosse dipinte su un vecchio muro", credit:"Katharine Sykes", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
+  next: { it:"I muri parlano", en:"The walls talk", img:"../../images/a9393a364074.avif", pos:"50% 50%", alt:"Grandi lettere rosse dipinte su un vecchio muro", credit:"Katharine Sykes", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
   qEn:"Election posters, love messages and insults: what the people of Pompeii wrote on their walls." },
   disc: { id:"pompei/mattina:fact", it:"Il pane di Pompei", en:"Pompeii bread",
   fact:"A Pompei ci sono circa trentacinque panetterie. Il pane è rotondo e diviso in otto pezzi: alcuni sono rimasti nel forno per quasi duemila anni.", factEn:"Pompeii had about thirty-five bakeries. The bread was round and divided into eight pieces: some loaves stayed in the oven for almost two thousand years." },
@@ -167,7 +167,7 @@ muri: {
     endFox:{ it:"Guarda! Nello scrigno c'è un manifesto rosso: «Vota per me!»", en:"Look! There's a red poster in the chest: 'Vote for me!'" },
     app:{ id:"pompei/muri:fact", kind:"fact", lessonId:"pompei/muri", title:"Il manifesto elettorale",
       fact:"Pompeii was in the middle of an election campaign when it was buried: painted red notices on the walls ask people to vote for candidates.", topic:"Politica e scrittura", place:"Pompei, via dell'Abbondanza", era:"79 d.C.", href:"/courses/pompei",
-      image:{ src:"images/101ef148b38b.jpg", alt:"Big red painted letters across a long wall" } } },
+      image:{ src:"images/101ef148b38b.avif", alt:"Big red painted letters across a long wall" } } },
   warm: [
     { it:"il muro", en:"the wall", c:["#b5532e","#8c3c1f","#6e2f18"] },
     { it:"la scritta", en:"the writing, the inscription", c:["#c0392b","#962d22","#73231a"] },
@@ -225,7 +225,7 @@ muri: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.jpg", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"", url:"",
+  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.avif", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"", url:"",
     qEn:"The oldest stone amphitheatre we know, twenty thousand fans, and a riot that closed the arena." },
   disc: { id:"pompei/muri:fact", it:"Il manifesto elettorale", en:"The election poster",
     fact:"Quando il Vesuvio esplode, a Pompei c'è una campagna elettorale: sui muri ci sono manifesti rossi con i nomi dei candidati.", factEn:"When Vesuvius erupts, Pompeii is in the middle of an election campaign: the walls carry red notices with the candidates' names." },
@@ -237,7 +237,7 @@ anfiteatro: {
     endFox:{ it:"Guarda! Nello scrigno c'è un elmo da gladiatore… è pesante!", en:"Look! There's a gladiator's helmet in the chest… it's heavy!" },
     app:{ id:"pompei/anfiteatro:fact", kind:"fact", lessonId:"pompei/anfiteatro", title:"L'elmo del gladiatore",
       fact:"Pompeii's amphitheatre, built in 70 BC, is the oldest stone Roman amphitheatre we know. It held about 20,000 people; after a riot in AD 59, Rome banned games there for ten years.", topic:"Spettacoli", place:"Pompei, anfiteatro", era:"70 a.C. – 79 d.C.", href:"/courses/pompei",
-      image:{ src:"images/7413684858fb.jpg", alt:"A decorated bronze helmet with a wide brim and a face grille" } } },
+      image:{ src:"images/7413684858fb.avif", alt:"A decorated bronze helmet with a wide brim and a face grille" } } },
   warm: [
     { it:"il gladiatore", en:"the gladiator", c:["#9a6b3a","#7a5229","#5d3e1f"] },
     { it:"l'anfiteatro", en:"the amphitheatre", c:["#b5532e","#8c3c1f","#6e2f18"] },
@@ -296,7 +296,7 @@ anfiteatro: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.jpg", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"", url:"",
+  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.avif", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"", url:"",
     qEn:"A cloud shaped like a pine tree, a seventeen-year-old who writes it all down, and his uncle who sails towards the volcano." },
   disc: { id:"pompei/anfiteatro:fact", it:"L'elmo del gladiatore", en:"The gladiator's helmet",
     fact:"L'anfiteatro di Pompei, del 70 avanti Cristo, è il più antico anfiteatro romano in pietra che conosciamo. Ci entrano circa ventimila persone.", factEn:"Pompeii's amphitheatre, from 70 BC, is the oldest stone Roman amphitheatre we know. About twenty thousand people fit inside." },
@@ -308,7 +308,7 @@ vesuvio: {
     endFox:{ it:"Nello scrigno c'è una lettera di Plinio: «Ti racconto la morte di mio zio…»", en:"In the chest there's a letter from Pliny: 'I'll tell you about my uncle's death…'" },
     app:{ id:"pompei/vesuvio:fact", kind:"fact", lessonId:"pompei/vesuvio", title:"La lettera di Plinio",
       fact:"Pliny the Younger, aged 17, watched the eruption from Misenum and described it in two letters to the historian Tacitus: the first eyewitness account of an eruption.", topic:"Il Vesuvio", place:"Miseno · Pompei", era:"79 d.C.", href:"/courses/pompei",
-      image:{ src:"images/90b1b2eb8130.jpg", alt:"A stone relief of a Roman writer seated at a desk" } } },
+      image:{ src:"images/90b1b2eb8130.avif", alt:"A stone relief of a Roman writer seated at a desk" } } },
   warm: [
     { it:"il vulcano", en:"the volcano", c:["#c0503a","#94392a","#742d21"] },
     { it:"la cenere", en:"the ash", c:["#7d7468","#5f584f","#47423b"] },
@@ -368,7 +368,7 @@ vesuvio: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/5b87f77d8fda.jpg", pos:"50% 50%", alt:"Una vecchia foto di un giardino romano con una vasca di marmo e operai sugli scavi", credit:"", url:"",
+  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/5b87f77d8fda.avif", pos:"50% 50%", alt:"Una vecchia foto di un giardino romano con una vasca di marmo e operai sugli scavi", credit:"", url:"",
     qEn:"Holes in the hardened ash, an archaeologist with a bucket of plaster, and a gold bracelet that DNA reread in 2024." },
   disc: { id:"pompei/vesuvio:fact", it:"La lettera di Plinio", en:"Pliny's letter",
     fact:"Plinio il Giovane, a diciassette anni, guarda l'eruzione da Miseno e la racconta in due lettere: è il primo racconto di un'eruzione.", factEn:"Pliny the Younger, at seventeen, watched the eruption from Misenum and described it in two letters: the first account of an eruption." },
@@ -380,7 +380,7 @@ calchi: {
     endFox:{ it:"Nello scrigno c'è un bracciale d'oro a forma di serpente…", en:"In the chest there's a gold bracelet shaped like a snake…" },
     app:{ id:"pompei/calchi:fact", kind:"fact", lessonId:"pompei/calchi", title:"Il bracciale d'oro",
       fact:"From 1863 Giuseppe Fiorelli poured plaster into the hollows left in the ash. In the House of the Golden Bracelet an adult and a child were long thought to be mother and son; DNA in 2024 showed the adult was a man, not related to the child.", topic:"Archeologia", place:"Pompei, Casa del Bracciale d'Oro", era:"1863 · 2024", href:"/courses/pompei",
-      image:{ src:"images/b717fbaf5b69.jpg", alt:"A gold bracelet shaped like a coiled snake" } } },
+      image:{ src:"images/b717fbaf5b69.avif", alt:"A gold bracelet shaped like a coiled snake" } } },
   warm: [
     { it:"il gesso", en:"the plaster", c:["#9aa6b2","#7a8692","#5e6873"] },
     { it:"il buco", en:"the hole", c:["#5e4128","#47301d","#352315"] },
@@ -442,7 +442,7 @@ calchi: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/c03378667f17.jpg", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"", url:"",
+  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/c03378667f17.avif", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"", url:"",
     qEn:"A king looking for treasure, an inscription with the town's name, four million visitors and a painting that looks like pizza." },
   disc: { id:"pompei/calchi:fact", it:"Il bracciale d'oro", en:"The gold bracelet",
     fact:"Nella Casa del Bracciale d'Oro tutti pensavano a una mamma con il suo bambino. Nel 2024 il DNA dice che l'adulto è un uomo, e non è il padre.", factEn:"In the House of the Golden Bracelet everyone thought it was a mother and her child. In 2024 DNA showed the adult was a man, and not the father." },
@@ -588,30 +588,30 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  forum:{ src:"../../images/15e5f99bb491.jpg", alt:"The ruined forum of Pompeii, with broken columns, brick arches and the steps of a temple, and Mount Vesuvius rising behind under a clear sky", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"", license:"", url:"" },
-  breadfresco:{ src:"../../images/3d037c88ded2.jpg", alt:"Roman wall painting: a man in a white toga behind a wooden stall piled with round loaves hands bread to two men and a boy", pos:"50% 50%", cap:"Un dipinto di Pompei: si vende il pane.", credit:"Marie-Lan Nguyen (photo, 2011)", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Sale_bread_MAN_Napoli_Inv9071_n01.jpg" },
-  stones:{ src:"../../images/6714bfe97fd8.jpg", alt:"A Pompeii street paved with big lava blocks, three raised stepping stones across it, deep wheel ruts between them and high kerbs on both sides", pos:"50% 50%", cap:"Le pietre per attraversare la strada.", credit:"Dvortygirl", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wheel_ruts_Pompeii.JPG" },
-  bakery:{ src:"../../images/d2b663eb0e18.jpg", alt:"Ruins of a bakery in Pompeii: a brick oven with an arched mouth and several hourglass-shaped millstones of dark lava stone", pos:"50% 50%", cap:"Una panetteria di Pompei, con il forno e le macine.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:The_Pistrinum_(bakery)_on_Vicolo_Storto_(Reg_VII,_Ins_2,_22)_belonging_to_N._Popidius_Priscus,_Pompeii_(14856682197).jpg" },
-  thermo:{ src:"../../images/290e08a3ca1a.jpg", alt:"An L-shaped marble counter with round holes for jars, and a painted shrine on the wall behind it", pos:"50% 50%", cap:"Il bancone di un thermopolium.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Thermopolium_of_Vetutius_Placidus_opening_directly_onto_the_south_side_of_the_Via_dell%27Abbondanza,_Pompeii_(15042641332).jpg" },
+  forum:{ src:"../../images/15e5f99bb491.avif", alt:"The ruined forum of Pompeii, with broken columns, brick arches and the steps of a temple, and Mount Vesuvius rising behind under a clear sky", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"", license:"", url:"" },
+  breadfresco:{ src:"../../images/3d037c88ded2.avif", alt:"Roman wall painting: a man in a white toga behind a wooden stall piled with round loaves hands bread to two men and a boy", pos:"50% 50%", cap:"Un dipinto di Pompei: si vende il pane.", credit:"Marie-Lan Nguyen (photo, 2011)", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Sale_bread_MAN_Napoli_Inv9071_n01.jpg" },
+  stones:{ src:"../../images/6714bfe97fd8.avif", alt:"A Pompeii street paved with big lava blocks, three raised stepping stones across it, deep wheel ruts between them and high kerbs on both sides", pos:"50% 50%", cap:"Le pietre per attraversare la strada.", credit:"Dvortygirl", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wheel_ruts_Pompeii.JPG" },
+  bakery:{ src:"../../images/d2b663eb0e18.avif", alt:"Ruins of a bakery in Pompeii: a brick oven with an arched mouth and several hourglass-shaped millstones of dark lava stone", pos:"50% 50%", cap:"Una panetteria di Pompei, con il forno e le macine.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:The_Pistrinum_(bakery)_on_Vicolo_Storto_(Reg_VII,_Ins_2,_22)_belonging_to_N._Popidius_Priscus,_Pompeii_(14856682197).jpg" },
+  thermo:{ src:"../../images/290e08a3ca1a.avif", alt:"An L-shaped marble counter with round holes for jars, and a painted shrine on the wall behind it", pos:"50% 50%", cap:"Il bancone di un thermopolium.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Thermopolium_of_Vetutius_Placidus_opening_directly_onto_the_south_side_of_the_Via_dell%27Abbondanza,_Pompeii_(15042641332).jpg" },
   garum:{ src:"../../images/595cf969987c.jpg", alt:"Mosaic of a white one-handled jar on a dark background, with a black Latin label on its body", pos:"50% 50%", cap:"Un vaso di garum, in un mosaico.", credit:"Claus Ableiter", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Garum_Mosaik_Pompeji.JPG" },
-  graffiti:{ src:"../../images/a9393a364074.jpg", alt:"Big red Latin letters painted across an old plastered wall", pos:"50% 50%", cap:"Scritte rosse su un muro.", credit:"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)", license:"CC BY-SA", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/" },
-  electoral:{ src:"../../images/101ef148b38b.jpg", alt:"Big red painted letters across a long wall", pos:"50% 50%", cap:"Manifesti elettorali su un muro di Pompei.", credit:"", license:"", url:"" },
-  notice:{ src:"../../images/18cb88db45dd.jpg", alt:"Faded red Latin letters painted on the plaster beside a doorway", pos:"50% 50%", cap:"Una scritta rossa vicino a una porta.", credit:"", license:"", url:"" },
-  redletters:{ src:"../../images/b7d1e87bebd4.jpg", alt:"Close-up of red Latin letters painted on an old plaster wall", pos:"50% 50%", cap:"Lettere rosse dipinte sul muro.", credit:"", license:"", url:"" },
-  amphi:{ src:"../../images/78061279c3a5.jpg", alt:"The outside of an oval stone amphitheatre with arches and stairs", pos:"50% 50%", cap:"L'anfiteatro di Pompei.", credit:"", license:"", url:"" },
-  helmet:{ src:"../../images/7413684858fb.jpg", alt:"A decorated bronze helmet with a wide brim and a face grille", pos:"50% 50%", cap:"Un elmo da gladiatore.", credit:"", license:"", url:"" },
-  riot:{ src:"../../images/bf24049cec07.jpg", alt:"A Roman wall painting of an amphitheatre with small figures fighting inside and around it", pos:"50% 50%", cap:"Un dipinto della rissa all'anfiteatro.", credit:"", license:"", url:"" },
-  vesuvius:{ src:"../../images/bb00af548d4a.jpg", alt:"The ruins of the forum of Pompeii with Mount Vesuvius behind", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"", license:"", url:"" },
-  crater:{ src:"../../images/272b42ce61d4.jpg", alt:"The huge round crater of Vesuvius seen from above", pos:"50% 50%", cap:"Il cratere del Vesuvio, oggi.", credit:"", license:"", url:"" },
-  pliny:{ src:"../../images/90b1b2eb8130.jpg", alt:"A stone relief of a Roman writer seated at a desk, with a Latin inscription", pos:"50% 50%", cap:"Plinio il Giovane, su un rilievo.", credit:"", license:"", url:"" },
-  bryullov:{ src:"../../images/3d0d7a936424.jpg", alt:"A huge dramatic painting of people fleeing as buildings fall", pos:"50% 50%", cap:"L'ultimo giorno di Pompei, di Karl Brjullov (1833).", credit:"", license:"", url:"" },
+  graffiti:{ src:"../../images/a9393a364074.avif", alt:"Big red Latin letters painted across an old plastered wall", pos:"50% 50%", cap:"Scritte rosse su un muro.", credit:"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)", license:"CC BY-SA", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/" },
+  electoral:{ src:"../../images/101ef148b38b.avif", alt:"Big red painted letters across a long wall", pos:"50% 50%", cap:"Manifesti elettorali su un muro di Pompei.", credit:"", license:"", url:"" },
+  notice:{ src:"../../images/18cb88db45dd.avif", alt:"Faded red Latin letters painted on the plaster beside a doorway", pos:"50% 50%", cap:"Una scritta rossa vicino a una porta.", credit:"", license:"", url:"" },
+  redletters:{ src:"../../images/b7d1e87bebd4.avif", alt:"Close-up of red Latin letters painted on an old plaster wall", pos:"50% 50%", cap:"Lettere rosse dipinte sul muro.", credit:"", license:"", url:"" },
+  amphi:{ src:"../../images/78061279c3a5.avif", alt:"The outside of an oval stone amphitheatre with arches and stairs", pos:"50% 50%", cap:"L'anfiteatro di Pompei.", credit:"", license:"", url:"" },
+  helmet:{ src:"../../images/7413684858fb.avif", alt:"A decorated bronze helmet with a wide brim and a face grille", pos:"50% 50%", cap:"Un elmo da gladiatore.", credit:"", license:"", url:"" },
+  riot:{ src:"../../images/bf24049cec07.avif", alt:"A Roman wall painting of an amphitheatre with small figures fighting inside and around it", pos:"50% 50%", cap:"Un dipinto della rissa all'anfiteatro.", credit:"", license:"", url:"" },
+  vesuvius:{ src:"../../images/bb00af548d4a.avif", alt:"The ruins of the forum of Pompeii with Mount Vesuvius behind", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"", license:"", url:"" },
+  crater:{ src:"../../images/272b42ce61d4.avif", alt:"The huge round crater of Vesuvius seen from above", pos:"50% 50%", cap:"Il cratere del Vesuvio, oggi.", credit:"", license:"", url:"" },
+  pliny:{ src:"../../images/90b1b2eb8130.avif", alt:"A stone relief of a Roman writer seated at a desk, with a Latin inscription", pos:"50% 50%", cap:"Plinio il Giovane, su un rilievo.", credit:"", license:"", url:"" },
+  bryullov:{ src:"../../images/3d0d7a936424.avif", alt:"A huge dramatic painting of people fleeing as buildings fall", pos:"50% 50%", cap:"L'ultimo giorno di Pompei, di Karl Brjullov (1833).", credit:"", license:"", url:"" },
   casts:{ src:"../../images/efb1130aa6f9.jpg", alt:"White plaster figures of people lying on the ground", pos:"50% 50%", cap:"I calchi di gesso.", credit:"", license:"", url:"" },
-  bracelet:{ src:"../../images/b717fbaf5b69.jpg", alt:"A gold bracelet shaped like a coiled snake, with letters inside", pos:"50% 50%", cap:"Il bracciale d'oro a forma di serpente.", credit:"", license:"", url:"" },
-  fiorelli:{ src:"../../images/bddc71c8a8ea.jpg", alt:"An old portrait of a man with a beard", pos:"50% 50%", cap:"Giuseppe Fiorelli.", credit:"", license:"", url:"" },
-  excav:{ src:"../../images/5b87f77d8fda.jpg", alt:"An old photograph of a Roman garden with a marble basin, and workers on a mound of earth behind", pos:"50% 50%", cap:"Gli scavi di Pompei in una vecchia foto.", credit:"", license:"", url:"" },
-  via:{ src:"../../images/c03378667f17.jpg", alt:"A long straight Roman street with stepping stones and ruined houses on both sides", pos:"50% 50%", cap:"Via dell'Abbondanza.", credit:"", license:"", url:"" },
+  bracelet:{ src:"../../images/b717fbaf5b69.avif", alt:"A gold bracelet shaped like a coiled snake, with letters inside", pos:"50% 50%", cap:"Il bracciale d'oro a forma di serpente.", credit:"", license:"", url:"" },
+  fiorelli:{ src:"../../images/bddc71c8a8ea.avif", alt:"An old portrait of a man with a beard", pos:"50% 50%", cap:"Giuseppe Fiorelli.", credit:"", license:"", url:"" },
+  excav:{ src:"../../images/5b87f77d8fda.avif", alt:"An old photograph of a Roman garden with a marble basin, and workers on a mound of earth behind", pos:"50% 50%", cap:"Gli scavi di Pompei in una vecchia foto.", credit:"", license:"", url:"" },
+  via:{ src:"../../images/c03378667f17.avif", alt:"A long straight Roman street with stepping stones and ruined houses on both sides", pos:"50% 50%", cap:"Via dell'Abbondanza.", credit:"", license:"", url:"" },
   crossroads:{ src:"../../images/3472da345098.jpg", alt:"A Roman street corner with big stepping stones across the road and brick houses", pos:"50% 50%", cap:"Un incrocio di Pompei.", credit:"", license:"", url:"" },
-  basilica:{ src:"../../images/58645b8fe39a.jpg", alt:"Rows of brick columns in a large ruined hall, with modern bronze statues", pos:"50% 50%", cap:"La basilica di Pompei.", credit:"", license:"", url:"" },
+  basilica:{ src:"../../images/58645b8fe39a.avif", alt:"Rows of brick columns in a large ruined hall, with modern bronze statues", pos:"50% 50%", cap:"La basilica di Pompei.", credit:"", license:"", url:"" },
   natura:{ src:"../../images/pm-natura.svg", alt:"Disegno: un piatto d'argento con un pane rotondo, frutta e una coppa di vino", pos:"50% 50%", cap:"Un piatto romano, come nel dipinto del 2023.", credit:"", license:"", url:"" }
 };
 
@@ -704,11 +704,11 @@ const LOOK_ART = {"d": "<linearGradient id=\"lCapC\" x1=\"0\" y1=\"0\" x2=\"0\" 
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.jpg" },
+  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
   { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
-  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.jpg" },
-  { href:"../crispr/", it:"CRISPR: le forbici del DNA", en:"CRISPR", img:"../../images/971d735c0dce.jpg" },
-  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.jpg" }
+  { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
+  { href:"../crispr/", it:"CRISPR: le forbici del DNA", en:"CRISPR", img:"../../images/971d735c0dce.avif" },
+  { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }
 ];
 
 /* ============================================================

@@ -295,7 +295,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-tartaruga",
-     "src":"images/ie-tartaruga-03db22.jpg",
+     "src":"images/ie-tartaruga-03db22.avif",
      "title":"Santa Cruz giant tortoise 05.jpg",
      "creator":"Bernard Gagnon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Santa_Cruz_giant_tortoise_05.jpg",
@@ -308,7 +308,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-cormorano",
-     "src":"images/ie-cormorano-813896.jpg",
+     "src":"images/ie-cormorano-813896.avif",
      "title":"Flightless cormorant (Phalacrocorax harrisi) drying wings.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Flightless_cormorant_(Phalacrocorax_harrisi)_drying_wings.jpg",
@@ -321,7 +321,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-iguana",
-     "src":"images/ie-iguana-d26635.jpg",
+     "src":"images/ie-iguana-d26635.avif",
      "title":"Marine iguana 01.jpg",
      "creator":"Bernard Gagnon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Marine_iguana_01.jpg",
@@ -334,7 +334,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-sula",
-     "src":"images/ie-sula-97c877.jpg",
+     "src":"images/ie-sula-97c877.avif",
      "title":"Blue-footed booby 02.jpg",
      "creator":"Bernard Gagnon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Blue-footed_booby_02.jpg",
@@ -655,7 +655,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-tartaruga",
-     "src":"images/ie-tartaruga-03db22.jpg",
+     "src":"images/ie-tartaruga-03db22.avif",
      "title":"Santa Cruz giant tortoise 05.jpg",
      "creator":"Bernard Gagnon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Santa_Cruz_giant_tortoise_05.jpg",
@@ -668,7 +668,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-cormorano",
-     "src":"images/ie-cormorano-813896.jpg",
+     "src":"images/ie-cormorano-813896.avif",
      "title":"Flightless cormorant (Phalacrocorax harrisi) drying wings.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Flightless_cormorant_(Phalacrocorax_harrisi)_drying_wings.jpg",
@@ -681,7 +681,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-iguana",
-     "src":"images/ie-iguana-d26635.jpg",
+     "src":"images/ie-iguana-d26635.avif",
      "title":"Marine iguana 01.jpg",
      "creator":"Bernard Gagnon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Marine_iguana_01.jpg",
@@ -694,7 +694,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-sula",
-     "src":"images/ie-sula-97c877.jpg",
+     "src":"images/ie-sula-97c877.avif",
      "title":"Blue-footed booby 02.jpg",
      "creator":"Bernard Gagnon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Blue-footed_booby_02.jpg",
@@ -1027,7 +1027,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-lemure",
-     "src":"images/ie-lemure-e7c861.jpg",
+     "src":"images/ie-lemure-e7c861.avif",
      "title":"Ring-tailed lemur (Lemur catta) in tree.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta)_in_tree.jpg",
@@ -1040,7 +1040,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-baobab",
-     "src":"images/ie-baobab-7d56d7.jpg",
+     "src":"images/ie-baobab-7d56d7.avif",
      "title":"Avenue of the Baobabs, central axis.jpg",
      "creator":"NP023",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Avenue_of_the_Baobabs,_central_axis.jpg",
@@ -1053,7 +1053,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-ayeaye",
-     "src":"images/ie-ayeaye-8057e4.jpg",
+     "src":"images/ie-ayeaye-8057e4.avif",
      "title":"Wild aye aye.jpg",
      "creator":"nomis-simon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Wild_aye_aye.jpg",
@@ -1066,7 +1066,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-camaleonte",
-     "src":"images/ie-camaleonte-353a8d.jpg",
+     "src":"images/ie-camaleonte-353a8d.avif",
      "title":"Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
@@ -1079,7 +1079,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-uovo",
-     "src":"images/ie-uovo-1ef0c8.jpg",
+     "src":"images/ie-uovo-1ef0c8.avif",
      "title":"Mus Nat Hist Nat 25022013 Aepyornis egg.jpg",
      "creator":"Vassil",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Mus_Nat_Hist_Nat_25022013_Aepyornis_egg.jpg",
@@ -1413,7 +1413,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-lemure",
-     "src":"images/ie-lemure-e7c861.jpg",
+     "src":"images/ie-lemure-e7c861.avif",
      "title":"Ring-tailed lemur (Lemur catta) in tree.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta)_in_tree.jpg",
@@ -1426,7 +1426,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-baobab",
-     "src":"images/ie-baobab-7d56d7.jpg",
+     "src":"images/ie-baobab-7d56d7.avif",
      "title":"Avenue of the Baobabs, central axis.jpg",
      "creator":"NP023",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Avenue_of_the_Baobabs,_central_axis.jpg",
@@ -1439,7 +1439,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-ayeaye",
-     "src":"images/ie-ayeaye-8057e4.jpg",
+     "src":"images/ie-ayeaye-8057e4.avif",
      "title":"Wild aye aye.jpg",
      "creator":"nomis-simon",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Wild_aye_aye.jpg",
@@ -1452,7 +1452,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-camaleonte",
-     "src":"images/ie-camaleonte-353a8d.jpg",
+     "src":"images/ie-camaleonte-353a8d.avif",
      "title":"Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
@@ -1465,7 +1465,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-uovo",
-     "src":"images/ie-uovo-1ef0c8.jpg",
+     "src":"images/ie-uovo-1ef0c8.avif",
      "title":"Mus Nat Hist Nat 25022013 Aepyornis egg.jpg",
      "creator":"Vassil",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Mus_Nat_Hist_Nat_25022013_Aepyornis_egg.jpg",
@@ -1827,7 +1827,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-kakapo",
-     "src":"images/ie-kakapo-e1589e.jpg",
+     "src":"images/ie-kakapo-e1589e.avif",
      "title":"Kakapo Sirocco 1.jpg",
      "creator":"Department of Conservation",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Kakapo_Sirocco_1.jpg",
@@ -1840,7 +1840,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-takahe",
-     "src":"images/ie-takahe-6c1bed.jpg",
+     "src":"images/ie-takahe-6c1bed.avif",
      "title":"South Island Takahe. (Porphyrio hochstetteri) (8177479445).jpg",
      "creator":"Bernard Spragg. NZ from Christchurch, New Zealand",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:South_Island_Takahe._(Porphyrio_hochstetteri)_(8177479445).jpg",
@@ -1853,7 +1853,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-kiwi",
-     "src":"images/ie-kiwi-48f860.jpg",
+     "src":"images/ie-kiwi-48f860.avif",
      "title":"Apteryx mantelli -Rotorua, North Island, New Zealand-8a.jpg",
      "creator":"The.Rohit",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Apteryx_mantelli_-Rotorua,_North_Island,_New_Zealand-8a.jpg",
@@ -1866,7 +1866,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-tuatara",
-     "src":"images/ie-tuatara-584f7b.jpg",
+     "src":"images/ie-tuatara-584f7b.avif",
      "title":"Tuatara at Zealandia EcoSanctuary.jpg",
      "creator":"Judi Lapsley Miller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Tuatara_at_Zealandia_EcoSanctuary.jpg",
@@ -2214,7 +2214,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-kakapo",
-     "src":"images/ie-kakapo-e1589e.jpg",
+     "src":"images/ie-kakapo-e1589e.avif",
      "title":"Kakapo Sirocco 1.jpg",
      "creator":"Department of Conservation",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Kakapo_Sirocco_1.jpg",
@@ -2227,7 +2227,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-takahe",
-     "src":"images/ie-takahe-6c1bed.jpg",
+     "src":"images/ie-takahe-6c1bed.avif",
      "title":"South Island Takahe. (Porphyrio hochstetteri) (8177479445).jpg",
      "creator":"Bernard Spragg. NZ from Christchurch, New Zealand",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:South_Island_Takahe._(Porphyrio_hochstetteri)_(8177479445).jpg",
@@ -2240,7 +2240,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-kiwi",
-     "src":"images/ie-kiwi-48f860.jpg",
+     "src":"images/ie-kiwi-48f860.avif",
      "title":"Apteryx mantelli -Rotorua, North Island, New Zealand-8a.jpg",
      "creator":"The.Rohit",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Apteryx_mantelli_-Rotorua,_North_Island,_New_Zealand-8a.jpg",
@@ -2253,7 +2253,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-tuatara",
-     "src":"images/ie-tuatara-584f7b.jpg",
+     "src":"images/ie-tuatara-584f7b.avif",
      "title":"Tuatara at Zealandia EcoSanctuary.jpg",
      "creator":"Judi Lapsley Miller",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Tuatara_at_Zealandia_EcoSanctuary.jpg",
@@ -2618,7 +2618,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-grotta",
-     "src":"images/ie-grotta-b99643.jpg",
+     "src":"images/ie-grotta-b99643.avif",
      "title":"20160328122708 - The inside of the Liang Bua hobbit cave (homo floresiensis) (26066080056).jpg",
      "creator":"Felix Dance",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:20160328122708_-_The_inside_of_the_Liang_Bua_hobbit_cave_(homo_floresiensis)_(26066080056).jpg",
@@ -2631,7 +2631,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-komodo",
-     "src":"images/ie-komodo-c3b529.jpg",
+     "src":"images/ie-komodo-c3b529.avif",
      "title":"Komodo dragon (Varanus komodoensis).jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Komodo_dragon_(Varanus_komodoensis).jpg",
@@ -2952,7 +2952,7 @@ LLAPP.course("isole-evoluzione",{
    "images":[
     {
      "id":"ie-grotta",
-     "src":"images/ie-grotta-b99643.jpg",
+     "src":"images/ie-grotta-b99643.avif",
      "title":"20160328122708 - The inside of the Liang Bua hobbit cave (homo floresiensis) (26066080056).jpg",
      "creator":"Felix Dance",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:20160328122708_-_The_inside_of_the_Liang_Bua_hobbit_cave_(homo_floresiensis)_(26066080056).jpg",
@@ -2965,7 +2965,7 @@ LLAPP.course("isole-evoluzione",{
     },
     {
      "id":"ie-komodo",
-     "src":"images/ie-komodo-c3b529.jpg",
+     "src":"images/ie-komodo-c3b529.avif",
      "title":"Komodo dragon (Varanus komodoensis).jpg",
      "creator":"Charles J. Sharp",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Komodo_dragon_(Varanus_komodoensis).jpg",

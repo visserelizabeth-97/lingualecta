@@ -254,7 +254,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"mk-rough",
-     "src":"images/92632f4708ec.jpg",
+     "src":"images/92632f4708ec.avif",
      "title":"Uncut-diamond.jpg",
      "creator":"Shieldforyoureyes Dave Fischer",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Uncut-diamond.jpg",
@@ -267,7 +267,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-vault",
-     "src":"images/87cf6e5d9794.jpg",
+     "src":"images/87cf6e5d9794.avif",
      "title":"WinonaSavingsBankVault.JPG",
      "creator":"Jonathunder",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:WinonaSavingsBankVault.JPG",
@@ -280,7 +280,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-gem",
-     "src":"images/mk-gem-3f2a1c.jpg",
+     "src":"images/mk-gem-3f2a1c.avif",
      "title":"Vintage diamond engagement ring.jpg",
      "creator":"CatherineLewis1976",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
@@ -293,7 +293,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-ring",
-     "src":"images/90288ece3d23.jpg",
+     "src":"images/90288ece3d23.avif",
      "title":"Vintage diamond engagement ring.jpg",
      "creator":"CatherineLewis1976",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
@@ -565,7 +565,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"mk-rough",
-     "src":"images/92632f4708ec.jpg",
+     "src":"images/92632f4708ec.avif",
      "title":"Uncut-diamond.jpg",
      "creator":"Shieldforyoureyes Dave Fischer",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Uncut-diamond.jpg",
@@ -578,7 +578,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-vault",
-     "src":"images/87cf6e5d9794.jpg",
+     "src":"images/87cf6e5d9794.avif",
      "title":"WinonaSavingsBankVault.JPG",
      "creator":"Jonathunder",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:WinonaSavingsBankVault.JPG",
@@ -591,7 +591,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-gem",
-     "src":"images/mk-gem-3f2a1c.jpg",
+     "src":"images/mk-gem-3f2a1c.avif",
      "title":"Vintage diamond engagement ring.jpg",
      "creator":"CatherineLewis1976",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
@@ -604,7 +604,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-ring",
-     "src":"images/90288ece3d23.jpg",
+     "src":"images/90288ece3d23.avif",
      "title":"Vintage diamond engagement ring.jpg",
      "creator":"CatherineLewis1976",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
@@ -873,7 +873,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"mc-main",
-     "src":"images/mc-luckystrike-1929.jpg",
+     "src":"images/mc-luckystrike-1929.avif",
      "title":"Lucky Strike 'prejudice' ad from Theatre Magazine, December 1929.png",
      "creator":"The American Tobacco Co. (Theatre Magazine, 1929)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lucky_Strike_%27prejudice%27_ad_from_Theatre_Magazine,_December_1929.png",
@@ -886,7 +886,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-ad",
-     "src":"images/mc-chesterfield-1923.jpg",
+     "src":"images/mc-chesterfield-1923.avif",
      "title":"Chesterfield ad 1923-03.png",
      "creator":"Liggett & Myers Tobacco Co.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Chesterfield_ad_1923-03.png",
@@ -899,7 +899,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-cowboy",
-     "src":"images/mc-monument-valley.jpg",
+     "src":"images/mc-monument-valley.avif",
      "title":"00 5891 Monument Valley. - Navajo Indian Reservation.jpg",
      "creator":"W. Bulach",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:00_5891_Monument_Valley._-_Navajo_Indian_Reservation.jpg",
@@ -912,7 +912,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-sign",
-     "src":"images/mc-vietato-fumare.jpg",
+     "src":"images/mc-vietato-fumare.avif",
      "title":"Monza-vietato-fumare-in-stazione.jpg",
      "creator":"Albertomos",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Monza-vietato-fumare-in-stazione.jpg",
@@ -925,7 +925,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-camel",
-     "src":"images/mc-camel-doctors.jpg",
+     "src":"images/mc-camel-doctors.avif",
      "title":"More Doctors Smoke Camels.jpg",
      "creator":"Internet Archive Book Images (Ladies' Home Journal, 1948)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:More_Doctors_Smoke_Camels.jpg",
@@ -1208,7 +1208,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"mc-main",
-     "src":"images/mc-luckystrike-1929.jpg",
+     "src":"images/mc-luckystrike-1929.avif",
      "title":"Lucky Strike 'prejudice' ad from Theatre Magazine, December 1929.png",
      "creator":"The American Tobacco Co. (Theatre Magazine, 1929)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lucky_Strike_%27prejudice%27_ad_from_Theatre_Magazine,_December_1929.png",
@@ -1221,7 +1221,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-ad",
-     "src":"images/mc-chesterfield-1923.jpg",
+     "src":"images/mc-chesterfield-1923.avif",
      "title":"Chesterfield ad 1923-03.png",
      "creator":"Liggett & Myers Tobacco Co.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Chesterfield_ad_1923-03.png",
@@ -1234,7 +1234,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-cowboy",
-     "src":"images/mc-monument-valley.jpg",
+     "src":"images/mc-monument-valley.avif",
      "title":"00 5891 Monument Valley. - Navajo Indian Reservation.jpg",
      "creator":"W. Bulach",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:00_5891_Monument_Valley._-_Navajo_Indian_Reservation.jpg",
@@ -1247,7 +1247,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-sign",
-     "src":"images/mc-vietato-fumare.jpg",
+     "src":"images/mc-vietato-fumare.avif",
      "title":"Monza-vietato-fumare-in-stazione.jpg",
      "creator":"Albertomos",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Monza-vietato-fumare-in-stazione.jpg",
@@ -1260,7 +1260,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-camel",
-     "src":"images/mc-camel-doctors.jpg",
+     "src":"images/mc-camel-doctors.avif",
      "title":"More Doctors Smoke Camels.jpg",
      "creator":"Internet Archive Book Images (Ladies' Home Journal, 1948)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:More_Doctors_Smoke_Camels.jpg",
@@ -1552,7 +1552,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"cc-nast",
-     "src":"images/cc-nast-1881.jpg",
+     "src":"images/cc-nast-1881.avif",
      "title":"MerryOldSanta.jpg",
      "creator":"Thomas Nast (Harper's Weekly, 1881)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:MerryOldSanta.jpg",
@@ -1565,7 +1565,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"cc-bottle",
-     "src":"images/cc-ad-1924.jpg",
+     "src":"images/cc-ad-1924.avif",
      "title":"Coca-Cola ad 1924-04.png",
      "creator":"The Coca-Cola Company (1924)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Coca-Cola_ad_1924-04.png",
@@ -1868,7 +1868,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"cc-nast",
-     "src":"images/cc-nast-1881.jpg",
+     "src":"images/cc-nast-1881.avif",
      "title":"MerryOldSanta.jpg",
      "creator":"Thomas Nast (Harper's Weekly, 1881)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:MerryOldSanta.jpg",
@@ -1881,7 +1881,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"cc-bottle",
-     "src":"images/cc-ad-1924.jpg",
+     "src":"images/cc-ad-1924.avif",
      "title":"Coca-Cola ad 1924-04.png",
      "creator":"The Coca-Cola Company (1924)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Coca-Cola_ad_1924-04.png",
@@ -2173,7 +2173,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"ce-san",
-     "src":"images/ce-sanitarium.jpg",
+     "src":"images/ce-sanitarium.avif",
      "title":"Battle Creek Sanitarium with tower.jpg",
      "creator":"The Willard Library (postcard)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Battle_Creek_Sanitarium_with_tower.jpg",
@@ -2186,7 +2186,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"ce-flakes",
-     "src":"images/ce-cornflakes.jpg",
+     "src":"images/ce-cornflakes.avif",
      "title":"Corn flakes in a bowl.jpg",
      "creator":"JIP",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Corn_flakes_in_a_bowl.jpg",
@@ -2463,7 +2463,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"ce-san",
-     "src":"images/ce-sanitarium.jpg",
+     "src":"images/ce-sanitarium.avif",
      "title":"Battle Creek Sanitarium with tower.jpg",
      "creator":"The Willard Library (postcard)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Battle_Creek_Sanitarium_with_tower.jpg",
@@ -2476,7 +2476,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"ce-flakes",
-     "src":"images/ce-cornflakes.jpg",
+     "src":"images/ce-cornflakes.avif",
      "title":"Corn flakes in a bowl.jpg",
      "creator":"JIP",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Corn_flakes_in_a_bowl.jpg",
@@ -2757,7 +2757,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"bo-basket",
-     "src":"images/bo-basket.jpg",
+     "src":"images/bo-basket.avif",
      "title":"Locally made hand bag in Ghana.jpg",
      "creator":"Hasslaebetch",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Locally_made_hand_bag_in_Ghana.jpg",
@@ -3036,7 +3036,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"bo-basket",
-     "src":"images/bo-basket.jpg",
+     "src":"images/bo-basket.avif",
      "title":"Locally made hand bag in Ghana.jpg",
      "creator":"Hasslaebetch",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Locally_made_hand_bag_in_Ghana.jpg",
@@ -3317,7 +3317,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"rb-krating",
-     "src":"images/rb-krating.jpg",
+     "src":"images/rb-krating.avif",
      "title":"Red Gaur(Bull) can back.JPG",
      "creator":"Htra0497~commonswiki",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Red_Gaur(Bull)_can_back.JPG",
@@ -3330,7 +3330,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"rb-capsule",
-     "src":"images/rb-capsule.jpg",
+     "src":"images/rb-capsule.avif",
      "title":"Capsule from Sage Cheshire CAP1 'N502FB Red Bull Stratos' (51263864727).jpg",
      "creator":"Alan Wilson from Peterborough, Cambs, UK",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Capsule_from_Sage_Cheshire_CAP1_%E2%80%98N502FB_Red_Bull_Stratos%E2%80%99_(51263864727).jpg",
@@ -3619,7 +3619,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"rb-krating",
-     "src":"images/rb-krating.jpg",
+     "src":"images/rb-krating.avif",
      "title":"Red Gaur(Bull) can back.JPG",
      "creator":"Htra0497~commonswiki",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Red_Gaur(Bull)_can_back.JPG",
@@ -3632,7 +3632,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"rb-capsule",
-     "src":"images/rb-capsule.jpg",
+     "src":"images/rb-capsule.avif",
      "title":"Capsule from Sage Cheshire CAP1 'N502FB Red Bull Stratos' (51263864727).jpg",
      "creator":"Alan Wilson from Peterborough, Cambs, UK",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Capsule_from_Sage_Cheshire_CAP1_%E2%80%98N502FB_Red_Bull_Stratos%E2%80%99_(51263864727).jpg",
@@ -3921,7 +3921,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"sv-hayez",
-     "src":"images/sv-hayez.jpg",
+     "src":"images/sv-hayez.avif",
      "title":"El Beso (Pinacoteca de Brera, Milán, 1859).jpg",
      "creator":"Francesco Hayez",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg",
@@ -3934,7 +3934,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"sv-baci",
-     "src":"images/sv-baci.jpg",
+     "src":"images/sv-baci.avif",
      "title":"Baci perugina.jpg",
      "creator":"Fabuio",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Baci_perugina.jpg",
@@ -4225,7 +4225,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"sv-hayez",
-     "src":"images/sv-hayez.jpg",
+     "src":"images/sv-hayez.avif",
      "title":"El Beso (Pinacoteca de Brera, Milán, 1859).jpg",
      "creator":"Francesco Hayez",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg",
@@ -4238,7 +4238,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"sv-baci",
-     "src":"images/sv-baci.jpg",
+     "src":"images/sv-baci.avif",
      "title":"Baci perugina.jpg",
      "creator":"Fabuio",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Baci_perugina.jpg",
