@@ -14,7 +14,8 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `shared/ll-words.js` | The shared dictionary: meanings, which verb a form belongs to, verb tables |
 | `shared/ll-grammar.js` | The grammar steps and the learner's grammar path (also used by the app) |
 | `shared/ll-prereq.js` | The "Before you start" pop-up of the two CRISPR courses |
-| `shared/ll-finds.js`, `shared/ll-finds.css` | The rewards: the find of each course, the fox looks for sets of courses, the gold card (also used by the app) |
+| `shared/ll-courses.js` | **The list of courses.** The app and the lessons both read it |
+| `shared/ll-finds.js`, `shared/ll-finds.css` | How the rewards work: locks, finds, the fox looks for sets of courses, the gold card (also used by the app) |
 | `shared/ll-audio.js`, `shared/ll-look.js` | Audio and the drawings of the fox's looks |
 
 `crispr1/` and `crispr2/` only forward old links to `crispr/`.
@@ -33,7 +34,11 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 2. In `course.js`, change `COURSE` (with a new `key`), `INTRO`, `LESSONS` (each `meta.key` new), `PHOTOS`, `FIG`, `PRACTICE` and `RECS`. Keep `startCourse();` as the last step.
 3. In `index.html`, change the title, the descriptions and the symbols. `COURSE.icon` must be the id of a symbol there.
 4. Set the colours in `course.css`.
-5. In `shared/ll-finds.js`, add the course to `COURSES` (with the right number of lessons) and its find to `FINDS`. Save the drawing as `images/find-<id>.svg`, 400 × 400, without a background.
+5. Add the course to `shared/ll-courses.js`: one entry with its texts, photo, lessons and find. The top of that file explains every field. The course then shows up by itself in the topic page, search, Home and Discoveries.
+6. Save the drawing of the find as `images/find-<id>.svg`, 400 × 400, without a background.
+7. Run `python3 tools/check.py <folder>`. It plays every lesson and says what is missing.
+
+How to write a good course is in `skills/new-course/`.
 
 ## Rewards
 

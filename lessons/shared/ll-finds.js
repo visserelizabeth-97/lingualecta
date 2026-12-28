@@ -2,40 +2,12 @@
    - Every course has one find. Each finished lesson opens one lock of the treasure chest; the chest opens when all are open.
    - A fox look is for finishing a whole set of courses (SETS).
    - Learners from before the locks (27 Dec 2026) keep what they had: see "before" below.
-   A new course: add it to COURSES and FINDS, and put its drawing in images/find-<id>.svg. */
+   A new course goes in ll-courses.js, with its drawing in images/find-<id>.svg. */
 (function(){
-/* the courses, by their id in the app: n = number of lessons, dir = folder in lessons/, key = where progress is saved */
-var COURSES = {
-  "animali-glaciali": { n:4, dir:"animali-era-glaciale", it:"Gli animali dell'era glaciale", key:"lingualecta:iceage:course" },
-  "pasta-pizza":      { n:4, dir:"pasta",                it:"I segreti della pasta",         key:"lingualecta:pasta:course" },
-  "pizza":            { n:4, dir:"pizza",                it:"La pizza",                      key:"lingualecta:pizza:course" },
-  "dna":              { n:5, dir:"dna",                  it:"Il libro della vita",           key:"lingualecta:dna:course" },
-  "crispr1":          { n:8, dir:"crispr",               it:"CRISPR: le forbici del DNA",    key:"lingualecta:crispr:course" },
-  "crispr2":          { n:5, dir:"crispr-chi",           it:"CRISPR: chi decide?",           key:"lingualecta:crispr-chi:course" },
-  "marchi-italiani":  { n:8, dir:"marchi",               it:"I marchi italiani",             key:"lingualecta:marchi:course" },
-  "pompei":           { n:6, dir:"pompei",               it:"Pompei",                        key:"lingualecta:pompei:course" }
-};
-/* the find of each course: pool = its collection in Discoveries, item = its id there, c = the colour of its card,
-   old = how learners got it before the locks (a lesson, just starting the course, or always) */
-var FINDS = {
-  "animali-glaciali": { id:"zanna", pool:"museum", item:"zanna", c:"#3f9fd6", it:"La zanna di mammut", en:"The mammoth tusk", old:"mammut",
-    fact:"Una zanna poteva essere lunga quattro metri.", factEn:"A tusk could be four metres long." },
-  "pasta-pizza": { id:"carbonara", pool:"cookbook", item:"carbonara", c:"#e0a02a", it:"La carbonara", en:"The carbonara", old:"always",
-    fact:"Cinque ingredienti e niente panna: la crema la fanno le uova.", factEn:"Five ingredients and no cream: the eggs make it creamy." },
-  "pizza": { id:"pizza", pool:"cookbook", item:"pizza-napoletana", c:"#e2553f", it:"La pizza napoletana", en:"The Neapolitan pizza", old:"always",
-    fact:"Quattro ingredienti per l'impasto e novanta secondi nel forno a legna.", factEn:"Four ingredients for the dough and ninety seconds in the wood-fired oven." },
-  "dna": { id:"elica", pool:"laboratorium", item:1, c:"#2fae8c", it:"La doppia elica", en:"The double helix", old:"elica",
-    fact:"Nel 1952 Rosalind Franklin fotografa il DNA con i raggi X. La sua Foto 51 mostra la doppia elica.", factEn:"In 1952 Rosalind Franklin photographs DNA with X-rays. Her Photo 51 shows the double helix." },
-  "crispr1": { id:"fago", pool:"bestiary", item:"fago", c:"#7a56ea", it:"Il fago", en:"The phage", old:"yogurt",
-    fact:"I fagi sono virus che attaccano solo i batteri. Sulla Terra ci sono più fagi che stelle nell'universo.", factEn:"Phages are viruses that attack only bacteria. There are more phages on Earth than stars in the universe." },
-  "crispr2": { id:"metalupo", pool:"laboratorium", item:27, c:"#6f93d6", it:"Il metalupo", en:"The dire wolf", old:"lupi",
-    fact:"Nel 2025 Colossal presenta tre lupi grigi con venti modifiche in quattordici geni, per renderli simili al metalupo.", factEn:"In 2025 Colossal presents three grey wolves with twenty changes in fourteen genes, to make them like the dire wolf." },
-  "marchi-italiani": { id:"vespa", pool:"madeinitaly", item:"vespa", c:"#e2553f", it:"La Vespa", en:"The Vespa", old:"started",
-    fact:"Nel 1946 la Piaggio di Pontedera presenta la Vespa. Il nome viene da Enrico Piaggio: «Sembra una vespa!»", factEn:"In 1946 Piaggio of Pontedera presented the Vespa. The name came from Enrico Piaggio: 'It looks like a wasp!'" },
-  "pompei": { id:"elmo", pool:"museum", item:"elmo", c:"#d18a2c", it:"L'elmo del gladiatore", en:"The gladiator's helmet", old:"started",
-    fact:"L'anfiteatro di Pompei, del 70 avanti Cristo, è il più antico anfiteatro romano in pietra che conosciamo. Ci entrano circa ventimila persone.", factEn:"Pompeii's amphitheatre, from 70 BC, is the oldest stone Roman amphitheatre we know. About twenty thousand people fit inside." }
-};
-var POOLS = { museum:"Museum", cookbook:"Cookbook", laboratorium:"Laboratorium", bestiary:"Bestiary", madeinitaly:"Made in Italy" };
+/* the courses and their finds come from ll-courses.js; n = number of lessons = number of locks */
+var COURSES = {}, FINDS = {};
+window.LLCourses.forEach(function(c){ COURSES[c.id] = { n:c.lessons.length, dir:c.dir, it:c.short || c.titleIt, key:c.key }; FINDS[c.id] = c.find; });
+var POOLS = { museum:"Museum", cookbook:"Cookbook", laboratorium:"Laboratorium", bestiary:"Bestiary", madeinitaly:"Made in Italy", gallery:"Gallery", herbarium:"Herbarium", halloffame:"Hall of Fame" };
 /* a fox look for a whole set of courses. Looks without a set wait until there are enough courses for one */
 var SETS = {
   "Chef": { courses:["pasta-pizza","pizza"], say:"Chef!", wear:"Che bello! Ora hai il cappello da chef!",
@@ -75,7 +47,7 @@ function hadStart(id){ return before.started.indexOf(id) >= 0; }
 function hadCourse(id){ return !!COURSES[id] && (before.done[id] || []).length >= COURSES[id].n; }
 function got(id){
   var f = FINDS[id]; if(!f) return false;
-  return full(id) || (f.old==="always" ? !!before.any : f.old==="started" ? hadStart(id) : had(id, f.old));
+  return full(id) || (!f.old ? false : f.old==="always" ? !!before.any : f.old==="started" ? hadStart(id) : had(id, f.old));
 }
 function lookOpen(name){ var s = SETS[name]; return !!s && s.courses.every(full) || hadCourse(OLD_LOOKS[name]) || (before.looks || []).indexOf(name) >= 0; }
 /* the main app calls this once with the looks a learner already has from the old courses */
@@ -90,6 +62,6 @@ function card(id, o){
     + '<b class="fc-name">' + f.it + '</b><i class="fc-en">' + f.en + '</i>'
     + '<div class="fc-fact">' + (o.fact || f.fact) + '</div>' + (o.en === false ? "" : '<div class="fc-facten">' + f.factEn + '</div>') + '</div>';
 }
-window.LLFinds = { COURSES:COURSES, FINDS:FINDS, POOLS:POOLS, SETS:SETS, OLD_LOOKS:OLD_LOOKS, count:count, full:full, had:had, hadStart:hadStart, got:got, lookOpen:lookOpen, keepLooks:keepLooks, setOf:setOf, img:img, card:card,
+window.LLFinds = { COURSES:COURSES, FINDS:FINDS, POOLS:POOLS, SETS:SETS, OLD_LOOKS:OLD_LOOKS, lessonsOf:lessonsOf, count:count, full:full, had:had, hadStart:hadStart, got:got, lookOpen:lookOpen, keepLooks:keepLooks, setOf:setOf, img:img, card:card,
   byKey:function(key){ return Object.keys(COURSES).find(function(id){ return COURSES[id].key===key; }); } };
 })();
