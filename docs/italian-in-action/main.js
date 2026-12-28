@@ -136,27 +136,22 @@ const yours = () => { const n = ST.pl.size, k = n % 10, to = n - k + 10, left = 
     <span class="ysl">${left} more for ${rwT(to)}</span></button>`; };
 const allHTML = () => { const n = ST.pl.size, L = ORD.flatMap(scenesOf).filter(isPl).reverse();
   return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${n} played</p><div class="lad">${[10, 20, 30, 40].map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${kof(s)}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`; };
-const tset = t => { const o = s => isPl(s) ? 2 : third(s.c) ? 0 : 1; return [...t.L].sort((a, b) => o(a) - o(b)); }, tnew = t => t.L.filter(s => !isPl(s)).length;
-const tcnt = t => tnew(t) ? `${tnew(t)} new` : "✓ All played";
+const tset = t => { const o = s => isPl(s) ? 2 : third(s.c) ? 0 : 1; return [...t.L].sort((a, b) => o(a) - o(b)); };
 /* no fitting photo yet: the drawing of the topic */
 const pic = s => s.big || s.own ? `<img src="${s.img}" alt="">` : `<i class="tpi">${ic(s.top.d, 24)}</i>`;
 const brow = s => `<button class="nrow brow" data-k="${kof(s)}">${pic(s)}<span><b lang="it">${s.t}</b><span>${s.en} · ${s.min}&nbsp;min</span></span>${isPl(s) ? '<i class="bdone">✓</i>' : CHEV}</button>`;
-/* three ways to browse the new scenes by topic */
-const BW = {
-  tiles: () => `<div class="bwt">${TOPICS.map(t => `<button data-t="${t.i}"><i>${ic(t.d, 25)}</i><b lang="it">${t.it}</b><span>${t.en}</span><small>${tcnt(t)}</small></button>`).join("")}</div>`,
-  chips: (n = 0) => `<div class="bwc">${TOPICS.map(t => `<button data-c="${t.i}" aria-pressed="${t.i === n}">${ic(t.d, 19)}${t.en}</button>`).join("")}</div><div class="bwl">${tset(TOPICS[n]).map(brow).join("")}</div>`,
-  rows: () => TOPICS.map(t => `<div class="bwr"><button class="bwh" data-t="${t.i}"><b>${t.en}</b><span>${tcnt(t)}${CHEV}</span></button><div class="bws">${tset(t).map(s => `<button data-k="${kof(s)}"><span class="bwi">${pic(s)}${isPl(s) ? '<i class="bk">✓</i>' : ""}</span><b lang="it">${s.t}</b><small>${s.en}</small></button>`).join("")}</div></div>`).join("")
-};
-const topicPage = t => `<div class="tpg"><div class="tph"><button class="tpb" aria-label="Back">${ic('<path d="m15 5-7 7 7 7"/>', 24)}</button><i>${ic(t.d, 25)}</i><div><b lang="it">${t.it}</b><span>${t.en}</span></div></div><div class="tpl"><div class="pan">${tset(t).map(brow).join("")}</div></div></div>`;
-const pageA = (v = "tiles") => { const R = recAll();
-  return `${H}${yours()}${R.length ? `<div class="pan rb"><h4>Recommended scenes${R.length > 4 ? `<button data-k="recm">More${CHEV}</button>` : ""}</h4>${topRow(R[0])}${R.slice(1, 4).map(srow).join("")}</div>` : ""}<div class="nws"><h4>New scenes</h4>${BW[v]()}</div>`; };
-const wireT = (p, r) => { wireList(p, r);
-  $$("[data-t]", r).forEach(b => b.onclick = () => { const n = el(topicPage(TOPICS[b.dataset.t])); p.append(n); $(".tpb", n).onclick = () => n.remove(); wireList(p, n); });
-  $$("[data-c]", r).forEach(b => b.onclick = () => { const w = $(".nws", r), x = $(".bwc", w).scrollLeft; w.innerHTML = "<h4>New scenes</h4>" + BW.chips(+b.dataset.c); $(".bwc", w).scrollLeft = x; wireT(p, w.parentNode); }); };
+/* browse the new scenes by topic: a row of buttons above one list. NTOP remembers the topic */
+let NTOP = 0;
+const topics = () => `<h4>New scenes</h4><div class="bwc">${TOPICS.map(t => `<button data-c="${t.i}" aria-pressed="${t.i === NTOP}">${ic(t.d, 19)}${t.en}</button>`).join("")}</div><div class="bwl">${tset(TOPICS[NTOP]).map(brow).join("")}</div>`;
+const pageA = () => { const R = recAll();
+  return `${H}${yours()}${R.length ? `<div class="pan rb"><h4>Recommended scenes${R.length > 4 ? `<button data-k="recm">More${CHEV}</button>` : ""}</h4>${topRow(R[0])}${R.slice(1, 4).map(srow).join("")}</div>` : ""}<div class="nws">${topics()}</div>`; };
+const showTop = r => { const w = $(".bwc", r), b = $("[aria-pressed=true]", w); w.scrollLeft = b.offsetLeft - w.offsetLeft - (w.clientWidth - b.offsetWidth) / 2; };
+const wireT = (p, r) => { wireList(p, r); showTop(r);
+  $$("[data-c]", r).forEach(b => b.onclick = () => { const w = $(".nws", r), x = $(".bwc", w).scrollLeft; NTOP = +b.dataset.c; w.innerHTML = topics(); $(".bwc", w).scrollLeft = x; wireT(p, r); }); };
 setN(3);
 const P1 = el(ph(pageA(), 1, 1)); $("#pageOpts").append(P1);
 const OPTS = [];
-const redraw = pop => { $$(".shade,.scin,.rwd,.tpg", P1).forEach(x => x.remove()); OPTS.forEach(f => f()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireT(P1, P1); if (pop) { const i = $(".ysb i", P1), w = i.style.width, k = ST.pl.size % 10; i.style.width = (k ? k - 1 : 9) * 10 + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b", P1).classList.add("pop"); } };
+const redraw = pop => { $$(".shade,.scin,.rwd", P1).forEach(x => x.remove()); OPTS.forEach(f => f()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireT(P1, P1); if (pop) { const i = $(".ysb i", P1), w = i.style.width, k = ST.pl.size % 10; i.style.width = (k ? k - 1 : 9) * 10 + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b", P1).classList.add("pop"); } };
 /* a scene counts once. The tenth one gives the reward */
 const count = s => { const sc = $(".scin"), host = sc ? sc.closest(".ph.fix") : P1; $$(".scin").forEach(x => x.remove()); const was = isPl(s); ST.pl.add(kof(s)); const n = ST.pl.size, win = !was && n % 10 === 0; redraw(!was); chips(); if (win) reward(n, host); };
 const reward = (n, host = P1) => { const fr = isFr(n), A = (n % 40 === 20 ? ["pug", "wolf", "elephant"] : ["tiger", "jaguar", "rhino"]), o = el(`<div class="rwd" role="dialog" aria-label="Reward"><small>${n} scenes played</small><h4 lang="it">Complimenti!</h4>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>Choose one.</p><div class="rch">${A.map(a => `<button data-a="${a}" aria-pressed="false"><img src="../../images/animals/${a}.svg" alt=""><span>${a[0].toUpperCase() + a.slice(1)}</span></button>`).join("")}</div>`}<button class="vb rok"${fr ? "" : " disabled"}>${fr ? "Great!" : "This one!"}</button></div>`);
@@ -167,10 +162,8 @@ const winNow = () => count(recAll()[0] || ORD.flatMap(scenesOf).find(s => !isPl(
 $("#rchips").innerHTML = CH.map(x => `<button aria-pressed="false">${x[0]}</button>`).join("");
 $$("#rchips button").forEach((b, i) => b.onclick = () => { setN(CH[i][1]); redraw(); if (CH[i][2]) winNow(); chips(i); });
 wireT(P1, P1); chips(0);
-[["A · Topic tiles", 1, "The page stays short, also with 200 scenes. Tap a topic and you get a list with only those scenes.", "tiles"], ["B · Topic buttons", 0, "Push the buttons sideways and tap one. The list below changes, and you stay on the same page.", "chips"], ["C · A row per topic", 0, "You see photos of the scenes at once and push them sideways. The page gets long.", "rows"]].forEach(([t, f, d, v]) => {
-  const n = el(`<div class="opt o3"><div class="oh"><h3>${t}</h3>${f ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${d}</p>${ph(pageA(v), 1, 1)}</div>`), q = $(".ph", n), bd = $(".bd", q);
-  const at = () => { bd.scrollTop = $(".nws", q).offsetTop - bd.offsetTop - 14; };
-  $("#topicOpts").append(n); wireT(q, q); at(); OPTS.push(() => { const y = bd.scrollTop; $$(".shade,.scin,.tpg", q).forEach(x => x.remove()); bd.innerHTML = pageA(v); wireT(q, q); bd.scrollTop = y; }); });
+{ const q = el(ph(pageA(), 1, 1)), bd = $(".bd", q); $("#topicPhone").append(q); wireT(q, q); bd.scrollTop = $(".nws", q).offsetTop - bd.offsetTop - 14;
+  OPTS.push(() => { const y = bd.scrollTop; $$(".shade,.scin", q).forEach(x => x.remove()); bd.innerHTML = pageA(); wireT(q, q); bd.scrollTop = y; }); }
 
 /* ---------- the search bar in the Library: courses and scenes ---------- */
 const CTOP = { pizza: "Culture & Cuisine", pasta: "Culture & Cuisine", marchi: "Business", pompei: "History", dna: "Science & Technology", ice: "Nature", crispr: "Science & Technology", crispr2: "Science & Technology" };
