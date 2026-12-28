@@ -155,8 +155,8 @@ function pagebar(en=true){
 }
 function spots(){
   const p = PHOTOS[LESSON.spotPhoto];
-  return `<div class="spots"><img src="${p.src}" alt="${esc(p.alt)}">
-    ${SPOTS.map((d,i)=>`<button class="dotbtn" style="left:${d.x}%;top:${d.y}%;--d:${i*0.8}s" data-s="${i}" aria-label="Cos'è? (${i+1} di 3)"></button>`).join("")}</div>
+  return `<div class="spots"><div class="spotin"><img src="${p.src}" alt="${esc(p.alt)}">
+    ${SPOTS.map((d,i)=>`<button class="dotbtn" style="left:${d.x}%;top:${d.y}%;--d:${i*0.8}s" data-s="${i}" aria-label="Cos'è? (${i+1} di 3)"></button>`).join("")}</div></div>
     <p class="spotcap">Foto: <a href="${p.url}" target="_blank" rel="noopener">${esc(p.credit)}</a></p>`;
 }
 function fox(it, en){
@@ -855,7 +855,7 @@ function answer(i, val, row){
       setTimeout(()=>{
         c.t++; S.qa[i] = c; save(); CH[i].typing = true; rerenderQ(i);
         setTimeout(()=>{ CH[i].typing = false; CH[i].busy = false; rerenderQ(i); say(c.t < st.turns.length ? st.turns[c.t].fox.it : st.end.it);
-          const last = sec && [...sec.querySelectorAll(".cb")].pop(); if(last) last.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 950);
+          const last = sec && [...sec.querySelectorAll(".cb")].pop(); if(last && S.step===i) last.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 950);
       }, 600);
       return;
     }
@@ -893,6 +893,12 @@ function rerenderQ(i){
     if(sec.classList.contains("show-en")){ const b = sec.querySelector(".qbody .js-enall"); if(b){ b.classList.add("on"); b.setAttribute("aria-pressed", true); } }
   }
   updateChrome();
+  if(sec && i===S.step && !sec.dataset.done && quizDone(st, S.qa[i])){ sec.dataset.done = 1; requestAnimationFrame(()=>showFeedback(sec)); }
+}
+/* just answered: the page moves up by itself when the explanation is under the button */
+function showFeedback(sec){
+  const low = sec.getBoundingClientRect().bottom - (innerHeight - (cta && cta.offsetHeight || 96));
+  if(low > 0) scrollBy({ top:low, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 /* a small sound wave for the sound buttons */
 const WAVE = `<span class="wave" aria-hidden="true">${[6,12,8,16,22,14,18,9,13,6].map(h=>`<i style="height:${h}px"></i>`).join("")}</span>`;
@@ -1247,7 +1253,7 @@ function watchEnd(){
   if(!("IntersectionObserver" in window)){ seenStep = S.step; return; }
   if(!endIO) endIO = new IntersectionObserver(es=>{
     if(es.some(e=>e.isIntersecting) && seenStep < S.step){ seenStep = S.step; updateChrome(); }
-  }, { rootMargin:"0px 0px -96px 0px" });
+  }, { rootMargin:"0px 0px -60px 0px" });
   endIO.unobserve(endMark); endIO.observe(endMark);
 }
 function lesson(){
@@ -1332,16 +1338,52 @@ function next(){
   else SFX.next();
   if(st.type==="quiz" && st.q==="chat" && !noteShut(st, S.step)) setTimeout(()=>say(st.turns[0].fox.it), 700);
   stopSnowSoon();
-  // the app scrolls for you
-  requestAnimationFrame(()=>placeStep(node));
+  // the app scrolls for you, as soon as the photos in this step have their size
+  const my = ++LAND, land = ()=>{ if(my===LAND && node.isConnected){ fitStep(node); placeStep(node); } };
+  addEventListener("pointerdown", ()=>{ LAND++; }, { once:true, capture:true });   /* never move the page once the learner has touched it */
+  whenSized(node).then(late=>{ requestAnimationFrame(land); late.forEach(m=>m.addEventListener("load", land, { once:true })); });
+  fetchAhead();
+}
+let LAND = 0;
+/* A photo has no height until it is loaded; without this the end of the step slides off the screen after we have scrolled to it. At most half a second */
+function whenSized(node){
+  const L = [...node.querySelectorAll("img")].filter(m=>{ m.loading = "eager"; return !(m.complete && m.naturalWidth); });
+  const wait = L.map(m=>new Promise(r=>{ m.addEventListener("load", r, { once:true }); m.addEventListener("error", r, { once:true }); }));
+  return Promise.race([Promise.all(wait), new Promise(r=>setTimeout(r, 500))]).then(()=>L.filter(m=>!(m.complete && m.naturalWidth)));   /* gives back the photos that are still on their way */
+}
+/* the photos of the next steps are fetched while you read this one */
+function fetchAhead(){
+  STEPS.slice(S.step+1, S.step+4).forEach(st=>[...(st.blocks||[]).filter(b=>/^photo/.test(b.k)).map(b=>b.f), ...(st.photos||[])].forEach(k=>{ const p = PHOTOS[k]; if(p && !p.got){ p.got = new Image(); p.got.src = p.src; } }));
+}
+/* No scrolling for the last bit (user, 28 Dec 2026). A step that is a little too high for the screen gets a little less air, and then its photo gives up the rest.
+   A step that is really longer than the screen stays as it is, and scrolls. */
+const FIT = 200;
+function fitStep(node){
+  if(!node || !node.isConnected) return;
+  const st = STEPS[+node.dataset.i], open = st && st.type==="quiz" && !quizDone(st, S.qa[+node.dataset.i]) && !noteShut(st, +node.dataset.i);   /* an open question has no Continua button yet */
+  const room = innerHeight - $("#top").offsetHeight - (open ? 12 : 100), over = ()=>Math.ceil(node.offsetHeight - room);
+  if(over() <= 0 || over() > FIT) return;
+  node.classList.add("snug");
+  let o = over(); if(o <= 0) return;
+  const im = [...node.querySelectorAll(".photo img")].sort((a,b)=>b.offsetHeight-a.offsetHeight)[0], h = im ? im.offsetHeight : 0;
+  if(im && h - o >= Math.max(130, h*.6)){ im.style.height = h - o + "px"; im.style.objectFit = "cover"; im.style.objectPosition = im.style.objectPosition || "50% 35%"; return; }   /* a little above the middle: that is where faces are */
+  const ft = node.querySelectorAll(".foto"), fh1 = ft.length ? ft[0].offsetHeight - Math.ceil(o/ft.length) : 0;
+  if(fh1 >= 96){ node.style.setProperty("--foto", fh1 + "px"); return; }
+  if(ft.length && ft[0].offsetHeight - fo >= 84){ ft.forEach(m=>{ m.style.height = m.offsetHeight - fo + "px"; m.style.aspectRatio = "auto"; }); return; }
+  /* a photo with dots is not cropped (the dots would move): it becomes a little smaller as a whole, and so does a drawing */
+  const sp = node.querySelector(".spots"), H = sp ? sp.offsetHeight : 0;
+  if(sp && H - o >= H*.78){ sp.style.width = Math.floor((H - o)/H*sp.offsetWidth) + "px"; sp.style.marginLeft = sp.style.marginRight = "auto"; return; }
+  const fg = node.querySelector(".fig svg"), fh = fg ? fg.getBoundingClientRect().height : 0;
+  if(fg && fh - o >= fh*.82){ fg.style.height = fh - o + "px"; return; }
+  if(o > 24) node.classList.remove("snug");
 }
 /* where a new step lands (user, 25 Dec 2026): a short step sits at the bottom of the screen, just above the button,
    with the text before it still visible, so the buttons you press are near your thumb. A tall step starts at the top. */
 function placeStep(node){
-  const topH = $("#top").offsetHeight, r = node.getBoundingClientRect();
+  const topH = $("#top").offsetHeight, top = node.offsetTop + node.offsetParent.getBoundingClientRect().top + scrollY;   /* not its rect: a new step is still sliding up, that would be 24 px too low */
   const ctaH = cta && !cta.classList.contains("hidden") && cta.offsetHeight ? cta.offsetHeight : 96;
-  const atTop = r.top + scrollY - topH - 4;
-  const atBottom = r.bottom + scrollY - (innerHeight - ctaH);
+  const atTop = top - topH - 4;
+  const atBottom = top + node.offsetHeight - (innerHeight - ctaH);
   const y = Math.max(scrollY, Math.min(atTop, atBottom));
   scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
@@ -1372,7 +1414,7 @@ function wire(root){
   });
   root.querySelectorAll(".dotbtn").forEach(d=>d.onclick=e=>{
     e.stopPropagation();
-    const box = d.closest(".spots"), i = d.dataset.s, sp = SPOTS[+i];
+    const box = d.closest(".spotin"), i = d.dataset.s, sp = SPOTS[+i];
     say(sp.it);
     if(box.querySelector(`.spotlabel[data-s="${i}"]`)){ SFX.tap(); return; }
     d.classList.add("seen");

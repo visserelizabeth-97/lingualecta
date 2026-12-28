@@ -35,7 +35,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- feed ---------- */
 .feed{padding:0 0 55vh}
 .feed.finished{padding-bottom:40px}
+.cta,.endmark{overflow-anchor:none}   /* a new step comes in above these: the browser must not follow them down */
 .step{padding:8px 22px 8px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+/* a step that is a little too high for the screen: less air, the same letters (fitStep in ll-lesson.js) */
+.snug{padding-top:2px;padding-bottom:0}.snug .label{margin-top:10px}.snug h2{margin-bottom:8px}.snug .pagebar{margin-bottom:8px}.snug .para{margin-bottom:8px}.snug .p{line-height:1.5}
+.snug .photo,.snug .fig,.snug .spots{margin-top:4px;margin-bottom:10px}.snug figcaption,.snug .cap{padding-top:6px;padding-bottom:7px}.snug .choices{gap:8px}.snug .qtitle{margin-top:10px;margin-bottom:6px}.snug .note{margin-top:4px;margin-bottom:10px;padding-top:14px;padding-bottom:12px}.snug .qcard{margin-top:8px;padding:12px 14px}.snug .foxrow{margin:4px 0 8px}.snug .oline{min-height:52px}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:28px 0 6px}
 h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:4px 0 14px;letter-spacing:-.01em}
@@ -95,7 +99,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .photo.bare img{object-fit:cover}
 /* photo with pulsing dots */
 .spots{position:relative;margin:10px -6px 6px;border-radius:20px;overflow:hidden;background:#222}
-.spots img{display:block;width:100%;height:auto}
+.spots img{display:block;width:100%;height:auto}.spotin{position:relative}
 .dotbtn{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
 .dotbtn::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.45);transition:transform .2s,background .2s,width .2s,height .2s}
 .dotbtn::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff;animation:ring 2.4s ease-out infinite;animation-delay:var(--d,0s)}
@@ -392,7 +396,7 @@ button.prize{cursor:pointer}
 }
 /* I · Quale foto? */
 .fotos{display:grid;gap:12px;margin:14px 0 6px}
-.foto{position:relative;display:block;width:100%;height:150px;padding:0;border:3px solid transparent;border-radius:20px;overflow:hidden;background:#ddd;transition:opacity .2s,border-color .2s,transform .15s}
+.foto{position:relative;display:block;width:100%;height:var(--foto,150px);padding:0;border:3px solid transparent;border-radius:20px;overflow:hidden;background:#ddd;transition:opacity .2s,border-color .2s,transform .15s}
 .foto:active{transform:scale(.98)}
 .foto img{display:block;width:100%;height:100%;object-fit:cover}
 .foto.right{border-color:#2f6b3f}
@@ -560,7 +564,7 @@ button.prize{cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   .abrow{animation:none}
 }
-.hero.photo{background:var(--night1)}
+.hero.photo{background:var(--night1);margin-left:0;margin-right:0;border:0;border-radius:0}
 .hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.25) 0%,rgba(20,12,6,0) 30%,rgba(20,12,6,.35) 58%,rgba(20,12,6,.88) 100%)}
 .hero.photo .himg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;animation:kenburns 18s ease-out both}
 /* steam rises from the cover of a food course: .hero .steam{display:block} in its course.css */

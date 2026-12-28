@@ -456,9 +456,12 @@ class Lesson extends Phone {
   tale(s) { this.hold = true; this.r.addEventListener("pointerdown", () => { this.hold = false; }, { once: true });
     this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
-  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
+  /* a little too high for the screen? Then the photo gives up exactly that much, so nobody has to scroll for the last bit. What is really longer still scrolls */
+  fit() { const c = this.card, d = c && $(".tl1 .lph div", c); if (!d) return; const now = d.offsetHeight, goal = this.ph && this.ph.d === d ? this.ph.h : now, over = Math.ceil(c.offsetHeight - now + goal - (this.talk.clientHeight - this.head));
+    if (over > 0 && goal - over >= 84) { this.ph = { d, h: goal - over }; d.style.height = goal - over + "px"; } }
+  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { this.fit(); const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
   /* the button takes room at the bottom: keep the last line in sight */
-  btn(...a) { const b = super.btn(...a); this.down(); return b; }
+  btn(...a) { const b = super.btn(...a); this.hold = false; this.down(); return b; }
   async loop() {
     const t = this.t, L = this.sc.steps;
     try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) this.tale(s); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
