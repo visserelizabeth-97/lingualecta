@@ -108,6 +108,8 @@
 
 .gr-big{background:linear-gradient(110deg,#2f6aa8,#4f8fd0)!important;box-shadow:0 10px 22px rgba(47,106,168,.25)!important}
 .gr-big .lpr-play{color:#2f6aa8}
+.ph-big{background:linear-gradient(110deg,#2f7a4a,#4f9f6b)!important;box-shadow:0 10px 22px rgba(47,122,74,.25)!important}
+.ph-big .lpr-play{color:#2f7a4a}
 .gr-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t r" "b b";gap:8px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid #efe6d6;padding:12px 2px;cursor:pointer;font:inherit;color:inherit}
 .gr-row .gr-t{grid-area:t;display:flex;flex-direction:column;gap:2px;min-width:0}.gr-row .gr-t b{font-weight:650;font-size:16px}.gr-row .gr-t span{font-size:14px;font-weight:600;color:#2f6aa8}
 .gr-row>.lw-ok,.gr-row>.lw-gn,.gr-row>.gr-new,.gr-row>.gr-soon{grid-area:r}
@@ -128,13 +130,13 @@
 .ph-sit{grid-template-areas:"t n" "e e" "b b";row-gap:4px}
 .ph-sit .lw-gt .lw-ok{width:18px;height:18px}
 .ph-sen{grid-area:e;font-size:13.5px;color:var(--muted,#6d6154);margin-bottom:4px}
-.ph-next{font-size:11.5px;font-weight:700;color:#c4561f;background:#fdeee0;border-radius:999px;padding:2px 8px}
+.ph-next{font-size:11.5px;font-weight:700;color:#2f7a4a;background:#e7f4ea;border-radius:999px;padding:2px 8px}
 .lw-bar.ph i{background:#2f7a4a}
 .ph .ph-row{display:flex;align-items:center;gap:8px;padding:12px 2px;border-top:1px solid #efe6d6}
 .ph .ph-row .ph-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ph .ph-row .lw-ok{width:20px;height:20px;flex:none}
 .ph-sh{display:flex;flex-direction:column;gap:2px;padding-right:40px;margin-bottom:12px}.ph-sh h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.ph-sh span{color:var(--muted,#6d6154);font-size:14.5px}
-.ph-go{margin:0 0 6px}
+.ph-go{margin:0 0 6px;background:#2f7a4a!important;border-color:#2f7a4a!important}
 .ph-play{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;margin-bottom:8px;background:#2f7a4a;color:#fff;font:inherit;cursor:pointer}
 .ph-play-fox{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
 .ph-play-t{flex:1;display:flex;flex-direction:column;gap:1px}.ph-play-t b{font-size:16.5px}.ph-play-t span{font-size:13px;opacity:.9}
