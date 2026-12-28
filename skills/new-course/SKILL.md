@@ -68,6 +68,11 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 - Look at every photo before you use it. Is it really the thing, is the subject visible on a phone, is it sharp?
 - **Covers are the most important photos.** Every lesson has its own: a beautiful, colourful photo of one clear thing you want to eat, touch or visit (a pizza, tomatoes on the plant, a fire in an oven). No old prints, portraits, diagrams, split pictures or heads that are cut off: those go inside the lesson. Commons marks its best ones as "Quality image" and "Featured picture": search there first.
 - **Every photo is sharp.** A cover fills the screen: an upright cut-out of about 1300 × 1800 px, saved as `images/cover-<course>-<lesson>.jpg` (at least 1400 px high). A photo in a lesson: 1200–1600 px wide, never under 900. Take the large original, never enlarge a small one. `check.py` warns about small photos. Original too small: choose another photo.
+- **Not every story card needs a photo; be choosy.** A card with only a title and text gets one when at least one of these is true, and a really good photo exists:
+  - the text is about one concrete thing you want to see (cocoa beans, a red Vespa, a street in Naples);
+  - two photos make a nice pair (then and now, whole and inside, the thing and its place);
+  - there are few pictures around it: the cards before and after it have none either.
+  - No photo: for ideas, opinions and numbers; for short closing cards that lead to the next lesson; next to a card that already has a strong picture; when the photo would only be "okay"; when it gives away the answer to a question that follows. As a guide: 1 or 2 extra photos per lesson, never one on every card.
 - Ask before downloading: name, source and size, as one list for the whole course.
 - Cut and scale with `tools/photo.swift` (the first lines say how), save as `images/<short-name>.jpg`, plus a smaller AVIF copy. The sandbox cannot make that one: give the user one command for all new photos, `bash tools/photos.sh images/a.jpg images/b.jpg`. The page then uses the `.avif`, and old phones get the `.jpg` by themselves. Until then, or where the script says so, use the `.jpg`.
 - `alt` says what is on the photo. `credit`, `license`, `url` always filled in.
