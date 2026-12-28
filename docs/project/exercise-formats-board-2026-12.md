@@ -38,6 +38,14 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
 - Always: Indovina il numero, Fai una stima, Chi è più grande?, Scopri la foto. Other formats only when the answer comes later (`guess:true`).
 - Chosen over a version where the fox asks "Secondo te?" in a dashed card.
 
+## Interactive cards (28 Dec 2026)
+- **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
+  - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
+  - No text that explains a button ("Tocca «Avanti»", "Tap the map"). Not on the card, not in the story.
+  - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
+  - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
+  - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
+
 ## Look (matches the repo's clean type)
 - Inter only, no Fraunces. Titles are 700 weight with -0.02em letter-spacing. English lines are not italic.
 - Repo colours: paper #f7f2e8, card #fffcf6, ink #1f1a15, muted #7a6d60, line #e2d7c4.

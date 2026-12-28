@@ -47,5 +47,5 @@ A course can also add things of its own, before `startCourse()`:
 
 - a story piece: `BLOCKS.map = b => mapFig();`
 - a question format: `XQ.name = { done, html }`
-- a card that moves on with the bottom button: `STEPPERS.name = { n, get, set, label }`
+- an interactive card, worked by the green button at the bottom of the page: `STEPPERS.name = { n, get, set, label }`, with `ixHead` and `ixText` for its title and text. It stands alone in its story step
 - its own version of a function in `ll-lesson.js`: define one with the same name (the ice-age course does this with `heroHTML`)

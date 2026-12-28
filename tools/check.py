@@ -50,6 +50,16 @@ def syntax():
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True)
     for l in (p.stdout + p.stderr).strip().splitlines(): err('code', l)
 
+def cards(c, d):
+    """an interactive card stands alone, and no text explains the buttons"""
+    for i, l in d['lessons'].items():
+        for s in l['steps']:
+            b = s.get('blocks') or []
+            f = [x.get('f') for x in b if x['k'] == 'fig' and x.get('f') in d['cards']]
+            if f and [x for x in b if x['k'] not in ('label', 'h', 'fig')]: err(f'{c}/{i}', f'text next to the interactive card {f[0]}: put it in a story step after the card')
+            for x in b:
+                if re.search(r'\b(tocca|clicca|premi|trascina|scorri) (?!a |ai |al |alla )', x.get('it') or '', re.I): err(f'{c}/{i}', f"a text explains a button: «{x['it']}»")
+
 def told(c, d):
     """a "Take a guess" question whose number is already in the story before it"""
     def lines(o):
@@ -156,7 +166,7 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); told(c, d)
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); told(c, d); cards(c, d)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values())))
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:

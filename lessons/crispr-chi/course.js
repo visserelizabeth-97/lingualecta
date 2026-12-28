@@ -158,7 +158,9 @@ zanzare: {
       good:"Giusto! È falso.", bad:"No, è falso!", fact:"Restano chiuse nelle gabbie del laboratorio. E in Italia queste zanzare africane non possono vivere.", factEn:"They stay shut in the lab's cages. And these African mosquitoes can't survive in Italy." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una regola rotta" },
-      { k:"fig", f:"driveIx" },
+      { k:"fig", f:"driveIx" }
+    ] },
+    { type:"story", cta:"Continua", blocks:[
       { k:"p", it:"Di solito un genitore passa un gene solo alla metà dei figli.", en:"Usually a parent passes a gene on to only half of its young." },
       { k:"p", it:"Ma gli scienziati costruiscono un «gene drive»: un gene che si copia da solo. Così passa a quasi tutti i figli!", en:"But scientists build a 'gene drive': a gene that copies itself. That way it passes to almost all the young!" }
     ]},
@@ -398,6 +400,7 @@ decide: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "ricevono":"(they) receive", "generazione":"generation", "spande":"si spande = spreads", "diminuiscono":"(they) decline, become fewer", "pochissime":"very few",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
   "hanno":"they have (quanti anni hanno? = how old are they?)", "città":"city, town", "napoli":"Naples", "verdi":"green", "ad":"to (before a vowel)", "ora":"now",
@@ -498,21 +501,19 @@ function gdScene(g, pg){ pg = pg===undefined ? g : pg;
 }
 function gdHTML(){
   const g = GD.g;
-  return `<div class="ix" id="ixgd"><div class="ixhead"><span class="ixk">Esplora · generazioni</span><b>Un gene che si copia da solo</b><span class="ixc">gen. ${g+1}/6</span></div>
+  return `<div class="ix" id="ixgd">${ixHead("Esplora · generazioni", "Un gene che si copia da solo", `gen. ${g+1}/6`)}
   <svg viewBox="0 0 400 160" class="ixsvg" id="gdsvg" role="img" aria-label="Due gruppi di zanzare: a sinistra il gene rosso resta raro, a destra si spande a tutte e poi le zanzare diminuiscono.">${gdScene(g)}</svg>
-  <div class="ixinfo ixin"><div><b data-say="${GDTXT[g][0]}">${GDTXT[g][0]}</b><i>${GDTXT[g][1]}</i></div></div>
-  <p class="ixhint">Tocca «Prossima generazione» qui sotto.</p></div>`;
+  ${ixText(...GDTXT[g])}</div>`;
 }
 window.gdGo = function(d){
   const pg = GD.g; GD.g = Math.max(0, Math.min(5, GD.g + d)); const el = document.getElementById("ixgd"); if(!el) return;
   try{ if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); }catch(e){}
   el.querySelector("#gdsvg").innerHTML = gdScene(GD.g, d===0 ? GD.g : pg); el.querySelector(".ixc").textContent = `gen. ${GD.g+1}/6`;
-  const info = el.querySelector(".ixinfo"); info.innerHTML = `<div><b data-say="${GDTXT[GD.g][0]}">${GDTXT[GD.g][0]}</b><i>${GDTXT[GD.g][1]}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin");
-  const h = el.querySelector(".ixhint"); if(h) h.textContent = GD.g<5 ? "Tocca «Prossima generazione» qui sotto." : "Fatto! Ora puoi continuare.";
+  el.querySelector(".ixinfo").outerHTML = ixText(...GDTXT[GD.g]);
   try{ say(GDTXT[GD.g][0]); }catch(e){}
 };
 /* the big bottom button moves this card on, step by step */
-STEPPERS.driveIx = { n:()=>6, get:()=>GD.g, label:"Prossima generazione", set:k=>gdGo(k - GD.g) };
+STEPPERS.driveIx = { n:()=>6, get:()=>GD.g, label:"Next generation", back:"‹", set:k=>gdGo(k - GD.g) };
 
 /* ============================================================
    DRAWINGS

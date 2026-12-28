@@ -320,7 +320,9 @@ vesuvio: {
       ok:1, fact:"La nuvola! Sale nel cielo per più di trenta chilometri: molto più in alto degli aerei.", factEn:"The cloud! It rises more than thirty kilometres into the sky: far higher than planes fly." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Cenere e pietre" },
-      { k:"fig", f:"eruzione" },
+      { k:"fig", f:"eruzione" }
+    ] },
+    { type:"story", cta:"Continua", blocks:[
       { k:"p", it:"Per ore cadono cenere e piccole pietre. I tetti crollano. Molte persone scappano.", en:"For hours ash and small stones fall. Roofs collapse. Many people run away." },
       { k:"p", it:"La mattina dopo arriva una nuvola di gas caldissimo. Pompei sparisce sotto metri di cenere.", en:"The next morning a cloud of scorching gas arrives. Pompeii disappears under metres of ash." }
     ]},
@@ -476,6 +478,7 @@ scavi: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "altissima":"very tall, very high", "scuro":"dark", "peso":"weight", "cadere":"to fall", "scende":"comes down",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
   "hanno":"they have (quanti anni hanno? = how old are they?)", "città":"city, town", "napoli":"Naples", "verdi":"green", "ad":"to (before a vowel)", "ora":"now",
@@ -625,26 +628,19 @@ function eruScene(h){
 }
 function eruHTML(){
   const [_, it, en] = eruTxt(ERU.h);
-  return `<div class="ix" id="ixeru"><div class="ixhead"><span class="ixk">Esplora · ora per ora</span><b>Il giorno del Vesuvio</b></div>
+  return `<div class="ix" id="ixeru">${ixHead("Esplora · ora per ora", "Il giorno del Vesuvio")}
   <svg viewBox="0 0 400 240" class="ixsvg" id="erusvg" role="img" aria-label="Il Vesuvio esplode: una nuvola sale, la cenere cade sulla città e la copre.">${eruScene(ERU.h)}</svg>
   <input type="range" class="ixrange" min="0" max="20" step="1" value="${ERU.h}" oninput="eruSet(this.value)" aria-label="Ora">
-  <div class="ixinfo ixin"><div><b data-say="${it}">${it}</b><i>${en}</i></div></div>
-  <p class="ixhint">Tocca «Avanti» qui sotto, o trascina la barra.</p></div>`;
+  ${ixText(it, en)}</div>`;
 }
 window.eruSet = function(v){
   ERU.h = +v; const el = document.getElementById("ixeru"); if(!el) return; try{ updateChrome(); }catch(e){}
   el.querySelector("#erusvg").innerHTML = eruScene(ERU.h); el.querySelector(".ixrange").value = ERU.h;
   const [_, it, en] = eruTxt(ERU.h), info = el.querySelector(".ixinfo");
-  if(info.dataset.it !== it){ info.dataset.it = it; info.innerHTML = `<div><b data-say="${it}">${it}</b><i>${en}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin"); }
-};
-window.eruPlay = function(){
-  clearInterval(ERU.t); let reduce = false; try{ reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
-  if(reduce) return eruSet(20);
-  if(ERU.h >= 20) eruSet(0);
-  ERU.t = setInterval(()=>{ if(ERU.h >= 20 || !document.getElementById("ixeru")) return clearInterval(ERU.t); eruSet(ERU.h + 1); }, 700);
+  if(info.querySelector("p").dataset.say !== it) info.outerHTML = ixText(it, en);
 };
 /* the big bottom button moves this card on, step by step */
-STEPPERS.eruzione = { n:()=>ERUTXT.length, label:"Avanti",
+STEPPERS.eruzione = { n:()=>ERUTXT.length, label:"Next", back:"‹",
   get:()=>{ let i = 0; ERUTXT.forEach((x,k)=>{ if(ERU.h >= x[0]) i = k; }); return i; },
   set:k=>eruTo(ERUTXT[k][0]) };
 /* the eruption moves hour by hour to the next stage */

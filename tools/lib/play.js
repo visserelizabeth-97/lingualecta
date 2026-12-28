@@ -33,12 +33,13 @@ if(A[5]==="course"){try{course()}catch(e){OUT.push("  !! "+e)}__advance(500);sna
 else{
  var guardN=0;while(guardN++<70){var st0=S.step,n=6+rnd(5);for(var i=0;i<n;i++)if(!act())break;
   if(guardN===3){["enTop","rdGo","rdPause","rdPause","rdStop"].forEach(id=>{var b=document.getElementById(id);if(b){__fire(b,"click");__advance(300);snap("top "+id)}})}
-  for(var i=0;i<40&&typeof quizDone==="function"&&STEPS[S.step]&&STEPS[S.step].type==="quiz"&&!quizDone(STEPS[S.step],S.qa[S.step]);i++)if(!act())break;
+  for(var i=0;i<40&&typeof quizDone==="function"&&STEPS[S.step]&&STEPS[S.step].type==="quiz"&&!quizDone(STEPS[S.step],S.qa[S.step]);i++){var gg=document.getElementById("go");if(goVisible()&&rnd(3)===0){__fire(gg,"click");__advance(1500);snap("go in question")}else if(!act())break}
   var pb=document.getElementById("prBox");if(pb&&!pb.hidden){for(var i=0;i<60&&!pb.hidden;i++)act();if(!pb.hidden){prClose();__advance(100);snap("prClose")}}
   document.querySelectorAll(".sheet-back").forEach(x=>{__fire(x,"click")});__fire(document,"keydown",{key:"Escape"});
   if(S.step>=STEPS.length-1)break;
   var g=document.getElementById("go");if(g&&!g.disabled){__fire(g,"click");__advance(1500);snap("go")}
-  if(S.step===st0){g=document.getElementById("go");for(var i=0;i<8&&S.step===st0;i++){if(g){__fire(g,"click");__advance(900);snap("go+")}}}
+  if(S.step===st0){g=document.getElementById("go");for(var i=0;i<24&&S.step===st0;i++){if(g&&goVisible()){__fire(g,"click");__advance(900);snap("go+")}else act()}}
+  if(S.step===st0&&typeof BP!=="undefined"){BP.got=[];BP.checked=false;for(var c0 of BP.strand)bpTap(PAIR[c0]);next();__advance(900);snap("ladder")}
   if(S.step===st0){try{S.qa[S.step]=S.qa[S.step]==null?0:S.qa[S.step];next()}catch(e){OUT.push("  !! next "+e)}__advance(900);snap("forced")}
   if(S.step===st0){OUT.push("  STUCK "+st0);S.step=st0+1;try{renderStep(S.step)}catch(e){OUT.push("  !! "+e)}__advance(500);snap("jump")}
  }

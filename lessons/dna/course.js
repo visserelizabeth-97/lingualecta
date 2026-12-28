@@ -523,17 +523,15 @@ const PHOTOS = {
 const BASEC = { A:"#3f9a5a", T:"#d9534f", C:"#3f7fbf", G:"#e0a03a" };
 const PAIR = { A:"T", T:"A", C:"G", G:"C" };
 /* ---------- the zoom journey (kept from the old CRISPR episode, rebuilt for the lesson page) ---------- */
-ZOOM = [
-  { label:"il corpo", labelEn:"the body", art:"body", it:"Il tuo corpo è fatto di pezzi piccolissimi: le cellule. Sono migliaia di miliardi!", en:"Your body is made of tiny pieces called cells. There are thousands of billions of them." },
-  { label:"la cellula", labelEn:"the cell", art:"cell", it:"Una cellula è troppo piccola: non la vedi a occhio nudo.", en:"One cell is too small: you can't see it with the naked eye." },
-  { label:"il nucleo", labelEn:"the nucleus", art:"nucleus", it:"Al centro della cellula c'è una piccola stanza: il nucleo. È la sala di controllo della cellula.", en:"In the middle of the cell there's a small room, the nucleus. It's the cell's control room." },
-  { label:"i cromosomi", labelEn:"the chromosomes", art:"chromosome", it:"Nel nucleo ci sono 46 piccoli pacchetti: i cromosomi. Ognuno è un lungo filo di DNA, arrotolato stretto come un gomitolo di lana.", en:"Inside the nucleus there are 46 small packets, the chromosomes. Each one is a long thread of DNA, wound up tightly, like a ball of wool." },
-  { label:"il DNA", labelEn:"DNA", art:"helix", it:"Da vicino, il filo sembra una scala attorcigliata.", en:"Up close, the thread looks like a twisted ladder." },
-  { label:"le lettere", labelEn:"the letters", art:"letters", it:"E su ogni gradino ci sono delle lettere.", en:"And on each rung there are letters." }
+const ZOOM = [
+  { label:"il corpo", art:"body", it:"Il tuo corpo è fatto di pezzi piccolissimi: le cellule. Sono migliaia di miliardi!", en:"Your body is made of tiny pieces called cells. There are thousands of billions of them." },
+  { label:"la cellula", art:"cell", it:"Una cellula è troppo piccola: non la vedi a occhio nudo.", en:"One cell is too small: you can't see it with the naked eye." },
+  { label:"il nucleo", art:"nucleus", it:"Al centro della cellula c'è una piccola stanza: il nucleo. È la sala di controllo della cellula.", en:"In the middle of the cell there's a small room, the nucleus. It's the cell's control room." },
+  { label:"i cromosomi", art:"chromosome", it:"Nel nucleo ci sono 46 piccoli pacchetti: i cromosomi. Ognuno è un lungo filo di DNA, arrotolato stretto come un gomitolo di lana.", en:"Inside the nucleus there are 46 small packets, the chromosomes. Each one is a long thread of DNA, wound up tightly, like a ball of wool." },
+  { label:"il DNA", art:"helix", it:"Da vicino, il filo sembra una scala attorcigliata.", en:"Up close, the thread looks like a twisted ladder." },
+  { label:"le lettere", art:"letters", it:"E su ogni gradino ci sono delle lettere.", en:"And on each rung there are letters." }
 ];
-let ZSEEN = 0;
-/* the zoom card's own step: Continua becomes "Zoom in +" until the last level */
-function zoomHere(){ const st = STEPS[S.step]; return !!(st && st.type==="story" && st.blocks.some(b=>b.k==="fig" && b.f==="zoom")); }
+let ZI = 0;
 function zoomArt(a){
   const sv = b => `<svg viewBox="0 0 200 160" class="zart" aria-hidden="true">${b}</svg>`;
   if(a==="body") return sv(`<g fill="#5a6b7a" stroke="#5a6b7a" stroke-linecap="round"><circle cx="100" cy="24" r="15" stroke="none"/><path d="M100 50 V96" stroke-width="34"/><path d="M80 52 L66 96 M120 52 L134 96" stroke-width="11"/><path d="M91 104 L88 148 M109 104 L112 148" stroke-width="14"/></g><circle cx="110" cy="72" r="8" fill="none" stroke="#d0603a" stroke-width="3"/>`);
@@ -547,45 +545,35 @@ function zoomArt(a){
 }
 function zoomInner(){
   const z = ZOOM[ZI], n = ZOOM.length;
-  return `<div class="zhead"><div><div class="zk">Esplora · zoom</div><h2 class="zt">${words("Viaggio dentro il corpo")}</h2></div><button class="chip" onclick="zoomEn(this)" aria-pressed="false">EN</button></div>
+  return `<div class="zhead"><div><div class="zk">Esplora · zoom</div><h2 class="zt">${words("Viaggio dentro il corpo")}</h2></div><button class="chip ixen" onclick="ixEn(this)">EN</button></div>
     <div class="zpic">${zoomArt(z.art)}<span class="zsc">${ZI+1}/${n}</span></div>
     <div class="ztext" aria-live="polite">
-      <p class="zl"><b>${esc(z.label)}</b> <span>${esc(z.labelEn)}</span></p>
+      <p class="zl"><b>${words(z.label)}</b></p>
       <p class="zit" data-say="${esc(z.it)}">${words(z.it)}</p>
       <p class="en">${esc(z.en)}</p>
     </div>`;
 }
-function zoomEn(b){ const sec = b.closest("section"); const on = sec.classList.toggle("show-en"); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); try{ SFX.tap(); }catch(e){} }
-function zoomGo(k){
-  k = Math.max(0, Math.min(ZOOM.length-1, k));
-  if(k===ZI) return;
-  ZI = k; ZSEEN = Math.max(ZSEEN, k);
-  const el = document.getElementById("zoomFig"); if(!el) return;
-  const en = el.closest("section") && el.closest("section").classList.contains("show-en");
-  el.innerHTML = zoomInner();
-  try{ SFX.tap(); }catch(e){}
-  say(ZOOM[ZI].it);
-  try{ updateChrome(); }catch(e){}
-  try{ const y = el.getBoundingClientRect().top + scrollY - document.getElementById("top").offsetHeight - 8; scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }catch(e){}
-}
+/* the big bottom button zooms in, level by level */
+STEPPERS.zoom = { n:()=>ZOOM.length, get:()=>ZI, label:"Zoom in", icon:"+", back:"−",
+  set:k=>{ ZI = k; const el = document.getElementById("zoomFig"); if(el) el.innerHTML = zoomInner(); say(ZOOM[ZI].it); } };
 /* ---------- the base-pair game: fill in the other side of the ladder ---------- */
 const BP = { strand:"ATGCTA", got:[], checked:false };
 function bpInner(){
   const s = BP.strand.split(""), want = s.map(c=>PAIR[c]), at = BP.got.length, full = at===s.length, right = full && BP.got.every((c,k)=>c===want[k]);
   return `<div class="zk">Gioca con il DNA</div>
     <h2 class="zt" data-say="Completa la scala: quale lettera va dall'altra parte?">${words("Completa la scala: quale lettera va dall'altra parte?")}</h2>
-    <p class="en" style="display:block;color:var(--muted)">Complete the ladder: which letter goes on the other side? A with T, C with G.</p>
+    <p class="en">Complete the ladder: which letter goes on the other side?</p>
     <div class="bpl">${s.map((c,k)=>{ const g = BP.got[k], st = BP.checked && g ? (g===want[k]?"ok":"no") : "";
       return `<div class="bpr"><span class="bpb" style="background:${BASEC[c]}">${c}</span><span class="bpbond"></span><button class="bpb slot ${g?"":"empty"} ${k===at?"act":""} ${st}" ${g?`style="background:${BASEC[g]}"`:""} onclick="bpClear(${k})" aria-label="${g?`${k+1}: ${g}`:`${k+1}: ?`}">${g||"?"}</button></div>`; }).join("")}</div>
     <div class="bpk">${["A","T","C","G"].map(c=>`<button class="bpkey" style="background:${BASEC[c]}" onclick="bpTap('${c}')" ${full?"disabled":""}>${c}</button>`).join("")}</div>
-    ${full ? (right ? `<div class="qfb good"><b>Perfetto!</b> Un lato della scala ti dice com'è l'altro lato. <i>One side of the ladder tells you what the other side looks like.</i></div>`
-      : `<div class="qfb bad"><b>Quasi!</b> A con T, C con G. <button class="bpagain" onclick="bpReset()">Riprova</button></div>`) : ""}`;
+    ${full ? (right ? `<div class="qfb good"><b>Perfetto!</b> Un lato della scala ti dice com'è l'altro lato. <i class="en">One side of the ladder tells you what the other side looks like.</i></div>`
+      : `<div class="qfb bad"><b>Quasi!</b> A con T, C con G.</div>`) : ""}`;
 }
-function bpDraw(){ const el = document.getElementById("bpFig"); if(el) el.innerHTML = bpInner(); }
+function bpDraw(){ const el = document.getElementById("bpFig"); if(el) el.innerHTML = bpInner(); updateChrome(); }
 function bpTap(c){ if(BP.got.length>=BP.strand.length) return; BP.got.push(c); BP.checked = BP.got.length===BP.strand.length; try{ SFX.pick(); }catch(e){} if(BP.checked){ const ok = BP.got.every((x,k)=>x===PAIR[BP.strand[k]]); try{ ok ? SFX.reveal() : SFX.tap(); }catch(e){} if(ok) say("Perfetto!"); } bpDraw(); }
 function bpClear(k){ if(k>=BP.got.length) return; BP.got = BP.got.slice(0,k); BP.checked = false; bpDraw(); }
-function bpReset(){ BP.got = []; BP.checked = false; bpDraw(); }
-function zoomLabel(){ return 'Zoom in <span aria-hidden="true">+</span>'; }
+/* no button until the ladder is full; then Try again, or Continua when it is right */
+STEPPERS.bp = { n:()=>2, get:()=>+(BP.checked && BP.got.every((x,k)=>x===PAIR[BP.strand[k]])), wait:()=>!BP.checked, set:()=>bpClear(BP.got.findIndex((x,k)=>x!==PAIR[BP.strand[k]])), label:"Try again", icon:"↺" };
 
 /* ============================================================
    DRAWINGS

@@ -55,7 +55,6 @@
 .ztext{min-height:118px}
 .zl{margin:12px 0 2px}
 .zl b{font-size:22px;color:var(--ink)}
-.zl span{color:var(--muted);font-size:14px;margin-left:6px}
 .zit{font-size:18px;line-height:1.5;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){
   .zpic{animation:none}
@@ -72,10 +71,8 @@
 .bpk{display:flex;justify-content:center;gap:10px;margin-bottom:6px}
 .bpkey{width:54px;height:54px;border-radius:14px;border:0;color:#fff;font:800 22px var(--sans,system-ui);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .bpkey:disabled{opacity:.4}
-.bpagain{margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 12px;font-size:14px;cursor:pointer}
 .zoomfig .qfb i{display:block;font-size:14px;color:var(--muted)}
 .zhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.zhead .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tocca.big{text-align:center;font-size:34px;letter-spacing:.06em}
 .tocca.big .tw{min-width:58px;padding:4px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:800}
 .chead,.course .chead{background:radial-gradient(120% 90% at 50% 0%,#2f8f6a,#0f3d33)}

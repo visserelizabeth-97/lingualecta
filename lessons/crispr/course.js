@@ -355,7 +355,9 @@ forbici: {
     ]},
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"2012: cambiamo la guida!" },
-      { k:"fig", f:"cas9" },
+      { k:"fig", f:"cas9" }
+    ] },
+    { type:"story", cta:"Continua", blocks:[
       { k:"p", it:"Nel 2012 pubblicano una scoperta fantastica: se cambi la guida, Cas9 va dove vuoi tu!", en:"In 2012 they publish a fantastic discovery: if you change the guide, Cas9 goes wherever you want!" },
       { k:"p", it:"Non solo nel DNA dei virus: in qualsiasi DNA. Nelle piante, negli animali, nelle persone.", en:"Not only in viruses' DNA: in any DNA. In plants, in animals, in people." }
     ]},
@@ -682,6 +684,7 @@ piatto: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "scorre":"slides, runs", "uguali":"the same", "punto":"point, spot",
   "utile":"useful", "notizia":"news (una buona notizia = good news)",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
@@ -792,22 +795,20 @@ function c9Scene(s, prevS){
 }
 function c9HTML(){
   const s = C9.s;
-  return `<div class="ix" id="ixc9"><div class="ixhead"><span class="ixk">Esplora · passo dopo passo</span><b>Le forbici con il GPS</b><span class="ixc">${s+1}/4</span></div>
+  return `<div class="ix" id="ixc9">${ixHead("Esplora · passo dopo passo", "Le forbici con il GPS", `${s+1}/4`)}
   <svg viewBox="0 0 400 200" class="ixsvg" id="c9svg" role="img" aria-label="Cas9 con la sua guida scorre lungo il DNA, trova le stesse lettere e taglia.">${c9Scene(s)}</svg>
-  <div class="ixinfo ixin"><div><b data-say="${C9TXT[s][0]}">${C9TXT[s][0]}</b><i>${C9TXT[s][1]}</i></div></div>
-  <p class="ixhint">Tocca «Avanti» qui sotto.</p></div>`;
+  ${ixText(...C9TXT[s])}</div>`;
 }
 window.c9Go = function(d){
   const prevS = C9.s; C9.s = Math.max(0, Math.min(3, C9.s + d)); const el = document.getElementById("ixc9"); if(!el) return;
   try{ if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); }catch(e){}
   el.querySelector("#c9svg").innerHTML = c9Scene(C9.s, prevS);
   el.querySelector(".ixc").textContent = (C9.s+1)+"/4";
-  const info = el.querySelector(".ixinfo"); info.innerHTML = `<div><b data-say="${C9TXT[C9.s][0]}">${C9TXT[C9.s][0]}</b><i>${C9TXT[C9.s][1]}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin");
-  const h = el.querySelector(".ixhint"); if(h) h.textContent = C9.s<3 ? "Tocca «Avanti» qui sotto." : "Fatto! Ora puoi continuare.";
+  el.querySelector(".ixinfo").outerHTML = ixText(...C9TXT[C9.s]);
   try{ say(C9TXT[C9.s][0]); }catch(e){}
 };
 /* the big bottom button moves this card on, step by step */
-STEPPERS.cas9 = { n:()=>4, get:()=>C9.s, label:"Avanti", set:k=>c9Go(k - C9.s) };
+STEPPERS.cas9 = { n:()=>4, get:()=>C9.s, label:"Next", back:"‹", set:k=>c9Go(k - C9.s) };
 
 /* ============================================================
    DRAWINGS

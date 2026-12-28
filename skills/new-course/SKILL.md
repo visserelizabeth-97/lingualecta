@@ -52,6 +52,12 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
   - The lesson answers it. It does not give away the answer to a question in the lesson, and it promises nothing the lesson doesn't tell.
 - Every Italian title can be tapped word by word, like the text. So every word in a title needs a meaning in `GLOSS`, and every verb its English in `VERB_EN` (`ll-words.js`). `check.py` finds the missing ones.
 - First card: `label` with place and time, a drawing or photo, 2 sentences.
+- **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
+  - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
+  - No text that explains a button ("Tocca «Avanti»", "Tap the map"). Not on the card, not in the story.
+  - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
+  - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
+  - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
 - Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.
 - One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
 - `PRACTICE` per lesson: 6–8 `words`, 2 `sents`, 2 `order` (with a wrong `trap` word), 2 `gram`.
