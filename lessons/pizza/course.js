@@ -543,7 +543,7 @@ const PRACTICE = {"portafoglio": {"words": [["la pizza", "pizza"], ["il venditor
 const RECS = [
   { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" },
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
-  { href:"../../?go=courses/pompei", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" }
+  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" }
 ];
 
 /* ============================================================

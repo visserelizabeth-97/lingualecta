@@ -603,7 +603,7 @@ const PRACTICE = {"marcopolo": {"words": [["la pasta", "pasta"], ["il viaggio", 
 /* what to read next, once the course is finished */
 const RECS = [
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
-  { href:"../../?go=courses/pompei", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" },
+  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" },
   { href:"../../?go=courses/roma-antica", it:"Roma antica", en:"Ancient Rome", img:"../../images/b8bd7f6a3b99.avif" }
 ];
 
