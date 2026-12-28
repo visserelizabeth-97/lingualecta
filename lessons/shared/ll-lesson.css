@@ -291,8 +291,10 @@ button.prize{cursor:pointer}
 .pagebar .chip.icon{padding:7px 10px}
 
 /* Grammar Spotlight: clean type like the app (Inter), soft card in the lesson's colours */
-.note{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;margin:14px 0 18px;box-shadow:0 6px 22px rgba(60,40,20,.06)}
-.note .nt{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#fbeee6;border-radius:99px;padding:4px 11px 4px 8px;margin-bottom:12px}
+/* the Grammar Spotlight is always blue, in the lessons and in the app (.gs-card): never another colour */
+.note,.gm{--accent:#2f6aa8;--line:#d7e4f3}
+.note{--paper:#fff;background:#eef4fb;border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;margin:14px 0 18px;box-shadow:0 6px 22px rgba(47,106,168,.08)}
+.note .nt{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#fff;border-radius:99px;padding:4px 11px 4px 8px;margin-bottom:12px}
 .note .nt svg{width:14px;height:14px}
 .note h3{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px}
 .note .rule{font-size:17px;line-height:1.5;margin:0}
@@ -630,11 +632,11 @@ body.prop{overflow:hidden}
 /* Grammar Spotlight: English rule + More pop-up (24 Dec 2026) */
 .note .rule b.hlw{font-weight:700;color:var(--accent)}
 .note .ntools{align-items:center}
-.note .nmore{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:#fbeee6;color:var(--accent);border-radius:99px;padding:7px 13px;font:600 14px var(--sans);cursor:pointer}
+.note .nmore{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:#fff;color:var(--accent);border-radius:99px;padding:7px 13px;font:600 14px var(--sans);cursor:pointer}
 .note .nmore svg{width:15px;height:15px}
 .gm h3{font-family:var(--sans);font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:6px 0 8px}
 .gmtop{display:flex;align-items:center;justify-content:space-between}
-.gmpill{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#fbeee6;border-radius:99px;padding:4px 11px}
+.gmpill{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#eef4fb;border-radius:99px;padding:4px 11px}
 .gmx{border:0;background:#f1ebe2;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
 .gmrule{font-size:17px;line-height:1.45;margin:0 0 10px;font-weight:600}
 .gmrule b.hlw,.gme b.hlw{color:var(--accent)}
@@ -643,7 +645,7 @@ body.prop{overflow:hidden}
 .gmpts li{margin:6px 0}
 b.gmit{font-weight:700;color:var(--accent)}
 .gmtbl{overflow-x:auto;margin:4px 0 14px}
-.gmtbl table{border-collapse:collapse;width:100%;font-size:15px;background:#faf6f0;border-radius:14px;overflow:hidden}
+.gmtbl table{border-collapse:collapse;width:100%;font-size:15px;background:#eef4fb;border-radius:14px;overflow:hidden}
 .gmtbl th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;padding:9px 12px 4px}
 .gmtbl td{padding:7px 12px;border-top:1px solid var(--line)}
 .gmtbl td.who{color:var(--muted)}
@@ -655,7 +657,7 @@ b.gmit{font-weight:700;color:var(--accent)}
 .gmes{grid-row:1 / 3;grid-column:2;align-self:center;color:var(--muted)}
 .gmes svg{width:18px;height:18px}
 .gme.speaking{border-color:var(--accent)}
-.gmtip{display:flex;gap:10px;margin:14px 0 0;background:#fbeee6;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.45}
+.gmtip{display:flex;gap:10px;margin:14px 0 0;background:#eef4fb;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.45}
 .gmtip>b{color:var(--accent);flex:none}
 /* top-bar read aloud + EN (26 Dec 2026) */
 .pagebar{display:none!important}
