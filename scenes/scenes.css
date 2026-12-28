@@ -244,8 +244,6 @@ img,svg{display:block;max-width:100%}
 .mini .lineb{min-height:104px;align-content:flex-start;align-items:flex-start}
 .card2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-size:16px;font-weight:500}
 .card2 small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:3px}
-.rep{transition:opacity .5s,filter .5s}
-.rep.gone{filter:blur(9px);opacity:.45;user-select:none}
 .tks{list-style:none;padding:0;display:grid;gap:7px}
 .tks li{padding-left:34px;position:relative;font-size:16px;font-weight:500;min-height:26px}
 .tks li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:13px;display:grid;place-items:center}

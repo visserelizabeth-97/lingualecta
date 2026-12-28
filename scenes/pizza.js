@@ -70,7 +70,7 @@ SCENES["pizza/portafoglio"] = { at: "street", steps: [
     { it: "Una pizza a portafoglio, per favore.", en: "A folded pizza, please.", re: "Subito! È caldissima.", reEn: "Right away! It's very hot." },
     { it: "Sono un portafoglio.", en: "I am a wallet.", no: 1, re: "Un portafoglio? Piacere! Io sono un venditore.", reEn: "A wallet? Nice to meet you! I'm a seller." },
     { it: "Un coltello, per favore.", en: "A knife, please.", no: 1, re: "Il coltello è mio! Vuoi una pizza?", reEn: "The knife is mine! Would you like a pizza?" }], "Order a folded pizza."),
-  F.repeat("Il venditore piega la pizza.", "The seller folds the pizza.", "giulia"),
+  F.order("Il venditore piega la pizza.", "The seller folds the pizza.", ["mangia", "coltello", "strada"]),
   F.gram("g41.1"),
   F.gap("Paga tu! Io non ho il", "portafoglio", ".", "You pay! I don't have a wallet.", { who: "volpe" })
 ], end: { t: "You paid. The fox forgot the wallet.", p: ["Una pizza a portafoglio, per favore."] } };
@@ -80,7 +80,7 @@ SCENES["pizza/pomodoro"] = { at: "market", steps: [
   F.match([["il pomodoro", "the tomato"], ["la pianta", "the plant"], ["la salsa", "the sauce"], ["la patata", "the potato"]]),
   F.list("nonna", "Ciao tesoro! Per la salsa mi servono sei pomodori e una pianta di basilico. L'olio c'è già!", "Hello darling! For the sauce I need six tomatoes and a basil plant. We already have oil!", "What does your grandmother need?",
     [["pomodori", "i pomodori", 1], ["patate", "le patate"], ["olio", "l'olio"], ["pianta", "la pianta di basilico", 1], ["latte", "il latte"], ["uova", "le uova"]], ["Perfetto! A dopo!", "Perfect! See you later!"]),
-  F.repeat("Quanto costano i pomodori?", "How much are the tomatoes?", "giulia"),
+  F.say("How much are the tomatoes?", "Quanto costano i pomodori?"),
   F.price("Costano tre euro e venti al chilo.", "They're three euros twenty a kilo.", 3.2, "venditore"),
   F.gram("g01.1")
 ], end: { t: "Your grandmother can make her sauce.", p: ["Quanto costano i pomodori?"] } };

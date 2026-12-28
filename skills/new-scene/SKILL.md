@@ -1,6 +1,6 @@
 ---
 name: new-scene
-description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 19 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
+description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 18 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
 ---
 
 # A new scene
@@ -13,7 +13,7 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 or 5 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
 | Length | exactly 5 exercises, **1 to 2 minutes, really** | 11 or 12 exercises and a last page, **6 minutes at most** |
 | Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
-| Look | the same as in a lesson, all 19 formats | the same as in a lesson, all 19 formats |
+| Look | the same as in a lesson, all 18 formats | the same as in a lesson, all 18 formats |
 | Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
@@ -42,9 +42,9 @@ Then the course page and the end of each lesson switch from the old practice to 
 
 ## Do the formats fit this topic?
 
-The 19 formats were made with the pizza course, and some clearly come from a restaurant. So do this for **every new course and every new kind of topic**, never skip it:
+The 18 formats were made with the pizza course, and some clearly come from a restaurant. So do this for **every new course and every new kind of topic**, never skip it:
 
-1. Go through all 19 in [formats.md](formats.md) and put each one in a group: fits as it is, fits with other content, needs a change, does not fit here.
+1. Go through all 18 in [formats.md](formats.md) and put each one in a group: fits as it is, fits with other content, needs a change, does not fit here.
 2. Ask what people really do in this place, and which exercise would feel like that. At a doctor you point to where it hurts; at a station you listen for a platform. If no format does that, think of a new one.
 3. **Suggest it to the user**, short and in plain language: which formats you change, which you leave out, and at most 3 new ones, each with why it is better here. Say which one you would pick. If everything fits, say that in one line.
 4. A new or clearly changed format: show it first in the design page. Build it in `play.js` only after the user says yes. Then add it to formats.md (also the number of formats, here and in the docs) and to the robot in `tools/lib/scenes.js`.
@@ -74,7 +74,7 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 
 ## The look: the same as a regular lesson
 
-This is in `scenes/play.js` and `scenes/scenes.css`, for all 19 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
+This is in `scenes/play.js` and `scenes/scenes.css`, for all 18 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
 
 - A small blue label, a photo with its credit below it, the story in 20 px, and the raised button "Continua ↓", as in a lesson.
 - Calm text: instructions 18 px and half bold (600), answers 16 or 17 px and normal. Nothing in an exercise is bigger or bolder than that.

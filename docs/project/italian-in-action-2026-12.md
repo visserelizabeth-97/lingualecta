@@ -15,7 +15,7 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 - One normal Italian sentence sets the scene, and the first exercise is right below it, on the screen at once. That exercise is always simple, but not easy. Then you scroll down through exercises, story lines and photos.
 - It is just you, without the fox or another animal (big scene). The fox is still in the miniscenes.
 - 6 minutes at most: 11 or 12 exercises. Regular exercises (matching words, putting words in order) and enough repetition, most of all at the end.
-- **All 19 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, equally wide answers, one wide button "Speak".
+- **All 18 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, equally wide answers, one wide button "Speak".
 - **Typing comes in the second half**, with words the learner has already met. `check.py` watches this.
 - A tap on your own green answer shows the English, just like a tap on what the other person says. A miniscene then waits a little longer before it goes on.
 - Every big scene has one little surprising fact from its course, in the card "Lo sapevi?" under a photo.
@@ -35,7 +35,9 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 
 The fox asks after a lesson: "Ready to use the Italian you learned in this lesson in action?" (Yes, let's go! / No, thanks). What went wrong comes back once at the end ("Once more"). The progress bar never goes back.
 
-## The 19 formats (all approved by the user)
+## The 18 formats (all approved by the user)
+
+"Say it without the text" was a 19th one. The user had it deleted everywhere: do not bring it back.
 
 M = miniscene, B = big scene.
 
@@ -46,20 +48,19 @@ M = miniscene, B = big scene.
 | 3 | Write the missing word | type the word, no choices | M B | `F.gap` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose` |
 | 5 | Find the mistake | tap the wrong word: only that word turns into a box, where you write the right one | M | `F.fix` |
-| 6 | Say it without the text | the text disappears before you speak | M B | `F.repeat` |
-| 7 | Answer the waiter | say or tap an answer, he reacts | M B | `F.reply` |
-| 8 | Answer a few people (was "Quick answers") | 2 to 4 people, 3 answers each | M B | `F.people` |
-| 9 | The waiter gets it wrong | hear the mistake, tap it, tell him. The order stands under the question | M B | `F.slip` |
-| 10 | Read the menu | find the right pizza and order it | B | `F.menu` |
-| 11 | The next table | listen to two people: whose pizza is it? | M B | `F.whose` |
-| 12 | The grandmother's message | listen and take the right things | M B | `F.list` |
-| 13 | Send a message | type a message, ticks show what to say | M B | `F.msg` |
-| 14 | What do you think? | choose your opinion and say it | B | `F.opinion` |
-| 15 | Write what you hear | type the whole sentence | M B | `F.dict` |
-| 16 | Say it in Italian | see English, say it in Italian | M B | `F.say` |
-| 17 | Answer in your own words | no answers to choose from | M B | `F.answer` |
-| 18 | How much is it? | write the price you hear | M B | `F.price` |
-| 19 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B | `F.gram` |
+| 6 | Answer the waiter | say or tap an answer, he reacts | M B | `F.reply` |
+| 7 | Answer a few people (was "Quick answers") | 2 to 4 people, 3 answers each | M B | `F.people` |
+| 8 | The waiter gets it wrong | hear the mistake, tap it, tell him. The order stands under the question | M B | `F.slip` |
+| 9 | Read the menu | find the right pizza and order it | B | `F.menu` |
+| 10 | The next table | listen to two people: whose pizza is it? | M B | `F.whose` |
+| 11 | The grandmother's message | listen and take the right things | M B | `F.list` |
+| 12 | Send a message | type a message, ticks show what to say | M B | `F.msg` |
+| 13 | What do you think? | choose your opinion and say it | B | `F.opinion` |
+| 14 | Write what you hear | type the whole sentence | M B | `F.dict` |
+| 15 | Say it in Italian | see English, say it in Italian | M B | `F.say` |
+| 16 | Answer in your own words | no answers to choose from | M B | `F.answer` |
+| 17 | How much is it? | write the price you hear | M B | `F.price` |
+| 18 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B | `F.gram` |
 
 Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 

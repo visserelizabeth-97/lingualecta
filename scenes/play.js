@@ -1,4 +1,4 @@
-/* LinguaLecta: Italian in Action. The player of a scene, and the 19 exercise formats.
+/* LinguaLecta: Italian in Action. The player of a scene, and the 18 exercise formats.
    The list of scenes: lessons/shared/ll-scenes.js. What happens in the scenes of a course: scenes/<course>.js.
    How to write a scene: skills/new-scene/. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -281,10 +281,6 @@ const F = {
       move(old, [{ opacity: 1 }, { opacity: 1, offset: .25 }, { opacity: 0 }], 520); setTimeout(() => old.remove(), calm() ? 0 : 510);
       $("b", hd).textContent = "Now write it right."; move(hd, [{ opacity: 0 }, { opacity: 1 }], 320); inp.focus({ preventScroll: true }); res(); }));
     const r = await typed(p, { form: f, lead: g, answer: right, check: v => nw(v).join("") === nw(right).join("") }); await speak([...T.slice(0, bad), right + end, ...T.slice(bad + 1)].join(" ")); return r && first; },
-
-  repeat: (it, en, who) => async p => { const t = p.t; head(p, "Listen. Then say it without the text."); const n = p.add(el(`<div class="rep"><p class="gap" lang="it">${esc(it)}</p><p class="cu2">${esc(en)}</p></div>`)), s = sound(p, it, who, 1);
-    const hide = () => n.classList.add("gone"); if (p.live) { await wait(1600 + it.length * 60); p.chk(t); } hide();
-    const r = await sayOrType(p, { answer: it, heard: g => said(g, [it]), wrote: v => fits(v, [it]), hint: v => holes(v, [it]) }); n.classList.remove("gone"); s.remove(); await speak(it, who); return r; },
 
   dict: (it, en, who, old) => async p => { head(p, "Write what you hear.", old); const s = sound(p, it, who, 1);
     const r = await typed(p, { area: 1, answer: it, check: v => fits(v, [it]), hint: v => holes(v, [it]) }); s.remove(); $(".tf", p.box).remove(); await good2(p, it, en, who); return r; },
