@@ -415,12 +415,12 @@ img,svg{display:block;max-width:100%}
 .steam i:nth-child(3){left:68%;animation-delay:4s}
 @keyframes steam{0%{transform:translateY(20px) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateY(-160px) scale(1.4);opacity:0}}
 .hero .cred{top:calc(var(--top) + 6px);right:10px;background:none;opacity:.75}
-.herotext{position:relative;z-index:2;padding-bottom:28px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-/* the label in the blue of Italian in Action; the English title belongs to the Italian one, the line of the story stands apart */
+.herotext{position:relative;z-index:2;padding-bottom:44px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+/* the title card: letters and distances exactly as in a lesson, only the label is the blue one of Italian in Action */
 .kicker{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border-radius:99px;background:var(--v);color:#fff;font-size:14px;line-height:1.2;font-weight:600;text-shadow:none;animation:fade .8s ease .2s both}
-.hero h1{margin:14px 0 6px;font-size:40px;font-weight:600;line-height:1.04;letter-spacing:-.025em;animation:fade .9s ease .6s both}
-.titleen{font-size:18px;line-height:1.35;color:rgba(255,255,255,.8);animation:fade .9s ease 1.2s both}
-.hlede{font-size:17px;line-height:1.45;font-weight:500;margin-top:24px;animation:fade .9s ease 1.5s both}
+.hero h1{margin:8px 0 10px;font-family:Fraunces,Georgia,"Times New Roman",serif;font-size:40px;font-weight:600;line-height:1.02;letter-spacing:-.02em;animation:fade .9s ease .6s both}
+.hero .titleen{font-family:Fraunces,Georgia,"Times New Roman",serif;font-style:italic;font-size:20px;margin:-2px 0 0;opacity:.75;animation:fade .9s ease 1.2s both}
+.hero .hlede{font-size:17px;line-height:1.45;margin:14px 0 0;max-width:34ch;animation:fade .9s ease 1.5s both}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
 .hero .next{position:relative;z-index:2;background:#fff;color:#2a1a10;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
 /* the first part: photo, one sentence and the first exercise together on the screen */
