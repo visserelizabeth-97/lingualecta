@@ -1,5 +1,7 @@
 # Fox looks, animals, collections and streak (14 Dec 2026)
 
+> **Changed on 28 December 2026 (user):** one find per course instead of one per lesson. Each lesson opens a lock on the chest; the last lock opens the chest. A fox look is for a set of courses: Chef = pasta + pizza, Scientist = DNA + CRISPR + CRISPR: chi decide?. The other looks wait for a set. Things without a course yet say "placeholder". Learners keep everything they had. The rules live in `lessons/shared/ll-finds.js`; where the notes below say something else, they are out of date.
+
 ## Unlock rules (user, 14 Dec) — the full list is the "What unlocks what" artboard on the streak board
 - Words and grammar must be MASTERED (word stage ≥ 4; pattern status "mastered"). Always say "mastered", never "learned".
 - Animals (21 Dec: the user's own drawings in images/animals; all other animals deleted): Fox from the start · Arctic Fox at 20 mastered words · Wolf / Pug: 10-day streak (then 15) · Rhino / Elephant / Tiger / Jaguar: 10 full courses (then 20, 30, 40) · Dragon / Kraken / Griffin (legendary): 30-day streak (then 60, 90) · any locked animal: $1.50 (payments later). Words-50 and grammar milestones unlock no animal now. Phrases don't unlock animals.

@@ -9,6 +9,7 @@
 <link rel="icon" href="../../images/48a74b311806.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="../shared/ll-lesson.css">
+<link rel="stylesheet" href="../shared/ll-finds.css">
 <link rel="stylesheet" href="course.css">
 </head>
 <body>
@@ -25,59 +26,6 @@
 <!-- shared drawings (drawn for LinguaLecta) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-        <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f4f7"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ea"/></linearGradient>
-    <radialGradient id="gRbc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b3261e"/><stop offset=".45" stop-color="#e0574c"/><stop offset="1" stop-color="#c2352b"/></radialGradient>
-    <!-- Miescher's little glass bottle of "nuclein" -->
-    <symbol id="fiala" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="91" rx="24" ry="4.5" fill="#000" opacity=".12"/>
-      <rect x="40" y="10" width="20" height="10" rx="3" fill="#8a6a4a"/>
-      <path d="M42 20 H58 V36 Q74 44 74 64 Q74 88 50 88 Q26 88 26 64 Q26 44 42 36Z" fill="url(#gGlass)" stroke="#8fb3bf" stroke-width="2"/>
-      <path d="M28 62 Q50 56 72 62 Q72 86 50 86 Q28 86 28 62Z" fill="#f1e3c0"/>
-      <path d="M36 70 q6 -6 12 0 t12 0" fill="none" stroke="#e7d2a0" stroke-width="2"/>
-      <path d="M34 48 Q30 58 32 70" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"/>
-      <rect x="38" y="44" width="24" height="10" rx="2" fill="#fffaf0" stroke="#cbb88f"/>
-      <path d="M41 49 h18" stroke="#8a7656" stroke-width="1.4"/>
-    </symbol>
-    <!-- four letter tiles: A, T, C, G -->
-    <symbol id="basi" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="90" rx="34" ry="5" fill="#000" opacity=".12"/>
-      <g font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#fff">
-        <rect x="14" y="16" width="32" height="32" rx="8" fill="#3f9a5a"/><text x="30" y="40">A</text>
-        <rect x="54" y="16" width="32" height="32" rx="8" fill="#d9534f"/><text x="70" y="40">T</text>
-        <rect x="14" y="54" width="32" height="32" rx="8" fill="#3f7fbf"/><text x="30" y="78">C</text>
-        <rect x="54" y="54" width="32" height="32" rx="8" fill="#e0a03a"/><text x="70" y="78">G</text>
-      </g>
-      <path d="M46 32 h8 M46 70 h8" stroke="#8a8278" stroke-width="2.4" stroke-dasharray="2 2"/>
-    </symbol>
-    <!-- a little double-helix model on a stand -->
-    <symbol id="elica" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="92" rx="26" ry="4.5" fill="#000" opacity=".12"/>
-      <rect x="30" y="84" width="40" height="7" rx="3" fill="#6b4f34"/><path d="M50 84 V10" stroke="#9a8b77" stroke-width="2"/>
-      <g stroke-width="4" stroke-linecap="round">
-        <path d="M36 14 L64 14" stroke="#3f9a5a"/><path d="M42 24 L58 24" stroke="#d9534f"/><path d="M47 34 L53 34" stroke="#3f7fbf"/><path d="M42 44 L58 44" stroke="#e0a03a"/>
-        <path d="M36 54 L64 54" stroke="#3f9a5a"/><path d="M42 64 L58 64" stroke="#3f7fbf"/><path d="M47 74 L53 74" stroke="#d9534f"/>
-      </g>
-      <path d="M36 14 C36 24 64 24 64 34 C64 44 36 44 36 54 C36 64 64 64 64 74" fill="none" stroke="#2c2a33" stroke-width="4" stroke-linecap="round"/>
-      <path d="M64 14 C64 24 36 24 36 34 C36 44 64 44 64 54 C64 64 36 64 36 74" fill="none" stroke="#6b6773" stroke-width="4" stroke-linecap="round"/>
-    </symbol>
-    <!-- a recipe card written in DNA letters -->
-    <symbol id="gene" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="91" rx="32" ry="5" fill="#000" opacity=".12"/>
-      <path d="M18 14 H76 L84 22 V86 H18Z" fill="#fffaf0" stroke="#cbb88f" stroke-width="1.6"/>
-      <path d="M76 14 V22 H84" fill="none" stroke="#cbb88f" stroke-width="1.6"/>
-      <text x="50" y="30" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#7a4d29">Ricetta</text>
-      <g><rect x="26" y="38" width="10" height="10" rx="2" fill="#3f9a5a"/><rect x="38" y="38" width="10" height="10" rx="2" fill="#d9534f"/><rect x="50" y="38" width="10" height="10" rx="2" fill="#e0a03a"/>
-        <rect x="26" y="52" width="10" height="10" rx="2" fill="#3f7fbf"/><rect x="38" y="52" width="10" height="10" rx="2" fill="#3f9a5a"/><rect x="50" y="52" width="10" height="10" rx="2" fill="#3f7fbf"/>
-        <rect x="26" y="66" width="10" height="10" rx="2" fill="#d9534f"/><rect x="38" y="66" width="10" height="10" rx="2" fill="#e0a03a"/><rect x="50" y="66" width="10" height="10" rx="2" fill="#3f9a5a"/></g>
-      <path d="M66 46 q8 6 0 12 t0 14" fill="none" stroke="#3f7fbf" stroke-width="4" stroke-linecap="round"/>
-    </symbol>
-    <!-- a round red blood cell and a sickle cell -->
-    <symbol id="falce" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="90" rx="34" ry="5" fill="#000" opacity=".12"/>
-      <ellipse cx="34" cy="50" rx="22" ry="20" fill="url(#gRbc)"/><ellipse cx="34" cy="50" rx="9" ry="8" fill="#a82a22" opacity=".45"/>
-      <path d="M28 40 q4 -5 10 -5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>
-      <path transform="translate(70 62) rotate(-30)" d="M-24 6 Q0 -28 24 6 Q0 -10 -24 6Z" fill="#b3261e" stroke="#86190f" stroke-width="1.2"/>
-    </symbol>
     <!-- a double helix outline (course header) -->
     <symbol id="dnaline" viewBox="0 0 240 170">
       <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
@@ -91,6 +39,7 @@
 <script src="../shared/ll-photos.js"></script>
 <script src="../shared/ll-audio.js"></script>
 <script src="../shared/ll-look.js"></script>
+<script src="../shared/ll-finds.js"></script>
 <script src="../shared/ll-grammar.js"></script>
 <script src="../shared/ll-words.js"></script>
 <script src="../shared/ll-lesson.js"></script>

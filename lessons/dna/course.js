@@ -20,12 +20,7 @@ const COURSE = {
   key: "lingualecta:dna:course",   /* where progress is saved: never change it */
   icon: "dnaline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Scienza",
-  done: { it:"Congratulazioni! Ora sai come funziona il DNA, dal castello di Miescher alla lettera sbagliata.", en:"Congratulations! Now you know how DNA works, from Miescher's castle to the wrong letter." },
-  /* the new fox look at the end of the course (drawn in LOOK_ART) */
-  look: { name:"Scientist", say:"Scienziata!",
-    it:"Camice bianco, penne nel taschino e occhiali da laboratorio: pronta per la scienza!",
-    en:"A white lab coat, pens in the pocket and safety goggles: ready for science!",
-    aria:"La volpe con il look Scientist: camice bianco, penne nel taschino e occhiali da laboratorio" }
+  done: { it:"Congratulazioni! Ora sai come funziona il DNA, dal castello di Miescher alla lettera sbagliata.", en:"Congratulations! Now you know how DNA works, from Miescher's castle to the wrong letter." }
 };
 
 /* lesson intros, shown under the title */
@@ -82,9 +77,7 @@ const LESSONS = {
   /* lesson 1: Il DNA in un castello */
   castello: {
   meta: { id:"castello", n:1, it:"Il DNA in un castello", en:"DNA in a castle", key:"lingualecta:dna:castello:v1",
-  hero:"miescher", found:"fiala", kind:"lab", loot:"fiala", nextId:"lettere", addSay:"Aggiunta al tuo laboratorio!",
-  endFox:{ it:"Guarda! Nello scrigno c'è una piccola bottiglia di vetro…", en:"Look! There's a little glass bottle in the chest…" },
-  lab:{ n:13, sym:"Nu" } },
+  hero:"miescher", nextId:"lettere" },
   warm: [
   { it:"il corpo", en:"the body", c:["#3f9a7a","#2a7258","#1f5a45"] },
   { it:"la cellula", en:"the cell", c:["#4f86c6","#2f5f99","#244a78"] },
@@ -151,19 +144,13 @@ const LESSONS = {
 ],
   next: { it:"Quattro lettere", en:"Four letters", img:"../../images/470e322e5a02.avif", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla su uno sfondo scuro", credit:"Illustrazione (AI)", url:"",
   qEn:"The whole book of your body is written with just four letters. How?" },
-  disc: {
-  id:"dna/castello:fact", it:"La nucleina", en:"Nuclein",
-  fact:"Nel 1869, nella cucina di un castello, Friedrich Miescher trova il DNA. Lo chiama «nucleina».", factEn:"In 1869, in a castle kitchen, Friedrich Miescher finds DNA. He calls it 'nuclein'."
-},
   words: [
   { it:"il corpo", en:"the body" }, { it:"la cellula", en:"the cell" }, { it:"il castello", en:"the castle" }, { it:"la scoperta", en:"the discovery" }
 ]
   },
 lettere: {
   meta: { id:"lettere", n:2, it:"Quattro lettere", en:"Four letters", key:"lingualecta:dna:lettere:v1",
-    hero:"elica", found:"basi", kind:"lab", loot:"basi", addSay:"Aggiunte al tuo laboratorio!", nextId:"elica",
-    endFox:{ it:"Guarda! Nello scrigno ci sono quattro lettere colorate…", en:"Look! There are four coloured letters in the chest…" },
-    lab:{ n:14, sym:"Ba" } },
+    hero:"elica", nextId:"elica" },
   warm: [
     { it:"la lettera", en:"the letter", c:["#3f9a5a","#2a7240","#1f5a32"] },
     { it:"la coppia", en:"the pair", c:["#d9534f","#a83a36","#86302c"] },
@@ -228,15 +215,11 @@ lettere: {
   ],
   next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/4a5134abd119.avif", pos:"50% 30%", alt:"Una foto in bianco e nero di Rosalind Franklin al microscopio", credit:"MRC Laboratory of Molecular Biology", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
     qEn:"Nobody can see DNA. So how did a photo show its shape?" },
-  disc: { id:"dna/lettere:fact", it:"Le quattro lettere", en:"The four letters",
-    fact:"Il tuo DNA ha circa tre miliardi di lettere, ma solo quattro diverse: A, T, C e G.", factEn:"Your DNA has about three billion letters, but only four different ones: A, T, C and G." },
   words: [ { it:"la lettera", en:"the letter" }, { it:"la coppia", en:"the pair" }, { it:"il libro", en:"the book" }, { it:"il miliardo", en:"the billion" } ]
 },
 elica: {
   meta: { id:"elica", n:3, it:"La scala a chiocciola", en:"The spiral staircase", key:"lingualecta:dna:elica:v1",
-    hero:"franklin", found:"elica", kind:"lab", loot:"elica", addSay:"Aggiunta al tuo laboratorio!", nextId:"ricetta",
-    endFox:{ it:"Guarda! Nello scrigno c'è una piccola scala che gira…", en:"Look! There's a little twisting ladder in the chest…" },
-    lab:{ n:1, sym:"Dn" } },
+    hero:"franklin", nextId:"ricetta" },
   warm: [
     { it:"la scala", en:"the staircase, the ladder", c:["#8a5aa6","#663f7d","#4f3061"] },
     { it:"la foto", en:"the photo", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -311,15 +294,11 @@ elica: {
   ],
   next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/c1b26b89792f.avif", pos:"50% 50%", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata", credit:"Lexonthewolf", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg",
     qEn:"Your DNA is a cookbook. What does it cook?" },
-  disc: { id:"dna/elica:fact", it:"La doppia elica", en:"The double helix",
-    fact:"Nel 1952 Rosalind Franklin fotografa il DNA con i raggi X. La sua Foto 51 mostra la doppia elica.", factEn:"In 1952 Rosalind Franklin photographs DNA with X-rays. Her Photo 51 shows the double helix." },
   words: [ { it:"la scala", en:"the staircase, the ladder" }, { it:"la foto", en:"the photo" }, { it:"la forma", en:"the shape" }, { it:"la scienziata", en:"the scientist (woman)" } ]
 },
 ricetta: {
   meta: { id:"ricetta", n:4, it:"Il libro di ricette", en:"The recipe book", key:"lingualecta:dna:ricetta:v1",
-    hero:"fragola", found:"gene", kind:"lab", loot:"gene", addSay:"Aggiunto al tuo laboratorio!", nextId:"errore",
-    endFox:{ it:"Guarda! Nello scrigno c'è una ricetta… scritta con A, T, C e G!", en:"Look! There's a recipe in the chest… written with A, T, C and G!" },
-    lab:{ n:15, sym:"Ge" } },
+    hero:"fragola", nextId:"errore" },
   warm: [
     { it:"la ricetta", en:"the recipe", c:["#d9663f","#a8432a","#86331f"] },
     { it:"il gene", en:"the gene", c:["#3f9a5a","#2a7240","#1f5a32"] },
@@ -391,15 +370,11 @@ ricetta: {
   ],
   next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cfce5591d6c3.avif", pos:"50% 50%", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano", credit:"Science Museum, London", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg",
     qEn:"Three billion letters, and one of them is wrong. Does it matter?" },
-  disc: { id:"dna/ricetta:fact", it:"Il gene", en:"The gene",
-    fact:"Un gene è una ricetta: dice alla cellula come fare una proteina. Tu hai circa ventimila geni.", factEn:"A gene is a recipe: it tells the cell how to make a protein. You have about twenty thousand genes." },
   words: [ { it:"la ricetta", en:"the recipe" }, { it:"il gene", en:"the gene" }, { it:"la proteina", en:"the protein" }, { it:"simile", en:"similar" } ]
 },
 errore: {
   meta: { id:"errore", n:5, it:"Un errore di stampa", en:"A misprint", key:"lingualecta:dna:errore:v1", last:true,
-    hero:"base", found:"falce", kind:"lab", loot:"falce", addSay:"Aggiunta al tuo laboratorio!",
-    endFox:{ it:"Guarda! Nello scrigno ci sono due globuli rossi… uno è strano!", en:"Look! There are two red blood cells in the chest… one is strange!" },
-    lab:{ n:16, sym:"Fa" } },
+    hero:"base" },
   warm: [
     { it:"l'errore", en:"the mistake", c:["#d9534f","#a83a36","#86302c"] },
     { it:"il sangue", en:"the blood", c:["#b3261e","#86190f","#6b140c"] },
@@ -467,8 +442,6 @@ errore: {
     { type:"end" }
   ],
   next: null,
-  disc: { id:"dna/errore:fact", it:"La cellula a falce", en:"The sickle cell",
-    fact:"Nell'anemia falciforme cambia una sola lettera del DNA, e i globuli rossi diventano come una falce.", factEn:"In sickle cell disease one single letter of DNA changes, and the red blood cells become like a sickle." },
   words: [ { it:"l'errore", en:"the mistake" }, { it:"il sangue", en:"the blood" }, { it:"la malattia", en:"the illness" }, { it:"correggere", en:"to correct" } ]
 }
 };
@@ -753,9 +726,6 @@ const FIG = {
    PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
    ============================================================ */
 const PRACTICE = {"castello": {"words": [["il corpo", "the body"], ["la cellula", "the cell"], ["il castello", "the castle"], ["la scoperta", "the discovery"], ["il nucleo", "the nucleus"], ["il filo", "the thread"], ["l'ospedale", "the hospital"], ["lungo", "long"]], "sents": [{"it": "Il laboratorio è nella cucina di un castello.", "en": "The laboratory is in the kitchen of a castle.", "gap": "castello", "opts": ["castello", "ospedale", "negozio"]}, {"it": "Il DNA è un filo lunghissimo.", "en": "DNA is a very long thread.", "gap": "filo", "opts": ["filo", "libro", "castello"]}, {"it": "Il nucleo è al centro della cellula.", "en": "The nucleus is in the middle of the cell.", "gap": "cellula", "opts": ["cellula", "mano", "cucina"]}, {"it": "Miescher vuole studiare le cellule.", "en": "Miescher wants to study cells.", "gap": "studiare", "opts": ["studiare", "mangiare", "vendere"]}], "order": [{"it": "Il DNA è nel nucleo.", "en": "DNA is in the nucleus."}, {"it": "Miescher trova una sostanza nuova.", "en": "Miescher finds a new substance.", "trap": "trovano"}], "gram": [{"a": "", "b": "cellula è piccolissima.", "ok": "La", "choices": ["Il", "La"], "en": "The cell is tiny.", "why": "Cellula is feminine: la."}, {"a": "", "b": "nucleo è al centro.", "ok": "Il", "choices": ["Il", "La"], "en": "The nucleus is in the middle.", "why": "Nucleo is masculine: il."}, {"a": "Nel corpo ci sono tante", "b": ".", "ok": "cellule", "choices": ["cellula", "cellule"], "en": "There are lots of cells in the body.", "why": "Many: cellula → cellule."}, {"a": "Miescher", "b": "le bende all'ospedale.", "ok": "prende", "choices": ["prende", "prendono"], "en": "Miescher takes the bandages at the hospital.", "why": "One person: prende."}], "photo": {"tessere": [{"p": "miescher", "opts": ["un medico svizzero", "un re", "un pizzaiolo"], "ok": 0, "fact": "È Friedrich Miescher, il medico che ha trovato il DNA.", "en": "It's Friedrich Miescher, the doctor who found DNA."}], "quale": [{"ask": "Friedrich Miescher", "photos": ["franklin", "miescher", "batterio"], "ok": 1}], "tocca": []}}, "lettere": {"words": [["la lettera", "the letter"], ["la coppia", "the pair"], ["il libro", "the book"], ["il miliardo", "the billion"], ["la scala", "the ladder"], ["il gradino", "the rung, the step"], ["la copia", "the copy"], ["leggere", "to read"]], "sents": [{"it": "Il DNA ha solo quattro lettere.", "en": "DNA has only four letters.", "gap": "lettere", "opts": ["lettere", "pagine", "parole"]}, {"it": "La A va sempre con la T.", "en": "A always goes with T.", "gap": "sempre", "opts": ["sempre", "mai", "poco"]}, {"it": "Su ogni gradino ci sono due lettere.", "en": "On each rung there are two letters.", "gap": "gradino", "opts": ["gradino", "libro", "nucleo"]}, {"it": "C'è una copia in ogni cellula.", "en": "There's a copy in every cell.", "gap": "copia", "opts": ["copia", "coppia", "scala"]}], "order": [{"it": "La C va con la G.", "en": "C goes with G."}, {"it": "Il DNA è come una scala.", "en": "DNA is like a ladder.", "trap": "sono"}], "gram": [{"a": "Il DNA ha quattro", "b": ".", "ok": "lettere", "choices": ["lettera", "lettere"], "en": "DNA has four letters.", "why": "Many: lettera → lettere."}, {"a": "", "b": "libro ha un milione di pagine.", "ok": "Il", "choices": ["Il", "La"], "en": "The book has a million pages.", "why": "Libro is masculine: il."}, {"a": "Il tuo DNA ha tre", "b": "di lettere.", "ok": "miliardi", "choices": ["miliardo", "miliardi"], "en": "Your DNA has three billion letters.", "why": "Three: miliardi."}, {"a": "La cellula", "b": "tutto il libro.", "ok": "copia", "choices": ["copia", "copiano"], "en": "The cell copies the whole book.", "why": "One cell: copia."}]}, "elica": {"words": [["la scala", "the staircase"], ["la foto", "the photo"], ["la forma", "the shape"], ["la scienziata", "the scientist (woman)"], ["il disegno", "the drawing"], ["la matita", "the pencil"], ["il modello", "the model"], ["girare", "to turn, to twist"]], "sents": [{"it": "Franklin usa i raggi X per fotografare il DNA.", "en": "Franklin uses X-rays to photograph DNA.", "gap": "fotografare", "opts": ["fotografare", "mangiare", "vendere"]}, {"it": "Crick fa un disegno a matita.", "en": "Crick makes a pencil drawing.", "gap": "matita", "opts": ["matita", "pizza", "bottiglia"]}, {"it": "Il DNA gira come una scala a chiocciola.", "en": "DNA twists like a spiral staircase.", "gap": "scala", "opts": ["scala", "porta", "strada"]}, {"it": "I due lati si aprono come una cerniera.", "en": "The two sides open like a zip.", "gap": "cerniera", "opts": ["cerniera", "finestra", "forchetta"]}], "order": [{"it": "La Foto 51 è famosa.", "en": "Photo 51 is famous."}, {"it": "Il DNA ha due lati.", "en": "DNA has two sides.", "trap": "hanno"}], "gram": [{"a": "", "b": "foto è del 1952.", "ok": "La", "choices": ["Il", "La"], "en": "The photo is from 1952.", "why": "Foto is feminine: la foto."}, {"a": "Watson e Crick", "b": "un modello.", "ok": "costruiscono", "choices": ["costruisce", "costruiscono"], "en": "Watson and Crick build a model.", "why": "Two people: costruiscono."}, {"a": "Il DNA ha due", "b": ".", "ok": "lati", "choices": ["lato", "lati"], "en": "DNA has two sides.", "why": "Two: lato → lati."}, {"a": "Rosalind Franklin", "b": "una scienziata inglese.", "ok": "è", "choices": ["è", "sono"], "en": "Rosalind Franklin is an English scientist.", "why": "One person: è."}], "photo": {"tessere": [{"p": "crick", "opts": ["un disegno a matita", "una mappa", "una ricetta"], "ok": 0, "fact": "È il disegno a matita della doppia elica di Francis Crick.", "en": "It's Francis Crick's pencil drawing of the double helix."}], "quale": [{"ask": "Rosalind Franklin", "photos": ["miescher", "fragola", "franklin"], "ok": 2}], "tocca": []}}, "ricetta": {"words": [["la ricetta", "the recipe"], ["il gene", "the gene"], ["la proteina", "the protein"], ["simile", "similar"], ["il muscolo", "the muscle"], ["i capelli", "hair"], ["gli occhi", "the eyes"], ["uguale", "the same"]], "sents": [{"it": "Ogni ricetta si chiama gene.", "en": "Each recipe is called a gene.", "gap": "gene", "opts": ["gene", "libro", "pezzo"]}, {"it": "Le proteine muovono i muscoli.", "en": "Proteins move the muscles.", "gap": "muscoli", "opts": ["muscoli", "libri", "castelli"]}, {"it": "Il 99,9% del DNA è uguale.", "en": "99.9% of DNA is the same.", "gap": "uguale", "opts": ["uguale", "rosso", "lungo"]}, {"it": "Il DNA c'è anche in una fragola.", "en": "DNA is in a strawberry too.", "gap": "fragola", "opts": ["fragola", "bottiglia", "finestra"]}], "order": [{"it": "Un gene è una ricetta.", "en": "A gene is a recipe."}, {"it": "La cellula legge il gene.", "en": "The cell reads the gene.", "trap": "leggono"}], "gram": [{"a": "Tu hai circa ventimila", "b": ".", "ok": "geni", "choices": ["gene", "geni"], "en": "You have about twenty thousand genes.", "why": "Many: gene → geni."}, {"a": "", "b": "proteine fanno quasi tutto.", "ok": "Le", "choices": ["Le", "I"], "en": "Proteins do almost everything.", "why": "Proteine is feminine plural: le."}, {"a": "Le proteine", "b": "l'ossigeno.", "ok": "portano", "choices": ["porta", "portano"], "en": "Proteins carry oxygen.", "why": "Many: portano."}, {"a": "La cellula", "b": "il gene tre lettere alla volta.", "ok": "legge", "choices": ["legge", "leggono"], "en": "The cell reads the gene three letters at a time.", "why": "One cell: legge."}], "photo": {"tessere": [{"p": "fragola", "opts": ["il DNA di una fragola", "un gelato", "la pasta fresca"], "ok": 0, "fact": "È il DNA di una fragola: un filo rosa e appiccicoso.", "en": "It's a strawberry's DNA: a pink, sticky thread."}], "quale": [], "tocca": []}}, "errore": {"words": [["l'errore", "the mistake"], ["il sangue", "the blood"], ["la malattia", "the illness"], ["correggere", "to correct"], ["l'ossigeno", "oxygen"], ["la falce", "the sickle"], ["le forbici", "the scissors"], ["rotondo", "round"]], "sents": [{"it": "A volte la cellula sbaglia una lettera.", "en": "Sometimes the cell gets a letter wrong.", "gap": "lettera", "opts": ["lettera", "pizza", "scala"]}, {"it": "I globuli rossi portano l'ossigeno.", "en": "Red blood cells carry oxygen.", "gap": "ossigeno", "opts": ["ossigeno", "sale", "pane"]}, {"it": "I globuli rossi diventano come una falce.", "en": "The red blood cells become like a sickle.", "gap": "falce", "opts": ["falce", "pizza", "porta"]}, {"it": "Possiamo correggere l'errore?", "en": "Can we correct the mistake?", "gap": "correggere", "opts": ["correggere", "mangiare", "cantare"]}], "order": [{"it": "Una lettera cambia tutto.", "en": "One letter changes everything."}, {"it": "I globuli rossi sono rotondi.", "en": "Red blood cells are round.", "trap": "è"}], "gram": [{"a": "", "b": "sangue è rosso.", "ok": "Il", "choices": ["Il", "La"], "en": "Blood is red.", "why": "Sangue is masculine: il."}, {"a": "", "b": "malattia si chiama anemia falciforme.", "ok": "La", "choices": ["Il", "La"], "en": "The illness is called sickle cell disease.", "why": "Malattia is feminine: la."}, {"a": "I globuli rossi", "b": "l'ossigeno.", "ok": "portano", "choices": ["porta", "portano"], "en": "Red blood cells carry oxygen.", "why": "Many: portano."}, {"a": "Gli scienziati", "b": "delle forbici speciali.", "ok": "scoprono", "choices": ["scopre", "scoprono"], "en": "Scientists discover some special scissors.", "why": "Many: scoprono."}]}};
-
-/* the fox's new look: d = definitions, b = behind, c = body, h = in front of the head */
-const LOOK_ART = {"d": "<linearGradient id=\"slC\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e4e9ec\"/></linearGradient><linearGradient id=\"slL\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e9f7fb\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#9fd6e6\" stop-opacity=\".55\"/></linearGradient>", "b": "", "c": "<path d=\"M6 112 C6 88 26 76 50 76 C74 76 94 88 94 112Z\" fill=\"url(#slC)\"/><path d=\"M6 112 C6 88 26 76 50 76 C74 76 94 88 94 112Z\" fill=\"none\" stroke=\"#c9d2d8\" stroke-width=\".8\"/><path d=\"M40 77 L50 96 L60 77 Q55 76 50 76 Q45 76 40 77Z\" fill=\"#5f8fc7\"/><path d=\"M44 78 L50 86 L56 78\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.6\"/><path d=\"M50 96 V112\" stroke=\"#c9d2d8\" stroke-width=\"1\"/><path d=\"M36 78 L50 104 M64 78 L50 104\" fill=\"none\" stroke=\"#cdd6dc\" stroke-width=\"1.4\"/><path d=\"M36 78 L44 92 L40 96 L30 84Z M64 78 L56 92 L60 96 L70 84Z\" fill=\"#f4f7f8\" stroke=\"#cdd6dc\" stroke-width=\".8\"/><g fill=\"#9aa8b2\"><circle cx=\"53.5\" cy=\"101\" r=\"1.2\"/><circle cx=\"53.5\" cy=\"108\" r=\"1.2\"/></g><rect x=\"64\" y=\"96\" width=\"14\" height=\"11\" rx=\"2\" fill=\"#f1f4f6\" stroke=\"#cdd6dc\" stroke-width=\".8\"/><path d=\"M67 97 V90\" stroke=\"#2f6fb8\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M71 97 V89\" stroke=\"#d9534f\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M75 97 V91\" stroke=\"#2f8f6a\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"24\" y=\"98\" width=\"13\" height=\"9\" rx=\"1.5\" fill=\"#2f8f6a\"/><path d=\"M26 101 h9 M26 104 h6\" stroke=\"#fff\" stroke-width=\"1\"/><g fill=\"none\" stroke=\"#000\" stroke-opacity=\".07\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M14 96 Q18 104 17 112\"/><path d=\"M86 96 Q82 104 83 112\"/></g>", "h": "<path d=\"M18 27 Q50 19 82 27 L82 31.5 Q50 23.5 18 31.5Z\" fill=\"#2f8f6a\"/><path d=\"M27 22 Q38 18 49 22 Q50 30 45 33 Q38 35 31 33 Q26 30 27 22Z\" fill=\"url(#slL)\" stroke=\"#1f6a4e\" stroke-width=\"2\"/><path d=\"M51 22 Q62 18 73 22 Q74 30 69 33 Q62 35 55 33 Q50 30 51 22Z\" fill=\"url(#slL)\" stroke=\"#1f6a4e\" stroke-width=\"2\"/><path d=\"M48.5 24 Q50 23 51.5 24\" stroke=\"#1f6a4e\" stroke-width=\"2\" fill=\"none\"/><path d=\"M31 23.5 q3 -2 6 -1.5 M55 23.5 q3 -2 6 -1.5\" stroke=\"#fff\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>"};
 
 /* what to read next, once the course is finished */
 const RECS = [

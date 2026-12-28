@@ -18,6 +18,8 @@ New courses do not go in here: they have their own page in `lessons/` (see `less
 
 ## Good to know
 
+- The finds and fox looks of the courses in `lessons/` come from `lessons/shared/ll-finds.js`.
+- A locked find or look whose course does not exist yet says "placeholder". That word is `LLSOONTXT` in `app.js`. It goes away by itself when the course is added to `COURSES` in `ll-finds.js`.
 - The files share their names through one object, `LLAPP`. The first lines of `app.js` say what it takes from each file, and the last line of each file says what it gives.
 - In `catalog.js`, a lesson with `"later": true` is only a short entry. Its text comes from `courses/<id>.js`.
 - A page that needs a file that is not there yet is wrapped in `LLWait` in `app.js`. It shows "Loading…", and a "Try again" button if the file cannot be loaded.

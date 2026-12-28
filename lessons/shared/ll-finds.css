@@ -1,0 +1,25 @@
+/* LinguaLecta: the gold card of a course's find (ll-finds.js). Used by the lessons and by the main app.
+   --c = the colour of the find; add the class "play" for the reveal: a question mark shakes, a flash, and the find pops out */
+.findcard{position:relative;display:flex;flex-direction:column;align-items:center;max-width:340px;margin:0 auto;box-sizing:border-box;border-radius:24px;padding:16px 20px 24px;color:#fff;text-align:center;overflow:hidden;background:#16223a;
+  background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--c) 62%,#0d1626),#0d1626 72%);box-shadow:inset 0 0 0 2px #e9bd5a,inset 0 0 0 5px #0d1626,inset 0 0 0 6px rgba(233,189,90,.35),0 18px 40px rgba(13,22,38,.3)}
+.fc-stage{position:relative;display:block;width:100%;max-width:250px;aspect-ratio:1;margin-bottom:10px}
+.fc-rays{position:absolute;inset:-22%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,180,.2) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:fcSpin 40s linear infinite}
+.fc-art{position:absolute;left:3%;top:3%;width:94%;height:94%;animation:fcFloat 4.5s ease-in-out infinite alternate;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.fc-q{position:absolute;inset:0;display:grid;place-items:center;font:600 92px/1 "Fraunces",Georgia,serif;color:#ffe9b0;opacity:0}
+.fc-flash{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffe08a 35%,transparent 70%);opacity:0;pointer-events:none}
+.fc-pool{font-size:13px;font-weight:600;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.fc-name{font:600 27px/1.15 "Fraunces",Georgia,serif}
+.fc-en{color:#e6dccb;font-size:15px;margin-top:3px}
+.fc-fact{font-size:18px;line-height:1.5;margin-top:14px}
+.fc-facten{font-size:14px;line-height:1.45;font-style:italic;color:#c9d2e0;margin-top:6px}
+.findcard.play .fc-art{animation:fcPop 1.9s cubic-bezier(.2,1.3,.4,1) both}
+.findcard.play .fc-q{animation:fcQ 1.9s both}
+.findcard.play .fc-flash{animation:fcFlash 1.9s both}
+.findcard.play .fc-pool,.findcard.play .fc-name,.findcard.play .fc-en,.findcard.play .fc-fact,.findcard.play .fc-facten{animation:fcText .5s ease 1.25s both}
+@keyframes fcSpin{to{transform:rotate(360deg)}}
+@keyframes fcFloat{from{transform:translateY(4px)}to{transform:translateY(-6px)}}
+@keyframes fcQ{0%{opacity:1;transform:scale(.8)}12%{transform:rotate(-9deg) scale(1)}22%{transform:rotate(9deg)}32%{transform:rotate(-7deg)}42%{opacity:1;transform:scale(1.15)}50%,100%{opacity:0;transform:scale(2)}}
+@keyframes fcFlash{0%,40%{opacity:0;transform:scale(.3)}52%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(2)}}
+@keyframes fcPop{0%,48%{opacity:0;transform:scale(.2) rotate(-14deg)}54%{opacity:1}76%{transform:scale(1.13) rotate(3deg)}100%{opacity:1;transform:translateY(4px)}}
+@keyframes fcText{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.findcard *{animation:none!important}}

@@ -9,6 +9,7 @@
 <link rel="icon" href="../../images/48a74b311806.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="../shared/ll-lesson.css">
+<link rel="stylesheet" href="../shared/ll-finds.css">
 <link rel="stylesheet" href="course.css">
 </head>
 <body>
@@ -25,51 +26,6 @@
 <!-- shared drawings (drawn for LinguaLecta) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="gCrust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c47a"/><stop offset="1" stop-color="#c98a3a"/></linearGradient>
-    <linearGradient id="gTom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".6" stop-color="#e0402f"/><stop offset="1" stop-color="#a82a1e"/></linearGradient>
-    <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ede0c4"/></linearGradient>
-    <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7e1d8"/></linearGradient>
-    <!-- a pizza folded in four, "a portafoglio", in a paper wrap -->
-    <symbol id="portafoglio" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".12"/>
-      <path d="M22 26 L22 78 A54 54 0 0 0 76 26Z" fill="url(#gCrust)"/>
-      <path d="M27 31 L27 72 A44 44 0 0 0 70 31Z" fill="#e0533a"/>
-      <g fill="#fff6dc"><ellipse cx="38" cy="44" rx="6" ry="4"/><ellipse cx="50" cy="38" rx="5" ry="3.4"/><ellipse cx="36" cy="60" rx="5" ry="3.4"/></g>
-      <path d="M44 52 q5 -5 10 0 q-5 4 -10 0z" fill="#3f8a3a"/>
-      <path d="M22 26 H76 M22 26 V78" stroke="#a86a2a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M14 60 L22 52 L46 92 L30 94Z" fill="url(#gPaper)" stroke="#d6c7a6" stroke-width="1.2"/>
-      <path d="M26 30 Q40 26 56 28" stroke="#fff" stroke-width="2.4" opacity=".5" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <!-- a tomato: the "pomo d'oro" -->
-    <symbol id="pomodoro" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="90" rx="28" ry="5" fill="#000" opacity=".12"/>
-      <path d="M50 26 C74 24 88 40 86 58 C84 78 68 88 50 88 C32 88 16 78 14 58 C12 40 26 24 50 26Z" fill="url(#gTom)"/>
-      <path d="M30 40 Q22 52 28 66" stroke="#fff" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/>
-      <path d="M50 30 L40 18 L48 26 L50 14 L54 26 L62 16 L56 30 L68 28 L56 34 L50 40 L44 34 L32 30 L44 30Z" fill="#3f8a3a" stroke="#2c6a2a" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M50 18 V8" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M64 70 q6 -4 8 -12" stroke="#ffd36a" stroke-width="2" opacity=".7" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <!-- the queen's letter, with a red seal -->
-    <symbol id="lettera" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="90" rx="32" ry="5" fill="#000" opacity=".12"/>
-      <path d="M16 18 H78 L84 24 V84 H16Z" fill="url(#gPaper)" stroke="#cbb88f" stroke-width="1.4"/>
-      <path d="M78 18 V24 H84" fill="none" stroke="#cbb88f" stroke-width="1.4"/>
-      <g stroke="#8a7656" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M26 32 H70 M26 40 H64 M26 48 H70 M26 56 H58 M26 64 H50"/></g>
-      <circle cx="68" cy="72" r="10" fill="#b3261e"/><circle cx="68" cy="72" r="6.4" fill="none" stroke="#e07a6a" stroke-width="1.4"/>
-      <path d="M64 70 l2 -4 l2 3 l2 -3 l2 4z" fill="#f2c47a"/>
-      <path d="M22 22 Q30 20 40 22" stroke="#fff" stroke-width="2.4" opacity=".7" fill="none" stroke-linecap="round"/>
-    </symbol>
-    <!-- a Neapolitan pizza on a plate -->
-    <symbol id="pizza" viewBox="0 0 100 100">
-      <ellipse cx="50" cy="72" rx="46" ry="18" fill="#000" opacity=".14"/>
-      <ellipse cx="50" cy="66" rx="46" ry="18" fill="url(#gPlate)" stroke="#d8d0c4" stroke-width="1"/>
-      <ellipse cx="50" cy="62" rx="38" ry="14" fill="url(#gCrust)"/>
-      <g fill="#7a3f1f" opacity=".55"><circle cx="20" cy="60" r="1.6"/><circle cx="76" cy="54" r="1.8"/><circle cx="62" cy="74" r="1.5"/><circle cx="32" cy="72" r="1.4"/></g>
-      <ellipse cx="50" cy="61" rx="31" ry="10.5" fill="#d9463b"/>
-      <g fill="#fffaf0"><ellipse cx="38" cy="58" rx="7" ry="3"/><ellipse cx="58" cy="64" rx="8" ry="3.2"/><ellipse cx="62" cy="56" rx="5" ry="2.2"/><ellipse cx="44" cy="66" rx="5" ry="2"/></g>
-      <g fill="#3f8a3a"><path d="M48 55 q5 -5 10 0 q-5 4 -10 0z"/><path d="M30 63 q5 -5 10 0 q-5 4 -10 0z"/><path d="M64 61 q4 -4 8 0 q-4 3 -8 0z"/></g>
-      <path d="M12 62 Q22 52 38 50" stroke="#fff" stroke-width="2.4" opacity=".7" fill="none" stroke-linecap="round"/>
-    </symbol>
     <!-- a pizza outline (course header) -->
     <symbol id="pizzaline" viewBox="0 0 240 170">
       <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -84,6 +40,7 @@
 <script src="../shared/ll-photos.js"></script>
 <script src="../shared/ll-audio.js"></script>
 <script src="../shared/ll-look.js"></script>
+<script src="../shared/ll-finds.js"></script>
 <script src="../shared/ll-grammar.js"></script>
 <script src="../shared/ll-words.js"></script>
 <script src="../shared/ll-lesson.js"></script>
