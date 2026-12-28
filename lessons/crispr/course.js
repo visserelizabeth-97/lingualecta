@@ -20,7 +20,7 @@ const COURSE = {
     { id:"kj", it:"Il piccolo KJ", en:"Little KJ", min:6, ready:true },
     { id:"piatto", it:"CRISPR nel piatto", en:"CRISPR on your plate", min:6, ready:true }
   ],
-  key: "lingualecta:crispr:course",   /* where progress is saved: never change it */
+  key: "lingualecta:crispr:course",   /* where progress is saved */
   icon: "crisprline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Scienza · CRISPR",
   done: { it:"Congratulazioni! Ora conosci CRISPR: dallo yogurt dei batteri alle medicine e al cibo.", en:"Congratulations! Now you know CRISPR: from the bacteria in yogurt to medicines and food." }
@@ -48,9 +48,6 @@ const INTRO = {
 
 /* the small drawing on the warm-up cards */
 const FLAKE = '<svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/><path d="M11.2 9.4 20 18M11.2 14.6 20 6"/></svg>';
-
-/* this course used to be two (crispr1 and crispr2): bring their progress over once */
-try{ if(!localStorage.getItem(COURSE.key)){ const o1 = JSON.parse(localStorage.getItem("lingualecta:crispr1:course")||"null"), o2 = JSON.parse(localStorage.getItem("lingualecta:crispr2:course")||"null"); if(o1||o2){ const L = Object.assign({}, o1&&o1.lessons||{}, o2&&o2.lessons||{}); const cur = o2 && Object.values(o2.lessons||{}).some(x=>x&&(x.done||x.step>0)) ? o2.cur : (o1&&o1.cur)||"yogurt"; localStorage.setItem(COURSE.key, JSON.stringify({ lessons:L, cur, t:Math.max(o1&&o1.t||0, o2&&o2.t||0) })); } } }catch(e){}
 
 /* the grammar steps' own examples, in CRISPR words (the slot passes them to lessons/shared/ll-grammar.js as "own") */
 const PG = {
@@ -433,8 +430,8 @@ taglio: {
       { k:"p", it:"Così la ricetta non funziona più, e il gene si spegne. A volte è proprio quello che vogliamo!", en:"So the recipe doesn't work any more, and the gene switches off. Sometimes that's exactly what we want!" }
   ]},
   /* question 1 · format 2 "Vero o falso" */
-  { type:"quiz", q:"vf", cta:"Continua", stmt:"Dopo il taglio, la cellula ripara sempre il DNA alla perfezione.", en:"After the cut, the cell always repairs the DNA perfectly.", ok:"f",
-    good:"Giusto! È falso.", bad:"No, è falso!", fact:"Spesso la cellula sbaglia qualche lettera, e il gene si spegne.", factEn:"The cell often gets a few letters wrong, and the gene switches off." },
+  { type:"quiz", q:"vf", cta:"Continua", stmt:"A volte un errore della cellula è utile.", en:"Sometimes a mistake by the cell is useful.", ok:"v",
+    good:"Giusto! È vero.", bad:"E invece è vero!", fact:"La cellula sbaglia qualche lettera e il gene si spegne. Se quel gene fa male, è una buona notizia!", factEn:"The cell gets a few letters wrong and the gene switches off. If that gene does harm, that's good news!" },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Con un modello" },
       { k:"p", it:"Ma se diamo alla cellula un pezzo di DNA giusto, un modello, a volte lei copia il modello.", en:"But if we give the cell a piece of correct DNA, a template, sometimes it copies the template." },
@@ -693,6 +690,7 @@ piatto: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "utile":"useful", "notizia":"news (una buona notizia = good news)",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
   "hanno":"they have (quanti anni hanno? = how old are they?)", "città":"city, town", "napoli":"Naples", "verdi":"green", "ad":"to (before a vowel)", "ora":"now",

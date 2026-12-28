@@ -18,7 +18,7 @@ const COURSE = {
     { id:"calchi", it:"Le forme nella cenere", en:"The shapes in the ash", min:6, ready:true },
     { id:"scavi", it:"Pompei ritrovata", en:"Pompeii rediscovered", min:6, ready:true }
   ],
-  key: "lingualecta:pompei:course",   /* where progress is saved: never change it */
+  key: "lingualecta:pompei:course",   /* where progress is saved */
   icon: "pompline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Storia · Pompei",
   done: { it:"Congratulazioni! Ora conosci Pompei: la sua vita, il suo ultimo giorno e la sua scoperta.", en:"Congratulations! Now you know Pompeii: its life, its last day and its rediscovery." }
@@ -210,7 +210,7 @@ muri: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.avif", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"", url:"",
+  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.avif", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"Marco Ober", url:"https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Pompeii,_Exterior,_Sunset.jpg",
     qEn:"The oldest stone amphitheatre we know, twenty thousand fans, and a riot that closed the arena." },
   words: [ { it:"il muro", en:"the wall" }, { it:"la scritta", en:"the writing" }, { it:"votare", en:"to vote" }, { it:"il messaggio", en:"the message" } ]
 },
@@ -275,7 +275,7 @@ anfiteatro: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.avif", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"", url:"",
+  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.avif", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"Commonists", url:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
     qEn:"A cloud shaped like a pine tree, a seventeen-year-old who writes it all down, and his uncle who sails towards the volcano." },
   words: [ { it:"il gladiatore", en:"the gladiator" }, { it:"l'anfiteatro", en:"the amphitheatre" }, { it:"combattere", en:"to fight" }, { it:"la rissa", en:"the riot" } ]
 },
@@ -341,7 +341,7 @@ vesuvio: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/5b87f77d8fda.avif", pos:"50% 50%", alt:"Una vecchia foto di un giardino romano con una vasca di marmo e operai sugli scavi", credit:"", url:"",
+  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/pm-sain.jpg", pos:"50% 50%", alt:"Un dipinto: giovani donne portano ceste di terra agli scavi di Pompei", credit:"Édouard Sain", url:"https://commons.wikimedia.org/wiki/File:Excavations_at_Pompeii_(1865),_by_%C3%89douard_Alexandre_Sain.jpg",
     qEn:"Holes in the hardened ash, an archaeologist with a bucket of plaster, and a gold bracelet that DNA reread in 2024." },
   words: [ { it:"il vulcano", en:"the volcano" }, { it:"la cenere", en:"the ash" }, { it:"la nuvola", en:"the cloud" }, { it:"scappare", en:"to run away" } ]
 },
@@ -409,7 +409,7 @@ calchi: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/c03378667f17.avif", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"", url:"",
+  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/pm-abbondanza.jpg", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"© Ad Meskens / Wikimedia Commons", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg",
     qEn:"A king looking for treasure, an inscription with the town's name, four million visitors and a painting that looks like pizza." },
   words: [ { it:"il gesso", en:"the plaster" }, { it:"il buco", en:"the hole" }, { it:"la forma", en:"the shape" }, { it:"l'archeologo", en:"the archaeologist" } ]
 },
@@ -547,30 +547,30 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  forum:{ src:"../../images/15e5f99bb491.avif", alt:"The ruined forum of Pompeii, with broken columns, brick arches and the steps of a temple, and Mount Vesuvius rising behind under a clear sky", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"", license:"", url:"" },
+  forum:{ src:"../../images/15e5f99bb491.avif", alt:"The ruined forum of Pompeii, with broken columns, brick arches and the steps of a temple, and Mount Vesuvius rising behind under a clear sky", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"Gary Todd", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Forum_(City_Business_Center)_%26_Mt._Vesuvius_(48440863097).jpg" },
   breadfresco:{ src:"../../images/3d037c88ded2.avif", alt:"Roman wall painting: a man in a white toga behind a wooden stall piled with round loaves hands bread to two men and a boy", pos:"50% 50%", cap:"Un dipinto di Pompei: si vende il pane.", credit:"Marie-Lan Nguyen (photo, 2011)", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Sale_bread_MAN_Napoli_Inv9071_n01.jpg" },
   stones:{ src:"../../images/6714bfe97fd8.avif", alt:"A Pompeii street paved with big lava blocks, three raised stepping stones across it, deep wheel ruts between them and high kerbs on both sides", pos:"50% 50%", cap:"Le pietre per attraversare la strada.", credit:"Dvortygirl", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wheel_ruts_Pompeii.JPG" },
   bakery:{ src:"../../images/d2b663eb0e18.avif", alt:"Ruins of a bakery in Pompeii: a brick oven with an arched mouth and several hourglass-shaped millstones of dark lava stone", pos:"50% 50%", cap:"Una panetteria di Pompei, con il forno e le macine.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:The_Pistrinum_(bakery)_on_Vicolo_Storto_(Reg_VII,_Ins_2,_22)_belonging_to_N._Popidius_Priscus,_Pompeii_(14856682197).jpg" },
   thermo:{ src:"../../images/290e08a3ca1a.avif", alt:"An L-shaped marble counter with round holes for jars, and a painted shrine on the wall behind it", pos:"50% 50%", cap:"Il bancone di un thermopolium.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Thermopolium_of_Vetutius_Placidus_opening_directly_onto_the_south_side_of_the_Via_dell%27Abbondanza,_Pompeii_(15042641332).jpg" },
   garum:{ src:"../../images/595cf969987c.jpg", alt:"Mosaic of a white one-handled jar on a dark background, with a black Latin label on its body", pos:"50% 50%", cap:"Un vaso di garum, in un mosaico.", credit:"Claus Ableiter", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Garum_Mosaik_Pompeji.JPG" },
   graffiti:{ src:"../../images/a9393a364074.avif", alt:"Big red Latin letters painted across an old plastered wall", pos:"50% 50%", cap:"Scritte rosse su un muro.", credit:"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)", license:"CC BY-SA", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/" },
-  electoral:{ src:"../../images/101ef148b38b.avif", alt:"Big red painted letters across a long wall", pos:"50% 50%", cap:"Manifesti elettorali su un muro di Pompei.", credit:"", license:"", url:"" },
-  notice:{ src:"../../images/18cb88db45dd.avif", alt:"Faded red Latin letters painted on the plaster beside a doorway", pos:"50% 50%", cap:"Una scritta rossa vicino a una porta.", credit:"", license:"", url:"" },
-  redletters:{ src:"../../images/b7d1e87bebd4.avif", alt:"Close-up of red Latin letters painted on an old plaster wall", pos:"50% 50%", cap:"Lettere rosse dipinte sul muro.", credit:"", license:"", url:"" },
-  amphi:{ src:"../../images/78061279c3a5.avif", alt:"The outside of an oval stone amphitheatre with arches and stairs", pos:"50% 50%", cap:"L'anfiteatro di Pompei.", credit:"", license:"", url:"" },
-  helmet:{ src:"../../images/7413684858fb.avif", alt:"A decorated bronze helmet with a wide brim and a face grille", pos:"50% 50%", cap:"Un elmo da gladiatore.", credit:"", license:"", url:"" },
-  riot:{ src:"../../images/bf24049cec07.avif", alt:"A Roman wall painting of an amphitheatre with small figures fighting inside and around it", pos:"50% 50%", cap:"Un dipinto della rissa all'anfiteatro.", credit:"", license:"", url:"" },
-  vesuvius:{ src:"../../images/bb00af548d4a.avif", alt:"The ruins of the forum of Pompeii with Mount Vesuvius behind", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"", license:"", url:"" },
-  crater:{ src:"../../images/272b42ce61d4.avif", alt:"The huge round crater of Vesuvius seen from above", pos:"50% 50%", cap:"Il cratere del Vesuvio, oggi.", credit:"", license:"", url:"" },
-  pliny:{ src:"../../images/90b1b2eb8130.avif", alt:"A stone relief of a Roman writer seated at a desk, with a Latin inscription", pos:"50% 50%", cap:"Plinio il Giovane, su un rilievo.", credit:"", license:"", url:"" },
-  bryullov:{ src:"../../images/3d0d7a936424.avif", alt:"A huge dramatic painting of people fleeing as buildings fall", pos:"50% 50%", cap:"L'ultimo giorno di Pompei, di Karl Brjullov (1833).", credit:"", license:"", url:"" },
-  casts:{ src:"../../images/efb1130aa6f9.jpg", alt:"White plaster figures of people lying on the ground", pos:"50% 50%", cap:"I calchi di gesso.", credit:"", license:"", url:"" },
-  bracelet:{ src:"../../images/b717fbaf5b69.avif", alt:"A gold bracelet shaped like a coiled snake, with letters inside", pos:"50% 50%", cap:"Il bracciale d'oro a forma di serpente.", credit:"", license:"", url:"" },
-  fiorelli:{ src:"../../images/bddc71c8a8ea.avif", alt:"An old portrait of a man with a beard", pos:"50% 50%", cap:"Giuseppe Fiorelli.", credit:"", license:"", url:"" },
-  excav:{ src:"../../images/5b87f77d8fda.avif", alt:"An old photograph of a Roman garden with a marble basin, and workers on a mound of earth behind", pos:"50% 50%", cap:"Gli scavi di Pompei in una vecchia foto.", credit:"", license:"", url:"" },
-  via:{ src:"../../images/c03378667f17.avif", alt:"A long straight Roman street with stepping stones and ruined houses on both sides", pos:"50% 50%", cap:"Via dell'Abbondanza.", credit:"", license:"", url:"" },
-  crossroads:{ src:"../../images/3472da345098.jpg", alt:"A Roman street corner with big stepping stones across the road and brick houses", pos:"50% 50%", cap:"Un incrocio di Pompei.", credit:"", license:"", url:"" },
-  basilica:{ src:"../../images/58645b8fe39a.avif", alt:"Rows of brick columns in a large ruined hall, with modern bronze statues", pos:"50% 50%", cap:"La basilica di Pompei.", credit:"", license:"", url:"" },
+  electoral:{ src:"../../images/101ef148b38b.avif", alt:"Big red painted letters across a long wall", pos:"50% 50%", cap:"Manifesti elettorali su un muro di Pompei.", credit:"Amadalvarez", license:"CC BY 3.0", url:"https://commons.wikimedia.org/wiki/File:Pompeia-ViaAbundancia-propagandaElectoral-5445.jpg" },
+  notice:{ src:"../../images/pm-scritta.jpg", alt:"Big faded red Latin letters painted on a pale plaster wall in Pompeii, under a small modern roof", pos:"50% 60%", cap:"Grandi lettere rosse su un muro di Pompei.", credit:"Tyler Bell", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Graffito_(43004753422).jpg" },
+  redletters:{ src:"../../images/pm-admiror.jpg", alt:"A drawing of handwriting scratched on a wall in Pompeii, with the Latin text in capitals below: Admiror te paries non cecidisse", pos:"50% 50%", cap:"«Muro, ti ammiro…»: la scritta vera, copiata dal muro.", credit:"Fer.filol", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:2487(Admiror_paries).jpg" },
+  amphi:{ src:"../../images/78061279c3a5.avif", alt:"The outside of an oval stone amphitheatre with arches and stairs", pos:"50% 50%", cap:"L'anfiteatro di Pompei.", credit:"Marco Ober", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Pompeii,_Exterior,_Sunset.jpg" },
+  helmet:{ src:"../../images/7413684858fb.avif", alt:"A decorated bronze helmet with a wide brim and a face grille", pos:"50% 50%", cap:"Un elmo da gladiatore.", credit:"Carole Raddato", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Gladiator_helmet_found_in_Pompeii_and_richly_decorated_with_scenes_of_Greek_mythology,_Gladiators_%E2%80%93_Death_and_Triumph_at_the_Colosseum_exhibition,_Museum_und_Park_Kalkriese_(9618142634).jpg" },
+  riot:{ src:"../../images/bf24049cec07.avif", alt:"A Roman wall painting of an amphitheatre with small figures fighting inside and around it", pos:"50% 50%", cap:"Un dipinto della rissa all'anfiteatro.", credit:"Chappsnet", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Fresco_depicting_the_riot_between_Pompeiians_and_Nucerians_in_the_Pompeii_amphitheater_in_59_CE.jpg" },
+  vesuvius:{ src:"../../images/bb00af548d4a.avif", alt:"The ruins of the forum of Pompeii with Mount Vesuvius behind", pos:"50% 50%", cap:"Il foro di Pompei e il Vesuvio.", credit:"Commonists", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg" },
+  crater:{ src:"../../images/272b42ce61d4.avif", alt:"The huge round crater of Vesuvius seen from above", pos:"50% 50%", cap:"Il cratere del Vesuvio, oggi.", credit:"Pastorius", license:"CC BY 2.5", url:"https://commons.wikimedia.org/wiki/File:Vesuvius_from_plane.jpg" },
+  pliny:{ src:"../../images/90b1b2eb8130.avif", alt:"A stone relief of a Roman writer seated at a desk, with a Latin inscription", pos:"50% 50%", cap:"Plinio il Giovane, su un rilievo.", credit:"JoJan", license:"CC BY 3.0", url:"https://commons.wikimedia.org/wiki/File:C_Plinio_Caecilio_Secundo_(Pliny_the_Younger)_-_Duomo_of_Como.jpg" },
+  bryullov:{ src:"../../images/3d0d7a936424.avif", alt:"A huge dramatic painting of people fleeing as buildings fall", pos:"50% 50%", cap:"L'ultimo giorno di Pompei, di Karl Brjullov (1833).", credit:"Karl Brjullov", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Karl_Briullov,_The_Last_Day_of_Pompeii_(1827%E2%80%931833)_(cropped).jpg" },
+  casts:{ src:"../../images/efb1130aa6f9.jpg", alt:"White plaster figures of people lying on the ground", pos:"50% 50%", cap:"I calchi di gesso.", credit:"Lancevortex", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Garden_of_the_Fugitives_02.jpg" },
+  bracelet:{ src:"../../images/b717fbaf5b69.avif", alt:"A gold bracelet shaped like a coiled snake, with letters inside", pos:"50% 50%", cap:"Il bracciale d'oro a forma di serpente.", credit:"Gary Todd", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Gold_Bracelet_from_Pompeii_(48442962776).jpg" },
+  fiorelli:{ src:"../../images/bddc71c8a8ea.avif", alt:"An old portrait of a man with a beard", pos:"50% 50%", cap:"Giuseppe Fiorelli.", credit:"Wikimedia Commons", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Giuseppe_Fiorelli.jpg" },
+  excav:{ src:"../../images/pm-sain.jpg", alt:"A painting of young women carrying baskets of earth on their heads at the excavations of Pompeii, with Vesuvius behind", pos:"50% 50%", cap:"Gli scavi di Pompei, dipinti da Édouard Sain nel 1865.", credit:"Édouard Sain", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Excavations_at_Pompeii_(1865),_by_%C3%89douard_Alexandre_Sain.jpg" },
+  via:{ src:"../../images/pm-abbondanza.jpg", alt:"A long straight Roman street in Pompeii with big stepping stones across it and ruined houses on both sides", pos:"50% 60%", cap:"Via dell'Abbondanza.", credit:"© Ad Meskens / Wikimedia Commons", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg" },
+  crossroads:{ src:"../../images/pm-scavi1892.jpg", alt:"An old brown photo of a house in Pompeii with four tall columns; behind it a man stands on the earth that has not been dug away yet", pos:"50% 50%", cap:"Una casa trovata negli scavi del 1892. Guarda quanta terra, dietro!", credit:"Alinari / Rijksmuseum", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Pompei_Casa_scoperta_nei_nuovi_scavi_del_1892_(titel_op_object)_Photographicum_Serie_A,_Coll._VI,_Vol_II_(serietitel_op_object),_RP-F-F20178.jpg" },
+  basilica:{ src:"../../images/pm-basilica.jpg", alt:"The ruins of the Basilica of Pompeii: a high stage with columns, stumps of brick columns in front and two visitors", pos:"50% 50%", cap:"La basilica di Pompei.", credit:"Alago", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Basilica.jpg" },
   natura:{ src:"../../images/pm-natura.svg", alt:"Disegno: un piatto d'argento con un pane rotondo, frutta e una coppa di vino", pos:"50% 50%", cap:"Un piatto romano, come nel dipinto del 2023.", credit:"", license:"", url:"" }
 };
 
