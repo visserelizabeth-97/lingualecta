@@ -23,6 +23,6 @@ If something fails, say what and show it. Do not say "done" about something you 
 
 1. Check again if anything changed since the last check.
 2. Push the branch, open a pull request to `main`, merge it with a normal merge. No force push, no other branches, nothing deleted on GitHub.
-   The user gave Claude access to push, pull, and make and merge pull requests with `gh` (28 December 2026). The sandbox blocks its sign-in, so run `git push`, `git pull` and `gh pr …` in the app's Terminal panel, and use that panel for nothing else. If the panel is not there, give the user the command.
+   The user gave Claude access to push, pull, and make and merge pull requests with `gh` (28 December 2026). The sandbox blocks its sign-in, so run `git push`, `git pull` and `gh pr …` in the app's Terminal panel, and use that panel for nothing else. Push with `git -c http.postBuffer=20000000 push …`: without it GitHub answers 401 when there are new photos. If the panel is not there, give the user the command.
 3. GitHub needs a minute or two. Then check the live site: open one changed file with `?v=<something new>` and see that it is the new version.
 4. Tell the user: it is live, what they will see, and that a phone may need one refresh.
