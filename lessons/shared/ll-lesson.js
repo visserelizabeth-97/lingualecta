@@ -364,7 +364,27 @@ function prRound(round){
                   : ["tessere","abbina","completa","grammar","toccafoto","ordina","ascolta","comesidice"];
   return order.map(k=>Q[k]).filter(Boolean);
 }
+/* Italian in Action (../../scenes/): a course with scenes in ll-scenes.js gets a scene after each lesson in place of the practice,
+   and the big scene on the course page in place of "Ripassa il corso" */
+function sceneFor(id){ return LLScenes.BY[APP_ID + "/" + id]; }
+function sceneNow(){ return sceneFor(LESSON.last ? "big" : LESSON.id); }
+function sceneURL(s, from){ return `../../scenes/?s=${s.k}&from=${from}`; }
+const FOX_ASK = "Ready to use the Italian you learned in this lesson in action?", FOX_ASK_BIG = "Ready to use the Italian you learned in this course in action?";
+function sceneOffer(s){
+  return `<div class="proffer scoffer" id="prOffer">
+    <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">${s.big ? FOX_ASK_BIG : FOX_ASK}</div></div>
+    <h3 lang="it">${esc(s.it)}</h3>
+    <p class="prsub">About ${s.min} min</p>
+    <a class="go blue" id="scYes" href="${sceneURL(s, "lesson")}">Yes, let's go!</a>
+    <button class="go ghost" id="prNo">No, thanks <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+}
+function sceneCard(s){
+  const all = LLScenes.full(s.c), did = LLScenes.played(s);
+  return `<a class="sccard ${all && !did ? "" : "soft"}" href="${sceneURL(s, "course")}"><img src="../../${s.img}" alt=""><span class="sct"><i class="${did ? "dn" : ""}">${did ? "✓ Done" : "Italian in Action"}</i><b lang="it">${esc(s.it)}</b><span>${all || did ? `${esc(s.en)} · ${s.min} min` : `Best after all ${s.c.lessons.length} lessons`}</span></span><span class="scgo">${did ? "Again" : "Azione!"}</span></a>`;
+}
 function practiceOffer(){
+  const sc = sceneNow(); if(sc) return sceneOffer(sc);
   if(!PRACTICE[LESSON.id]) return "";
   return `<div class="proffer" id="prOffer">
     <div class="prfox"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ripassiamo?</div></div>
@@ -1005,7 +1025,7 @@ function endHTML(){
     ${prizeHTML(locks, found, all)}
     ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t : `${open} di ${n} lucchetti aperti. ${t}`}</b></div>`}
     <button class="go nudge ${fresh && !all ? "wait" : ""}" id="lockNext" ${all && !found ? "hidden" : ""}>Continua <span aria-hidden="true">↓</span></button>
-    <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
+    <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${sceneNow() || PRACTICE[LESSON.id]?"hidden":""}>
       ${PRIZE.finale ? "" : `<div class="nextbig">
         <div class="nxcard">
           <div class="nxpic"><img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">${nextCredit()}</div>
@@ -1056,7 +1076,7 @@ function openPrize(root, then){
 }
 function showAfter(){
   const after = $("#after"), b = $("#lockNext"); if(b) b.hidden = true; after.hidden = false;
-  if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
+  if(sceneNow()) say(sceneNow().big ? FOX_ASK_BIG : FOX_ASK); else if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
   const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
   scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
@@ -1569,7 +1589,7 @@ function course(){
         <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)}</div></div>
         <div class="go2">${finished(st)?"Ricomincia":(st.step>0?"Continua":"Inizia")}</div>
       </button>`; }).join("")}
-    ${(()=>{ const B = courseBank(), n = B ? B.ids.length : 0; return `<div class="cprac ${n?"":"off"}">
+    ${sceneFor("big") ? sceneCard(sceneFor("big")) : (()=>{ const B = courseBank(), n = B ? B.ids.length : 0; return `<div class="cprac ${n?"":"off"}">
       <div class="cpi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
       <div class="cpt"><b>Ripassa il corso</b><span>${n ? `Parole, grammatica e frasi di ${n===1?"1 lezione":n+" lezioni"} · Practise what you've learned` : "Finish a lesson to practise it · Finisci una lezione per ripassare"}</span></div>
       <button class="go small" id="coursePrac" ${n?"":"disabled"}>Inizia</button></div>`; })()}
@@ -1736,11 +1756,16 @@ function startCourse(){
   if(!S.qa) S.qa = {};
   saveCourse(LID);
   $("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
-  if(S.done && S.step >= STEPS.length-1 && S.view!=="course") restartLesson();
+  /* back from a scene: ?then=1 shows what comes after this lesson, ?course=1 the course page */
+  const ask = new URLSearchParams(location.search), then = ask.has("then") && S.done && S.step >= STEPS.length-1;
+  if(ask.has("then") || ask.has("course")) history.replaceState(null, "", location.pathname + (ask.has("l") ? "?l=" + LESSON.id : ""));
+  if(ask.has("course")) S.view = "course"; else if(then) S.view = "lesson";
+  if(S.done && S.step >= STEPS.length-1 && S.view!=="course" && !then) restartLesson();
   RAW_STEPS = STEPS.slice();
   resolveSlots();
   if(S.view==="course") course(); else lesson();
-  if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);
+  if(then && $("#after")){ $("#after").hidden = false; const b = $("#lockNext"); if(b) b.hidden = true; showAfterNext(true); }
+  else if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);
   document.getElementById("enTop").onclick = ()=>{ EN_ALL = !EN_ALL; try{ localStorage.setItem("ll-en-all", EN_ALL?"1":"0"); }catch(e){} enApply(); if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); };
   new MutationObserver(muts=>{
     let added = false; for(const m of muts) if(m.addedNodes.length){ added = true; break; }

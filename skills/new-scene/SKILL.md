@@ -1,0 +1,101 @@
+---
+name: new-scene
+description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 19 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
+---
+
+# A new scene
+
+In Italian in Action the learner is the main character and uses the Italian of a lesson. It replaces "Practise this lesson" and "Ripassa il corso". More listening, speaking and typing than in a lesson. **Finished example: `scenes/pizza.js`.** Read it first.
+
+| | Miniscene | Big scene |
+|---|---|---|
+| When | after every lesson, except the last one of the course | after the last lesson |
+| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | like a lesson: cards that move down, "Continua", photos, moving drawings, one short story line per page |
+| Length | exactly 8 exercises, about 3 min | 11 exercises and a last page, about 7 min. The first page is an exercise already |
+| Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
+
+A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
+
+## Files
+
+| What | Where |
+|---|---|
+| The list of scenes, topics, phrases to save | `lessons/shared/ll-scenes.js` (`LIST`, `TOPICS`, `PHRASES`) |
+| What happens in the scenes of one course | `scenes/<folder of the course>.js` |
+| The formats (`F.…`), people (`P`), grammar rules (`RULE`) | `scenes/play.js`. Every format has a comment that says what goes in |
+| The page "Italian in Action", rewards | `scenes/page.js`, look: `scenes/scenes.css` |
+| All formats in a table, with what goes in | [formats.md](formats.md) |
+
+## Steps
+
+1. Read the lessons of the course (`course.js`: stories, `WARM`, `PRACTICE`). List per lesson the 5 to 8 words that matter and the sentences the learner has read.
+2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
+3. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
+4. `python3 tools/check.py`: a robot plays every scene and makes mistakes on purpose. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
+5. Photos without a small copy: the user runs `bash tools/small.sh` in the Terminal.
+6. Tell the user which Italian sentences are new. A native speaker has to check them.
+
+Then the course page and the end of each lesson switch from the old practice to the scenes by themselves.
+
+## Rules for the exercises
+
+- Order on the screen: somebody speaks, then the question, then the thing to tap.
+- **Write the missing word:** the word to type was in at least two other exercises before it in the same scene. `check.py` checks this. The background is neutral, not light blue.
+- **Every speaking exercise has "I can't speak right now"**, and every listening exercise "I can't listen right now". The learner then types or taps. It counts for the rest of that scene. The formats do this themselves.
+- "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button everywhere.
+- Wrong: first a hint, then the answer, and the learner writes it. No points taken away, no red screens. What went wrong comes back once at the end ("Once more"), and on another day in a later miniscene.
+- A miniscene has 8 different formats. Start with `F.match`. At least 2 to listen, 2 to speak and 2 to type. Two scenes after each other do not have the same order.
+- Usually one of the 8 uses a word from an earlier lesson of the course (`"From lesson 1"`).
+- Answers that do not fit are a small joke, and the person answers to it: "Sono un portafoglio." "Un portafoglio? Piacere!"
+- Never say how many exercises there are.
+
+## Italian and tone
+
+- A1 to A2: the words of the lesson, plus what you need in such a place (vorrei, quanto costa, dov'è). Present tense. Lines of at most 12 words.
+- Natural spoken Italian. The learner has no known gender: never "bravo" or "sei stanca" to the learner ("Perfetto!" works). The fox is female: "sono stanca".
+- Every line has English, shown only after a tap.
+- `alts` holds other good answers. Think of what a learner would really say.
+- The end of a scene is one dry, funny sentence in English ("You paid, and the fox ate half.") and at least one phrase to save. Choose phrases that help in a real street, not facts from the lesson.
+- Never invent a fact. A photo keeps its credit: `PHO(src, alt, [name + licence, address])`.
+
+## Grammar in a scene
+
+Every scene has one `F.gram("<step>")`, a big scene two. The fox wants something, and the learner needs one small word for it.
+
+- **Which step the learner gets:** the weakest grammar step they have met and do not know well (under 80% or fewer than 3 times), if there is a line for it in this place. If there is none, the step that you wrote in the scene. So the same scene has other grammar for another learner.
+- The answer changes the score of that step (`LLGrammar.practice`), only for a step the learner has met.
+- After a mistake: a purple box "Grammar Spotlight: Refresher" with one rule of one or two short sentences in English. Purple is grammar, blue is Italian in Action.
+- The order of the steps is `PATH` in `lessons/shared/ll-grammar.js` (22 steps). These have a rule in `RULE` and can be asked in a scene:
+
+| Step | What | Rule on the screen |
+|---|---|---|
+| g01.1 | One, many | Words ending in -o change to -i, words ending in -a change to -e. |
+| g41.1 | The: il, la | Il for a masculine word, la for a feminine word. |
+| g41.2 | The, many: i, le | For many: il becomes i, la becomes le. |
+| g08.1 | There is, there are | C'è means there is, for one thing. Ci sono means there are, for many. |
+| g43.1 | Not: non | Non means not and goes before the verb. No is an answer, as in English. |
+| g05.1 | Describing words | A describing word matches its noun: piccolo for a masculine word, piccola for a feminine word. |
+| g03.2 | I and you | For I the verb ends in -o, for you it ends in -i. |
+| g43.2 | Questions: chi, dove | Chi asks who, for a person. Dove asks where, for a place. |
+
+- **Per place** (`at`, such as "street", "market", "pizzeria") the course file needs one fox line for each of these 8 steps: `GRAM.push({ id, at:[…], f:[fox, English], who, gap:[before, word, after], en, re:[answer, English] })`. Keep a word that is typed elsewhere in the scene out of it, and do not let the fox say the answer.
+- Another step in the scenes? Add its rule to `RULE`, and a line for every place that exists. `check.py` says which are missing.
+
+## Topics
+
+Each scene has one practical topic in `TOPICS`: Eating and drinking, Shops and services, Travel, Museums and sights, Friends and family, Health, Phone and messages, Weather and nature, Work and news. A topic without scenes is not shown. Spread the scenes of a course over the topics. Later there can also be scenes without a course.
+
+## Choices of the user, so do not change them
+
+- The fox asks after a lesson: "Ready to use the Italian you learned in this lesson in action?" with "Yes, let's go!" and "No, thanks →".
+- Home: a blue button right above Practise, with a very soft gradient, a small photo and "Play your next scene". Never the name of the scene.
+- Italian page: its own flat card under Words, Grammar and Phrases. "Practise" belongs to those three.
+- The page: the slim blue card with the number played and one gold line (no round checks: they look like a streak; no fox), then "Recommended scenes" (at most 4, "More"; only the first is light blue and big), then "New scenes" with topic buttons, no search bar.
+- Recommended: unplayed scenes of courses that are at least one third done. First the big scene of a finished course, then miniscenes of lessons done.
+- A scene of a finished course, or of a lesson that is done, starts at once, with one small line about the course. Another scene first shows a card with "Do the course first".
+- Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
+- Reward: every 10 scenes, in turn a streak freeze (10, 30, 50) and an animal, 1 of 3 (20, 40, 60). The three animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
+- One typeface everywhere: Inter.
+- Dropped formats: On the phone, The interpreter, Is that my number?, Follow the voice.
+
+The whole story of the design: `docs/project/italian-in-action-2026-12.md`.

@@ -44,7 +44,7 @@ def sharp(c, d):
         if s and not s.endswith('.svg') and not os.path.exists(R + '/' + s.replace('../../', '')): err(f'{c}/{i}', f'cover missing: {s}')
 
 def syntax():
-    fs = [f'{d}/{f}' for d in ('app', 'app/courses', 'lessons/shared') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
+    fs = [f'{d}/{f}' for d in ('app', 'app/courses', 'lessons/shared', 'scenes') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
     fs += [f'lessons/{c}/course.js' for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js')]
     code = 'for(const f of %s){try{new Function(readFile(f).replace(/^let |^const /gm,"var "))}catch(e){print(f+": "+e+" line "+e.line)}}' % json.dumps(fs)
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True)
@@ -177,14 +177,40 @@ def grammar():
     for w, x in d['bad']: err(f'll-grammar.js {w}', x)
 
 def card_photos():
-    """names of the photos on the small cards: one per course and one per topic"""
+    """names of the photos on the small cards: one per course, one per topic and one per scene"""
     t = ''.join(open(f'{R}/{f}', encoding='utf-8').read() for f in ('lessons/shared/ll-courses.js', 'app/catalog.js', 'app/app.js'))
-    return sorted(set(re.findall(r'"?photo"?\s*:\s*\{\s*"?src"?\s*:\s*"images/([\w-]+)\.(?:avif|jpg)"', t)))
+    return sorted(set(re.findall(r'"?photo"?\s*:\s*\{\s*"?src"?\s*:\s*"images/([\w-]+)\.(?:avif|jpg)"', t)) | set(re.findall(r'"([\w-]+)\.avif"', open(f'{R}/lessons/shared/ll-scenes.js', encoding='utf-8').read())))
 def small():
     for n in card_photos():
         p = f'{R}/images/small/{n}.avif'
         if not os.path.exists(p): err(f'images/{n}', 'no light copy for the small cards: run bash tools/small.sh')
         elif os.path.getsize(p) > 150 * 1024: err(f'images/small/{n}.avif', f'too heavy for a small card: {os.path.getsize(p) // 1024} KB (at most 150)')
+
+def scenes(only):
+    """Italian in Action: every scene in ll-scenes.js is right, and a robot plays it to the end (tools/lib/scenes.js)"""
+    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:!!s.topic&&(s.big||s.n>0),last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
+    p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
+    if not m: return err('ll-scenes.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
+    L = json.loads(m.group(1))
+    for s in L:
+        if not s['ok']: err(s['k'], 'unknown topic or lesson in ll-scenes.js')
+        if s['last']: err(s['k'], 'the last lesson of a course has no miniscene: the big scene follows it')
+        if s['img'] and not os.path.exists(f"{R}/{s['img']}"): err(s['k'], f"photo missing: {s['img']}")
+        if not os.path.exists(f"{R}/scenes/{s['dir']}.js"): err(s['k'], f"scenes/{s['dir']}.js is missing")
+    for i in {s['id'] for s in L}:
+        mine = [s for s in L if s['id'] == i]
+        if len(mine) != mine[0]['n']: err(i, f"{len(mine)} scenes in ll-scenes.js, but a course with {mine[0]['n']} lessons needs {mine[0]['n'] - 1} miniscenes and the big scene")
+    def robot(j):
+        k, seed, done = j; store = json.dumps({'lingualecta:action': json.dumps(done)}) if done else ''
+        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), store])};', LIB + 'dom.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
+        if not re.search(r'^JSON', out, re.M): err('scene ' + k, 'stopped: ' + out.strip()[:300])
+        for x in out.splitlines():
+            if x.startswith('!!'): err('scene ' + k, x[3:260])
+    K = [s for s in L if not only or s['dir'] in only]
+    # the last one: a learner with a mistake from an earlier scene, which comes back as one extra exercise
+    jobs = [(s['k'], n, None) for s in K for n in (3, 7, 23, 41)] + [(s['k'], 5, {'mem': {f"x:{o['k']}#0": {'d': '2025-01-01', 'g': 0}}}) for s in K for o in [next(x for x in L if x is not s and not x['k'].endswith('/big'))]]
+    with ThreadPoolExecutor(os.cpu_count() or 4) as ex: list(ex.map(robot, jobs))
+    print(f'Played {len(K)} scenes, {len(jobs)} times.')
 
 def play(j):
     c, l, seed = j; out = js(c, 'play.js', '?l=' + l if l else '', '', '', seed, 'lesson' if l else 'course')
@@ -209,6 +235,7 @@ def main():
         if '--quick' not in sys.argv:
             jobs = [(c, l, s) for c, d in info.items() for l in list(d['lessons']) + [''] for s in ((7, 23, 41, 59) if l else (7, 23))]
             list(ex.map(play, jobs)); print(f'Played {len(jobs)} times.')
+    if '--quick' not in sys.argv: scenes(a)
     for n in notes: print('note ', n)
     for e in dict.fromkeys(errors): print('ERROR', e)
     print(f'\n{len(set(errors))} errors, {len(notes)} notes'); sys.exit(bool(errors))

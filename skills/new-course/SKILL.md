@@ -63,6 +63,7 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
 - Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.
 - One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
 - `PRACTICE` per lesson: 6–8 `words`, 2 `sents`, 2 `order` (with a wrong `trap` word), 2 `gram`.
+- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They take the place of `PRACTICE` on the screen.
 
 ## 6. Photos
 

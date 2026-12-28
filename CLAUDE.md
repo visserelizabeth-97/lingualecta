@@ -11,6 +11,8 @@ Live: https://visserelizabeth-97.github.io/lingualecta/ (GitHub Pages, from `mai
 | `lessons/<course>/` | one course: `course.js` (all content), `course.css`, `index.html` |
 | `lessons/shared/ll-courses.js` | **the list of courses**, the one place where a course is added |
 | `lessons/shared/` | what all courses share. A change here changes every course |
+| `scenes/` | Italian in Action: the page, the player, one file with scenes per course |
+| `lessons/shared/ll-scenes.js` | **the list of scenes**, the one place where a scene is added |
 | `app/` | the main app: Home, Library, Discoveries, Italian |
 | `images/` | photos (`x.avif` with `x.jpg` next to it) and finds (`find-<id>.svg`); `images/small/` = light copies for small cards |
 | `tools/` | `check.py` (tests everything), `preview.py` (a page to look at) |
@@ -28,4 +30,4 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 
 ## Skills
 
-`new-course` · `new-reward` · `app-change` · `check-and-publish`. Their sources are in `skills/`; the active copies are in `.claude/skills/`. Change the source, then ask the user to copy it: `mkdir -p .claude/skills && cp -R skills/* .claude/skills/`
+`new-course` · `new-scene` · `new-reward` · `app-change` · `check-and-publish`. Their sources are in `skills/`; the active copies are in `.claude/skills/`. Change the source, then ask the user to copy it: `mkdir -p .claude/skills && cp -R skills/* .claude/skills/`

@@ -12,6 +12,7 @@ description: Change how the LinguaLecta app or its lessons look or work - Home, 
 | Home, Library, topic pages, Discoveries, Italian, account | `app/app.js`, styles in `app/app.css` |
 | Collections and lock sheet | `app/app.js`: `llColItems`, `LLockSheet` |
 | All lesson screens, questions, practice after a lesson, chest | `lessons/shared/ll-lesson.js` and `.css` |
+| Italian in Action: page, player, exercises | `scenes/`; the list and the rewards: `lessons/shared/ll-scenes.js`. Read the skill `new-scene` first |
 | Courses / locks, finds and looks / drawings of looks | `lessons/shared/` `ll-courses.js` / `ll-finds.js` / `ll-look.js` |
 | Grammar steps and what a learner gets next | `lessons/shared/ll-grammar.js` |
 | Meanings and verb tables | `lessons/shared/ll-words.js` (all courses), `GLOSS` in a `course.js` (one) |
@@ -45,13 +46,14 @@ Search `docs/` for the subject first: many choices were made by the user already
 - The four word cards before a lesson have clear room between them: 22px above and below, 14px beside (`.vgrid`).
 - The chest sits right under the fox, without a gap. Room for the find appears only when the chest opens (last lesson).
 - The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
-- The Grammar Spotlight is always blue, everywhere: lessons, Refresher, "More about this rule" and the Grammar page. Card `#eef4fb`, border `#d7e4f3`, label, highlighted words and links `#2f6aa8`, tiles white. No other card in a lesson has this blue. The questions under it keep the normal colours.
+- Grammar is always light purple, also its tile and buttons. The Grammar Spotlight has that colour, everywhere: lessons, Refresher, "More about this rule" and the Grammar page. Card `#f5f0fc`, border `#e3d8f3`, label, highlighted words and links `#7a5cae`, tiles white. No other card in a lesson has this purple. Blue belongs to Italian in Action (user's choice, 28 Dec 2026). The questions under it keep the normal colours.
 - A grammar step met before: a small fox says "Ricordi?" in a white bubble, and under it the Grammar Spotlight card with the label "Grammar Spotlight: Refresher" (same colours; title and rule show, a tap opens the rest). `foldHTML` in `ll-lesson.js`.
 - The card of the next lesson: photo with the photographer's name small on the photo itself, title, the opening question of that lesson, button. Nothing below the button.
 - "Show the answer" is always the same small button in the middle (`.showans`): thin border, 44px high, no icon, never underlined text, always these words.
 - "I can't listen right now" and "I can't speak right now" are that same button (`.showans`), never a loose text link.
 - Word-order exercises have no line that explains them ("Tocca le parole in ordine"): the empty line is enough.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
+- Purple is grammar, blue (`#2f6aa8`) is Italian in Action, green is phrases, orange is words and Practise. Do not mix them.
 - The orange practice button has the same words on Home and on the Italian page: "Practise", with "11 to review" under it.
 - Small photo cards (Trending, Library, topic pages) show the light copy in `images/small/`, never the full photo: `LCover` with `small`. After a new course or topic photo: `bash tools/small.sh`.
 - Library: a topic with at least one course, also a planned one, is a normal tile that opens. Only a topic without any course is faded, with the see-through label "Coming soon" (same style as "Continue" on Home).

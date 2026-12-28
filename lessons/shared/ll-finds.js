@@ -35,6 +35,6 @@ function card(id, o){
     + '<b class="fc-name">' + f.it + '</b><i class="fc-en">' + f.en + '</i>'
     + '<div class="fc-fact">' + (o.fact || f.fact) + '</div>' + (o.en === false ? "" : '<div class="fc-facten">' + f.factEn + '</div>') + '</div>';
 }
-window.LLFinds = { COURSES:COURSES, FINDS:FINDS, POOLS:POOLS, SETS:SETS, lessonsOf:lessonsOf, count:count, full:full, got:got, lookOpen:lookOpen, setOf:setOf, img:img, card:card,
+window.LLFinds = { COURSES:COURSES, FINDS:FINDS, POOLS:POOLS, SETS:SETS, lessonsOf:lessonsOf, doneIn:doneIn, count:count, full:full, got:got, lookOpen:lookOpen, setOf:setOf, img:img, card:card,
   byKey:function(key){ return Object.keys(COURSES).find(function(id){ return COURSES[id].key===key; }); } };
 })();

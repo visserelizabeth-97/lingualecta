@@ -1,0 +1,46 @@
+/* Plays one scene of Italian in Action to the end, for check.py. args: key seed saved-progress(JSON or "")
+   The robot sometimes answers wrong first, then uses "Show the answer". Prints !! for every problem, JSON {…} at the end. */
+(function () {   /* inside a function: the page has its own names */
+var A = __ARGS, KEY_ = A[0], rs = +A[1] || 1, rnd = n => { rs = (rs * 48271) % 2147483647; return rs % n; };
+globalThis.__store = A[2] ? JSON.parse(A[2]) : {}; __seed(rs * 77);
+location.pathname = "/scenes/"; location.search = "?s=" + KEY_ + "&from=lesson"; __parsePage(__read("index.html"));
+var bad = [], say = x => bad.push(x), tick = ms => { for (var i = 0; i < ms; i += 40) { __advance(40); drainMicrotasks(); } };
+var flush = () => { LOG.forEach(x => { if (/^(ERR|console)/.test(x) && !/ stop$/.test(x)) say(x); }); LOG = LOG.filter(x => /^say /.test(x)); };
+if (typeof setUnhandledRejectionCallback === "function") setUnhandledRejectionCallback((p, e) => { if (e !== "stop") say("REJECTED " + e + " line " + (e && e.line)); });
+Object.getPrototypeOf(document.body).scrollTo = () => {};
+var make = document.createElement; document.createElement = t => { var e = make(t); if (t === "template") e.content = e; return e; };
+document.head.append = s => { try { __loadString(__read(s.src)); s.onload(); } catch (e) { say(s.src + " " + e + " line " + e.line); s.onerror && s.onerror(); } };
+document.querySelectorAll("script").forEach(s => { try { __loadString(__read(s.getAttribute("src"))); } catch (e) { say("LOADERR " + s.getAttribute("src") + " " + e + " line " + e.line); } });
+__advance(50); drainMicrotasks(); tick(400);
+var q = (s, r) => (r || document).querySelector(s), qa = (s, r) => [...(r || document).querySelectorAll(s)], vis = e => e && !e.disabled && !e.hidden;
+var scr = () => { var c = qa(".lcard"); return c.length ? c[c.length - 1] : q(".mx"); };
+var seen = [], cur = null, heads = [], n = 0;
+function type(f) { var i = q("input,textarea", f), b = q(".fb b[lang]", f);
+  if (!b) { if (rnd(3) === 0) { i.value = "xyz"; __fire(f, "submit"); tick(80); } var s = qa(".sbtn", f).find(x => /Show the answer/.test(x.textContent)); if (s) __fire(s, "click"); tick(40); b = q(".fb b[lang]", f); if (!b) return say("no answer shown: " + f.textContent.slice(0, 80)); }
+  i.value = b.textContent; if (i.oninput) i.oninput({}); __fire(f, "submit"); tick(40);
+  if (f.isConnected && q("button[type=submit]", f)) say("its own answer is not accepted: " + b.textContent); }
+var last = "", same = 0;
+while (n++ < 900) {
+  tick(200); flush(); var o = q(".scin"); if (!o) { say("the scene is gone"); break; }
+  var s = scr(); if (!s) continue;
+  if (s !== cur) { if (cur) seen.push(cur.__t); cur = s; s.__t = ""; }
+  var h = q(".xh b", s), ht = h ? h.textContent : ""; if (heads[heads.length - 1] !== ht && ht) heads.push(ht);
+  LOG.forEach(x => { s.__t += " " + x.slice(4).replace(/@.*$/, ""); }); LOG = []; s.__t += " " + s.textContent.replace(/\s+/g, " ").slice(0, 900);
+  var sig = o.outerHTML.length + ht + s.__k; if (sig === last) { if (++same > 60) { say("stuck at: " + ht + " | " + s.textContent.slice(-120)); break; } } else { same = 0; last = sig; }
+  var done = qa(".next").find(b => b.textContent === "Done"); if (done) { if (cur) seen.push(cur.__t); var ps = qa(".mend .psv").length; if (!ps) say("no phrase to save at the end"); __fire(qa(".mend .psv")[0], "click"); __fire(done, "click"); tick(500); flush(); break; }
+  var f = q(".tf", s); if (f && q("button[type=submit]", f)) {
+    if (/^Write the missing word/.test(ht) && !f.__c && !q(".xh span", s)) { f.__c = 1; type(f); var w = norm(q("input", f).value), k = seen.filter(t => norm(t).split(" ").includes(w)).length; if (k < 2) say("«" + w + "» must be typed, but was only in " + k + " exercises before"); continue; }
+    type(f); continue; }
+  var sp = qa(".sbtn", s).find(x => /can't speak/.test(x.textContent)); if (sp && !q(".op", s)) { __fire(sp, "click"); continue; }
+  var sg = qa(".shop button", s); if (sg.length && q(".next.chk", o)) { var no = sg.filter(b => b.classList.contains("no")); if (!s.__l) { s.__l = 1; sg.forEach(b => __fire(b, "click")); } else no.forEach(b => __fire(b, "click")); __fire(q(".next.chk", o), "click"); continue; }
+  var C = [...qa(".op", s), ...qa(".mw", s), ...qa(".chs button", s), ...qa(".toks button", s), ...qa(".slip button", s), ...qa(".seg button", s), ...qa(".chips button", s), ...qa(".dock .next", o)].filter(b => vis(b) && !b.classList.contains("ok") && (b.style.pointerEvents !== "none"));
+  if (C.length) __fire(C[rnd(C.length)], "click");
+}
+if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length - 1]);
+var won = (JSON.parse(__store["lingualecta:action"] || "{}").played || {}); if (!won[KEY_]) say("the scene does not count as played");
+var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
+  if (!LS.BY[KEY_].big && sc.steps.length !== 8) say(sc.steps.length + " exercises (a miniscene has 8)");
+  Object.keys(RULE).forEach(r => { if (!LLGrammar.STEPS.some(x => x.id === r)) say("RULE: unknown grammar step " + r); if (!GRAM.some(g => g.id === r && g.at.includes(sc.at))) say("no fox line for grammar step " + r + " at " + sc.at); }); }
+[...new Set(bad)].forEach(x => __print("!! " + x));
+__print("JSON" + JSON.stringify({ heads, reward: !!q(".rwd"), store: __store }));
+})();
