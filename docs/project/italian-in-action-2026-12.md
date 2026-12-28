@@ -68,7 +68,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 - **Nr. 3:** the word to type has been in at least two other exercises before it in the same scene.
 - When you have to speak, "Show me what to say" stands in front of "Speak" and shows what to say. "Show the answer" is only there when you type.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button (`.showans` in the app).
-- **Every speaking exercise has "I can't speak right now".** You then type the answer, or tap it when there are answers to choose from. It counts for the rest of that scene.
+- **Every speaking exercise has "I can't speak right now".** You then type the answer, or tap it when there are answers to choose from; in "What do you think?" the scene just goes on, without typing (asked by the user). It counts for the rest of that scene.
 - Order on the screen: somebody speaks, then the question, then the thing to tap.
 - Wrong: first a hint, then the answer, and you write it yourself.
 - At least one phrase to save per scene, shown at the end.
@@ -92,7 +92,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 Built (`remember` and `due` in `ll-scenes.js`): a word, an exercise or a saved phrase comes back after 1 day, 3 days, 1 week and 3 weeks. Wrong: back the next day.
 
-- "Match by ear" has 4 words in 2 columns, loudspeakers on the left and meanings on the right, never the Italian word next to the loudspeaker: after a right answer the word takes its place (chosen by the user). "What do you think?" starts with 2 blanks in the sentence, and the button "Speak" comes when both are filled. A word that is due takes the place of the last one.
+- "Match by ear" has 4 words in 2 columns, loudspeakers on the left and meanings on the right, never the Italian word next to the loudspeaker: after a right answer the word takes its place (chosen by the user). "What do you think?" starts with 2 blanks in the sentence and 5 words that all fit in both places (asked by the user), and the button "Speak" comes when both are filled. A word that is due takes the place of the last one.
 - A miniscene gets one exercise extra that went wrong in another scene ("From an earlier scene"), or else a saved phrase to say.
 - The grammar step is the weakest one that the learner has met.
 

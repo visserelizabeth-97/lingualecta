@@ -17,7 +17,7 @@ All approved by the user. They were made with the pizza course: for every new co
 | 11 | The next table | listen to two people: whose is it? | M B | `F.whose([[who, it, en], …], title, [2 names], [{ pic, label, who:0 or 1 }])` |
 | 12 | The shopping list | listen and take the right things | M B | `F.list(who, it, en, title, [[drawing, "il sale", 1 = take it], …], [answer, English])`. Drawings: `ING` |
 | 13 | Send a message | type a message, ticks show what to say | M B T | `F.msg(who, it, en, [[what to say, /pattern/], …], example, en, [answer, English])` |
-| 14 | What do you think? | the sentence has 2 blanks: fill them, then say it | B | `F.opinion(who, it, en, list, list, sentence, English, reaction)` |
+| 14 | What do you think? | the sentence has 2 blanks and one list of 5 words. Every word fits in both places, so every pair in both orders has to be a good sentence | B | `F.opinion(who, it, en, list, sentence, English, reaction)` |
 | 15 | Write what you hear | type the whole sentence | M B T | `F.dict(it, en, who)` |
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say(en, it, { alts, who, re })` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer(who, question, en, { cue, it, en, has:[/pattern/], help, re })` |
@@ -30,7 +30,7 @@ A big scene has `cover` (the opening photo and one English sentence), `story` (b
 
 ```js
 SCENES["pizza/big"] = { at: "dinner", cover: { ph: […], line: "It's evening in Naples. You're hungry." },
-  story: { 0: { ph: […], label: "Napoli, la sera", it: "Entri in una piccola pizzeria a Napoli.", en: "You walk into a small pizzeria in Naples." }, 4: { … } },
+  story: { 0: { ph: […], label: "Napoli, la sera", it: "Arrivi in una piccola pizzeria a Napoli.", en: "You arrive at a small pizzeria in Naples." }, 2: { … }, 4: { … } },
   steps: [ F.reply(…), LINE("Il cameriere ripete l'ordine.", "The waiter repeats the order.", F.slip(…)), … ] }
 ```
 

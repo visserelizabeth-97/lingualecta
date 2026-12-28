@@ -222,9 +222,9 @@ function typed(p, o) {
       first = false; n++; inp.classList.remove("no"); void inp.offsetWidth; inp.classList.add("no"); fb.innerHTML = n === 1 ? (o.hint ? o.hint(inp.value) : "Not yet. Try once more.") : ans; if (o.rule) fb.innerHTML += o.rule; p.down(); };
     sh.onclick = () => { if (!p.ok(t)) return; first = false; n = 2; fb.innerHTML = ans; sh.remove(); inp.focus({ preventScroll: true }); p.down(); }; });
 }
-/* say the answer, or type it. "Show me what to say" stands in front of "Speak"; not when the words are on the screen already (o.seen). o.heard and o.wrote check, o.answer is shown when it does not work */
+/* say the answer, or type it. "Show me what to say" stands in front of "Speak"; not when the words are on the screen already (o.seen): then "I can't speak" just goes on, without typing. o.heard and o.wrote check, o.answer is shown when it does not work */
 function sayOrType(p, o) {
-  const t = p.t, d = p.add(el('<div class="sot"></div>')), type = r => { d.innerHTML = ""; return typed(p, { into: d, area: 1, check: o.wrote, hint: o.hint, answer: o.answer }).then(x => x && r); };
+  const t = p.t, d = p.add(el('<div class="sot"></div>')), type = r => { d.innerHTML = ""; return o.seen ? wait(300).then(() => r) : typed(p, { into: d, area: 1, check: o.wrote, hint: o.hint, answer: o.answer }).then(x => x && r); };
   return new Promise(res => { let first = true, n = 0; if (p.mute || root.classList.contains("nomic")) return type(true).then(res);
     const two = d.appendChild(el(`<div class="two">${o.seen ? "" : '<button class="give">Show me what to say</button>'}<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button></div>`)), mic = $(".mic", two), gv = $(".give", two), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button></div>')), ty = $("button", row);
     const show = () => { if (gv) gv.remove(); lab.innerHTML = `Say: <b lang="it">${esc(o.answer)}</b>`; };
@@ -350,15 +350,20 @@ const F = {
     const w = v => o.test(norm(v)) && nw(v).length > 1, r = await sayOrType(p, { answer: o.it, heard: w, wrote: w, hint: () => o.help }); $$(".sot", p.box).forEach(x => x.remove()); if (!r) p.wrong = true;
     p.me(o.it, o.en); await speak(o.it); p.chk(t); await p.them(who, o.re[0], o.re[1]); },
 
-  /* the sentence starts with 2 blanks. Choose one thing from each row; when both are filled, say it. sentence(a, b) and english(a, b) build it; re(i) = what they say back */
-  opinion: (who, q, qEn, A, B, sentence, english, re) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); const h = head(p, "What do you think? Fill in the blanks."), d = p.add(el("<div class='tua'></div>")); let a = -1, b = -1;
-    d.innerHTML = `<p class="sent" lang="it"></p><div class="chips">${A.map(x => `<button>${x[0]}</button>`).join("")}</div><div class="chips">${B.map(x => `<button>${x[0]}</button>`).join("")}</div>`;
-    const [c1, c2] = $$(".chips", d), it = () => sentence(A[a][0], B[b][0]), full = () => a > -1 && b > -1, hole = (X, i) => i < 0 ? '<span class="hole" role="img" aria-label="blank"></span>' : `<b>${esc(X[i][0])}</b>`,
-      draw = () => { $(".sent", d).innerHTML = esc(sentence("\u0001", "\u0002")).replace("\u0001", () => hole(A, a)).replace("\u0002", () => hole(B, b)); if (full()) { $("b", h).textContent = "Now say it."; done(); } $$("button", c1).forEach((x, i) => x.setAttribute("aria-pressed", i === a)); $$("button", c2).forEach((x, i) => x.setAttribute("aria-pressed", i === b)); };
-    let done; const both = new Promise(r => { done = r; });
-    $$("button", c1).forEach((x, i) => x.onclick = () => { a = i; draw(); speak(A[i][0]); }); $$("button", c2).forEach((x, i) => x.onclick = () => { b = i; draw(); speak(B[i][0]); }); draw(); await both; p.chk(t);
+  /* the sentence starts with 2 blanks and one list of words. Every word fits in both places: a tap puts it in the blue blank, a tap on a blank chooses that blank.
+     So every pair, in both orders, has to be a good sentence. sentence(a, b) and english(a, b) build it; re([i, k]) = what they say back */
+  opinion: (who, q, qEn, W, sentence, english, re) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); const h = head(p, "What do you think? Fill in the blanks."), d = p.add(el("<div class='tua'></div>")); let V = [-1, -1], on = 0, done;
+    d.innerHTML = `<p class="sent" lang="it"></p><div class="chips" lang="it">${W.map(x => `<button>${x[0]}</button>`).join("")}</div>`;
+    const S = $(".sent", d), C = $$("button", $(".chips", d)), full = () => V[0] > -1 && V[1] > -1, it = () => sentence(W[V[0]][0], W[V[1]][0]), both = new Promise(r => { done = r; }),
+      hole = k => `<button class="hole${k === on ? " on" : ""}" aria-label="${V[k] < 0 ? "blank" : esc(W[V[k]][0])}">${V[k] < 0 ? "" : esc(W[V[k]][0])}</button>`,
+      draw = () => { S.innerHTML = esc(sentence("\u0001", "\u0002")).replace("\u0001", () => hole(0)).replace("\u0002", () => hole(1)); $$(".hole", S).forEach((x, k) => x.onclick = () => { on = k; draw(); }); C.forEach((x, i) => x.setAttribute("aria-pressed", V.includes(i))); if (full()) { if (!p.mute && !root.classList.contains("nomic")) $("b", h).textContent = "Now say it."; done(); } };
+    C.forEach((x, i) => x.onclick = () => { const k = V.indexOf(i), was = full(); if (k === on && was) return speak(W[i][0]);
+      if (k > -1 && !was) { V[k] = -1; on = k; return draw(); }   /* a word that is in the sentence goes out again */
+      if (k > -1) V[k] = V[on];                                   /* both full: the two words change places */
+      V[on] = i; if (V[1 - on] < 0) on = 1 - on; speak(W[i][0]); draw(); });
+    draw(); await both; p.chk(t);
     await sayOrType(p, { seen: 1, get answer() { return it(); }, heard: g => said(g, [it()]), wrote: v => fits(v, [it()]), hint: v => holes(v, [it()]) }); p.chk(t); d.remove(); $$(".sot", p.box).forEach(x => x.remove()); h.remove();
-    p.me(it(), english(A[a][1], B[b][1])); await speak(it()); p.chk(t); await p.them(who, ...re(a)); }
+    p.me(it(), english(W[V[0]][1], W[V[1]][1])); await speak(it()); p.chk(t); await p.them(who, ...re(V)); }
 };
 
 /* the formats in which you type. They come in the second half of a scene, with words that you met before. tools/check.py reads this mark */

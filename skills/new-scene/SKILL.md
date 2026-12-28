@@ -10,7 +10,7 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | | Miniscene | Big scene |
 |---|---|---|
 | When | after every lesson, except the last one of the course | after the last lesson |
-| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 3 or 4 photos between the exercises |
+| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 or 5 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
 | Length | exactly 5 exercises, **1 to 2 minutes, really** | 11 or 12 exercises and a last page, **6 minutes at most** |
 | Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
 | Look | the same as in a lesson, all 19 formats | the same as in a lesson, all 19 formats |
@@ -64,7 +64,7 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 ## How a big scene is built
 
 1. **Opening, exactly like a lesson:** a photo fills the screen and slowly zooms out, the title and **one short English sentence** fade in, and "Azione!" scrolls down. The button is blue. Above the title stands a neutral, see-through label "Italian in Action" with the clapperboard (`LLScenes.CIAK`, the symbol used everywhere for Italian in Action); the letters and distances are exactly those of the title card of a lesson (Fraunces, the English title slanted). This goes by itself. The sentence says where you are and what you need ("It's evening in Naples. You're hungry."). It is just you: no fox and no other animal in a big scene.
-2. **The first part of the page:** a new photo (not the one of the opening), **one normal, full Italian sentence that sets the scene** ("Entri in una piccola pizzeria a Napoli.", so not a list of things), and right below it the first exercise. All of it is on the screen at once.
+2. **The first part of the page:** a new photo (not the one of the opening), **one normal, full Italian sentence that sets the scene** ("Arrivi in una piccola pizzeria a Napoli.", so not a list of things), and right below it the first exercise. All of it is on the screen at once.
 3. **The first exercise is always simple, but not easy:** one clear thing to do, little on the screen, no typing and no speaking, but you have to understand the Italian. Use `F.reply(…, title, 1)` with two short answers that look alike ("Per una pizza." / "Per una persona."). `check.py` watches this.
 4. **First half:** listening, tapping and speaking.
 5. **Second half, repetition:** words and sentences of this scene and of all lessons come back: `F.match` with words of all lessons, `F.order`, `F.people`.
@@ -99,7 +99,7 @@ The same sentence in the same format is not repetition, it is the same exercise.
 
 - Order on the screen: somebody speaks, then the question, then the thing to tap.
 - **Write the missing word:** the word to type was in at least two other exercises before it in the same scene. `check.py` checks this. The background is neutral, not light blue.
-- **Every speaking exercise has "I can't speak right now"**, and every listening exercise "I can't listen right now". The learner then types or taps. It counts for the rest of that scene. The formats do this themselves.
+- **Every speaking exercise has "I can't speak right now"**, and every listening exercise "I can't listen right now". The learner then types or taps. Only in "What do you think?" the scene just goes on: the sentence is on the screen already, so copying it teaches nothing. It counts for the rest of that scene. The formats do this themselves.
 - **Every bubble shows its English after a tap**, also the green one with the learner's own answer. So every answer needs its English.
 - **Speaking without answers on the screen:** "Show me what to say" stands in front of "Speak", on the same line. A tap shows what to say. "Show the answer" is only for typing.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button everywhere.

@@ -389,7 +389,9 @@ img,svg{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 /* the sentence you are building stays in sight while you choose the words */
 .sent b{font-weight:600;color:var(--vd)}
-.hole{display:inline-block;width:5.2em;height:1.1em;margin:0 3px;border-bottom:2px solid var(--v);vertical-align:-.15em}
+.hole{display:inline-block;min-width:5.2em;min-height:36px;margin:2px 3px;padding:2px 8px;border:0;border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;background:none;font:inherit;font-weight:600;color:var(--vd);vertical-align:middle;position:relative;transition:background .2s,border-color .2s}
+.hole::after{content:"";position:absolute;inset:-5px 0}
+.hole.on{border-color:var(--v);background:var(--vs)}
 .tua .sent{position:sticky;top:-6px;z-index:1;background:var(--paper);padding:8px 0 10px}
 .sent{font-size:18px;font-weight:500;text-align:center;line-height:1.35}
 /* after you choose a line of the menu only that line stays, so there is room to say it */
