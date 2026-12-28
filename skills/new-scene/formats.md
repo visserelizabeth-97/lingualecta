@@ -4,7 +4,7 @@ All approved by the user. There are 19, one set for both kinds of scenes: 17 can
 
 | Nr | Format | What you do | In | How to write it |
 |---|---|---|---|---|
-| 1 | Match by ear | hear a word, tap what it means | M B | `F.match([["la pizza", "pizza"], …])`, 5 words. A word that was hard before joins by itself |
+| 1 | Match by ear | hear a word, tap what it means | M B | `F.match([["la strada", "the street"], …])`, always 4 words, in 2 columns: loudspeakers and meanings. The Italian word is never next to the loudspeaker. A word that was hard before takes the place of the last one |
 | 2 | Put in order | build the sentence | M B | `F.order(it, en, [3 wrong words], "From lesson 1", [who, answer, English])` |
 | 3 | Write the missing word | type the word, no choices | M B T | `F.gap(before, word, after, en, { who, alts })` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose(it, en, [3 sentences], who)` |

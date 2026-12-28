@@ -130,7 +130,7 @@ class Phone {
   }
   /* what you said. A tap shows the English */
   me(it, en) {
-    const n = el(`<div class="me"><button class="mt" aria-expanded="false">${esc(it)}<span class="en">${esc(en)}</span></button>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mt", n);
+    const n = el(`<div class="me"><button class="mine" aria-expanded="false">${esc(it)}<span class="en">${esc(en)}</span></button>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mine", n);
     b.onclick = () => { const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on); this.reads(on); if (n.parentNode === this.box) this.down(); }; return this.add(n);
   }
   /* somebody reads the English: a miniscene then waits a little longer before the next exercise */
@@ -239,13 +239,14 @@ const GAP = (a, b, w = 7) => el(`<p class="gap" lang="it">${a ? esc(a) + " " : "
 
 /* ---------- the formats ---------- */
 const F = {
-  match: own => async p => { const back = p.big ? null : LS.due("w").find(w => w.en && !own.some(x => x[0] === w.v)), pairs = back ? [...own, [back.v, back.en]] : own, bad = new Set(); head(p, "Hear a word. Tap what it means."); const N = pairs.map((_, i) => i);
+  /* 4 words in 2 columns: the sounds on the left, the meanings on the right. The Italian word is never next to the loudspeaker; "I can't listen" puts it in its place */
+  match: own => Object.assign(async p => { const back = p.big ? null : LS.due("w").find(w => w.en && !own.some(x => x[0] === w.v)), pairs = back ? [...own.slice(0, 3), [back.v, back.en]] : own, bad = new Set(); head(p, "Hear a word. Tap what it means."); const N = pairs.map((_, i) => i);
     const g = p.add(el(`<div class="mt"><div>${shuffle(N).map(i => `<button class="ms" data-i="${i}" aria-label="Sound">${ic(I.sound, 24)}<span lang="it">${esc(pairs[i][0])}</span></button>`).join("")}</div><div>${shuffle(N).map(i => `<button class="mw" data-i="${i}">${esc(pairs[i][1])}</button>`).join("")}</div></div>`)), S = $$(".ms", g);
     let cur = null, first = true; const pick = b => { S.forEach(x => x.classList.remove("on")); cur = b; if (!b) return; b.classList.add("on"); speak(pairs[b.dataset.i][0]); }, next = () => pick(S.find(x => !x.disabled));
     const cb = deaf(p, () => g.classList.add("txt")); S.forEach(b => b.onclick = () => pick(b)); if (p.live) next();
     await new Promise(res => $$(".mw", g).forEach(b => b.onclick = () => { if (!cur) return next();
       if (b.dataset.i === cur.dataset.i) { [b, cur].forEach(x => { x.classList.remove("on"); x.classList.add("ok"); x.disabled = true; }); cur = null; if (S.every(x => x.disabled)) res(); else setTimeout(next, 380); }
-      else { first = false; bad.add(cur.dataset.i); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); speak(pairs[cur.dataset.i][0]); } })); cb.remove(); if (!p.again) pairs.forEach((x, i) => LS.remember("w:" + x[0], !bad.has(String(i)), { en: x[1] })); return first; },
+      else { first = false; bad.add(cur.dataset.i); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); speak(pairs[cur.dataset.i][0]); } })); cb.remove(); if (!p.again) pairs.forEach((x, i) => LS.remember("w:" + x[0], !bad.has(String(i)), { en: x[1] })); return first; }, { words: own.length }),
 
   order: (it, en, traps, old, re) => async p => { const t = p.t; head(p, "Tap the words in the right order.", old); cue(p, en);
     const W = it.split(" "), all = [...W, ...traps], L = p.add(el('<div class="lineb" aria-label="Your sentence"></div>')), C = p.add(el(`<div class="chips">${shuffle(all.map((_, i) => i)).map(k => `<button data-k="${k}" lang="it">${esc(all[k])}</button>`).join("")}</div>`)), h = p.add(el('<div class="fb" role="status"></div>')); let o = [], first = true, n = 0, busy = false;

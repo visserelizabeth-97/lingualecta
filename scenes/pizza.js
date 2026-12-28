@@ -65,7 +65,7 @@ GRAM.push(
 
 /* ---------- after lesson 1: you buy a folded pizza in the street ---------- */
 SCENES["pizza/portafoglio"] = { at: "street", steps: [
-  F.match([["la pizza", "pizza"], ["il venditore", "the seller"], ["la strada", "the street"], ["il portafoglio", "the wallet"], ["il coltello", "the knife"]]),
+  F.match([["il venditore", "the seller"], ["la strada", "the street"], ["il portafoglio", "the wallet"], ["il coltello", "the knife"]]),
   F.choose("La pizza costa poco.", "Pizza costs little.", ["La pasta costa poco.", "La pizza costa poco.", "La pizza costa molto."], "giulia"),
   F.reply("venditore", "Ciao! Che cosa prendi?", "Hi! What are you having?", [
     { it: "Una pizza a portafoglio, per favore.", en: "A folded pizza, please.", re: "Subito! È caldissima.", reEn: "Right away! It's very hot." },
@@ -80,7 +80,7 @@ SCENES["pizza/portafoglio"] = { at: "street", steps: [
 
 /* ---------- after lesson 2: at the market, for your grandmother's sauce ---------- */
 SCENES["pizza/pomodoro"] = { at: "market", steps: [
-  F.match([["il pomodoro", "the tomato"], ["la pianta", "the plant"], ["la salsa", "the sauce"], ["la patata", "the potato"], ["la foglia", "the leaf"]]),
+  F.match([["il pomodoro", "the tomato"], ["la pianta", "the plant"], ["la salsa", "the sauce"], ["la patata", "the potato"]]),
   F.list("nonna", "Ciao tesoro! Per la salsa mi servono sei pomodori e una pianta di basilico. L'olio c'è già!", "Hello darling! For the sauce I need six tomatoes and a basil plant. We already have oil!", "What does your grandmother need?",
     [["pomodori", "i pomodori", 1], ["patate", "le patate"], ["olio", "l'olio"], ["pianta", "la pianta di basilico", 1], ["latte", "il latte"], ["uova", "le uova"]], ["Perfetto! A dopo!", "Perfect! See you later!"]),
   F.repeat("Quanto costano i pomodori?", "How much are the tomatoes?", "giulia"),
@@ -93,7 +93,7 @@ SCENES["pizza/pomodoro"] = { at: "market", steps: [
 
 /* ---------- after lesson 3: a Margherita with Giulia ---------- */
 SCENES["pizza/margherita"] = { at: "pizzeria", steps: [
-  F.match([["la regina", "the queen"], ["la bandiera", "the flag"], ["il re", "the king"], ["il basilico", "basil"], ["il pomodoro", "the tomato"]]),
+  F.match([["la regina", "the queen"], ["la bandiera", "the flag"], ["il basilico", "basil"], ["il pomodoro", "the tomato"]]),
   F.answer("cameriere", "Buonasera! Che pizza prendi?", "Good evening! Which pizza will you have?", { cue: "You want a Margherita.", it: "Prendo una Margherita, per favore.", en: "I'll have a Margherita, please.", has: [/margherita/], help: "Say the name of the pizza too.", re: ["Ah, la pizza della regina!", "Ah, the queen's pizza!"] }),
   F.repeat("La bandiera è verde, bianca e rossa.", "The flag is green, white and red.", "giulia"),
   F.say("A little more basil, please.", "Ancora un po' di basilico, per favore.", { alts: ["Un altro po' di basilico, per favore."], who: "cameriere", re: ["Subito!", "Right away!"] }),
@@ -116,7 +116,7 @@ SCENES["pizza/big"] = { at: "dinner", cover: { ph: ["../images/cover-pizza-forno
   F.reply("cameriere", "Buonasera! Un tavolo per quante persone?", "Good evening! A table for how many people?", [
     { it: "Per una pizza.", en: "For one pizza.", no: 1, re: "Il tavolo è per te, non per la pizza!", reEn: "The table is for you, not for the pizza!" },
     { it: "Per una persona.", en: "For one person.", re: "Perfetto! C'è un tavolo vicino al forno.", reEn: "Perfect! There's a table near the oven." }], "Answer the waiter.", 1),
-  F.match([["il forno", "the oven"], ["la pala", "the peel"], ["il conto", "the bill"], ["la bottiglia", "the bottle"], ["il bicchiere", "the glass"]]),
+  F.match([["il forno", "the oven"], ["il conto", "the bill"], ["la bottiglia", "the bottle"], ["il bicchiere", "the glass"]]),
   F.menu("cameriere", "Oggi la Diavola e la Marinara sono finite.", "Today the Diavola and the Marinara are sold out.", "You want a pizza with mozzarella. Tap it.", { title: "Le pizze", ok: 0,
     lines: [["Margherita", "6 €", "pomodoro, mozzarella, basilico"], ["Diavola", "7 €", "pomodoro, mozzarella, salame piccante"], ["Marinara", "5 €", "pomodoro, aglio, origano, olio"], ["Ortolana", "8 €", "pomodoro, verdure, olio"]],
     then: "Now order it.", it: "Una Margherita, per favore.", en: "A Margherita, please.", test: v => /margherita/.test(v), help: "Ask for one Margherita.", re: ["La pizza della regina! Subito.", "The queen's pizza! Right away."] }),
@@ -127,7 +127,7 @@ SCENES["pizza/big"] = { at: "dinner", cover: { ph: ["../images/cover-pizza-forno
     (a, b) => `Secondo me è ${a} e ${b}.`, (a, b) => `I think it's ${a} and ${b}.`, a => a < 2 ? ["Grazie! Lo dico al pizzaiolo.", "Thank you! I'll tell the pizza maker."] : ["Davvero? Io la adoro!", "Really? I love it!"]),
   F.answer("cameriere", "Tutto bene? Ti serve altro?", "Is everything all right? Do you need anything else?", { cue: "Your pizza needs more basil.", it: "Sì, ancora un po' di basilico, per favore.", en: "Yes, a little more basil, please.", has: [/basilico/, /ancora|altro|piu/], help: "Ask for a little more basil.", re: ["Certo! Subito.", "Of course! Right away."] }),
   /* second half: repeat, and type what you have heard and said before */
-  F.match([["il portafoglio", "the wallet"], ["il pomodoro", "the tomato"], ["la regina", "the queen"], ["la bandiera", "the flag"], ["il conto", "the bill"]]),
+  F.match([["il portafoglio", "the wallet"], ["il pomodoro", "the tomato"], ["la regina", "the queen"], ["la bandiera", "the flag"]]),
   F.order("Il cameriere porta una bottiglia d'acqua.", "The waiter brings a bottle of water.", ["la", "forno", "porto"], ""),
   F.gram("g41.2"),
   LINE("Prendi un caffè e chiedi il conto.", "You have a coffee and ask for the bill.",

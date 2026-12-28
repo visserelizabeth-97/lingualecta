@@ -49,8 +49,8 @@ img,svg{display:block;max-width:100%}
 .th{display:flex;gap:9px;align-items:flex-end;max-width:94%;animation:say .38s cubic-bezier(.22,.8,.26,1);transform-origin:0 100%}
 .bub{border:1.5px solid var(--vl);background:var(--vs);border-radius:18px 18px 18px 5px;padding:9px 13px;text-align:left;font-size:17px;line-height:1.35;color:var(--ink);min-height:44px}
 .bub.fox{background:#fff3df;border-color:#e9d8bd}
-.bub .en,.op .en,.mt .en{display:none;font-size:14px;color:var(--muted);margin-top:3px}
-.show-en .en,.bub.on .en,.mt.on .en{display:block!important}
+.bub .en,.op .en,.mine .en{display:none;font-size:14px;color:var(--muted);margin-top:3px}
+.show-en .en,.bub.on .en,.mine.on .en{display:block!important}
 .bub .nm{display:block;font-size:12px;font-weight:600;color:var(--v);margin-bottom:1px}
 .bub.fox .nm{color:#8a5512}
 .me{align-self:flex-end;max-width:86%;background:var(--sage);border:1.5px solid var(--sageline);border-radius:18px 18px 5px 18px;padding:9px 13px;font-size:17px;line-height:1.35;animation:say .38s cubic-bezier(.22,.8,.26,1);transform-origin:100% 100%}
@@ -228,8 +228,8 @@ img,svg{display:block;max-width:100%}
 .mt>div{display:grid;gap:9px}
 .mt button{width:100%;min-height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 10px;line-height:1.2}
 .ms{color:var(--v)}
-.ms span{display:none;color:var(--ink);font-size:15px;text-align:left}
-.ms.ok span,.txt .ms span{display:block}
+.ms span,.txt .ms svg{display:none}
+.txt .ms span{display:block;color:var(--ink)}
 .ms.on{border-color:var(--v)!important;background:var(--vs)!important}
 .mt .ok{border-color:#c4dcc4;background:#e3f0e3;color:#215a2b;opacity:.75}
 .chs{display:grid;gap:10px}
@@ -366,9 +366,9 @@ img,svg{display:block;max-width:100%}
 .pp .top{padding-left:18px;padding-right:18px}
 .dock:not(.inl){padding-left:22px;padding-right:22px}
 .dock:not(.inl) .next{animation:say .35s cubic-bezier(.22,.8,.26,1)}
-.bub,.mt,.op{padding:11px 15px}
+.bub,.mine,.op{padding:11px 15px}
 .me{padding:0}
-.mt{display:block;width:100%;min-height:44px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.mine{display:block;width:100%;min-height:44px;border:0;background:none;color:inherit;font:inherit;text-align:left}
 .me .psv.t{margin:0 15px 12px auto}
 .tf{gap:14px}.chs{gap:12px}.mt>div{gap:11px}
 #page{padding-left:18px;padding-right:18px}
