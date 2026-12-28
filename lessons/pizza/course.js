@@ -103,6 +103,7 @@ const LESSONS = {
     factEn:"Already 68! The city's records say so. And there are lots of street sellers too." },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il cibo dei poveri" },
+      { k:"photo", f:"dumas" },
       { k:"p", it:"Nel 1835 lo scrittore francese Alexandre Dumas è a Napoli.", en:"In 1835 the French writer Alexandre Dumas is in Naples." },
       { k:"p", it:"Nel suo libro racconta che la pizza è il cibo dei poveri: costa poco e piace a tutti.", en:"In his book he tells that pizza is the food of the poor: it costs little and everyone likes it." }
   ]},
@@ -149,6 +150,7 @@ pomodoro: {
       good:"Giusto! È vero.", bad:"E invece è vero!", fact:"Arriva dall'America nel Cinquecento, sulle navi degli spagnoli. E sembra una pianta pericolosa!", factEn:"It comes from America in the 1500s, on the Spaniards' ships. And it looks like a dangerous plant!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una pianta che fa paura" },
+      { k:"photo", f:"pianta" },
       { k:"p", it:"In Europa molte persone hanno paura del pomodoro. Per loro è un veleno!", en:"In Europe many people are afraid of the tomato. For them it's a poison!" },
       { k:"p", it:"Per molti anni è solo una bella pianta: la mettono nei giardini, ma non la mangiano.", en:"For many years it's just a pretty plant: they put it in their gardens, but they don't eat it." }
     ]},
@@ -425,7 +427,9 @@ const PHOTOS = {
   regina:{ src:"../../images/pizza-regina.avif", alt:"Una vecchia foto in bianco e nero: la regina Margherita con una corona di perle e tante collane", pos:"50% 20%", cap:"La regina Margherita di Savoia, nell'Ottocento.", credit:"H. Le Lieure · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Queen_Margharitha_di_Savoia.jpg" },
   pizzaiolo:{ src:"../../images/pizza-pizzaiolo.avif", alt:"Un pizzaiolo con il cappello bianco mette la pizza nel forno a legna con una lunga pala", pos:"50% 40%", cap:"Un pizzaiolo al forno a legna.", credit:"Dimitri Neyt · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg" },
   damichele:{ src:"../../images/pizza-da-michele.avif", alt:"Una pizza napoletana vista dall'alto: pomodoro, mozzarella, una foglia di basilico e il bordo alto con macchie scure", pos:"50% 50%", cap:"Una pizza dell'Antica Pizzeria da Michele, a Napoli.", credit:"Leandro Neumann Ciuffo", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg" },
-  forno:{ cover:"../../images/cover-pizza-forno.avif", src:"../../images/pizza-forno.avif", alt:"Un forno a legna rotondo con piccole piastrelle rosse, il fuoco acceso dentro e una pala di metallo", pos:"50% 45%", cap:"Un forno a legna per la pizza.", credit:"Zacatillo1", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" }
+  forno:{ cover:"../../images/cover-pizza-forno.avif", src:"../../images/pizza-forno.avif", alt:"Un forno a legna rotondo con piccole piastrelle rosse, il fuoco acceso dentro e una pala di metallo", pos:"50% 45%", cap:"Un forno a legna per la pizza.", credit:"Zacatillo1", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" },
+  dumas:{ src:"../../images/pz-dumas.avif", alt:"Una vecchia foto in bianco e nero dello scrittore Alexandre Dumas", pos:"50% 50%", cap:"Alexandre Dumas, nel 1855.", credit:"Nadar", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Alexander_Dumas_p%C3%A8re_par_Nadar_-_Google_Art_Project.jpg" },
+  pianta:{ src:"../../images/pz-pianta.avif", alt:"Un disegno antico: una pianta con fiori gialli e un grande pomodoro arancione", pos:"50% 50%", cap:"Un pomodoro in un libro di più di 400 anni fa.", credit:"Joris Hoefnagel · rawpixel", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Mira_calligraphiae_monumenta_(Model_Book_of_Calligraphy)_G._Bocskay_1562_J._Hoefnagel_illumination_1596_Ms.20_(86.MV.527)_fol._042_insect_moth_mullein_forget_me_not_and_tomato_(enhanced_image_by_Rawpixel).jpg" }
 };
 
 /* ============================================================

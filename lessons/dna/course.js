@@ -326,6 +326,7 @@ ricetta: {
         good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Tutti diversi, tutti simili" },
+      { k:"photo", f:"occhio" },
       { k:"p", it:"Due persone qualsiasi hanno quasi lo stesso DNA: il 99,9% è uguale!", en:"Any two people have almost the same DNA: 99.9% of it is the same!" },
       { k:"p", it:"Le differenze sono piccole, ma fanno tanto: il colore degli occhi, l'altezza, la voce…", en:"The differences are small, but they do a lot: the colour of your eyes, your height, your voice…" }
     ]},
@@ -507,7 +508,8 @@ const PHOTOS = {
   fragola:{ src:"../../images/c1b26b89792f.avif", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
   base:{ src:"../../images/cfce5591d6c3.avif", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano, dal modello di Watson e Crick del 1953", pos:"50% 50%", cap:"Una «lettera» del modello di Watson e Crick, 1953.", credit:"Science Museum, London / Science and Society Picture Library", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg" },
   elica:{ src:"../../images/cover-dna-modello.avif", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
-  batterio:{ src:"../../images/a029546bf65a.avif", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 50%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" }
+  batterio:{ src:"../../images/a029546bf65a.avif", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 50%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" },
+  occhio:{ src:"../../images/dna-occhio.avif", alt:"Un occhio grigio e verde, molto da vicino", pos:"50% 50%", cap:"Un occhio, da vicino.", credit:"Petr Novák, Wikipedia", license:"CC BY-SA 2.5", url:"https://commons.wikimedia.org/wiki/File:Eye_iris.jpg" }
 };
 
 /* ============================================================

@@ -216,6 +216,7 @@ saline: {
         good:"Giusto!", bad:"No: si ripete!", say:"Nel DNA del microbo c'è un pezzo di trenta lettere che si ripete.", sayEn:"In the microbe's DNA there's a piece of thirty letters that repeats." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un nome difficile" },
+      { k:"photo", f:"mojica" },
       { k:"p", it:"Nel 2001 Mojica e un collega olandese, Ruud Jansen, danno un nome a queste ripetizioni: CRISPR.", en:"In 2001 Mojica and a Dutch colleague, Ruud Jansen, give these repeats a name: CRISPR." },
       { k:"p", it:"Si legge «crisper». In inglese è un nome lungo e difficile, ma tutti dicono solo CRISPR.", en:"You say it 'crisper'. In English it's a long, difficult name, but everyone just says CRISPR." }
     ]},
@@ -583,6 +584,7 @@ kj: {
       ok:0, fact:"Il globulo rosso è molto più grande: circa settanta volte! Le bolle sono piccolissime, per questo arrivano dappertutto.", factEn:"The red blood cell is much bigger: about seventy times! The bubbles are tiny, that's why they get everywhere." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"A casa!" },
+      { k:"photo", f:"chop" },
       { k:"p", it:"KJ riceve la prima dose a febbraio 2025, poi altre due. La medicina funziona, e KJ può mangiare di più.", en:"KJ gets the first dose in February 2025, then two more. The medicine works, and KJ can eat more." },
       { k:"p", it:"A giugno 2025, dopo mesi in ospedale, KJ torna finalmente a casa con i suoi genitori.", en:"In June 2025, after months in hospital, KJ finally goes home with his parents." }
     ]},
@@ -750,7 +752,9 @@ const PHOTOS = {
   kj:{ src:"../../images/cover-crispr-kj.avif", alt:"Un neonato dorme tranquillo su una coperta bianca", pos:"50% 50%", cap:"Un neonato che dorme (non è KJ).", credit:"Elizabeth", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg" },
   pomodori:{ cover:"../../images/cover-pizza-pomodoro.avif", src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
   spaghetti:{ src:"../../images/1be14b3af268.avif", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina", pos:"50% 50%", cap:"Spaghetti.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
-  margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" }
+  margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" },
+  mojica:{ src:"../../images/cr-mojica.avif", alt:"Francis Mojica, un uomo con gli occhiali e la camicia blu", pos:"50% 50%", cap:"Francis Mojica, nel 2019.", credit:"Manuel Castells", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:FCMM_2019.jpg" },
+  chop:{ src:"../../images/cr-chop.avif", alt:"Un grande ospedale moderno con tante finestre", pos:"50% 50%", cap:"L'ospedale di KJ, a Philadelphia.", credit:"ajay_suresh", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Children%27s_Hospital_of_Philadelphia_(CHOP)_(53590379823).jpg" }
 };
 
 /* ============================================================

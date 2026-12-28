@@ -231,6 +231,7 @@ anfiteatro: {
       fact:"È un elmo da gladiatore, trovato a Pompei. La griglia protegge il viso.", factEn:"It's a gladiator's helmet, found in Pompeii. The grille protects the face." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lo spettacolo" },
+      { k:"photo", f:"gladiatori" },
       { k:"p", it:"I gladiatori combattono davanti al pubblico. Ci sono anche cacce con animali selvatici.", en:"Gladiators fight in front of the crowd. There are also hunts with wild animals." },
       { k:"p", it:"Spesso i gladiatori sono schiavi. Ma i più bravi diventano famosi, come i calciatori di oggi.", en:"Gladiators are often slaves. But the best ones become famous, like today's footballers." }
     ]},
@@ -307,6 +308,7 @@ vesuvio: {
         good:"Giusto! Come un pino.", bad:"No: come un pino!", say:"Plinio vede una nuvola alta e larga, come un pino.", sayEn:"Pliny sees a tall, wide cloud, like a pine tree." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lo zio Plinio" },
+      { k:"photo", f:"miseno" },
       { k:"p", it:"Suo zio, Plinio il Vecchio, comanda le navi romane a Miseno. Parte con le navi per aiutare le persone vicino al vulcano.", en:"His uncle, Pliny the Elder, commands the Roman fleet at Misenum. He sets off with the ships to help the people near the volcano." },
       { k:"p", it:"Ma non torna: muore sulla spiaggia di Stabia.", en:"But he doesn't come back: he dies on the beach at Stabiae." }
     ]},
@@ -563,7 +565,9 @@ const PHOTOS = {
   via:{ cover:"../../images/cover-pompei-scavi.avif", src:"../../images/pm-abbondanza.avif", alt:"A long straight Roman street in Pompeii with big stepping stones across it and ruined houses on both sides", pos:"50% 60%", cap:"Via dell'Abbondanza.", credit:"© Ad Meskens / Wikimedia Commons", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg" },
   crossroads:{ src:"../../images/pm-scavi1892.jpg", alt:"An old brown photo of a house in Pompeii with four tall columns; behind it a man stands on the earth that has not been dug away yet", pos:"50% 50%", cap:"Una casa trovata negli scavi del 1892. Guarda quanta terra, dietro!", credit:"Alinari / Rijksmuseum", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Pompei_Casa_scoperta_nei_nuovi_scavi_del_1892_(titel_op_object)_Photographicum_Serie_A,_Coll._VI,_Vol_II_(serietitel_op_object),_RP-F-F20178.jpg" },
   basilica:{ src:"../../images/pm-basilica.avif", alt:"The ruins of the Basilica of Pompeii: a high stage with columns, stumps of brick columns in front and two visitors", pos:"50% 50%", cap:"La basilica di Pompei.", credit:"Alago", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Basilica.jpg" },
-  natura:{ src:"../../images/pm-natura.svg", alt:"Disegno: un piatto d'argento con un pane rotondo, frutta e una coppa di vino", pos:"50% 50%", cap:"Un piatto romano, come nel dipinto del 2023.", credit:"", license:"", url:"" }
+  natura:{ src:"../../images/pm-natura.svg", alt:"Disegno: un piatto d'argento con un pane rotondo, frutta e una coppa di vino", pos:"50% 50%", cap:"Un piatto romano, come nel dipinto del 2023.", credit:"", license:"", url:"" },
+  gladiatori:{ src:"../../images/pm-gladiatori.avif", alt:"Un mosaico romano: due gladiatori combattono", pos:"50% 50%", cap:"Due gladiatori in un mosaico romano, a Roma.", credit:"Daderot", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Gladiators,_fragment,_Roman,_300-400_AD,_marble_and_limestone_mosaic_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04939.jpg" },
+  miseno:{ src:"../../images/pm-miseno.avif", alt:"Miseno vista dall'alto: le case, la spiaggia e il mare", pos:"50% 50%", cap:"Miseno oggi.", credit:"Giuseppe Guida", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Bacoli_(NA)._Lago_Miseno,_spiaggia_di_Miliscola_e_Capo_Miseno.jpg" }
 };
 
 /* ============================================================

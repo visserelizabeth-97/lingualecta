@@ -179,6 +179,7 @@ zanzare: {
       fact:"Circa 3.500! Ma solo una quarantina portano la malaria.", factEn:"About 3,500! But only about forty carry malaria." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una scelta difficile" },
+      { k:"photo", f:"rondine" },
       { k:"p", it:"Il gene drive può salvare tanti bambini. Ma una volta fuori, non si può fermare.", en:"A gene drive could save lots of children. But once it's out, it can't be stopped." },
       { k:"p", it:"E gli uccelli e i pesci che mangiano le zanzare? Per ora le zanzare restano nelle gabbie di Terni.", en:"And what about the birds and fish that eat mosquitoes? For now the mosquitoes stay in the Terni cages." }
     ]},
@@ -244,6 +245,7 @@ lupi: {
       ok:0, fact:"Il metalupo! Era più pesante e aveva la testa più larga e i denti più forti.", factEn:"The dire wolf! It was heavier and had a wider head and stronger teeth." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Perché?" },
+      { k:"photo", f:"lupo" },
       { k:"p", it:"Colossal dice: «Così impariamo a salvare gli animali in pericolo», come il lupo rosso, che oggi è quasi scomparso.", en:"Colossal says: 'This way we learn to save endangered animals,' like the red wolf, which today has almost disappeared." },
       { k:"p", it:"Altri chiedono: «È giusto spendere tanti soldi per un animale che non c'è più?»", en:"Others ask: 'Is it right to spend so much money on an animal that no longer exists?'" }
     ]},
@@ -363,6 +365,7 @@ decide: {
         good:"Giusto! Chi paga?", bad:"No: chi paga?", say:"Gli esperti chiedono: è sicuro? È giusto? E chi paga?", sayEn:"Experts ask: is it safe? Is it fair? And who pays?" } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Le regole nel mondo" },
+      { k:"photo", f:"parlamento" },
       { k:"p", it:"Molti paesi vietano di cambiare il DNA degli embrioni per far nascere un bambino. Anche l'Italia lo vieta.", en:"Many countries ban changing embryos' DNA to have a baby. Italy bans it too." },
       { k:"p", it:"Per le piante e gli animali, invece, le regole cambiano da paese a paese. Nel 2026 l'Europa approva nuove regole per le piante.", en:"For plants and animals, on the other hand, the rules vary from country to country. In 2026 Europe approves new rules for plants." }
     ]},
@@ -467,7 +470,10 @@ const PHOTOS = {
   mammut:{ src:"../../images/ig-mammut-909a3b.avif", alt:"Foto 3", pos:"50% 50%", cap:"", credit:"Royal BC Museum, Wikimedia Commons", license:"CC BY-SA", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
   skullwall:{ src:"../../images/ig-direwolf-wall.avif", alt:"Un muro arancione con tanti crani di metalupo", pos:"50% 50%", cap:"Il muro dei crani di metalupo a La Brea, Los Angeles.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" },
   embrione:{ src:"../../images/cc-embrione.svg", alt:"Disegno: un embrione di quattro cellule", pos:"50% 45%", cap:"Un embrione di poche cellule.", credit:"", license:"", url:"" },
-  atene:{ cover:"../../images/cover-chi-decide.avif", src:"../../images/2c742f916d27.avif", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", pos:"50% 40%", cap:"La Scuola di Atene di Raffaello.", credit:"Raffaello, pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" }
+  atene:{ cover:"../../images/cover-chi-decide.avif", src:"../../images/2c742f916d27.avif", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", pos:"50% 40%", cap:"La Scuola di Atene di Raffaello.", credit:"Raffaello, pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" },
+  rondine:{ src:"../../images/ch-rondine.avif", alt:"Una rondine vola sull'acqua", pos:"50% 50%", cap:"Una rondine cerca insetti da mangiare.", credit:"Cindy kuiphuis", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Boerenzwaluw.jpg" },
+  lupo:{ src:"../../images/ch-lupo.avif", alt:"Un lupo rosso guarda verso di te", pos:"50% 50%", cap:"Un lupo rosso.", credit:"Red Wolf Recovery Program", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Captive_male_red_wolf_-_6189869328.jpg" },
+  parlamento:{ src:"../../images/ch-parlamento.avif", alt:"La grande sala del Parlamento europeo, piena di persone", pos:"50% 50%", cap:"Il Parlamento europeo, a Strasburgo.", credit:"Diliff", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg" }
 };
 
 /* ============================================================
