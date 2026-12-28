@@ -4,7 +4,7 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (26 phones, 6 rows)
 
 ## Decisions from the user's review
 - Removed: "Ricorda, poi scegli" and the extra everyday-phrase cards (Fame da lupo, Freddo cane, Davvero, Vetro). Formats are renumbered 1–9.
-- Ascolta e scegli: a quiet "I can't listen right now" link skips the exercise and shows the answer.
+- Ascolta e scegli: a small "I can't listen right now" button (same design as "Show the answer") skips the exercise and shows the answer.
 - Tocca la parola: the sentence reads like normal text, with small gaps between the tappable words.
 - Trova l'errore: no Grammar Spotlight strip on the exercise.
 - Scrivi la parola: no "La parola che manca" label.

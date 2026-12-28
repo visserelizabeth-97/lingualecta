@@ -299,7 +299,7 @@ XQ.ripeti = {
         <p class="rpline">${lit}</p></div>
       <p class="en" style="display:block;text-align:center">${esc(st.en)}</p>
       ${a.end ? `<div class="qfb good"><b>${a.mic ? (heard.length >= Math.ceil(ws.length*0.6) ? "Bravissimo! Si capisce benissimo." : "Bene! Le parole verdi si capiscono.") : "Bene!"}</b></div>`
-        : `<button class="xqlink rpskip" onclick="xqSaid(${i})">I can't speak right now</button>`}`;
+        : `<button class="showans" onclick="xqSaid(${i})">I can't speak right now</button>`}`;
   }
 };
 function xqSaid(i){ const a = Object.assign({}, S.qa[i] || {}); a.end = true; a.rec = false; try{ XQREC && XQREC.abort(); }catch(e){} SFX.pick(); xqSet(i, a); }
@@ -420,7 +420,7 @@ function prDraw(){
       `<p class="qsent ${q.f==="ascolta"?"c":""}">${esc(parts[0])}<span class="blank ${a!=null?"ok":""}">${a!=null?esc(s.gap):"&nbsp;"}</span>${esc(parts.slice(1).join(s.gap))}</p>
        <p class="en" style="display:block${q.f==="ascolta"?";text-align:center":""}">${esc(s.en)}</p>
        <div class="choices ${q.f==="ascolta"?"col":""}">${opts.map((o,k)=>`<button class="qopt ${a==="skip"?(k===ok?"right":"dim"):cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>
-       ${q.f==="ascolta" && a==null ? `<button class="qskip" id="prSkip">I can't listen right now</button>` : ""}`;
+       ${q.f==="ascolta" && a==null ? `<button class="showans" id="prSkip">I can't listen right now</button>` : ""}`;
     q.ok = ok;
   }
   else if(q.f==="significa" || q.f==="comesidice"){
@@ -679,7 +679,7 @@ function quizBody(st, i){
       <p class="en" style="text-align:center">${esc(st.en)}</p>
       <div class="choices col">${st.opts.map((o,k)=>`<button class="qopt ${skipped ? (k===st.ok?"right":"dim") : optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}>${esc(o)}</button>`).join("")}</div>
       ${done ? `<div class="qfb ${skipped?"skip":(right?"good":"bad")}"><b>${esc(skipped?st.skipped:(right?st.good:st.bad))}</b></div>`
-             : `<button class="qskip js-skip" data-q="${i}">I can't listen right now</button>`}`;
+             : `<button class="showans js-skip" data-q="${i}">I can't listen right now</button>`}`;
   }
   if(st.q==="scegli"){
     const done = a!=null, right = a===st.ok;
@@ -705,7 +705,7 @@ function quizBody(st, i){
       ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><button class="qopt abbt right snd js-saytext" data-t="${esc(p[0])}">${ICON.soundOn}<span>${esc(p[0])}</span></button><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>
         <div class="qfb ${skipped?"skip":"good"}"><b>${skipped?"Nessun problema!":"Perfetto! Hai sentito bene."}</b></div>`
       : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,k)).join("")}</div><div>${st.order.map(k=>t("w",k)).join("")}</div></div>
-        <button class="qskip js-skip" data-q="${i}">I can't listen right now</button>`}`;
+        <button class="showans js-skip" data-q="${i}">I can't listen right now</button>`}`;
   }
   if(st.q==="abbina"){
     const m = (a && a.m) || [], done = m.length===st.pairs.length;

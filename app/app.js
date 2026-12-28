@@ -2958,7 +2958,7 @@ function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt
   full&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh("button",{key:o+k,type:"button",className:"pq-opt "+st(o),disabled:!!x,onClick:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term?"":"ABC"[k]),o))),
-  lis&&!x&&LLh("button",{type:"button",className:"pq-skip",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
+  lis&&!x&&LLh("button",{type:"button",className:"showans",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
   (0,pi.jsx)(PQFb,{x,it}))}
 /* 4: Abbina le coppie */
 function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(0,vn.useState)([]),[bad,setBad]=(0,vn.useState)(null),[miss,setMiss]=(0,vn.useState)({});
