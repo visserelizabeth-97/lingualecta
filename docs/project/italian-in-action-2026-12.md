@@ -17,6 +17,7 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 - 6 minutes at most: 11 or 12 exercises. Regular exercises (matching words, putting words in order) and enough repetition, most of all at the end.
 - **All 19 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, equally wide answers, one wide button "Speak".
 - **Typing comes in the second half**, with words the learner has already met. `check.py` watches this.
+- A tap on your own green answer shows the English, just like a tap on what the other person says. A miniscene then waits a little longer before it goes on.
 - No hurry: "Answer quickly" became "Listen and answer", and the question does not repeat itself after 8 seconds.
 - What people say is never on top of a photo; their small round picture stays.
 

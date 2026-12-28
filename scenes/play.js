@@ -124,11 +124,18 @@ class Phone {
     x.innerHTML = o.hidden ? wavy : full; n.isConnected ? this.down() : this.add(n);
     const talkit = async slow => { b.classList.add("speaking"); await speak(it, who, slow); b.classList.remove("speaking"); };
     let shown = !o.hidden; n.show = () => { if (!shown) { shown = true; x.innerHTML = full; fold(n.sb); this.down(); } };
-    b.onclick = () => { if (shown && !p.en) b.classList.toggle("on"); talkit(o.hidden && !shown); };
+    b.onclick = () => { if (shown && !p.en) this.reads(b.classList.toggle("on")); talkit(o.hidden && !shown); };
     if (o.hidden) { n.sb = el(`<button class="sbtn">I can't listen right now</button>`); n.sb.onclick = () => { n.show(); }; this.add(n.sb); }
     this.last = n; if (this.live) { await talkit(); this.chk(t); } return n;
   }
-  me(it, en) { return this.add(el(`<div class="me">${esc(it)}<span class="en" style="display:${this.en ? "block" : "none"};font-size:14px;color:var(--muted)">${esc(en || "")}</span>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`)); }
+  /* what you said. A tap shows the English */
+  me(it, en) {
+    const n = el(`<div class="me"><button class="mt" aria-expanded="false">${esc(it)}<span class="en">${esc(en)}</span></button>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mt", n);
+    b.onclick = () => { const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on); this.reads(on); this.down(); }; return this.add(n);
+  }
+  /* somebody reads the English: a miniscene then waits a little longer before the next exercise */
+  reads(on) { this.till = on ? Date.now() + 3500 : 0; }
+  async rest() { await wait(800); while (Date.now() < (this.till || 0)) await wait(100); }
   /* your turn: say one of the answers, or tap it. re = what the other person says back; no:true = that answer does not fit */
   async reply(opts, o = {}) {
     const t = this.t, d = this.place(); d.innerHTML = "";
@@ -268,7 +275,7 @@ const F = {
     const r = await typed(p, { area: 1, answer: it, check: v => fits(v, [it]), hint: v => holes(v, [it]) }); s.remove(); $(".tf", p.box).remove(); await good2(p, it, en, who); return r; },
 
   say: (en, it, o = {}) => async p => { const A = [it, ...(o.alts || [])]; head(p, "Say it in Italian.", o.old); cue(p, en);
-    const r = await sayOrType(p, { answer: it, heard: g => said(g, A), wrote: v => fits(v, A), hint: v => holes(v, A) }); $$(".sot", p.box).forEach(x => x.remove()); p.me(it); await speak(it); if (o.re) { const t = p.t; p.chk(t); await p.them(o.who, o.re[0], o.re[1]); } return r; },
+    const r = await sayOrType(p, { answer: it, heard: g => said(g, A), wrote: v => fits(v, A), hint: v => holes(v, A) }); $$(".sot", p.box).forEach(x => x.remove()); p.me(it, en); await speak(it); if (o.re) { const t = p.t; p.chk(t); await p.them(o.who, o.re[0], o.re[1]); } return r; },
 
   /* o.has = what must be in the answer; the rest is free */
   answer: (who, q, qEn, o) => async p => { const t = p.t; head(p, o.title || "Listen and answer.", o.old); p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; if (o.cue) p.add(el(`<div class="card2">${o.cue}</div>`));
@@ -370,8 +377,8 @@ class Mini extends Phone {
   async loop() {
     const t = this.t, L = this.sc.steps, miss = []; let done = 0;
     try { for (let i = 0; i < L.length; i++) { this.bar(done / L.length); if (i) await this.out(); this.screen(); if (!i && this.sc.from) this.card.append(el(this.sc.from)); this.wrong = false;
-        const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (ok) done++; else miss.push(L[i]); this.sc.result(i, ok); this.bar(done / L.length); await wait(800); this.chk(t); }
-      this.again = true; for (const x of miss) { await this.out(); this.screen(); await x(this); this.chk(t); this.bar(++done / L.length); await wait(800); this.chk(t); }
+        const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (ok) done++; else miss.push(L[i]); this.sc.result(i, ok); this.bar(done / L.length); await this.rest(); this.chk(t); }
+      this.again = true; for (const x of miss) { await this.out(); this.screen(); await x(this); this.chk(t); this.bar(++done / L.length); await this.rest(); this.chk(t); }
       this.bar(1); await this.out(); this.screen(); this.sc.end(this); this.over = true; ACTIVE = null; this.btn("Done", this.sc.won);
     } catch (e) { if (e !== "stop") throw e; }
   }
