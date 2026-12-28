@@ -86,7 +86,7 @@
  },
  {
   "id":"draghi",
-  "topicId":"fantasy",
+  "topicId":"pop",
   "alsoIn":["miti"],
   "title":"Dragons",
   "titleIt":"Draghi",
@@ -295,128 +295,6 @@
    {"id":"borse","n":5,"title":"Le borse di lusso","titleEn":"Luxury Handbags","blurb":"","motif":"bag","funFact":"In 1994 Jane Birkin sold her first Birkin at a charity auction. Thirty years later, the same bag became the most expensive in the world.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"marketing/borse@A2","lessonKey":"marketing/borse","level":"A2","patterns":true,"hook":{"imageId":"bo-basket"},"images":[{"id":"bo-basket","src":"images/bo-basket.avif","title":"Locally made hand bag in Ghana.jpg","creator":"Hasslaebetch","sourceUrl":"https://commons.wikimedia.org/wiki/File:Locally_made_hand_bag_in_Ghana.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":true,"alt":"A woven straw basket bag with two long leather handles","caption":"A straw basket bag, like the one Jane Birkin carried.","ratio":0.75}]},"journeyA1":{"later":true,"id":"marketing/borse@A1","lessonKey":"marketing/borse","level":"A1","patterns":true,"hook":{"imageId":"bo-basket"},"images":[{"id":"bo-basket","src":"images/bo-basket.avif","title":"Locally made hand bag in Ghana.jpg","creator":"Hasslaebetch","sourceUrl":"https://commons.wikimedia.org/wiki/File:Locally_made_hand_bag_in_Ghana.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":true,"alt":"A woven straw basket bag with two long leather handles","caption":"A straw basket bag, like the one Jane Birkin carried.","ratio":0.75}]}},
    {"id":"red-bull","n":6,"title":"Red Bull ti mette le ali","titleEn":"Red Bull Gives You Wings","blurb":"","motif":"star","funFact":"Felix Baumgartner's capsule is now in an air and space museum near Washington, together with his suit and parachute.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"marketing/red-bull@A2","lessonKey":"marketing/red-bull","level":"A2","patterns":true,"hook":{"imageId":"rb-capsule"},"images":[{"id":"rb-capsule","src":"images/rb-capsule.avif","title":"Capsule from Sage Cheshire CAP1 'N502FB Red Bull Stratos' (51263864727).jpg","creator":"Alan Wilson from Peterborough, Cambs, UK","sourceUrl":"https://commons.wikimedia.org/wiki/File:Capsule_from_Sage_Cheshire_CAP1_%E2%80%98N502FB_Red_Bull_Stratos%E2%80%99_(51263864727).jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0","modified":true,"alt":"The silver Red Bull Stratos capsule on display in an aviation museum","caption":"The Stratos capsule, now in a museum near Washington.","ratio":0.6667}]},"journeyA1":{"later":true,"id":"marketing/red-bull@A1","lessonKey":"marketing/red-bull","level":"A1","patterns":true,"hook":{"imageId":"rb-capsule"},"images":[{"id":"rb-capsule","src":"images/rb-capsule.avif","title":"Capsule from Sage Cheshire CAP1 'N502FB Red Bull Stratos' (51263864727).jpg","creator":"Alan Wilson from Peterborough, Cambs, UK","sourceUrl":"https://commons.wikimedia.org/wiki/File:Capsule_from_Sage_Cheshire_CAP1_%E2%80%98N502FB_Red_Bull_Stratos%E2%80%99_(51263864727).jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0","modified":true,"alt":"The silver Red Bull Stratos capsule on display in an aviation museum","caption":"The Stratos capsule, now in a museum near Washington.","ratio":0.6667}]}},
    {"id":"san-valentino","n":7,"title":"San Valentino","titleEn":"Valentine's Day","blurb":"","motif":"lily","funFact":"Esther Howland sold so many cards that in America she's called 'the Mother of the American Valentine'.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"marketing/san-valentino@A2","lessonKey":"marketing/san-valentino","level":"A2","patterns":true,"hook":{"imageId":"sv-hayez"},"images":[{"id":"sv-hayez","src":"images/sv-hayez.avif","title":"El Beso (Pinacoteca de Brera, Milán, 1859).jpg","creator":"Francesco Hayez","sourceUrl":"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg","license":"Public domain","licenseUrl":"","modified":false,"alt":"Hayez's painting The Kiss: a man in a brown cloak and hat kisses a woman in a pale blue silk dress","caption":"Francesco Hayez, «Il bacio», 1859.","ratio":0.8029}]},"journeyA1":{"later":true,"id":"marketing/san-valentino@A1","lessonKey":"marketing/san-valentino","level":"A1","patterns":true,"hook":{"imageId":"sv-hayez"},"images":[{"id":"sv-hayez","src":"images/sv-hayez.avif","title":"El Beso (Pinacoteca de Brera, Milán, 1859).jpg","creator":"Francesco Hayez","sourceUrl":"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg","license":"Public domain","licenseUrl":"","modified":false,"alt":"Hayez's painting The Kiss: a man in a brown cloak and hat kisses a woman in a pale blue silk dress","caption":"Francesco Hayez, «Il bacio», 1859.","ratio":0.8029}]}}
-  ]
- },
- {
-  "id":"creature-fantasy",
-  "topicId":"fantasy",
-  "title":"The Most Fascinating Creatures of Fantasy",
-  "titleIt":"Le creature più affascinanti del fantasy",
-  "tagline":"From unicorns to Dementors, Ents to Spren: the monsters we keep inventing.",
-  "motif":"mask",
-  "hue":"lapis",
-  "description":"From unicorns to Dementors, Ents to Spren: the monsters we keep inventing.",
-  "modules":[
-   {"id":"classiche","n":1,"title":"Draghi, elfi e unicorni","titleEn":"Dragons, Elves and Unicorns","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"potter","n":2,"title":"Dissennatori e Mollicci","titleEn":"Dementors and Boggarts","blurb":"","motif":"mask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"tolkien","n":3,"title":"Ent e Balrog","titleEn":"Ents and Balrogs","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"spren","n":4,"title":"Gli Spren","titleEn":"The Spren","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"estranei","n":5,"title":"Gli Estranei e i Figli della Foresta","titleEn":"The White Walkers and the Children of the Forest","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
-   {"id":"mostri","n":6,"title":"Chasmfiend, Mimic e Sarlacc","titleEn":"Chasmfiends, Mimics and the Sarlacc","blurb":"","motif":"helmet","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"vampiri",
-  "topicId":"fantasy",
-  "alsoIn":["miti"],
-  "title":"Vampires",
-  "titleIt":"I vampiri",
-  "tagline":"From village fears to Dracula to romantic heroes.",
-  "motif":"mask",
-  "hue":"terracotta",
-  "description":"From village fears to Dracula to romantic heroes.",
-  "modules":[
-   {"id":"origini","n":1,"title":"Le origini dei vampiri","titleEn":"Where Vampires Come From","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true},
-   {"id":"vlad","n":2,"title":"Vlad l'Impalatore","titleEn":"Vlad the Impaler","blurb":"","motif":"crown","funFact":"","versions":[],"comingSoon":true},
-   {"id":"stoker","n":3,"title":"Bram Stoker e Dracula","titleEn":"Bram Stoker and Dracula","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"romantici","n":4,"title":"I vampiri romantici","titleEn":"Romantic Vampires","blurb":"","motif":"lily","funFact":"","versions":[],"comingSoon":true},
-   {"id":"fascino","n":5,"title":"Perché ci affascinano?","titleEn":"Why Do They Fascinate Us?","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"universi",
-  "topicId":"fantasy",
-  "title":"The Most Famous Imaginary Universes",
-  "titleIt":"Gli universi immaginari più famosi",
-  "tagline":"Middle-earth, Hogwarts, a galaxy far away and the desert planet.",
-  "motif":"compass",
-  "hue":"gold",
-  "description":"Middle-earth, Hogwarts, a galaxy far away and the desert planet.",
-  "modules":[
-   {"id":"terra-di-mezzo","n":1,"title":"La Terra di Mezzo","titleEn":"Middle-earth","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true},
-   {"id":"hogwarts","n":2,"title":"Hogwarts","titleEn":"Hogwarts","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"star-wars","n":3,"title":"Star Wars","titleEn":"Star Wars","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"dune","n":4,"title":"Dune","titleEn":"Dune","blurb":"","motif":"road","funFact":"","versions":[],"comingSoon":true},
-   {"id":"come-si-costruisce","n":5,"title":"Come si costruisce un universo","titleEn":"How a Universe Is Built","blurb":"","motif":"gear","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"zombie",
-  "topicId":"fantasy",
-  "title":"Zombie Apocalypse",
-  "titleIt":"Apocalisse zombie",
-  "tagline":"Haitian legends, mind-controlling parasites and the science of an extreme pandemic.",
-  "motif":"flask",
-  "hue":"olive",
-  "description":"Haitian legends, mind-controlling parasites and the science of an extreme pandemic.",
-  "modules":[
-   {"id":"origini","n":1,"title":"Le origini degli zombie","titleEn":"Where Zombies Come From","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true},
-   {"id":"parassiti","n":2,"title":"I parassiti che controllano la mente","titleEn":"Parasites That Control the Mind","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"virus","n":3,"title":"Un virus zombie è possibile?","titleEn":"Is a Zombie Virus Possible?","blurb":"","motif":"flask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"pandemia","n":4,"title":"La pandemia estrema","titleEn":"The Extreme Pandemic","blurb":"","motif":"dna","funFact":"","versions":[],"comingSoon":true},
-   {"id":"perche","n":5,"title":"Perché amiamo gli zombie?","titleEn":"Why Do We Love Zombies?","blurb":"","motif":"mask","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"superpoteri",
-  "topicId":"fantasy",
-  "title":"The Science Behind Superpowers",
-  "titleIt":"La scienza dietro i superpoteri",
-  "tagline":"Could we ever be invisible, super-strong, read minds, regrow limbs or fly?",
-  "motif":"star",
-  "hue":"lapis",
-  "description":"Could we ever be invisible, super-strong, read minds, regrow limbs or fly?",
-  "modules":[
-   {"id":"invisibili","n":1,"title":"Diventare invisibili","titleEn":"Becoming Invisible","blurb":"","motif":"glasses","funFact":"","versions":[],"comingSoon":true},
-   {"id":"forza","n":2,"title":"La superforza","titleEn":"Super Strength","blurb":"","motif":"helmet","funFact":"","versions":[],"comingSoon":true},
-   {"id":"mente","n":3,"title":"Leggere la mente","titleEn":"Reading Minds","blurb":"","motif":"mask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"rigenerazione","n":4,"title":"La rigenerazione","titleEn":"Regeneration","blurb":"","motif":"dna","funFact":"","versions":[],"comingSoon":true},
-   {"id":"volo","n":5,"title":"Volare","titleEn":"Flying","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"ia-fantascienza",
-  "topicId":"fantasy",
-  "title":"AI in Science Fiction",
-  "titleIt":"L'intelligenza artificiale nella fantascienza",
-  "tagline":"From the first robots to Asimov's laws to machines with feelings.",
-  "motif":"gear",
-  "hue":"olive",
-  "description":"From the first robots to Asimov's laws to machines with feelings.",
-  "modules":[
-   {"id":"robot","n":1,"title":"I primi robot","titleEn":"The First Robots","blurb":"","motif":"gear","funFact":"","versions":[],"comingSoon":true},
-   {"id":"asimov","n":2,"title":"Asimov e le tre leggi","titleEn":"Asimov and the Three Laws","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"ribellione","n":3,"title":"Le macchine ribelli","titleEn":"Machines in Revolt","blurb":"","motif":"helmet","funFact":"","versions":[],"comingSoon":true},
-   {"id":"emozioni","n":4,"title":"Le macchine possono provare emozioni?","titleEn":"Can Machines Have Feelings?","blurb":"","motif":"lily","funFact":"","versions":[],"comingSoon":true},
-   {"id":"previsioni","n":5,"title":"Che cosa ha previsto la fantascienza?","titleEn":"What Did Science Fiction Predict?","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"streghe",
-  "topicId":"fantasy",
-  "alsoIn":["miti"],
-  "title":"A History of Witches and Magic",
-  "titleIt":"La storia delle streghe e della magia",
-  "tagline":"Legends, trials, potions and forbidden books, and why we still want to believe.",
-  "motif":"book",
-  "hue":"terracotta",
-  "description":"Legends, trials, potions and forbidden books, and why we still want to believe.",
-  "modules":[
-   {"id":"leggende","n":1,"title":"Le leggende sulle streghe","titleEn":"Witch Legends","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true},
-   {"id":"processi","n":2,"title":"I processi alle streghe","titleEn":"The Witch Trials","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"incantesimi","n":3,"title":"Incantesimi, pozioni e libri proibiti","titleEn":"Spells, Potions and Forbidden Books","blurb":"","motif":"flask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"fantasy","n":4,"title":"La magia nel fantasy","titleEn":"Magic in Fantasy","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"perche","n":5,"title":"Perché crediamo nella magia?","titleEn":"Why Do We Believe in Magic?","blurb":"","motif":"mask","funFact":"","versions":[],"comingSoon":true}
   ]
  },
  {
