@@ -24,10 +24,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  portafoglio: "In this course you'll discover the story of pizza, from the streets of Naples to the wood-fired oven. Today there's a pizza folded in four, to eat in the street.",
-  pomodoro: "A pizza without tomato? Today you'll find out how the tomato came from America to Italy.",
-  margherita: "Today you'll discover the story of the Margherita: a pizza for a queen… or maybe not?",
-  forno: "Today we go to a pizzeria: ingredients, dough and a wood-fired oven. Let's make a pizza!"
+  portafoglio: "Discover the pizza you fold in four.",
+  pomodoro: "Find out how the tomato came to Italy.",
+  margherita: "A pizza for a queen… or maybe not?",
+  forno: "Make a pizza in a wood-fired oven!"
 };
 
 /* the small drawing on the warm-up cards */

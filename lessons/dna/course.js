@@ -25,11 +25,11 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  castello: "In this course you'll find out how DNA works: the book that builds your body. Today a young doctor finds DNA in a castle.",
-  lettere: "DNA writes with only four letters. Today you'll find out which ones they are and how they pair up.",
-  elica: "What shape is DNA? Today you follow Rosalind Franklin and the most famous photo in science.",
-  ricetta: "A gene is like a recipe. Today you'll find out how the cell reads DNA and makes proteins.",
-  errore: "What happens if one letter is wrong? Today you'll find out how a single letter can change your blood."
+  castello: "A young doctor finds DNA in a castle.",
+  lettere: "Find out how DNA writes with only four letters.",
+  elica: "Discover the most famous photo in science.",
+  ricetta: "Find out how a cell reads a gene.",
+  errore: "Find out how one wrong letter can change your blood."
 };
 
 /* the small drawing on the warm-up cards */

@@ -46,7 +46,7 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 
 `hero` → `warmup` → story cards with 3 questions and 1 grammar slot between them → `end`.
 
-- Cover: Italian title, English line, and one opening sentence (`INTRO`) **only in English**: what you will discover today, and in lesson 1 also what the course is about.
+- Cover: Italian title, English line, and the opening (`INTRO`): always **1 short sentence, only in English**, at most 60 characters, also in lesson 1 ("Discover the pizza you fold in four."). No explanation of the course. `check.py` refuses a longer one.
 - Every Italian title can be tapped word by word, like the text. So every word in a title needs a meaning in `GLOSS`, and every verb its English in `VERB_EN` (`ll-words.js`). `check.py` finds the missing ones.
 - First card: `label` with place and time, a drawing or photo, 2 sentences.
 - Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.

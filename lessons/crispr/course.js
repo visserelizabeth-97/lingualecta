@@ -28,14 +28,14 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  yogurt: "In this course you'll find out where CRISPR comes from: a secret weapon of bacteria, now famous all over the world. Today there's an invisible war in the yogurt.",
-  saline: "Today we go to Spain, to the pink salt pans. A scientist finds a strange message in a microbe's DNA.",
-  memoria: "Bacteria remember viruses! Today you'll find out how their memory works, in three steps.",
-  forbici: "Today two scientists turn the bacteria's memory into a tool: scissors that cut DNA wherever you want.",
-  taglio: "From this lesson on you see CRISPR at work, in medicine and in the kitchen. Today you'll find out what the cell does after the cut, and how a single letter is corrected.",
-  victoria: "Today you meet Victoria Gray: the first person treated with a CRISPR medicine.",
-  kj: "Today you meet KJ, a very sick baby, and a medicine made just for him.",
-  piatto: "CRISPR isn't only in hospitals. Today you'll find out about the first food edited with CRISPR."
+  yogurt: "Discover the invisible war in your yogurt.",
+  saline: "A scientist finds a strange message in a microbe.",
+  memoria: "Find out how bacteria remember viruses.",
+  forbici: "Two scientists turn a memory into scissors for DNA.",
+  taglio: "Find out what a cell does after the cut.",
+  victoria: "Meet the first person treated with a CRISPR medicine.",
+  kj: "Meet a baby with a medicine made just for him.",
+  piatto: "Discover the first food edited with CRISPR."
 };
 
 /* the small drawing on the warm-up cards */

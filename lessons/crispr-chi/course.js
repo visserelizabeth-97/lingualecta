@@ -25,11 +25,11 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  maiali: "In this course you'll explore the questions around CRISPR: what can we do, and who decides? Today you meet a pig that doesn't get ill.",
-  zanzare: "Today we go to Terni, in Umbria: in a lab there are mosquitoes with a gene that copies itself.",
-  lupi: "Can an extinct animal come back? Today you meet three white pups from Texas.",
-  gemelle: "Today you discover the most debated story in CRISPR: two baby girls with changed DNA.",
-  decide: "Last lesson: is it safe? Is it fair? Who pays? Today you decide too."
+  maiali: "Meet a pig that doesn't get ill.",
+  zanzare: "Meet the mosquitoes with a gene that copies itself.",
+  lupi: "Can an extinct animal come back?",
+  gemelle: "Discover the most debated story in CRISPR.",
+  decide: "Who decides what CRISPR may do?"
 };
 
 /* the small drawing on the warm-up cards */

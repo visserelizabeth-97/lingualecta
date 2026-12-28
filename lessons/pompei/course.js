@@ -26,12 +26,12 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  mattina: "In this course you'll discover Pompeii: a Roman town, its everyday life and its last day. Today we spend a morning in town.",
-  muri: "In Pompeii the walls talk! Today we read posters, love messages and insults.",
-  anfiteatro: "Today we go to the amphitheatre: gladiators, twenty thousand fans and a famous riot.",
-  vesuvio: "Today comes the day of Vesuvius, told by a seventeen-year-old boy.",
-  calchi: "What is left under the ash? Today you discover the shapes of the people of Pompeii.",
-  scavi: "Last lesson: how Pompeii was found again, and what we're still finding today."
+  mattina: "Spend a morning in a Roman town.",
+  muri: "Read the love messages and insults on Pompeii's walls.",
+  anfiteatro: "Discover the gladiators and a famous riot.",
+  vesuvio: "A seventeen-year-old boy tells the day of Vesuvius.",
+  calchi: "Discover what is left under the ash.",
+  scavi: "Find out how Pompeii was found again."
 };
 
 /* the small drawing on the warm-up cards */
