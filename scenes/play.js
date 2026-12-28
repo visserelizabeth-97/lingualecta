@@ -1,4 +1,4 @@
-/* LinguaLecta: Italian in Action. The player of a scene, and the 18 exercise formats.
+/* LinguaLecta: Italian in Action. The player of a scene, and the 19 exercise formats.
    The list of scenes: lessons/shared/ll-scenes.js. What happens in the scenes of a course: scenes/<course>.js.
    How to write a scene: skills/new-scene/. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -236,6 +236,14 @@ function sayOrType(p, o) {
 }
 const GAP = (a, b, w = 7) => el(`<p class="gap" lang="it">${a ? esc(a) + " " : ""}<input type="text" size="${w}" ${FIELD} aria-label="The missing word">${b ? (/^[.,!?]/.test(b) ? "" : " ") + esc(b) : ""}</p>`);
 
+/* hear somebody and tap the right pictures, one or more. bare: no words below the pictures until the answer is right */
+const pictures = bare => (who, q, qEn, title, items, re) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, title);
+  const g = p.add(el(`<div class="shop${bare ? " bare" : ""}">${items.map(x => `<button aria-pressed="false" lang="it"${bare ? ` aria-label="${esc(x[1])}"` : ""}>${(ING[x[0]] || x[0]).replace("<svg", '<svg aria-hidden="true"')}<span>${x[1]}</span></button>`).join("")}</div>`)), bs = $$("button", g);
+  bs.forEach(b => b.onclick = () => { b.classList.remove("no"); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
+  for (;;) { await new Promise(r => p.btn("Check", r, "chk")); p.chk(t); const bad = bs.filter((b, i) => (b.getAttribute("aria-pressed") === "true") !== !!items[i][2]); if (!bad.length) break;
+    p.wrong = true; bad.filter(b => b.getAttribute("aria-pressed") === "true").forEach(b => b.classList.add("no")); $(".bub", n).click(); }
+  bs.forEach((b, i) => { b.onclick = null; if (items[i][2]) b.classList.add("ok"); }); g.classList.add("said"); n.show(); p.dock.innerHTML = ""; await p.them(who, re[0], re[1]); };
+
 /* ---------- the formats ---------- */
 const F = {
   /* 4 words in 2 columns: the sounds on the left, the meanings on the right. The Italian word is never next to the loudspeaker: it takes its place after a right answer, or after "I can't listen" */
@@ -315,12 +323,8 @@ const F = {
   reply: (who, q, qEn, opts, title, simple) => Object.assign(async p => { head(p, title || `Answer ${P[who].to || P[who].n}.`); const z = p.them(who, q, qEn); simple ? z.catch(() => {}) : await z; await p.reply(opts, { who, tap: simple }); }, { simple }),
 
   /* listen and take the right things. items: [drawing, "il sale", 1 = take it] */
-  list: (who, q, qEn, title, items, re) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, title);
-    const g = p.add(el(`<div class="shop">${items.map(x => `<button aria-pressed="false">${ING[x[0]].replace("<svg", '<svg aria-hidden="true"')}${x[1]}</button>`).join("")}</div>`)), bs = $$("button", g);
-    bs.forEach(b => b.onclick = () => { b.classList.remove("no"); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
-    for (;;) { await new Promise(r => p.btn("Check", r, "chk")); p.chk(t); const bad = bs.filter((b, i) => (b.getAttribute("aria-pressed") === "true") !== !!items[i][2]); if (!bad.length) break;
-      p.wrong = true; bad.filter(b => b.getAttribute("aria-pressed") === "true").forEach(b => b.classList.add("no")); $(".bub", n).click(); }
-    bs.forEach((b, i) => { b.onclick = null; if (items[i][2]) b.classList.add("ok"); }); n.show(); p.dock.innerHTML = ""; await p.them(who, re[0], re[1]); },
+  list: pictures(0),
+  pics: pictures(1),
 
   /* somebody repeats your order with a mistake: hear it, tap it, say it right. o: { title, lines, bad, ask, it, en, test, help, re } */
   slip: (who, q, qEn, o) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last, h = head(p, `What did ${P[who].sub || "he"} get wrong? Tap it.`);

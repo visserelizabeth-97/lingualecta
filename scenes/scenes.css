@@ -90,6 +90,13 @@ img,svg{display:block;max-width:100%}
 .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .shop button{border:2px solid var(--line);background:#fff;border-radius:15px;padding:7px 4px 6px;font-size:14px;font-weight:500}
 .shop svg{height:42px;margin:0 auto 2px}
+.shop span{display:block}
+.bare button{height:92px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bare svg{height:62px;margin:0;transition:height .35s}
+.bare span{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s .1s}
+.bare.said svg{height:38px}
+.bare.said span{max-height:36px;opacity:1;line-height:1.2}
+@media (prefers-reduced-motion:reduce){.bare svg,.bare span{transition:none}}
 .shop button[aria-pressed=true]{border-color:var(--v);background:var(--vs)}
 .shop button.ok{border-color:var(--good);background:#e3f0e3}
 .shop button.no{border-color:var(--bad);background:#fbe9df}
