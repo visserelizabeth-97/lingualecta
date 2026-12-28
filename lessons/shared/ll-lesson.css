@@ -523,6 +523,20 @@ button.prize{cursor:pointer}
 .longnum .qopt.num b{font-size:19px}
 .guess .pzl ~ .choices{grid-template-columns:1fr}   /* long words need the whole width */
 .guess .qtitle,.guess .gtag + .pagebar + *{margin-top:0}
+/* Ascolta e abbina: sound buttons on the left */
+.qopt.snd{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--accent)}
+.qopt.snd svg{width:22px;height:22px;flex:none}
+.qopt.snd.sel{color:var(--accent)}
+.qopt.snd.wrong{color:#9a3412}
+.qopt.snd.right{color:#215a2b}
+.wave{display:flex;align-items:center;gap:3px;height:24px}
+.wave i{width:3px;border-radius:2px;background:currentColor}
+.snd.sel .wave i{animation:wave .45s ease-in-out 2 alternate}
+.wave i:nth-child(2n){animation-delay:.12s!important}
+@keyframes wave{to{transform:scaleY(.45)}}
+.abrow .qopt.snd{pointer-events:auto}
+.abrow .qopt.abbt.right{opacity:1}
+@media (prefers-reduced-motion:reduce){.snd.sel .wave i{animation:none}}
 /* matched pairs line up side by side when all are found */
 .abpairs{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
 .abrow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:abin .45s cubic-bezier(.2,.9,.3,1.2) both}

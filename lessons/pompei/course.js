@@ -389,11 +389,9 @@ calchi: {
       { k:"p", it:"In una casa ci sono un adulto con un bracciale d'oro e un bambino. Per anni tutti pensano: è una mamma con il suo bambino.", en:"In one house there's an adult with a gold bracelet and a child. For years everyone thinks: it's a mother with her child." },
       { k:"p", it:"Ma nel 2024 il DNA dice un'altra cosa: l'adulto è un uomo, e non è il padre del bambino.", en:"But in 2024 DNA tells a different story: the adult is a man, and he isn't the child's father." }
     ]},
-    /* question 4 · format 3 "Completa la frase" */
-    { type:"quiz", q:"completa", cta:"Continua",
-      before:"Il DNA dice che l'adulto con il bracciale è un", after:".", en:"DNA says the adult with the bracelet is a …",
-      opts:["uomo","gatto","gladiatore"], ok:0,
-      good:"Giusto! È un uomo.", bad:"No: è un uomo!", say:"Il DNA dice che l'adulto con il bracciale è un uomo.", sayEn:"DNA says the adult with the bracelet is a man." },
+    /* question 4 · format P "Ascolta e abbina" (listening) */
+    { type:"quiz", q:"suoni", cta:"Continua",
+      pairs:[ ["casa","house"], ["oro","gold"], ["cosa","thing"], ["loro","their"] ], order:[1,2,3,0] },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Le storie nella cenere" },
       { k:"p", it:"I calchi ci ricordano che a Pompei vivevano persone vere, come noi.", en:"The casts remind us that real people, like us, lived in Pompeii." },

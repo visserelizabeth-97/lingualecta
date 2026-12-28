@@ -1,6 +1,6 @@
 # Exercise formats board (13 Dec 2026)
 
-Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
+Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (26 phones, 6 rows)
 
 ## Decisions from the user's review
 - Removed: "Ricorda, poi scegli" and the extra everyday-phrase cards (Fame da lupo, Freddo cane, Davvero, Vetro). Formats are renumbered 1–9.
@@ -32,6 +32,14 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
 - O · La volpe chiede: the fox chat (see above).
 - Both listening phones have "I can't listen right now".
 - Era o aveva (F) still sits in the "Grammar, speaking and photos" row.
+
+## P · Ascolta e abbina (28 Dec 2026)
+- The user's idea, after Duolingo's "tap the matching pairs": sound on the left, the written Italian word on the right. It stands next to 4 · Abbina (Italian and English), it does not replace it.
+- Four words from the story that sound alike two by two: casa / cosa, nomi / nonni, filo / fila.
+- Tapping a sound always plays it, also a wrong one. A written word is silent until it is matched, because its sound would give the answer away.
+- When all are matched: the word, a line, its English. "I can't listen right now" shows the same.
+- Counts as a listening question: at most 1 listening or speaking question per lesson. Normally once per course, at most 2.
+- Now in metalupo, taglio (crispr), maiali, castello (dna), forme, portafoglio and calchi, each in the place of one older question. Not yet in marchi.
 
 ## Guessing (28 Dec 2026)
 - When the story has not given the answer yet, the question sits in a gold card with one label: "Take a guess". No "Indovina!", no "You haven't read this yet".

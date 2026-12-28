@@ -610,7 +610,7 @@ function quizDone(st, a){
   if(XQ[st.q]) return XQ[st.q].done(st, a);
   if(a==null) return false;
   if(st.q==="grammar") return Array.isArray(a) && st.rows.every((r,k)=>a[k]!=null);
-  if(st.q==="abbina") return !!a.m && a.m.length===st.pairs.length;
+  if(st.q==="abbina" || st.q==="suoni") return a==="skip" || (!!a.m && a.m.length===st.pairs.length);
   if(st.q==="riddle") return !!a.done;
   if(st.q==="pick") return !!a.s && st.items.filter(t=>t.ok).every(t=>a.s.includes(st.items.indexOf(t)));
   if(st.q==="ordina") return !!a.o && a.o.length===st.target.length;
@@ -695,6 +695,17 @@ function quizBody(st, i){
         ${canSpeak?`<button class="chip icon js-saytext" data-t="${esc(st.stmt)}" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
       <div class="choices two">${b("v","Vero")}${b("f","Falso")}</div>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
+  }
+  /* sounds on the left, the written words on the right; the words and their English come when all are matched */
+  if(st.q==="suoni"){
+    const m = (a && a.m) || [], skipped = a==="skip", done = quizDone(st, a);
+    const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
+    const t = (side,k,n)=>`<button class="qopt abbt ${side==="it"?"snd":""} ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${side==="it"?`aria-label="Suono ${n+1}"`:""} ${m.includes(k)?"disabled":""}>${side==="it" ? ICON.soundOn + WAVE : esc(st.pairs[k][0])}</button>`;
+    return `<h3 class="qtitle">${words("Ascolta e abbina")}</h3>
+      ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><button class="qopt abbt right snd js-saytext" data-t="${esc(p[0])}">${ICON.soundOn}<span>${esc(p[0])}</span></button><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>
+        <div class="qfb ${skipped?"skip":"good"}"><b>${skipped?"Nessun problema!":"Perfetto! Hai sentito bene."}</b></div>`
+      : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,k)).join("")}</div><div>${st.order.map(k=>t("w",k)).join("")}</div></div>
+        <button class="qskip js-skip" data-q="${i}">I can't listen right now</button>`}`;
   }
   if(st.q==="abbina"){
     const m = (a && a.m) || [], done = m.length===st.pairs.length;
@@ -828,7 +839,7 @@ function answer(i, val, row){
     (val===r.ok ? SFX.pick : SFX.tap)();
     say((r.a+" "+r.ok+" "+r.b).trim());
   } else {
-    if(S.qa[i]!=null) return;
+    if(S.qa[i]!=null && !(st.q==="suoni" && val==="skip")) return;
     S.qa[i] = val;
     if(val==="skip"){ if(canSpeak) speechSynthesis.cancel(); SFX.tap(); }
     else {
@@ -851,10 +862,13 @@ function rerenderQ(i){
   }
   updateChrome();
 }
+/* a small sound wave for the sound buttons */
+const WAVE = `<span class="wave" aria-hidden="true">${[6,12,8,16,22,14,18,9,13,6].map(h=>`<i style="height:${h}px"></i>`).join("")}</span>`;
 function abTap(i, side, k){
   const st = STEPS[i], m = ((S.qa[i] && S.qa[i].m) || []).slice();
   if(m.includes(k)) return;
   ABW = null;
+  if(st.q==="suoni" && side==="it" && ABB && ABB.i===i && ABB.side!==side && ABB.k!==k) say(st.pairs[k][0]);
   if(!ABB || ABB.i!==i || ABB.side===side){ ABB = { i, side, k }; SFX.tap(); if(side==="it") say(st.pairs[k][0]); }
   else if(ABB.k===k){ m.push(k); S.qa[i] = { m }; ABB = null; SFX.pick(); say(st.pairs[k][0]); save(); }
   else { ABW = { i }; ABW[ABB.side] = ABB.k; ABW[side] = k; ABB = null; SFX.tap(); setTimeout(()=>{ if(ABW && ABW.i===i){ ABW = null; rerenderQ(i); } }, 800); }

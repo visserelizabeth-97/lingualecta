@@ -106,11 +106,9 @@ const LESSONS = {
       { k:"p", it:"Nel 1835 lo scrittore francese Alexandre Dumas è a Napoli.", en:"In 1835 the French writer Alexandre Dumas is in Naples." },
       { k:"p", it:"Nel suo libro racconta che la pizza è il cibo dei poveri: costa poco e piace a tutti.", en:"In his book he tells that pizza is the food of the poor: it costs little and everyone likes it." }
   ]},
-  /* question 4 · format 6 "Ascolta e scegli" (listening) */
-  { type:"quiz", q:"ascolta", cta:"Continua",
-    line:"La pizza costa poco e piace a tutti.", before:"La pizza costa poco e piace a", after:".", en:"Pizza costs little and everyone likes it.",
-    opts:["tutti","nessuno","pochi"], ok:0,
-    good:"Giusto! Hai sentito bene.", bad:"No: piace a tutti.", skipped:"Nessun problema! Era: piace a tutti." },
+  /* question 4 · format P "Ascolta e abbina" (listening) */
+  { type:"quiz", q:"suoni", cta:"Continua",
+    pairs:[ ["pochi","few"], ["piene","full"], ["poco","little"], ["piedi","feet"] ], order:[2,3,0,1] },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Manca qualcosa…" },
       { k:"p", it:"Queste prime pizze sono semplici: con l'aglio, l'olio, il formaggio o i pesciolini.", en:"These first pizzas are simple: with garlic, oil, cheese or tiny fish." },

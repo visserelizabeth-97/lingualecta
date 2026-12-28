@@ -60,6 +60,22 @@ def cards(c, d):
             for x in b:
                 if re.search(r'\b(tocca|clicca|premi|trascina|scorri) (?!a |ai |al |alla )', x.get('it') or '', re.I): err(f'{c}/{i}', f"a text explains a button: «{x['it']}»")
 
+def sounds(c, d):
+    """Ascolta e abbina: 4 different words that the learner has already read in this lesson"""
+    def it(o):
+        if isinstance(o, dict): return [x for k, v in o.items() for x in ([v] if k in ('it', 't') and isinstance(v, str) else it(v))]
+        return [x for v in o for x in it(v)] if isinstance(o, list) else []
+    for i, l in d['lessons'].items():
+        read = ''
+        for s in l['steps']:
+            if s.get('type') == 'story': read += ' ' + ' '.join(it(s)).lower()
+            if s.get('q') != 'suoni': continue
+            w = [p[0] for p in s['pairs']]
+            if len(set(w)) != 4 or sorted(s['order']) != [0, 1, 2, 3]: err(f'{c}/{i}', 'suoni: needs 4 different words and an order with 0, 1, 2 and 3')
+            elif any(k == n for n, k in enumerate(s['order'])): note(f'{c}/{i}', 'suoni: a word stands right beside its own sound, change the order')
+            for x in w:
+                if not re.search(r'(?<!\w)' + re.escape(x.lower()) + r'(?!\w)', read): note(f'{c}/{i}', f'suoni: «{x}» is not in the story before the question')
+
 def told(c, d):
     """a "Take a guess" question whose number is already in the story before it"""
     def lines(o):
@@ -73,7 +89,7 @@ def told(c, d):
                 n = str(s['truth'] if s['q'] == 'stima' else s['opts'][s['ok']])
                 if any(re.search(r'(?<![\d.,])' + re.escape(n) + r'(?![\d]|[.,]\d)', x) for x in before): err(f'{c}/{i}', f'"Take a guess", but the story already says {n}: ask it earlier, or add guess:false')
 
-LISTEN = {'ascolta', 'ripeti'}; MAX3 = {'completa', 'abbina'}
+LISTEN = {'ascolta', 'ripeti', 'suoni'}; MAX3 = {'completa', 'abbina'}
 def content(c, d):
     for e in d['err']: err(c, 'does not load: ' + e)
     entry = next((x for x in d['courses'] if x['dir'] == c), None)
@@ -166,7 +182,7 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); told(c, d); cards(c, d)
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values())))
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:

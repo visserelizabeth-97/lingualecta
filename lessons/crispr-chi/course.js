@@ -118,10 +118,9 @@ const LESSONS = {
       { k:"p", it:"Con questi maiali servono meno medicine, e gli animali soffrono meno.", en:"With these pigs fewer medicines are needed, and the animals suffer less." },
       { k:"p", it:"Ma alcune persone non sono d'accordo. «Non voglio mangiare un animale modificato», dicono. E tu, che cosa pensi?", en:"But some people don't agree. 'I don't want to eat a modified animal,' they say. And what do you think?" }
   ]},
-  /* question 4 · format 4 "Abbina" */
-  { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
-    pairs:[ ["il maiale","pig"], ["la fattoria","farm"], ["la febbre","fever"], ["la porta","door"] ], order:[2,0,3,1],
-    good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+  /* question 4 · format P "Ascolta e abbina" (listening) */
+  { type:"quiz", q:"suoni", cta:"Continua",
+    pairs:[ ["maiale","pig"], ["solo","only"], ["male","badly"], ["sono","they are"] ], order:[2,3,0,1] },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dalla fattoria al laboratorio" },
       { k:"p", it:"I maiali restano nella fattoria. Ma se una modifica può uscire e viaggiare da sola?", en:"The pigs stay on the farm. But what if a change can get out and travel on its own?" },

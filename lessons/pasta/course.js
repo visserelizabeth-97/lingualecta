@@ -266,10 +266,9 @@ forme: {
       { k:"p", it:"Alcune forme si fanno ancora a mano, a casa, come le orecchiette.", en:"Some shapes are still made by hand, at home, like orecchiette." },
       { k:"p", it:"Basta un po' di farina, un po' d'acqua e il pollice!", en:"All you need is some flour, some water and your thumb!" }
     ]},
-    /* question 4 · format 4 "Abbina le coppie" */
-    { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
-      pairs:[ ["la forma","shape"], ["il sugo","sauce"], ["corto","short"], ["piccolo","small"] ], order:[3,1,0,2],
-      good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+    /* question 4 · format P "Ascolta e abbina" (listening) */
+    { type:"quiz", q:"suoni", cta:"Continua",
+      pairs:[ ["nonni","grandparents"], ["mano","hand"], ["nomi","names"], ["mare","sea"] ], order:[3,2,1,0] },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"E tu?" },
       { k:"p", it:"E tu, che pasta preferisci? Lunga o corta?", en:"And you, which pasta do you prefer? Long or short?" },
