@@ -92,6 +92,21 @@ const playScene = (p, s) => {
 C.forEach(c => { c.l.forEach((x, i) => { ALL[`c-${c.id}-${i}`] = short(c.id, i, ""); }); ALL[`c-${c.id}-b`] = big(c.id); });
 const PBTN = `<i class="rp">${PLAY}</i>`;
 REC.concat(YOURS, [TOP]).forEach(s => { ALL[`c-${s.c.id}-${s.big ? "b" : s.i}`] = s; });
+const MEN = { pizza: ["In line for pizza", "At the market", "Green, white, red"], pasta: ["True or legend?", "Do you eat it with your hands?", "In the pasta shop"], dna: ["A visit to the castle", "How do you spell it?", "The right photo", "The secret recipe"], crispr: ["At the doctor's", "A strange place", "A copy of the key", "A guided tour", "Can it be repaired?", "At the pharmacy", "At the tailor's"], crispr2: ["A day on the farm", "A mosquito in the room", "In the nature park", "The new neighbours"], marchi: ["At breakfast", "The first coffee", "The lunch break", "Renting a Vespa", "Is there room?", "Who's winning?", "The new job"], pompei: ["At the baker's", "A message for you", "At the show", "What's the weather like?", "An arm in plaster"], ice: ["It's so cold!", "At the dentist's", "A walk in the park"] };
+const MIM = { "pizza-0": "../../images/cover-pizza-portafoglio.jpg", "pizza-1": "../../images/cover-pizza-pomodoro.jpg", "pizza-2": "../../images/cover-pizza-margherita.jpg", "pasta-0": "../../images/cover-pasta-marcopolo.jpg", "pasta-1": "../../images/cover-pasta-napoli.jpg", "dna-0": "../../images/cover-dna-castello.jpg", "dna-3": "../../images/cover-dna-ricetta.jpg", "marchi-3": "../../images/ph-vespa2.jpg", "crispr2-0": "../../images/ph-piglet.jpg", "crispr2-1": "../../images/ph-mosquito.jpg", "crispr2-2": "../../images/ch-lupo.jpg", "marchi-0": "../../images/cover-marchi-nutella.jpg", "marchi-1": "../../images/cover-marchi-moka.jpg", "marchi-4": "../../images/ph-fiat2.jpg", "marchi-5": "../../images/ph-ferrari.jpg", "marchi-6": "../../images/cover-marchi-olivetti.jpg", "pompei-0": "../../images/mk-pane.jpg", "ice-0": "../../images/ig-pelo-2f0d65.jpg" };
+C.forEach(c => c.l.forEach((x, i) => { const s = ALL[`c-${c.id}-${i}`]; s.en = MEN[c.id][i]; s.own = MIM[`${c.id}-${i}`]; s.img = s.own || s.img || c.img; }));
+const TOPICS = [
+  ["Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "pizza-0 pizza-2 pizza-b pasta-1 marchi-0 marchi-1", "restaurant ristorante bar menu order waiter food eat drink hungry"],
+  ["Negozi e servizi", "Shops and services", '<path d="M5 8h14l1 13H4z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>', "pizza-1 pasta-2 crispr-2 crispr-4 crispr-6 marchi-2 pompei-0", "shop buy pay price money clothes repair bread"],
+  ["In viaggio", "Travel", '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 5v3M9 8v12M15 8v12"/>', "crispr2-1 marchi-3 marchi-4 marchi-b", "hotel car scooter rent drive trip holiday"],
+  ["Musei e visite", "Museums and sights", '<path d="M3.500 9 12 4l8.500 5zM5 20h14M4 17h16M7 9v8M12 9v8M17 9v8"/>', "dna-0 crispr-3 pompei-2 pompei-b ice-b", "museum ticket tickets guide tour gladiators theatre ruins"],
+  ["Amici e famiglia", "Friends and family", '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c0-4 2.500-6 6.500-6s6.500 2 6.500 6M16 5.300a3.400 3.400 0 0 1 0 6.400M18.500 14.600c2 .9 3 2.700 3 5.400"/>', "pasta-0 pasta-b dna-3 dna-b crispr-1 crispr2-3", "friend friends family dinner lunch grandmother neighbour"],
+  ["Salute", "Health", '<path d="M12 20.500S3.500 15.500 3.500 9.300A4.500 4.500 0 0 1 12 7.200a4.500 4.500 0 0 1 8.500 2.100c0 6.200-8.500 11.200-8.500 11.200z"/><path d="M12 10v5M9.500 12.500h5"/>', "crispr-0 crispr-5 pompei-4 ice-1", "doctor dentist pharmacy pain ill sick medicine hospital"],
+  ["Telefono e messaggi", "Phone and messages", '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>', "dna-1 dna-2 pompei-1", "phone call text message spell photo write"],
+  ["Tempo e natura", "Weather and nature", '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', "crispr2-0 crispr2-2 pompei-3 ice-0 ice-2", "weather rain snow cold sun animal animals park farm"],
+  ["Lavoro e notizie", "Work and news", '<rect x="3.500" y="8" width="17" height="12" rx="2"/><path d="M9 8V5.500h6V8M3.500 13h17"/>', "crispr-b crispr2-b marchi-5 marchi-6", "work job office radio interview opinion news sport race"]
+].map(([it, en, d, k, kw], i) => ({ i, it, en, d, kw, L: k.split(" ").map(x => ALL["c-" + x]) }));
+TOPICS.forEach(t => t.L.forEach(s => { s.top = t; }));
 const kof = s => `c-${s.c.id}-${s.big ? "b" : s.i}`;
 const ORD = ["pizza", "pasta", "marchi", "pompei", "dna", "ice", "crispr", "crispr2"].map(by);
 const scenesOf = c => c.l.map((x, i) => ALL[`c-${c.id}-${i}`]).concat(ALL[`c-${c.id}-b`]);
@@ -122,21 +137,66 @@ const yours = () => { const n = ST.pl.size, k = n % 10, to = n - k + 10, left = 
     <span class="ysl"><b>${left} more ${left === 1 ? "scene" : "scenes"}</b> for ${rwT(to)}!</span></button>`; };
 const allHTML = () => { const n = ST.pl.size, L = ORD.flatMap(scenesOf).filter(isPl).reverse();
   return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${n} played</p><div class="lad">${[10, 20, 30, 40].map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${kof(s)}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`; };
-const pageA = () => { const R = recAll(), N = ORD.filter(c => !third(c));
-  return `${H}${yours()}${R.length ? `<div class="pan rb"><h4>Recommended scenes${R.length > 4 ? `<button data-k="recm">More${CHEV}</button>` : ""}</h4>${topRow(R[0])}${R.slice(1, 4).map(srow).join("")}</div>` : ""}${N.length ? `<div class="pan np"><h4>New scenes<button data-k="allc">See all${CHEV}</button></h4>${N.map(c => srow(ALL[`c-${c.id}-b`])).join("")}</div>` : '<p class="nomore">You played every scene. A new course brings new ones.</p>'}`; };
+const tset = t => { const o = s => isPl(s) ? 2 : third(s.c) ? 0 : 1; return [...t.L].sort((a, b) => o(a) - o(b)); }, tnew = t => t.L.filter(s => !isPl(s)).length;
+const tcnt = t => tnew(t) ? `${tnew(t)} new` : "✓ All played";
+/* no fitting photo yet: the drawing of the topic */
+const pic = s => s.big || s.own ? `<img src="${s.img}" alt="">` : `<i class="tpi">${ic(s.top.d, 24)}</i>`;
+const brow = s => `<button class="nrow brow" data-k="${kof(s)}">${pic(s)}<span><b lang="it">${s.t}</b><span>${s.en} · ${s.min}&nbsp;min</span></span>${isPl(s) ? '<i class="bdone">✓</i>' : CHEV}</button>`;
+/* three ways to browse the new scenes by topic */
+const BW = {
+  tiles: () => `<div class="bwt">${TOPICS.map(t => `<button data-t="${t.i}"><i>${ic(t.d, 25)}</i><b lang="it">${t.it}</b><span>${t.en}</span><small>${tcnt(t)}</small></button>`).join("")}</div>`,
+  chips: (n = 0) => `<div class="bwc">${TOPICS.map(t => `<button data-c="${t.i}" aria-pressed="${t.i === n}">${ic(t.d, 19)}${t.en}</button>`).join("")}</div><div class="bwl">${tset(TOPICS[n]).map(brow).join("")}</div>`,
+  rows: () => TOPICS.map(t => `<div class="bwr"><button class="bwh" data-t="${t.i}"><b>${t.en}</b><span>${tcnt(t)}${CHEV}</span></button><div class="bws">${tset(t).map(s => `<button data-k="${kof(s)}"><span class="bwi">${pic(s)}${isPl(s) ? '<i class="bk">✓</i>' : ""}</span><b lang="it">${s.t}</b><small>${s.en}</small></button>`).join("")}</div></div>`).join("")
+};
+const topicPage = t => `<div class="tpg"><div class="tph"><button class="tpb" aria-label="Back">${ic('<path d="m15 5-7 7 7 7"/>', 24)}</button><i>${ic(t.d, 25)}</i><div><b lang="it">${t.it}</b><span>${t.en}</span></div></div><div class="tpl"><div class="pan">${tset(t).map(brow).join("")}</div></div></div>`;
+const pageA = (v = "tiles") => { const R = recAll();
+  return `${H}${yours()}${R.length ? `<div class="pan rb"><h4>Recommended scenes${R.length > 4 ? `<button data-k="recm">More${CHEV}</button>` : ""}</h4>${topRow(R[0])}${R.slice(1, 4).map(srow).join("")}</div>` : ""}<div class="nws"><h4>New scenes</h4>${BW[v]()}</div>`; };
+const wireT = (p, r) => { wireList(p, r);
+  $$("[data-t]", r).forEach(b => b.onclick = () => { const n = el(topicPage(TOPICS[b.dataset.t])); p.append(n); $(".tpb", n).onclick = () => n.remove(); wireList(p, n); });
+  $$("[data-c]", r).forEach(b => b.onclick = () => { const w = $(".nws", r), x = $(".bwc", w).scrollLeft; w.innerHTML = "<h4>New scenes</h4>" + BW.chips(+b.dataset.c); $(".bwc", w).scrollLeft = x; wireT(p, w.parentNode); }); };
 setN(3);
 const P1 = el(ph(pageA(), 1, 1)); $("#pageOpts").append(P1);
-const redraw = pop => { $$(".shade,.scin,.rwd", P1).forEach(x => x.remove()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireList(P1, P1); if (pop) { const d = $$(".ysd .on", P1).pop(); if (d) d.classList.add("pop"); $(".ys1 b", P1).classList.add("pop"); } };
+const OPTS = [];
+const redraw = pop => { $$(".shade,.scin,.rwd,.tpg", P1).forEach(x => x.remove()); OPTS.forEach(f => f()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireT(P1, P1); if (pop) { const d = $$(".ysd .on", P1).pop(); if (d) d.classList.add("pop"); $(".ys1 b", P1).classList.add("pop"); } };
 /* a scene counts once. The tenth one gives the reward */
-const count = s => { const was = isPl(s); ST.pl.add(kof(s)); const n = ST.pl.size, win = !was && n % 10 === 0; redraw(!was); chips(); if (win) reward(n); };
-const reward = n => { const fr = isFr(n), A = (n % 40 === 20 ? ["pug", "wolf", "elephant"] : ["tiger", "jaguar", "rhino"]), o = el(`<div class="rwd" role="dialog" aria-label="Reward"><small>${n} scenes played</small><h4 lang="it">Complimenti!</h4>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>Choose one.</p><div class="rch">${A.map(a => `<button data-a="${a}" aria-pressed="false"><img src="../../images/animals/${a}.svg" alt=""><span>${a[0].toUpperCase() + a.slice(1)}</span></button>`).join("")}</div>`}<button class="vb rok"${fr ? "" : " disabled"}>${fr ? "Great!" : "This one!"}</button></div>`);
-  P1.append(o); confetti({ r: o }); let a = ""; $$("[data-a]", o).forEach(b => b.onclick = () => { a = b.dataset.a; $$("[data-a]", o).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".rok", o).disabled = false; }); $(".rok", o).onclick = () => { if (a) ST.an = a; redraw(); }; };
+const count = s => { const sc = $(".scin"), host = sc ? sc.closest(".ph.fix") : P1; $$(".scin").forEach(x => x.remove()); const was = isPl(s); ST.pl.add(kof(s)); const n = ST.pl.size, win = !was && n % 10 === 0; redraw(!was); chips(); if (win) reward(n, host); };
+const reward = (n, host = P1) => { const fr = isFr(n), A = (n % 40 === 20 ? ["pug", "wolf", "elephant"] : ["tiger", "jaguar", "rhino"]), o = el(`<div class="rwd" role="dialog" aria-label="Reward"><small>${n} scenes played</small><h4 lang="it">Complimenti!</h4>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>Choose one.</p><div class="rch">${A.map(a => `<button data-a="${a}" aria-pressed="false"><img src="../../images/animals/${a}.svg" alt=""><span>${a[0].toUpperCase() + a.slice(1)}</span></button>`).join("")}</div>`}<button class="vb rok"${fr ? "" : " disabled"}>${fr ? "Great!" : "This one!"}</button></div>`);
+  host.append(o); confetti({ r: o }); let a = ""; $$("[data-a]", o).forEach(b => b.onclick = () => { a = b.dataset.a; $$("[data-a]", o).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".rok", o).disabled = false; }); $(".rok", o).onclick = () => { if (a) ST.an = a; o.remove(); redraw(); }; };
 const CH = [["3 scenes", 3], ["9 scenes", 9], ["Win the freeze", 9, 10], ["19 scenes", 19], ["Win the animal", 19, 20], ["All 44", 44]];
 const chips = cur => $$("#rchips button").forEach((b, i) => b.setAttribute("aria-pressed", i === cur));
 const winNow = () => count(recAll()[0] || ORD.flatMap(scenesOf).find(s => !isPl(s)));
 $("#rchips").innerHTML = CH.map(x => `<button aria-pressed="false">${x[0]}</button>`).join("");
 $$("#rchips button").forEach((b, i) => b.onclick = () => { setN(CH[i][1]); redraw(); if (CH[i][2]) winNow(); chips(i); });
-wireList(P1, P1); chips(0);
+wireT(P1, P1); chips(0);
+[["A · Topic tiles", 1, "The page stays short, also with 200 scenes. Tap a topic and you get a list with only those scenes.", "tiles"], ["B · Topic buttons", 0, "Push the buttons sideways and tap one. The list below changes, and you stay on the same page.", "chips"], ["C · A row per topic", 0, "You see photos of the scenes at once and push them sideways. The page gets long.", "rows"]].forEach(([t, f, d, v]) => {
+  const n = el(`<div class="opt o3"><div class="oh"><h3>${t}</h3>${f ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${d}</p>${ph(pageA(v), 1, 1)}</div>`), q = $(".ph", n), bd = $(".bd", q);
+  const at = () => { bd.scrollTop = $(".nws", q).offsetTop - bd.offsetTop - 14; };
+  $("#topicOpts").append(n); wireT(q, q); at(); OPTS.push(() => { const y = bd.scrollTop; $$(".shade,.scin,.tpg", q).forEach(x => x.remove()); bd.innerHTML = pageA(v); wireT(q, q); bd.scrollTop = y; }); });
+
+/* ---------- the search bar in the Library: courses and scenes ---------- */
+const CTOP = { pizza: "Culture & Cuisine", pasta: "Culture & Cuisine", marchi: "Business", pompei: "History", dna: "Science & Technology", ice: "Nature", crispr: "Science & Technology", crispr2: "Science & Technology" };
+const wds = (...x) => norm(x.join(" ").replace(/'/g, " ")).split(" ");
+const IDX = [...ORD.map(c => ({ c, f: [[3, wds(c.t, c.e)], [1.500, wds(CTOP[c.id], ...c.all.map(l => l[0]))]] })), ...ORD.flatMap(scenesOf).map(s => ({ s, f: [[3, wds(s.t, s.en)], [1.800, wds(s.c.t, s.c.e)], [1.500, wds(s.big ? s.c.w : s.c.l[s.i][2])], [1, wds(s.top.it, s.top.en, s.top.kw)]] }))];
+const find = q => { const T = norm(q.replace(/'/g, " ")).split(" ").filter(x => x.length > 1); if (!T.length) return null;
+  const hit = (w, t) => w === t ? 1 : w.startsWith(t) || (t.length > 4 && w.startsWith(t.slice(0, -1))) ? .8 : 0;
+  const R = IDX.map(x => { let n = 0; for (const t of T) { const b = Math.max(...x.f.map(([k, W]) => k * Math.max(...W.map(w => hit(w, t))))); if (!b) return null; n += b; } return { ...x, n }; }).filter(Boolean).sort((a, b) => b.n - a.n);
+  return { C: R.filter(x => x.c).slice(0, 3), S: R.filter(x => x.s) }; };
+const LTOP = [["Luoghi e viaggi", "Places & Travel", "../../images/cover-dna-castello.jpg"], ["Storia", "History", "../../images/cover-pompei-mattina.jpg"], ["Scienza e tecnologia", "Science & Technology", "../../images/cover-crispr-forbici.jpg"], ["Economia e impresa", "Business", "../../images/cover-marchi-olivetti.jpg"], ["Cultura e cucina", "Culture & Cuisine", "../../images/pizza-da-michele.jpg"], ["Natura", "Nature", "../../images/ig-mammut-909a3b.jpg"]];
+const LNAV = '<div class="nav"><span>Home</span><b>Library</b><span>Discoveries</span><span>Italian</span></div>';
+{ const L = el(`<div class="ph fix"><div class="bd scr"><label class="lsb">${ic('<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>', 21)}<input type="search" placeholder="Search a topic, e.g. gladiators" aria-label="Search the courses and scenes" autocomplete="off"></label><div class="lres" aria-live="polite"></div><div class="lgr">${LTOP.map(x => `<div><img src="${x[2]}" alt=""><b lang="it">${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div>${LNAV}</div>`), inp = $("input", L), out = $(".lres", L);
+  $("#libPhone").append(L); let all = false;
+  const show = () => { const r = find(inp.value); $(".lgr", L).hidden = !!r; $$("#lchips button").forEach(b => b.setAttribute("aria-pressed", b.textContent === inp.value));
+    if (!r) { out.innerHTML = ""; return; }
+    const S = all ? r.S : r.S.slice(0, 3);
+    out.innerHTML = !r.C.length && !r.S.length ? `<p class="lno">Nothing about “${esc(inp.value.trim())}” yet. Try another word.</p>` :
+      (r.C.length ? `<h5>Courses</h5><div class="lcs">${r.C.map(x => `<button class="lc"><img src="${x.c.img}" alt=""><span><b lang="it">${x.c.t}</b><span>${x.c.e.split(/: | — /)[0]} · ${CTOP[x.c.id]}</span></span><em>Course</em></button>`).join("")}</div>` : "") +
+      (S.length ? `<h5>Scenes</h5><div class="lss">${S.map(x => `<button class="ls" data-k="${kof(x.s)}"><i>${ic(I.ciak, 24)}</i><span><b lang="it">${x.s.t}</b><span>${x.s.en} · ${x.s.min}&nbsp;min</span></span><em>Scene</em></button>`).join("")}</div>${r.S.length > S.length ? `<button class="lmore">Show all ${r.S.length} scenes</button>` : ""}` : "");
+    wireList(L, out); $$(".lc", out).forEach(b => b.onclick = () => { const e = $("em", b); e.textContent = "Opens the course"; setTimeout(() => { e.textContent = "Course"; }, 1600); });
+    const m = $(".lmore", out); if (m) m.onclick = () => { all = true; show(); }; };
+  inp.oninput = () => { all = false; show(); };
+  $("#lchips").innerHTML = ["pizza", "doctor", "coffee", "gladiators", "family"].map(x => `<button aria-pressed="false">${x}</button>`).join("");
+  $$("#lchips button").forEach(b => b.onclick = () => { inp.value = b.textContent; all = false; show(); });
+  OPTS.push(() => $$(".shade,.scin", L).forEach(x => x.remove())); inp.value = "pizza"; show(); }
 /* Home, as it is in the app now, with one new part */
 const HNAV = '<div class="nav"><b>Home</b><span>Library</span><span>Discoveries</span><span>Italian</span></div>';
 const homeTop = `<div class="hmt"><span>🔥 4</span></div><div class="ll"><img src="fox.svg" alt=""><span lang="it">Dove eravamo?</span></div><div class="nx"><img src="../../images/cover-pasta-napoli.jpg" alt=""><span><b>Perché tante forme?</b><span>Why so many shapes?</span><em><i style="width:58%"></i></em></span>${PBTN}</div>`;
