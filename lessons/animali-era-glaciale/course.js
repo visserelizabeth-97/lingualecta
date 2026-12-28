@@ -721,7 +721,7 @@ const PRACTICE = {"mammut": {"words": [["il mammut", "the mammoth"], ["la neve",
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../../?go=courses/era-glaciale", it:"L'era glaciale", en:"The Ice Age: the people who lived with the mammoths", img:"../../images/ig-hut-fbf363.avif" },
+  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
   { href:"../../?go=courses/isole-evoluzione", it:"Le isole dell'evoluzione", en:"Islands Where Evolution Went Wild", img:"../../images/ie-iguana-d26635.avif" },
   { href:"../../?go=courses/architetti-animali", it:"Gli architetti del mondo animale", en:"The World's Greatest Animal Architects", img:"../../images/aa-castoro-c83339.avif" }
 ];

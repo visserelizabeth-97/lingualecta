@@ -20,12 +20,12 @@
    "source":""
   },
   "modules":[
-   {"id":"mattina","n":1,"title":"Una mattina a Pompei","titleEn":"A Morning in Pompeii","blurb":"Bread before dawn, stepping stones and street food for lunch.","motif":"amphora","funFact":"The Romans loved garum, a fermented fish sauce. Pompeii's best-known maker was Aulus Umbricius Scaurus. The floor of his house had a mosaic of four jars with labels such as “the best liquamen, from the shop of Scaurus”: an advert right in the entrance! His name appears on almost a third of the fish-sauce jars found in Pompeii and Herculaneum.","versions":[],"journey":{"later":true,"id":"pompei/mattina@A2","lessonKey":"pompei/mattina","level":"A2","patterns":true,"hook":{"imageId":"thermopolium"},"images":[{"id":"thermopolium","src":"images/ab2327542884.avif","title":"File:Thermopolium Lucius Vetutius Placidus Pompeii.jpg","creator":"Jebulon","sourceUrl":"https://commons.wikimedia.org/wiki/File:Thermopolium_Lucius_Vetutius_Placidus_Pompeii.jpg","license":"CC0 1.0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","modified":false,"alt":"A white counter with a round opening for a jar, in front of a wall painted with a small temple front, figures with offerings and two snakes","caption":"A thermopolium.","ratio":1.5023474178403755}]},"journeyA1":{"later":true,"id":"pompei/mattina@A1","lessonKey":"pompei/mattina","level":"A1","patterns":true,"hook":{"imageId":"thermopolium"},"images":[{"id":"thermopolium","src":"images/ab2327542884.avif","title":"File:Thermopolium Lucius Vetutius Placidus Pompeii.jpg","creator":"Jebulon","sourceUrl":"https://commons.wikimedia.org/wiki/File:Thermopolium_Lucius_Vetutius_Placidus_Pompeii.jpg","license":"CC0 1.0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","modified":false,"alt":"A white counter with a round opening for a jar, in front of a wall painted with a small temple front, figures with offerings and two snakes","caption":"A thermopolium.","ratio":1.5023474178403755}]}},
-   {"id":"graffiti","n":2,"title":"I graffiti di Pompei","titleEn":"Graffiti in Pompeii","blurb":"Love notes, insults and election slogans on the walls.","motif":"scroll","funFact":"On a wall in Pompeii someone wrote: «I'm amazed, O wall, that you haven't collapsed yet: you carry the boring writings of so many people!» A graffito against graffiti!","versions":[],"journey":{"later":true,"id":"pompei/graffiti@A2","lessonKey":"pompei/graffiti","level":"A2","patterns":true,"hook":{"imageId":"graffiti-wall"},"images":[{"id":"graffiti-wall","src":"images/a9393a364074.avif","title":"Electoral Notices, Pompeii","creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)","sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/","license":"CC BY-SA","licenseUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/","modified":true,"alt":"Big red Latin letters painted across an old plastered wall","caption":"Election notices.","ratio":3.4347826086956523}]},"journeyA1":{"later":true,"id":"pompei/graffiti@A1","lessonKey":"pompei/graffiti","level":"A1","patterns":true,"hook":{"imageId":"graffiti-wall"},"images":[{"id":"graffiti-wall","src":"images/a9393a364074.avif","title":"Electoral Notices, Pompeii","creator":"Katharine Sykes (uploaded to World History Encyclopedia by Mark Cartwright)","sourceUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/","license":"CC BY-SA","licenseUrl":"https://www.worldhistory.org/image/962/electoral-notices-pompeii/","modified":true,"alt":"Big red Latin letters painted across an old plastered wall","caption":"Election notices.","ratio":3.4347826086956523}]}},
-   {"id":"gladiatori","n":3,"title":"I gladiatori di Pompei","titleEn":"The Gladiators of Pompeii","blurb":"The amphitheatre, the fans and the fighters.","motif":"helmet","funFact":"This is a bronze gladiator's helmet of the murmillo type: a wide brim, and a visor with a grille over the eyes that opens like a door. In the gladiators' barracks in Pompeii archaeologists found helmets and other armour. A helmet like this weighs almost eight pounds (about 3.6 kg), and it was polished until it shone like gold!","versions":[],"journey":{"later":true,"id":"pompei/gladiatori@A2","lessonKey":"pompei/gladiatori","level":"A2","patterns":true,"hook":{"imageId":"amphitheatre"},"images":[{"id":"amphitheatre","src":"images/78061279c3a5.avif","title":"The amphitheatre of Pompeii","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"The outside of an oval stone amphitheatre with arches and stairs","caption":"The amphitheatre.","ratio":1.5023474178403755}]},"journeyA1":{"later":true,"id":"pompei/gladiatori@A1","lessonKey":"pompei/gladiatori","level":"A1","patterns":true,"hook":{"imageId":"amphitheatre"},"images":[{"id":"amphitheatre","src":"images/78061279c3a5.avif","title":"The amphitheatre of Pompeii","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"The outside of an oval stone amphitheatre with arches and stairs","caption":"The amphitheatre.","ratio":1.5023474178403755}]}},
-   {"id":"eruzione","n":4,"title":"L'eruzione del Vesuvio","titleEn":"The Eruption of Vesuvius","blurb":"Two days in AD 79, hour by hour.","motif":"volcano","funFact":"Pliny the Younger was seventeen in 79. Years later the historian Tacitus asked him: how did your uncle die? Pliny answered with two letters. They are the only eyewitness account we have. He saw a cloud «like a pine tree» above Vesuvius, and that is why volcanologists today call eruptions like this one «Plinian».","versions":[],"journey":{"later":true,"id":"pompei/eruzione@A2","lessonKey":"pompei/eruzione","level":"A2","patterns":true,"hook":{"imageId":"vesuvius"},"images":[{"id":"vesuvius","src":"images/bb00af548d4a.avif","title":"The forum of Pompeii and Vesuvius","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"The ruins of the forum of Pompeii with Mount Vesuvius behind","caption":"The forum and Vesuvius.","ratio":1.5141955835962144}]},"journeyA1":{"later":true,"id":"pompei/eruzione@A1","lessonKey":"pompei/eruzione","level":"A1","patterns":true,"hook":{"imageId":"vesuvius"},"images":[{"id":"vesuvius","src":"images/bb00af548d4a.avif","title":"The forum of Pompeii and Vesuvius","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"The ruins of the forum of Pompeii with Mount Vesuvius behind","caption":"The forum and Vesuvius.","ratio":1.5141955835962144}]}},
-   {"id":"persone","n":5,"title":"Le persone rimaste","titleEn":"The People Left Behind","blurb":"Who stayed, and what their stories tell us.","motif":"mask","funFact":"The 2024 DNA study analysed fourteen casts. Many people had ancestors in the eastern Mediterranean: Pompeii was an open town, full of people who had come from far away, like today's cities.","versions":[],"journey":{"later":true,"id":"pompei/persone@A2","lessonKey":"pompei/persone","level":"A2","patterns":true,"hook":{"imageId":"casts"},"images":[{"id":"casts","src":"images/efb1130aa6f9.jpg","title":"Plaster casts of victims, Pompeii","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"White plaster figures of people lying on the ground","caption":"Plaster casts of victims.","ratio":0.6808510638297872}]},"journeyA1":{"later":true,"id":"pompei/persone@A1","lessonKey":"pompei/persone","level":"A1","patterns":true,"hook":{"imageId":"casts"},"images":[{"id":"casts","src":"images/efb1130aa6f9.jpg","title":"Plaster casts of victims, Pompeii","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"White plaster figures of people lying on the ground","caption":"Plaster casts of victims.","ratio":0.6808510638297872}]}},
-   {"id":"riscoperta","n":6,"title":"La riscoperta","titleEn":"The Rediscovery","blurb":"From the first digs to today's excavations.","motif":"compass","funFact":"For fifteen years the king's diggers didn't know where they were. They thought they were in Stabiae, another town! Only in 1763 did an inscription with the words «res publica Pompeianorum» give the name: it was Pompeii.","versions":[],"journey":{"later":true,"id":"pompei/riscoperta@A2","lessonKey":"pompei/riscoperta","level":"A2","patterns":true,"hook":{"imageId":"excavation-old"},"images":[{"id":"excavation-old","src":"images/5b87f77d8fda.avif","title":"Excavations in Pompeii, old photograph","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"An old photograph of a Roman garden with a marble basin, and workers on a mound of earth behind","caption":"Excavations, 1800s.","ratio":1.2598425196850394}]},"journeyA1":{"later":true,"id":"pompei/riscoperta@A1","lessonKey":"pompei/riscoperta","level":"A1","patterns":true,"hook":{"imageId":"excavation-old"},"images":[{"id":"excavation-old","src":"images/5b87f77d8fda.avif","title":"Excavations in Pompeii, old photograph","creator":"","sourceUrl":"","license":"","licenseUrl":"","modified":false,"sourcePending":true,"alt":"An old photograph of a Roman garden with a marble basin, and workers on a mound of earth behind","caption":"Excavations, 1800s.","ratio":1.2598425196850394}]}}
+   {"id":"mattina","n":1,"title":"Una mattina a Pompei","titleEn":"A morning in Pompeii","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"muri","n":2,"title":"I muri parlano","titleEn":"The walls talk","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"anfiteatro","n":3,"title":"Gladiatori all'anfiteatro","titleEn":"Gladiators at the amphitheatre","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"vesuvio","n":4,"title":"Il giorno del Vesuvio","titleEn":"The day of Vesuvius","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"calchi","n":5,"title":"Le forme nella cenere","titleEn":"The shapes in the ash","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"scavi","n":6,"title":"Pompei ritrovata","titleEn":"Pompeii rediscovered","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true}
   ]
  },
  {
@@ -87,34 +87,6 @@
   ]
  },
  {
-  "id":"crispr",
-  "topicId":"scienza",
-  "title":"CRISPR: Editing Human DNA",
-  "titleIt":"CRISPR: modificare il DNA umano",
-  "tagline":"From the book of life to designer babies, in eight lessons.",
-  "description":"How a strange pattern in bacterial DNA became a tool that can rewrite genes. Meet the scientists behind the discovery, see how the editing works, and weigh the big questions it raises, from cured diseases to designer babies.",
-  "motif":"dna",
-  "hue":"olive",
-  "photo":{
-   "src":"images/cfce5591d6c3.avif",
-   "alt":"A metal plate cut in the shape of a DNA base, marked with a big handwritten A, from Crick and Watson's 1953 model",
-   "position":"center 50%",
-   "credit":"Science Museum, London / Science and Society Picture Library, Wikimedia Commons",
-   "license":"CC BY-SA 2.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg"
-  },
-  "modules":[
-   {"id":"dna","n":1,"title":"Il libro della vita","titleEn":"The Book of Life","blurb":"A journey into your body: cells, a four-letter alphabet and twenty thousand recipes.","motif":"dna","funFact":"In 1953 two scientists, James Watson and Francis Crick, discovered the shape of DNA: a double helix. They also built on important work by other scientists. Then they built a model to show that DNA is like a twisted ladder. This is a reconstruction of their famous model, which changed the way we understand life.","versions":[],"journey":{"later":true,"id":"crispr/dna@A2","lessonKey":"crispr/dna","level":"A2","patterns":true,"hook":{"imageId":"helix-ai"},"images":[{"id":"helix-ai","src":"images/470e322e5a02.avif","title":"DNA double helix (illustration)","creator":"Luca, made with AI","sourceUrl":"","license":"","licenseUrl":"","modified":false,"illustration":true,"alt":"A glowing pink and blue double helix, shiny like glass, floating on a dark background with soft points of light","caption":"Illustration: the double helix (AI).","ratio":0.7840909090909091}]},"journeyA1":{"later":true,"id":"crispr/dna@A1","lessonKey":"crispr/dna","level":"A1","patterns":true,"hook":{"imageId":"helix-ai"},"images":[{"id":"helix-ai","src":"images/470e322e5a02.avif","title":"DNA double helix (illustration)","creator":"Luca, made with AI","sourceUrl":"","license":"","licenseUrl":"","modified":false,"illustration":true,"alt":"A glowing pink and blue double helix, shiny like glass, floating on a dark background with soft points of light","caption":"Illustration: the double helix (AI).","ratio":0.7840909090909091}]}},
-   {"id":"batteri","n":2,"title":"Le forbici dei batteri","titleEn":"The Bacteria's Scissors","blurb":"An invisible war, bacteria that keep wanted posters, and the scissors scientists borrowed.","motif":"flask","funFact":"The viruses that attack bacteria have a Greek name: bacteriophages. It means «bacteria eaters»: in ancient Greek «phagein» means to eat. The scientist Félix d'Hérelle invented this name in 1917.","versions":[],"journey":{"later":true,"id":"crispr/batteri@A2","lessonKey":"crispr/batteri","level":"A2","patterns":true,"hook":{"imageId":"batteri-yogurt"},"images":[{"id":"batteri-yogurt","src":"images/a255b5beaa98.avif","title":"Yoghurt in bowl 011715.jpg","creator":"Susan Slater","sourceUrl":"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":true,"alt":"A small glass bowl of white yogurt with a piece of fruit, on a wooden table","caption":"Lo yogurt.","ratio":1.146131805157593}]},"journeyA1":{"later":true,"id":"crispr/batteri@A1","lessonKey":"crispr/batteri","level":"A1","patterns":true,"hook":{"imageId":"batteri-yogurt"},"images":[{"id":"batteri-yogurt","src":"images/a255b5beaa98.avif","title":"Yoghurt in bowl 011715.jpg","creator":"Susan Slater","sourceUrl":"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":true,"alt":"A small glass bowl of white yogurt with a piece of fruit, on a wooden table","caption":"Lo yogurt.","ratio":1.146131805157593}]}},
-   {"id":"come-funziona","n":3,"title":"Come funziona CRISPR","titleEn":"How CRISPR Works","blurb":"A guide of twenty letters, two ways to repair a cut, and a toolbox with a pencil and a light switch.","motif":"gear","funFact":"CRISPR is an English acronym: it stands for «clustered regularly interspaced short palindromic repeats». A palindromic word reads the same in both directions, like «anna» or «osso».","versions":[],"journey":{"later":true,"id":"crispr/come-funziona@A2","lessonKey":"crispr/come-funziona","level":"A2","patterns":true,"hook":{"imageId":"cr3-cas9"},"images":[{"id":"cr3-cas9","src":"images/c218e2d72a1f.avif","title":"Crystal Structure of Cas9 in Complex with Guide RNA and Target DNA.jpg","creator":"Hiroshi Nishimasu, F. Ann Ran, Patrick D. Hsu, Silvana Konermann, Soraya I. Shehata, Naoshi Dohmae, Ryuichiro Ishitani, Feng Zhang, and Osamu Nureki","sourceUrl":"https://commons.wikimedia.org/wiki/File:Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":true,"alt":"A computer rendering of the Cas9 protein in dark blue, holding a glowing blue twisted ladder of DNA","caption":"Cas9 con il DNA.","ratio":0.6198}]},"journeyA1":{"later":true,"id":"crispr/come-funziona@A1","lessonKey":"crispr/come-funziona","level":"A1","patterns":true,"hook":{"imageId":"cr3-cas9"},"images":[{"id":"cr3-cas9","src":"images/c218e2d72a1f.avif","title":"Crystal Structure of Cas9 in Complex with Guide RNA and Target DNA.jpg","creator":"Hiroshi Nishimasu, F. Ann Ran, Patrick D. Hsu, Silvana Konermann, Soraya I. Shehata, Naoshi Dohmae, Ryuichiro Ishitani, Feng Zhang, and Osamu Nureki","sourceUrl":"https://commons.wikimedia.org/wiki/File:Crystal_Structure_of_Cas9_in_Complex_with_Guide_RNA_and_Target_DNA.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":true,"alt":"A computer rendering of the Cas9 protein in dark blue, holding a glowing blue twisted ladder of DNA","caption":"Cas9 con il DNA.","ratio":0.6198}]}},
-   {"id":"piante","n":4,"title":"CRISPR nel piatto","titleEn":"CRISPR on Your Plate","blurb":"Humans have been editing plants for ten thousand years. Now there is a CRISPR tomato in Japan and a banana that stays yellow longer.","motif":"leaf","funFact":"The bananas we buy at the supermarket are almost all the same type, the Cavendish. They are clones: they don't grow from seeds, but from pieces of plant. That's why a single disease can hit them all.","versions":[],"journey":{"later":true,"id":"crispr/piante@A2","lessonKey":"crispr/piante","level":"A2","patterns":true,"hook":{},"images":[{"id":"cr4-teosinte","src":"images/37b154f19ea0.avif","title":"Teosinte and Modern Corn Comparison (3745571067).jpg","creator":"Nicolle Rager Fuller, National Science Foundation","sourceUrl":"https://commons.wikimedia.org/wiki/File:Teosinte_and_Modern_Corn_Comparison_(3745571067).jpg","license":"Public domain (US federal government work)","licenseUrl":"https://commons.wikimedia.org/wiki/File:Teosinte_and_Modern_Corn_Comparison_(3745571067).jpg#Licensing","modified":false,"alt":"An illustration comparing wild teosinte, a thin grass with a tiny seed head next to a coin, with modern corn and its large golden ear","caption":"Il mais selvatico e il mais di oggi.","ratio":1.5385}]},"journeyA1":{"later":true,"id":"crispr/piante@A1","lessonKey":"crispr/piante","level":"A1","patterns":true,"hook":{},"images":[{"id":"cr4-teosinte","src":"images/37b154f19ea0.avif","title":"Teosinte and Modern Corn Comparison (3745571067).jpg","creator":"Nicolle Rager Fuller, National Science Foundation","sourceUrl":"https://commons.wikimedia.org/wiki/File:Teosinte_and_Modern_Corn_Comparison_(3745571067).jpg","license":"Public domain (US federal government work)","licenseUrl":"https://commons.wikimedia.org/wiki/File:Teosinte_and_Modern_Corn_Comparison_(3745571067).jpg#Licensing","modified":false,"alt":"An illustration comparing wild teosinte, a thin grass with a tiny seed head next to a coin, with modern corn and its large golden ear","caption":"Il mais selvatico e il mais di oggi.","ratio":1.5385}]}},
-   {"id":"animali","n":5,"title":"CRISPR negli animali","titleEn":"CRISPR in Animals","blurb":"A pig that can't catch the virus, a gene that copies itself through mosquitoes, and a mouse with a mammoth's coat.","motif":"leaf","funFact":"The dire wolf vanished about twelve thousand years ago. It wasn't a grey wolf: its DNA says it came from a much older line of wild dogs.","versions":[],"journey":{"later":true,"id":"crispr/animali@A2","lessonKey":"crispr/animali","level":"A2","patterns":true,"hook":{},"images":[{"id":"cr5-pig","src":"images/93599e3bac8e.avif","title":"Cochon domestique (Sus scrofa domesticus) (2).jpg","creator":"Gzen92","sourceUrl":"https://commons.wikimedia.org/wiki/File:Cochon_domestique_(Sus_scrofa_domesticus)_(2).jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modified":false,"alt":"A pink pig standing in dark soil on a farm","caption":"Un maiale in una fattoria.","ratio":1.5}]},"journeyA1":{"later":true,"id":"crispr/animali@A1","lessonKey":"crispr/animali","level":"A1","patterns":true,"hook":{},"images":[{"id":"cr5-pig","src":"images/93599e3bac8e.avif","title":"Cochon domestique (Sus scrofa domesticus) (2).jpg","creator":"Gzen92","sourceUrl":"https://commons.wikimedia.org/wiki/File:Cochon_domestique_(Sus_scrofa_domesticus)_(2).jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modified":false,"alt":"A pink pig standing in dark soil on a farm","caption":"Un maiale in una fattoria.","ratio":1.5}]}},
-   {"id":"anemia","n":6,"title":"CRISPR in medicina","titleEn":"CRISPR in Human Medicine","blurb":"Cells edited outside the body, a cell that bends into a sickle, and a medicine made for one baby.","motif":"leaf","funFact":"Sickle cell anaemia is named after a sickle, the farmers' tool for cutting grass. Under the microscope, the sick red cells are curved like a little sickle.","versions":[],"journey":{"later":true,"id":"crispr/anemia@A2","lessonKey":"crispr/anemia","level":"A2","patterns":true,"hook":{},"images":[{"id":"cr6-redcells","src":"images/82dc9afb5b15.avif","title":"Sicklecells.jpg","creator":"NIDDK (US National Institutes of Health)","sourceUrl":"https://commons.wikimedia.org/wiki/File:Sicklecells.jpg","license":"Public domain (US federal government work)","licenseUrl":"https://commons.wikimedia.org/wiki/File:Sicklecells.jpg#Licensing","modified":false,"alt":"A grey electron-microscope picture of curved sickle-shaped red blood cells next to round ones","caption":"Globuli rossi curvi e rotondi.","ratio":0.8571}]},"journeyA1":{"later":true,"id":"crispr/anemia@A1","lessonKey":"crispr/anemia","level":"A1","patterns":true,"hook":{},"images":[{"id":"cr6-redcells","src":"images/82dc9afb5b15.avif","title":"Sicklecells.jpg","creator":"NIDDK (US National Institutes of Health)","sourceUrl":"https://commons.wikimedia.org/wiki/File:Sicklecells.jpg","license":"Public domain (US federal government work)","licenseUrl":"https://commons.wikimedia.org/wiki/File:Sicklecells.jpg#Licensing","modified":false,"alt":"A grey electron-microscope picture of curved sickle-shaped red blood cells next to round ones","caption":"Globuli rossi curvi e rotondi.","ratio":0.8571}]}},
-   {"id":"embrioni","n":7,"title":"Bambini su misura","titleEn":"Designer Babies","blurb":"A change that can pass to your children, a scientist in prison, and why you can't order eye colour.","motif":"dna","funFact":"After five days a human embryo is a tiny ball of about a hundred cells. It is smaller than a grain of salt.","versions":[],"journey":{"later":true,"id":"crispr/embrioni@A2","lessonKey":"crispr/embrioni","level":"A2","patterns":true,"hook":{},"images":[{"id":"cr7-blast","src":"images/d3ffbbe2c7f8.avif","title":"Blastocyst, day 5.JPG","creator":"Ekem (Wikimedia Commons)","sourceUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG#Licensing","modified":false,"alt":"A grey microscope picture of a human embryo at day 5: a round ball of cells with a hollow centre","caption":"Un embrione di cinque giorni.","ratio":1.3333}]},"journeyA1":{"later":true,"id":"crispr/embrioni@A1","lessonKey":"crispr/embrioni","level":"A1","patterns":true,"hook":{},"images":[{"id":"cr7-blast","src":"images/d3ffbbe2c7f8.avif","title":"Blastocyst, day 5.JPG","creator":"Ekem (Wikimedia Commons)","sourceUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG","license":"Public domain","licenseUrl":"https://commons.wikimedia.org/wiki/File:Blastocyst,_day_5.JPG#Licensing","modified":false,"alt":"A grey microscope picture of a human embryo at day 5: a round ball of cells with a hollow centre","caption":"Un embrione di cinque giorni.","ratio":1.3333}]}},
-   {"id":"chi-decide","n":8,"title":"Chi decide?","titleEn":"Who Decides?","blurb":"One dilemma per story: the fox shows both sides, and then you vote.","motif":"compass","funFact":"In 1990 in London twin girls were born after their embryos were tested: doctors chose embryos without the risk of a serious disease.","versions":[],"journey":{"later":true,"id":"crispr/chi-decide@A2","lessonKey":"crispr/chi-decide","level":"A2","patterns":true,"hook":{},"images":[{"id":"cr8-urna","src":"images/25d46434d334.avif","title":"Urna e schede - referendum costituzionale 2016.jpg","creator":"MMassimiliano (Wikimedia Commons)","sourceUrl":"https://commons.wikimedia.org/wiki/File:Urna_e_schede_-_referendum_costituzionale_2016.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modified":true,"alt":"A white Italian ballot box on a school desk, with a pink referendum ballot in front of it showing the boxes SÌ and NO","caption":"Una scheda: sì o no?","ratio":1.4417}]},"journeyA1":{"later":true,"id":"crispr/chi-decide@A1","lessonKey":"crispr/chi-decide","level":"A1","patterns":true,"hook":{},"images":[{"id":"cr8-urna","src":"images/25d46434d334.avif","title":"Urna e schede - referendum costituzionale 2016.jpg","creator":"MMassimiliano (Wikimedia Commons)","sourceUrl":"https://commons.wikimedia.org/wiki/File:Urna_e_schede_-_referendum_costituzionale_2016.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","modified":true,"alt":"A white Italian ballot box on a school desk, with a pink referendum ballot in front of it showing the boxes SÌ and NO","caption":"Una scheda: sì o no?","ratio":1.4417}]}}
-  ]
- },
- {
   "id":"pasta-pizza",
   "topicId":"cultura",
   "title":"Secrets of Italian Pasta",
@@ -134,12 +106,10 @@
    "source":"https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._6204_-_Napoli_-_Fabbrica_di_maccheroni.jpg"
   },
   "modules":[
-   {"id":"origini","n":1,"title":"Chi ha inventato la pasta? E perché tante forme?","titleEn":"Who Invented Pasta, and Why Are There So Many Shapes?","blurb":"A Venetian merchant, a famous myth and the macaroni-eaters of Naples.","motif":"amphora","funFact":"In 1930 a group of artists, the Futurists, wrote a manifesto against pasta. According to the poet Marinetti, pasta made Italians slow and heavy. The mayor of Naples replied: «The angels in Paradise eat nothing but vermicelli with tomato sauce!» Marinetti said that proved Paradise must be very boring. But pasta, as you know, won.","versions":[],"journey":{"later":true,"id":"pasta-pizza/origini@A2","lessonKey":"pasta-pizza/origini","level":"A2","patterns":true,"hook":{"imageId":"pasta-shapes"},"images":[{"id":"pasta-shapes","src":"images/3a26ff78fef7.avif","title":"File:Formati di paste 01.JPG","creator":"Viaggiatore","sourceUrl":"https://commons.wikimedia.org/wiki/File:Formati_di_paste_01.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":false,"alt":"Fresh handmade pasta on a wooden board: wide ribbons, round filled ravioli, long coiled strands and small twisted and cupped shapes","caption":"Fresh pasta.","ratio":1.3333333333333333}]},"journeyA1":{"later":true,"id":"pasta-pizza/origini@A1","lessonKey":"pasta-pizza/origini","level":"A1","patterns":true,"hook":{"imageId":"pasta-shapes"},"images":[{"id":"pasta-shapes","src":"images/3a26ff78fef7.avif","title":"File:Formati di paste 01.JPG","creator":"Viaggiatore","sourceUrl":"https://commons.wikimedia.org/wiki/File:Formati_di_paste_01.JPG","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":false,"alt":"Fresh handmade pasta on a wooden board: wide ribbons, round filled ravioli, long coiled strands and small twisted and cupped shapes","caption":"Fresh pasta.","ratio":1.3333333333333333}]}},
-   {"id":"pizza-napoli","n":2,"title":"La pizza: dalla strada di Napoli al mondo","titleEn":"Pizza: From the Streets of Naples to the World","blurb":"","motif":"volcano","funFact":"","versions":[],"comingSoon":true},
-   {"id":"margherita","n":3,"title":"La Margherita: una regina e una leggenda","titleEn":"Pizza Margherita: A Queen and a Legend","blurb":"","motif":"crown","funFact":"","versions":[],"comingSoon":true},
-   {"id":"pomodoro","n":4,"title":"Il pomodoro: un viaggio dall'America","titleEn":"The Tomato: A Journey from the Americas","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"pasta-fresca","n":5,"title":"La pasta fresca: tortellini, lasagne e nonne","titleEn":"Fresh Pasta: Tortellini, Lasagne and Grandmothers","blurb":"","motif":"cup","funFact":"","versions":[],"comingSoon":true},
-   {"id":"regole","n":6,"title":"Le regole della pasta: al dente, sugo e formaggio","titleEn":"The Rules of Pasta: Al Dente, Sauce and Cheese","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true}
+   {"id":"marcopolo","n":1,"title":"Chi ha inventato la pasta?","titleEn":"Who invented pasta?","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"napoli","n":2,"title":"I mangiamaccheroni","titleEn":"The macaroni-eaters of Naples","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"forme","n":3,"title":"Perché tante forme?","titleEn":"Why so many shapes?","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
+   {"id":"carbonara","n":4,"title":"La carbonara","titleEn":"Let's cook a carbonara","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true}
   ]
  },
  {
@@ -307,200 +277,6 @@
   ]
  },
  {
-  "id":"creare-mondo",
-  "topicId":"fantasy",
-  "title":"Create Your Fantasy World",
-  "titleIt":"Crea il tuo mondo fantasy",
-  "tagline":"An interactive world-building studio: draw your map, invent creatures, magic and heroes, and lead your hero against the villain, in Italian.",
-  "description":"This is a LinguaLecta Adventure. Instead of reading a story, you build a world: choose, draw and write in guided Italian. Every module remembers your earlier choices, so your kingdom, your creatures and your heroes come back at the end, when your hero must defeat the threat. When your world is finished, you add it to Discoveries.",
-  "motif":"compass",
-  "hue":"lapis",
-  "adventure":"mondo",
-  "modules":[
-   {"id":"geografia","n":1,"title":"Il tuo mondo: scegli un nome e una geografia","titleEn":"Your World: Choose a Name and Geography","blurb":"Name your world, choose its land and draw the first map.","motif":"compass","funFact":"","versions":[]},
-   {"id":"regni","n":2,"title":"Regni, città e popoli","titleEn":"Kingdoms, Cities and Peoples","blurb":"Found kingdoms, put cities, castles and ships on your map and decide who lives there.","motif":"crown","funFact":"","versions":[]},
-   {"id":"creature","n":3,"title":"Inventa le tue creature fantastiche","titleEn":"Invent Your Fantasy Creatures","blurb":"Put together heads, wings and tails, and give your creature a home on the map.","motif":"star","funFact":"","versions":[]},
-   {"id":"magia","n":4,"title":"Crea un sistema di magia","titleEn":"Create a Magic System","blurb":"Where magic comes from, who can use it, what it costs and what it can never do.","motif":"flask","funFact":"","versions":[]},
-   {"id":"personaggi","n":5,"title":"Eroi, nemici e personaggi misteriosi","titleEn":"Heroes, Villains and Mysterious Characters","blurb":"Three character profiles with portraits: who they are, what they want, what they fear.","motif":"mask","funFact":"","versions":[]},
-   {"id":"minaccia","n":6,"title":"Una minaccia per il tuo regno","titleEn":"A Threat to Your Kingdom","blurb":"Your villain makes a move. Choose how they threaten the kingdom, the first signs and what will happen next.","motif":"volcano","funFact":"","versions":[]},
-   {"id":"avventura","n":7,"title":"Sconfiggi la minaccia","titleEn":"Defeat the Threat","blurb":"Your hero against your villain: build, chapter by chapter, the story of how the threat is stopped.","motif":"book","funFact":"","versions":[]}
-  ]
- },
- {
-  "id":"leonardo-firenze",
-  "topicId":"storia",
-  "titleIt":"Leonardo: il mistero di Firenze",
-  "title":"Leonardo: The Florence Mystery",
-  "tagline":"Florence, 1504. A drawing has vanished, and Leonardo needs your help.",
-  "description":"An interactive mystery in Renaissance Florence. Walk the map of the city, talk to Leonardo and his rivals, collect clues and decode a secret message. Every clue you solve adds a true historical fact to your Discoveries.",
-  "motif":"palette",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"incontro","n":1,"title":"Un incontro inaspettato","titleEn":"An Unexpected Meeting","blurb":"","motif":"palette","funFact":"","versions":[],"comingSoon":true},
-   {"id":"disegno","n":2,"title":"Il disegno scomparso","titleEn":"The Missing Drawing","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true},
-   {"id":"michelangelo","n":3,"title":"Nella bottega di Michelangelo","titleEn":"In Michelangelo's Workshop","blurb":"","motif":"column","funFact":"","versions":[],"comingSoon":true},
-   {"id":"codice","n":4,"title":"Il messaggio in codice","titleEn":"The Coded Message","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"verita","n":5,"title":"La verità","titleEn":"The Truth","blurb":"","motif":"dome","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"cleopatra",
-  "topicId":"storia",
-  "titleIt":"Cleopatra: la congiura del palazzo",
-  "title":"Cleopatra: The Palace Conspiracy",
-  "tagline":"Alexandria. The queen trusts you with a secret mission.",
-  "description":"A secret mission at the court of Alexandria. Meet the queen, read a letter from Rome, find the spies in the palace and help Cleopatra decide. Your Discoveries fills with real facts about Cleopatra, Alexandria and ancient Egypt.",
-  "motif":"crown",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"regina","n":1,"title":"L'incontro con la regina","titleEn":"Meeting the Queen","blurb":"","motif":"crown","funFact":"","versions":[],"comingSoon":true},
-   {"id":"lettera","n":2,"title":"Una lettera da Roma","titleEn":"A Letter from Rome","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true},
-   {"id":"spie","n":3,"title":"Spie nel palazzo","titleEn":"Spies in the Palace","blurb":"","motif":"mask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"decisione","n":4,"title":"La decisione","titleEn":"The Decision","blurb":"","motif":"coin","funFact":"","versions":[],"comingSoon":true},
-   {"id":"segreto","n":5,"title":"L'ultimo segreto","titleEn":"The Last Secret","blurb":"","motif":"amphora","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"galileo",
-  "topicId":"storia",
-  "alsoIn":["scienza"],
-  "titleIt":"Galileo: il segreto delle stelle",
-  "title":"Galileo: The Secret of the Stars",
-  "tagline":"Padua, one clear night. Look through the telescope that changed the world.",
-  "description":"Spend a night with Galileo. Point an interactive telescope at the Moon and at Jupiter's moons, carry a dangerous letter, and see science put on trial. In the end, the choice is yours.",
-  "motif":"star",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"notte","n":1,"title":"Una notte con Galileo","titleEn":"A Night with Galileo","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"telescopio","n":2,"title":"Il telescopio","titleEn":"The Telescope","blurb":"","motif":"glasses","funFact":"","versions":[],"comingSoon":true},
-   {"id":"lettera","n":3,"title":"La lettera","titleEn":"The Letter","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true},
-   {"id":"processo","n":4,"title":"La scienza sotto accusa","titleEn":"Science on Trial","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"scelta","n":5,"title":"La scelta","titleEn":"The Choice","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"odissea",
-  "topicId":"miti",
-  "titleIt":"Odissea: il viaggio di Ulisse",
-  "title":"The Odyssey: the Voyage of Odysseus",
-  "tagline":"Ten years at sea, a Cyclops, a witch and the Sirens. Can you bring Ulysses home?",
-  "description":"An epic Adventure across the Mediterranean of myth. Escape the Cyclops' cave, outwit Circe, sail past the Sirens and between Scylla and Charybdis, and help Ulysses get back to Ithaca and Penelope. Every island you reach adds a stop to your voyage map.",
-  "motif":"ship",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"ciclope","n":1,"title":"La partenza da Troia e la grotta del Ciclope","titleEn":"Leaving Troy and the Cyclops' Cave","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true},
-   {"id":"circe","n":2,"title":"L'otre dei venti e la maga Circe","titleEn":"The Bag of Winds and the Witch Circe","blurb":"","motif":"flask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"morti","n":3,"title":"Il viaggio nel regno dei morti","titleEn":"Journey to the Land of the Dead","blurb":"","motif":"amphora","funFact":"","versions":[],"comingSoon":true},
-   {"id":"sirene","n":4,"title":"Le Sirene, Scilla e Cariddi","titleEn":"The Sirens, Scylla and Charybdis","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true},
-   {"id":"itaca","n":5,"title":"Calipso e il ritorno a Itaca","titleEn":"Calypso and the Return to Ithaca","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true},
-   {"id":"penelope","n":6,"title":"La vendetta di Ulisse e Penelope","titleEn":"Ulysses' Revenge, and Penelope","blurb":"","motif":"laurel","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"sopravvivi-isola",
-  "topicId":"natura",
-  "titleIt":"Sopravvivi: l'isola deserta",
-  "title":"Survive: The Desert Island",
-  "tagline":"Shipwrecked. Water, food, shelter: every choice counts.",
-  "description":"A survival adventure with branching choices. Keep an eye on your water, energy and shelter, decide what is safe in the jungle and face the storm. Replay to find every ending; each one adds a page to your survival logbook.",
-  "motif":"ship",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"naufragio","n":1,"title":"Il naufragio","titleEn":"The Shipwreck","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true},
-   {"id":"prima-notte","n":2,"title":"La prima notte: acqua o riparo?","titleEn":"The First Night: Water or Shelter?","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"giungla","n":3,"title":"Nella giungla: cosa è sicuro?","titleEn":"In the Jungle: What Is Safe?","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"ferita","n":4,"title":"La ferita","titleEn":"The Wound","blurb":"","motif":"flask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"tempesta","n":5,"title":"La tempesta","titleEn":"The Storm","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true},
-   {"id":"ultima","n":6,"title":"L'ultima possibilità","titleEn":"The Last Chance","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"citta-futuro",
-  "topicId":"scienza",
-  "alsoIn":["fantasy"],
-  "titleIt":"Il futuro: costruisci la tua città",
-  "title":"The Future: Build Your City",
-  "tagline":"The year 2500, a new planet. Design the city where humans and aliens live.",
-  "description":"A science-fiction city builder. Choose the planet, the energy, the robots and the ships, and decide how humans and aliens live together. Every choice carries over to the next station, and at the end your city becomes a utopia or a dystopia, maybe under an evil ruler.",
-  "motif":"gear",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"anno-2500","n":1,"title":"Anno 2500: un nuovo pianeta","titleEn":"The Year 2500: A New Planet","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"forma","n":2,"title":"La città prende forma","titleEn":"The City Takes Shape","blurb":"","motif":"column","funFact":"","versions":[],"comingSoon":true},
-   {"id":"energia","n":3,"title":"L'energia","titleEn":"Energy","blurb":"","motif":"flask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"robot","n":4,"title":"Robot e intelligenza artificiale","titleEn":"Robots and Artificial Intelligence","blurb":"","motif":"gear","funFact":"","versions":[],"comingSoon":true},
-   {"id":"astronavi","n":5,"title":"Teletrasporto e astronavi","titleEn":"Teleportation and Spaceships","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true},
-   {"id":"alieni","n":6,"title":"Umani e alieni","titleEn":"Humans and Aliens","blurb":"","motif":"mask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"destino","n":7,"title":"Il destino: utopia o distopia?","titleEn":"Destiny: Utopia or Dystopia?","blurb":"","motif":"crown","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"spedizione-amazzonia",
-  "topicId":"luoghi",
-  "alsoIn":["natura"],
-  "titleIt":"Spedizione: nel cuore dell'Amazzonia",
-  "title":"Expedition: Into the Heart of the Amazon",
-  "tagline":"From Manaus up the river, into the largest rainforest on Earth.",
-  "description":"An expedition along the Amazon. Find hidden animals, meet a local community, spend a night in the forest and see deforestation up close. Your explorer's map and journal grow at every stop.",
-  "motif":"leaf",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"manaus","n":1,"title":"Partenza da Manaus","titleEn":"Leaving Manaus","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true},
-   {"id":"fiume","n":2,"title":"Sul Rio delle Amazzoni","titleEn":"On the Amazon River","blurb":"","motif":"ship","funFact":"","versions":[],"comingSoon":true},
-   {"id":"animali","n":3,"title":"Gli animali nascosti","titleEn":"The Hidden Animals","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"comunita","n":4,"title":"La comunità locale","titleEn":"The Local Community","blurb":"","motif":"bag","funFact":"","versions":[],"comingSoon":true},
-   {"id":"notte","n":5,"title":"La foresta di notte","titleEn":"The Forest at Night","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"deforestazione","n":6,"title":"La deforestazione","titleEn":"Deforestation","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"ultima-tappa","n":7,"title":"L'ultima tappa","titleEn":"The Last Stop","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"spedizione-sahara",
-  "topicId":"luoghi",
-  "titleIt":"Spedizione: attraverso il Sahara",
-  "title":"Expedition: Across the Sahara",
-  "tagline":"Sand, stars and caravan routes: cross the largest hot desert in the world.",
-  "description":"An expedition across the Sahara. Sleep under the stars, reach an oasis, survive a sandstorm and follow the old caravan routes. Your explorer's map and journal grow at every stop.",
-  "motif":"compass",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"porte","n":1,"title":"Alle porte del deserto","titleEn":"At the Gates of the Desert","blurb":"","motif":"arch","funFact":"","versions":[],"comingSoon":true},
-   {"id":"stelle","n":2,"title":"Una notte sotto le stelle","titleEn":"A Night under the Stars","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true},
-   {"id":"oasi","n":3,"title":"L'oasi","titleEn":"The Oasis","blurb":"","motif":"leaf","funFact":"","versions":[],"comingSoon":true},
-   {"id":"tempesta","n":4,"title":"La tempesta di sabbia","titleEn":"The Sandstorm","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true},
-   {"id":"carovane","n":5,"title":"Le rotte carovaniere","titleEn":"The Caravan Routes","blurb":"","motif":"road","funFact":"","versions":[],"comingSoon":true},
-   {"id":"segreti","n":6,"title":"I segreti del Sahara","titleEn":"The Secrets of the Sahara","blurb":"","motif":"scroll","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"spedizione-antartide",
-  "topicId":"luoghi",
-  "alsoIn":["natura"],
-  "titleIt":"Spedizione: i misteri dell'Antartide",
-  "title":"Expedition: The Mysteries of Antarctica",
-  "tagline":"To the end of the world: a research base, penguins and a storm.",
-  "description":"An expedition to Antarctica. Live at a scientific base, meet penguins and seals, go out on a mission in the storm and find out what lies under the ice. Your explorer's map and journal grow at every stop.",
-  "motif":"snow",
-  "hue":"gold",
-  "adventure":"soon",
-  "modules":[
-   {"id":"fine-mondo","n":1,"title":"Alla fine del mondo","titleEn":"At the End of the World","blurb":"","motif":"compass","funFact":"","versions":[],"comingSoon":true},
-   {"id":"base","n":2,"title":"La base scientifica","titleEn":"The Research Base","blurb":"","motif":"flask","funFact":"","versions":[],"comingSoon":true},
-   {"id":"pinguini","n":3,"title":"Pinguini e foche","titleEn":"Penguins and Seals","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
-   {"id":"missione","n":4,"title":"Missione nella tempesta","titleEn":"A Mission in the Storm","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
-   {"id":"ghiaccio","n":5,"title":"Sotto il ghiaccio","titleEn":"Under the Ice","blurb":"","motif":"glasses","funFact":"","versions":[],"comingSoon":true},
-   {"id":"futuro","n":6,"title":"Il futuro dell'Antartide","titleEn":"The Future of Antarctica","blurb":"","motif":"star","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
   "id":"toscana",
   "topicId":"luoghi",
   "title":"Tuscany: Towers, Bankers and Horse Races",
@@ -616,31 +392,6 @@
    {"id":"bradipo-gigante","n":3,"title":"Il bradipo gigante","titleEn":"The Giant Ground Sloth","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
    {"id":"metalupo","n":4,"title":"Il metalupo","titleEn":"The Dire Wolf","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true}
   ]
- },
- {
-  "id":"era-glaciale",
-  "topicId":"natura",
-  "title":"The Ice Age",
-  "titleIt":"L'era glaciale",
-  "tagline":"Mammoths, sabre-toothed cats and the people who painted them.",
-  "motif":"snow",
-  "hue":"lapis",
-  "description":"Mammoths, sabre-toothed cats and the people who painted them.",
-  "modules":[
-   {"id":"ghiaccio","n":1,"title":"Il mondo sotto il ghiaccio","titleEn":"A World Under Ice","blurb":"Three kilometres of ice, a sea that drew back and a book written in snow.","motif":"snow","funFact":"The tiny bubbles in Antarctic ice hold air from hundreds of thousands of years ago.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"era-glaciale/ghiaccio@A2","lessonKey":"era-glaciale/ghiaccio","level":"A2","patterns":true,"hook":{"imageId":"ig-ice"},"images":[{"id":"ig-ice","src":"images/ig-ice-aa5035.avif","title":"Oceans Melting Greenland (35028286141).jpg","creator":"NASA / Oceans Melting Greenland","sourceUrl":"https://commons.wikimedia.org/wiki/File:Oceans_Melting_Greenland_(35028286141).jpg","license":"Public domain","licenseUrl":"","modified":false,"alt":"The tall blue-white front of a glacier in Greenland rising above flat sea ice","caption":"A glacier front in Greenland.","ratio":1.5005}]},"journeyA1":{"later":true,"id":"era-glaciale/ghiaccio@A1","lessonKey":"era-glaciale/ghiaccio","level":"A1","patterns":true,"hook":{"imageId":"ig-ice"},"images":[{"id":"ig-ice","src":"images/ig-ice-aa5035.avif","title":"Oceans Melting Greenland (35028286141).jpg","creator":"NASA / Oceans Melting Greenland","sourceUrl":"https://commons.wikimedia.org/wiki/File:Oceans_Melting_Greenland_(35028286141).jpg","license":"Public domain","licenseUrl":"","modified":false,"alt":"The tall blue-white front of a glacier in Greenland rising above flat sea ice","caption":"A glacier front in Greenland.","ratio":1.5005}]}},
-   {"id":"mammut","n":2,"title":"I mammut","titleEn":"Mammoths","blurb":"An elephant in a fur coat, six sets of teeth and a baby found in the mud.","motif":"snow","funFact":"In the stomach of Lyuba, who died forty-two thousand years ago, there was still her mother's milk.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"era-glaciale/mammut@A2","lessonKey":"era-glaciale/mammut","level":"A2","patterns":true,"hook":{"imageId":"ig-mammut"},"images":[{"id":"ig-mammut","src":"images/ig-mammut-909a3b.avif","title":"Woolly mammoth model Royal BC Museum in Victoria.jpg","creator":"Thomas Quine","sourceUrl":"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","modified":false,"alt":"A life-size model of a woolly mammoth with long brown hair and curved tusks","caption":"A woolly mammoth model, Royal BC Museum.","ratio":1.5}]},"journeyA1":{"later":true,"id":"era-glaciale/mammut@A1","lessonKey":"era-glaciale/mammut","level":"A1","patterns":true,"hook":{"imageId":"ig-mammut"},"images":[{"id":"ig-mammut","src":"images/ig-mammut-909a3b.avif","title":"Woolly mammoth model Royal BC Museum in Victoria.jpg","creator":"Thomas Quine","sourceUrl":"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","modified":false,"alt":"A life-size model of a woolly mammoth with long brown hair and curved tusks","caption":"A woolly mammoth model, Royal BC Museum.","ratio":1.5}]}},
-   {"id":"smilodonte","n":3,"title":"La tigre dai denti a sciabola","titleEn":"The Sabre-Toothed Cat","blurb":"Not a tiger, a mouth that opens to 120 degrees and a trap made of tar.","motif":"helmet","funFact":"Smilodon is the official state fossil of California.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"era-glaciale/smilodonte@A2","lessonKey":"era-glaciale/smilodonte","level":"A2","patterns":true,"hook":{"imageId":"ig-smilo"},"images":[{"id":"ig-smilo","src":"images/ig-smilo-87baa0.avif","title":"Smilodon fatalis skeleton.jpg","creator":"TheUltimateGrass","sourceUrl":"https://commons.wikimedia.org/wiki/File:Smilodon_fatalis_skeleton.jpg","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","modified":false,"alt":"A Smilodon skeleton with long upper canines, at the La Brea Tar Pits museum","caption":"A Smilodon skeleton, La Brea.","ratio":1.3333}]},"journeyA1":{"later":true,"id":"era-glaciale/smilodonte@A1","lessonKey":"era-glaciale/smilodonte","level":"A1","patterns":true,"hook":{"imageId":"ig-smilo"},"images":[{"id":"ig-smilo","src":"images/ig-smilo-87baa0.avif","title":"Smilodon fatalis skeleton.jpg","creator":"TheUltimateGrass","sourceUrl":"https://commons.wikimedia.org/wiki/File:Smilodon_fatalis_skeleton.jpg","license":"CC0","licenseUrl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","modified":false,"alt":"A Smilodon skeleton with long upper canines, at the La Brea Tar Pits museum","caption":"A Smilodon skeleton, La Brea.","ratio":1.3333}]}},
-   {"id":"cacciatori","n":4,"title":"I cacciatori dell'era glaciale","titleEn":"Ice Age Hunters","blurb":"Houses of bones, the first needles and the painters of Lascaux.","motif":"compass","funFact":"The oldest eyed needles, found in Siberia, are about forty thousand years old.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"era-glaciale/cacciatori@A2","lessonKey":"era-glaciale/cacciatori","level":"A2","patterns":true,"hook":{"imageId":"ig-hut"},"images":[{"id":"ig-hut","src":"images/ig-hut-fbf363.avif","title":"Dwelling made with mammoth bones.jpg","creator":"Momotarou2012","sourceUrl":"https://commons.wikimedia.org/wiki/File:Dwelling_made_with_mammoth_bones.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":false,"alt":"A museum reconstruction of a round hut built from mammoth jawbones, bones and tusks","caption":"A hut of mammoth bones (reconstruction).","ratio":1.3793}]},"journeyA1":{"later":true,"id":"era-glaciale/cacciatori@A1","lessonKey":"era-glaciale/cacciatori","level":"A1","patterns":true,"hook":{"imageId":"ig-hut"},"images":[{"id":"ig-hut","src":"images/ig-hut-fbf363.avif","title":"Dwelling made with mammoth bones.jpg","creator":"Momotarou2012","sourceUrl":"https://commons.wikimedia.org/wiki/File:Dwelling_made_with_mammoth_bones.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":false,"alt":"A museum reconstruction of a round hut built from mammoth jawbones, bones and tusks","caption":"A hut of mammoth bones (reconstruction).","ratio":1.3793}]}},
-   {"id":"fine","n":5,"title":"La fine dei giganti","titleEn":"The End of the Giants","blurb":"The great thaw, two suspects and the last mammoths on an Arctic island.","motif":"leaf","funFact":"When the Great Pyramid was already standing in Egypt, mammoths were still grazing on Wrangel Island.","versions":[],"comingSoon":false,"journey":{"later":true,"id":"era-glaciale/fine@A2","lessonKey":"era-glaciale/fine","level":"A2","patterns":true,"hook":{"imageId":"ig-giza"},"images":[{"id":"ig-giza","src":"images/ig-giza-b93612.avif","title":"Great Pyramid of Giza.jpg","creator":"kallerna","sourceUrl":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":true,"alt":"The top of the Great Pyramid of Giza against a hazy sky","caption":"The Great Pyramid of Giza.","ratio":2.2876}]},"journeyA1":{"later":true,"id":"era-glaciale/fine@A1","lessonKey":"era-glaciale/fine","level":"A1","patterns":true,"hook":{"imageId":"ig-giza"},"images":[{"id":"ig-giza","src":"images/ig-giza-b93612.avif","title":"Great Pyramid of Giza.jpg","creator":"kallerna","sourceUrl":"https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza.jpg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","modified":true,"alt":"The top of the Great Pyramid of Giza against a hazy sky","caption":"The Great Pyramid of Giza.","ratio":2.2876}]}}
-  ],
-  "photo":{
-   "src":"images/ig-mammut-909a3b.avif",
-   "alt":"A life-size model of a woolly mammoth with long brown hair and curved tusks",
-   "position":"center 45%",
-   "credit":"Thomas Quine, Wikimedia Commons",
-   "license":"CC BY 2.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg"
-  }
  },
  {
   "id":"isole-evoluzione",

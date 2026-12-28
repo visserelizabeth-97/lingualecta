@@ -81,7 +81,7 @@ Plan for lessons 2–4 (follows the rules; * = grammar question after the Spotli
 The Grammar Spotlight example changed from "Il mammut aveva le orecchie piccole." to "Il mammut aveva il pelo lungo.", because the ears came from the removed page.
 
 ## 13 Dec 2026: the Home card
-For now the Home "Continue!" / "For you!" card always opens this course (`llContinue` in index.html), not older courses such as "The Ice Age" (`era-glaciale`). Later it will depend on what the learner uses.
+For now the Home "Continue!" / "For you!" card always opens this course (`llContinue` in index.html), not the old courses. Later it will depend on what the learner uses.
 
 ## 13 Dec 2026: polish and My Words
 - Listening question: no "Cosa hai sentito?" line; the play and slow buttons use the accent colour (brown/orange) like the other speak buttons; "piano" is now "slow".
