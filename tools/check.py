@@ -176,6 +176,16 @@ def grammar():
     d = json.loads(m.group(1)); print(f"Grammar path: {d['steps']} steps.")
     for w, x in d['bad']: err(f'll-grammar.js {w}', x)
 
+def card_photos():
+    """names of the photos on the small cards: one per course and one per topic"""
+    t = ''.join(open(f'{R}/{f}', encoding='utf-8').read() for f in ('lessons/shared/ll-courses.js', 'app/catalog.js', 'app/app.js'))
+    return sorted(set(re.findall(r'"?photo"?\s*:\s*\{\s*"?src"?\s*:\s*"images/([\w-]+)\.(?:avif|jpg)"', t)))
+def small():
+    for n in card_photos():
+        p = f'{R}/images/small/{n}.avif'
+        if not os.path.exists(p): err(f'images/{n}', 'no light copy for the small cards: run bash tools/small.sh')
+        elif os.path.getsize(p) > 150 * 1024: err(f'images/small/{n}.avif', f'too heavy for a small card: {os.path.getsize(p) // 1024} KB (at most 150)')
+
 def play(j):
     c, l, seed = j; out = js(c, 'play.js', '?l=' + l if l else '', '', '', seed, 'lesson' if l else 'course')
     if 'PLAYED' not in out: err(f'{c}/{l}', 'stopped: ' + out.strip()[-300:])
@@ -184,11 +194,12 @@ def play(j):
         elif '!!' in x or 'STUCK' in x or 'LOADERR' in x: err(f'{c}/{l}', x.strip()[:200])
 
 def main():
+    if '--card-photos' in sys.argv: return print('\n'.join(card_photos()))
     a = [x.strip('/').split('/')[-1] for x in sys.argv[1:] if not x.startswith('-')]
     all_ = sorted(c for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js'))
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
-    syntax(); grammar(); print('Questions per course:')
+    syntax(); grammar(); small(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
     for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
