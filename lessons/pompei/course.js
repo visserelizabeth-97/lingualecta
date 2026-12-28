@@ -39,7 +39,7 @@ const FLAKE = '<svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" 
 
 /* the grammar steps' own examples, in the words of this course (passed to lessons/shared/ll-grammar.js as "own") */
 const PG = {
- "g01.1":{ hl:["gladiatori","strade"], pairs:[ {w:"-o → -i", m:"one → many", ex:"un gladiatore, tanti gladiatori", exEn:"one gladiator, lots of gladiators", hl:["gladiatori"]}, {w:"-a → -e", m:"one → many", ex:"una strada, due strade", exEn:"one street, two streets", hl:["strade"]} ],
+ "g01.1":{ hl:["muri","strade"], pairs:[ {w:"-o → -i", m:"one → many", ex:"un muro, tanti muri", exEn:"one wall, lots of walls", hl:["muri"]}, {w:"-a → -e", m:"one → many", ex:"una strada, due strade", exEn:"one street, two streets", hl:["strade"]} ],
    choices:["forno","forni"], rows:[ {a:"A Pompei ci sono tanti", b:"per il pane.", ok:"forni", en:"In Pompeii there are lots of ovens for bread."}, {a:"Il fornaio accende il", b:"prima dell'alba.", ok:"forno", en:"The baker lights the oven before dawn."} ],
    order:{ head:"On the walls there are lots of messages.", words:["Sui","muri","ci","sono","tanti","messaggi."], trap:"messaggio", hlw:"messaggi" },
    chat:[ { fox:{ it:"Che cosa c'è sui muri di Pompei?", en:"What is there on the walls of Pompeii?" }, opts:[ {it:"Tante scritte!", en:"Lots of writing!", ok:true}, {it:"Tante scritta.", en:"(many: scritte)"}, {it:"Tante scritti.", en:"(-a becomes -e: scritte)"} ] },

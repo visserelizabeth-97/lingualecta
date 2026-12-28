@@ -123,7 +123,7 @@ const GLOSS = {
   "lente":"magnifying glass", "lenticchie":"lentils", "lento":"slow", "leonardo":"Leonardo (a name)", "leone":"lion", "lettera":"letter", "lettere":"letters",
   "letteri":"(not a word: lettera → lettere)", "lezione":"lesson", "lezioni":"lessons", "li":"them", "libere":"free", "lievito":"yeast", "linea":"line",
   "liquido":"liquid", "liscia":"smooth", "liu":"Liu (a name)", "lo":"it, him", "lo sa":"knows it", "lo sai":"do you know? (lo sai? = did you know?)", "londra":"London",
-  "lontano":"far away", "lucchetto":"padlock, lock", "luce":"light", "lunga":"long", "lunghe":"long", "lunghi":"long", "lunghissimo":"very long", "luoghi":"places", "lupo":"wolf",
+  "lontano":"far away", "lucchetto":"padlock, lock", "luce":"light", "lunga":"long", "lunghe":"long", "lunghi":"long", "lunghissimo":"very long", "luoghi":"places", "lupi":"wolves", "lupo":"wolf",
   "lupo grigio":"grey wolf", "lupo rosso":"red wolf", "luxottica":"Luxottica (a glasses company)", "lyuba":"Lyuba (Russian for “love”)", "lì":"there", "ma":"but", "maccheroni":"macaroni", "macchie":"spots, marks",
   "macchina":"machine; car", "macine":"millstones", "magistrati":"magistrates", "maiale":"pig, pork", "maiali":"pigs", "maialini":"piglets", "maialino":"piglet",
   "malaria":"malaria", "malate":"ill", "malati":"sick people, patients", "malato":"patient, ill", "malattia":"illness, disease", "male":"pain (fanno male = they hurt)",

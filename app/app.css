@@ -23,6 +23,8 @@
 .pq-play{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 6px}
 .pq-playbig{width:96px;height:96px;border-radius:50%;border:0;background:#b5532e;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(181,83,46,.28)}
 .pq-playslow{width:56px;height:56px;border-radius:50%;border:2px solid #b5532e;background:#fff;color:#b5532e;font-weight:600;font-size:13px}
+.showans{display:block;width:max-content;min-height:44px;margin:16px auto 0;padding:0 20px;border:1.5px solid #e2d7c4;border-radius:14px;background:#fffcf6;color:#5c5046;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.showans:active{background:#f1e8d8}
 .pq-skip{align-self:center;margin:10px 0 0;border:0;background:none;font-size:15px;font-weight:600;color:#7a6d60;padding:10px 14px}
 .pq-fb{margin:14px 0 4px;padding:14px 16px;border-radius:16px;animation:pqrise .3s ease both}.pq-fb b{display:block}.pq-fb p{margin:4px 0 0;font-size:17px;color:#1f1a15}.pq-fb .pq-en2{font-size:14px;color:#7a6d60}
 .pq-fb.good{background:#e3f0e3}.pq-fb.good b{color:#2f6b3f}.pq-fb.bad{background:#fbe9df}.pq-fb.bad b{color:#9a3412}.pq-fb.skip{background:#efe7da}.pq-fb.skip b{color:#5b4f45}
@@ -37,7 +39,6 @@
 .pq-write{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}
 .pq-input{height:56px;border-radius:16px;border:2px solid #e2d7c4;background:#fffcf6;padding:0 16px;font:inherit;font-size:20px;color:#1f1a15}.pq-input:focus{outline:none;border-color:#c4612f}.pq-input.ok{border-color:#2f6b3f;background:#e3f0e3}.pq-input.no{border-color:#9a3412;background:#fbe9df}
 .pq-line{min-height:62px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 12px;margin:8px 0 12px;border-bottom:2px solid #e2d7c4}
-.pq-hint{font-size:15px;color:#7a6d60}
 .pq-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pq-tile{height:48px;padding:0 15px;border-radius:14px;font-size:18px;font-weight:500;border:2px solid #e2d7c4;background:#fffcf6;color:#1f1a15}
 .pq-tile.ghost{border-style:dashed;background:#efe7da;color:transparent}.pq-tile.ok{border-color:#2f6b3f;color:#2f6b3f}.pq-tile.no{border-color:#9a3412;color:#9a3412}
