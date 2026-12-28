@@ -130,11 +130,10 @@ const recSheet = () => `<div class="sht"><button class="shx" aria-label="Close">
 const SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + [0, 60, 120].map(a => `<path transform="rotate(${a} 12 12)" d="M12 2.6v18.8M9.4 4.6 12 7.2l2.6-2.6M9.4 19.4l2.6-2.6 2.6 2.6"/>`).join("") + "</svg>";
 const PAW = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="11" rx="2" ry="2.6"/><ellipse cx="9.7" cy="6.6" rx="2" ry="2.7"/><ellipse cx="14.3" cy="6.6" rx="2" ry="2.7"/><ellipse cx="18" cy="11" rx="2" ry="2.6"/><path d="M12 11.4c-2.6 0-5.2 3.1-5.2 5.4 0 1.7 1.2 2.6 2.6 2.6 1 0 1.700-.5 2.600-.5s1.600.5 2.600.5c1.400 0 2.600-.9 2.600-2.600 0-2.300-2.600-5.400-5.200-5.400z"/></svg>';
 const isFr = n => n % 20 === 10, rwIc = n => `<i class="ri ${isFr(n) ? "fz" : "an"}">${isFr(n) ? SNOW : PAW}</i>`, rwT = n => isFr(n) ? "a streak freeze" : "a new animal";
-const me = () => `<img src="../../images/animals/${ST.an}.svg" alt="">`, FOX1 = '<img src="fox.svg" alt="">';
 const yours = () => { const n = ST.pl.size, k = n % 10, to = n - k + 10, left = 10 - k;
-  return `<button class="ys" data-k="all"><span class="ys1"><span class="ysa">${ST.an ? me() : FOX1}</span><b>${n}</b><span class="yst">${n === 1 ? "scene" : "scenes"}<br>played</span>${CHEV}</span>
-    <span class="ysd" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i class="${i < k ? "on" : ""}">${i < k ? "✓" : ""}</i>`).join("")}${rwIc(to)}</span>
-    <span class="ysl"><b>${left} more ${left === 1 ? "scene" : "scenes"}</b> for ${rwT(to)}!</span></button>`; };
+  return `<button class="ys" data-k="all"><span class="ys1"><b>${n}</b><span class="yst">${n === 1 ? "scene" : "scenes"} played</span>${CHEV}</span>
+    <span class="ysg"><span class="ysb"><i style="width:${Math.max(3, k * 10)}%"></i></span>${rwIc(to)}</span>
+    <span class="ysl">${left} more for ${rwT(to)}</span></button>`; };
 const allHTML = () => { const n = ST.pl.size, L = ORD.flatMap(scenesOf).filter(isPl).reverse();
   return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${n} played</p><div class="lad">${[10, 20, 30, 40].map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${kof(s)}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`; };
 const tset = t => { const o = s => isPl(s) ? 2 : third(s.c) ? 0 : 1; return [...t.L].sort((a, b) => o(a) - o(b)); }, tnew = t => t.L.filter(s => !isPl(s)).length;
@@ -157,7 +156,7 @@ const wireT = (p, r) => { wireList(p, r);
 setN(3);
 const P1 = el(ph(pageA(), 1, 1)); $("#pageOpts").append(P1);
 const OPTS = [];
-const redraw = pop => { $$(".shade,.scin,.rwd,.tpg", P1).forEach(x => x.remove()); OPTS.forEach(f => f()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireT(P1, P1); if (pop) { const d = $$(".ysd .on", P1).pop(); if (d) d.classList.add("pop"); $(".ys1 b", P1).classList.add("pop"); } };
+const redraw = pop => { $$(".shade,.scin,.rwd,.tpg", P1).forEach(x => x.remove()); OPTS.forEach(f => f()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireT(P1, P1); if (pop) { const i = $(".ysb i", P1), w = i.style.width, k = ST.pl.size % 10; i.style.width = (k ? k - 1 : 9) * 10 + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b", P1).classList.add("pop"); } };
 /* a scene counts once. The tenth one gives the reward */
 const count = s => { const sc = $(".scin"), host = sc ? sc.closest(".ph.fix") : P1; $$(".scin").forEach(x => x.remove()); const was = isPl(s); ST.pl.add(kof(s)); const n = ST.pl.size, win = !was && n % 10 === 0; redraw(!was); chips(); if (win) reward(n, host); };
 const reward = (n, host = P1) => { const fr = isFr(n), A = (n % 40 === 20 ? ["pug", "wolf", "elephant"] : ["tiger", "jaguar", "rhino"]), o = el(`<div class="rwd" role="dialog" aria-label="Reward"><small>${n} scenes played</small><h4 lang="it">Complimenti!</h4>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>Choose one.</p><div class="rch">${A.map(a => `<button data-a="${a}" aria-pressed="false"><img src="../../images/animals/${a}.svg" alt=""><span>${a[0].toUpperCase() + a.slice(1)}</span></button>`).join("")}</div>`}<button class="vb rok"${fr ? "" : " disabled"}>${fr ? "Great!" : "This one!"}</button></div>`);
