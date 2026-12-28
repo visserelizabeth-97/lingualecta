@@ -223,13 +223,13 @@ function typed(p, o) {
       first = false; n++; inp.classList.remove("no"); void inp.offsetWidth; inp.classList.add("no"); fb.innerHTML = n === 1 ? (o.hint ? o.hint(inp.value) : "Not yet. Try once more.") : ans; if (o.rule) fb.innerHTML += o.rule; p.down(); };
     sh.onclick = () => { if (!p.ok(t)) return; first = false; n = 2; fb.innerHTML = ans; sh.remove(); inp.focus({ preventScroll: true }); p.down(); }; });
 }
-/* say the answer, or type it. o.heard and o.wrote check, o.answer is shown when it does not work */
+/* say the answer, or type it. "Give me the words" stands in front of "Speak"; not when the words are on the screen already (o.seen). o.heard and o.wrote check, o.answer is shown when it does not work */
 function sayOrType(p, o) {
   const t = p.t, d = p.add(el('<div class="sot"></div>')), type = r => { d.innerHTML = ""; return typed(p, { into: d, area: 1, check: o.wrote, hint: o.hint, answer: o.answer }).then(x => x && r); };
   return new Promise(res => { let first = true, n = 0; if (p.mute || root.classList.contains("nomic")) return type(true).then(res);
-    const mic = d.appendChild(el(`<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button>`)), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button><button class="sbtn">Show the answer</button></div>')), [ty, sh] = $$("button", row);
-    const show = () => { lab.innerHTML = `Say: <b lang="it">${esc(o.answer)}</b>`; };
-    ty.onclick = () => { p.mute = true; type(first).then(res); }; sh.onclick = () => { first = false; show(); sh.remove(); };
+    const two = d.appendChild(el(`<div class="two">${o.seen ? "" : '<button class="give">Give me the words</button>'}<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button></div>`)), mic = $(".mic", two), gv = $(".give", two), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button></div>')), ty = $("button", row);
+    const show = () => { if (gv) gv.remove(); lab.innerHTML = `Say: <b lang="it">${esc(o.answer)}</b>`; };
+    ty.onclick = () => { p.mute = true; type(first).then(res); }; if (gv) gv.onclick = () => { first = false; show(); mic.focus({ preventScroll: true }); };
     mic.onclick = async () => { if (!p.ok(t) || mic.classList.contains("rec")) return; mic.classList.add("rec"); lab.textContent = ""; const g = await hear(() => {}); mic.classList.remove("rec"); if (!p.ok(t) || !d.contains(mic)) return;
       if (g === null) return type(first).then(res); if (!g) { lab.textContent = "I heard nothing. Tap and try again."; return; }
       if (o.heard(g)) { d.innerHTML = ""; return res(first); }
@@ -337,7 +337,7 @@ const F = {
       draw = () => { $(".sent", d).innerHTML = esc(sentence("\u0001", "\u0002")).replace("\u0001", () => hole(A, a)).replace("\u0002", () => hole(B, b)); if (full()) { $("b", h).textContent = "Now say it."; done(); } $$("button", c1).forEach((x, i) => x.setAttribute("aria-pressed", i === a)); $$("button", c2).forEach((x, i) => x.setAttribute("aria-pressed", i === b)); };
     let done; const both = new Promise(r => { done = r; });
     $$("button", c1).forEach((x, i) => x.onclick = () => { a = i; draw(); speak(A[i][0]); }); $$("button", c2).forEach((x, i) => x.onclick = () => { b = i; draw(); speak(B[i][0]); }); draw(); await both; p.chk(t);
-    await sayOrType(p, { get answer() { return it(); }, heard: g => said(g, [it()]), wrote: v => fits(v, [it()]), hint: v => holes(v, [it()]) }); p.chk(t); d.remove(); $$(".sot", p.box).forEach(x => x.remove()); h.remove();
+    await sayOrType(p, { seen: 1, get answer() { return it(); }, heard: g => said(g, [it()]), wrote: v => fits(v, [it()]), hint: v => holes(v, [it()]) }); p.chk(t); d.remove(); $$(".sot", p.box).forEach(x => x.remove()); h.remove();
     p.me(it(), english(A[a][1], B[b][1])); await speak(it()); p.chk(t); await p.them(who, ...re(a)); }
 };
 

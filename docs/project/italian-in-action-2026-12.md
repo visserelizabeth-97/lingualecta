@@ -65,6 +65,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 ## Rules
 
 - **Nr. 3:** the word to type has been in at least two other exercises before it in the same scene.
+- When you have to speak, "Give me the words" stands in front of "Speak" and shows what to say. "Show the answer" is only there when you type.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button (`.showans` in the app).
 - **Every speaking exercise has "I can't speak right now".** You then type the answer, or tap it when there are answers to choose from. It counts for the rest of that scene.
 - Order on the screen: somebody speaks, then the question, then the thing to tap.
