@@ -8,7 +8,32 @@
 (function(){
 "use strict";
 
-/* ---------- the path: steps in learning order (more steps are added as courses grow) ---------- */
+/* ---------- the path: the order in which every learner meets the steps. To move a step, move it here. ---------- */
+var PATH = [
+ "g01.1",   /* one, many */
+ "g41.1",   /* il, la */
+ "g41.2",   /* i, le */
+ "g02.1",   /* è, ha */
+ "g08.1",   /* c'è, ci sono */
+ "g02.2",   /* sono, hanno */
+ "g43.1",   /* non */
+ "g05.1",   /* describing words: -o, -a */
+ "g03.1",   /* -are verbs: one, many */
+ "g05.2",   /* describing words, many: -i, -e */
+ "g42.1",   /* numbers 1 to 10 */
+ "g04.1",   /* -ere and -ire verbs: one, many */
+ "g03.2",   /* I and you: -o, -i */
+ "g06.1",   /* in, a */
+ "g43.2",   /* chi, dove */
+ "g42.2",   /* numbers 11 to 20 */
+ "g42.5",   /* days */
+ "g42.3",   /* tens */
+ "g42.6",   /* months */
+ "g42.4",   /* big numbers */
+ "g42.7",   /* dates and years */
+ "g42.8"    /* telling the time */
+];
+/* ---------- the steps themselves (the order here does not matter) ---------- */
 var STEPS = [
  { id:"g01.1", g:"g01", name:"One, many", title:"Uno o tanti?",
    rule:"Una parola in -o diventa -i. Una parola in -a diventa -e.", ruleEn:"Words ending in -o change to -i, words ending in -a change to -e.",
@@ -190,12 +215,258 @@ var STEPS = [
    choices:["è", "sono"],
    rows:[{"a": "", "b": "le otto di mattina.", "ok": "sono", "en": "It's eight in the morning."}, {"a": "", "b": "l'una.", "ok": "è", "en": "It's one o'clock."}],
    order:{"head": "It's half past seven.", "words": ["Sono", "le", "sette", "e", "mezza."], "trap": "è", "hlw": "Sono"},
-   chat:[{"fox": {"it": "Scusa, che ore sono?", "en": "Excuse me, what time is it?"}, "opts": [{"it": "È le cinque.", "en": "(more than one: sono le)"}, {"it": "Sono le cinque.", "en": "It's five o'clock.", "ok": true}, {"it": "Sono cinque ore.", "en": "(that's five hours)"}]}, {"fox": {"it": "E a che ora parte il treno?", "en": "And what time does the train leave?"}, "opts": [{"it": "Alle sei.", "en": "At six.", "ok": true}, {"it": "A le sei.", "en": "(a + le = alle)"}, {"it": "Le sei ore.", "en": "(alle sei)"}]}] }
+   chat:[{"fox": {"it": "Scusa, che ore sono?", "en": "Excuse me, what time is it?"}, "opts": [{"it": "È le cinque.", "en": "(more than one: sono le)"}, {"it": "Sono le cinque.", "en": "It's five o'clock.", "ok": true}, {"it": "Sono cinque ore.", "en": "(that's five hours)"}]}, {"fox": {"it": "E a che ora parte il treno?", "en": "And what time does the train leave?"}, "opts": [{"it": "Alle sei.", "en": "At six.", "ok": true}, {"it": "A le sei.", "en": "(a + le = alle)"}, {"it": "Le sei ore.", "en": "(alle sei)"}]}] },
+
+ /* everyday basics (28 Dec 2026): sentences that fit every course, so no course needs its own version */
+ { id:"g08.1", g:"g08", name:"There is, there are", title:"C'è o ci sono?",
+   rule:"C'è per una cosa, ci sono per tante cose.", ruleEn:"C'è means there is, for one thing. Ci sono means there are, for many.",
+   hl:["c'è","ci sono"],
+   pairs:[ { w:"c'è", m:"there is · one", ex:"C'è un gatto.", exEn:"There is a cat.", hl:["c'è"] },
+           { w:"ci sono", m:"there are · many", ex:"Ci sono due gatti.", exEn:"There are two cats.", hl:["ci","sono"] } ],
+   groups:[ ["c'è","ci sono"] ],
+   choices:["c'è","ci sono"],
+   rows:[ { a:"In cucina", b:"un tavolo.", ok:"c'è", en:"There is a table in the kitchen." },
+          { a:"In cucina", b:"quattro sedie.", ok:"ci sono", en:"There are four chairs in the kitchen." } ],
+   order:{ head:"In the garden there are two cats.", words:["In","giardino","ci","sono","due","gatti."], trap:"c'è", hlw:"sono" },
+   chat:[ { fox:{ it:"Che cosa c'è nel frigo?", en:"What is there in the fridge?" },
+            opts:[ { it:"C'è il latte.", en:"There's milk.", ok:true }, { it:"Ci sono il latte.", en:"(one thing: c'è)" }, { it:"Ha il latte.", en:"(there is = c'è)" } ] },
+          { fox:{ it:"E quante uova ci sono?", en:"And how many eggs are there?" },
+            opts:[ { it:"C'è sei uova.", en:"(many: ci sono)" }, { it:"Ci sono sei uova.", en:"There are six eggs.", ok:true }, { it:"Hanno sei uova.", en:"(there are = ci sono)" } ] } ] },
+
+ { id:"g43.1", g:"g43", name:"Not: non", title:"Non o no?",
+   rule:"Non sta prima del verbo. No è una risposta.", ruleEn:"Non means not and goes before the verb. No is an answer, as in English.",
+   hl:["non","no"],
+   pairs:[ { w:"non", m:"not · before a verb", ex:"Il gatto non dorme.", exEn:"The cat isn't sleeping.", hl:["non"] },
+           { w:"no", m:"no · an answer", ex:"No, grazie.", exEn:"No, thank you.", hl:["no"] } ],
+   groups:[],
+   choices:["non","no"],
+   rows:[ { a:"Il pinguino", b:"vola.", ok:"non", en:"The penguin doesn't fly." },
+          { a:"Paolo dice di", b:".", ok:"no", en:"Paolo says no." } ],
+   order:{ head:"The cat doesn't eat bread.", words:["Il","gatto","non","mangia","il","pane."], trap:"no", hlw:"non" },
+   chat:[ { fox:{ it:"Vuoi un caffè?", en:"Would you like a coffee?" },
+            opts:[ { it:"Non, grazie.", en:"(an answer: no)" }, { it:"No, grazie.", en:"No, thank you.", ok:true }, { it:"No voglio, grazie.", en:"(before a verb: non)" } ] },
+          { fox:{ it:"Non ti piace?", en:"Don't you like it?" },
+            opts:[ { it:"No, non mi piace.", en:"No, I don't like it.", ok:true }, { it:"No, no mi piace.", en:"(before a verb: non)" }, { it:"No, mi non piace.", en:"(non goes first: non mi piace)" } ] } ] },
+
+ { id:"g05.1", g:"g05", name:"Describing words: -o, -a", title:"Piccolo o piccola?",
+   rule:"L'aggettivo cambia con la parola: -o per il maschile, -a per il femminile.", ruleEn:"A describing word matches its noun: -o for a masculine word, -a for a feminine word.",
+   hl:["piccolo","piccola"],
+   pairs:[ { w:"-o", m:"masculine", ex:"un gatto piccolo", exEn:"a small cat", hl:["piccolo"] },
+           { w:"-a", m:"feminine", ex:"una casa piccola", exEn:"a small house", hl:["piccola"] } ],
+   groups:[],
+   choices:["piccolo","piccola"],
+   rows:[ { a:"Il gatto è", b:".", ok:"piccolo", en:"The cat is small." },
+          { a:"La casa è", b:".", ok:"piccola", en:"The house is small." } ],
+   order:{ head:"The new car is red.", words:["La","macchina","nuova","è","rossa."], trap:"rosso", hlw:"rossa" },
+   chat:[ { fox:{ it:"Com'è la tua casa?", en:"What is your house like?" },
+            opts:[ { it:"È piccola.", en:"It's small.", ok:true }, { it:"È piccolo.", en:"(casa is feminine: piccola)" }, { it:"È piccole.", en:"(one house: piccola)" } ] },
+          { fox:{ it:"E di che colore è il tuo gatto?", en:"And what colour is your cat?" },
+            opts:[ { it:"È nera.", en:"(gatto is masculine: nero)" }, { it:"È neri.", en:"(one cat: nero)" }, { it:"È nero.", en:"It's black.", ok:true } ] } ] },
+
+ { id:"g05.2", g:"g05", name:"Describing words, many: -i, -e", title:"Piccoli o piccole?",
+   rule:"Per tanti: -o diventa -i, -a diventa -e.", ruleEn:"For many, describing words change like nouns: -o becomes -i, -a becomes -e.",
+   hl:["piccoli","piccole"],
+   pairs:[ { w:"-i", m:"many · masculine", ex:"due gatti piccoli", exEn:"two small cats", hl:["piccoli"] },
+           { w:"-e", m:"many · feminine", ex:"due case piccole", exEn:"two small houses", hl:["piccole"] } ],
+   groups:[],
+   choices:["piccoli","piccole"],
+   rows:[ { a:"I gatti sono", b:".", ok:"piccoli", en:"The cats are small." },
+          { a:"Le case sono", b:".", ok:"piccole", en:"The houses are small." } ],
+   order:{ head:"The red shoes are new.", words:["Le","scarpe","rosse","sono","nuove."], trap:"rossi", hlw:"rosse" },
+   chat:[ { fox:{ it:"Di che colore sono i tuoi gatti?", en:"What colour are your cats?" },
+            opts:[ { it:"Sono nere.", en:"(gatti is masculine: neri)" }, { it:"Sono neri.", en:"They're black.", ok:true }, { it:"Sono nero.", en:"(many: neri)" } ] },
+          { fox:{ it:"E le tue scarpe?", en:"And your shoes?" },
+            opts:[ { it:"Sono rosse.", en:"They're red.", ok:true }, { it:"Sono rossa.", en:"(many: rosse)" }, { it:"Sono rossi.", en:"(scarpe is feminine: rosse)" } ] } ] },
+
+ { id:"g03.2", g:"g03", name:"I and you: -o, -i", title:"Mangio o mangi?",
+   rule:"Con io il verbo finisce in -o, con tu finisce in -i.", ruleEn:"For I the verb ends in -o, for you it ends in -i.",
+   hl:["mangio","mangi"],
+   pairs:[ { w:"mangio", m:"I eat", ex:"Io mangio la pizza.", exEn:"I eat pizza.", hl:["mangio"] },
+           { w:"mangi", m:"you eat", ex:"Tu mangi la pasta.", exEn:"You eat pasta.", hl:["mangi"] } ],
+   groups:[],
+   choices:["mangio","mangi"],
+   rows:[ { a:"Io", b:"la pasta.", ok:"mangio", en:"I eat pasta." },
+          { a:"E tu, che cosa", b:"?", ok:"mangi", en:"And you, what are you eating?" } ],
+   order:{ head:"I speak Italian with Anna.", words:["Io","parlo","italiano","con","Anna."], trap:"parli", hlw:"parlo" },
+   chat:[ { fox:{ it:"Ciao! Parli italiano?", en:"Hi! Do you speak Italian?" },
+            opts:[ { it:"Sì, parli italiano.", en:"(I: -o, parlo)" }, { it:"Sì, parla italiano.", en:"(parla = he or she speaks)" }, { it:"Sì, parlo italiano.", en:"Yes, I speak Italian.", ok:true } ] },
+          { fox:{ it:"Che bello! E dove abiti?", en:"How nice! And where do you live?" },
+            opts:[ { it:"Abito a Londra.", en:"I live in London.", ok:true }, { it:"Abiti a Londra.", en:"(I: -o, abito)" }, { it:"Abita a Londra.", en:"(abita = he or she lives)" } ] } ] },
+
+ { id:"g06.1", g:"g06", name:"In and to: in, a", title:"In o a?",
+   rule:"In con i Paesi, a con le città.", ruleEn:"Use in with countries and a with cities. Both can mean “in” or “to”.",
+   hl:["in","a"],
+   pairs:[ { w:"in", m:"with a country", ex:"Vivo in Italia.", exEn:"I live in Italy.", hl:["in"] },
+           { w:"a", m:"with a city", ex:"Vivo a Roma.", exEn:"I live in Rome.", hl:["a"] } ],
+   groups:[],
+   choices:["in","a"],
+   rows:[ { a:"Anna abita", b:"Napoli.", ok:"a", en:"Anna lives in Naples." },
+          { a:"Il Colosseo è", b:"Italia.", ok:"in", en:"The Colosseum is in Italy." } ],
+   order:{ head:"Marco goes to Milan by train.", words:["Marco","va","a","Milano","in","treno."], trap:"al", hlw:"a" },
+   chat:[ { fox:{ it:"Dove vai in vacanza?", en:"Where are you going on holiday?" },
+            opts:[ { it:"A Italia!", en:"(a country: in)" }, { it:"In Italia!", en:"To Italy!", ok:true }, { it:"Al Italia!", en:"(a country: in)" } ] },
+          { fox:{ it:"Bello! E dove dormi?", en:"Lovely! And where are you staying?" },
+            opts:[ { it:"In Firenze.", en:"(a city: a)" }, { it:"Alla Firenze.", en:"(a city: just a)" }, { it:"A Firenze.", en:"In Florence.", ok:true } ] } ] },
+
+ { id:"g43.2", g:"g43", name:"Questions: chi, dove", title:"Chi o dove?",
+   rule:"Chi per una persona, dove per un posto.", ruleEn:"Chi asks who, for a person. Dove asks where, for a place.",
+   hl:["chi","dove"],
+   pairs:[ { w:"chi?", m:"who?", ex:"Chi è?", exEn:"Who is it?", hl:["chi"] },
+           { w:"dove?", m:"where?", ex:"Dove abiti?", exEn:"Where do you live?", hl:["dove"] } ],
+   groups:[],
+   choices:["chi","dove"],
+   rows:[ { a:"", b:"abita qui?", ok:"chi", en:"Who lives here?" },
+          { a:"", b:"sono le chiavi?", ok:"dove", en:"Where are the keys?" } ],
+   order:{ head:"Where does Marco's sister live?", words:["Dove","abita","la","sorella","di","Marco?"], trap:"Chi", hlw:"Dove" },
+   chat:[ { fox:{ it:"C'è una persona alla porta!", en:"There's someone at the door!" },
+            opts:[ { it:"Chi è?", en:"Who is it?", ok:true }, { it:"Dov'è?", en:"(a person: chi)" }, { it:"Quando è?", en:"(quando = when)" } ] },
+          { fox:{ it:"È Luca. Cerca il bagno. Che cosa chiede?", en:"It's Luca. He's looking for the bathroom. What does he ask?" },
+            opts:[ { it:"Chi è il bagno?", en:"(a place: dove)" }, { it:"Quando è il bagno?", en:"(quando = when)" }, { it:"Dov'è il bagno?", en:"Where is the bathroom?", ok:true } ] } ] }
 ];
 /* ---------- "More about this rule": in-depth English explanation + extra examples for each step (24 Dec 2026).
    Shown in the pop-up behind the "More about this rule" button on every Grammar Spotlight.
    In the text, *word* marks an Italian word (shown highlighted). ---------- */
 var MORE = {
+ "g08.1": {
+  lead:"To say that something exists or is somewhere, Italian uses *c'è* and *ci sono*, just like “there is” and “there are”.",
+  points:[
+   "*c'è* goes with one thing: *c'è un problema*.",
+   "*ci sono* goes with more than one: *ci sono due problemi*.",
+   "For no, put *non* in front: *non c'è tempo*, *non ci sono posti*.",
+   "A question has the same words, only your voice goes up: *C'è un bar qui?*",
+   "In stories about the past you will meet *c'era* (there was) and *c'erano* (there were)."
+  ],
+  table:{ head:["one","many"], rows:[["c'è  there is","ci sono  there are"],["c'era  there was","c'erano  there were"]] },
+  examples:[
+   { it:"C'è un bar qui vicino?", en:"Is there a café near here?", hl:["c'è"] },
+   { it:"Ci sono tante persone.", en:"There are lots of people.", hl:["ci","sono"] },
+   { it:"Non c'è il sole oggi.", en:"There's no sun today.", hl:["c'è"] },
+   { it:"Nel parco ci sono tre cani.", en:"In the park there are three dogs.", hl:["ci","sono"] },
+   { it:"C'è posta per te!", en:"There's mail for you!", hl:["c'è"] },
+   { it:"Non ci sono domande?", en:"Are there no questions?", hl:["ci","sono"] }
+  ],
+  tip:"*c'è* and *è* are different: *c'è un gatto* means there is a cat, *è un gatto* means it is a cat."
+ },
+ "g43.1": {
+  lead:"English needs “don't”, “doesn't” or “isn't”. Italian needs only one small word: *non*.",
+  points:[
+   "*non* goes right before the verb: *dormo → non dormo*.",
+   "It never changes, whoever you talk about: *io non mangio*, *loro non mangiano*.",
+   "*no* stands alone, as an answer: *No, grazie.*",
+   "You often need both: *No, non è vero.*",
+   "Small words like *mi* and *ti* stay with the verb, so *non* goes before them: *non mi piace*."
+  ],
+  table:{ head:["yes","no"], rows:[["dormo","non dormo"],["è vero","non è vero"],["mi piace","non mi piace"]] },
+  examples:[
+   { it:"Non capisco.", en:"I don't understand.", hl:["non"] },
+   { it:"Non lo so.", en:"I don't know.", hl:["non"] },
+   { it:"Oggi non lavoro.", en:"I'm not working today.", hl:["non"] },
+   { it:"Il museo non è aperto.", en:"The museum isn't open.", hl:["non"] },
+   { it:"No, non è lontano.", en:"No, it isn't far.", hl:["no","non"] },
+   { it:"Non mangio carne.", en:"I don't eat meat.", hl:["non"] }
+  ],
+  tip:"“Never” and “nothing” also need *non*: *non dormo mai* (I never sleep), *non vedo niente* (I see nothing)."
+ },
+ "g05.1": {
+  lead:"In English “small” is always “small”. In Italian a describing word changes to match the thing it describes.",
+  points:[
+   "Many describing words end in *-o* for a masculine word: *un libro nuovo*.",
+   "The same words end in *-a* for a feminine word: *una macchina nuova*.",
+   "Words in *-e* stay the same for both: *un cane grande*, *una casa grande*.",
+   "They usually come after the noun: *una maglia rossa*, a red shirt.",
+   "A few common ones often come before it: *una bella giornata*, *un buon caffè*."
+  ],
+  table:{ head:["masculine","feminine"], rows:[["nuovo","nuova"],["rosso","rossa"],["grande","grande"]] },
+  examples:[
+   { it:"un treno lento", en:"a slow train", hl:["lento"] },
+   { it:"una strada lunga", en:"a long road", hl:["lunga"] },
+   { it:"Il mare è calmo.", en:"The sea is calm.", hl:["calmo"] },
+   { it:"La torre è alta.", en:"The tower is tall.", hl:["alta"] },
+   { it:"una città grande", en:"a big city", hl:["grande"] },
+   { it:"La zuppa è calda.", en:"The soup is hot.", hl:["calda"] }
+  ],
+  tip:"It also works for people: a man says *sono stanco*, a woman says *sono stanca* (I'm tired)."
+ },
+ "g05.2": {
+  lead:"When there is more than one, the noun changes and the describing word changes with it.",
+  points:[
+   "*-o* becomes *-i*: *un gatto nero → due gatti neri*.",
+   "*-a* becomes *-e*: *una casa bianca → due case bianche*.",
+   "Words in *-e* become *-i* for both: *due cani grandi*, *due case grandi*.",
+   "The two endings are not always the same letter: *le notti lunghe*, *i cani neri*.",
+   "For a mixed group, use the masculine *-i*: *Anna e Marco sono simpatici*."
+  ],
+  table:{ head:["one","many"], rows:[["nero","neri"],["nera","nere"],["grande","grandi"]] },
+  examples:[
+   { it:"i pomodori rossi", en:"the red tomatoes", hl:["rossi"] },
+   { it:"le strade strette", en:"the narrow streets", hl:["strette"] },
+   { it:"I treni sono lenti.", en:"The trains are slow.", hl:["lenti"] },
+   { it:"Le torri sono alte.", en:"The towers are tall.", hl:["alte"] },
+   { it:"due città grandi", en:"two big cities", hl:["grandi"] },
+   { it:"Le mani sono fredde.", en:"The hands are cold.", hl:["fredde"] }
+  ],
+  tip:"Words in *-ca* and *-ga* get an *h*, to keep the hard sound: *bianca → bianche*, *lunga → lunghe*."
+ },
+ "g03.2": {
+  lead:"In Italian the ending of the verb already tells you who does it. That's why you can often leave out *io* and *tu*.",
+  points:[
+   "For I, the ending is *-o*: *parlo*, *leggo*, *dormo*.",
+   "For you, one person you know well, the ending is *-i*: *parli*, *leggi*, *dormi*.",
+   "This works for verbs in *-are*, *-ere* and *-ire*.",
+   "*Parlo italiano* is enough. Say *io* only to stress it: *Io parlo italiano, lui no.*",
+   "To someone you don't know, Italians say *Lei* with the he/she form: *Lei parla inglese?*"
+  ],
+  table:{ head:["","I","you","he, she"], rows:[["parlare","parlo","parli","parla"],["leggere","leggo","leggi","legge"],["dormire","dormo","dormi","dorme"]] },
+  examples:[
+   { it:"Abito a Bologna.", en:"I live in Bologna.", hl:["abito"] },
+   { it:"Che cosa leggi?", en:"What are you reading?", hl:["leggi"] },
+   { it:"Prendo un tè.", en:"I'll have a tea.", hl:["prendo"] },
+   { it:"Dormi bene?", en:"Do you sleep well?", hl:["dormi"] },
+   { it:"Lavoro in un museo.", en:"I work in a museum.", hl:["lavoro"] },
+   { it:"Quando parti?", en:"When are you leaving?", hl:["parti"] }
+  ],
+  tip:"The most common verbs are irregular: *sono, sei* (I am, you are) and *ho, hai* (I have, you have)."
+ },
+ "g06.1": {
+  lead:"Italian chooses between *in* and *a* by the kind of place, not by the meaning. Both can mean “in” or “to”.",
+  points:[
+   "*in* goes with countries and regions: *in Francia*, *in Toscana*.",
+   "*a* goes with cities: *a Roma*, *a Parigi*.",
+   "It doesn't matter if you are there or going there: *sono a Roma*, *vado a Roma*.",
+   "*in* also goes with how you travel: *in treno*, *in macchina*.",
+   "Many everyday places have a fixed word: *a casa*, *a scuola*, *in ufficio*, *in centro*."
+  ],
+  table:{ head:["in","a"], rows:[["in Italia","a Roma"],["in Sicilia","a Palermo"],["in ufficio","a casa"]] },
+  examples:[
+   { it:"Vado a Venezia.", en:"I'm going to Venice.", hl:["a"] },
+   { it:"Studia in Francia.", en:"He studies in France.", hl:["in"] },
+   { it:"Torno a casa.", en:"I'm going back home.", hl:["a"] },
+   { it:"Andiamo in centro.", en:"We're going to the centre.", hl:["in"] },
+   { it:"Viaggio in treno.", en:"I travel by train.", hl:["in"] },
+   { it:"La torre è a Pisa.", en:"The tower is in Pisa.", hl:["a"] }
+  ],
+  tip:"“On foot” is the odd one out: *a piedi*, but *in bicicletta*, *in autobus*, *in aereo*."
+ },
+ "g43.2": {
+  lead:"Put the question word first. The rest of the sentence stays simple: Italian has no “do” or “does”.",
+  points:[
+   "*chi* asks for a person: *Chi parla?*",
+   "*dove* asks for a place: *Dove abiti?*",
+   "Before *è*, *dove* becomes *dov'è*: *Dov'è la stazione?*",
+   "The person or thing usually comes after the verb: *Dove abita Marco?*",
+   "Four more to know: *che cosa* (what), *quando* (when), *come* (how), *perché* (why)."
+  ],
+  table:{ head:["question","answer"], rows:[["chi?","Marco"],["dove?","a Roma"],["quando?","domani"]] },
+  examples:[
+   { it:"Chi è quella donna?", en:"Who is that woman?", hl:["chi"] },
+   { it:"Dove andiamo stasera?", en:"Where are we going tonight?", hl:["dove"] },
+   { it:"Dov'è la fermata?", en:"Where is the stop?", hl:["dov'è"] },
+   { it:"Che cosa mangi?", en:"What are you eating?", hl:["che","cosa"] },
+   { it:"Quando parte il treno?", en:"When does the train leave?", hl:["quando"] },
+   { it:"Perché ridi?", en:"Why are you laughing?", hl:["perché"] }
+  ],
+  tip:"*perché* also means “because”: *Perché ridi? Perché sono felice.*"
+ },
  "g01.1": {
   lead:"English usually adds -s for more than one. Italian changes the last letter of the word instead.",
   points:[
@@ -497,6 +768,8 @@ var RULE_EN = {
 };
 STEPS.forEach(function(s){ if(MORE[s.id]) s.more = MORE[s.id]; if(RULE_EN[s.id]) s.ruleEn = RULE_EN[s.id]; });
 
+STEPS.sort(function(a,b){ return PATH.indexOf(a.id) - PATH.indexOf(b.id); });
+
 var BY = {}; STEPS.forEach(function(s){ BY[s.id] = s; });
 var KEY = "lingualecta:gpath";
 var SHARE = 0.7;   /* about 7 in 10 lessons get grammar: 65–75% (user, 20 Dec) */
@@ -622,5 +895,5 @@ function overview(){
 /* doing a lesson again: its finished slots get a new step next time */
 function forget(lesson){ var g = st(); Object.keys(g.assign).forEach(function(k){ if(k.indexOf(lesson + ":") === 0 && g.assign[k].done) delete g.assign[k]; }); save(g); }
 
-window.LLGrammar = { STEPS:STEPS, fill:fill, complete:complete, forget:forget, state:st, practice:practice, overview:overview };
+window.LLGrammar = { PATH:PATH, STEPS:STEPS, fill:fill, complete:complete, forget:forget, state:st, practice:practice, overview:overview };
 })();

@@ -168,6 +168,14 @@ def reward(c, d):
         a = js_json(c, 'reward.js', '?l=' + ids[0], store([]))
         if a and (a['open'] != 1 or a['card'] or a['got']): err(c, f'the first lesson should open exactly one lock: {a}')
 
+def grammar():
+    """the grammar path: every step is complete, and a new learner gets new, repeat, older in the order of PATH"""
+    p = subprocess.run([JSC, '-e', 'var window=this,_s={},localStorage={getItem:function(k){return k in _s?_s[k]:null},setItem:function(k,v){_s[k]=String(v)}};', R + '/lessons/shared/ll-grammar.js', LIB + 'grammar.js'], capture_output=True, text=True, timeout=60)
+    m = re.search(r'^JSON(.*)$', p.stdout, re.M)
+    if not m: return err('ll-grammar.js', 'stopped: ' + (p.stdout + p.stderr).strip()[:300])
+    d = json.loads(m.group(1)); print(f"Grammar path: {d['steps']} steps.")
+    for w, x in d['bad']: err(f'll-grammar.js {w}', x)
+
 def play(j):
     c, l, seed = j; out = js(c, 'play.js', '?l=' + l if l else '', '', '', seed, 'lesson' if l else 'course')
     if 'PLAYED' not in out: err(f'{c}/{l}', 'stopped: ' + out.strip()[-300:])
@@ -180,7 +188,7 @@ def main():
     all_ = sorted(c for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js'))
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
-    syntax(); print('Questions per course:')
+    syntax(); grammar(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
     for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')

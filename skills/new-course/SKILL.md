@@ -46,6 +46,8 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 
 `hero` → `warmup` → story cards with 3 questions and 1 grammar slot between them → `end`.
 
+The grammar slot fills itself: the app looks up which grammar step the learner is at (new step → same step again → an older step). You only write the `fallback` and the course's `own` examples. The full rule and the path are in `exercise-formats.md`, "The grammar slot".
+
 - Cover: Italian title, English line, and the opening (`INTRO`): **1 sentence, only in English, that makes you curious**, 45 to 90 characters.
   - A question or a hook about the strangest thing in the lesson: "How do you eat a hot pizza in the street without a plate, a table or a fork?"
   - Not an announcement ("Discover…", "Meet…", "Today you'll find out…") and no explanation of the course.

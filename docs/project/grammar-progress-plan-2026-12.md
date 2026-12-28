@@ -17,7 +17,7 @@ Board: https://claude.ai/artifact/Pdq8ab71rm7j9yUQUoKGRs (LinguaLecta artifacts 
 - new: full Grammar Spotlight (`noteHTML(st.note)`) + "Quale va bene?" rows (story sentences with the step's words blanked; else the step's rows). repeat: fox with "Ricordi?" above a folded card "Grammar Spotlight: Refresher" (`foldHTML`, since 28 Dec) + Metti in ordine with a trap tile. older: folded line + fox chat (after Continua, `noteShut`). Older = weakest done step, ties → longest ago (`olderAt`).
 - Done when quizDone → `slotCheck` → `LLGrammar.complete(slot, right, total)`; answers also go to the app's `linguaviva:v1.grammar[gXX]`.
 - State `lingualecta:gpath` = {seq, done{}, lastNew, pending, assign{}, score{}, times{}, olderAt{}, lessons, filled}.
-- Path (15 steps): g01.1 one/many · g41.1 il/la · g41.2 i/le · g02.1 è/ha · g02.2 sono/hanno · g42.1 numbers 1–10 · g03.1 mangia/mangiano · g42.2 11–20 · g04.1 vive/vivono · g42.5 days · g42.3 tens 20–100 · g42.6 months · g42.4 big numbers · g42.7 dates and years · g42.8 telling the time.
+- Path (22 steps since 28 Dec 2026, order in `PATH`): g01.1 one/many · g41.1 il/la · g41.2 i/le · g02.1 è/ha · **g08.1 c'è/ci sono** · g02.2 sono/hanno · **g43.1 non** · **g05.1 describing words -o/-a** · g03.1 mangia/mangiano · **g05.2 describing words -i/-e** · g42.1 numbers 1–10 · g04.1 vive/vivono · **g03.2 I and you -o/-i** · **g06.1 in/a** · **g43.2 chi/dove** · g42.2 11–20 · g42.5 days · g42.3 tens 20–100 · g42.6 months · g42.4 big numbers · g42.7 dates and years · g42.8 telling the time. Bold = new: everyday basics moved ahead of the numbers (user, 28 Dec). All 44 lessons of today give about 11 new steps.
 - Ice Age slots and fallbacks: L1 after "Dove viveva?" (vf "Il mammut viveva solo in Europa.") · L2 after "I denti" (vf "Lo smilodonte apriva la bocca meno di un leone.") · L3 after "Gli artigli" (scegli "Come camminava il bradipo gigante?") · L4 after "Due nemici" (completa "… lo stesso pranzo").
 
 ## BUILT in the app (commit 7ceb42b, 20 Dec)
@@ -28,7 +28,7 @@ Board: https://claude.ai/artifact/Pdq8ab71rm7j9yUQUoKGRs (LinguaLecta artifacts 
 ## Spotlights in English + "More about this rule" (24 Dec, commit 9203b17)
 - User decision: grammar in Grammar Spotlights is explained in English, not Italian (Italian forms highlighted inside the English line). Applies to Ice Age, Pasta and Pizza (all spotlights come from ll-grammar.js slots).
 - Every Spotlight has a "More about this rule" button → pop-up with intro, explained points, a table where useful, 6 more examples (tap to hear) and a tip. Content: `MORE` map in ll-grammar.js (one entry per step); clearer one-liners in `RULE_EN`. Every new step needs a MORE entry.
-- The app's Grammar page (`LGSpot`) still shows the Italian rule with EN toggle and has no More button yet.
+- The app's Grammar page (`LGSpot`) shows the same English rule and the More button.
 
 ## NEXT
-- Write the next steps in order (board artboard "Next steps to write"): g10 irregular verbs, g43 questions/negation, g05 adjectives, g08 c'è/ci sono, g06 prepositions, … g47 era/aveva …
+- Write the next steps: g10 common irregular verbs (andare, fare, sono/sei), g47 era/aveva, then the rest of the board's "Next steps to write". How: `skills/new-course/exercise-formats.md`, "A new grammar step".
