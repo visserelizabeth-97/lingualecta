@@ -111,7 +111,7 @@ From `lessons/pompei/`, lesson `calchi`:
 
 - Good for: Hearing one word in a sentence.
 - Needs: A sentence that has not been read on screen word for word just before.
-- Avoid: Three words that sound nothing alike. The "I can't listen right now" link is automatic; `skipped` is its answer.
+- Avoid: Three words that sound nothing alike. The "I can't listen right now" button is automatic; `skipped` is its answer.
 
 From `lessons/pompei/`, lesson `muri`:
 ```js

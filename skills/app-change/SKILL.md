@@ -48,6 +48,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - A grammar step met before: a small fox says "Ricordi?" in a white bubble, and under it the Grammar Spotlight card with the label "Grammar Spotlight: Refresher" (same colours; title and rule show, a tap opens the rest). Never another colour. `foldHTML` in `ll-lesson.js`.
 - The card of the next lesson: photo with the photographer's name small on the photo itself, title, the opening question of that lesson, button. Nothing below the button.
 - "Show the answer" is always the same small button in the middle (`.showans`): thin border, 44px high, no icon, never underlined text, always these words.
+- "I can't listen right now" and "I can't speak right now" are that same button (`.showans`), never a loose text link.
 - Word-order exercises have no line that explains them ("Tocca le parole in ordine"): the empty line is enough.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.

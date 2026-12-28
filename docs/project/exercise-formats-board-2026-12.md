@@ -4,12 +4,12 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (26 phones, 6 rows)
 
 ## Decisions from the user's review
 - Removed: "Ricorda, poi scegli" and the extra everyday-phrase cards (Fame da lupo, Freddo cane, Davvero, Vetro). Formats are renumbered 1–9.
-- Ascolta e scegli: a quiet "I can't listen right now" link skips the exercise and shows the answer.
+- Ascolta e scegli: a small "I can't listen right now" button (same design as "Show the answer") skips the exercise and shows the answer.
 - Tocca la parola: the sentence reads like normal text, with small gaps between the tappable words.
 - Trova l'errore: no Grammar Spotlight strip on the exercise.
 - Scrivi la parola: no "La parola che manca" label.
 - Chi sono? (riddle): the fox says "Solve the riddle." in English. The main button is "Give me a hint" (next clue, then crosses out a wrong answer) until the right answer is chosen, then "Continua". Wrong taps say "prova ancora".
-- Fai una stima: short question ("Quanto era alto un mammut?"). Slider makes a mammoth grow next to a person; a moving hand shows the drag. Answer: about 3 m. No dots with a legend («● = 50 gradi»): only the big number and the slider (28 Dec 2026).
+- Fai una stima: short question ("Quanto era alto un mammut?"). Only the big number and the slider, in the gold card; a moving hand shows the drag. Answer: about 3 m. No dots with a legend («● = 50 gradi»): only the big number and the slider (28 Dec 2026).
 - Era o aveva: 2 sentences only.
 - Quale foto: "Dov'è la casa di ossa?", with bigger, brighter photos.
 
@@ -59,3 +59,5 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (26 phones, 6 rows)
 - Repo colours: paper #f7f2e8, card #fffcf6, ink #1f1a15, muted #7a6d60, line #e2d7c4.
 - Flat buttons with no 3D bottom shadows. No separate sound toggle in the header.
 - The listen button is a round sound icon only; the word "Ascolta" is gone everywhere.
+
+On 28 Dec 2026 all screens on the board were redrawn to match the app: listen and EN in the top bar, the fox chat colours, the gold "Take a guess" card, "Show the answer", and no pill tags.

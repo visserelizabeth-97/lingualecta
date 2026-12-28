@@ -287,7 +287,6 @@ button.prize{cursor:pointer}
 .playbig svg{width:46px;height:46px}
 .playslow{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .playbig:active,.playslow:active{transform:scale(.95)}
-.qskip{display:block;margin:14px auto 0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:10px 16px;cursor:pointer}
 .qscore{font-weight:600;margin:12px 0 0}
 .pagebar .chip.icon{padding:7px 10px}
 
@@ -695,7 +694,6 @@ b.gmit{font-weight:700;color:var(--accent)}
 .xqin:focus{outline:none;border-color:var(--accent)}
 .xqgo{border:0;border-radius:14px;padding:0 16px;background:#2f8f6a;color:#fff;font:600 15px var(--sans,system-ui);cursor:pointer}
 .xqhint{margin:8px 2px 0;font-size:13px;color:var(--muted)}
-.xqlink{border:0;background:none;padding:0;margin-left:6px;color:var(--accent);font:600 14px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
 /* G · Ripeti a voce */
 .rpcard{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
 .rpplay{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -703,7 +701,6 @@ b.gmit{font-weight:700;color:var(--accent)}
 .rpline{margin:0;font-size:21px;line-height:1.4;font-weight:600}
 .rpw.ok{color:var(--good)}
 .rpw.miss{color:var(--muted)}
-.rpskip{display:block;margin:10px auto 0;font-weight:500;color:var(--muted)}
 @keyframes rppulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.18)}}
 @media (prefers-reduced-motion:reduce){
 }

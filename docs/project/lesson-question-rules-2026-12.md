@@ -52,3 +52,6 @@ The old practice formats (typed answers, letter tiles, picture picks, tables, ol
 - The grammar question counts as one of the 4.
 - Grammar-row formats are used only in the grammar slot, not in the mix.
 - 5 Metti in ordine and 8 Trova l'errore count as grammar formats.
+
+## Photos on story cards (user's choice, 28 Dec 2026)
+117 of the 244 story cards have only text. Some of them get a photo, not all: only where a photo is very good for that text, makes a nice pair, or where there are few pictures around it. The full rule is in `skills/new-course/SKILL.md`, part 6.
