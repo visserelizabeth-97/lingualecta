@@ -215,7 +215,7 @@ function typed(p, o) {
   const fb = f.appendChild(el('<div class="fb" role="status"></div>')), ck = f.appendChild(el(`<button class="next chk" type="submit">${o.label || "Check"}</button>`)), sh = f.appendChild(el('<button class="sbtn" type="button">Show the answer</button>'));
   if (o.form) { [ck, sh].forEach(x => move(x, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 380)); p.down(); } else o.into ? o.into.append(f) : p.add(f); if (p.live) setTimeout(() => inp.focus({ preventScroll: true }), 80);
   if (o.area) inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } };
-  const ans = `The answer is <b lang="it">${esc(o.answer)}</b> Now you write it.`;
+  const ans = `Write: <b lang="it">${esc(o.answer)}</b>`;
   return new Promise(res => { let first = true, n = 0;
     f.onsubmit = e => { e.preventDefault(); if (!p.ok(t) || !inp.value.trim()) return;
       if (o.check(inp.value)) { inp.disabled = true; inp.classList.remove("no"); inp.classList.add("ok"); fb.remove(); ck.remove(); sh.remove(); res(first); return; }
@@ -257,7 +257,7 @@ const F = {
     await new Promise(res => { const draw = () => { L.innerHTML = ""; o.forEach(k => { const b = el(`<button lang="it">${esc(all[k])}</button>`); b.onclick = () => { if (busy) return; o = o.filter(x => x !== k); draw(); }; L.append(b); }); $$("button", C).forEach(c => { const u = o.includes(+c.dataset.k); c.disabled = u; c.classList.toggle("used", u); }); };
       $$("button", C).forEach(c => c.onclick = () => { if (busy || !p.ok(t)) return; o.push(+c.dataset.k); speak(all[+c.dataset.k]); draw(); if (o.length < W.length) return;
         const k = o.findIndex((x, i) => all[x] !== W[i]); if (k < 0) return res();
-        busy = true; first = false; n++; $$("button", L).slice(k).forEach(b => b.classList.add("no")); setTimeout(() => { busy = false; o = o.slice(0, k); draw(); h.innerHTML = n > 1 ? `The answer is <b lang="it">${esc(it)}</b> Now you build it.` : "The start is right. Look again at the rest."; if (!k && n < 2) h.textContent = "Not yet. How does it start?"; }, 850); }); });
+        busy = true; first = false; n++; $$("button", L).slice(k).forEach(b => b.classList.add("no")); setTimeout(() => { busy = false; o = o.slice(0, k); draw(); h.innerHTML = n > 1 ? `Build: <b lang="it">${esc(it)}</b>` : "The start is right. Look again at the rest."; if (!k && n < 2) h.textContent = "Not yet. How does it start?"; }, 850); }); });
     C.remove(); h.remove(); L.remove(); if (!re) await good2(p, it, en); else { p.me(it, en); await speak(it); p.chk(t); await p.them(re[0], re[1], re[2]); } return first; },
 
   gap: (a, w, b, en, o = {}) => async p => { head(p, "Write the missing word.", o.old); const s = [a, w].filter(Boolean).join(" ") + (b ? (/^[.,!?]/.test(b) ? "" : " ") + b : "");
