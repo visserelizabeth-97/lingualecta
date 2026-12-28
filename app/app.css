@@ -535,7 +535,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom));padding-top:6px}
 .ll-tcard{position:relative;flex:0 0 150px;height:205px;border-radius:20px;overflow:hidden;scroll-snap-align:start;text-decoration:none;color:#fff;isolation:isolate;box-shadow:0 8px 20px rgba(40,25,10,.16)}
 .ll-tcard-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .ll-drawn{display:grid;place-items:center}.ll-motif{width:58%;height:58%;opacity:.9}
-.ll-tcard-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,0) 48%,rgba(10,8,6,.6) 74%,rgba(10,8,6,.94) 100%)}
+.ll-tcard-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,8,6,.75))}
 .ll-chip{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:rgba(255,252,246,.92);color:var(--ink);font-size:.68rem;font-weight:600}
 .ll-tcard-text{position:absolute;left:12px;right:12px;bottom:12px;display:grid;gap:2px}.ll-tcard-title{font-family:var(--serif);font-weight:600;font-size:1.02rem;line-height:1.15}.ll-tcard-en{font-size:.74rem;font-style:italic;opacity:.8;line-height:1.2}
 .lib-gallery{padding-top:16px}.lib-gallery .course-search{margin-bottom:18px}
