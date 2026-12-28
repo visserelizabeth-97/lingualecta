@@ -34,4 +34,4 @@ SCENES["pizza/big"] = { at: "dinner", cover: { ph: […], line: "It's evening in
   steps: [ F.reply(…), LINE("Il cameriere ripete l'ordine.", "The waiter repeats the order.", F.slip(…)), … ] }
 ```
 
-`ph` = [address, what you see, [name + licence, address], which part of the photo]. `LINE(it, en, exercise)` puts one story line above an exercise, without a photo. After `last` (the drawing and the line of the last page) comes `end: { p: [phrases], back: [title, words] }`. A miniscene has `end: { t: "one funny sentence", p: [phrases] }`.
+One part of `story`, not 0, also has `fact: [it, en]`: the surprising fact from the course. `ph` = [address, what you see, [name + licence, address], which part of the photo]. `LINE(it, en, exercise)` puts one story line above an exercise, without a photo. After `last` (the drawing and the line of the last page) comes `end: { p: [phrases], back: [title, words] }`. A miniscene has `end: { t: "one funny sentence", p: [phrases] }`.

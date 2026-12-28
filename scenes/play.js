@@ -131,7 +131,7 @@ class Phone {
   /* what you said. A tap shows the English */
   me(it, en) {
     const n = el(`<div class="me"><button class="mt" aria-expanded="false">${esc(it)}<span class="en">${esc(en)}</span></button>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mt", n);
-    b.onclick = () => { const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on); this.reads(on); this.down(); }; return this.add(n);
+    b.onclick = () => { const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on); this.reads(on); if (n.parentNode === this.box) this.down(); }; return this.add(n);
   }
   /* somebody reads the English: a miniscene then waits a little longer before the next exercise */
   reads(on) { this.till = on ? Date.now() + 3500 : 0; }
@@ -387,6 +387,7 @@ class Mini extends Phone {
 /* ---------- the big scene: one long page, like a lesson ----------
    It opens the way a lesson opens: the photo fills the screen, and "Inizia" scrolls down to the first part. Then story lines, photos and exercises.
    scene.cover = { ph, line }; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
+   One of them has fact: [it, en], a surprising fact from the course ("Lo sapevi?").
    The first line (0) and the first exercise stand together on the screen. That exercise is simple: F.reply(…, title, 1).
    ph = [address, what you see, [name + licence, address], which part of the photo] */
 const PARA = (it, en) => `<button class="lp">${esc(it)}<span class="en">${esc(en)}</span></button>`;
@@ -405,7 +406,8 @@ class Lesson extends Phone {
   /* the bar at the top lies over the page */
   get head() { return $(".top", this.r).offsetHeight; }
   /* a photo and one line of the story. Under the first one the exercise follows at once; later it comes in the next part of the page */
-  async tale(s, first) { const t = this.t, w = this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}`); if (first) return w.classList.add("tl1"); await wait(300); this.chk(t); speak(s.it); await this.go("Continua ↓"); if (SS) SS.cancel(); this.more(); }
+  async tale(s, first) { const t = this.t, w = this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`); if (first) return w.classList.add("tl1"); await wait(300); this.chk(t);
+    let on = 1; speak(s.it).then(() => { if (on && s.fact && this.ok(t)) speak(s.fact[0]); }); await this.go("Continua ↓"); on = 0; if (SS) SS.cancel(); this.more(); }
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
   down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, c.offsetHeight > T.clientHeight - h ? end : top))); }); }
   /* the button takes room at the bottom: keep the last line in sight */
@@ -417,6 +419,6 @@ class Lesson extends Phone {
     try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) await this.tale(s, !i); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
       this.over = true; ACTIVE = null; this.btn("Done", this.sc.won); } catch (e) { if (e !== "stop") throw e; }
   }
-  html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); }; }); return w; }
+  html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); if (w.parentNode === this.box) this.down(); }; }); return w; }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };

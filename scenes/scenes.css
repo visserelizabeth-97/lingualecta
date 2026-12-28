@@ -413,3 +413,6 @@ img,svg{display:block;max-width:100%}
 /* the first part: photo, one sentence and the first exercise together on the screen */
 .tl1 .lph{margin-bottom:12px}
 .tl1 .lph div{height:clamp(110px,24cqh,190px)}
+/* one surprising fact from the course */
+.fact{margin-top:16px;padding:14px 16px;background:var(--vs);border-radius:18px}
+.fact .lab{margin:0 0 4px}

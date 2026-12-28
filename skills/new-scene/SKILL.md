@@ -48,6 +48,7 @@ Then the course page and the end of each lesson switch from the old practice to 
 5. **Second half, repetition:** words and sentences of this scene and of all lessons come back: `F.match` with words of all lessons, `F.order`, `F.people`.
 6. **Typing comes here, never earlier:** the learner types words they have already heard, tapped or said in this scene. End with a word they met at least twice (`F.gap`). The same holds for a miniscene. `check.py` gives an error when somebody has to type in the first half.
 7. The photos come at the turns of the story (at the table, after dinner, in the street), not at every exercise. A photo never stays on top while you scroll.
+8. **One little surprising fact from the course**, in the blue card "Lo sapevi?" under one of the photos, where it fits the story (the pizza arrives: it was ready in ninety seconds). Use a sentence that is in a lesson of the course, never a new fact. One per big scene; `check.py` counts it.
 
 ## The look: the same as a regular lesson
 
