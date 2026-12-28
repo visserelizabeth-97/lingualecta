@@ -23,10 +23,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  mammut: "Meet the woolly mammoth, an elephant with a fur coat.",
-  smilodonte: "Meet the cat with two very long teeth.",
-  bradipo: "Meet a sloth as big as an elephant.",
-  metalupo: "Meet a wolf bigger and stronger than today's wolves."
+  mammut: "How does an animal as big as an elephant survive in a world of snow and ice?",
+  smilodonte: "If the sabre-toothed tiger wasn't a tiger, then what was it?",
+  bradipo: "What does a sloth do when it's as heavy as an elephant and too big for the trees?",
+  metalupo: "Why does a museum in Los Angeles have a wall covered with 400 wolf skulls?"
 };
 
 /* the small drawing on the warm-up cards */

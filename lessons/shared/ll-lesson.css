@@ -207,7 +207,6 @@ div.chest{cursor:default}
 .lk.off{transition:transform .7s cubic-bezier(.5,0,.9,.6),opacity .5s ease .25s;transform:translateY(70px) rotate(35deg);opacity:0}
 .lockmsg{text-align:center;margin:2px 0 18px}
 .lockmsg b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.25}
-.lockmsg i{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .findwrap{display:flex;flex-direction:column;align-items:center;gap:20px;padding:6px 0 22px}
 .findwrap .findcard{width:100%}
 .findwrap .fc-fact .w{color:inherit}
@@ -513,7 +512,16 @@ button.prize{cursor:pointer}
 
 /* question titles in the clean type of the board (Inter, bold) */
 .qtitle{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:24px}
-.qguess{color:var(--accent)}
+/* a guess: the answer is not in the story yet */
+.guess{margin:14px 0 4px;padding:16px;border-radius:20px;background:#fff6dc;border:1px solid #ecd28a}
+.gtag{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:5px 13px 5px 10px;border-radius:99px;background:#f2c45c;color:#4a3203;font-size:14px;font-weight:700}
+.gtag svg{width:17px;height:17px}
+.guess .qcard{margin:0;padding:0;border:0;background:none}
+.guess .qm{display:none}
+.longnum .qopt.num{padding-left:4px;padding-right:4px}
+.longnum .qopt.num b{font-size:19px}
+.guess .pzl ~ .choices{grid-template-columns:1fr}   /* long words need the whole width */
+.guess .qtitle,.guess .gtag + .pagebar + *{margin-top:0}
 /* matched pairs line up side by side when all are found */
 .abpairs{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
 .abrow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:abin .45s cubic-bezier(.2,.9,.3,1.2) both}

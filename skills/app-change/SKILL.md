@@ -35,6 +35,8 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
 - Fox chat: the fox speaks in soft apricot (`#fbe3cf`), the learner's answers are cream white. The two must never look the same.
+- A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
+- The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
 - Nothing blocks a learner: "I can't listen right now", "Maybe later", "Continue anyway".

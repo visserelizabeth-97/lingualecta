@@ -26,12 +26,12 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  mattina: "Spend a morning in a Roman town.",
-  muri: "Read the love messages and insults on Pompeii's walls.",
-  anfiteatro: "Discover the gladiators and a famous riot.",
-  vesuvio: "A seventeen-year-old boy tells the day of Vesuvius.",
-  calchi: "Discover what is left under the ash.",
-  scavi: "Find out how Pompeii was found again."
+  mattina: "What was an ordinary morning like in a town that didn't know what was coming?",
+  muri: "What did people write on the walls 2,000 years before social media?",
+  anfiteatro: "What did Pompeii's fans do to lose their gladiators for ten years?",
+  vesuvio: "What do you do when the green mountain behind your town suddenly explodes?",
+  calchi: "How can a hole in the ash show you a person who lived 2,000 years ago?",
+  scavi: "How do you lose a whole town for almost seventeen centuries, and then find it again?"
 };
 
 /* the small drawing on the warm-up cards */

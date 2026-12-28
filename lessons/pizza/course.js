@@ -24,10 +24,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  portafoglio: "Discover the pizza you fold in four.",
-  pomodoro: "Find out how the tomato came to Italy.",
-  margherita: "A pizza for a queen… or maybe not?",
-  forno: "Make a pizza in a wood-fired oven!"
+  portafoglio: "How do you eat a hot pizza in the street without a plate, a table or a fork?",
+  pomodoro: "How did a strange plant from America end up on almost every Italian pizza?",
+  margherita: "Was the most famous pizza in the world really made for a queen?",
+  forno: "What can a pizza oven in Naples do that your oven at home can't?"
 };
 
 /* the small drawing on the warm-up cards */
@@ -148,7 +148,7 @@ pomodoro: {
       { k:"p", it:"In Messico gli aztechi lo mangiano da tanto tempo. Lo chiamano «tomatl».", en:"In Mexico the Aztecs have been eating it for a long time. They call it 'tomatl'." }
     ]},
     /* question 1 · format 2 "Vero o falso" */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"All'inizio molti europei hanno paura del pomodoro.", en:"At first, many Europeans are afraid of the tomato.", ok:"v",
+    { type:"quiz", q:"vf", cta:"Continua", guess:true, stmt:"All'inizio molti europei hanno paura del pomodoro.", en:"At first, many Europeans are afraid of the tomato.", ok:"v",
       good:"Giusto! È vero.", bad:"E invece è vero!", fact:"Arriva dall'America nel Cinquecento, sulle navi degli spagnoli. E sembra una pianta pericolosa!", factEn:"It comes from America in the 1500s, on the Spaniards' ships. And it looks like a dangerous plant!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una pianta che fa paura" },

@@ -33,6 +33,11 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
 - Both listening phones have "I can't listen right now".
 - Era o aveva (F) still sits in the "Grammar, speaking and photos" row.
 
+## Guessing (28 Dec 2026)
+- When the story has not given the answer yet, the question sits in a gold card with one label: "Take a guess". No "Indovina!", no "You haven't read this yet".
+- Always: Indovina il numero, Fai una stima, Chi è più grande?, Scopri la foto. Other formats only when the answer comes later (`guess:true`).
+- Chosen over a version where the fox asks "Secondo te?" in a dashed card.
+
 ## Look (matches the repo's clean type)
 - Inter only, no Fraunces. Titles are 700 weight with -0.02em letter-spacing. English lines are not italic.
 - Repo colours: paper #f7f2e8, card #fffcf6, ink #1f1a15, muted #7a6d60, line #e2d7c4.

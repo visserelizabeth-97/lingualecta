@@ -30,6 +30,10 @@ Make a table first (lesson × place) and fill it in before writing questions. A 
 - `fact` + `factEn`: one or two sentences that add something new. That is the reward for answering, also after a wrong answer.
 - `good` and `bad` are short: "Giusto!", "Quasi!", or "No: novanta secondi!". No pills or tags elsewhere.
 - Everything in a question must be answerable from the story or by a good guess.
+- **A guess always looks the same.** If the story has not given the answer yet, the question is in the gold card with the label "Take a guess". Only that label: no "Indovina!", no extra explanation.
+  - `numero`, `stima`, `confronto` and `tessere` get the card by themselves.
+  - Any other format (`vf`, `scegli`, `foto`…): add `guess:true` when the answer is not in the story before it.
+  - Did the story already give the answer to a `numero`, `stima` or `confronto`? Add `guess:false`, or better: ask before you tell.
 
 ## Understand the story
 

@@ -204,7 +204,7 @@ XQ.tessere = {
     const a = S.qa[i] || { open:[] }, ph = PHOTOS[st.p], open = a.open || [], picked = a.pick!=null, right = picked && a.pick===st.ok;
     const n0 = open.length, stars = right ? (n0<=3 ? "★★★" : n0<=6 ? "★★" : "★") : "";
     return pagebar() + `<h3 class="qtitle">${words(st.title||"Cos'è?")}</h3>
-      <p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! Meno tessere, più stelle.</p>
+      <p class="en" style="display:block">Tocca le tessere. Meno tessere, più stelle.</p>
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" onclick="xqTile(${i},${k})" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
@@ -425,11 +425,11 @@ function prDraw(){
   }
   else if(q.f==="tessere"){
     const t = q.t, ph = PHOTOS[t.p], open = (a && a.open) || [], picked = a && a.pick!=null;
-    body = `<h3 class="qtitle">${words("Cos'è?")}</h3><p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! <i>Tap the tiles, guess whenever you like.</i></p>
+    body = guessCard(`<h3 class="qtitle">${words("Cos'è?")}</h3><p class="en" style="display:block">Tocca le tessere. <i>Tap the tiles.</i></p>
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" data-pz="${k}" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
-      <div class="choices">${t.opts.map((o,k)=>`<button class="qopt ${picked?(k===t.ok?"right":(k===a.pick?"wrong":"dim")):""}" data-pzo="${k}" ${picked?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+      <div class="choices">${t.opts.map((o,k)=>`<button class="qopt ${picked?(k===t.ok?"right":(k===a.pick?"wrong":"dim")):""}" data-pzo="${k}" ${picked?"disabled":""}>${esc(o)}</button>`).join("")}</div>`);
   }
   else if(q.f==="qualefoto"){
     const t = q.t;
@@ -623,7 +623,13 @@ function optCls(k, ok, picked){
   if(k===picked) return "wrong";
   return "dim";
 }
-function quizHTML(st, i){
+/* A guess: a question whose answer is not in the story yet. It always looks the same: a gold card with "Take a guess".
+   These formats are guesses by themselves; in course.js, guess:true makes another question one, guess:false takes it away. */
+const GUESSES = ["numero", "stima", "confronto", "tessere"];
+const isGuess = st => st.guess ?? GUESSES.includes(st.q);
+const guessCard = html => `<div class="guess"><span class="gtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.7 10.7c.5.4.7 1 .7 1.6V15h6v.3c0-.6.2-1.2.7-1.6A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Take a guess</span>${html}</div>`;
+function quizHTML(st, i){ const h = quizBody(st, i); return isGuess(st) ? guessCard(h) : h; }
+function quizBody(st, i){
   if(XQ[st.q]) return XQ[st.q].html(st, i);
   const a = S.qa[i];
   const dis = a!=null ? "disabled" : "";
@@ -640,7 +646,7 @@ function quizHTML(st, i){
     return pagebar() + `
       <div class="qcard">
         <div class="qask"><span class="qm" aria-hidden="true">?</span><div><span data-say="${esc(st.ask)}">${words(st.ask)}</span><p class="en">${esc(st.askEn)}</p></div></div>
-        <div class="choices">${st.opts.map((o,k)=>`<button class="qopt num ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><b>${esc(o)}</b><span>${esc(st.unit)}</span></button>`).join("")}</div>
+        <div class="choices${st.opts.some(o=>o.length>5)?" longnum":""}">${st.opts.map((o,k)=>`<button class="qopt num ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><b>${esc(o)}</b><span>${esc(st.unit)}</span></button>`).join("")}</div>
       </div>
       ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
@@ -740,7 +746,7 @@ function quizHTML(st, i){
   if(st.q==="stima"){
     const done = a!=null, v = done ? st.truth : (STV[i] ?? st.start), moved = !!STT[i];
     const good = done && Math.abs(a.g - st.truth) <= st.near;
-    return pagebar() + `<h3 class="qtitle" data-say="${esc(st.ask)}"><span class="qguess">Guess:</span> ${words(st.ask)}</h3>${st.askEn?`<p class="en">${esc(st.askEn)}</p>`:""}` + `
+    return pagebar() + `<h3 class="qtitle" data-say="${esc(st.ask)}">${words(st.ask)}</h3>${st.askEn?`<p class="en">${esc(st.askEn)}</p>`:""}` + `
       <div class="stima">
         <div class="sval">${done?(st.pre ?? "più di "):""}${num(v)}${st.unit?` <small>${esc(st.unit)}</small>`:""}</div>
         <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="${esc(st.aria || "Quanti?")}" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
@@ -937,8 +943,7 @@ function foldHTML(N){
 function lockStates(){ return LESSON_IDS.map(id=>!!lessonState(id).done); }
 function locksText(open, n){
   const left = n - open;
-  return left===0 ? ["Tutti i lucchetti sono aperti!", "All the locks are open!"]
-    : left===1 ? ["Ne manca solo uno!", "Only one left!"] : [`Ne mancano ${left}.`, `${left} to go.`];
+  return left===0 ? "Tutti i lucchetti sono aperti! Tocca lo scrigno." : left===1 ? "Ne manca solo uno!" : `Ne mancano ${left}.`;
 }
 function inPool(){ return `✓ In your ${LLFinds.POOLS[FIND.pool]}`; }
 function findCard(play){ return LLFinds.card(APP_ID, { base:"../../", play, fact:`<span data-say="${esc(FIND.fact)}">${words(FIND.fact)}</span>` }); }
@@ -965,7 +970,7 @@ function endHTML(){
     <h2>${words("Lezione completata!")}</h2>
     ${fox(ef.it, ef.en)}
     ${prizeHTML(locks, found, all)}
-    ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t[0] : `${open} di ${n} lucchetti aperti. ${t[0]}`}</b><i>${all ? "Tap the chest to open it." : `${open} of ${n} locks open. ${t[1]}`}</i></div>`}
+    ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t : `${open} di ${n} lucchetti aperti. ${t}`}</b></div>`}
     <button class="go nudge ${fresh && !all ? "wait" : ""}" id="lockNext" ${all && !found ? "hidden" : ""}>Continua <span aria-hidden="true">↓</span></button>
     <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
       ${PRIZE.finale ? "" : `<div class="nextbig">

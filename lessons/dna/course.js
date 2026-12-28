@@ -25,11 +25,11 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  castello: "A young doctor finds DNA in a castle.",
-  lettere: "Find out how DNA writes with only four letters.",
-  elica: "Discover the most famous photo in science.",
-  ricetta: "Find out how a cell reads a gene.",
-  errore: "Find out how one wrong letter can change your blood."
+  castello: "What was a young doctor doing with dirty bandages in the kitchen of a castle?",
+  lettere: "How can an alphabet of only four letters write your whole body?",
+  elica: "Who took the photo that revealed the shape of DNA, and why did nobody talk about her?",
+  ricetta: "If your DNA is a cookbook, what is your body cooking all day?",
+  errore: "Can one wrong letter out of three billion really make you ill?"
 };
 
 /* the small drawing on the warm-up cards */
@@ -92,7 +92,7 @@ const LESSONS = {
   ]},
   { type:"story", cta:"Continua", nobar:true, blocks:[ { k:"fig", f:"zoom" } ] },
   /* question 1 · format 1 "Scegli la risposta" */
-  { type:"quiz", q:"scegli", cta:"Continua", ask:"Dove sono i cromosomi?", askEn:"Where are the chromosomes?",
+  { type:"quiz", q:"scegli", cta:"Continua", guess:true, ask:"Dove sono i cromosomi?", askEn:"Where are the chromosomes?",
     opts:[ { it:"Nel nucleo della cellula", en:"In the cell's nucleus" }, { it:"Nel sangue, fuori dalle cellule", en:"In the blood, outside the cells" }, { it:"Solo nel cervello", en:"Only in the brain" } ], ok:0,
     good:"Giusto!", bad:"Quasi!", fact:"Nel nucleo, al centro della cellula. E ogni cromosoma è un lungo filo di DNA.", factEn:"In the nucleus, in the middle of the cell. And each chromosome is a long thread of DNA." },
   { type:"story", cta:"Continua", blocks:[
