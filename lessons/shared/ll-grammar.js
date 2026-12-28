@@ -875,7 +875,7 @@ function fill(slot, ctx){
     out.shuffled = shuffle(tiles.map(function(_,k){ return k; })); out.say = o.words.join(" "); out.hlw = o.hlw; out.noteEn = o.head;
   } else {
     out.q = "chat"; out.pre = "fold"; out.turns = s.chat;
-    out.end = { it:"Bravo! Te lo ricordi bene.", en:"Well done! You remember it well." };
+    out.end = { it:"Perfetto! Te lo ricordi bene.", en:"Well done! You remember it well." };
   }
   return out;
 }

@@ -554,7 +554,7 @@ function prEnd(){
   S.practised = (S.practised||0) + 1; save();
   el.innerHTML = prHead().replace(/width:\d+%/,"width:100%") + `<div class="prbody prend">
     <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""></div>
-    <h2>${words(all ? "Perfetto!" : PR.ok >= n-2 ? "Bravo!" : "Ben fatto!")}</h2>
+    <h2>${words(all ? "Perfetto!" : "Ben fatto!")}</h2>
     <p class="prscore"><b>${PR.ok}</b> su ${n}</p>
     <p class="prsub">${PR.round ? "Due giri finiti!" : "Primo giro finito."}<span>${PR.round ? "Two rounds done!" : "First round done. One more?"}</span></p>
     ${PR.round ? "" : `<button class="go ghost" id="prAgain">Un altro giro</button>`}

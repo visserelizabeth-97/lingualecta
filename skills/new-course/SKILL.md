@@ -1,6 +1,6 @@
 ---
 name: new-course
-description: Plan and write a LinguaLecta course or lesson - story, Italian level, tone, fact check, photos, questions and practice. Use when the user wants a new course, module or lesson, wants to rebuild an old course in the new format, or wants to change the text or questions of a lesson.
+description: Plan and write a LinguaLecta course or lesson - story, Italian level, tone, fact check, photos and questions. Use when the user wants a new course, module or lesson, wants to rebuild an old course in the new format, or wants to change the text or questions of a lesson.
 ---
 
 # A new course
@@ -32,14 +32,18 @@ An old course on the topic may exist in the git history (`app/courses/`, removed
 - New words come back at least three times: warm-up, story, question or practice.
 - The 4 warm-up words are the ones you need for the story. Nouns with their article.
 - Every Italian text has English next to it: natural British English, not word for word.
+- **Nearly every Italian word can be tapped for its meaning**, also in answers, feedback and bubbles. Where a meaning would give the answer away, the words open after answering. The page does this by itself; you make sure that every word has a meaning (`check.py` lists the missing ones). Meanings go in `lessons/shared/ll-words.js`, for all courses at once. Only a word that means something else in this course goes in `Object.assign(GLOSS, { … })` in `course.js`.
+- **The learner can be a man or a woman, and we don't know which.** Never "Bravo!", "Benvenuto", "sei pronto?". Use "Perfetto!", "Giusto!", "Ciao!", "Si parte!".
+- **Tu or Lei.** The site and the fox say tu to the learner. A stranger behind a counter gets "Scusi" and "Lei" from the learner; a waiter in a simple place may answer with tu. Choose per scene and stay with it: never both in one conversation.
 - Say in the summary that a native speaker should read it before wide release.
 
 ## 4. The tone
 
 - A friend with a good story, not a school book. Begin with a scene, a question or a mistake that everybody believes.
 - Speak to the reader ("Guarda!", "E tu?"). Concrete things you can see, smell or count.
-- The fox says at most one short thing per lesson, "Lo sai? …", with a fact that is not in the text.
-- Every lesson ends with a reason to open the next one . The card of the next lesson shows that lesson's own opening sentence (`INTRO`) by itself; never write a separate teaser, never a list of things.
+- The fox speaks once in a lesson, never twice, and says one short thing, "Lo sai? …", with a fact that is not in the text.
+- A course is read on its own, and at any time: no "in the last lesson", nothing about another course, no "a few months ago" (write the year).
+- Every lesson ends with a reason to open the next one. The card of the next lesson shows that lesson's own opening sentence (`INTRO`) by itself; never write a separate teaser, never a list of things.
 - No exclamation mark after every sentence, no jokes about people's suffering, no stereotypes about Italians.
 
 ## 5. A lesson
@@ -53,7 +57,8 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
   - Not an announcement ("Discover…", "Meet…", "Today you'll find out…") and no explanation of the course.
   - The lesson answers it. It does not give away the answer to a question in the lesson, and it promises nothing the lesson doesn't tell.
 - Every Italian title can be tapped word by word, like the text. So every word in a title needs a meaning in `GLOSS`, and every verb its English in `VERB_EN` (`ll-words.js`). `check.py` finds the missing ones.
-- First card: `label` with place and time, a drawing or photo, 2 sentences.
+- First card: `label` with place and time, a drawing or photo, 2 sentences. Start in the middle of a scene (somebody does something, somewhere), not with an explanation.
+- **No tiny scrolls.** A screen that is just too high makes room by itself (`fitStep`: less air, a slightly lower photo). Help it: a photo and two short paragraphs fit on a phone, a third paragraph usually does not. More to tell? Make it two story cards. Look at it at 390 × 664 and 375 × 740.
 - **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
   - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
   - No text that explains a button ("Tocca «Avanti»", "Tap the map"). Not on the card, not in the story.
@@ -62,14 +67,13 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
   - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
 - Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.
 - One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
-- `PRACTICE` per lesson: 6–8 `words`, 2 `sents`, 2 `order` (with a wrong `trap` word), 2 `gram`.
-- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. First look critically at the stored exercise formats: do they fit this topic? Suggest changed or new ones to the user where that is needed or nice. They take the place of `PRACTICE` on the screen.
+- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They are the practice of the course, so a course is not finished without them; do not write `PRACTICE`. First look critically at the stored exercise formats: do they fit this topic? **A new or changed format: ask the user first.**
 
 ## 6. Photos
 
 - Only free licences: public domain, CC0, CC BY, CC BY-SA. Wikimedia Commons first. Open the photo's own page and copy author, licence and address from there.
 - Look at every photo before you use it. Is it really the thing, is the subject visible on a phone, is it sharp?
-- **Covers are the most important photos.** Every lesson has its own: a beautiful, colourful photo of one clear thing you want to eat, touch or visit (a pizza, tomatoes on the plant, a fire in an oven). No old prints, portraits, diagrams, split pictures or heads that are cut off: those go inside the lesson. Commons marks its best ones as "Quality image" and "Featured picture": search there first.
+- **Covers are the most important photos.** Every lesson has its own, that no other lesson in the app uses (`check.py` tells): a beautiful, colourful photo of one clear thing you want to eat, touch or visit (a pizza, tomatoes on the plant, a fire in an oven). No old prints, portraits, diagrams, split pictures or heads that are cut off: those go inside the lesson. Commons marks its best ones as "Quality image" and "Featured picture": search there first.
 - **Every photo is sharp.** A cover fills the screen: an upright cut-out of about 1300 × 1800 px, saved as `images/cover-<course>-<lesson>.jpg` (at least 1400 px high). A photo in a lesson: 1200–1600 px wide, never under 900. Take the large original, never enlarge a small one. `check.py` warns about small photos. Original too small: choose another photo.
 - **Not every story card needs a photo; be choosy.** A card with only a title and text gets one when at least one of these is true, and a really good photo exists:
   - the text is about one concrete thing you want to see (cocoa beans, a red Vespa, a street in Naples);
@@ -79,21 +83,23 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
 - Ask before downloading: name, source and size, as one list for the whole course.
 - Cut and scale with `tools/photo.swift` (the first lines say how), save as `images/<short-name>.jpg`, plus a smaller AVIF copy. The sandbox cannot make that one: give the user one command for all new photos, `bash tools/photos.sh images/a.jpg images/b.jpg`. The page then uses the `.avif`, and old phones get the `.jpg` by themselves. Until then, or where the script says so, use the `.jpg`. If one of them is the course photo in `ll-courses.js`, also run `bash tools/small.sh` (the light copy for the cards on Home).
 - `alt` says what is on the photo. `credit`, `license`, `url` always filled in.
-- **Every drawing is finished work**, like a page from a good picture book: light and shadow (gradients, a shadow under everything), a background with depth, real shapes and small details (a crust with burnt spots, windows with shutters). No flat ovals, no stick people, no single icon on an empty background, no map with invented coasts. `tools/drawing.py` has people, trees, tomatoes, clouds and maps in our style. Good examples: `corona` and `vicolo` (pizza), `napoli1500` (pasta), `campo` (crispr). Text in a drawing at least 12 px and never on top of something else. Look at it at phone size before you use it.
+- **Every drawing is finished work**, like a page from a good picture book: light and shadow (gradients, a shadow under everything), a background with depth, real shapes and small details (a crust with burnt spots, windows with shutters). No flat ovals, no stick people, no single icon on an empty background, no map with invented coasts. `tools/drawing.py` has people, trees, tomatoes, clouds and maps in our style. Good examples: `corona` and `vicolo` (pizza), `napoli1500` (pasta), `campo` (crispr). Text in a drawing: 14.5 or larger in a drawing that is 400 wide, in Inter, and never on top of something else. Look at it at phone size before you use it.
 - Diagrams (letters, cells, steps) may stay simple, but neat.
 - No good photo: make a drawing. Never an AI picture of a real person, place or animal presented as real.
 
 ## 7. Building it
 
-1. Copy a folder: `cp -R lessons/pompei lessons/<new>` (or `pizza` when there are recipes). Replace all content, also `PG`, `GLOSS`, `LEMMA`, `PHRASES`, `FUNC`, `CTX`, `INTRO`, `RECS`, `ING` and the notes.
+1. Copy the best course: `cp -R lessons/pizza lessons/<new>`. Replace all content, also `PG`, `GLOSS`, `PHRASES`, `FUNC`, `CTX`, `INTRO`, `RECS`, `ING` and the notes, and remove `PRACTICE`.
 2. New `COURSE.key` and `meta.key`: `lingualecta:<name>:course`, `lingualecta:<name>:<lesson>:v1`. Two courses may never share one.
 3. `index.html`: title, descriptions, and the course drawing (`<symbol id=…>`, the same name as `COURSE.icon`).
-4. `course.css`: the colours of this course.
+4. `course.css`: the colours of this course, only the five course colours at the top of the file. Purple (grammar), blue (Italian in Action), green (right, and buttons inside a card) and gold (a guess) are taken: choose something that is clearly another colour. Sizes, letters and buttons come from `ll-lesson.css`; do not change them here. The serif letter (Fraunces) is only for the title on the cover and the title of a story card.
 5. Add the course to `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
 6. The reward: skill `new-reward`.
 7. Put the new course in `RECS` of one or two related courses.
 8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
 9. `python3 tools/preview.py <folder>`, and look at every lesson at phone size: photos, drawings, the place of the labels, the longest question.
 10. Read all Italian once more from start to end, only as a reader.
+
+11. The scenes: skill `new-scene`.
 
 Then report: lessons, reward, questions per format, facts you left out or doubt, and what a native speaker should check.
