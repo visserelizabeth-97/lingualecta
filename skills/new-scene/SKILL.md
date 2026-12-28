@@ -10,8 +10,10 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | | Miniscene | Big scene |
 |---|---|---|
 | When | after every lesson, except the last one of the course | after the last lesson |
-| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | like a lesson: cards that move down, "Continua", photos, moving drawings, one short story line per page |
-| Length | exactly 8 exercises, about 3 min | 11 exercises and a last page, about 7 min. The first page is an exercise already |
+| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 or 5 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
+| Length | exactly 5 exercises, **1 to 2 minutes, really** | 11 or 12 exercises and a last page, **6 minutes at most** |
+| Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
+| Look | the same as in a lesson, all 19 formats | the same as in a lesson, all 19 formats |
 | Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
@@ -30,22 +32,81 @@ A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at 
 
 1. Read the lessons of the course (`course.js`: stories, `WARM`, `PRACTICE`). List per lesson the 5 to 8 words that matter and the sentences the learner has read.
 2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
-3. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
-4. `python3 tools/check.py`: a robot plays every scene and makes mistakes on purpose. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
-5. Photos without a small copy: the user runs `bash tools/small.sh` in the Terminal.
-6. Tell the user which Italian sentences are new. A native speaker has to check them.
+3. **Look critically at the formats for this topic** (see "Do the formats fit this topic?"). Tell the user what you suggest, before you write the scenes.
+4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
+5. `python3 tools/check.py`: a robot plays every scene and makes mistakes on purpose. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
+6. Photos without a small copy: the user runs `bash tools/small.sh` in the Terminal.
+7. Tell the user which Italian sentences are new. A native speaker has to check them.
 
 Then the course page and the end of each lesson switch from the old practice to the scenes by themselves.
+
+## Do the formats fit this topic?
+
+The 19 formats were made with the pizza course, and some clearly come from a restaurant. So do this for **every new course and every new kind of topic**, never skip it:
+
+1. Go through all 19 in [formats.md](formats.md) and put each one in a group: fits as it is, fits with other content, needs a change, does not fit here.
+2. Ask what people really do in this place, and which exercise would feel like that. At a doctor you point to where it hurts; at a station you listen for a platform. If no format does that, think of a new one.
+3. **Suggest it to the user**, short and in plain language: which formats you change, which you leave out, and at most 3 new ones, each with why it is better here. Say which one you would pick. If everything fits, say that in one line.
+4. A new or clearly changed format: show it first in the design page. Build it in `play.js` only after the user says yes. Then add it to formats.md (also the number of formats, here and in the docs) and to the robot in `tools/lib/scenes.js`.
+
+A format that does not fit is left out, not forced in. Ideas to start from, not approved formats:
+
+| Format | At the restaurant | Somewhere else |
+|---|---|---|
+| Read the menu | menu | train times, opening hours, museum plan, medicine label, weather for the week |
+| They get it wrong | your order | your name or time at the desk, your ticket, the address in a taxi |
+| Tap the pictures | what is on the table | what goes in the suitcase, what somebody saw, which animals live here, where it hurts, what the weather will be |
+| How much is it? | the bill | a time, a platform, a room number, a year, a phone number |
+| The next table | whose pizza | whose suitcase, ticket or painting |
+| What do you think? | the pizza | a painting, a hotel room, a film |
+
+
+## How a big scene is built
+
+1. **Opening, exactly like a lesson:** a photo fills the screen and slowly zooms out, the title and **one short English sentence** fade in, and "Azione!" scrolls down. The button is blue. Above the title stands a neutral, see-through label "Italian in Action" with the clapperboard (`LLScenes.CIAK`, the symbol used everywhere for Italian in Action); the letters and distances are exactly those of the title card of a lesson (Fraunces, the English title slanted). This goes by itself. The sentence says where you are and what you need ("It's evening in Naples. You're hungry."). It is just you: no fox and no other animal in a big scene.
+2. **The first part of the page:** a new photo (not the one of the opening), **one normal, full Italian sentence that sets the scene** ("Arrivi in una piccola pizzeria a Napoli.", so not a list of things), and right below it the first exercise. All of it is on the screen at once.
+3. **The first exercise is always simple, but not easy:** one clear thing to do, little on the screen, no typing and no speaking, but you have to understand the Italian. Use `F.reply(…, title, 1)` with two short answers that look alike ("Per una pizza." / "Per una persona."). `check.py` watches this.
+4. **First half:** listening, tapping and speaking.
+5. **Second half, repetition:** words and sentences of this scene and of all lessons come back: `F.match` with words of all lessons, `F.order`, `F.people`.
+6. **Typing comes here, never earlier:** the learner types words they have already heard, tapped or said in this scene. End with a word they met at least twice (`F.gap`). The same holds for a miniscene. `check.py` gives an error when somebody has to type in the first half.
+7. The photos come at the turns of the story (at the table, after dinner, in the street), not at every exercise. A photo never stays on top while you scroll.
+8. **One little surprising fact from the course**, in the blue card "Lo sapevi?" under one of the photos, where it fits the story (the pizza arrives: it was ready in ninety seconds). Use a sentence that is in a lesson of the course, never a new fact. One per big scene; `check.py` counts it.
+
+## The look: the same as a regular lesson
+
+This is in `scenes/play.js` and `scenes/scenes.css`, for all 19 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
+
+- A small blue label, a photo with its credit below it, the story in 20 px, and the raised button "Continua ↓", as in a lesson.
+- Calm text: instructions 18 px and half bold (600), answers 16 or 17 px and normal. Nothing in an exercise is bigger or bolder than that.
+- **Speaking:** the instruction ("Say one of them, or tap it.") stands above the answers, the answers are equally wide, then one wide button "Speak", then "I can't speak right now".
+- **Never hurry the learner:** no "quickly", no clock, and a question does not repeat itself.
+
+## The big scene repeats the miniscenes, but harder
+
+Every miniscene comes back in the big scene with at least two things, and each time with less help than before:
+
+| In the miniscene | In the big scene |
+|---|---|
+| put the words in order, or choose a sentence | say it from the English, no words to tap (`F.say`) |
+| say it with a hint of what to say | answer somebody who asks (`F.answer`) |
+| write one missing word | say or write the whole sentence |
+| write one price | add up a bill with three prices |
+| tap what a word means | answer somebody who uses it (`F.people`) |
+
+The same sentence in the same format is not repetition, it is the same exercise. Two exercises that belong together stand in one part of the page: `p.more()` starts a new part between them.
 
 ## Rules for the exercises
 
 - Order on the screen: somebody speaks, then the question, then the thing to tap.
 - **Write the missing word:** the word to type was in at least two other exercises before it in the same scene. `check.py` checks this. The background is neutral, not light blue.
-- **Every speaking exercise has "I can't speak right now"**, and every listening exercise "I can't listen right now". The learner then types or taps. It counts for the rest of that scene. The formats do this themselves.
+- **Every speaking exercise has "I can't speak right now"**, and every listening exercise "I can't listen right now". The learner then types or taps. Only in "What do you think?" the scene just goes on: the sentence is on the screen already, so copying it teaches nothing. It counts for the rest of that scene. The formats do this themselves.
+- **Every bubble shows its English after a tap**, also the green one with the learner's own answer. So every answer needs its English.
+- **Speaking without answers on the screen:** "Show me what to say" stands in front of "Speak", on the same line. A tap shows what to say. "Show the answer" is only for typing.
+- A shown answer is one short line: "Write: pomodori", "Say: …", "Build: …". No sentence around it.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button everywhere.
 - Wrong: first a hint, then the answer, and the learner writes it. No points taken away, no red screens. What went wrong comes back once at the end ("Once more"), and on another day in a later miniscene.
-- A miniscene has 8 different formats. Start with `F.match`. At least 2 to listen, 2 to speak and 2 to type. Two scenes after each other do not have the same order.
-- Usually one of the 8 uses a word from an earlier lesson of the course (`"From lesson 1"`).
+- A miniscene has 5 different formats: `F.match`, then one meeting with a person, something to say, and the grammar step (`F.gram`, always in it), and one more. Only the last two may ask to type. At least 1 to listen, 1 to speak and 1 to type. Count 15 to 25 seconds for each. No long messages (`F.msg`) in a miniscene. The five together are one small story, and the ending fits what happened in it. Two scenes after each other do not have the same order.
+- Usually one of the 5 uses a word from an earlier lesson of the course (`"From lesson 1"`).
 - Answers that do not fit are a small joke, and the person answers to it: "Sono un portafoglio." "Un portafoglio? Piacere!"
 - Never say how many exercises there are.
 
@@ -60,7 +121,7 @@ Then the course page and the end of each lesson switch from the old practice to 
 
 ## Grammar in a scene
 
-Every scene has one `F.gram("<step>")`, a big scene two. The fox wants something, and the learner needs one small word for it.
+Every scene has one `F.gram("<step>")`, in the second half. It is always a small conversation, never a loose sentence with a gap: somebody speaks, the learner answers in their own bubble with one word missing, and they react. The bubble is white while the word is missing and turns green when it is right: **green always means right**, never use it for something that still has to be done. In a miniscene the fox wants something. In a big scene the waiter (or somebody else in the story) speaks to you: "Ecco l'acqua!" / "Grazie! Dove sono __ bicchieri?" / "I bicchieri? Arrivano subito!". The first line must make the answer logical.
 
 - **Which step the learner gets:** the weakest grammar step they have met and do not know well (under 80% or fewer than 3 times), if there is a line for it in this place. If there is none, the step that you wrote in the scene. So the same scene has other grammar for another learner.
 - The answer changes the score of that step (`LLGrammar.practice`), only for a step the learner has met.
@@ -78,21 +139,24 @@ Every scene has one `F.gram("<step>")`, a big scene two. The fox wants something
 | g03.2 | I and you | For I the verb ends in -o, for you it ends in -i. |
 | g43.2 | Questions: chi, dove | Chi asks who, for a person. Dove asks where, for a place. |
 
-- **Per place** (`at`, such as "street", "market", "pizzeria") the course file needs one fox line for each of these 8 steps: `GRAM.push({ id, at:[…], f:[fox, English], who, gap:[before, word, after], en, re:[answer, English] })`. Keep a word that is typed elsewhere in the scene out of it, and do not let the fox say the answer.
+- **Per place** (`at`, such as "street", "market", "pizzeria") the course file needs one line for each of these 8 steps. A big scene has a place of its own ("dinner"), with lines without the fox: `GRAM.push({ id, at:[…], f:[what the fox or, in a big scene, "who" says, English], who, gap:[before, word, after], en, re:[answer, English] })`. Keep a word that is typed elsewhere in the scene out of it, and do not let the first line say the answer.
 - Another step in the scenes? Add its rule to `RULE`, and a line for every place that exists. `check.py` says which are missing.
 
 ## Topics
 
-Each scene has one practical topic in `TOPICS`: Eating and drinking, Shops and services, Travel, Museums and sights, Friends and family, Health, Phone and messages, Weather and nature, Work and news. A topic without scenes is not shown. Spread the scenes of a course over the topics. Later there can also be scenes without a course.
+Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops and services, Travel, Museums and sights, Friends and family, Health, Phone and messages, Weather and nature, Work and news. A topic without scenes is not shown. Courses that follow each other get different topics. Later there can also be scenes without a course.
 
 ## Choices of the user, so do not change them
 
 - The fox asks after a lesson: "Ready to use the Italian you learned in this lesson in action?" with "Yes, let's go!" and "No, thanks →".
 - Home: a blue button right above Practise, with a very soft gradient, a small photo and "Play your next scene". Never the name of the scene.
 - Italian page: its own flat card under Words, Grammar and Phrases. "Practise" belongs to those three.
-- The page: the slim blue card with the number played and one gold line (no round checks: they look like a streak; no fox), then "Recommended scenes" (at most 4, "More"; only the first is light blue and big), then "New scenes" with topic buttons, no search bar.
-- Recommended: unplayed scenes of courses that are at least one third done. First the big scene of a finished course, then miniscenes of lessons done.
-- A scene of a finished course, or of a lesson that is done, starts at once, with one small line about the course. Another scene first shows a card with "Do the course first".
+- The page: the slim blue card with the number played and one gold line (no round checks: they look like a streak; no fox), then "Recommended scenes" (at most 4, "More"; only the first is light blue and big), then "New scenes" with topic buttons, no search bar. Only big scenes; one that is recommended is not shown again under "New scenes".
+- Recommended: unplayed big scenes of courses that are at least one third done, those of finished courses first.
+- Miniscenes do count for the reward.
+- Movement: nothing jumps. The answer you tap slides to its place, the others fade away, and the other person shows three dots before they answer. One scroll movement at a time (`glide` in `play.js`).
+- The small round picture of the person who speaks stays, and nothing somebody says is written on top of a photo.
+- A scene of a finished course, or of a lesson that is done, starts at once, with the opening of a lesson. Another scene first shows a card with "Do the course first".
 - Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
 - Reward: every 10 scenes, in turn a streak freeze (10, 30, 50) and an animal, 1 of 3 (20, 40, 60). The three animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
 - One typeface everywhere: Inter.
