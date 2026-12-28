@@ -24,6 +24,6 @@ New courses do not go in here: they have their own page in `lessons/` (see `less
 - In `catalog.js`, a lesson with `"later": true` is only a short entry. Its text comes from `courses/<id>.js`.
 - A page that needs a file that is not there yet is wrapped in `LLWait` in `app.js`. It shows "Loading…", and a "Try again" button if the file cannot be loaded.
 - If you change a sentence in `courses/<id>.js`, change it in `practice.js` too.
-- Deleted on 28 December 2026: the fantasy world and the nine other Adventures, and the old versions of CRISPR, Pompeii, pasta and the Ice Age. Their example sentences are still in `practice.js`, because grammar practice uses them. Old links open the new course: see `LLMOVED` in `app.js`.
+- The example sentences of deleted old courses are still in `practice.js`, because grammar practice uses them.
 - Old notes and the `patch_*.py` / `app_patch.py` scripts in `build/` were written for the old single `index.html`. They do not work on these files.
 - Accounts (Supabase) were never switched on, so that code is gone. Progress is saved in the browser.

@@ -18,15 +18,13 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `shared/ll-finds.js`, `shared/ll-finds.css` | How the rewards work: locks, finds, the fox looks for sets of courses, the gold card (also used by the app) |
 | `shared/ll-audio.js`, `shared/ll-look.js` | Audio and the drawings of the fox's looks |
 
-`crispr1/` and `crispr2/` only forward old links to `crispr/`.
-
 **A change in `shared/` changes all eight courses.** A change in a course folder changes only that course.
 
 ## Changing a lesson
 
 - Text, questions, photos: find the lesson in `LESSONS` in `course.js`.
 - A tapped word shows "—" or the wrong meaning: add it to `Object.assign(GLOSS, { … })` in that `course.js`. Change `ll-words.js` only if the meaning is right for every course.
-- Never change `COURSE.key` or a lesson's `meta.key`: learners' progress is saved under those names.
+- `COURSE.key` and each `meta.key` are the names under which progress is saved. Two courses may never share one.
 
 ## Adding a course
 
@@ -44,7 +42,6 @@ How to write a good course is in `skills/new-course/`.
 
 - Every finished lesson opens one lock on the treasure chest. When all locks are open, the chest opens and shows the one find of the course.
 - A fox look is for finishing a whole set of courses: `SETS` in `shared/ll-finds.js`. The outfit is drawn in `shared/ll-look.js`.
-- Learners from before the locks keep what they had. `ll-finds.js` writes that down once, under `lingualecta:before-locks`. Never change or delete that name.
 
 A course can also add things of its own, before `startCourse()`:
 

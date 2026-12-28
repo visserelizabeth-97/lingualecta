@@ -16,7 +16,7 @@ const COURSE = {
     { id:"margherita", it:"La Margherita", en:"A pizza for the queen?", min:6, ready:true },
     { id:"forno", it:"Facciamo la pizza", en:"Let's make a pizza", min:6, ready:true }
   ],
-  key: "lingualecta:pizza:course",   /* where progress is saved: never change it */
+  key: "lingualecta:pizza:course",   /* where progress is saved */
   icon: "pizzaline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Cultura",
   done: { it:"Congratulazioni! Ora conosci la storia della pizza, dalla strada al forno a legna.", en:"Congratulations! Now you know the story of pizza, from the street to the wood-fired oven." }
@@ -152,8 +152,8 @@ pomodoro: {
       { k:"p", it:"In Messico gli aztechi lo mangiano da tanto tempo. Lo chiamano «tomatl».", en:"In Mexico the Aztecs have been eating it for a long time. They call it 'tomatl'." }
     ]},
     /* question 1 · format 2 "Vero o falso" */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"Il pomodoro arriva in Europa dalla Cina.", en:"The tomato comes to Europe from China.", ok:"f",
-      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Arriva dall'America, sulle navi degli spagnoli, nel Cinquecento.", factEn:"It comes from America, on the Spaniards' ships, in the 1500s." },
+    { type:"quiz", q:"vf", cta:"Continua", stmt:"All'inizio molti europei hanno paura del pomodoro.", en:"At first, many Europeans are afraid of the tomato.", ok:"v",
+      good:"Giusto! È vero.", bad:"E invece è vero!", fact:"Arriva dall'America nel Cinquecento, sulle navi degli spagnoli. E sembra una pianta pericolosa!", factEn:"It comes from America in the 1500s, on the Spaniards' ships. And it looks like a dangerous plant!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una pianta che fa paura" },
       { k:"p", it:"In Europa molte persone hanno paura del pomodoro. Per loro è un veleno!", en:"In Europe many people are afraid of the tomato. For them it's a poison!" },
@@ -374,6 +374,7 @@ forno: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "europei":"Europeans",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
   "hanno":"they have (quanti anni hanno? = how old are they?)", "nessuno":"no one", "comincia":"begins, starts", "città":"city, town", "napoli":"Naples",

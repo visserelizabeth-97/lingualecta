@@ -23,10 +23,9 @@ Search `docs/` for the subject first: many choices were made by the user already
 
 ## Never
 
-- change or delete a saved name (`lingualecta:…`, `linguaviva:v1`, `ll-en-all`) or a course or lesson id. New shape of saved data: read the old one too.
-- let an old link end on an empty page. Moved courses are in `LLMOVED`.
-- take a streak, word, find, look or finished lesson away, also not "for a moment".
 - edit `app/react.js`.
+- write code that protects old progress, old rewards, old links or deleted courses. The app has no real learners yet: remove what is old, completely, with its styles, drawings and photos. When the user says the app has launched, ask what must be kept from then on.
+- break the saving itself: what a learner does today must still be there tomorrow.
 
 ## Design
 
@@ -46,6 +45,6 @@ A clear visual change: show a picture of it before you build it, when the user a
 1. Look at how it is now: `python3 tools/preview.py app …` or `python3 tools/preview.py <course> …`, in the browser at 375 px.
 2. The smallest change that does it. Remove what it replaces, also its styles.
 3. A change in `lessons/shared/` works on all courses: look at two that are different (the Ice Age one has its own opening screen, pasta has recipes).
-4. Try it as a new learner, as someone halfway, and as someone from before the locks (`--long-time`).
+4. Try it as a new learner, as someone halfway, and as someone who finished everything.
 5. Skill `check-and-publish`.
 6. Update the README next to the file if something moved, and write a choice of the user that is not visible in the code in `docs/`.
