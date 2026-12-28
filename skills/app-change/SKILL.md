@@ -52,6 +52,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - "I can't listen right now" and "I can't speak right now" are that same button (`.showans`), never a loose text link.
 - Word-order exercises have no line that explains them ("Tocca le parole in ordine"): the empty line is enough.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
+- The orange practice button has the same words on Home and on the Italian page: "Practise", with "11 to review" under it.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
 - Nothing blocks a learner: "I can't listen right now", "Maybe later", "Continue anyway".
 - Rewards may be festive; everything else moves shortly and only to explain. Respect `prefers-reduced-motion`.
