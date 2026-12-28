@@ -50,6 +50,19 @@ def syntax():
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True)
     for l in (p.stdout + p.stderr).strip().splitlines(): err('code', l)
 
+def told(c, d):
+    """a "Take a guess" question whose number is already in the story before it"""
+    def lines(o):
+        if isinstance(o, dict): return [x for k, v in o.items() for x in ([v] if k == 'en' and isinstance(v, str) else lines(v))]
+        return [x for v in o for x in lines(v)] if isinstance(o, list) else []
+    for i, l in d['lessons'].items():
+        before = []
+        for s in l['steps']:
+            if s.get('type') == 'story': before += lines(s)
+            if s.get('q') in ('numero', 'stima') and s.get('guess') is not False:
+                n = str(s['truth'] if s['q'] == 'stima' else s['opts'][s['ok']])
+                if any(re.search(r'(?<![\d.,])' + re.escape(n) + r'(?![\d]|[.,]\d)', x) for x in before): err(f'{c}/{i}', f'"Take a guess", but the story already says {n}: ask it earlier, or add guess:false')
+
 LISTEN = {'ascolta', 'ripeti'}; MAX3 = {'completa', 'abbina'}
 def content(c, d):
     for e in d['err']: err(c, 'does not load: ' + e)
@@ -67,7 +80,7 @@ def content(c, d):
     for i in d['lessons']:
         t = d['intro'].get(i) or ''
         if not t: err(f'{c}/{i}', 'no opening sentence (INTRO)')
-        elif len(t) > 60 or re.search(r'[.!?…]\s+[A-Z0-9]', t): err(f'{c}/{i}', f'the opening must be 1 short sentence, at most 60 characters: «{t}»')
+        elif not 45 <= len(t) <= 90 or re.search(r'[.!?…]\s+[A-Z0-9]', t): err(f'{c}/{i}', f'the opening must be 1 sentence that makes you curious, 45 to 90 characters: «{t}»')
     f = entry['find']
     if not os.path.exists(f"{R}/images/find-{f['id']}.svg"): err(c, f"drawing missing: images/find-{f['id']}.svg")
     if f['pool'] not in d['pools']: err(c, f"unknown collection for the find: {f['pool']}")
@@ -143,7 +156,7 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d)
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); told(c, d)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values())))
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:

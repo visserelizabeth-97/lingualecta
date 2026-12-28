@@ -24,10 +24,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  marcopolo: "Did pasta really come from China?",
-  napoli: "Find out how the Neapolitans became the 'macaroni-eaters'.",
-  forme: "Find out why pasta has so many shapes.",
-  carbonara: "Cook a carbonara, the real one!"
+  marcopolo: "Did Marco Polo really bring pasta from China, or is it just a good story?",
+  napoli: "How did a city of 'leaf-eaters' fall in love with macaroni?",
+  forme: "Why does one country need more than 300 shapes of pasta?",
+  carbonara: "Which ingredient in your carbonara would make someone in Rome really angry?"
 };
 
 /* the small drawing on the warm-up cards */

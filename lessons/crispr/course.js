@@ -28,14 +28,14 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  yogurt: "Discover the invisible war in your yogurt.",
-  saline: "A scientist finds a strange message in a microbe.",
-  memoria: "Find out how bacteria remember viruses.",
-  forbici: "Two scientists turn a memory into scissors for DNA.",
-  taglio: "Find out what a cell does after the cut.",
-  victoria: "Meet the first person treated with a CRISPR medicine.",
-  kj: "Meet a baby with a medicine made just for him.",
-  piatto: "Discover the first food edited with CRISPR."
+  yogurt: "There's an invisible war going on in your yogurt, so who is fighting?",
+  saline: "Why does the same strange message repeat again and again in the DNA of a tiny microbe?",
+  memoria: "How can a bacterium remember its enemies without having a brain?",
+  forbici: "How did a walk through San Juan lead to scissors that can cut any DNA?",
+  taglio: "When you cut a piece of DNA in two, who puts it back together?",
+  victoria: "Would you say yes to a treatment that almost nobody had ever tried before you?",
+  kj: "Can doctors invent a medicine for just one baby before it's too late?",
+  piatto: "Would you eat something whose DNA was changed to help you stay calm?"
 };
 
 /* the small drawing on the warm-up cards */
@@ -626,7 +626,7 @@ piatto: {
       { k:"p", it:"Secondo te, qual è stato il primo cibo CRISPR in vendita?", en:"What do you think was the first CRISPR food on sale?" }
     ]},
     /* question 1 · format I "Quale foto?" */
-    { type:"quiz", q:"foto", cta:"Continua", ask:"Qual è il primo cibo CRISPR in vendita?", askEn:"Which is the first CRISPR food on sale?",
+    { type:"quiz", q:"foto", cta:"Continua", guess:true, ask:"Qual è il primo cibo CRISPR in vendita?", askEn:"Which is the first CRISPR food on sale?",
       photos:["spaghetti","pomodori","margherita"], ok:1,
       fact:"Il pomodoro! Nel 2021 in Giappone arriva un pomodoro CRISPR con più GABA, una sostanza che aiuta a stare calmi.", factEn:"The tomato! In 2021 a CRISPR tomato with more GABA arrives in Japan, a substance that helps you stay calm." },
     { type:"story", cta:"Continua", blocks:[

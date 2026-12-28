@@ -25,11 +25,11 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  maiali: "Meet a pig that doesn't get ill.",
-  zanzare: "Meet the mosquitoes with a gene that copies itself.",
-  lupi: "Can an extinct animal come back?",
-  gemelle: "Discover the most debated story in CRISPR.",
-  decide: "Who decides what CRISPR may do?"
+  maiali: "Would you eat a pig whose DNA was changed to protect it from a virus?",
+  zanzare: "What if a single gene could make a dangerous mosquito disappear for ever?",
+  lupi: "Can you bring back an animal that disappeared thousands of years ago?",
+  gemelle: "Why did one scientist's announcement shock the whole world in 2018?",
+  decide: "If we can change the DNA of every living thing, who gets to say no?"
 };
 
 /* the small drawing on the warm-up cards */
