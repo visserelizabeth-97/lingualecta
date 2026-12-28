@@ -71,7 +71,7 @@ img,svg{display:block;max-width:100%}
 .mic{align-self:stretch;width:100%;height:54px;border-radius:18px;border:0;background:var(--v);color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:4px;font-size:17px;font-weight:600}
 .two{display:flex;gap:10px;margin-top:4px}
 .two .mic{flex:1;width:auto;margin:0;padding:0 10px}
-.give{flex:1.1;min-height:54px;border:1.5px solid var(--v);border-radius:18px;background:#fff;color:var(--vd);font-size:15.5px;font-weight:600;line-height:1.2;padding:4px 10px}
+.give{flex:1.1;text-wrap:balance;min-height:54px;border:1.5px solid var(--v);border-radius:18px;background:#fff;color:var(--vd);font-size:15.5px;font-weight:600;line-height:1.2;padding:4px 10px}
 .mic .go2,.mic.rec .go1{display:none}.mic.rec .go2{display:inline}
 .mic.rec{animation:pul 1.1s infinite}
 /* what to do: always above the answers */

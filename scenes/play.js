@@ -223,11 +223,11 @@ function typed(p, o) {
       first = false; n++; inp.classList.remove("no"); void inp.offsetWidth; inp.classList.add("no"); fb.innerHTML = n === 1 ? (o.hint ? o.hint(inp.value) : "Not yet. Try once more.") : ans; if (o.rule) fb.innerHTML += o.rule; p.down(); };
     sh.onclick = () => { if (!p.ok(t)) return; first = false; n = 2; fb.innerHTML = ans; sh.remove(); inp.focus({ preventScroll: true }); p.down(); }; });
 }
-/* say the answer, or type it. "Give me the words" stands in front of "Speak"; not when the words are on the screen already (o.seen). o.heard and o.wrote check, o.answer is shown when it does not work */
+/* say the answer, or type it. "Show me what to say" stands in front of "Speak"; not when the words are on the screen already (o.seen). o.heard and o.wrote check, o.answer is shown when it does not work */
 function sayOrType(p, o) {
   const t = p.t, d = p.add(el('<div class="sot"></div>')), type = r => { d.innerHTML = ""; return typed(p, { into: d, area: 1, check: o.wrote, hint: o.hint, answer: o.answer }).then(x => x && r); };
   return new Promise(res => { let first = true, n = 0; if (p.mute || root.classList.contains("nomic")) return type(true).then(res);
-    const two = d.appendChild(el(`<div class="two">${o.seen ? "" : '<button class="give">Give me the words</button>'}<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button></div>`)), mic = $(".mic", two), gv = $(".give", two), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button></div>')), ty = $("button", row);
+    const two = d.appendChild(el(`<div class="two">${o.seen ? "" : '<button class="give">Show me what to say</button>'}<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button></div>`)), mic = $(".mic", two), gv = $(".give", two), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button></div>')), ty = $("button", row);
     const show = () => { if (gv) gv.remove(); lab.innerHTML = `Say: <b lang="it">${esc(o.answer)}</b>`; };
     ty.onclick = () => { p.mute = true; type(first).then(res); }; if (gv) gv.onclick = () => { first = false; show(); mic.focus({ preventScroll: true }); };
     mic.onclick = async () => { if (!p.ok(t) || mic.classList.contains("rec")) return; mic.classList.add("rec"); lab.textContent = ""; const g = await hear(() => {}); mic.classList.remove("rec"); if (!p.ok(t) || !d.contains(mic)) return;

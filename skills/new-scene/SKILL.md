@@ -79,7 +79,7 @@ The same sentence in the same format is not repetition, it is the same exercise.
 - **Write the missing word:** the word to type was in at least two other exercises before it in the same scene. `check.py` checks this. The background is neutral, not light blue.
 - **Every speaking exercise has "I can't speak right now"**, and every listening exercise "I can't listen right now". The learner then types or taps. It counts for the rest of that scene. The formats do this themselves.
 - **Every bubble shows its English after a tap**, also the green one with the learner's own answer. So every answer needs its English.
-- **Speaking without answers on the screen:** "Give me the words" stands in front of "Speak", on the same line. A tap shows what to say. "Show the answer" is only for typing.
+- **Speaking without answers on the screen:** "Show me what to say" stands in front of "Speak", on the same line. A tap shows what to say. "Show the answer" is only for typing.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button everywhere.
 - Wrong: first a hint, then the answer, and the learner writes it. No points taken away, no red screens. What went wrong comes back once at the end ("Once more"), and on another day in a later miniscene.
 - A miniscene has 8 different formats. Start with `F.match`; the ones where you type are in the second half. At least 2 to listen, 2 to speak and 2 to type. Two scenes after each other do not have the same order.
