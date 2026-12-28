@@ -573,7 +573,7 @@ article>.phr{margin:8px 0 2px}
 .trl.trs div{height:auto;border-radius:0;color:var(--ink);overflow:visible}.trl.trs div::after{display:none}.trl.trs img{height:104px;border-radius:18px;margin-bottom:6px}.trl.trs b{position:static;display:block}.trl.trs span{font-size:13.5px;color:var(--muted)}
 
 /* ---------- seventh round: the button on Home, two lists on the page ---------- */
-.big.act{background:var(--v);margin-top:10px;cursor:pointer}.big.act img{width:46px;height:46px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.85)}.big.act .pl{color:var(--v)}.big.act .t{min-width:0}
+.big.act{background:linear-gradient(135deg,var(--v),#4a84c2);margin-top:10px;cursor:pointer}.big.act img{width:46px;height:46px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.85)}.big.act .pl{color:var(--v)}.big.act .t{min-width:0}
 .opts.one1{grid-template-columns:minmax(0,1fr);margin-top:0}
 .pan.rb{background:var(--vs);border-color:var(--vl);padding-bottom:6px}.pan.rb>h4{color:var(--vd)}.pan.rb .nrow{border-color:var(--vl)}
 .tr1{width:100%;display:grid;grid-template-columns:74px minmax(0,1fr) 56px;gap:13px;align-items:center;border:0;background:none;padding:12px 0 14px;text-align:left;color:var(--ink)}
@@ -641,6 +641,6 @@ article>.phr{margin:8px 0 2px}
 .ys{padding:11px 14px 12px 16px;border-radius:18px;margin-top:12px}.ys1{gap:9px;align-items:baseline}.ys1>b{font-size:34px;letter-spacing:-.03em}.yst{font-size:17px}.ys1>svg{align-self:center}
 .ysg{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:5px}.ysb{height:7px;border-radius:9px;background:rgba(255,255,255,.26);overflow:hidden}.ysb i{display:block;height:100%;border-radius:9px;background:#f2c14e;transition:width .8s ease}
 .ysg .ri{width:28px;height:28px}.ysg .ri svg{width:18px;height:18px}.ysl{margin-top:3px;font-size:14.5px}
-.nx::after,.trl div::after{background:linear-gradient(180deg,rgba(10,8,6,0) 48%,rgba(10,8,6,.6) 74%,rgba(10,8,6,.94) 100%)}
+.nx::after{background:linear-gradient(180deg,rgba(10,8,6,0) 48%,rgba(10,8,6,.6) 74%,rgba(10,8,6,.94) 100%)}
 @media(prefers-reduced-motion:reduce){.ysb i{transition:none}}
 .nrow.brow i.tpi svg{color:var(--v);stroke:var(--v)}
