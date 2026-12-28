@@ -24,10 +24,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  marcopolo: "In this course you'll discover the secrets of pasta: who invented it, why it has so many shapes and how to cook it. Today: did pasta really come from China?",
-  napoli: "Today we go to Naples: why did the Neapolitans become the 'macaroni-eaters'?",
-  forme: "Spaghetti, penne, farfalle… Today you'll find out why pasta has so many shapes.",
-  carbonara: "Today we go to Rome and cook a carbonara, the real one!"
+  marcopolo: "Did pasta really come from China?",
+  napoli: "Find out how the Neapolitans became the 'macaroni-eaters'.",
+  forme: "Find out why pasta has so many shapes.",
+  carbonara: "Cook a carbonara, the real one!"
 };
 
 /* the small drawing on the warm-up cards */

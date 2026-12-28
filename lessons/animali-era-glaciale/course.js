@@ -23,10 +23,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  mammut: "In this course you meet the giant animals of the Ice Age. Today you get to know the woolly mammoth, an elephant with a fur coat.",
-  smilodonte: "Today you meet a big predator with two very long teeth: the sabre-toothed cat.",
-  bradipo: "Today you meet a sloth as big as an elephant, which lives on the ground and not in the trees.",
-  metalupo: "Today you meet the dire wolf: a wolf bigger and stronger than today's wolves."
+  mammut: "Meet the woolly mammoth, an elephant with a fur coat.",
+  smilodonte: "Meet the cat with two very long teeth.",
+  bradipo: "Meet a sloth as big as an elephant.",
+  metalupo: "Meet a wolf bigger and stronger than today's wolves."
 };
 
 /* the small drawing on the warm-up cards */

@@ -64,6 +64,10 @@ def content(c, d):
     if not os.path.exists(f"{R}/{entry['photo']['src']}"): err(c, f"cover missing: {entry['photo']['src']}")
     if not entry['photo'].get('license'): note(c, 'the cover photo has no credit')
     for v in d['noverb']: err(c, f'verb without English forms: {v} (add it to VERB_EN in ll-words.js)')
+    for i in d['lessons']:
+        t = d['intro'].get(i) or ''
+        if not t: err(f'{c}/{i}', 'no opening sentence (INTRO)')
+        elif len(t) > 60 or re.search(r'[.!?…]\s+[A-Z0-9]', t): err(f'{c}/{i}', f'the opening must be 1 short sentence, at most 60 characters: «{t}»')
     f = entry['find']
     if not os.path.exists(f"{R}/images/find-{f['id']}.svg"): err(c, f"drawing missing: images/find-{f['id']}.svg")
     if f['pool'] not in d['pools']: err(c, f"unknown collection for the find: {f['pool']}")

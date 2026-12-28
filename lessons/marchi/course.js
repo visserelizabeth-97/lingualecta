@@ -28,14 +28,14 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  nutella: "In this course you'll discover the Italian brands famous around the world: who invented them and how they began. Today: a hazelnut spread born after the war.",
-  moka: "Today we make coffee with the moka, the coffee pot in almost every Italian home.",
-  barilla: "Today we go to Parma: a small bread and pasta shop becomes famous all over the world.",
-  vespa: "Today you meet a scooter that looks like an insect, and you colour your own!",
-  cinquecento: "Today you get into the 500, the little car of millions of Italian families.",
-  ferrari: "Today we go to Maranello: red cars, races and a little horse that brings luck.",
-  olivetti: "Today you go into the Olivetti factory: typewriters and a computer for NASA.",
-  occhiali: "Last lesson: a boy from Milan becomes the king of glasses."
+  nutella: "Discover the hazelnut spread born after the war.",
+  moka: "Make coffee the way almost every Italian home does.",
+  barilla: "A small bread shop becomes famous all over the world.",
+  vespa: "Meet the scooter that looks like an insect.",
+  cinquecento: "Get into the little car of millions of Italian families.",
+  ferrari: "Discover the little horse that brings luck.",
+  olivetti: "Discover the Italian computer that NASA used.",
+  occhiali: "A boy from Milan becomes the king of glasses."
 };
 
 /* the small drawing on the warm-up cards */
