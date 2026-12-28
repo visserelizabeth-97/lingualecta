@@ -8,7 +8,7 @@ All approved by the user. There are 19, one set for both kinds of scenes: 17 can
 | 2 | Put in order | build the sentence | M B | `F.order(it, en, [3 wrong words], "From lesson 1", [who, answer, English])` |
 | 3 | Write the missing word | type the word, no choices | M B T | `F.gap(before, word, after, en, { who, alts })` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose(it, en, [3 sentences], who)` |
-| 5 | Find the mistake | tap the wrong word, write the right one | M T | `F.fix(sentence with the mistake, number of the word from 0, right word, en)` |
+| 5 | Find the mistake | tap the wrong word: only that word turns into a box, where you write the right one | M T | `F.fix(sentence with the mistake, number of the word from 0, right word, en)` |
 | 6 | Say it without the text | the text goes away before you speak | M B | `F.repeat(it, en, who)` |
 | 7 | Answer somebody | say or tap an answer, they react | M B | `F.reply(who, question, en, [{ it, en, re, reEn, no:1 }], title)`; as first exercise of a big scene with two answers and a last `1` (only to tap) |
 | 8 | Answer a few people | 2 to 4 people, one after the other, 3 answers each. No hurry: never "quickly" | M B | `F.people([[who, it, en, [[answer, English, 1 = right], …]], …])` |

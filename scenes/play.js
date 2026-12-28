@@ -211,10 +211,10 @@ const FIELD = 'autocomplete="off" autocapitalize="none" autocorrect="off" spellc
 
 /* type the answer. Wrong: a hint, then the answer, and you write it yourself. That is why there is no "Continue" */
 function typed(p, o) {
-  const t = p.t, f = el(`<form class="tf"></form>`); if (o.lead) f.append(o.lead);
+  const t = p.t, f = o.form || el(`<form class="tf"></form>`); if (o.lead && !o.form) f.append(o.lead);
   const inp = o.lead ? $("input", o.lead) : f.appendChild(el(o.area ? `<textarea rows="2" ${FIELD} aria-label="Your answer"></textarea>` : `<input type="text" ${FIELD} aria-label="Your answer">`));
   const fb = f.appendChild(el('<div class="fb" role="status"></div>')), ck = f.appendChild(el(`<button class="next chk" type="submit">${o.label || "Check"}</button>`)), sh = f.appendChild(el('<button class="sbtn" type="button">Show the answer</button>'));
-  o.into ? o.into.append(f) : p.add(f); if (p.live) setTimeout(() => inp.focus({ preventScroll: true }), 80);
+  if (o.form) { [ck, sh].forEach(x => move(x, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 380)); p.down(); } else o.into ? o.into.append(f) : p.add(f); if (p.live) setTimeout(() => inp.focus({ preventScroll: true }), 80);
   if (o.area) inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } };
   const ans = `The answer is <b lang="it">${esc(o.answer)}</b> Now you write it.`;
   return new Promise(res => { let first = true, n = 0;
@@ -263,10 +263,20 @@ const F = {
   choose: (it, en, opts, who) => async p => { const t = p.t; head(p, "Which sentence do you hear?"); const s = sound(p, it, who), g = p.add(el(`<div class="chs">${opts.map(x => `<button lang="it">${esc(x)}</button>`).join("")}</div>`)); let first = true;
     await new Promise(res => $$("button", g).forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (opts[i] === it) { $$("button", g).forEach(x => x.onclick = null); b.classList.add("ok"); res(); } else { first = false; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 900); s.play(1); } })); s.remove(); await good2(p, it, en, who); return first; },
 
-  fix: (it, bad, right, en) => async p => { const t = p.t, T = it.split(" "); head(p, "One word is wrong. Tap it."); const g = p.add(el(`<p class="gap toks" lang="it">${T.map(w => `<button>${esc(w)}</button>`).join(" ")}</p>`)), c = cue(p, en); let first = true;
-    await new Promise(res => $$("button", g).forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (i === bad) res(); else { first = false; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); } })); g.remove(); c.remove();
-    const end = (T[bad].match(/[.,!?]+$/) || [""])[0], box = el("<div></div>"); box.append(GAP(T.slice(0, bad).join(" "), (end + " " + T.slice(bad + 1).join(" ")).trim(), right.length + 1), el(`<p class="cu2">${esc(en)}</p>`)); $(".xh b", p.box).textContent = "Now write it right.";
-    const r = await typed(p, { lead: box, answer: right, check: v => nw(v).join("") === nw(right).join("") }); await speak([...T.slice(0, bad), right + end, ...T.slice(bad + 1)].join(" ")); return r && first; },
+  /* the sentence stays where it is: only the wrong word changes, slowly, into a box to type in */
+  fix: (it, bad, right, en) => async p => { const t = p.t, T = it.split(" "), end = (T[bad].match(/[.,!?]+$/) || [""])[0], hd = head(p, "One word is wrong. Tap it."); let first = true;
+    const f = p.add(el(`<form class="tf"><p class="gap toks" lang="it">${T.map(w => `<button type="button">${esc(w)}</button>`).join(" ")}</p><p class="cue">${esc(en)}</p></form>`)), g = $(".toks", f), W = $$("button", g);
+    await new Promise(res => W.forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (i !== bad) { first = false; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); return; }
+      const w = b.offsetWidth, rest = [...W.filter(x => x !== b), $(".cue", f)], spot = x => { const r = x.getBoundingClientRect(); return [r.left, r.top]; }, was = calm() ? [] : rest.map(spot);
+      b.textContent = right; const wide = Math.max(56, b.offsetWidth - 4) + "px"; b.textContent = T[bad];
+      const n = el(`<span class="turn" style="width:${wide}"><input type="text" size="${right.length + 1}" ${FIELD} aria-label="The right word"><s aria-hidden="true" style="width:${w}px">${esc(T[bad].slice(0, T[bad].length - end.length))}</s></span>`), inp = $("input", n), old = $("s", n);
+      W.forEach(x => { x.onclick = null; x.style.pointerEvents = "none"; x.setAttribute("tabindex", "-1"); }); g.insertBefore(n, b); b.remove(); if (end) g.insertBefore(document.createTextNode(end), n.nextSibling);
+      /* the box grows, and the other words slide to their new place at the same speed, also when one goes to the next line */
+      was.forEach((o, i) => { const q = spot(rest[i]), x = o[0] - q[0], y = o[1] - q[1]; if (x || y) move(rest[i], [{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], 420); });
+      move(inp, [{ width: w + "px", background: "#fff", borderColor: "#e2d7c4" }, { width: wide }], 420);
+      move(old, [{ opacity: 1 }, { opacity: 1, offset: .25 }, { opacity: 0 }], 520); setTimeout(() => old.remove(), calm() ? 0 : 510);
+      $("b", hd).textContent = "Now write it right."; move(hd, [{ opacity: 0 }, { opacity: 1 }], 320); inp.focus({ preventScroll: true }); res(); }));
+    const r = await typed(p, { form: f, lead: g, answer: right, check: v => nw(v).join("") === nw(right).join("") }); await speak([...T.slice(0, bad), right + end, ...T.slice(bad + 1)].join(" ")); return r && first; },
 
   repeat: (it, en, who) => async p => { const t = p.t; head(p, "Listen. Then say it without the text."); const n = p.add(el(`<div class="rep"><p class="gap" lang="it">${esc(it)}</p><p class="cu2">${esc(en)}</p></div>`)), s = sound(p, it, who, 1);
     const hide = () => n.classList.add("gone"); if (p.live) { await wait(1600 + it.length * 60); p.chk(t); } hide();

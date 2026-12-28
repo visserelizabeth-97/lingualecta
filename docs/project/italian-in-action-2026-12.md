@@ -44,7 +44,7 @@ M = miniscene, B = big scene.
 | 2 | Put in order | build the sentence, 3 words too many | M B | `F.order` |
 | 3 | Write the missing word | type the word, no choices | M B | `F.gap` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose` |
-| 5 | Find the mistake | tap the wrong word, write the right one | M | `F.fix` |
+| 5 | Find the mistake | tap the wrong word: only that word turns into a box, where you write the right one | M | `F.fix` |
 | 6 | Say it without the text | the text disappears before you speak | M B | `F.repeat` |
 | 7 | Answer the waiter | say or tap an answer, he reacts | M B | `F.reply` |
 | 8 | Answer a few people (was "Quick answers") | 2 to 4 people, 3 answers each | M B | `F.people` |
