@@ -5,6 +5,7 @@
    A change here changes every course. */
 
 const GLOSS = {
+  "accenti":"accents", "appetito":"appetite", "buon":"good", "capiscono":"understand (capire; si capiscono = are clear)", "cavallo":"horse", "contano":"count (contare = to count)", "falso":"false", "fila":"row, queue", "hai":"you have", "mare":"sea", "nessun":"no, not any", "paese":"village, country", "problema":"problem", "sentito":"heard (sentire = to hear)", "vuoti":"empty",
   "a":"to, at, in", "a carbone":"in charcoal", "a occhio nudo":"with the naked eye", "a volte":"sometimes",
   "abbondanza":"abundance (via dell'Abbondanza = a street in Pompeii)", "accende":"lights", "accidenti":"drat!, darn!", "accordo":"agreement (essere d'accordo = to agree)", "acqua":"water", "adesso":"now", "adriano":"Adriano (a name)",
   "adulto":"adult", "aerei":"planes", "africa":"Africa", "africane":"African", "agenzia":"agency", "aggiunge":"adds (aggiungere)",
@@ -277,6 +278,7 @@ const GLOSS = {
 
 /* verbs: which verb each word form belongs to */
 const LEMMA = {
+  "hai":"avere",
   "accende":"accendere", "aggiunge":"aggiungere", "aggiungi":"aggiungere", "aggiungiamo":"aggiungere", "aiutano":"aiutare", "allarga":"allargare", "alzano":"alzare",
   "ama":"amare", "ammala":"ammalarsi", "amo":"amare", "andiamo":"andare", "annuncia":"annunciare", "appaiono":"apparire", "approva":"approvare", "apriamo":"aprire", "aprono":"aprire",
   "arrabbia":"arrabbiarsi", "arriva":"arrivare", "arrivi":"arrivare", "asciugare":"asciugare", "ascolta":"ascoltare", "attacca":"attaccare", "attaccano":"attaccare", "basta":"bastare",
