@@ -92,7 +92,7 @@ var Rv=null;
 function eP(){let e=new Map;for(let a of LLAPP.dictionary.L_)for(let i of a.split(`
 `)){let t=i.trim();if(!t||t.startsWith("#"))continue;let[o,n,r,s]=t.split("|").map(c=>c.trim()),l=o.toLowerCase(),d=o.replace(/~.*$/,"");e.set(l,{form:d,lemma:n==="="||!n?d:n,en:r,tag:s!=null?s:""})}return e}
 function aP(){return LLAPP.dictionary?Rv||(Rv=eP()):new Map}
-function Ao(e){var i;let a=aP();return(i=a.get(e))!=null?i:a.get(e.replace(/~[a-z0-9]+$/,""))}
+function Ao(e){var i;let a=aP(),k=e.replace(/~[a-z0-9]+$/,"");return(i=a.get(e))!=null?i:a.get(k)||(typeof GLOSS!=="undefined"&&GLOSS[k]?{en:GLOSS[k],lemma:LEMMA[k]||k,tag:""}:void 0)}
 var iP={n:"noun",propn:"proper noun",v:"verb",adj:"adjective",adv:"adverb",art:"article",prep:"preposition","prep+art":"preposition + article",pron:"pronoun",rel:"relative pronoun",refl:"reflexive pronoun",conj:"conjunction",num:"number",interj:"interjection",det:"determiner",poss:"possessive",m:"masculine",f:"feminine",s:"singular",pl:"plural",inf:"infinitive",pres:"present",pp:"past participle",pr:"passato remoto",impf:"imperfect",fut:"future",cond:"conditional",cong:"subjunctive",congimpf:"imperfect subjunctive",imp:"imperative",ger:"gerund",aux:"auxiliary","1s":"1st person sing.","2s":"2nd person sing.","3s":"3rd person sing.","1p":"1st person pl.","2p":"2nd person pl.","3p":"3rd person pl.",comp:"comparative",sup:"superlative",dir:"direct object",ind:"indirect object",part:"particle",impers:"impersonal",pass:"passive"};
 function an(e){if(!e)return"";let[a,i]=e.split(":"),t=a.trim().split(/\s+/).map(o=>{var n;return(n=iP[o])!=null?n:o}).join(", ");return i?`${t} (${i.trim()})`:t}
 function Uu(e){let a=e.trim().match(/^.+?[.!?…](?=\s+[A-ZÀ-Ý«"'(]|$)/s);return a?a[0]:e.trim()}
@@ -1963,6 +1963,10 @@ var pqBare=w=>String(w||"").replace(/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:
 /* an article needs a space after it: «lavorare» is not «la vorare» */
 function pqFind(sent,w){let re=new RegExp(`(^|[^\\p{L}'])(${pqEsc(w)})(?![\\p{L}])`,"iu"),m=re.exec(sent||"");return m?{i:m.index+m[1].length,len:m[2].length,text:m[2]}:null}
 function pqSplit(sent,w){let f=pqFind(sent,w);return f?{before:sent.slice(0,f.i).trim(),after:sent.slice(f.i+f.len).trim(),hit:f.text}:null}
+/* Italian you can tap: every word opens its little card (a word without a meaning is plain text). Never before the answer when the meaning would give it away */
+var pqTap=(t,k)=>t?(0,pi.jsx)(ph,{text:String(t),id:"pq",className:"pron"},k):null;
+/* how long a sentence may be: listening is harder than reading */
+var PQ_HEAR=8,PQ_READ=12,pqLen=t=>String(t||"").trim().split(/\s+/).length;
 /* ---------- items from your words ---------- */
 function pqWordItems(cards,all){
  let pick=[],budget=0;for(let c of _P(cards,cards.length)){if(pick.length>=10)break;let cost=Rt(c)?1:Math.min(2,4-Math.min(c.stage||0,3));if(budget+cost>14)continue;pick.push(c);budget+=cost}
@@ -1971,13 +1975,13 @@ function pqWordItems(cards,all){
  let ref=(c,st)=>({word:c.word,wordStage:st,en:c.en||""});
  let out=[],group=[];
  for(let c of pick){
-  let mastered=Rt(c),start=mastered?3:Math.min(c.stage||0,3),bare=pqBare(c.word),small=c.ctx||PQ_SMALL.includes(bare.toLowerCase()),ex=c.example&&pqFind(c.example,bare)?c.example:null;
+  let mastered=Rt(c),start=mastered?3:Math.min(c.stage||0,3),bare=pqBare(c.word),small=c.ctx||PQ_SMALL.includes(bare.toLowerCase()),ex=c.example&&pqLen(c.example)<=PQ_READ&&pqFind(c.example,bare)?c.example:null;
   for(let st=start;st<=Math.min(3,start+1);st++){
    let r=mastered?{word:c.word,en:c.en||""}:ref(c,st),id=`w${st}:${c.word}`;
    if(small&&!ex)continue; /* small words are practised only inside their sentence */
    if(st===0&&!small){group.push({c,r});continue}
    if(st===0||(st===1&&small)){let toks=ex.split(/\s+/),k=toks.findIndex(t=>pqNorm(t)===pqNorm(bare));if(k>=0){out.push({id,fmt:"tocca",source:"word",...r,ref:r,toks,ok:k,ask:`Quale parola vuol dire «${c.en}»?`,say:bare,en:c.sentenceEn});continue}}
-   if(st===1){let sp=ex&&c.kind!=="phrase"?pqSplit(ex,bare):null;out.push(sp?{id,fmt:"ascolta",source:"word",ref:r,...r,line:ex,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),en:c.sentenceEn}
+   if(st===1){let sp=ex&&c.kind!=="phrase"&&pqLen(ex)<=PQ_HEAR?pqSplit(ex,bare):null;out.push(sp?{id,fmt:"ascolta",source:"word",ref:r,...r,line:ex,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),en:c.sentenceEn}
      :(out.length%2?{id,fmt:"scegli",source:"word",ref:r,...r,ask:`Cosa vuol dire «${c.word}»?`,term:c.word,options:li([c.en,...otherEn(c).slice(0,2)]),answer:c.en,say:c.word}:{id,fmt:"ascolta",source:"word",ref:r,...r,line:c.word,answer:c.word,options:li([c.word,...otherIt(c).slice(0,2)]),en:c.en}));continue}
    if(st===2){let sp=ex?pqSplit(ex,bare):null;
      if(sp){out.push({id,fmt:"completa",source:"word",ref:r,...r,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),say:ex,en:c.sentenceEn,explain:`«${c.word}» = ${c.en}`});continue}
@@ -2007,7 +2011,7 @@ function pqConvert(it,n){
  let P=(base.prompt||"").replace(/^(Complete the sentence:|Which word is missing\?|Type the missing word:)\s*/,""),cue=(P.match(/\(([^)]*)\)\s*$/)||[])[1],bl=P.replace(/\s*\([^)]*\)\s*$/,"").split("___"),s=pqSentence(it),opts=(it.options||[]).filter(Boolean);
  if(bl.length===2&&opts.length){let wrong=opts.filter(o=>o!==it.answer&&!/\s/.test(o)),r=(n||0)%3;
   if(s&&r===1&&wrong.length)return{...base,fmt:"ordina",tiles:li([...s.split(/\s+/),wrong[0],...pqTraps(s.split(/\s+/),1,[wrong[0]])]),target:s,head:it.en||"Metti in ordine.",answer:s};
-  if(s&&r===2&&wrong.length&&!/\s/.test(it.answer)){let bad=bl[0].trim().split(/\s+/).filter(Boolean),toks=[...bad,wrong[0],...bl[1].trim().split(/\s+/).filter(Boolean)];toks=toks.filter(Boolean);let k=bad.length;return{...base,fmt:"errore",toks,ok:k,fix:s}}
+  if(s&&r===2&&wrong.length&&!/\s/.test(it.answer)){let bad=bl[0].trim().split(/\s+/).filter(Boolean),toks=[...bad,li(wrong)[0],...bl[1].trim().split(/\s+/).filter(Boolean)];toks=toks.filter(Boolean);let k=bad.length;return{...base,fmt:"errore",toks,ok:k,fix:s}}
   return{...base,fmt:"completa",before:bl[0].trim(),after:bl[1].trim(),cue,options:li(opts.slice(0,3).includes(it.answer)?opts.slice(0,3):[it.answer,...opts.filter(o=>o!==it.answer).slice(0,2)]),say:s||void 0}}
  if(bl.length===2)return{...base,fmt:"scrivi",before:bl[0].trim(),after:bl[1].trim(),cue,alt:it.alt||[],say:s||void 0};
  if(opts.length)return{...base,fmt:"scegli",ask:P,options:li(opts),say:void 0};
@@ -2016,14 +2020,26 @@ function pqConvert(it,n){
 function pqPatItems(items){return pqSpread(items.map((it,n)=>pqConvert(it,n)).filter(Boolean))}
 /* ---------- phrases: the fox chat (V) + Metti in ordine + Ascolta ---------- */
 var PQCUE={"In bocca al lupo!":["Domani ho un esame importante…","Tomorrow I have an important exam…"],"Non vedo l'ora!":["Sabato andiamo al mare!","On Saturday we're going to the seaside!"],"Che bello!":["Guarda: nevica!","Look: it's snowing!"],"Piano piano.":["L'italiano è difficile…","Italian is hard…"],"Meno male!":["Ho trovato le chiavi!","I found the keys!"],"Magari!":["Forse vinci la lotteria!","Maybe you'll win the lottery!"],"Ci vediamo dopo!":["Adesso vado al lavoro.","I'm off to work now."],"Acqua in bocca!":["Ti dico un segreto…","I'll tell you a secret…"],"Che peccato!":["Il museo oggi è chiuso.","The museum is closed today."],"Buon appetito!":["Ecco la pizza!","Here's the pizza!"],"Non c'è problema.":["Scusa, sono in ritardo!","Sorry, I'm late!"],"Tutto a posto?":["Ahi! Sono caduta…","Ouch! I fell…"],"Un attimo!":["Sei pronto? Andiamo!","Are you ready? Let's go!"],"Che caldo!":["Oggi ci sono trentotto gradi!","It's thirty-eight degrees today!"],"Fa freddo.":["Perché hai la sciarpa?","Why are you wearing a scarf?"],"Come va?":["Ciao! Che piacere vederti!","Hi! How nice to see you!"],"A presto!":["Ciao, devo andare!","Bye, I have to go!"],"Non lo so.":["Dov'è la stazione?","Where's the station?"],"Mi piace molto.":["Ti piace la pizza?","Do you like pizza?"],"Sono stanco morto.":["Hai camminato venti chilometri?","You walked twenty kilometres?"],"Costa un occhio della testa.":["Quanto costa questa borsa?","How much is this bag?"],"Ho una fame da lupo!":["Hai fame?","Are you hungry?"],"Chi dorme non piglia pesci.":["Uffa, mi sono svegliato alle undici…","Ugh, I woke up at eleven…"],"Dai, andiamo!":["Il film comincia tra cinque minuti!","The film starts in five minutes!"]};
+/* ---------- your progress: words, phrases and grammar, on the last page of a round ----------
+   Every word, phrase and grammar step has a part between 0 and 1 (1 = learned): so one right answer already moves the line.
+   The line runs to the next goal, not to the end of everything: 300 words is far away, 10 is not. */
+var PQ_GOALS={words:[5,10,25,50,100,150,200,300],phrases:[3,6,12,24,48,72],grammar:[3,6,10,15,22]};
+function llProg(e){let w={},ph={},g={},pr=llPhProg();Object.values(e.cards||{}).forEach(c=>{w[c.word]=Rt(c)?1:Math.min(c.stage||0,3)/4});LLPH.forEach(p=>{let r=pr[p.it];r&&r.ok&&(ph[p.it]=Math.min(r.ok,3)/3)});llGOver().forEach(x=>{(x.met||x.started)&&(g[x.step.id]=x.learned?1:Math.min(x.score||0,95)/100)});return{words:w,phrases:ph,grammar:g}}
+function PQProg({was,now}){let[on,setOn]=(0,vn.useState)(!1);(0,vn.useEffect)(()=>{let k=setTimeout(()=>setOn(!0),350);return()=>clearTimeout(k)},[]);
+ let sum=o=>Object.values(o).reduce((a,b)=>a+b,0),full=o=>Object.values(o).filter(v=>v>=1).length;
+ let rows=[["words","Words","word","words"],["phrases","Phrases","phrase","phrases"],["grammar","Grammar","step","steps"]].map(([k,t,one,many])=>{let a=was[k],b=now[k],n=full(b),goal=PQ_GOALS[k].find(x=>x>n)||Math.max(n,1),up=Object.keys(b).filter(x=>b[x]>(a[x]||0)).length,pc=o=>Math.min(100,Math.max(0,100*sum(o)/goal));
+  return LLh("div",{key:k,className:"pqp-row pqp-"+k},LLh("span",{className:"pqp-ic"},LLic(k,20)),LLh("div",{className:"pqp-t"},LLh("b",null,t),up>0&&LLh("span",{className:"pqp-up","aria-label":`${up} ${up===1?one:many} stronger`},"+"+up)),LLh("span",{className:"pqp-goal"},LLh("b",null,n)," learned, goal ",goal),
+   LLh("span",{className:"pqp-bar",role:"img","aria-label":`${n} ${many} learned, next goal ${goal}`},LLh("i",{className:"new",style:{width:(on?pc(b):pc(a))+"%"}}),LLh("i",{style:{width:Math.min(pc(a),pc(b))+"%"}})))});
+ return LLh("section",{className:"pqp"},LLh("h3",null,"Your Italian"),rows)}
 /* ---------- the runner (same props as before: items, title, onRestart, onClose, onFinish, endNote) ---------- */
 var PQ_LABEL={abbina:"Abbina le coppie",ascolta:"Ascolta e scegli",completa:"Completa la frase",tocca:"Tocca la parola",scrivi:"Scrivi la parola",ordina:"Metti in ordine",errore:"Trova l'errore",scegli:"Scegli la risposta",chat:"Parla con la volpe"};
 function Fd({items:e,title:a,onRestart:i,onClose:t,onFinish:o,endNote:n}){
- let[r]=(0,vn.useState)(()=>(e||[]).map((x,k)=>pqConvert(x,k)).filter(Boolean)),{addMistake:am,removeMistake:rm,reviewCard:rc,advanceWord:aw,state:p}=oe(),[v,setV]=(0,vn.useState)(0),[res,setRes]=(0,vn.useState)({}),[en,setEn]=(0,vn.useState)(!1);
+ let[r]=(0,vn.useState)(()=>(e||[]).map((x,k)=>pqConvert(x,k)).filter(Boolean)),{addMistake:am,removeMistake:rm,reviewCard:rc,advanceWord:aw,state:p}=oe(),[v,setV]=(0,vn.useState)(0),[res,setRes]=(0,vn.useState)({}),[en,setEn]=(0,vn.useState)(!1),[was]=(0,vn.useState)(()=>llProg(p));
  if(!r.length)return LLh("div",{className:"pq pq-empty"},LLh("p",null,"Nothing to practise here yet."));
  if(v>=r.length){let got=r.filter(x=>res[x.id]&&res[x.id].ok).length,pct=Math.round(100*got/r.length);
   return LLh("div",{className:"pq pq-end"},LLh("div",{className:"pq-k"},a),LLh("h2",null,got," of ",r.length," right"),n,
-   LLh("div",{className:"pq-endfox"},(0,pi.jsx)(Pe,{size:64,expression:pct>=60?"wink":"thinking"}),LLh("p",null,pct===100?"Perfetto! Everything right.":pct>=60?"Bravo! The ones you missed will come back in your next round.":"A few slipped past. I've noted them: they'll come back until they stick.")),
+   LLh("div",{className:"pq-endfox"},(0,pi.jsx)(Pe,{size:64,expression:pct>=60?"wink":"thinking"}),LLh("p",null,pct===100?"Perfetto! Everything right.":pct>=60?"Benissimo! The ones you missed will come back in your next round.":"A few slipped past. I've noted them: they'll come back until they stick.")),
+   (0,pi.jsx)(PQProg,{was,now:llProg(p)}),
    LLh("div",{className:"pq-endbtns"},i&&LLh("button",{type:"button",className:"pq-cta",onClick:i},"Another round"),t&&LLh("button",{type:"button",className:"pq-ghost",onClick:t},"Close")))}
  let it=r[v],x=res[it.id];
  let upd=(ref,ok)=>{if(!ref||!ref.word)return;let w=ref.word,seed=it.seed||ref.seed||(LLCOREM[w]&&!p.cards[w]?{en:LLCOREM[w][1],kind:"word",core:!0}:null)||(zd[w]?{en:zd[w].en||ref.en||"",kind:zd[w].kind}:null);if(!(p.cards[w]||seed))return;ref.wordStage!==void 0?aw(w,ref.wordStage,ok,seed):rc(w,ok?2:0)};
@@ -2039,19 +2055,19 @@ function Fd({items:e,title:a,onRestart:i,onClose:t,onFinish:o,endNote:n}){
   LLh("div",{className:"pq-tools"},sayAll&&it.fmt!=="ascolta"&&LLh("button",{type:"button",className:"pq-chip icon","aria-label":"Listen",onClick:()=>pqSay(sayAll)},LLic("sound",16,2)),LLh("button",{type:"button",className:"pq-chip"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN")),
   (0,pi.jsx)(C,{it,x,done,en},it.id),
   x&&LLh("button",{type:"button",className:"pq-cta",onClick:next,autoFocus:!0},v+1<r.length?"Continua":"See my score"))}
-function PQFb({x,it,good,bad,line,lineEn}){if(!x)return null;let ok=x.ok,sk=x.skipped;return LLh("div",{className:"pq-fb "+(sk?"skip":ok?"good":"bad")},LLh("b",null,sk?"Nessun problema!":ok?(good||"Giusto!"):(bad||"Quasi!")),line&&LLh("p",{lang:"it"},line),(lineEn||it.explain)&&LLh("p",{className:"pq-en2"},lineEn||it.explain))}
-function PQSent({before,after,fill,state,cue}){return LLh("p",{className:"pq-sent",lang:"it"},before?before+" ":"",LLh("span",{className:"pq-blank "+(state||"")},fill||" "),after?(/^[.,!?;:]/.test(after)?"":" ")+after:"",cue&&LLh("span",{className:"pq-cue"}," (",cue,")"))}
+function PQFb({x,it,good,bad,line,lineEn}){if(!x)return null;let ok=x.ok,sk=x.skipped;return LLh("div",{className:"pq-fb "+(sk?"skip":ok?"good":"bad")},LLh("b",null,sk?"Nessun problema!":ok?(good||"Giusto!"):(bad||"Quasi!")),line&&LLh("p",{lang:"it"},pqTap(line)),(lineEn||it.explain)&&LLh("p",{className:"pq-en2"},lineEn||it.explain))}
+function PQSent({before,after,fill,state,cue}){return LLh("p",{className:"pq-sent",lang:"it"},pqTap(before),before?" ":"",LLh("span",{className:"pq-blank "+(state||"")},fill?pqTap(fill):" "),after?(/^[.,!?;:]/.test(after)?"":" "):"",pqTap(after),cue&&LLh("span",{className:"pq-cue"}," (",cue,")"))}
 /* 3 · 6 · 1: pick one (Completa, Ascolta e scegli, Scegli) */
 function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt==="ascolta";
  (0,vn.useEffect)(()=>{if(lis){let k=setTimeout(()=>pqSay(it.line,.85),350);return()=>clearTimeout(k)}},[it.id]);
  let pick=o=>{if(x)return;setPk(o);let ok=pqNorm(o)===pqNorm(it.answer);done(ok);pqSay(it.say||it.line||(it.before!==void 0&&it.fmt!=="scegli"?[it.before,it.answer,it.after].join(" "):o))};
- let st=o=>!x?"":pqNorm(o)===pqNorm(it.answer)?"right":o===pk?"wrong":"dim",full=it.before!==void 0&&(it.before||it.after);
+ let st=o=>!x?"":pqNorm(o)===pqNorm(it.answer)?"right":o===pk?"wrong":"dim",full=it.before!==void 0&&(it.before||it.after),itOpts=!(it.term&&!it.tk)&&!/^Cosa vuol dire/.test(it.ask||"");
  return LLh("div",{className:"pq-body"},
   lis&&LLh("div",{className:"pq-play"},LLh("button",{type:"button",className:"pq-playbig","aria-label":"Play",onClick:()=>pqSay(it.line,.85)},LLic("sound",40,2)),LLh("button",{type:"button",className:"pq-playslow",onClick:()=>pqSay(it.line,.55)},"slow")),
-  it.term?LLh("h3",{className:"pq-term",lang:"it"},LLh("span",{className:"pq-tk"},it.tk||"Cosa vuol dire"),LLh("span",{className:"pq-tw"},it.term)):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
+  it.term?LLh("h3",{className:"pq-term",lang:"it"},LLh("span",{className:"pq-tk"},it.tk||"Cosa vuol dire"),LLh("span",{className:"pq-tw"},x&&!it.tk?pqTap(it.term):it.term)):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
   full&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
-  LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh("button",{key:o+k,type:"button",className:"pq-opt "+st(o),disabled:!!x,onClick:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term?"":"ABC"[k]),o))),
+  LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh(x?"div":"button",{key:o+k,type:x?void 0:"button",className:"pq-opt "+st(o),onClick:x?void 0:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term?"":"ABC"[k]),x&&itOpts?pqTap(o):o))),
   lis&&!x&&LLh("button",{type:"button",className:"showans",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
   (0,pi.jsx)(PQFb,{x,it}))}
 /* 4: Abbina le coppie */
@@ -2061,14 +2077,14 @@ function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(
   else{let b={};b[sel.side]=sel.k;b[side]=k;setBad(b);setMiss({...miss,[sel.k]:1,[k]:1});setSel(null);setTimeout(()=>setBad(null),700)}};
  let cls=(side,k)=>"pq-opt pq-pair "+(ok.includes(k)?"right":bad&&bad[side]===k?"wrong":sel&&sel.side===side&&sel.k===k?"sel":"");
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},"Trova le coppie"),
-  ok.length===it.pairs.length?LLh("div",{className:"pq-paired"},it.pairs.map((q,k)=>LLh("div",{key:k,className:"pq-prow",style:{animationDelay:k*.09+"s"}},LLh("span",{className:"pq-opt pq-pair right",lang:"it"},q[0]),LLh("span",{className:"pq-pl","aria-hidden":"true"}),LLh("span",{className:"pq-opt pq-pair right"},q[1])))):
+  ok.length===it.pairs.length?LLh("div",{className:"pq-paired"},it.pairs.map((q,k)=>LLh("div",{key:k,className:"pq-prow",style:{animationDelay:k*.09+"s"}},LLh("span",{className:"pq-opt pq-pair right",lang:"it"},pqTap(q[0])),LLh("span",{className:"pq-pl","aria-hidden":"true"}),LLh("span",{className:"pq-opt pq-pair right"},q[1])))):
   LLh("div",{className:"pq-match"},LLh("div",null,it.pairs.map((q,k)=>LLh("button",{key:k,type:"button",className:cls("it",k),lang:"it",disabled:ok.includes(k),onClick:()=>tap("it",k)},q[0]))),
    LLh("div",null,it.order.map(k=>LLh("button",{key:k,type:"button",className:cls("en",k),disabled:ok.includes(k),onClick:()=>tap("en",k)},it.pairs[k][1])))),
   x&&LLh("div",{className:"pq-fb "+(x.ok?"good":"bad")},LLh("b",null,x.ok?"Perfetto! Tutte le coppie giuste.":"Fatto! Le coppie sbagliate tornano presto.")))}
 /* 7: Tocca la parola */
 function PQTocca({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.ask),
-  LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>LLh("button",{key:k,type:"button",disabled:!!x,className:"pq-tw "+(x?k===it.ok?"ok":k===pk?"no":"":""),onClick:()=>{if(x)return;setPk(k);done(k===it.ok);pqSay(it.say||it.toks[it.ok])}},t))),
+  LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>x?LLh("span",{key:k,className:"pq-tw "+(k===it.ok?"ok":k===pk?"no":"")},pqTap(t)):LLh("button",{key:k,type:"button",className:"pq-tw",onClick:()=>{setPk(k);done(k===it.ok);pqSay(it.say||it.toks[it.ok])}},t))),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   (0,pi.jsx)(PQFb,{x,it,bad:"Quasi! È «"+it.toks[it.ok].replace(/[.,!?;:]/g,"")+"»."}))}
 /* 9: Scrivi la parola (accents optional) */
@@ -2086,18 +2102,18 @@ function PQOrder({it,x,done}){let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>(
  let show=()=>{if(x)return;let used=[],n=it.target.split(/\s+/).map(w=>{let k=tiles.findIndex(q=>!used.includes(q.k)&&pqNorm(q.t)===pqNorm(w));if(k<0)k=tiles.findIndex(q=>!used.includes(q.k));used.push(k);return k});setO(n);setShown(!0);done(!1,null,!0);pqSay(it.say||it.target)};
  let add=k=>{if(x||o.includes(k))return;let n=[...o,k];setO(n);pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say||it.target)},350)}};
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.head),
-  LLh("div",{className:"pq-line"},o.length?o.map(k=>LLh("button",{key:k,type:"button",className:"pq-tile "+(x?x.ok?"ok":shown?"":"no":""),disabled:!!x,onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):null),
+  LLh("div",{className:"pq-line"},o.length?o.map(k=>x?LLh("span",{key:k,className:"pq-tile "+(x.ok?"ok":shown?"":"no")},pqTap(tiles[k].t)):LLh("button",{key:k,type:"button",className:"pq-tile",onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):null),
   LLh("div",{className:"pq-bank"},tiles.map(({t,k})=>LLh("button",{key:k,type:"button",className:"pq-tile"+(o.includes(k)?" ghost":""),disabled:!!x||o.includes(k),onClick:()=>add(k)},t))),
   !x&&LLh("button",{type:"button",className:"showans",onClick:show},"Show the answer"),
   (0,pi.jsx)(PQFb,{x,it,bad:shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:",line:x?it.target:null}))}
 /* 8: Trova l'errore */
 function PQError({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},"Trova l'errore"),LLh("p",{className:"pq-en2 show"},"One word is wrong. Tap it."),
-  LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>LLh("button",{key:k,type:"button",disabled:!!x,className:"pq-tw "+(x?k===it.ok?"no":k===pk?"miss":"":""),onClick:()=>{if(x)return;setPk(k);done(k===it.ok);pqSay(it.fix)}},t))),
+  LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>x?LLh("span",{key:k,className:"pq-tw "+(k===it.ok?"no":k===pk?"miss":"")},k===it.ok?t:pqTap(t)):LLh("button",{key:k,type:"button",className:"pq-tw",onClick:()=>{setPk(k);done(k===it.ok);pqSay(it.fix)}},t))),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   (0,pi.jsx)(PQFb,{x,it,good:"Trovato! La frase giusta è:",bad:"Quasi! La frase giusta è:",line:x?it.fix:null}))}
 /* V: Al bar con la volpe (fox chat: the fox speaks first, you answer twice, 3 replies) */
-function PQChat({it,x,done}){let[t,setT]=(0,vn.useState)(0),[w,setW]=(0,vn.useState)({}),[open,setOpen]=(0,vn.useState)({}),[err,setErr]=(0,vn.useState)(0),[ok,setOk]=(0,vn.useState)(null),[typing,setTyping]=(0,vn.useState)(!1),tm=(0,vn.useRef)([]);
+function PQChat({it,x,done,en}){let[t,setT]=(0,vn.useState)(0),[w,setW]=(0,vn.useState)({}),[open,setOpen]=(0,vn.useState)({}),[err,setErr]=(0,vn.useState)(0),[ok,setOk]=(0,vn.useState)(null),[typing,setTyping]=(0,vn.useState)(!1),tm=(0,vn.useRef)([]);
  (0,vn.useEffect)(()=>{let k=setTimeout(()=>pqSay(it.turns[0].fox.it),500);return()=>{clearTimeout(k);tm.current.forEach(clearTimeout)}},[it.id]);
  let msgs=[];for(let q=0;q<=Math.min(t,it.turns.length-1);q++){msgs.push({fox:1,...it.turns[q].fox});if(q<t){let r=it.turns[q].opts.find(z=>z.ok);msgs.push(r)}}if(t>=it.turns.length)msgs.push({fox:1,...it.end});
  if(typing)msgs.pop();
@@ -2107,7 +2123,7 @@ function PQChat({it,x,done}){let[t,setT]=(0,vn.useState)(0),[w,setW]=(0,vn.useSt
      tm.current.push(setTimeout(()=>{setTyping(!1);pqSay(n<it.turns.length?it.turns[n].fox.it:it.end.it);if(n>=it.turns.length)done(err===0)},950))},600))}
   else{setW({...w,[t+"-"+k]:1});setErr(err+1);pqSay(o.it)}};
  return LLh("div",{className:"pq-body pq-chat"},msgs.map((m,k)=>LLh("div",{key:k,className:m.fox?"pq-cfox":"pq-cme"},m.fox&&(0,pi.jsx)(Pe,{size:40,expression:"sly"}),
-   LLh("button",{type:"button",className:"pq-cb "+(m.fox?"fox":"me"),lang:"it",onClick:()=>{setOpen({...open,[k]:!open[k]});pqSay(m.it)}},m.it,open[k]&&LLh("span",{className:"pq-cen"},m.en)))),
+   LLh("div",{className:"pq-cb "+(m.fox?"fox":"me"),lang:"it",onClick:ev=>{let w=ev.target.closest(".w");setOpen({...open,[k]:w?!0:!open[k]});w||pqSay(m.it)}},pqTap(m.it),(open[k]||en)&&LLh("span",{className:"pq-cen"},m.en)))),
   typing&&LLh("div",{key:"typing",className:"pq-cfox"},(0,pi.jsx)(Pe,{size:40,expression:"sly"}),LLh("div",{className:"pq-cb fox pq-typing","aria-label":"…"},LLh("i"),LLh("i"),LLh("i"))),
   cur&&LLh("div",{className:"pq-copts"},cur.opts.map((o,k)=>{let bad=w[t+"-"+k],good=ok===k;return LLh("button",{key:t+"-"+k,type:"button",className:"pq-copt"+(bad?" no":"")+(good?" ok":""),lang:"it",disabled:!!bad||ok!==null,onClick:()=>pick(o,k)},o.it,bad&&LLh("span",{className:"pq-cen"},o.en))})))}
 var ce=E(F());
@@ -2293,13 +2309,15 @@ function llMix(e){let m=llMistakeItems(e,2),w=llWordItems(e,10,"mix"),g=llGPract
 var LLKIND={all:{t:"Everything",s:"A bit of everything",ic:"review",bg:"#fdeee0",fg:"#c4561f",build:e=>llMix(e)},words:{t:"Words",s:"Your words, core words or a mix",ic:"words",bg:"#fdeee0",fg:"#c4561f",build:e=>llWordItems(e,10,"mix")},grammar:{t:"Grammar",s:"The grammar you've met",ic:"grammar",bg:"#f0e9fa",fg:"#7a5cae",build:e=>llGPractice()},phrases:{t:"Phrases",s:"Yours, everyday or a mix",ic:"phrases",bg:"#e7f4ea",fg:"#2f7a4a",build:()=>llPhraseItems(10,"mix")},mistakes:{t:"Your mistakes",s:"Things you got wrong",ic:"mistakes",bg:"#fbe7e4",fg:"#b0302a",build:e=>llMistakeItems(e,10)}};
 function llCounts(e){let all=Object.values(e.cards||{}),cards=all.filter(c=>!c.core),learn=cards.filter(c=>!Rt(c)).length,g=llGMet().length,ph=llPhrasesSaved().length,mi=(e.mistakes||[]).length;return{words:cards.length,learned:all.filter(Rt).length,wordsDue:Math.min(learn||5,10),grammar:g,phrases:ph,mistakes:mi}}
 /* every practice round has 10 exercises: the chosen kind first, built again with new picks if short, then topped up from the general mix */
+/* the wrong words of the last questions "Trova l'errore": the next one is always another word */
+var LLWRONG=[],pqWrong=it=>pqNorm(it.toks[it.ok]);
 function llTen(build,e,n){n=n||10;let out=[],seen=new Set,cnt={},cap=f=>f==="chat"?1:f==="abbina"?2:3;
- let take=a=>{for(let it of a||[]){if(out.length>=n)break;let x=pqConvert(it,out.length);if(!x||seen.has(x.id))continue;let f=x.fmt;if((cnt[f]||0)>=cap(f))continue;seen.add(x.id);cnt[f]=(cnt[f]||0)+1;out.push(x)}};
+ let take=a=>{for(let it of a||[]){if(out.length>=n)break;let x=pqConvert(it,out.length);if(!x||seen.has(x.id))continue;let f=x.fmt;if((cnt[f]||0)>=cap(f))continue;if(f==="errore"){let w=pqWrong(x);if(LLWRONG.includes(w))continue;LLWRONG=[w,...LLWRONG].slice(0,6)}seen.add(x.id);cnt[f]=(cnt[f]||0)+1;out.push(x)}};
  for(let t=0;t<6&&out.length<n;t++){try{take(pqVary(build()))}catch{}}
  for(let t=0;t<4&&out.length<n;t++){try{take(pqVary(llMix(e)))}catch{}}
  let w=out.filter(i=>i.fmt!=="scrivi"),wr=out.filter(i=>i.fmt==="scrivi");return[...pqSpread(w),...wr]}
 /* a practice round needs the example sentences */
-function LSession(p){return(0,pi.jsx)(LLWait,{need:["practice","dictionary"],view:()=>(0,pi.jsx)(LRound,p)})}
+function LSession(p){return(0,pi.jsx)(LLWait,{need:["practice","dictionary","words"],view:()=>(0,pi.jsx)(LRound,p)})}
 function LRound({e,kind,onClose}){let[round,setRound]=(0,vn.useState)(1),items=(0,vn.useMemo)(()=>{try{let[k,src]=String(kind).split(":");return llTen(()=>k==="gstep"?llGPractice(src):k==="scene"?llSceneItems(src):k==="words"?llWordItems(e,10,src||"mix"):k==="phrases"?llPhraseItems(10,src||"mix"):LLKIND[k].build(e),e)}catch(x){return[]}},[kind,round]),[k0,s0]=String(kind).split(":"),tt=k0==="words"&&s0?LLWSRC[s0].t:k0==="phrases"&&s0?LLPHSRC[s0].t:k0==="scene"?((LLSIT.find(x=>x.id===s0)||{}).it||"Scena"):k0==="gstep"?(((window.LLGrammar&&LLGrammar.STEPS.find(x=>x.id===s0))||{}).name||"Grammar"):k0==="grammar"?"Grammar":"Practise";return(0,pi.jsx)(Sheet,{onClose,children:(0,pi.jsx)(Fd,{title:tt,items,onRestart:()=>setRound(r=>r+1),onClose},kind+round)})}
 function LPractiseSheet({e,onPick,onClose}){let n=llCounts(e);return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
  LLh("div",{className:"lps-fox"},(0,pi.jsx)(Pe,{size:46,expression:"curious"}),LLh("span",{className:"lps-bubble"},"What shall we practise?")),
@@ -2310,8 +2328,8 @@ function llNextScene(){return LLScenes.recommended()[0]||LLScenes.BIG.find(s=>!L
 function LAction(){let p=llNextScene().c.photo.src;return LLh("a",{className:"lpr-big lact",href:"scenes/"},LLh("img",{className:"lpr-bic",src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lpr-bt"},LLh("b",null,"Italian in Action"),LLh("span",null,"Play your next scene")),LLh("span",{className:"lpr-play"},LLACTPLAY))}
 function LActionCard(){let s=llNextScene(),p=s.img||s.c.photo.src;return LLh("section",{className:"lacts"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Italian in Action"),LLh("a",{href:"scenes/",className:"ll-more"},"See all")),
  LLh("a",{className:"lactc",href:`scenes/?s=${s.k}&from=italian`},LLh("img",{src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lactt"},LLh("b",{lang:"it"},s.it),LLh("span",null,LLScenes.recommended()[0]===s?"Recommended for you":`${s.en} \xB7 ${s.min} min`)),LLh("span",{className:"lactg"},"Azione!")))}
-function LPractise({e,mode}){let[open,setOpen]=(0,vn.useState)(null),n=llCounts(e);return LLh("div",{className:"lpr"},
- LLh("button",{type:"button",className:"lpr-big",onClick:()=>setOpen(mode==="sheet"?"pick":"all")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise"),LLh("span",null,"10 quick questions")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
+function LPractise({e}){let[open,setOpen]=(0,vn.useState)(null),n=llCounts(e);return LLh("div",{className:"lpr"},
+ LLh("button",{type:"button",className:"lpr-big",onClick:()=>setOpen("pick")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise"),LLh("span",null,"10 quick questions")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
  open==="pick"&&(0,pi.jsx)(LPractiseSheet,{e,onPick:k=>setOpen(k==="words"?"wpick":k==="phrases"?"ppick":k),onClose:()=>setOpen(null)}),
  open==="ppick"&&(0,pi.jsx)(LPhPick,{onPick:k=>setOpen("phrases:"+k),onClose:()=>setOpen(null)}),
  open==="wpick"&&(0,pi.jsx)(LWordPick,{e,onPick:k=>setOpen("words:"+k),onClose:()=>setOpen(null)}),
@@ -2369,8 +2387,10 @@ function llGItems(S){let out=[],ch=S.choices||[];
  (S.rows||[]).forEach((r,k)=>{let say=[r.a,r.ok,r.b].join(" ").replace(/\s+/g," ").replace(/\s+([.,!?])/g,"$1").trim(),bad=ch.filter(c=>c!==r.ok);
   out.push({id:`g:${S.id}:c${k}`,fmt:"completa",source:"grammar",noMistake:!0,gstep:S.id,before:r.a,after:r.b,answer:r.ok,options:li(ch.slice()),en:r.en,say});
   if(bad.length){let A=r.a.split(/\s+/).filter(Boolean),B=r.b.split(/\s+/).filter(Boolean),w=bad[k%bad.length],toks=[...A,A.length?w:w.charAt(0).toUpperCase()+w.slice(1),...B];out.push({id:`g:${S.id}:e${k}`,fmt:"errore",source:"grammar",noMistake:!0,gstep:S.id,toks,ok:A.length,fix:say,en:r.en})}});
+ /* more mistakes for this step, each with another wrong word in another place */
+ (S.wrong||[]).forEach((w,k)=>out.push({id:`g:${S.id}:w${k}`,fmt:"errore",source:"grammar",noMistake:!0,gstep:S.id,toks:w.toks,ok:w.ok,fix:w.fix,en:w.en}));
  if(S.order){let o=S.order,t=o.words.join(" ");out.push({id:`g:${S.id}:o`,fmt:"ordina",source:"grammar",noMistake:!0,gstep:S.id,tiles:li([...o.words,o.trap,...pqTraps(o.words,1,[o.trap])]),target:t,head:o.head,answer:t,say:t})}
- if(S.chat)out.push({id:`g:${S.id}:chat`,fmt:"chat",source:"grammar",noMistake:!0,gstep:S.id,turns:S.chat,end:{it:"Bravo! Te lo ricordi bene.",en:"Well done! You remember it well."}});
+ if(S.chat)out.push({id:`g:${S.id}:chat`,fmt:"chat",source:"grammar",noMistake:!0,gstep:S.id,turns:S.chat,end:{it:"Perfetto! Te lo ricordi bene.",en:"Perfect! You remember it well."}});
  return out}
 /* weakest met steps first (a brand-new learner practises the first step of the path) */
 function llGPractice(only){let all=llGOver(),met=all.filter(x=>x.met||x.started).sort((a,b)=>(a.score==null?-1:a.score)-(b.score==null?-1:b.score));if(!met.length&&all.length)met=[all[0]];
@@ -2429,7 +2449,7 @@ function LItalian(){let{state:e,ready:a}=oe(),p=llPhraseToday(),[saved,setSaved]
  return LLh("div",{className:"wrap it2"},
   LLh("div",{className:"it2-head"},LLh("h1",null,"Italian"),LLh("span",{className:"it2-lvl"},lvl)),
   LLh("section",{className:"it2-fox","aria-label":"Phrase of the day"},(0,pi.jsx)(LFoxAlive,{size:64,full:!0}),(0,pi.jsx)(LPhraseDay,{p})),
-  (0,pi.jsx)(LPractise,{e,mode:"sheet"}),
+  (0,pi.jsx)(LPractise,{e}),
   (0,pi.jsx)(LPTilesBig,{e}),
   (0,pi.jsx)(LActionCard,{}),
   recent.length>0&&LLh("section",{className:"it2-recent"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Recently saved"),(0,pi.jsx)(ae,{href:"/mywords",className:"ll-more",children:"All"})),recent.map(c=>LLh("div",{key:c.word,className:"it2-row"},LLh("b",null,c.word),LLh("span",null,c.en)))))}
@@ -2837,12 +2857,12 @@ return(0,pi.jsx)("nav",{className:"tabbar","aria-label":"Main",children:(0,pi.js
    app/practice.js: example sentences for the practice pages; app/dictionary.js: the dictionary.
    Both are fetched quietly once the first page is up. */
 var LLWAITING={},LLDONE={};
-function llLoad(file){return LLWAITING[file]||(LLWAITING[file]=new Promise((ok,no)=>{let s=document.createElement("script");s.src="app/"+file+".js";s.onload=()=>{LLDONE[file]=1;ok()};s.onerror=()=>{s.remove();delete LLWAITING[file];no()};document.head.appendChild(s)}))}
+function llLoad(file){return LLWAITING[file]||(LLWAITING[file]=new Promise((ok,no)=>{let s=document.createElement("script");s.src=file==="words"?"lessons/shared/ll-words.js":"app/"+file+".js";s.onload=()=>{LLDONE[file]=1;ok()};s.onerror=()=>{s.remove();delete LLWAITING[file];no()};document.head.appendChild(s)}))}
 function LLWait({need,view}){let[,again]=(0,LLR.useState)(0),[bad,setBad]=(0,LLR.useState)(!1),miss=need.filter(f=>!LLAPP[f]&&!LLDONE[f]),ok=!miss.length;
 (0,LLR.useEffect)(()=>{if(ok||bad)return;let on=!0;Promise.all(miss.map(llLoad)).then(()=>on&&again(n=>n+1),()=>on&&setBad(!0));return()=>{on=!1}},[miss.join(),bad]);
 if(ok)return view();
 return(0,pi.jsx)("div",{className:"narrow section muted",children:bad?(0,pi.jsxs)(pi.Fragment,{children:[(0,pi.jsx)("p",{children:"This page couldn't load. Check your connection and try again."}),(0,pi.jsx)("button",{className:"btn",onClick:()=>setBad(!1),children:"Try again"})]}):"Loading\u2026"})}
-addEventListener("load",()=>setTimeout(()=>["dictionary","practice"].forEach(f=>llLoad(f).catch(()=>{})),1500));
+addEventListener("load",()=>setTimeout(()=>["dictionary","practice","words"].forEach(f=>llLoad(f).catch(()=>{})),1500));
 function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(e==="/grammar")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LGrammar,{})},e);if(e==="/mywords")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LWords,{})},e);if(e==="/phrases")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LPhrases,{})},e);if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(ClReader,{params:{bookId:a[1]}})},e);if(e==="/words"||e==="/review")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LItalian,{})},e);if(e==="/quiz")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(Nb,{})},e);if(e==="/notebook")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LItalian,{})},e);if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}
 function YM(){return(0,pi.jsxs)(Mx,{children:[(0,pi.jsx)(Fx,{}),(0,pi.jsx)("main",{children:(0,pi.jsx)(QM,{})}),(0,pi.jsx)(LTabs,{}),(0,pi.jsx)(LAniCelebrate,{}),(0,pi.jsx)(LFreezeNote,{})]})}
 (0,WC.createRoot)(document.getElementById("root")).render((0,pi.jsx)(YM,{}));
