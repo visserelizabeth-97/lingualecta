@@ -169,8 +169,7 @@ pomodoro: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something from the kitchen is talking.",
       clues:[ "Anch'io vengo dall'America.", "Cresco sotto terra.", "Con me fai le patatine fritte." ],
       cluesEn:[ "I come from America too.", "I grow under the ground.", "With me you make chips." ],
-      opts:["il basilico","la patata","l'aglio"], ok:1, tag:"Bravissimo!",
-      solved:"Sono la patata! Anche la patata arriva dall'America, come il pomodoro.", solvedEn:"I'm the potato! The potato comes from America too, like the tomato." },
+      opts:["il basilico","la patata","l'aglio"], ok:1, solved:"Sono la patata! Anche la patata arriva dall'America, come il pomodoro.", solvedEn:"I'm the potato! The potato comes from America too, like the tomato." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La prima salsa" },
       { k:"p", it:"Nel 1692, a Napoli, un cuoco scrive una ricetta nuova: la salsa di pomodoro!", en:"In 1692, in Naples, a cook writes a new recipe: tomato sauce!" },
@@ -353,7 +352,7 @@ forno: {
       { k:"photobare", f:"damichele" },
       { k:"p", it:"Ecco la pizza: morbida al centro, con il bordo alto e un po' bruciacchiato.", en:"Here's the pizza: soft in the middle, with a high, slightly charred edge." },
       { k:"p", it:"Mangiala subito, con coltello e forchetta… o piegata a portafoglio, come nel Settecento!", en:"Eat it straight away, with a knife and fork… or folded like a wallet, as in the 1700s!" },
-      { k:"fox", it:"Bravo! Ora sei un vero pizzaiolo.", en:"Well done! Now you're a real pizza maker." }
+      { k:"fox", it:"Perfetto! La pizza è pronta. C'è una fetta anche per me?", en:"Perfect! The pizza is ready. Is there a slice for me too?" }
     ]},
     { type:"end" }
   ],
@@ -367,6 +366,7 @@ forno: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "fetta":"slice",
   "europei":"Europeans",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",

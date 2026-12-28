@@ -86,8 +86,7 @@ const LESSONS = {
   { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Un viaggio dentro di te" },
       { k:"fig", f:"mano" },
-      { k:"p", it:"Benvenuto nel corso sul DNA! Il DNA è dentro di te, in ogni parte del tuo corpo. Ma dove, esattamente?", en:"Welcome to the DNA course! DNA is inside you, in every part of your body. But where, exactly?" },
-      { k:"p", it:"Guarda la tua mano. Sembra una cosa sola, ma è fatta di tanti pezzi piccolissimi.", en:"Look at your hand. It looks like one thing, but it's made of lots of tiny pieces." },
+      { k:"p", it:"Guarda la tua mano. Sembra una cosa sola, ma è fatta di tanti pezzi piccolissimi.", en:"Look at your hand. It looks like one thing, but it's made of lots of tiny pieces." }, { k:"p", it:"Lì dentro c'è anche il tuo DNA. Ma dove, esattamente?", en:"Your DNA is in there too. But where, exactly?" },
       { k:"p", it:"Facciamo un viaggio dentro il tuo corpo. Facciamo zoom!", en:"Let's take a journey inside your body. Let's zoom in!" }
   ]},
   { type:"story", cta:"Continua", nobar:true, blocks:[ { k:"fig", f:"zoom" } ] },
@@ -156,7 +155,7 @@ lettere: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"L'alfabeto della vita" },
       { k:"fig", f:"alfabeti" },
-      { k:"p", it:"Nella prima lezione abbiamo trovato il DNA. Ma che cosa c'è scritto dentro? Oggi leggiamo il DNA, lettera per lettera.", en:"In the first lesson we found DNA. But what's written inside it? Today we read DNA, letter by letter." },
+      { k:"p", it:"Il DNA è un libro segreto. Oggi lo leggiamo, lettera per lettera.", en:"DNA is a secret book. Today we read it, letter by letter." },
       { k:"p", it:"L'alfabeto italiano ha ventuno lettere. L'inglese ne ha ventisei.", en:"The Italian alphabet has twenty-one letters. English has twenty-six." },
       { k:"p", it:"E il DNA? Il DNA ha solo quattro lettere: A, T, C e G. Con queste quattro lettere scrive tutto il tuo corpo!", en:"And DNA? DNA has only four letters: A, T, C and G. With these four letters it writes your whole body!" }
     ]},
@@ -224,9 +223,9 @@ elica: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Londra, 1952" },
       { k:"fig", f:"raggix" },
-      { k:"p", it:"Ora sai che il DNA ha quattro lettere. Ma che forma ha? Oggi scopriamo la forma più famosa della scienza.", en:"Now you know DNA has four letters. But what shape is it? Today we discover the most famous shape in science." },
-      { k:"p", it:"Il DNA è troppo piccolo: non si vede neanche con il microscopio. Allora come scopriamo la sua forma?", en:"DNA is too small: you can't see it even with a microscope. So how do we find out its shape?" },
-      { k:"p", it:"A Londra lavora una giovane scienziata inglese: Rosalind Franklin. Usa i raggi X per fotografare il DNA.", en:"A young English scientist works in London: Rosalind Franklin. She uses X-rays to photograph DNA." }
+      { k:"p", it:"A Londra lavora una giovane scienziata inglese: Rosalind Franklin. Vuole scoprire la forma del DNA.", en:"A young English scientist works in London: Rosalind Franklin. She wants to discover the shape of DNA." },
+      { k:"p", it:"Ma il DNA è troppo piccolo: non si vede neanche con il microscopio.", en:"But DNA is too small: you can't see it even with a microscope." },
+      { k:"p", it:"Allora Franklin usa i raggi X per fotografarlo.", en:"So Franklin uses X-rays to photograph it." }
     ]},
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La Foto 51" },
@@ -264,12 +263,11 @@ elica: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something inside you is talking.",
       clues:[ "Sono in quasi ogni cellula.", "Giro come una scala a chiocciola.", "Sui miei gradini ci sono A, T, C e G." ],
       cluesEn:[ "I'm in almost every cell.", "I twist like a spiral staircase.", "On my steps there are A, T, C and G." ],
-      opts:["il nucleo","la doppia elica","il globulo rosso"], ok:1, tag:"Bravissimo!",
-      solved:"Sono la doppia elica: il DNA!", solvedEn:"I'm the double helix: DNA!" },
+      opts:["il nucleo","la doppia elica","il globulo rosso"], ok:1, solved:"Sono la doppia elica: il DNA!", solvedEn:"I'm the double helix: DNA!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Due lati, una copia" },
       { k:"p", it:"La doppia elica spiega anche un segreto: come la cellula copia il DNA.", en:"The double helix also explains a secret: how the cell copies DNA." },
-      { k:"p", it:"I due lati si aprono, come una cerniera. Ogni lato è un modello per fare un lato nuovo.", en:"The two sides open, like a zip. Each side is a pattern for making a new side." }
+      { k:"p", it:"I due lati si aprono, come una cerniera. Ogni lato è un modello per fare un lato nuovo.", en:"The two sides open, like a zip. Each side is a pattern for making a new side." }, { k:"fox", it:"Una scala a chiocciola che si apre? Mi gira la testa!", en:"A spiral staircase that opens up? My head is spinning!" }
     ]},
     /* question 4 · format 3 "Completa la frase" */
     { type:"quiz", q:"completa", cta:"Continua",
@@ -337,7 +335,7 @@ ricetta: {
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Anche una fragola" },
       { k:"p", it:"Il DNA non c'è solo negli esseri umani: c'è in ogni essere vivente, anche in una fragola.", en:"DNA isn't only in humans: it's in every living thing, even in a strawberry." },
-      { k:"p", it:"Con sale, sapone e alcol puoi vederlo anche in cucina: un filo rosa e appiccicoso!", en:"With salt, soap and alcohol you can even see it in the kitchen: a pink, sticky thread!" }
+      { k:"fox", it:"Lo sai? Con sale, sapone e alcol puoi vederlo anche in cucina: un filo rosa e appiccicoso!", en:"Did you know? With salt, soap and alcohol you can even see it in the kitchen: a pink, sticky thread!" }
     ]},
     /* question 4 · format E "La volpe chiede" (fox chat) */
     { type:"quiz", q:"chat", cta:"Continua",
@@ -378,7 +376,7 @@ errore: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Una lettera sbagliata" },
       { k:"fig", f:"copia" },
-      { k:"p", it:"Ultima lezione! Il DNA è un libro di ricette. Ma che cosa succede se nel libro c'è un errore?", en:"Last lesson! DNA is a recipe book. But what happens if there's a mistake in the book?" },
+      { k:"p", it:"Il DNA è un libro di ricette. Ma che cosa succede se nel libro c'è un errore?", en:"DNA is a recipe book. But what happens if there's a mistake in the book?" },
       { k:"p", it:"Quando la cellula copia il libro del DNA, a volte sbaglia una lettera.", en:"When the cell copies the book of DNA, it sometimes gets a letter wrong." },
       { k:"p", it:"Di solito non succede niente. Ma a volte una sola lettera cambia tutto.", en:"Usually nothing happens. But sometimes one single letter changes everything." }
     ]},
@@ -427,7 +425,7 @@ errore: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Continua…" },
       { k:"p", it:"Queste forbici si chiamano CRISPR. Possono trovare una lettera tra tre miliardi.", en:"These scissors are called CRISPR. They can find one letter among three billion." },
-      { k:"p", it:"Ma questa è un'altra storia: la scopri nel prossimo corso!", en:"But that's another story: you'll discover it in the next course!" }
+      { k:"p", it:"Ma questa è un'altra storia…", en:"But that's another story…" }
     ]},
     { type:"end" }
   ],
@@ -441,6 +439,7 @@ errore: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "fotografarlo":"to photograph it", "scoprire":"to discover",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
   "hanno":"they have (quanti anni hanno? = how old are they?)", "città":"city, town", "napoli":"Naples", "verdi":"green", "ad":"to (before a vowel)", "ora":"now",

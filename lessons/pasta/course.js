@@ -191,8 +191,7 @@ napoli: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of the body is talking.",
       clues:[ "Siamo dieci.", "Siamo sulle mani.", "A Napoli prendevamo la pasta, senza forchetta." ],
       cluesEn:[ "There are ten of us.", "We're on your hands.", "In Naples we picked up the pasta, without a fork." ],
-      opts:["i piedi","le dita","le orecchie"], ok:1, tag:"Bravissimo!",
-      solved:"Siamo le dita! A Napoli la gente mangiava la pasta con le dita.", solvedEn:"We're the fingers! In Naples people ate pasta with their fingers." },
+      opts:["i piedi","le dita","le orecchie"], ok:1, solved:"Siamo le dita! A Napoli la gente mangiava la pasta con le dita.", solvedEn:"We're the fingers! In Naples people ate pasta with their fingers." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Anche il re!" },
       { k:"p", it:"Anche un re di Napoli mangiava i maccheroni con le dita, a teatro, davanti a tutti!", en:"Even a king of Naples ate macaroni with his fingers, at the theatre, in front of everyone!" },
@@ -338,7 +337,7 @@ carbonara: {
           opts:[ { it:"Spegniamo il fuoco e mettiamo la pasta nella padella.", en:"We turn off the heat and put the pasta in the pan.", ok:true },
                  { it:"Aggiungiamo la panna!", en:"We add the cream!" },
                  { it:"Mettiamo la pasta nel frigo.", en:"We put the pasta in the fridge." } ] },
-        { fox:{ it:"Bravo! E perché spegniamo il fuoco?", en:"Well done! And why do we turn off the heat?" },
+        { fox:{ it:"Giusto! E perché spegniamo il fuoco?", en:"Right! And why do we turn off the heat?" },
           opts:[ { it:"Perché fa caldo.", en:"Because it's hot." },
                  { it:"Perché le uova non devono cuocere troppo.", en:"Because the eggs mustn't cook too much.", ok:true },
                  { it:"Perché è tardi.", en:"Because it's late." } ] }

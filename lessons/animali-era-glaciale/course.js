@@ -205,8 +205,7 @@ smilodonte: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of Smilodon is talking.",
       clues:[ "Sono corta.", "Il leone e la tigre mi hanno lunga.", "Sono dietro, alla fine del corpo." ],
       cluesEn:[ "I'm short.", "The lion and the tiger have me long.", "I'm at the back, at the end of the body." ],
-      opts:["la zampa","la coda","la bocca"], ok:1, tag:"Bravissimo!",
-      solved:"Sono la coda! Lo smilodonte aveva la coda corta, non lunga come il leone.", solvedEn:"I'm the tail! Smilodon had a short tail, not a long one like the lion." },
+      opts:["la zampa","la coda","la bocca"], ok:1, solved:"Sono la coda! Lo smilodonte aveva la coda corta, non lunga come il leone.", solvedEn:"I'm the tail! Smilodon had a short tail, not a long one like the lion." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Gli ultimi smilodonti" },
       { k:"amap", f:"smilo" },
@@ -279,8 +278,7 @@ bradipo: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of the giant sloth is talking.",
       clues:[ "Sono lungo e curvo.", "Sono sulle zampe del bradipo gigante.", "Jefferson mi ha visto e ha pensato: «Un leone!»" ],
       cluesEn:[ "I'm long and curved.", "I'm on the giant sloth's paws.", "Jefferson saw me and thought: “A lion!”" ],
-      opts:["la coda","l'artiglio","il dente"], ok:1, tag:"Bravissimo!",
-      solved:"Sono l'artiglio! Megalonyx vuol dire «grande artiglio».", solvedEn:"I'm the claw! Megalonyx means “great claw”." },
+      opts:["la coda","l'artiglio","il dente"], ok:1, solved:"Sono l'artiglio! Megalonyx vuol dire «grande artiglio».", solvedEn:"I'm the claw! Megalonyx means “great claw”." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Con il mammut" },
       { k:"p", it:"Il bradipo gigante viveva nello stesso tempo del mammut.", en:"The giant sloth lived at the same time as the mammoth." },
@@ -390,6 +388,7 @@ metalupo: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "alla":"at the, to the", "corpo":"body",
   "ogni":"every", "grandi":"big, grown-up", "questo":"this (one)", "camminava":"walked", "cercava":"looked for, was looking for", "scopri":"discover!",
   "sopravviveva":"survived, used to survive", "entrava":"got in", "nascoste":"hidden", "coperta":"blanket", "strati":"layers", "morbido":"soft", "spessa":"thick",
   "uno":"one", "corto":"short", "lungo":"long", "in":"in", "siberia":"Siberia", "fa":"ago / it makes (fa freddo = it's cold)", "molto":"very", "freddo":"cold",

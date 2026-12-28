@@ -120,7 +120,7 @@ const LESSONS = {
   { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Una guerra invisibile" },
       { k:"fig", f:"guerra" },
-      { k:"p", it:"Benvenuto nel primo corso su CRISPR! CRISPR è uno strumento per cambiare il DNA. Ma non l'ha inventato una persona: l'hanno inventato i batteri. La storia comincia in un posto strano: lo yogurt.", en:"Welcome to the first CRISPR course! CRISPR is a tool for changing DNA. But no person invented it: bacteria did. The story starts in a strange place: yogurt." },
+      { k:"p", it:"La storia di CRISPR comincia in un posto strano: lo yogurt. CRISPR è uno strumento per cambiare il DNA. Ma non l'ha inventato una persona: l'hanno inventato i batteri.", en:"The story of CRISPR starts in a strange place: yogurt. CRISPR is a tool for changing DNA. But no person invented it: bacteria did." },
       { k:"p", it:"Nel tuo yogurt ci sono miliardi di batteri buoni. Sono loro che trasformano il latte in yogurt.", en:"In your yogurt there are billions of good bacteria. They're the ones that turn milk into yogurt." },
       { k:"p", it:"Ma i batteri hanno un nemico: i virus. È una guerra che non vediamo, anche nelle fabbriche di yogurt.", en:"But bacteria have an enemy: viruses. It's a war we can't see, even in yogurt factories." }
   ]},
@@ -224,8 +224,7 @@ saline: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something from the salt pans is talking.",
       clues:[ "Amo il sale.", "Vivo nelle saline di Santa Pola.", "Nel mio DNA ci sono lettere che si ripetono." ],
       cluesEn:[ "I love salt.", "I live in the salt pans of Santa Pola.", "In my DNA there are letters that repeat." ],
-      opts:["un fenicottero","il microbo di Mojica","un fago"], ok:1, tag:"Bravissimo!",
-      solved:"Sono il microbo di Mojica: un piccolo amico del sale!", solvedEn:"I'm Mojica's microbe: a little friend of salt!" },
+      opts:["un fenicottero","il microbo di Mojica","un fago"], ok:1, solved:"Sono il microbo di Mojica: un piccolo amico del sale!", solvedEn:"I'm Mojica's microbe: a little friend of salt!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il segreto dei pezzi diversi" },
       { k:"p", it:"Nel 2003 Mojica capisce il segreto: i pezzi diversi vengono dai virus!", en:"In 2003 Mojica understands the secret: the different pieces come from viruses!" },
@@ -295,16 +294,18 @@ memoria: {
       turns:[
         { fox:{ it:"Ciao, batterio! Sono un fago. Posso entrare?", en:"Hi, bacterium! I'm a phage. Can I come in?" },
           opts:[ { it:"No! Ho la tua foto nel mio DNA!", en:"No! I've got your photo in my DNA!", ok:true },
-                 { it:"Sì, certo, entra pure!", en:"Yes, of course, come on in!" } ] },
+                 { it:"Sì, certo, entra pure!", en:"Yes, of course, come on in!" },
+                 { it:"Un momento, cerco le chiavi.", en:"One moment, I'm looking for the keys." } ] },
         { fox:{ it:"Ma come fai a riconoscermi?", en:"But how can you recognise me?" },
           opts:[ { it:"Cas controlla il tuo DNA.", en:"Cas checks your DNA.", ok:true },
-                 { it:"Dal tuo cappello rosso.", en:"From your red hat." } ] }
+                 { it:"Dal tuo cappello rosso.", en:"From your red hat." },
+                 { it:"Dalla tua voce al telefono.", en:"From your voice on the phone." } ] }
       ],
       end:{ it:"Accidenti! Le forbici di Cas sono troppo veloci. Me ne vado!", en:"Drat! Cas's scissors are too fast. I'm off!" } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un vaccino per batteri" },
       { k:"p", it:"Funziona un po' come un vaccino: dopo il primo incontro, il batterio riconosce il nemico.", en:"It works a bit like a vaccine: after the first meeting, the bacterium recognises the enemy." },
-      { k:"p", it:"E i suoi figli? Quando il batterio si divide, copia anche l'album. Anche i figli hanno la memoria!", en:"And its children? When the bacterium divides, it copies the album too. The children have the memory as well!" }
+      { k:"p", it:"E i suoi figli? Quando il batterio si divide, copia anche l'album. Anche i figli hanno la memoria!", en:"And its children? When the bacterium divides, it copies the album too. The children have the memory as well!" }, { k:"fox", it:"I batteri ricordano tutto. Io non trovo mai i miei occhiali!", en:"Bacteria remember everything. I can never find my glasses!" }
     ]},
     /* question 4 · format 6 "Ascolta e scegli" (listening) */
     { type:"quiz", q:"ascolta", cta:"Continua",
@@ -337,7 +338,7 @@ forbici: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Porto Rico, 2011" },
       { k:"fig", f:"sanjuan" },
-      { k:"p", it:"Ultima lezione! I batteri usano CRISPR per tagliare i virus. E se noi lo usiamo per tagliare il DNA che vogliamo?", en:"Last lesson! Bacteria use CRISPR to cut viruses. What if we use it to cut whatever DNA we want?" },
+      { k:"p", it:"I batteri usano CRISPR per tagliare i virus. E se noi lo usiamo per tagliare il DNA che vogliamo?", en:"Bacteria use CRISPR to cut viruses. What if we use it to cut whatever DNA we want?" },
       { k:"p", it:"Nel 2011 due scienziate si incontrano a un congresso a Porto Rico: la francese Emmanuelle Charpentier e l'americana Jennifer Doudna.", en:"In 2011 two scientists meet at a conference in Puerto Rico: the French Emmanuelle Charpentier and the American Jennifer Doudna." },
       { k:"p", it:"Fanno una passeggiata per le strade di San Juan e parlano di una proteina-forbice dei batteri: Cas9.", en:"They go for a walk through the streets of San Juan and talk about a bacterial scissor protein: Cas9." }
     ]},
@@ -377,7 +378,7 @@ forbici: {
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il premio Nobel" },
       { k:"p", it:"Nel 2020 Charpentier e Doudna vincono il premio Nobel per la chimica.", en:"In 2020 Charpentier and Doudna win the Nobel Prize in Chemistry." },
-      { k:"p", it:"È la prima volta che due donne vincono insieme un Nobel per la scienza, senza un uomo.", en:"It's the first time two women win a science Nobel Prize together, without a man." }
+      { k:"fox", it:"Lo sai? È la prima volta che due donne vincono insieme un Nobel per la scienza, senza un uomo!", en:"Did you know? It's the first time two women win a science Nobel together, without a man!" }
     ]},
     /* question 4 · format 3 "Completa la frase" */
     { type:"quiz", q:"completa", cta:"Continua",
@@ -386,8 +387,8 @@ forbici: {
       good:"Giusto! Una guida.", bad:"No: grazie a una guida!", say:"Cas9 trova il posto giusto nel DNA grazie a una guida.", sayEn:"Cas9 finds the right place in the DNA thanks to a guide." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"E adesso?" },
-      { k:"p", it:"Ora abbiamo delle forbici precise. Possiamo correggere la lettera sbagliata dell'anemia falciforme?", en:"Now we have precise scissors. Can we correct the wrong letter of sickle cell disease?" },
-      { k:"p", it:"Lo scopri nella prossima lezione: CRISPR arriva in ospedale!", en:"You'll find out in the next lesson: CRISPR goes to hospital!" }
+      { k:"p", it:"Ora abbiamo delle forbici precise. Ma che cosa succede al DNA dopo il taglio?", en:"Now we have precise scissors. But what happens to the DNA after the cut?" },
+      { k:"p", it:"Nella prossima lezione: ago, filo e una matita con la gomma!", en:"In the next lesson: a needle, thread and a pencil with an eraser!" }
     ]},
     { type:"end" }
   ],
@@ -410,8 +411,7 @@ taglio: {
   { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Dopo il taglio" },
       { k:"fig", f:"sarto" },
-      { k:"p", it:"Ora sai che Cas9 è una forbice per il DNA. Da questa lezione la vediamo al lavoro: negli ospedali e nei campi.", en:"Now you know Cas9 is a pair of scissors for DNA. From this lesson on we see it at work: in hospitals and in fields." },
-      { k:"p", it:"Cas9 taglia il DNA nel posto giusto. Ma poi? Un DNA tagliato non può restare così.", en:"Cas9 cuts the DNA in the right place. But then what? Cut DNA can't stay like that." },
+      { k:"p", it:"Cas9, la forbice del DNA, taglia nel posto giusto. Ma poi? Un DNA tagliato non può restare così.", en:"Cas9, the DNA scissors, cuts in the right place. But then what? Cut DNA can't stay like that." },
       { k:"p", it:"La cellula vede il taglio e lo ripara subito, come un sarto con ago e filo.", en:"The cell sees the cut and repairs it straight away, like a tailor with a needle and thread." }
   ]},
   { type:"story", cta:"Continua", blocks:[
@@ -438,14 +438,13 @@ taglio: {
       { k:"h", t:"La matita e la gomma" },
       { k:"fig", f:"matita" },
       { k:"p", it:"Nel 2016 lo scienziato americano David Liu inventa uno strumento nuovo: il «base editing».", en:"In 2016 the American scientist David Liu invents a new tool: 'base editing'." },
-      { k:"p", it:"Non taglia il DNA. Cambia una sola lettera, per esempio una A in una G. È come una matita con la gomma!", en:"It doesn't cut the DNA. It changes just one letter, for example an A into a G. It's like a pencil with an eraser!" }
+      { k:"p", it:"Non taglia il DNA. Cambia una sola lettera, per esempio una A in una G. È come una matita con la gomma!", en:"It doesn't cut the DNA. It changes just one letter, for example an A into a G. It's like a pencil with an eraser!" }, { k:"fox", it:"Una matita con la gomma per il DNA? La voglio anche io!", en:"A pencil with an eraser for DNA? I want one too!" }
   ]},
   /* question 3 · format C "Chi sono?" */
   { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A new tool is talking.",
     clues:[ "Non taglio il DNA.", "Cambio una sola lettera.", "Sono come una matita con la gomma." ],
     cluesEn:[ "I don't cut DNA.", "I change just one letter.", "I'm like a pencil with an eraser." ],
-    opts:["Cas9 con le forbici","il base editing","un fago"], ok:1, tag:"Bravissimo!",
-    solved:"Sono il base editing: correggo una lettera senza tagliare!", solvedEn:"I'm base editing: I correct a letter without cutting!" },
+    opts:["Cas9 con le forbici","il base editing","un fago"], ok:1, solved:"Sono il base editing: correggo una lettera senza tagliare!", solvedEn:"I'm base editing: I correct a letter without cutting!" },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Tre strumenti" },
       { k:"p", it:"Oggi gli scienziati hanno tre strumenti: le forbici per spegnere un gene, la matita per cambiare una lettera, e il «prime editing» per riscrivere una piccola parola.", en:"Today scientists have three tools: scissors to switch off a gene, a pencil to change one letter, and 'prime editing' to rewrite a short word." },
@@ -480,9 +479,9 @@ victoria: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Mississippi, Stati Uniti" },
       { k:"fig", f:"famiglia" },
-      { k:"p", it:"Ora sai come si corregge il DNA. Ma funziona su una persona vera? Oggi conosciamo la prima paziente.", en:"Now you know how DNA is corrected. But does it work on a real person? Today we meet the first patient." },
+      { k:"p", it:"Le forbici del DNA funzionano in laboratorio. Ma funzionano su una persona vera?", en:"The DNA scissors work in the lab. But do they work on a real person?" },
       { k:"p", it:"Victoria Gray è una mamma americana. Ha quattro figli e ha l'anemia falciforme dalla nascita.", en:"Victoria Gray is an American mum. She has four children and has had sickle cell disease since birth." },
-      { k:"p", it:"Ti ricordi? Una sola lettera sbagliata, e i globuli rossi diventano come una falce. Per Victoria vuol dire crisi di dolore e tante notti in ospedale.", en:"Do you remember? One wrong letter, and red blood cells become like a sickle. For Victoria it means pain crises and many nights in hospital." }
+      { k:"p", it:"Nel suo DNA c'è una sola lettera sbagliata, e i globuli rossi diventano come una falce. Per Victoria vuol dire crisi di dolore e tante notti in ospedale.", en:"In her DNA there's just one wrong letter, and red blood cells become like a sickle. For Victoria it means pain crises and many nights in hospital." }
     ]},
     /* question 1 · format 7 "Tocca la parola" */
     { type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «pain».",
@@ -506,7 +505,7 @@ victoria: {
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La prima medicina CRISPR" },
       { k:"p", it:"Funziona! Dopo la cura Victoria non ha più crisi di dolore. Può giocare con i suoi figli.", en:"It works! After the treatment Victoria has no more pain crises. She can play with her children." },
-      { k:"p", it:"Il 16 novembre 2023 il Regno Unito approva questa cura: si chiama Casgevy, ed è la prima medicina CRISPR del mondo. A dicembre arrivano anche gli Stati Uniti.", en:"On 16 November 2023 the United Kingdom approves this treatment: it's called Casgevy, and it's the world's first CRISPR medicine. In December the United States follow." }
+      { k:"p", it:"Il 16 novembre 2023 il Regno Unito approva questa cura: si chiama Casgevy. A dicembre arrivano anche gli Stati Uniti.", en:"On 16 November 2023 the United Kingdom approves this treatment: it's called Casgevy. In December the United States follow." }, { k:"fox", it:"Lo sai? Casgevy è la prima medicina CRISPR del mondo!", en:"Did you know? Casgevy is the first CRISPR medicine in the world!" }
     ]},
     /* question 3 · format D "Fai una stima" */
     { type:"quiz", q:"stima", cta:"Continua", ask:"Negli Stati Uniti, quanto costa la cura?", askEn:"In the United States, how much does the treatment cost?",
@@ -546,9 +545,8 @@ kj: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Philadelphia, agosto 2024" },
       { k:"fig", f:"culla" },
-      { k:"p", it:"Victoria ha una malattia che hanno tante persone. Ma se una malattia è rarissima, e ce l'ha solo un bambino? Questa è una storia vera, di pochi mesi fa.", en:"Victoria has a disease that lots of people have. But what if a disease is extremely rare, and only one baby has it? This is a true story, from a few months ago." },
       { k:"p", it:"Nasce un bambino. I suoi genitori lo chiamano KJ. Ma dopo pochi giorni KJ sta molto male.", en:"A baby is born. His parents call him KJ. But after a few days KJ is very ill." },
-      { k:"p", it:"Nel suo DNA c'è una lettera sbagliata, in un gene del fegato. È una malattia rarissima.", en:"In his DNA there's a wrong letter, in a liver gene. It's an extremely rare disease." }
+      { k:"p", it:"Nel suo DNA c'è una lettera sbagliata, in un gene del fegato. È una malattia rarissima.", en:"In his DNA there's a wrong letter, in a liver gene. It's an extremely rare disease." }, { k:"p", it:"Se una malattia ce l'ha solo un bambino, chi fa la medicina? Questa è una storia vera.", en:"If only one child has a disease, who makes the medicine? This is a true story." }
     ]},
     /* question 1 · format A "Indovina il numero" */
     { type:"quiz", q:"numero", cta:"Continua",
@@ -592,7 +590,7 @@ kj: {
     { type:"quiz", q:"ripeti", cta:"Continua", line:"KJ torna a casa con i suoi genitori.", en:"KJ goes home with his parents." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Una porta aperta" },
-      { k:"p", it:"KJ è il primo bambino curato con una medicina CRISPR fatta solo per lui. I dottori sperano di fare lo stesso per altri bambini.", en:"KJ is the first child treated with a CRISPR medicine made just for him. The doctors hope to do the same for other children." },
+      { k:"fox", it:"Lo sai? KJ è il primo bambino curato con una medicina CRISPR fatta solo per lui!", en:"Did you know? KJ is the first child treated with a CRISPR medicine made just for him!" }, { k:"p", it:"I dottori sperano di fare lo stesso per altri bambini.", en:"The doctors hope to do the same for other children." },
       { k:"p", it:"E fuori dall'ospedale? Nella prossima lezione: CRISPR nel piatto!", en:"And outside the hospital? In the next lesson: CRISPR on your plate!" }
     ]},
     { type:"end" }
@@ -616,7 +614,7 @@ piatto: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Dall'ospedale alla cucina" },
       { k:"fig", f:"campo" },
-      { k:"p", it:"Ultima lezione! CRISPR cura le persone. Ma può cambiare anche quello che mangiamo.", en:"Last lesson! CRISPR treats people. But it can also change what we eat." },
+      { k:"p", it:"CRISPR cura le persone. Ma può cambiare anche quello che mangiamo.", en:"CRISPR treats people. But it can also change what we eat." },
       { k:"p", it:"CRISPR non serve solo ai dottori. Anche i contadini lo usano, per avere piante più forti o più buone.", en:"CRISPR isn't only useful to doctors. Farmers use it too, to get stronger or tastier plants." },
       { k:"p", it:"Secondo te, qual è stato il primo cibo CRISPR in vendita?", en:"What do you think was the first CRISPR food on sale?" }
     ]},
@@ -627,7 +625,7 @@ piatto: {
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il pomodoro giapponese" },
       { k:"p", it:"Gli scienziati spengono un pezzo di un gene del pomodoro. Così il pomodoro produce più GABA.", en:"The scientists switch off a part of one of the tomato's genes. That way the tomato makes more GABA." },
-      { k:"p", it:"Nel pomodoro non c'è DNA di altri esseri viventi: c'è solo il suo DNA, con un piccolo taglio.", en:"There's no DNA from other living things in the tomato: there's only its own DNA, with a small cut." }
+      { k:"p", it:"Nel pomodoro non c'è DNA di altri esseri viventi: c'è solo il suo DNA, con un piccolo taglio.", en:"There's no DNA from other living things in the tomato: there's only its own DNA, with a small cut." }, { k:"fox", it:"Un pomodoro per stare calmi? Io ne mangio dieci!", en:"A tomato to stay calm? I'll eat ten!" }
     ]},
     /* grammar slot; without grammar, the choose-the-answer question is asked */
     { type:"quiz", q:"slot", cta:"Continua", own:PG2,
@@ -645,10 +643,12 @@ piatto: {
       turns:[
         { fox:{ it:"Buongiorno! Vuole un chilo di pomodori GABA?", en:"Good morning! Would you like a kilo of GABA tomatoes?" },
           opts:[ { it:"Che cosa sono i pomodori GABA?", en:"What are GABA tomatoes?", ok:true },
-                 { it:"No, voglio un chilo di DNA.", en:"No, I want a kilo of DNA." } ] },
+                 { it:"No, voglio un chilo di DNA.", en:"No, I want a kilo of DNA." },
+                 { it:"Sono un dottore, non un pomodoro.", en:"I'm a doctor, not a tomato." } ] },
         { fox:{ it:"Sono pomodori CRISPR, con più GABA. Li vuole?", en:"They're CRISPR tomatoes, with more GABA. Would you like them?" },
           opts:[ { it:"Sì, grazie. Quanto costano?", en:"Yes, please. How much are they?", ok:true },
-                 { it:"Sì, li metto nel fegato.", en:"Yes, I'll put them in my liver." } ] }
+                 { it:"Sì, li metto nel fegato.", en:"Yes, I'll put them in my liver." },
+                 { it:"No, il pomodoro ha paura.", en:"No, the tomato is scared." } ] }
       ],
       end:{ it:"Cinque euro al chilo. Ecco a lei, e buon appetito!", en:"Five euros a kilo. Here you are, and enjoy your meal!" } },
     { type:"story", cta:"Continua", blocks:[
@@ -663,7 +663,7 @@ piatto: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La prossima domanda" },
       { k:"p", it:"Abbiamo visto CRISPR in laboratorio, in ospedale e al mercato.", en:"We've seen CRISPR in the lab, in hospital and at the market." },
-      { k:"p", it:"Ma ci sono domande più difficili: gli animali, gli animali estinti, i bambini prima di nascere. Chi decide? Lo scopri nel prossimo corso.", en:"But there are harder questions: animals, extinct animals, babies before they're born. Who decides? You'll find out in the next course." }
+      { k:"p", it:"Ma ci sono domande più difficili: gli animali, gli animali estinti, i bambini prima di nascere. Chi decide?", en:"But there are harder questions: animals, extinct animals, babies before they're born. Who decides?" }
     ]},
     { type:"end" }
   ],
@@ -677,6 +677,7 @@ piatto: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "mai":"never", "occhiali":"glasses", "trovo":"I find",
   "scorre":"slides, runs", "uguali":"the same", "punto":"point, spot",
   "utile":"useful", "notizia":"news (una buona notizia = good news)",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",

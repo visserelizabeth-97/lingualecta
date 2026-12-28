@@ -218,7 +218,7 @@ XQ.tessere = {
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" onclick="xqTile(${i},${k})" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
-      <div class="choices">${st.opts.map((o,k)=>`<button class="qopt ${picked?(k===st.ok?"right":(k===a.pick?"wrong":"dim")):""}" onclick="xqGuess(${i},${k})" ${picked?"disabled":""}>${esc(o)}</button>`).join("")}</div>
+      <div class="choices">${mixed(st.opts,i).map(k=>`<button class="qopt ${picked?(k===st.ok?"right":(k===a.pick?"wrong":"dim")):""}" onclick="xqGuess(${i},${k})" ${picked?"disabled":""}>${esc(st.opts[k])}</button>`).join("")}</div>
       ${picked ? `<div class="qfb ${right?"good":"bad"}"><b>${right ? stars+" Giusto!" : "Quasi! Ecco: "+esc(st.opts[st.ok])}</b></div><div style="height:8px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
 };
@@ -258,7 +258,7 @@ XQ.confronto = {
         <span class="cfart">${o.art}</span><b>${esc(o.it)}</b><span class="cfen">${esc(o.en)}</span>${done&&o.size?`<span class="cfsz">${esc(o.size)}</span>`:""}</button>`;
     return pagebar() + `<div class="qcard">
         <div class="qask"><span class="qm" aria-hidden="true">?</span><div><span data-say="${esc(st.ask)}">${words(st.ask)}</span><p class="en">${esc(st.askEn)}</p></div></div>
-        <div class="cfrow">${card(st.a,0)}<span class="cfvs">o</span>${card(st.b,1)}</div>
+        <div class="cfrow">${mixed([st.a,st.b],i).map(k=>card(k?st.b:st.a,k)).join('<span class="cfvs">o</span>')}</div>
       </div>
       ${done ? `<div class="qfb ${a===st.ok?"good":"bad"}"><b>${a===st.ok?"Giusto!":"Sorpresa!"}</b></div><div style="height:8px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
@@ -298,7 +298,7 @@ XQ.ripeti = {
       <div class="rpcard"><button class="rpplay" onclick="say(${esc(JSON.stringify(st.line))})" aria-label="Ascolta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
         <p class="rpline">${lit}</p></div>
       <p class="en" style="display:block;text-align:center">${esc(st.en)}</p>
-      ${a.end ? `<div class="qfb good"><b>${a.mic ? (heard.length >= Math.ceil(ws.length*0.6) ? "Bravissimo! Si capisce benissimo." : "Bene! Le parole verdi si capiscono.") : "Bene!"}</b></div>`
+      ${a.end ? `<div class="qfb good"><b>${a.mic ? (heard.length >= Math.ceil(ws.length*0.6) ? "Perfetto! Si capisce benissimo." : "Bene! Le parole verdi si capiscono.") : "Bene!"}</b></div>`
         : `<button class="showans" onclick="xqSaid(${i})">I can't speak right now</button>`}`;
   }
 };
@@ -652,6 +652,19 @@ function optCls(k, ok, picked){
 /* A guess: a question whose answer is not in the story yet. It always looks the same: a gold card with "Take a guess".
    These formats are guesses by themselves; in course.js, guess:true makes another question one, guess:false takes it away. */
 const GUESSES = ["numero", "stima", "confronto", "tessere"];
+/* Answers are never drawn in the order in which they are written, or the right one sits in the same place too often.
+   mixed() gives the places: numbers go from small to large, everything else is shuffled. The order stays the same during
+   one play of the lesson (S.mix) and is new when the learner starts again. What is saved is always the written place. */
+const plainNum = o => typeof o==="string" && /^\d[\d.]*(,\d+)?$/.test(o.trim()) ? +o.trim().replace(/\./g,"").replace(",", ".") : NaN;
+function mixed(opts, i, extra){
+  const ix = opts.map((o,k)=>k), n = opts.map(plainNum);
+  if(n.every(x=>!isNaN(x))) return ix.sort((a,b)=>n[a]-n[b]);
+  let h = (S.mix || 1) + (i+1)*7919 + (extra||0)*104729;
+  const rnd = ()=>{ h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h>>>15), 1 | h); t = (t + Math.imul(t ^ (t>>>7), 61 | t)) ^ t; return ((t ^ (t>>>14))>>>0) / 4294967296; };
+  for(let a=ix.length-1; a>0; a--){ const b = Math.floor(rnd()*(a+1)); [ix[a],ix[b]] = [ix[b],ix[a]]; }
+  return ix;
+}
+const newMix = ()=> 1 + Math.floor(Math.random()*1e9);
 const isGuess = st => st.guess ?? GUESSES.includes(st.q);
 const guessCard = html => `<div class="guess"><span class="gtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.7 10.7c.5.4.7 1 .7 1.6V15h6v.3c0-.6.2-1.2.7-1.6A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Take a guess</span>${html}</div>`;
 function quizHTML(st, i){ const h = quizBody(st, i); return isGuess(st) ? guessCard(h) : h; }
@@ -664,7 +677,7 @@ function quizBody(st, i){
     return pagebar() + `
       <p class="qsent" data-say="${esc(done ? st.say : st.before + "…")}">${words(st.before)} <span class="blank ${done?"ok":""}">${done ? esc(st.opts[st.ok]) : "&nbsp;"}</span>${esc(st.after)}</p>
       <p class="en">${esc(st.en)}</p>
-      <div class="choices">${st.opts.map((o,k)=>`<button class="qopt ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}>${esc(o)}</button>`).join("")}</div>
+      <div class="choices">${mixed(st.opts,i).map(k=>`<button class="qopt ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}>${esc(st.opts[k])}</button>`).join("")}</div>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b><p class="en">${esc(st.sayEn)}</p></div>` : ""}`;
   }
   if(st.q==="numero"){
@@ -672,7 +685,7 @@ function quizBody(st, i){
     return pagebar() + `
       <div class="qcard">
         <div class="qask"><span class="qm" aria-hidden="true">?</span><div><span data-say="${esc(st.ask)}">${words(st.ask)}</span><p class="en">${esc(st.askEn)}</p></div></div>
-        <div class="choices${st.opts.some(o=>o.length>5)?" longnum":""}">${st.opts.map((o,k)=>`<button class="qopt num ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><b>${esc(o)}</b><span>${esc(st.unit)}</span></button>`).join("")}</div>
+        <div class="choices${st.opts.some(o=>o.length>5)?" longnum":""}">${mixed(st.opts,i).map(k=>`<button class="qopt num ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><b>${esc(st.opts[k])}</b><span>${esc(st.unit)}</span></button>`).join("")}</div>
       </div>
       ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
@@ -697,22 +710,21 @@ function quizBody(st, i){
       </div>
       <p class="qsent c" data-say="${esc(st.line)}">${words(st.before)} <span class="blank ${done?"ok":""}">${done ? esc(st.opts[st.ok]) : "&nbsp;"}</span>${esc(st.after)}</p>
       <p class="en" style="text-align:center">${esc(st.en)}</p>
-      <div class="choices col">${st.opts.map((o,k)=>`<button class="qopt ${skipped ? (k===st.ok?"right":"dim") : optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}>${esc(o)}</button>`).join("")}</div>
+      <div class="choices col">${mixed(st.opts,i).map(k=>`<button class="qopt ${skipped ? (k===st.ok?"right":"dim") : optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}>${esc(st.opts[k])}</button>`).join("")}</div>
       ${done ? `<div class="qfb ${skipped?"skip":(right?"good":"bad")}"><b>${esc(skipped?st.skipped:(right?st.good:st.bad))}</b></div>`
              : `<button class="showans js-skip" data-q="${i}">I can't listen right now</button>`}`;
   }
   if(st.q==="scegli"){
     const done = a!=null, right = a===st.ok;
     return pagebar() + qhead(st.ask, st.askEn) + `
-      <div class="choices col">${st.opts.map((o,k)=>`<button class="qopt row ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><span class="mk">${done&&k===st.ok?"✓":(done&&k===a?"✕":MARK[k])}</span><span class="ot">${esc(o.it)}<small class="en">${esc(o.en)}</small></span></button>`).join("")}</div>
+      <div class="choices col">${mixed(st.opts,i).map((k,n)=>`<button class="qopt row ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><span class="mk">${done&&k===st.ok?"✓":(done&&k===a?"✕":MARK[n])}</span><span class="ot">${esc(st.opts[k].it)}<small class="en">${esc(st.opts[k].en)}</small></span></button>`).join("")}</div>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
   }
   if(st.q==="vf"){
     const done = a!=null, right = a===st.ok;
     const b = (v,l)=>`<button class="qopt ${done?(v===st.ok?"right":(v===a?"wrong":"dim")):""}" data-q="${i}" data-o="${v}" ${dis}>${l}</button>`;
     return pagebar() + `
-      <div class="vfcard"><p class="qsent" data-say="${esc(st.stmt)}">${words(st.stmt)}</p><p class="en">${esc(st.en)}</p>
-        ${canSpeak?`<button class="chip icon js-saytext" data-t="${esc(st.stmt)}" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
+      <div class="vfcard"><p class="qsent" data-say="${esc(st.stmt)}">${words(st.stmt)}</p><p class="en">${esc(st.en)}</p></div>
       <div class="choices two">${b("v","Vero")}${b("f","Falso")}</div>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
   }
@@ -738,9 +750,9 @@ function quizBody(st, i){
   if(st.q==="foto"){
     const done = a!=null, right = a===st.ok;
     return pagebar() + qhead(st.ask, st.askEn) + `
-      <div class="fotos">${st.photos.map((k,n)=>{ const p = PHOTOS[k];
-        return `<button class="foto ${done?(n===st.ok?"right":(n===a?"wrong":"dim")):""}" data-q="${i}" data-o="${n}" ${dis} aria-label="Foto ${n+1}"><img src="${p.src}" alt="" style="object-position:${p.pos||"50% 50%"}" loading="lazy">${done&&(n===st.ok||n===a)?`<span class="fmark">${n===st.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>
-      <p class="fcred">Foto: ${st.photos.map(k=>`<a href="${PHOTOS[k].url}" target="_blank" rel="noopener">${esc(PHOTOS[k].credit)}</a>`).join(" · ")}</p>
+      <div class="fotos">${mixed(st.photos,i).map((n,at)=>{ const p = PHOTOS[st.photos[n]];
+        return `<button class="foto ${done?(n===st.ok?"right":(n===a?"wrong":"dim")):""}" data-q="${i}" data-o="${n}" ${dis} aria-label="Foto ${at+1}"><img src="${p.src}" alt="" style="object-position:${p.pos||"50% 50%"}" loading="lazy">${done&&(n===st.ok||n===a)?`<span class="fmark">${n===st.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>
+      <p class="fcred">Foto: ${mixed(st.photos,i).map(n=>st.photos[n]).map(k=>`<a href="${PHOTOS[k].url}" target="_blank" rel="noopener">${esc(PHOTOS[k].credit)}</a>`).join(" · ")}</p>
       ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
   if(st.q==="riddle"){
@@ -750,8 +762,8 @@ function quizBody(st, i){
       <div class="foxrow rid"><img class="foximg" src="${FOX_SRC}" alt="La volpe di LinguaLecta"><div class="bubble plain">Solve the riddle.</div></div>
       ${qhead(st.title, st.titleEn)}
       <div class="clues">${st.clues.slice(0,shown).map((c,n)=>`<div class="clue"><span class="cn">${n+1}</span><div><span data-say="${esc(c)}">${words(c)}</span><p class="en">${esc(st.cluesEn[n])}</p></div></div>`).join("")}</div>
-      <div class="choices col">${st.opts.map((o,k)=>{ const c = r.done ? (k===st.ok?"right":"dim") : (r.x.includes(k)?"wrong":(r.o.includes(k)?"out":""));
-        return `<button class="qopt ${c}" data-q="${i}" data-o="${k}" ${r.done||r.x.includes(k)||r.o.includes(k)?"disabled":""}>${esc(o)}</button>`; }).join("")}</div>
+      <div class="choices col">${mixed(st.opts,i).map(k=>{ const c = r.done ? (k===st.ok?"right":"dim") : (r.x.includes(k)?"wrong":(r.o.includes(k)?"out":""));
+        return `<button class="qopt ${c}" data-q="${i}" data-o="${k}" ${r.done||r.x.includes(k)||r.o.includes(k)?"disabled":""}>${esc(st.opts[k])}</button>`; }).join("")}</div>
       ${r.w && !r.done ? `<p class="tryagain">No, prova ancora!</p>` : ""}
       ${r.done ? `<div style="height:10px"></div>${para(st.solved, st.solvedEn)}` : `<button class="hintbtn js-hint" data-q="${i}" ${canHint?"":"disabled"}>Give me a hint</button>`}`;
   }
@@ -767,10 +779,10 @@ function quizBody(st, i){
     const s0 = (a && a.s) || [], need = st.items.filter(t=>t.ok).length, got = s0.filter(k=>st.items[k].ok).length, done = got===need;
     const last = [...s0].reverse().find(k=>!st.items[k].ok), lw = last!=null && !done ? st.items[last] : null;
     return pagebar() + qhead(st.ask, st.askEn) + `
-      <div class="pkgrid">${st.items.map((t,k)=>{ const on = s0.includes(k), c = on ? (t.ok?"right":"wrong") : (done?"dim":"");
-        return `<button class="pkc ${c}" data-pk="${i}" data-o="${k}" ${on||done?"disabled":""}>${ING[t.k]||""}<b>${esc(t.it)}</b><span class="le">${esc(t.en)}</span>${on?`<i class="pkm">${t.ok?"✓":"✕"}</i>`:""}</button>`; }).join("")}</div>
+      <div class="pkgrid">${mixed(st.items,i).map(k=>{ const t = st.items[k], on = s0.includes(k), c = on ? (t.ok?"right":"wrong") : (done?"dim":"");
+        return `<button class="pkc ${c}" data-pk="${i}" data-o="${k}" ${on||done?"disabled":""}>${ING[t.k]||""}<b>${esc(t.it)}</b><span class="en">${esc(t.en)}</span>${on?`<i class="pkm">${t.ok?"✓":"✕"}</i>`:""}</button>`; }).join("")}</div>
       <p class="pkcount">${done?"":`${got} / ${need}`}</p>
-      ${lw ? `<div class="qfb bad"><b data-say="${esc(lw.why)}">${words(lw.why)}</b><p class="en" style="display:block">${esc(lw.whyEn)}</p></div>` : ""}
+      ${lw ? `<div class="qfb bad"><b data-say="${esc(lw.why)}">${words(lw.why)}</b><p class="en">${esc(lw.whyEn)}</p></div>` : ""}
       ${done ? `<div class="qfb good"><b>${s0.length===need?"Perfetto!":"Ecco!"}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
   }
   if(st.q==="tocca"){
@@ -804,7 +816,7 @@ function quizBody(st, i){
         return m.fox
         ? `<div class="cfox${nw}"><img class="foximg" src="${FOX_SRC}" alt=""><button class="cb fox" data-say="${esc(m.it)}">${esc(m.it)}<span class="en">${esc(m.en)}</span></button></div>`
         : `<button class="cb me${nw}${nw?" okflash":""}" data-say="${esc(m.it)}">${esc(m.it)}<span class="en">${esc(m.en)}</span></button>`; }).join("")}</div>
-      ${cur ? `<div class="copts">${cur.opts.map((o,k)=>{ const w = c.w[c.t+"-"+k]; return `<button class="copt ${w?"no":""}${from<msgs.length?" bpop":""}" style="animation-delay:${.25+k*.07}s" data-q="${i}" data-o="${k}" ${w?"disabled":""}>${esc(o.it)}${w?`<span class="en" style="display:block">${esc(o.en)}</span>`:""}</button>`; }).join("")}</div>` : ""}`;
+      ${cur ? `<div class="copts">${mixed(cur.opts,i,c.t+1).map((k,n)=>{ const o = cur.opts[k], w = c.w[c.t+"-"+k]; return `<button class="copt ${w?"no":""}${from<msgs.length?" bpop":""}" style="animation-delay:${.25+n*.07}s" data-q="${i}" data-o="${k}" ${w?"disabled":""}>${esc(o.it)}${w?`<span class="en" style="display:block">${esc(o.en)}</span>`:""}</button>`; }).join("")}</div>` : ""}`;
     ch.shown = typing ? msgs.length - 1 : msgs.length;
     return html;
   }
@@ -868,7 +880,7 @@ function answer(i, val, row){
       else if(st.q==="numero") say(st.fact);
       else if(st.q==="ascolta") say(st.line);
       else if(st.q==="scegli" || st.q==="vf" || st.q==="foto") say(st.fact);
-      else if(st.q==="tocca") say(st.say);
+      else if(st.q==="tocca") say(st.toks.join(" "));
     }
   }
   save(); rerenderQ(i);
@@ -1076,7 +1088,7 @@ function openPrize(root, then){
 }
 function showAfter(){
   const after = $("#after"), b = $("#lockNext"); if(b) b.hidden = true; after.hidden = false;
-  if(sceneNow()) say(sceneNow().big ? FOX_ASK_BIG : FOX_ASK); else if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
+  if(sceneNow()); else if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
   const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
   scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
@@ -1614,7 +1626,7 @@ function course(){
    TOP BAR BUTTONS
    ============================================================ */
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
-function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; seenStep = -1; save(); if(window.LLGrammar){ LLGrammar.forget(LESSON.id); resolveSlots(); } }
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.mix = newMix(); seenStep = -1; save(); if(window.LLGrammar){ LLGrammar.forget(LESSON.id); resolveSlots(); } }
 function resolveSlots(){
   if(!RAW_STEPS) return;   /* a restart while the lesson is still starting: startCourse() does it */
   const paras = RAW_STEPS.filter(s=>s.type==="story").flatMap(s=>s.blocks.filter(b=>b.k==="p" && b.it));
@@ -1754,6 +1766,7 @@ function startCourse(){
   /* guess belongs to an older question format; it stays so that saved lessons keep the same shape */
   S = Object.assign({ step:0, guess:null, done:false, found:[] , view:"lesson", qa:{} }, load());
   if(!S.qa) S.qa = {};
+  if(!S.mix) S.mix = newMix();
   saveCourse(LID);
   $("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
   /* back from a scene: ?then=1 shows what comes after this lesson, ?course=1 the course page */

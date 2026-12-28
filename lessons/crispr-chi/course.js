@@ -86,7 +86,7 @@ const LESSONS = {
   { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Una fattoria" },
       { k:"fig", f:"fattoria" },
-      { k:"p", it:"Benvenuto nel secondo corso su CRISPR! Ora sai che cosa può fare CRISPR. Ma che cosa deve fare? E chi lo decide? Cominciamo da una fattoria.", en:"Welcome to the second CRISPR course! Now you know what CRISPR can do. But what should it do? And who decides? Let's start on a farm." },
+      { k:"p", it:"CRISPR può cambiare il DNA di un animale. Ma deve farlo? E chi lo decide? Cominciamo da una fattoria.", en:"CRISPR can change an animal's DNA. But should it? And who decides? Let's start on a farm." },
       { k:"p", it:"In molte fattorie del mondo c'è un virus che fa ammalare i maiali. Si chiama PRRS.", en:"On many farms around the world there's a virus that makes pigs ill. It's called PRRS." },
       { k:"p", it:"I maiali hanno la febbre e respirano male, e tanti maialini muoiono. Non c'è una medicina.", en:"The pigs get a fever and can't breathe well, and lots of piglets die. There's no medicine." }
   ]},
@@ -107,12 +107,10 @@ const LESSONS = {
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un maiale protetto" },
       { k:"p", it:"Senza quel pezzo, la porta è chiusa per il virus. Il maiale sta bene e non si ammala.", en:"Without that piece, the door is closed to the virus. The pig is fine and doesn't get ill." },
-      { k:"p", it:"Il maiale non ha geni nuovi: ha solo un piccolo pezzo di DNA in meno.", en:"The pig has no new genes: it just has a small piece of DNA less." }
+      { k:"p", it:"Il maiale non ha geni nuovi: ha solo un piccolo pezzo di DNA in meno.", en:"The pig has no new genes: it just has a small piece of DNA less." }, { k:"fox", it:"Una porta chiusa per il virus: che idea furba!", en:"A closed door for the virus: what a clever idea!" }
   ]},
   /* question 3 · format A "Numero" */
-  { type:"quiz", q:"numero", cta:"Continua", ask:"In che anno l'agenzia americana FDA dice sì a questi maiali?", askEn:"In which year does the American agency FDA say yes to these pigs?",
-    opts:["1995","2012","2025"], unit:"", ok:2, good:"Giusto!", bad:"Quasi!",
-    fact:"Nel 2025! Ad aprile la FDA dice che la modifica è sicura e funziona.", factEn:"In 2025! In April the FDA says the change is safe and works." },
+  { type:"quiz", q:"vf", cta:"Continua", guess:true, stmt:"Gli Stati Uniti hanno già detto sì a questi maiali.", en:"The United States have already said yes to these pigs.", ok:"v", good:"Giusto! È vero.", bad:"No, è vero!", fact:"È vero! Ad aprile 2025 l'agenzia americana FDA dice che la modifica è sicura e funziona.", factEn:"It's true! In April 2025 the American agency FDA says the change is safe and works." },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Sì o no?" },
       { k:"p", it:"Con questi maiali servono meno medicine, e gli animali soffrono meno.", en:"With these pigs fewer medicines are needed, and the animals suffer less." },
@@ -147,9 +145,8 @@ zanzare: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Terni, Umbria" },
       { k:"fig", f:"gabbie" },
-      { k:"p", it:"Nella prima lezione la modifica resta nella fattoria. Oggi conosci una modifica che può viaggiare da sola.", en:"In the first lesson the change stays on the farm. Today you meet a change that can travel on its own." },
       { k:"p", it:"A Terni, in Umbria, c'è un laboratorio speciale. Dentro ci sono grandi gabbie piene di zanzare africane.", en:"In Terni, in Umbria, there's a special lab. Inside there are big cages full of African mosquitoes." },
-      { k:"p", it:"Queste zanzare portano la malaria, una malattia che uccide più di mezzo milione di persone ogni anno, soprattutto bambini in Africa.", en:"These mosquitoes carry malaria, a disease that kills more than half a million people every year, mostly children in Africa." }
+      { k:"p", it:"Queste zanzare portano la malaria, una malattia che uccide più di mezzo milione di persone ogni anno, soprattutto bambini in Africa.", en:"These mosquitoes carry malaria, a disease that kills more than half a million people every year, mostly children in Africa." }, { k:"p", it:"Gli scienziati studiano una modifica che può viaggiare da sola.", en:"The scientists are studying a change that can travel on its own." }
     ]},
     /* question 1 · format 2 "Vero o falso" */
     { type:"quiz", q:"vf", cta:"Continua", stmt:"Le zanzare di Terni sono libere e volano in città.", en:"The Terni mosquitoes are free and fly around town.", ok:"f",
@@ -163,14 +160,11 @@ zanzare: {
       { k:"p", it:"Ma gli scienziati costruiscono un «gene drive»: un gene che si copia da solo. Così passa a quasi tutti i figli!", en:"But scientists build a 'gene drive': a gene that copies itself. That way it passes to almost all the young!" }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"Il gene drive è un gene che si copia da", after:".", en:"A gene drive is a gene that copies …",
-        opts:["solo","sale","sole"], ok:0,
-        good:"Giusto! Si copia da solo.", bad:"No: da solo!", say:"Il gene drive è un gene che si copia da solo.", sayEn:"A gene drive is a gene that copies itself." } },
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa fa un gene drive?", askEn:"What does a gene drive do?", opts:[{ it:"Si copia da solo", en:"It copies itself" }, { it:"Vola di notte", en:"It flies at night" }, { it:"Protegge le uova", en:"It protects the eggs" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Si copia da solo: così passa a quasi tutti i figli.", factEn:"It copies itself: that's how it passes to almost all the offspring." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Niente uova" },
       { k:"p", it:"Il gene drive di Terni cambia un gene che si chiama doublesex. Le femmine con il gene cambiato non fanno più uova.", en:"The Terni gene drive changes a gene called doublesex. Females with the changed gene can no longer lay eggs." },
-      { k:"p", it:"In meno di un anno, nelle grandi gabbie, le zanzare scompaiono tutte.", en:"In less than a year, in the big cages, the mosquitoes all disappear." },
+      { k:"p", it:"In meno di un anno, nelle grandi gabbie, le zanzare scompaiono tutte.", en:"In less than a year, in the big cages, the mosquitoes all disappear." }, { k:"fox", it:"Una stanza piena di zanzare? Io resto fuori!", en:"A room full of mosquitoes? I'm staying outside!" },
       { k:"p", it:"Ma attenzione: nel mondo non ci sono solo queste zanzare.", en:"But careful: these aren't the only mosquitoes in the world." }
     ]},
     /* question 3 · format D "Fai una stima" */
@@ -191,7 +185,7 @@ zanzare: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dall'insetto al lupo" },
       { k:"p", it:"Far sparire un animale fa paura. E far tornare un animale che non c'è più?", en:"Making an animal disappear is frightening. And bringing back an animal that's gone?" },
-      { k:"p", it:"Nella prossima lezione incontri un lupo di diecimila anni fa.", en:"In the next lesson you meet a wolf from ten thousand years ago." }
+      { k:"p", it:"Nella prossima lezione incontri un lupo dell'era glaciale.", en:"In the next lesson you meet a wolf from the Ice Age." }
     ]},
     { type:"end" }
   ],
@@ -214,8 +208,8 @@ lupi: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Texas, aprile 2025" },
       { k:"photo", f:"skullwall" },
-      { k:"p", it:"Le zanzare di Terni possono sparire. Oggi succede il contrario: un animale scomparso torna… forse.", en:"The Terni mosquitoes can disappear. Today the opposite happens: an extinct animal comes back… maybe." },
-      { k:"p", it:"Il metalupo vive in America fino a circa diecimila anni fa. Poi scompare. Ti ricordi? Lo hai incontrato nel corso sull'era glaciale.", en:"The dire wolf lived in America until about ten thousand years ago. Then it disappeared. Remember? You met it in the Ice Age course." },
+      { k:"p", it:"Un animale scomparso torna… forse.", en:"An extinct animal comes back… maybe." },
+      { k:"p", it:"Il metalupo vive in America fino a circa tredicimila anni fa. Poi scompare.", en:"The dire wolf lived in America until about thirteen thousand years ago. Then it disappeared." },
       { k:"p", it:"Nell'aprile 2025 un'azienda del Texas, Colossal, presenta tre cuccioli bianchi: Romolo, Remo e Khaleesi. «Sono metalupi!», dice.", en:"In April 2025 a company from Texas, Colossal, presents three white pups: Romulus, Remus and Khaleesi. 'They're dire wolves!' it says." }
     ]},
     /* question 1 · format I "Quale foto?" */
@@ -229,14 +223,11 @@ lupi: {
       { k:"p", it:"Tre cagnoline fanno da mamme. Romolo e Remo nascono il primo ottobre 2024.", en:"Three dogs act as mothers. Romulus and Remus are born on 1 October 2024." }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"Con CRISPR gli scienziati fanno venti", after:".", en:"With CRISPR the scientists make twenty …",
-        opts:["modifiche","cuccioli","denti"], ok:0,
-        good:"Giusto! Venti modifiche.", bad:"No: venti modifiche!", say:"Con CRISPR gli scienziati fanno venti modifiche.", sayEn:"With CRISPR the scientists make twenty changes." } },
+      fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"Gli scienziati prendono le cellule di un lupo grigio.", en:"The scientists take the cells of a grey wolf.", ok:"v", good:"Giusto! È vero.", bad:"No, è vero!", fact:"È vero! Il DNA antico è solo un modello: le cellule sono di un lupo di oggi.", factEn:"It's true! The ancient DNA is only a model: the cells come from a wolf of today." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lupo o metalupo?" },
       { k:"p", it:"I cuccioli sono grandi, forti e bianchi. Ma molti scienziati dicono: «Sono lupi grigi modificati, non veri metalupi».", en:"The pups are big, strong and white. But many scientists say: 'They're modified grey wolves, not real dire wolves.'" },
-      { k:"p", it:"Hanno venti modifiche, ma tutto il resto del loro DNA è di lupo grigio.", en:"They have twenty changes, but all the rest of their DNA is grey wolf." }
+      { k:"p", it:"Hanno venti modifiche, ma tutto il resto del loro DNA è di lupo grigio.", en:"They have twenty changes, but all the rest of their DNA is grey wolf." }, { k:"fox", it:"Lupi così grandi? Io sono solo una volpe. Ho un po' paura!", en:"Wolves that big? I'm only a fox. I'm a bit scared!" }
     ]},
     /* question 3 · format B "Chi è più grande?" */
     { type:"quiz", q:"confronto", cta:"Continua", ask:"Chi è più grande: un metalupo o un lupo grigio?", askEn:"Which is bigger: a dire wolf or a grey wolf?",
@@ -278,9 +269,8 @@ gemelle: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Hong Kong, novembre 2018" },
       { k:"fig", f:"congresso" },
-      { k:"p", it:"Finora abbiamo parlato di animali. Oggi parliamo di persone: è la storia più discussa di CRISPR.", en:"So far we've talked about animals. Today we talk about people: it's the most debated story in CRISPR." },
       { k:"p", it:"Nel novembre 2018 a Hong Kong c'è un grande congresso di scienziati.", en:"In November 2018 there's a big conference of scientists in Hong Kong." },
-      { k:"p", it:"Uno scienziato cinese, He Jiankui, fa un annuncio: «Sono nate due gemelle. Ho cambiato il loro DNA con CRISPR».", en:"A Chinese scientist, He Jiankui, makes an announcement: 'Twin girls have been born. I changed their DNA with CRISPR.'" }
+      { k:"p", it:"Uno scienziato cinese, He Jiankui, fa un annuncio: «Sono nate due gemelle. Ho cambiato il loro DNA con CRISPR».", en:"A Chinese scientist, He Jiankui, makes an announcement: 'Twin girls have been born. I changed their DNA with CRISPR.'" }, { k:"p", it:"È la storia più discussa di CRISPR.", en:"It's the most debated story in CRISPR." }
     ]},
     /* question 1 · format 1 "Scegli la risposta" */
     { type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa annuncia He Jiankui?", askEn:"What does He Jiankui announce?",
@@ -293,10 +283,7 @@ gemelle: {
       { k:"p", it:"Vuole chiudere una porta, il gene CCR5, per proteggere le bambine dal virus HIV. Il loro papà ha l'HIV.", en:"He wants to close a door, the CCR5 gene, to protect the girls from the HIV virus. Their dad has HIV." }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"He Jiankui cambia il DNA di due", after:".", en:"He Jiankui changes the DNA of two …",
-        opts:["gemelle","maiali","zanzare"], ok:0,
-        good:"Giusto! Due gemelle.", bad:"No: due gemelle!", say:"He Jiankui cambia il DNA di due gemelle.", sayEn:"He Jiankui changes the DNA of two twin girls." } },
+      fallback:{ type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «twins».", toks:["He", "Jiankui", "cambia", "il", "DNA", "di", "due", "gemelle."], ok:7, en:"He Jiankui changes the DNA of two twin girls.", good:"Giusto! Gemelle = twins.", bad:"No: gemelle = twins." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una linea rossa" },
       { k:"p", it:"Il mondo è scioccato. Una modifica negli embrioni passa anche ai figli dei figli, per sempre.", en:"The world is shocked. A change in embryos also passes to the children's children, for ever." },
@@ -306,8 +293,7 @@ gemelle: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something very small is talking.",
       clues:[ "All'inizio sono solo poche cellule.", "Dopo nove mesi divento un bambino.", "Se cambi il mio DNA, cambi anche i miei figli." ],
       cluesEn:[ "At the start I'm just a few cells.", "After nine months I become a baby.", "If you change my DNA, you change my children too." ],
-      opts:["un globulo rosso","un embrione","un virus"], ok:1, tag:"Bravissimo!",
-      solved:"Sono un embrione: il primo inizio di ogni persona.", solvedEn:"I'm an embryo: the very beginning of every person." },
+      opts:["un globulo rosso","un embrione","un virus"], ok:1, solved:"Sono un embrione: il primo inizio di ogni persona.", solvedEn:"I'm an embryo: the very beginning of every person." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il processo" },
       { k:"p", it:"Nel dicembre 2019 un tribunale cinese condanna He Jiankui a tre anni di prigione.", en:"In December 2019 a Chinese court sentences He Jiankui to three years in prison." },
@@ -318,7 +304,7 @@ gemelle: {
       en:"He Jiankui goes to prison for three years.", say:"He Jiankui va in prigione per tre anni.", sayEn:"He Jiankui goes to prison for three years." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"E adesso, chi decide?" },
-      { k:"p", it:"Gli scienziati, i governi o i cittadini? Chi decide che cosa si può fare con CRISPR?", en:"Scientists, governments or citizens? Who decides what can be done with CRISPR?" },
+      { k:"p", it:"Gli scienziati, i governi o i cittadini? Chi decide che cosa si può fare con CRISPR?", en:"Scientists, governments or citizens? Who decides what can be done with CRISPR?" }, { k:"fox", it:"È una domanda difficile, anche per una volpe.", en:"It's a hard question, even for a fox." },
       { k:"p", it:"Nell'ultima lezione tocca a te.", en:"In the last lesson it's your turn." }
     ]},
     { type:"end" }
@@ -342,16 +328,16 @@ decide: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Tocca a te" },
       { k:"fig", f:"bilancia" },
-      { k:"p", it:"Ultima lezione! Hai visto maiali, zanzare, lupi e bambini. Oggi non c'è una sola risposta giusta.", en:"Last lesson! You've seen pigs, mosquitoes, wolves and babies. Today there's no single right answer." },
+      { k:"p", it:"Hai visto maiali, zanzare, lupi e bambini. Ora arriva la domanda più difficile: non c'è una sola risposta giusta.", en:"You've seen pigs, mosquitoes, wolves and babies. Now comes the hardest question: there's no single right answer." },
       { k:"p", it:"CRISPR è uno strumento potente. È come un coltello: può servire per cucinare o per fare male.", en:"CRISPR is a powerful tool. It's like a knife: it can be used to cook or to hurt." },
       { k:"p", it:"Per questo i paesi fanno delle regole. Ma ogni paese ha le sue.", en:"That's why countries make rules. But every country has its own." }
     ]},
     /* question 1 · format E "La volpe chiede" (fox chat) */
     { type:"quiz", q:"chat", cta:"Continua",
       turns:[ { fox:{ it:"In Italia si può cambiare il DNA di un embrione per far nascere un bambino?", en:"In Italy, can you change an embryo's DNA to have a baby?" },
-                opts:[ { it:"No, la legge lo vieta.", en:"No, the law bans it.", ok:true }, { it:"Sì, basta pagare.", en:"Yes, you just have to pay." } ] },
-              { fox:{ it:"E una medicina come quella di Victoria, che cambia le cellule del sangue?", en:"And a medicine like Victoria's, which changes blood cells?" },
-                opts:[ { it:"Sì: in Europa è approvata dal 2024.", en:"Yes: in Europe it has been approved since 2024.", ok:true }, { it:"No, CRISPR è sempre vietato.", en:"No, CRISPR is always banned." } ] } ],
+                opts:[ { it:"No, la legge lo vieta.", en:"No, the law bans it.", ok:true }, { it:"Sì, basta pagare.", en:"Yes, you just have to pay." }, { it:"Sì, ma solo la domenica.", en:"Yes, but only on Sundays." } ] },
+              { fox:{ it:"E una medicina CRISPR che cambia le cellule del sangue di un malato?", en:"And a CRISPR medicine that changes a patient's blood cells?" },
+                opts:[ { it:"Sì: in Europa è approvata dal 2024.", en:"Yes: in Europe it has been approved since 2024.", ok:true }, { it:"No, CRISPR è sempre vietato.", en:"No, CRISPR is always banned." }, { it:"Sì, ma solo per i lupi.", en:"Yes, but only for wolves." } ] } ],
       end:{ it:"Esatto! Le regole dipendono da che cosa cambi: le cellule di un malato, o un embrione.", en:"Exactly! The rules depend on what you change: a patient's cells, or an embryo." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Tre domande" },
@@ -359,10 +345,7 @@ decide: {
       { k:"p", it:"Una cura che costa due milioni di dollari, per esempio, è giusta se solo i ricchi possono averla?", en:"A cure that costs two million dollars, for example: is it fair if only rich people can have it?" }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"Gli esperti chiedono: è sicuro? È giusto? E chi", after:"?", en:"Experts ask: is it safe? Is it fair? And who …?",
-        opts:["paga","mangia","dorme"], ok:0,
-        good:"Giusto! Chi paga?", bad:"No: chi paga?", say:"Gli esperti chiedono: è sicuro? È giusto? E chi paga?", sayEn:"Experts ask: is it safe? Is it fair? And who pays?" } },
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa chiedono gli esperti?", askEn:"What do the experts ask?", opts:[{ it:"È sicuro? È giusto? Chi paga?", en:"Is it safe? Is it fair? Who pays?" }, { it:"È grande? È bello? Chi vince?", en:"Is it big? Is it beautiful? Who wins?" }, { it:"È vicino? È nuovo? Chi viene?", en:"Is it near? Is it new? Who's coming?" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Tre domande semplici, ma le risposte sono difficili.", factEn:"Three simple questions, but the answers are hard." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Le regole nel mondo" },
       { k:"photo", f:"parlamento" },
@@ -377,13 +360,13 @@ decide: {
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"E tu?" },
       { k:"p", it:"Un maiale che non si ammala? Zanzare che scompaiono? Un lupo che torna?", en:"A pig that doesn't get ill? Mosquitoes that disappear? A wolf that comes back?" },
-      { k:"p", it:"Non c'è una risposta per tutti. Ma ora conosci i fatti, e puoi decidere anche tu.", en:"There's no answer for everyone. But now you know the facts, and you can decide too." }
+      { k:"p", it:"Non c'è una risposta per tutti. Ma ora conosci i fatti, e puoi decidere anche tu.", en:"There's no answer for everyone. But now you know the facts, and you can decide too." }, { k:"fox", it:"Io non ho ancora deciso. E tu?", en:"I haven't decided yet. And you?" }
     ]},
     /* question 4 · format G "Ripeti a voce" (speaking) */
     { type:"quiz", q:"ripeti", cta:"Continua", line:"Ora posso decidere anche io.", en:"Now I can decide too." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Fine del viaggio" },
-      { k:"p", it:"Dal DNA nel castello di Miescher fino alle domande di oggi: hai fatto un lungo viaggio!", en:"From DNA in Miescher's castle to today's questions: you've come a long way!" },
+      { k:"p", it:"Da una fattoria fino alle domande di oggi: hai fatto un lungo viaggio!", en:"From a farm to today's questions: you've come a long way!" },
       { k:"p", it:"Grazie, e alla prossima!", en:"Thank you, and see you next time!" }
     ]},
     { type:"end" }
@@ -398,6 +381,7 @@ decide: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
+  "deciso":"decided", "volpe":"fox", "tredicimila":"thirteen thousand", "farlo":"do it", "furba":"clever",
   "ricevono":"(they) receive", "generazione":"generation", "spande":"si spande = spreads", "diminuiscono":"(they) decline, become fewer", "pochissime":"very few",
   "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
   "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
