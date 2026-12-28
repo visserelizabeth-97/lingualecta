@@ -53,3 +53,9 @@
 
 ## Cookbook (PR #19, live)
 - Inside only "N di 11 ricette" and the recipe names (locked ones greyed). No contents heading, help text, regions, course/module names or Go buttons.
+
+## Home and Italian after the check of the 4 main pages (user, 28 Dec 2026)
+- The user saw alternatives for all four pages. Library and Discoveries stay exactly as they are.
+- Home: the big card says where the learner is ("La pizza · Lesson 3 of 4") or how long a new course is ("4 short lessons"). "Trending" keeps its name; it shows only courses that are not started yet, with the number of lessons. The Words, Grammar and Phrases tiles (13 Dec) are gone from Home.
+- Practise says "10 quick questions" in place of "11 to review": a round always has 10 questions.
+- Italian: a tile that is still at zero shows what there is to learn (300 words, 22 steps, 48 phrases). Grammar is counted in "steps", not "patterns".
