@@ -1,0 +1,163 @@
+/* The pages around the scenes, the list of formats, and the plan. */
+{
+const CO = [["violet", "Violet", "Clear and warm. Easy to tell apart from blue and orange.", "#6d4fa8"], ["plum", "Plum", "Warmer and more red. Closer to the orange buttons.", "#7d3f86"], ["lavender", "Lavender", "ChatGPT's colour. Soft and grey, and close to the blue of Grammar.", "#79629a"]];
+const C = [
+ { id: "pizza", t: "La pizza", e: "Pizza: From the Street to the Oven", img: "../../images/pizza-da-michele.jpg", b: "Una serata in pizzeria", be: "An evening at the pizzeria", w: "Order for you and the fox, notice the waiter's mistake, and tell the story of the queen.", s: "done",
+   l: [["Pizza a portafoglio", "In fila per la pizza", "Buy *la pizza* from *il venditore* in *la strada*. Pay from *il portafoglio*."], ["Il pomodoro arriva dall'America", "Al mercato", "Buy *il pomodoro* and a small *pianta*. “Costano come *l'oro*!”"], ["La Margherita", "Verde, bianco, rosso", "Tell a friend about *la regina*, *il re* and *la bandiera*. Ask for more *basilico*."], ["Facciamo la pizza", "In cucina con la nonna", "Follow her voice: *la farina*, *l'impasto*, *la pala*, *il forno*."]] },
+ { id: "pasta", t: "I segreti della pasta", e: "Secrets of Italian Pasta", img: "../../images/cover-pasta-carbonara.jpg", b: "Una cena tra amici", be: "Dinner with friends", w: "Bring something, cook a carbonara together, ask for things at the table, and make a toast.", s: "next",
+   l: [["Chi ha inventato la pasta?", "Vero o leggenda?", "Somebody tells the story of *il mercante* and his *viaggio*. You say: “È una *leggenda*!”"], ["I mangiamaccheroni", "Si mangia con le mani?", "Street food in *la strada*. Can you eat it with *le mani*? And watch out for *la macchina*!"], ["Perché tante forme?", "Nel negozio di pasta", "Describe *la forma* you want: *la farfalla* or *l'orecchio*? Ask for the right *sugo*."], ["La carbonara", "Che cosa manca?", "A call from the supermarket: *l'uovo*, *il formaggio* or *il pepe*? And where is *la padella*?"]] },
+ { id: "dna", t: "Il libro della vita", e: "How DNA Works", img: "../../images/cover-dna-castello.jpg", b: "Un pranzo in famiglia", be: "Sunday lunch with the family", w: "Who looks like whom? Talk about eyes and hair, and explain DNA to the grandmother.", s: "",
+   l: [["Il DNA in un castello", "Visita al castello", "Follow a guide through *il castello*. Ask about *la scoperta* and *il corpo*."], ["Quattro lettere", "Come si scrive?", "Spell your name on the phone, *lettera* by *lettera*. Buy *il libro*, or *la coppia* of books."], ["La scala a chiocciola", "La foto giusta", "Describe *la foto* so that your friend finds it: *la scala*, *la forma*, *la scienziata*."], ["Il libro di ricette", "La ricetta segreta", "Ask the grandmother for *la ricetta*. Is it *simile* to yours? “È nei *geni*!”"], ["Un errore di stampa", "C'è un errore", "Your name is wrong at the doctor's: *l'errore*, *correggere*, *il sangue*."]] },
+ { id: "crispr", t: "CRISPR: le forbici del DNA", e: "CRISPR: From Bacteria to Medicine", img: "../../images/cover-crispr-forbici.jpg", b: "Un'intervista alla radio", be: "A radio interview", w: "You are the guest. Understand the questions and explain CRISPR in simple words.", s: "",
+   l: [["Una guerra nello yogurt", "Dal medico", "“È *un virus* o *un batterio*?” Say how you feel. Who is *il nemico* this time?"], ["Le saline di Alicante", "Un posto strano", "Tell a friend about a *rosa* lake full of *sale*. “Puoi *ripetere*?”"], ["La memoria dei batteri", "Una copia della chiave", "Get *una copia* of your key. They *tagliare* it while you wait. Can you *riconoscere* yours?"], ["Le forbici con il GPS", "Una visita guidata", "Follow *la guida* and *trovare* the right room. Who won *il premio*?"], ["Taglia, cuci, correggi", "Si può riparare?", "Can they *riparare* your bike? Hand over *lo strumento*, and write your number with *la matita*."], ["La cura di Victoria", "In farmacia", "Explain *il dolore*. What is *la cura*? When will you *guarire*?"], ["Il piccolo KJ", "Dal sarto", "Clothes *su misura* for *il bambino*, in a *raro* colour."], ["CRISPR nel piatto", "Che cosa compro?", "*Comprare* a *pomodoro* at *il mercato* and ask where it comes from."]] },
+ { id: "crispr2", t: "CRISPR: chi decide?", e: "CRISPR 2: Who Decides?", img: "../../images/cover-chi-lupi.jpg", b: "Tu che cosa ne pensi?", be: "What do you think?", w: "A dinner with a discussion. Say what you think, agree, disagree and change your mind.", s: "",
+   l: [["Il maiale che non si ammala", "Un giorno in fattoria", "Help at *la fattoria*, feed *il maiale* and close *la porta*."], ["Le zanzare di Terni", "Una zanzara in camera", "Call the hotel reception: there is *una zanzara*! Can they make it *scomparire*? And can you get *una malattia*?"], ["Il ritorno del metalupo", "Al parco naturale", "A ranger tells you about *il lupo* and a *bianco* *cucciolo*. Will it *tornare*?"], ["Due gemelle in Cina", "Le nuove vicine", "Meet *le gemelle* next door. “Dove siete *nate*?”"], ["Chi decide?", "Le regole di casa", "Make *la regola* with your flatmates. What is *giusto*? What do you *vietare*?"]] },
+ { id: "marchi", t: "I marchi italiani", e: "Italian Brands that Conquered the World", img: "../../images/ph-vespa2.jpg", b: "Una domenica in Vespa", be: "A Sunday on a Vespa", w: "Rent a Vespa, stop for coffee, find sunglasses, and ask for help when it won't start.", s: "",
+   l: [["Nutella", "A colazione", "*Spalmare* *la crema* on your bread. Is there *la nocciola* in it?"], ["La moka Bialetti", "Il primo caffè", "A friend explains by phone: first *l'acqua*, then *il caffè*, then *il fuoco*."], ["Barilla", "La pausa pranzo", "Get *il pranzo* at *il negozio*. How many in *la scatola*?"], ["Vespa", "A noleggio", "Rent one: which *colore*? Check *la ruota* and *il motore*. Can you *guidare*?"], ["Fiat 500", "C'è posto?", "Ask for a lift in a very *piccolo* *auto*. Is there *un posto*?"], ["Ferrari", "Chi vince?", "Follow *la corsa* on the radio. Is the *rosso* one *veloce*?"], ["Olivetti", "Il nuovo lavoro", "Your first day: meet *il lavoratore* beside you, start *il computer*, *scrivere* a message."], ["Luxottica", "Dall'ottico", "Choose *gli occhiali*. For *la montagna*, or like somebody *famoso*?"]] },
+ { id: "pompei", t: "Pompei", e: "Pompeii", img: "../../images/cover-pompei-mattina.jpg", b: "Una mattina agli scavi", be: "A morning at the ruins", w: "Buy tickets, follow the audio guide, lose your friend and find each other again by phone.", s: "",
+   l: [["Una mattina a Pompei", "Dal fornaio", "Buy *il pane* from *il fornaio*. Which *strada* goes to the ruins?"], ["I muri parlano", "Un messaggio per te", "Read *la scritta* on *il muro* and leave *un messaggio* back."], ["Gladiatori all'anfiteatro", "Allo spettacolo", "Find your seat in *l'anfiteatro*. Which *gladiatore* will *combattere*?"], ["Il giorno del Vesuvio", "Che tempo fa?", "Before you climb *il vulcano*: is that *una nuvola* or *la cenere*?"], ["Le forme nella cenere", "Un braccio nel gesso", "A friend has an arm in *il gesso*. There was *un buco* in the street. Say which *forma* you see in it: a mammoth?"], ["Pompei ritrovata", "Due biglietti, per favore", "Buy *il biglietto* and ask what *il visitatore* can see at *lo scavo*."]] },
+ { id: "ice", t: "Gli animali dell'era glaciale", e: "Ice Age Animals", img: "../../images/ig-mammut-909a3b.jpg", b: "Una giornata al museo", be: "A day at the museum", w: "Follow the guide, answer a child's questions, and describe your favourite animal.", s: "",
+   l: [["Il mammut lanoso", "Che freddo!", "Get dressed for *la neve*. You need a coat with *il pelo* of *un mammut*!"], ["La tigre dai denti a sciabola", "Dal dentista", "“Apra *la bocca*!” Say which one of *i denti* hurts. Even *il gatto* waits."], ["Il bradipo gigante", "Una passeggiata nel parco", "What is in *l'albero*? Look between *le foglie*. *Un bradipo*?"], ["Il metalupo", "Che animale è?", "Describe an animal with a big *testa* that lives in *un branco*. Your friend guesses: *il lupo*!"]] }
+];
+/* the last lesson of a course has no short scene: the big one follows it */
+C.forEach(c => { c.all = c.l; c.l = c.l.slice(0, -1); });
+
+/* one phrase to save per scene: the short scenes in order, then the big one */
+const PH = {
+  pizza: [["Una pizza a portafoglio, per favore.", "A folded pizza, please."], ["Quanto costano i pomodori?", "How much are the tomatoes?"], ["Ancora un po' di basilico, per favore.", "A little more basil, please."], ["Un tavolo vicino al forno, per favore.", "A table near the oven, please."]],
+  pasta: [["È vero o è una leggenda?", "Is it true, or is it a legend?"], ["Si mangia con le mani?", "Do you eat it with your hands?"], ["Quale sugo va bene con questa pasta?", "Which sauce goes well with this pasta?"], ["Mi passi il formaggio, per favore?", "Can you pass me the cheese, please?"]],
+  dna: [["A che ora chiude il castello?", "What time does the castle close?"], ["Lettera per lettera, per favore.", "Letter by letter, please."], ["Mi puoi mandare la foto?", "Can you send me the photo?"], ["Mi dai la ricetta?", "Will you give me the recipe?"], ["Siete molto simili!", "You two are very alike!"]],
+  crispr: [["È un virus o un batterio?", "Is it a virus or a bacterium?"], ["Che posto strano!", "What a strange place!"], ["Vorrei una copia di questa chiave.", "I'd like a copy of this key."], ["Non trovo la mia guida.", "I can't find my guide."], ["Si può riparare?", "Can it be repaired?"], ["Ho un dolore qui.", "I have a pain here."], ["Vorrei una giacca su misura.", "I'd like a made-to-measure jacket."], ["Che cosa dice la legge?", "What does the law say?"]],
+  crispr2: [["Chiudi la porta, per favore!", "Close the door, please!"], ["C'è una zanzara in camera!", "There's a mosquito in the room!"], ["Quando tornano i lupi?", "When do the wolves come back?"], ["Dove siete nate?", "Where were you born? (to two women)"], ["Secondo me non è giusto.", "I don't think it's fair."]],
+  marchi: [["Ci sono nocciole dentro?", "Are there hazelnuts in it?"], ["Il caffè è pronto!", "The coffee is ready!"], ["A che ora è il pranzo?", "What time is lunch?"], ["Posso guidare io?", "Can I drive?"], ["C'è posto per me?", "Is there room for me?"], ["Com'è veloce!", "It's so fast!"], ["Il mio computer non funziona.", "My computer doesn't work."], ["Dove sono i miei occhiali?", "Where are my glasses?"]],
+  pompei: [["Il pane è fresco?", "Is the bread fresh?"], ["C'è un messaggio per me?", "Is there a message for me?"], ["Dov'è l'anfiteatro?", "Where is the amphitheatre?"], ["C'è una nuvola sul vulcano.", "There's a cloud over the volcano."], ["Attenzione, c'è un buco!", "Watch out, there's a hole!"], ["Due biglietti, per favore.", "Two tickets, please."]],
+  ice: [["Che freddo! C'è la neve!", "It's so cold! There's snow!"], ["Mi fanno male i denti.", "My teeth hurt."], ["Che cosa c'è sull'albero?", "What's in the tree?"], ["Che testa grande!", "What a big head!"]]
+};
+C.forEach(c => { c.p = PH[c.id]; c.bp = c.p[c.p.length - 1]; });
+
+/* the learner in the pictures: pizza finished and three scenes played, pasta half done */
+const DONE = { pizza: 4, pasta: 2 }, by = id => C.find(c => c.id === id);
+const big = id => { const c = by(id); return { big: 1, c, t: c.b, en: c.be, img: c.img, ph: c.bp, min: 7 }; };
+const short = (id, i, en, img, pos) => { const c = by(id); return { c, i, t: c.l[i][1], en, img, pos, ph: c.p[i], min: 3 }; };
+const YOURS = [short("pizza", 2, "Tell a friend about the queen's pizza"), short("pizza", 1, "Buy tomatoes at the market"), short("pizza", 0, "Buy a pizza in the street")];
+const TOP = big("pizza");
+const REC = [short("pasta", 0, "Do you believe the story?", "../../images/cover-pasta-marcopolo.jpg", "30% 50%"), short("pasta", 1, "Eat in a street in Naples", "../../images/cover-pasta-napoli.jpg"), big("pasta")];
+const MORE = ["marchi", "pompei", "dna", "ice", "crispr", "crispr2"].map(big);
+
+const mk = s => esc(s).replace(/\*([^*]+)\*/g, "<i lang=\"it\">$1</i>");
+const NAV = '<div class="nav"><span>Home</span><span>Library</span><span>Discoveries</span><b>Italian</b></div>';
+const CHEV = ic('<path d="m9 6 6 6-6 6"/>', 16);
+const bigb = (cls, i, t, s, tag = "div", at = "") => `<${tag} class="big ${cls}" ${at}><span class="ic">${ic(I[i], 23)}</span><span class="t"><b>${t}</b><span>${s}</span></span><span class="pl">${PLAY}</span></${tag}>`;
+const ph = (b, nav = 1, scr) => `<div class="ph fix"><div class="bd${scr ? " scr" : ""}">${b}</div>${nav ? NAV : ""}</div>`;
+const tile = (k, i, n, l, s) => `<div class="ti ${k}"><span class="ic">${ic(I[i], 20)}</span><b>${n}</b><strong>${l}</strong><span>${s}</span></div>`;
+const T3 = tile("", "words", 48, "Words", "0 mastered") + tile("g", "grammar", 2, "Grammar", "patterns") + tile("p", "phrases", 3, "Phrases", "saved");
+const top = `<div class="h1">Italian<span class="lvl">A1</span></div><div class="pod"><img src="fox.svg" alt=""><div><i>Phrase of the day</i><b>Come stai?</b><span>Tap to translate</span></div></div>`;
+const rec = '<div class="rec"><h4>Recently saved</h4><div><b>il fungo</b><span>mushroom</span></div><div><b>la regina</b><span>queen</span></div></div>';
+const H = '<div class="h1">Italian in Action</div>';
+/* the big scene: built like "Ripassa il corso", with a small photo. The same on the course page and the Italian page */
+const bsc = (s, lab, sub, btn, cls = "") => `<div class="bsc ${cls}"><img src="${s.img}" alt=""><div>${lab ? `<i>${lab}</i>` : ""}<b>${s.t}</b><span>${sub}</span></div><span class="bgo">${btn}</span></div>`;
+
+/* ---------- the Italian in Action page, which you can tap ---------- */
+const sub = s => `${s.c.t}`;
+const nrow = (s, k) => `<button class="nrow" data-k="${k}"><img src="${s.img}" alt="" style="object-position:${s.pos || "50% 50%"}"><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`;
+const ALL = { top: TOP }; YOURS.forEach((s, i) => ALL["y" + i] = s); REC.forEach((s, i) => ALL["r" + i] = s); MORE.forEach((s, i) => ALL["m" + i] = s);
+const listHTML = () => `${H}<div style="height:12px"></div>${bigb("v", "ciak", TOP.t, "Recommended for you", "button", 'data-k="top"')}
+  <div class="pan"><h4>Your scenes</h4><div class="yline"><button data-k="y0"><i>✓</i><b>${YOURS[0].t}</b></button><button data-k="all">See all ${YOURS.length}${CHEV}</button></div></div>
+  <div class="pan"><h4>New scenes</h4><p class="grp v">Recommended for you</p>${REC.map((s, i) => nrow(s, "r" + i)).join("")}<p class="grp">More scenes</p>${MORE.map((s, i) => nrow(s, "m" + i)).join("")}</div>`;
+/* what you see after a tap on a scene, before it starts */
+const sheetHTML = s => { const n = s.c.all.length, d = DONE[s.c.id] || 0, full = d >= n;
+  const state = full ? "✓ You finished this course" : d ? `${d} of ${n} lessons done` : `${n} lessons, not started yet`;
+  const less = s.big ? "" : `<span>Lesson ${s.i + 1}: ${s.c.l[s.i][0]}</span>`, lessDone = !s.big && d > s.i;
+  const second = full || lessDone ? "" : d ? "Finish the course first" : "Do the course first";
+  return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>${s.t}</h4><p>${s.en} · ${s.big ? 7 : 3} min</p>
+    <div class="cbox"><small>From the course</small><div><img src="${s.c.img}" alt=""><span><b>${s.c.t}</b>${less}<span class="${full ? "okk" : ""}">${state}</span></span></div>${d ? `<div class="cbar"><i style="width:${100 * d / n}%"></i></div>` : ""}</div>
+    ${d ? "" : '<p class="why">This scene uses words from that course. It is easier if you do the course first, but you can also start now.</p>'}
+    <button class="vb go1">Azione!</button>${second ? `<button class="vb gh go2">${second}</button>` : ""}</div>`; };
+const allHTML = () => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${YOURS.length} played</p>${YOURS.map((s, i) => `<button class="nrow noimg" data-k="y${i}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`;
+const openSheet = (p, h) => { $$(".shade", p).forEach(x => x.remove()); const s = el(`<div class="shade">${h}</div>`); p.append(s); const x = () => s.remove(); $(".shx", s).onclick = x; s.onclick = e => { if (e.target === s) x(); }; wireList(p, s);
+  const say = (b, t) => { if (!b) return; const o = b.textContent; b.onclick = () => { b.textContent = t; setTimeout(() => b.textContent = o, 1700); }; };
+  const g1 = $(".go1", s); if (g1) { const n0 = $("h4", s).textContent; if (n0 === "Verde, bianco, rosso") g1.onclick = () => { x(); $("#heroPhone").scrollIntoView(); }; else if (n0 === "Una serata in pizzeria") g1.onclick = () => { x(); $("#big").scrollIntoView(); }; else say(g1, "Not built yet"); } say($(".go2", s), "Opens the course page"); };
+const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => openSheet(p, b.dataset.k === "all" ? allHTML() : sheetHTML(ALL[b.dataset.k])));
+{ const h = $("#listPhone"); h.innerHTML = ph(listHTML(), 1, 1); wireList($(".ph", h), h);
+  const a = $("#allPhone"); a.innerHTML = ph(listHTML(), 1, 0); $(".ph", a).append(el(`<div class="shade">${allHTML()}</div>`)); wireList($(".ph", h), a); $$("#allPhone .shx").forEach(b => b.onclick = null); $$("#allPhone [data-k]").forEach(b => { b.tabIndex = -1; b.onclick = null; });
+  $("#before").innerHTML = [["Course finished", TOP, "Nothing extra to choose. You see which course it belongs to."], ["Course half done", REC[2], "You can start now, or finish the course first."], ["Course not started", MORE[0], "The course gets its own button, with one line that says why."]].map(([t, s, d]) => `<div class="opt o3"><div class="oh"><h3>${t}</h3></div><p class="ot">${d}</p><div class="ph fix still"><div class="bd">${listHTML()}</div>${NAV}<div class="shade">${sheetHTML(s)}</div></div></div>`).join("");
+  $$("#before .ph button:not(.psv)").forEach(b => { b.tabIndex = -1; }); }
+
+/* ---------- options that are still open ---------- */
+const O = {
+  tab: { name: "On the Italian page", o: [
+    ["Its own card", 0, "The three tiles stay as they are. Under them stands the scene that is recommended for you, in the same card as on the course page. “See all” opens the Italian in Action page.", ph(top + bigb("", "review", "Practise", "11 to review") + `<div class="tiles">${T3}</div><div class="hrow"><b>Italian in Action</b><span>See all${CHEV}</span></div>` + bsc(TOP, "", "Recommended for you", "Azione!") + rec)],
+  ] },
+};
+
+$("#colours").innerHTML = CO.map(c => `<button class="sw"><span class="a" style="background:${c[3]}">${c[1]}</span><span class="b">${c[2]}</span></button>`).join("");
+
+$$("[data-g]").forEach(box => { const g = box.dataset.g; O[g].o.forEach((o, i) => {
+  const n = el(`<div class="opt o3"><div class="oh"><h3>${o[0]}</h3>${o[1] ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${o[2]}</p><div class="hold">${o[3]}</div></div>`);
+  box.append(n); }); });
+
+/* the course page, as it is now, with the new card */
+const LEN = ["Street pizza in old Naples", "The tomato comes from America", "A pizza for the queen?", "Let's make a pizza"];
+const course = (d, cardx) => ph(`<div class="chd"><small>Cultura · 4 lezioni</small><b>La pizza</b><span>The story of pizza</span></div>${C[0].all.map((l, i) => `<div class="lr"><i class="${i < d ? "ok" : ""}">${i < d ? "✓" : i + 1}</i><span><b>${l[0]}</b><span>${LEN[i]}</span></span></div>`).join("")}${cardx}`, 0);
+$("#courseCards").innerHTML = [
+  ["Course half done", "Always open, but the card says when it works best.", 2, bsc(TOP, "Italian in Action", "Best after all 4 lessons", "Azione!", "soft")],
+  ["Course finished", "Now it stands out, like “Ripassa il corso” does today.", 4, bsc(TOP, "Italian in Action", TOP.en + " · 7 min", "Azione!")],
+  ["Scene played", "A ✓ and no score. You can always play it again.", 4, bsc(TOP, "✓ Done", TOP.en, "Again", "soft dn")]
+].map(([t, d, n, c]) => `<div class="opt o3"><div class="oh"><h3>${t}</h3></div><p class="ot">${d}</p>${course(n, c)}</div>`).join("");
+
+/* ---------- the two playable examples ---------- */
+new Mini($("#heroPhone"), MINI);
+new Lesson($("#bigPhone"), { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG });
+
+/* ---------- the list of exercise formats: tap one and it opens in the phone ---------- */
+const FL = [
+  ["From your lessons, one step harder", [
+    ["Match by ear", "Hear a word, tap what it means.", "Harder: you don't see the Italian. One word comes from an earlier lesson.", "L", "m", F.match([["la pizza", "pizza"], ["il venditore", "the seller"], ["il portafoglio", "the wallet"], ["la strada", "the street"], ["il forno", "the oven"]]), "Duolingo"],
+    ["Put in order", "Build the sentence from words.", "Harder: three words don't belong in it.", "R", "mb", F.order("La Margherita ha i colori della bandiera.", "The Margherita has the colours of the flag.", ["hanno", "le", "del"]), ""],
+    ["Write the missing word", "Type the word that is missing.", "You always do two other exercises with that word first. Harder: no words to choose from.", "W", "mb", [F.match([["il forno", "the oven"], ["la pala", "the peel"], ["il pizzaiolo", "the pizza maker"]]), F.order("Il forno è molto caldo.", "The oven is very hot.", ["molta", "la", "sono"]), F.gap("Il pizzaiolo mette la pizza nel", "forno", ".", "The pizza maker puts the pizza in the oven.")], "Duolingo"],
+    ["Listen and choose", "Which sentence do you hear?", "Harder: whole sentences that sound alike.", "L", "m", F.choose("Sono tredici euro.", "That's thirteen euros.", ["Sono tre euro.", "Sono tredici euro.", "Sono trenta euro."], "venditore"), ""],
+    ["Find the mistake", "Tap the wrong word.", "Harder: you also write the right one.", "RW", "m", F.fix("Il pomodoro è rossa.", 3, "rosso", "The tomato is red."), ""],
+    ["Say it without the text", "Listen, then say it back.", "Harder: the text disappears before you speak.", "LS", "mb", F.repeat("La regina ama la pizza.", "The queen loves pizza.", "giulia"), "Busuu"]]],
+  ["The ones you picked", [
+    ["Answer the waiter", "Say one of the answers, or tap it.", "He reacts to what you say.", "LS", "mb", E.prenotato, ""],
+    ["Quick answers", "Four people say something. What do you say back?", "Now three answers each. If you wait, they say it again.", "LS", "mb", E.botta, ""],
+    ["The waiter gets it wrong", "Hear his mistake, tap it, and tell him.", "Your order now stands under the question. You make the sentence yourself.", "LSW", "mb", E.sbaglia, ""],
+    ["Read the menu", "Find the fox's pizza and order it.", "The menu now stands under the fox's chat.", "RS", "b", E.menu, ""],
+    ["The next table", "Listen to two people. Whose pizza is it?", "Sound first. The text appears when you have the answer.", "L", "mb", E.tavolo, "DuoRadio"],
+    ["The grandmother's message", "Listen and take the right things.", "One of them is a trap: she already has it.", "L", "mb", E.spesa, ""],
+    ["Send a message", "Write back to a friend.", "Now you type it yourself. The ticks show what to say.", "W", "mb", FMSG, ""],
+    ["What do you think?", "Choose your opinion and say it.", "There is no wrong answer.", "S", "b", E.tua, ""]]],
+  ["New, and I would add them", [
+    ["Write what you hear", "Listen and type the whole sentence.", "After a mistake you see which word is missing.", "LW", "mb", F.dict("La pizza è pronta in un minuto.", "The pizza is ready in a minute.", "venditore"), "Duolingo"],
+    ["Say it in Italian", "You see English. You say it in Italian.", "You think of the sentence before you hear it.", "S", "mb", F.say("A table near the oven, please.", "Un tavolo vicino al forno, per favore.", { alts: ["Vorrei un tavolo vicino al forno, per favore."], who: "cameriere", re: ["Certo! Venite con me.", "Of course! Come with me."] }), "Pimsleur"],
+    ["Answer in your own words", "Somebody asks. You answer.", "There are no answers to choose from.", "LS", "mb", F.answer("giulia", "Perché si chiama Margherita?", "Why is it called Margherita?", { it: "È il nome della regina.", en: "It's the queen's name.", has: [/regina/], help: "Who is Margherita in the story?", re: ["Ah, che bella storia!", "Oh, what a lovely story!"] }), "Duolingo"],
+    ["How much is it?", "Listen and write the price.", "Prices with commas are hard to hear, and you need them in every shop.", "LW", "mb", F.price("I pomodori costano due euro e ottanta.", "The tomatoes cost two euros eighty.", 2.8, "venditore"), ""],
+    ["The fox wants something", "Write the missing word for the fox.", "Here sits the grammar step of each learner.", "W", "mb", p => F.gram(G[0])(p), ""]]]
+];
+const TG = { L: "Listen", S: "Speak", W: "Write", R: "Read" };
+{ const box = $("#flist"), pb = $("#fphone"), narrow = matchMedia("(max-width:1020px)"); let cur = null, n = 0;
+  const open = (b, x, go) => { $$(".fr", box).forEach(y => y.setAttribute("aria-pressed", y === b)); if (ACTIVE && pb.contains(ACTIVE.r)) { if (SS) SS.cancel(); ACTIVE.tok++; ACTIVE = null; } pb.innerHTML = ""; cur = b; put(); const m = new Mini(pb, { img: "fox.svg", place: "", steps: [].concat(x[5]) }); if (go) setTimeout(() => { if (m.r.isConnected) m.play(); }, 0); };
+  const put = () => { if (narrow.matches) cur.after(pb); else $("#fcol").append(pb); }; narrow.onchange = put;
+  FL.forEach(([t, L]) => { box.append(el(`<h3>${t}</h3>`)); L.forEach(x => { n++; const b = el(`<button class="fr" aria-pressed="false"><span class="nr">${n}</span><span class="fx"><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}${x[6] ? ` <em>Idea: ${x[6]}.</em>` : ""}</small></span><span class="tgs">${[...x[3]].map(k => `<i class="t${k}">${TG[k]}</i>`).join("")}<u>${x[4] === "mb" ? "Both" : x[4] === "m" ? "Miniscene" : "Big scene"}</u></span></button>`); b.onclick = () => open(b, x, 1); box.append(b); if (n === 1) open(b, x); }); });
+  $("#fcount").textContent = n; }
+
+/* ---------- how words come back ---------- */
+const MIX = [
+  ["After your very first lesson", "Nothing to repeat yet, so everything is from today.", [
+    ["Match by ear", "la pizza, il venditore, il portafoglio, la strada", "Today"], ["Answer in your own words", "Che pizza prendi?", "Today"], ["Put in order", "Il venditore piega la pizza in quattro.", "Today"], ["Write the missing word", "Il ___ vende la pizza per strada.", "Today"], ["Write what you hear", "La strada è piena di gente.", "Today"], ["The fox wants something", "Due ___, per favore.", "Grammar"], ["Listen and choose", "Sono tre euro.", "Today"], ["Say it in Italian", "Una pizza a portafoglio, per favore.", "Today"]]],
+  ["After pizza lesson 3", "This is the miniscene you can play at the top.", [
+    ["Match by ear", "la regina, la bandiera, il re, il basilico, il pomodoro", "Today", "+ 1 from lesson 2"], ["Answer in your own words", "Che pizza prendi?", "Today"], ["Say it without the text", "La bandiera è verde, bianca e rossa.", "Today"], ["The fox wants something", "Una pizza ___ per la volpe, per favore.", "Grammar"], ["Write the missing word", "La pizza ha i colori della ___!", "Today"], ["Say it in Italian", "Ancora un po' di basilico, per favore.", "Today"], ["How much is it?", "Sono tredici euro e cinquanta.", "Today"], ["Put in order", "Dov'è il mio portafoglio?", "Before", "Pizza, lesson 1"]]],
+  ["In your second course", "Pasta, lesson 2. The pizza words now come back too.", [
+    ["Match by ear", "la foglia, la macchina, la strada, le mani, il forno", "Today", "+ 1 from pizza"], ["Answer in your own words", "Si mangia con le mani?", "Today"], ["Write the missing word", "Mangiano gli spaghetti con le ___.", "Today"], ["Write what you hear", "La macchina fa la pasta lunga.", "Today"], ["The fox wants something", "___ un tavolo libero?", "Grammar"], ["Say it in Italian", "Ancora un po' di basilico, per favore.", "Before", "Pizza, lesson 3: saved phrase"], ["Send a message", "Sono in strada. Mangio la pasta!", "Today"], ["Put in order", "È vero o è una leggenda?", "Before", "Pasta, lesson 1: wrong last time"]]]
+];
+{ const c = $("#mixc"), o = $("#mix"), show = i => { $$("button", c).forEach((b, k) => b.setAttribute("aria-pressed", k === i)); o.innerHTML = `<p class="ot">${MIX[i][1]}</p><ol class="mxl">${MIX[i][2].map(r => `<li><b>${r[0]}</b><span lang="it">${r[1]}</span><i class="${r[2] === "Today" ? "" : r[2] === "Grammar" ? "g" : "o"}">${r[2]}</i>${r[3] ? `<small>${r[3]}</small>` : "<small></small>"}</li>`).join("")}</ol>`; };
+  c.innerHTML = MIX.map(m => `<button>${m[0]}</button>`).join(""); $$("button", c).forEach((b, i) => b.onclick = () => show(i)); show(1); }
+
+/* ---------- grammar demo ---------- */
+let gi = 0; const gshow = go => { const b = $("#gphone"); if (ACTIVE && b.contains(ACTIVE.r)) { if (SS) SS.cancel(); ACTIVE.tok++; ACTIVE = null; } b.innerHTML = ""; const m = new Mini(b, { img: "fox.svg", place: "", steps: [p => F.gram(G[gi])(p)] }); $$("#gchips button").forEach((x, i) => x.setAttribute("aria-pressed", i === gi)); if (go) setTimeout(() => { if (m.r.isConnected) m.play(); }, 0); };
+$("#gchips").innerHTML = G.map(g => `<button>${g.n}</button>`).join(""); $$("#gchips button").forEach((b, i) => b.onclick = () => { gi = i; gshow(1); }); gshow();
+
+const phr = p => `<span class="phr"><b lang="it">${p[0]}</b> ${p[1]}</span>`;
+$("#crs").innerHTML = C.map(c => `<article><h3><span>${c.t}</span>${c.b}</h3><p>${c.w}</p>${phr(c.bp)}<ul>${c.l.map((l, i) => `<li><b>${l[1]}${/[?!]$/.test(l[1]) ? "" : "."}</b> ${mk(l[2])}${phr(c.p[i])}</li>`).join("")}</ul></article>`).join("");
+$$("#colours .sw").forEach((b, i) => { b.onclick = () => { root.dataset.c = CO[i][0]; $$("#colours .sw").forEach((x, k) => x.setAttribute("aria-pressed", k === i)); }; b.setAttribute("aria-pressed", i === 0); });
+}

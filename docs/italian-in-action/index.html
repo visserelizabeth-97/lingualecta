@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italian in Action: designs</title>
+<meta name="claude:search" content="Design proposal for Italian in Action, a new part of the language app LinguaLecta. Shows a playable miniscene with 8 exercises, a playable big scene, a list of 19 exercise formats to try, what research says about learning words, and a plan for repeating words, phrases and grammar. Violet, with a fox. Also called a prototype, mock-up or feature plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div>
+    <h1>Italian in Action</h1>
+    <p>After a lesson you do a miniscene: 8 exercises, one per screen. There is no title page, no scrolling and no “Continua”. The next one comes by itself.</p>
+    <p>A small story runs through them. You order a Margherita with Giulia, and at the end something is missing. Play it with sound on.</p>
+    <p class="hint">The microphone really listens if your browser allows it. The page may reload once after you say yes. You can always type instead.</p>
+    <nav class="jump" aria-label="On this page"><a href="#big">The big scene</a><a href="#formats">All exercises</a><a href="#why">The research</a><a href="#repeat">How words come back</a><a href="#grammar">Grammar</a><a href="#page">The page</a><a href="#courses">All 44 scenes</a></nav>
+  </div>
+  <div id="heroPhone"></div>
+</div></header>
+
+<main>
+<section class="w" id="big"><div class="in"><div class="duo">
+  <div id="bigPhone"></div>
+  <div>
+    <h2>The big scene after a course</h2>
+    <p class="lead">This one keeps the lesson format: story cards that move down, “Continua”, photos and moving drawings. It takes about 7 minutes.</p>
+    <ul class="pts">
+      <li><b>The first page is an exercise</b>A photo, the title, and the waiter who asks you something. The English line and the start button are gone.</li>
+      <li><b>One short line of story per page</b>And always an exercise under it: 11 in all.</li>
+      <li><b>Harder than a lesson</b>In 7 of the 11 you make the Italian yourself, by speaking or typing.</li>
+      <li><b>Words from all 4 lessons</b>And 2 wishes of the fox, with the grammar you find hardest.</li>
+    </ul>
+  </div>
+</div></div></section>
+
+<section class="s" id="formats"><div class="in">
+  <h2>All <span id="fcount">19</span> exercise formats</h2>
+  <p class="lead">Tap one to play it. Every format has one short instruction that is always the same, so nobody has to learn the rules. Somebody speaks first, then comes the question, then the thing to tap.</p>
+  <p class="note warnv">This device has no Italian voice, so the sentences may sound strange here.</p>
+  <div class="fgrid"><div id="flist"></div><div id="fcol"><div id="fphone"></div></div></div>
+  <p class="droppd"><b>Taken out,</b> because you didn't pick them: On the phone, The interpreter, Is that my number? and Follow the voice.</p>
+</div></section>
+
+<section class="w" id="why"><div class="in">
+  <h2>What research says, and what I did with it</h2>
+  <p class="lead">Many of these studies are about word lists or students in a class, not about an app like yours. So they give a direction, not a guarantee.</p>
+  <div class="why">
+    <div class="h"><p>What they found</p><p>In Italian in Action</p></div>
+    <div><p>If you want to write a word yourself, recalling it works better than choosing it from a list.<br><a href="https://www.degruyterbrill.com/document/doi/10.1515/iral-2015-0022/html">Nakata, 2016</a></p><p>In 6 of the 8 exercises of the miniscene you type or speak. Tapping is only for warming up and for building a sentence.</p></div>
+    <div><p>A word you get right once on three different days stays better than a word you get right three times on one day. People remembered more than twice as much.<br><a href="https://www.psychologicalscience.org/?p=193451">Rawson and others, 2018</a></p><p>A miniscene stays short, and the same words come back on other days.</p></div>
+    <div><p>Longer pauses between practice work better for later. This comes from 48 experiments together.<br><a href="https://www.bohrium.com/en/paper-details/the-effects-of-spaced-practice-on-second-language-learning-a-meta-analysis/813033326355939328-6763">Kim and Webb, 2022</a></p><p>After every right answer the pause gets longer.</p></div>
+    <div><p>Grammar works best when you first practise one rule alone, and then mix it with others.<br><a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/dynamic-interplay-between-practice-type-and-practice-schedule-in-a-second-language/C01D682D82EDBD00AF29965FCA57BAF3">Suzuki and Sunada</a></p><p>The lesson explains one rule in the Spotlight. The miniscene mixes it with words and phrases.</p></div>
+    <div><p>Words you say out loud stay better than words you only read, also in a second language.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11111515/">Study with bilinguals, 2024</a></p><p>The microphone comes first. Typing is the second choice, for when you can't speak.</p></div>
+    <div><p>Seeing the right answer after a mistake helps a little: about 5% more words in one study.<br><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12288144/">Study with a web app</a></p><p>First a hint, then the answer, and you write it yourself. At the end the exercise comes back once.</p></div>
+  </div>
+</div></section>
+
+<section id="repeat"><div class="in">
+  <h2>How words, phrases and grammar come back</h2>
+  <p class="lead">Every time a word comes back, it is a bit harder and the pause before it is longer. Here is one word from pizza lesson 3: la bandiera.</p>
+  <ol class="path">
+    <li><small>Day 1</small><b>The lesson</b><p>You read it and hear it in the story.</p></li>
+    <li><small>Day 1</small><b>Miniscene</b><p>First two exercises with the word. Then you write it: “La pizza ha i colori della ___!”</p></li>
+    <li><small>After about 3 days</small><b>The next miniscene</b><p>You hear a whole sentence with it, and write that down.</p></li>
+    <li><small>After about a week</small><b>The big scene</b><p>You use it yourself, in your own sentence.</p></li>
+    <li><small>After about 3 weeks</small><b>Another course</b><p>It takes one of the places for old words. Or you meet it in Practise.</p></li>
+  </ol>
+  <div class="rw"><div><b>Right?</b>One step harder, and a longer pause.</div><div><b>Wrong?</b>One step easier, and back the next day.</div></div>
+
+  <h3 class="sp">What is in a miniscene? It depends on the learner</h3>
+  <div class="gchips" id="mixc"></div>
+  <div id="mix" style="margin-top:18px"></div>
+
+  <div class="cols2">
+    <div><h3>Who gets the places for old things?</h3><p class="ot" style="margin-top:8px">Usually 2 of the 8 exercises, and only from lessons you have done. In this order:</p>
+      <ol class="rules" style="margin-top:14px"><li><b>What you got wrong last time</b></li><li><b>Words whose pause is over</b>The one that waited longest goes first.</li><li><b>Phrases you saved</b>Until you had them right on 3 different days.</li><li><b>Your weakest grammar step</b>It takes the fox's place when the lesson had no Spotlight.</li></ol></div>
+    <div><h3>What the app must learn first</h3><p class="ot" style="margin-top:8px">I looked at how it remembers things now. Four things are missing:</p>
+      <ol class="rules" style="margin-top:14px"><li><b>All 4 lesson words must join</b>Now a word only comes back if the learner presses “Add to My Words”.</li><li><b>The pause must count</b>The app saves a date with every word, but never looks at it.</li><li><b>Phrases need a date too</b>Now they only have a number of right answers.</li><li><b>Practice after a lesson must be remembered</b>Now those answers don't move a word forward.</li></ol></div>
+  </div>
+</div></section>
+
+<section class="w" id="grammar"><div class="in">
+  <h2>Grammar: the fox wants something</h2>
+  <p class="lead">Every learner gets their own grammar step. So each scene has one open place, where the fox wants something and you need that step to ask for it.</p>
+  <div class="gr"><div>
+    <ol>
+      <li><b>Miniscene:</b> the step from the Spotlight in that lesson. If there was none, your weakest one.</li>
+      <li><b>Big scene:</b> two wishes, with the two steps you find hardest.</li>
+      <li><b>Harder now:</b> you type the word, instead of choosing between two sentences.</li>
+      <li><b>Wrong?</b> The blue Refresher card shows the rule, and you try again.</li>
+      <li><b>One wish per step.</b> The fox is hungry, thirsty, tired or lost. That fits in any scene, so I write each wish only once.</li>
+    </ol>
+    <p style="margin-top:28px;font-weight:700">Same scene, different learner. Pick a grammar step:</p>
+    <div class="gchips" id="gchips"></div>
+  </div><div id="gphone"></div></div>
+</div></section>
+
+<section id="page"><div class="in">
+  <h2>The Italian in Action page</h2>
+  <p class="lead">The list you chose. The first phone works: tap a scene, or “See all”.</p>
+  <div class="opts">
+    <div class="opt o3"><div class="oh"><h3>The page</h3></div><p class="ot">Your scenes and New scenes are two separate cards, like Your phrases and Everyday phrases. Your scenes is one line without a photo.</p><div id="listPhone"></div></div>
+    <div class="opt o3"><div class="oh"><h3>After “See all”</h3></div><p class="ot">All scenes you have played, also without photos. Tap one to play it again.</p><div id="allPhone"></div></div>
+    <div class="opt o3"><div class="oh"><h3>What is recommended?</h3></div><p class="ot">Only scenes from a course you finished or started. At most four at a time, in this order:</p>
+      <div><ol class="rules"><li><b>The big scene of a finished course</b>Here: pizza, 4 of 4 lessons.</li><li><b>Miniscenes of lessons you did</b>Here: lessons 1 and 2 of pasta.</li><li><b>The big scene of a course you started</b>Here: pasta, 2 of 4 lessons.</li></ol><p class="ot rl"><b>Nothing started yet?</b> Then nothing is recommended, and you only see New scenes.</p></div></div>
+  </div>
+</div></section>
+
+<section class="w" id="beforeS"><div class="in">
+  <h2>Before a scene starts</h2>
+  <p class="lead">You tap a scene in the list, and this comes up first. It always shows the course that belongs to it. After a lesson you skip this: there the fox asks, and you go straight to the first exercise.</p>
+  <div class="opts" id="before"></div>
+</div></section>
+
+<section class="s" id="tab"><div class="in">
+  <h2>Its place on the Italian page</h2>
+  <p class="lead">Your choice. “Practise” belongs to Words, Grammar and Phrases, so Italian in Action stands under them, on its own.</p>
+  <div class="opts" data-g="tab"></div>
+</div></section>
+
+<section id="course"><div class="in">
+  <h2>The big scene on the course page</h2>
+  <p class="lead">Built like “Ripassa il corso”, with a small photo on the left. The card on the Italian page is the same one.</p>
+  <div class="opts" id="courseCards"></div>
+</div></section>
+
+<section class="w" id="courses"><div class="in">
+  <h2>All 44 scenes, as a first plan</h2>
+  <p class="lead">36 miniscenes and 8 big scenes. The last lesson of a course has no miniscene, because the big scene follows it. For a miniscene you only read the small story that runs through the 8 exercises. The words in violet are the first words of that lesson, and the green line is the phrase you can save.</p>
+  <div class="crs" id="crs"></div>
+</div></section>
+
+<section id="colour"><div class="in">
+  <h2>Which purple?</h2>
+  <p class="lead">Tap one and this whole page changes. I would take Violet: it stays clearly apart from the blue of Grammar and the orange of Words.</p>
+  <div class="cols" id="colours"></div>
+</div></section>
+
+<section class="w" id="build"><div class="in">
+  <h2>Good to know before we build</h2>
+  <div class="three" style="margin-top:28px">
+    <div><h3>Start with pizza</h3><ul><li>First the memory: the four points above. Without them nothing comes back at the right time.</li><li>Then La pizza: 3 miniscenes, 1 big scene and the Italian in Action page.</li><li>You play it on your phone. Then I write the other 7 courses.</li></ul></div>
+    <div><h3>The weak points</h3><ul><li><b>The voices</b>Everybody speaks with your phone's one Italian voice. I only make it higher or lower. Real recordings would help most, later.</li><li><b>The microphone</b>It works in Chrome and Safari, but probably not when the site is opened from an icon on an iPhone's home screen. Typing always works.</li><li><b>The Italian</b>A native speaker should check the new sentences, as with your lessons.</li></ul></div>
+    <div><h3>What disappears</h3><ul><li>“Practise this lesson” and “Ripassa il corso”. Words and grammar stay in Italian › Practise.</li><li>The purple of the second CRISPR course. It needs another colour, or it looks like Italian in Action.</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">
+  <p>Photos: Gatorfan252525 (CC BY-SA 4.0), Stu Spivack (CC BY-SA 2.0), Zacatillo1 (CC BY-SA 4.0), Leandro Neumann Ciuffo (CC BY 2.0), Dimitri Neyt (public domain), Dktue (CC0), Luca Nebuloni (CC BY 2.0), Gary Todd (public domain), Thomas Quine (CC BY 2.0), Livioandronico2013 (CC BY-SA 4.0), Haeferl (CC BY-SA 3.0), Cephas (CC BY-SA 3.0), Nicholas Gemini (CC BY-SA 4.0), a miniature from the “Livre des merveilles” (public domain), all from Wikimedia Commons. The learner's numbers in the pictures are examples.</p>
+  <p style="margin-top:10px">The ideas from other apps: Duolingo on <a href="https://blog.duolingo.com/covering-all-the-bases-duolingos-approach-to-listening-skills/">listening</a>, <a href="https://blog.duolingo.com/covering-all-the-bases-duolingos-approach-to-speaking-skills">speaking</a> and <a href="https://blog.duolingo.com/duoradio-listening-practice">DuoRadio</a>, <a href="https://help.busuu.com/hc/en-gb/articles/19367617005970-Mastering-language-skills-through-speaking-practice">Busuu on speaking</a>, <a href="https://www.pimsleur.com/the_pimsleur_method">the Pimsleur method</a>. Microphone support: <a href="https://caniuse.com/speech-recognition">Can I use</a>.</p>
+</div></footer>
+<script src="ing.js"></script>
+<script src="play.js"></script>
+<script src="lesson.js"></script>
+<script src="formats.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
