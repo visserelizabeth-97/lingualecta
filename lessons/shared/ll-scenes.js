@@ -31,9 +31,7 @@ var TOPICS = [
 var PHRASES = {}, GLOSSES = {};
 [
   ["Una pizza a portafoglio, per favore.", "A folded pizza, please.", "a|pizza|in the style of|wallet|for|favour"],
-  ["Che buon profumo!", "What a good smell!", "what|good|smell"],
   ["Quanto costano i pomodori?", "How much are the tomatoes?", "how much|they cost|the|tomatoes"],
-  ["Sei pomodori, per favore.", "Six tomatoes, please.", "six|tomatoes|for|favour"],
   ["Ancora un po' di basilico, per favore.", "A little more basil, please.", "more, still|a|bit|of|basil|for|favour"],
   ["Dov'è il mio portafoglio?", "Where is my wallet?", "where is|the|my|wallet"],
   ["Un tavolo vicino al forno, per favore.", "A table near the oven, please.", "a|table|near|to the|oven|for|favour"],
@@ -42,7 +40,7 @@ var PHRASES = {}, GLOSSES = {};
 ].forEach(function(p){ PHRASES[p[0]] = p[1]; GLOSSES[p[0]] = p[2].split("|"); });
 
 /* ---------- the scenes ---------- */
-var MIN = 3, MINBIG = 6, C = {}, BY = {};
+var MIN = 2, MINBIG = 6, C = {}, BY = {};
 window.LLCourses.forEach(function(c){ C[c.id] = c; });
 var ALL = LIST.map(function(a){ var p = a[0].split("/"), c = C[p[0]], big = p[1] === "big", l = c.lessons.find(function(x){ return x[0] === p[1]; });
   return BY[a[0]] = { k:a[0], c:c, big:big, lesson:big ? "" : p[1], n:big ? 0 : c.lessons.indexOf(l) + 1, lessonIt:l ? l[1] : "", it:a[1], en:a[2], topic:TOPICS.find(function(t){ return t.id === a[3]; }), img:a[4] ? "images/" + a[4] : "", what:a[5], kw:a[6] || "", min:big ? MINBIG : MIN }; });

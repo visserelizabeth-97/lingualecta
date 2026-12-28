@@ -39,7 +39,7 @@ while (n++ < 900) {
 if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length - 1]);
 var won = (JSON.parse(__store["lingualecta:action"] || "{}").played || {}); if (!won[KEY_]) say("the scene does not count as played");
 var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
-  if (!LS.BY[KEY_].big && sc.steps.length !== 8) say(sc.steps.length + " exercises (a miniscene has 8)");
+  if (!LS.BY[KEY_].big && sc.steps.length !== 5) say(sc.steps.length + " exercises (a miniscene has 5: 1 to 2 minutes)");
   sc.steps.forEach(f => { if (f.words && f.words !== 4) say("F.match has " + f.words + " words, it must be 4"); });
   if (LS.BY[KEY_].big) { if (sc.steps.length > 12) say(sc.steps.length + " exercises (a big scene has 11 or 12: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
   var ty = sc.steps.findIndex(f => f.types); if (ty >= 0 && ty < sc.steps.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");

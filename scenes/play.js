@@ -249,7 +249,7 @@ const F = {
     /* all found: every meaning slides next to its own word, and a small line joins them, as in the lessons */
     await wait(calm() ? 0 : 450); const M = $$(".mw", g), all = [...S, ...M], at = x => { const r = x.getBoundingClientRect(); return [r.left, r.top]; }, was = all.map(at); g.innerHTML = ""; g.classList.add("pr");
     S.forEach(s => { s.removeAttribute("aria-label"); const row = el('<div></div>'); row.append(s, el('<i aria-hidden="true"></i>'), M.find(m => m.dataset.i === s.dataset.i)); g.append(row); });
-    all.forEach((x, k) => { const n = at(x); move(x, [{ transform: `translate(${was[k][0] - n[0]}px,${was[k][1] - n[1]}px)` }, { transform: "none" }], 600); }); $$("i", g).forEach((x, k) => move(x, [{ transform: "scaleX(0)" }, { transform: "none" }], 320, { delay: 520 + k * 90, fill: "backwards" })); p.reads(true); await wait(calm() ? 0 : 1100);
+    all.forEach((x, k) => { const n = at(x); move(x, [{ transform: `translate(${was[k][0] - n[0]}px,${was[k][1] - n[1]}px)` }, { transform: "none" }], 600); }); $$("i", g).forEach((x, k) => move(x, [{ transform: "scaleX(0)" }, { transform: "none" }], 320, { delay: 520 + k * 90, fill: "backwards" })); await wait(calm() ? 0 : 1100);
     if (!p.again) pairs.forEach((x, i) => LS.remember("w:" + x[0], !bad.has(String(i)), { en: x[1] })); return first; }, { words: own.length }),
 
   order: (it, en, traps, old, re) => async p => { const t = p.t; head(p, "Tap the words in the right order.", old); cue(p, en);

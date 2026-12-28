@@ -11,7 +11,7 @@ Replaces "Practise this lesson" and "Ripassa il corso". The learner is the main 
 
 The user tried five openings and chose **one long page, like a regular lesson**. This wins from anything older below.
 
-- No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Azione!", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo. Above the title a blue label "Italian in Action" with the same clapperboard as in the rest of the app, and the same letters and distances as the title card of a lesson: Fraunces, the English title slanted (chosen by the user on 28 December 2026).
+- No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Azione!", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo. The "Azione!" button is blue; above the title a neutral, see-through label "Italian in Action" with the same clapperboard as in the rest of the app, and the same letters and distances as the title card of a lesson: Fraunces, the English title slanted (chosen by the user on 28 December 2026).
 - One normal Italian sentence sets the scene, and the first exercise is right below it, on the screen at once. That exercise is always simple, but not easy. Then you scroll down through exercises, story lines and photos.
 - It is just you, without the fox or another animal (big scene). The fox is still in the miniscenes.
 - 6 minutes at most: 11 or 12 exercises. Regular exercises (matching words, putting words in order) and enough repetition, most of all at the end.
@@ -29,7 +29,7 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 |---|---|---|
 | When | after each lesson, except the last one of a course | after the last lesson of a course |
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, "Continua ↓", photos |
-| Length | 8 exercises, about 3 min | 11 or 12 exercises, 6 min at most |
+| Length | 5 exercises, 1 to 2 min (it was 8; the user: "has to genuinely be 1 to 2 minutes") | 11 or 12 exercises, 6 min at most |
 | Where | only at the end of its lesson | the Italian in Action page, Home, Italian, course page, search |
 | Story | a very light one | an opening, one sentence that sets the scene, and short lines between the exercises |
 

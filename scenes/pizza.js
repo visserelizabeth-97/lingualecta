@@ -66,17 +66,14 @@ GRAM.push(
 /* ---------- after lesson 1: you buy a folded pizza in the street ---------- */
 SCENES["pizza/portafoglio"] = { at: "street", steps: [
   F.match([["il venditore", "the seller"], ["la strada", "the street"], ["il portafoglio", "the wallet"], ["il coltello", "the knife"]]),
-  F.choose("La pizza costa poco.", "Pizza costs little.", ["La pasta costa poco.", "La pizza costa poco.", "La pizza costa molto."], "giulia"),
   F.reply("venditore", "Ciao! Che cosa prendi?", "Hi! What are you having?", [
     { it: "Una pizza a portafoglio, per favore.", en: "A folded pizza, please.", re: "Subito! È caldissima.", reEn: "Right away! It's very hot." },
     { it: "Sono un portafoglio.", en: "I am a wallet.", no: 1, re: "Un portafoglio? Piacere! Io sono un venditore.", reEn: "A wallet? Nice to meet you! I'm a seller." },
     { it: "Un coltello, per favore.", en: "A knife, please.", no: 1, re: "Il coltello è mio! Vuoi una pizza?", reEn: "The knife is mine! Would you like a pizza?" }], "Order a folded pizza."),
   F.repeat("Il venditore piega la pizza.", "The seller folds the pizza.", "giulia"),
-  F.order("Che buon profumo!", "What a good smell!", ["buona", "bene"], "", ["volpe", "Sì! E metà è per me.", "Yes! And half is for me."]),
   F.gram("g41.1"),
-  F.price("Sono due euro e cinquanta.", "That's two euros fifty.", 2.5, "venditore"),
   F.gap("Paga tu! Io non ho il", "portafoglio", ".", "You pay! I don't have a wallet.", { who: "volpe" })
-], end: { t: "You paid, and the fox ate half.", p: ["Una pizza a portafoglio, per favore.", "Che buon profumo!"] } };
+], end: { t: "You paid. The fox forgot the wallet.", p: ["Una pizza a portafoglio, per favore."] } };
 
 /* ---------- after lesson 2: at the market, for your grandmother's sauce ---------- */
 SCENES["pizza/pomodoro"] = { at: "market", steps: [
@@ -84,22 +81,16 @@ SCENES["pizza/pomodoro"] = { at: "market", steps: [
   F.list("nonna", "Ciao tesoro! Per la salsa mi servono sei pomodori e una pianta di basilico. L'olio c'è già!", "Hello darling! For the sauce I need six tomatoes and a basil plant. We already have oil!", "What does your grandmother need?",
     [["pomodori", "i pomodori", 1], ["patate", "le patate"], ["olio", "l'olio"], ["pianta", "la pianta di basilico", 1], ["latte", "il latte"], ["uova", "le uova"]], ["Perfetto! A dopo!", "Perfect! See you later!"]),
   F.repeat("Quanto costano i pomodori?", "How much are the tomatoes?", "giulia"),
-  F.say("Six tomatoes, please.", "Sei pomodori, per favore.", { alts: ["6 pomodori, per favore.", "Vorrei sei pomodori, per favore."], who: "venditore", re: ["Ecco! E la pianta è un regalo.", "Here you are! And the plant is a present."] }),
-  F.fix("I pomodori è rossi.", 2, "sono", "The tomatoes are red."),
-  F.gram("g01.1"),
   F.price("Costano tre euro e venti al chilo.", "They're three euros twenty a kilo.", 3.2, "venditore"),
-  F.gap("Sono d'oro, questi", "pomodori", "?", "Are these tomatoes made of gold?", { who: "volpe" })
-], end: { t: "Your grandmother can make her sauce.", p: ["Quanto costano i pomodori?", "Sei pomodori, per favore."] } };
+  F.gram("g01.1")
+], end: { t: "Your grandmother can make her sauce.", p: ["Quanto costano i pomodori?"] } };
 
 /* ---------- after lesson 3: a Margherita with Giulia ---------- */
 SCENES["pizza/margherita"] = { at: "pizzeria", steps: [
   F.match([["la regina", "the queen"], ["la bandiera", "the flag"], ["il basilico", "basil"], ["il pomodoro", "the tomato"]]),
   F.answer("cameriere", "Buonasera! Che pizza prendi?", "Good evening! Which pizza will you have?", { cue: "You want a Margherita.", it: "Prendo una Margherita, per favore.", en: "I'll have a Margherita, please.", has: [/margherita/], help: "Say the name of the pizza too.", re: ["Ah, la pizza della regina!", "Ah, the queen's pizza!"] }),
-  F.repeat("La bandiera è verde, bianca e rossa.", "The flag is green, white and red.", "giulia"),
   F.say("A little more basil, please.", "Ancora un po' di basilico, per favore.", { alts: ["Un altro po' di basilico, per favore."], who: "cameriere", re: ["Subito!", "Right away!"] }),
-  F.gap("Guarda! La pizza ha i colori della", "bandiera", "!", "Look! The pizza has the colours of the flag!", { who: "giulia" }),
   F.gram("g05.1"),
-  F.price("Sono tredici euro e cinquanta.", "That's thirteen euros fifty.", 13.5, "cameriere"),
   F.order("Dov'è il mio portafoglio?", "Where is my wallet?", ["la", "mia", "sono"], "From lesson 1", ["volpe", "Eccolo! È qui da me.", "Here it is! I have it."])
 ], end: { t: "The fox had your wallet all evening.", p: ["Ancora un po' di basilico, per favore.", "Dov'è il mio portafoglio?"], back: ["Back from earlier lessons", "il pomodoro, il portafoglio"] } };
 
