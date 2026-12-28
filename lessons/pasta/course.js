@@ -16,7 +16,7 @@ const COURSE = {
     { id:"forme", it:"Perché tante forme?", en:"Why so many shapes?", min:6, ready:true },
     { id:"carbonara", it:"La carbonara", en:"Let's cook a carbonara", min:6, ready:true }
   ],
-  key: "lingualecta:pasta:course",   /* where progress is saved: never change it */
+  key: "lingualecta:pasta:course",   /* where progress is saved */
   icon: "nest",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Cultura",
   done: { it:"Congratulazioni! Ora sai tutto sulla pasta: dalla leggenda alla carbonara.", en:"Congratulations! Now you know the story of pasta, from the legend to the carbonara." }

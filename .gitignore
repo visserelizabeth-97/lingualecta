@@ -1,2 +1,3 @@
 _preview_*
 __pycache__/
+.claude/

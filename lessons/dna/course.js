@@ -17,7 +17,7 @@ const COURSE = {
     { id:"ricetta", it:"Il libro di ricette", en:"The recipe book", min:6, ready:true },
     { id:"errore", it:"Un errore di stampa", en:"A misprint", min:6, ready:true }
   ],
-  key: "lingualecta:dna:course",   /* where progress is saved: never change it */
+  key: "lingualecta:dna:course",   /* where progress is saved */
   icon: "dnaline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Scienza",
   done: { it:"Congratulazioni! Ora sai come funziona il DNA, dal castello di Miescher alla lettera sbagliata.", en:"Congratulations! Now you know how DNA works, from Miescher's castle to the wrong letter." }

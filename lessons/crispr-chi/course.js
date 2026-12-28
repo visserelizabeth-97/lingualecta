@@ -17,7 +17,7 @@ const COURSE = {
     { id:"gemelle", it:"Due gemelle in Cina", en:"Twin girls in China", min:6, ready:true },
     { id:"decide", it:"Chi decide?", en:"Who decides?", min:6, ready:true }
   ],
-  key: "lingualecta:crispr-chi:course",   /* where progress is saved: never change it */
+  key: "lingualecta:crispr-chi:course",   /* where progress is saved */
   icon: "ccline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Scienza · CRISPR 2",
   done: { it:"Congratulazioni! Ora conosci i fatti e le domande di CRISPR, e puoi decidere anche tu.", en:"Congratulations! Now you know the facts and the questions around CRISPR, and you can decide too." }

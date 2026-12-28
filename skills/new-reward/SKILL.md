@@ -10,18 +10,18 @@ description: Design and draw LinguaLecta rewards - the find in a course's treasu
 - One find per course. Each finished lesson opens one lock; the last lock opens the chest.
 - A fox look is for a whole set of courses (2 or more that belong together). Not every course needs one.
 - A look or find without a course says "placeholder". Never name a course that does not exist.
-- What a learner has, stays. Never remove or rename a find or look that is live. Adding a course to a set that is live takes the look away from people who just earned it: ask first, or make a new set.
-- `lingualecta:before-locks` protects learners from before 28 December 2026. Do not touch it, and leave `old` out of a new find.
+- There are no real learners yet, so finds, looks and sets can be changed, renamed or deleted freely. Delete the old drawing and entry too.
 
 ## Choosing a find
 
-Offer 3 or 4 ideas in different collections, with one line each, and say which you would take. Good finds:
+Choose one great idea yourself and make it. Do not offer a list to choose from; the user will say if they want something else. A great find:
 
-- are one thing you can recognise in a second, also small and in grey;
-- come from the best moment of the course, not from its title;
-- have a fact that makes you want to tell somebody.
+- is one thing you can recognise in a second, also small and in grey;
+- comes from the best moment of the course, not from its title;
+- has a fact that makes you want to tell somebody;
+- is in another collection than the finds of the last courses.
 
-Collections: `museum`, `cookbook`, `laboratorium`, `bestiary`, `madeinitaly`, `gallery`, `herbarium`, `halloffame`. The user likes variety: look at which ones the last courses used. No logos of brands.
+Collections: `museum`, `cookbook`, `laboratorium`, `bestiary`, `madeinitaly`, `gallery`, `herbarium`, `halloffame`. No logos of brands.
 
 ## Drawing a find
 
@@ -53,6 +53,6 @@ find:{ id:"fago", pool:"bestiary", item:"fago", c:"#7a56ea", it:"Il fago", en:"T
 
 ## Before you say it is done
 
-1. Show the drawing to the user when it is a new kind of thing or when they asked to see it: large, small, in grey as a locked one, and on the gold card.
+1. Look at the drawing yourself: large, small, in grey as a locked one, and on the gold card. Improve it until it looks like a treasure. Show the result to the user when it is finished.
 2. `python3 tools/check.py <course>`: this finishes the course and opens the chest.
 3. `python3 tools/preview.py app <course>=all`: look at the collection, the opened card, and without `=all` at the locked place.

@@ -43,6 +43,7 @@ def content(c, d):
         if l[1] != k['it']: note(c, f"title of {l[0]} differs: «{l[1]}» in ll-courses.js, «{k['it']}» in course.js")
         if not os.path.exists(f'{R}/{l[3]}'): err(c, f'picture missing: {l[3]}')
     if not os.path.exists(f"{R}/{entry['photo']['src']}"): err(c, f"cover missing: {entry['photo']['src']}")
+    if not entry['photo'].get('license'): note(c, 'the cover photo has no credit')
     f = entry['find']
     if not os.path.exists(f"{R}/images/find-{f['id']}.svg"): err(c, f"drawing missing: images/find-{f['id']}.svg")
     if f['pool'] not in d['pools']: err(c, f"unknown collection for the find: {f['pool']}")
@@ -95,7 +96,7 @@ def reward(c, d):
     """a new learner who did everything except one lesson finishes it: the chest must open and give the find; one lesson earlier it must not"""
     ids = list(d['lessons']); key = d['key']
     def store(done):
-        s = {'lingualecta:before-locks': json.dumps({'any': 0, 'done': {}, 'started': [], 'looks': []}), key: json.dumps({'lessons': {i: {'done': True, 'step': 12, 'total': 13} for i in done}, 'cur': ids[-1], 't': 1})}
+        s = {key: json.dumps({'lessons': {i: {'done': True, 'step': 12, 'total': 13} for i in done}, 'cur': ids[-1], 't': 1})}
         for i in done: s[d['lessons'][i]['meta']['key']] = json.dumps({'done': True, 'step': 12, 'total': 13, 'found': []})
         return json.dumps(s)
     a = js_json(c, 'reward.js', '?l=' + ids[-1], store(ids[:-1]))

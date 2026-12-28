@@ -20,9 +20,10 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 
 ## Always
 
-- **Learners never lose anything.** Progress is in the browser under fixed names. Never change `COURSE.key`, a lesson's `meta.key`, a course `id`, or any `lingualecta:…` / `linguaviva:v1` name. Never remove a find or look that somebody may have.
+- **There are no real learners yet.** No protection for old progress, rewards, links or deleted courses: delete old things completely. This changes when the user says the app has launched.
 - Run `python3 tools/check.py` after every change (30 seconds). Errors must be fixed.
 - Work on a branch. Commit when a piece is done. Push, open or merge a pull request only when the user asks ("make it live").
+- Decide small things yourself; do not give the user lists of options unless they ask.
 - Never invent a fact, source, quote or photo credit.
 
 ## Skills

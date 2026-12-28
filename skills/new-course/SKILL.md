@@ -5,14 +5,14 @@ description: Plan and write a LinguaLecta course or lesson - story, Italian leve
 
 # A new course
 
-The user decides the topic, the plan and the reward. You do the rest. Do not start writing before the plan is agreed, unless the user says you can go ahead.
+The user decides the topic and agrees to the plan. You do the rest, also choosing the reward. Do not start writing before the plan is agreed, unless the user says you can go ahead.
 
 ## 1. The plan (show this first, short)
 
 - Title in Italian and English, topic page, and one sentence on why it is surprising.
 - 4 to 8 lessons. Per lesson: title, the one question that pulls you in, 2–4 facts, a photo or drawing, one interactive thing.
 - The question table (lesson × 3 places), made with [exercise-formats.md](exercise-formats.md). Read that file now.
-- 2 or 3 ideas for the find: see the skill `new-reward`.
+- The find: one great idea, in one line. See the skill `new-reward`.
 - Does it build on another course? Then lesson 1 gets the "Before you start" pop-up (`lessons/shared/ll-prereq.js`).
 
 An old course on the topic may exist in `app/courses/` or in the git history: reuse its good parts, not its format.

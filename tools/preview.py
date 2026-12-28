@@ -6,7 +6,6 @@
   python3 tools/preview.py pizza pizza=3                    the pizza course page          -> _preview_pizza.html
   python3 tools/preview.py app pasta=all --old origin/main  the same learner in an older version -> _preview_app_old.html
 
-  --long-time   a learner from before the locks (28 Dec 2026)
   --store f.json   use exactly this saved progress (localStorage as JSON)
   --no-photos   smaller page (the browser pane opens at most 20 MB)
 
@@ -22,7 +21,7 @@ def opt(n):
     if n in arg: i = arg.index(n); v = arg[i + 1]; del arg[i:i + 2]; return v
 def flag(n):
     if n in arg: arg.remove(n); return True
-old, storef, small, longtime = opt('--old'), opt('--store'), flag('--no-photos'), flag('--long-time')
+old, storef, small = opt('--old'), opt('--store'), flag('--no-photos')
 if not arg: sys.exit(__doc__)
 what, prog = arg[0], dict(x.split('=') for x in arg[1:])
 
@@ -31,7 +30,7 @@ def courses():
     return {c['dir']: c for c in json.loads(out)}
 def learner():
     if storef: return json.load(open(storef))
-    s = {} if longtime else {'lingualecta:before-locks': json.dumps({'any': 0, 'done': {}, 'started': [], 'looks': []})}; C = courses()
+    s = {}; C = courses()
     for d, n in prog.items():
         ids = [l[0] for l in C[d]['lessons']]; done = ids if n == 'all' else ids[:int(n)]; t = open(f'{R}/lessons/{d}/course.js', encoding='utf-8').read(); t = t[t.index('const LESSONS'):]
         st = {'done': True, 'step': 12, 'total': 13, 'found': []}
@@ -45,7 +44,7 @@ if old:
     a = subprocess.run(['git', 'archive', old, 'index.html', 'app', 'lessons', 'images'], cwd=R, capture_output=True, check=True).stdout; subprocess.run(['tar', '-x', '-C', tmp], input=a, check=True)
 def uri(n):
     f = f'{root}/images/{n}'
-    return BLANK if small and not n.startswith('find-') or not os.path.exists(f) or os.path.getsize(f) > 260000 else 'data:%s;base64,%s' % (MT[n.rsplit('.', 1)[1]], base64.b64encode(open(f, 'rb').read()).decode())
+    return BLANK if small and not n.startswith('find-') or not os.path.exists(f) or os.path.getsize(f) > (260000 if what == 'app' else 500000) else 'data:%s;base64,%s' % (MT[n.rsplit('.', 1)[1]], base64.b64encode(open(f, 'rb').read()).decode())
 page = 'index.html' if what == 'app' else f'lessons/{what}/index.html'; base = os.path.dirname(f'{root}/{page}')
 rd = lambda u: open(os.path.normpath(f'{base}/{u}'), encoding='utf-8').read()
 def js(u):
