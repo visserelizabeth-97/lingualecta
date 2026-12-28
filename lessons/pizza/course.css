@@ -7,8 +7,8 @@
 .fig.fold{display:flex;align-items:center;justify-content:space-between;gap:4px;background:none;padding:0}
 .fig.fold .fd{flex:1;background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:8px 4px 10px;text-align:center;animation:ptin .5s ease both}
 .fig.fold svg{width:100%;height:64px;display:block}
-.fig.fold b{display:block;font-size:13px;line-height:1.15;margin-top:4px}
-.fig.fold .le{display:block;font-size:11px;color:var(--muted);font-style:italic}
+.fig.fold b{display:block;font-size:15px;line-height:1.15;margin-top:4px}
+.fig.fold .en{margin:2px 0 0;font-size:13px}
 .fig.fold .farr{color:var(--muted);font-weight:700;flex:0 0 auto}
 @media (prefers-reduced-motion:reduce){
   .fig.fold .fd{animation:none}

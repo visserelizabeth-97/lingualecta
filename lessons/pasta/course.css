@@ -16,15 +16,16 @@
 .ptb .en{margin:2px 0 0}
 .shp{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:8px 8px 12px;text-align:center;box-shadow:0 2px 0 var(--line)}
 .shp img{width:100%;height:78px;object-fit:contain;display:block}
-.shp b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;margin-top:2px}
-.shp .le{display:block;font-size:13px;color:var(--muted);font-style:italic}
+.shp b{display:block;font-size:17px;font-weight:700;margin-top:2px}
+.shp .en{margin:0;font-size:13px}
 .fig.sughi{background:none;padding:0;display:grid;gap:10px}
 .sg{display:grid;grid-template-columns:84px 14px 74px 1fr;align-items:center;gap:6px;background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:8px 12px 8px 8px;box-shadow:0 2px 0 var(--line)}
 .sg img{width:84px;height:56px;object-fit:contain}
 .sg svg{width:74px;height:50px}
 .sg .arr{font-size:20px;font-weight:700;color:var(--muted);text-align:center}
 .sg b{display:block;font-size:15px}
-.sg .le{display:block;font-size:13px;color:var(--muted)}
+.sg .su{display:block;font-size:14px}
+.sg .en{margin:1px 0 0;font-size:13px}
 .fig .bub circle{animation:bub 1.6s ease-in infinite}
 .fig .bub circle:nth-child(2){animation-delay:.4s}
 .fig .bub circle:nth-child(3){animation-delay:.8s}

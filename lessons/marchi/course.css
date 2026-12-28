@@ -13,23 +13,22 @@
 .ixsw span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
 .ixsw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .ixpaper{min-height:64px;padding:14px;border-radius:6px;background:#fffef8;border:1px solid #e6dcc8;font-family:"Courier New",ui-monospace,monospace;font-size:24px;letter-spacing:.06em;word-break:break-all;box-shadow:inset 0 -10px 0 #f6efe0}
-.ixph{font-size:15px;color:#a89c88;letter-spacing:0}
+.ixph{font-size:16px;color:#857a68;letter-spacing:0;word-break:normal}
 .ixcaret{animation:ixblink 1s steps(1) infinite;color:#b5532e}
 @keyframes ixblink{50%{opacity:0}}
 .ixkeys{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 6px;border-radius:14px;background:#5b7f6e}
-.ixkeys>div{display:flex;gap:4px}
-.ixkey{width:29px;height:36px;border-radius:50%;border:0;background:#f2efe6;font:inherit;font-weight:700;font-size:14px;color:#2f4a3e;box-shadow:0 3px 0 #2f4a3e}
+.ixkeys>div{display:flex;gap:3px;justify-content:center;width:100%}
+.ixkey{flex:0 1 32px;min-width:0;padding:0;height:44px;border-radius:12px;border:0;background:#f2efe6;font:inherit;font-weight:700;font-size:16px;color:#2f4a3e;box-shadow:0 3px 0 #2f4a3e}
 .ixkey:active{transform:translateY(2px);box-shadow:0 1px 0 #2f4a3e}
-.ixkey.wide{width:auto;padding:0 14px;border-radius:18px}
+.ixkey.wide{flex:0 0 150px}
+.ixkey[aria-label]{flex-basis:56px}
 .ixyl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .ixyi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;background:#f3f0ea;opacity:.35;filter:grayscale(1);transition:all .25s}
 .ixyi.on{opacity:1;filter:none;background:#fff;border:1px solid var(--line)}
-.ixyi b{font-size:13px}
-.ixyi>span:last-child{font-size:12px;line-height:1.25}
+.ixyi b{display:block;font-size:13px}
+.ixyi>span:last-child{font-size:13px;line-height:1.25}
 .ixyi .ixart{width:34px;height:34px}
 .ixyi .ixart svg{width:30px;height:30px}
-.ixscene{display:grid;place-items:center;padding:18px;border-radius:12px 12px 0 0}
-.ixscene svg{width:62%;height:auto}
 
 /* animation upgrade (27 Dec 2026) */
 @media (prefers-reduced-motion:no-preference){
@@ -81,7 +80,6 @@
   .ixyi.pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1)}
 }
 .ixcheer{margin-top:10px;padding:10px 12px;border-radius:14px;background:#e6f3ea;color:#245a32;font-weight:700}
-.ixcheer i{display:block;font-weight:400;font-size:13px}
 .ixroad{position:relative;overflow:hidden}
 .ixmove{position:relative;display:grid;place-items:center}
 .ixlane{position:absolute;left:0;right:0;bottom:16px;height:3px;background:repeating-linear-gradient(90deg,#c9d6da 0 18px,transparent 18px 32px)}

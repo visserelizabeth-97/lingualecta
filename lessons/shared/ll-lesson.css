@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:28px 0 6px}
 h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:4px 0 14px;letter-spacing:-.01em}
 .p{margin:0 0 6px;font-size:20px;line-height:1.6}
-.en{display:none;margin:2px 0 14px;font-size:15px;color:var(--muted);font-style:italic;line-height:1.45}
+.en{display:none;margin:2px 0 14px;font-size:15px;color:var(--muted);line-height:1.45}
 .show-en .en{display:block}
 .para{position:relative;margin-bottom:14px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px 3px 8px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
@@ -575,6 +575,7 @@ button.prize{cursor:pointer}
 @keyframes steam{0%{transform:translateY(20px) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateY(-160px) scale(1.4);opacity:0}}
 @keyframes ptin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 /* drawings */
+.fig.fold,.fig.shapes,.fig.sughi{border:0;border-radius:0;overflow:visible}
 .fig.shapes{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;padding:0}
 @media (prefers-reduced-motion:reduce){
   .hero.photo .himg,.hero.photo .steam i,.pti,.ingr,.fig .bub circle{animation:none}
@@ -742,6 +743,7 @@ b.gmit{font-weight:700;color:var(--accent)}
 .ix{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:14px;margin:6px 0 14px;box-shadow:0 6px 18px rgba(60,40,20,.06)}
 .ixhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .ixhead b{font-size:18px}
+.ixhead b{flex:1 1 0;min-width:0}
 .ixk{display:block;width:100%;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .ixc{margin-left:auto;font-size:13px;font-weight:700;color:#6f6255}
 .ixsvg{width:100%;height:auto;display:block;border-radius:14px}

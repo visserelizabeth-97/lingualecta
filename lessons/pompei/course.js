@@ -601,9 +601,9 @@ function eruScene(h){
     ${house(330,180,28,"#f3dfb8",3)}${house(360,172,34,"#d98f68",2)}
     <path d="M0 ${214-ash*44} Q60 ${206-ash*46} 130 ${213-ash*44} T270 ${212-ash*46} T400 ${210-ash*44} V240 H0Z" fill="#b3a99d" style="transition:all .8s ease"/><path d="M0 ${220-ash*40} Q90 ${213-ash*38} 200 ${221-ash*40} T400 ${218-ash*40} V240 H0Z" fill="#978d82" style="transition:all .8s ease"/>
     ${surge?`<g class="eru-surge"><path d="M112 122 Q150 176 230 186 T400 192 V240 H40 Q92 190 112 122Z" fill="#9c9186"/>${Array.from({length:20},(_,k)=>{ const t=k/19, x=116+t*290, y=124+62*Math.pow(t,.45)+((k*7)%5)*2, r=13+t*12+(k%3)*3; return puff(x,y+6,r,P[1+k%2])+puff(x-r*.25,y+2,r*.66,P[2+(k%3===0?1:0)]); }).join("")}<path d="M60 216 Q160 204 400 214 V240 H40Z" fill="#8a7f76" opacity=".8"/></g>`:""}
-    <rect x="10" y="10" width="122" height="46" rx="10" fill="#fffaf0" opacity=".92"/>
+    <rect x="10" y="10" width="140" height="50" rx="10" fill="#fffaf0" opacity=".92"/>
     <text x="20" y="31" font-size="20" font-weight="800" fill="#2b2620">${eruClock(h)}</text>
-    <text x="20" y="48" font-size="11.5" font-weight="600" fill="#4a4038">${h<12?"24 ottobre? · 79":"il giorno dopo"}</text>`;
+    <text x="20" y="50" font-size="16" font-weight="600" fill="#4a4038">${h<12?"24 ottobre? · 79":"il giorno dopo"}</text>`;
 }
 function eruHTML(){
   const [_, it, en] = eruTxt(ERU.h);

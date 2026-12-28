@@ -13,7 +13,7 @@
 .map .pinlab{font-family:var(--serif);font-weight:600;font-size:26px;fill:#fff;paint-order:stroke;stroke:rgba(15,34,52,.8);stroke-width:3px}
 .wmap{margin:6px -22px 8px;border-radius:0}
 .wrmap .lab{font-size:13px;stroke-width:2.5px}
-.wrmap .lab.small{font-size:11px;text-transform:none;letter-spacing:0;font-weight:400}
+.wrmap .lab.small{font-size:13px;text-transform:none;letter-spacing:0;font-weight:400}
 .wrmap .lab.sea{fill:#bcd8e8;stroke:none;font-style:italic;text-transform:none;letter-spacing:.02em;font-weight:400;font-size:13px}
 .wrmap .pinlab.big{font-size:18px;opacity:0;animation:fadein .6s ease forwards}
 .wrmap .zoomin{animation:zoomin 1.8s cubic-bezier(.2,.8,.2,1) both}
