@@ -20,11 +20,26 @@ const PLAY = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"
 const P = {
   cameriere: { n: "Il cameriere", to: "the waiter", s: "#e8b88f", h: "#2c211b", c: "#fff", x: '<path d="M33 63l7 4 7-4v9l-7-4-7 4z" fill="#2c211b"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#2c211b"/>', v: [.82, .96] },
   venditore: { n: "Il venditore", to: "the seller", s: "#dca578", h: "#3b2a20", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M29 60q11 9 22 0l-3 8q-8 4-16 0z" fill="#c4412f"/>', v: [.72, 1.02] },
-  nonna: { n: "La nonna", to: "your grandmother", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
-  giulia: { n: "Giulia", s: "#e9b994", h: "#5a3220", c: "#2f8060", long: 1, v: [1.2, .98] },
-  anna: { n: "Anna", s: "#c98f66", h: "#241a17", c: "#d98a2b", long: 1, v: [1.28, .98] },
+  nonna: { n: "La nonna", to: "your grandmother", sub: "she", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
+  giulia: { n: "Giulia", sub: "she", s: "#e9b994", h: "#5a3220", c: "#2f8060", long: 1, v: [1.2, .98] },
+  anna: { n: "Anna", sub: "she", s: "#c98f66", h: "#241a17", c: "#d98a2b", long: 1, v: [1.28, .98] },
   luca: { n: "Luca", s: "#e3ae83", h: "#6a4325", c: "#3a6ea8", v: [.86, 1] },
-  signora: { n: "Una signora", to: "the lady", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
+  signora: { n: "Una signora", to: "the lady", sub: "she", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
+  nonno: { n: "Il nonno", to: "your grandfather", s: "#ecc3a0", h: "#d6d2cd", c: "#7a5a3a", x: '<path d="M33.500 46q6.500-4 13 0-3 3.500-6.500 1.800-3.500 1.700-6.500-1.800z" fill="#e2deda"/>', v: [.7, .86] },
+  leo: { n: "Leo", s: "#e9b994", h: "#c98a3a", c: "#3f8a6a", x: '<g fill="#d08f66"><circle cx="30.500" cy="43" r=".9"/><circle cx="33" cy="44.500" r=".9"/><circle cx="47" cy="44.500" r=".9"/><circle cx="49.500" cy="43" r=".9"/></g>', v: [1.55, 1] },
+  guida: { n: "La guida", to: "the guide", sub: "she", s: "#d9a27a", h: "#33241c", c: "#4f7a5a", long: 1, x: '<path d="M22 27q18-16 36 0l3 2H19z" fill="#d8b160"/><path d="M27 25q0-13 13-13t13 13z" fill="#e6c67d"/>', v: [1.12, .97] },
+  commessa: { n: "La commessa", to: "the shop assistant", sub: "she", s: "#eabf9b", h: "#7a3f22", c: "#2f6a8f", long: 1, x: '<rect x="46" y="67" width="14" height="6" rx="1.500" fill="#fff"/>', v: [1.22, 1] },
+  cassiera: { n: "La cassiera", to: "the woman at the desk", sub: "she", s: "#e3b48d", h: "#2c211b", c: "#7a4a6b", x: '<g fill="none" stroke="#2b2622" stroke-width="1.700"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [1.1, .98] },
+  dottoressa: { n: "La dottoressa", to: "the doctor", sub: "she", s: "#c98f66", h: "#241a17", c: "#fff", long: 1, x: '<path d="M31 61q0 13 9 13t9-13" fill="none" stroke="#3a6ea8" stroke-width="2.500"/><circle cx="40" cy="75" r="3" fill="#8a9299"/>', v: [1.06, .94] },
+  infermiere: { n: "L'infermiere", to: "the nurse", s: "#e3ae83", h: "#4a2c1d", c: "#7fb3c4", x: '<path d="M52 66v8M48 70h8" stroke="#fff" stroke-width="2.600"/>', v: [.92, 1] },
+  farmacista: { n: "Il farmacista", to: "the pharmacist", s: "#efc7a6", h: "#8b8178", c: "#fff", x: '<path d="M52 65v9M47.500 69.500h9" stroke="#2f8060" stroke-width="3"/><g fill="none" stroke="#6b4a2a" stroke-width="1.500"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [.8, .94] },
+  bibliotecaria: { n: "La bibliotecaria", to: "the librarian", sub: "she", s: "#e9b994", h: "#a5522d", c: "#6b7a4a", long: 1, x: '<g fill="none" stroke="#5a2f1e" stroke-width="1.700"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [1.14, .9] },
+  poliziotto: { n: "Il poliziotto", to: "the policeman", s: "#dca578", h: "#2c211b", c: "#2c4468", x: '<path d="M23 25q1-12 17-12t17 12z" fill="#2c4468"/><path d="M22 26q18-6 36 0l-2 4q-16-5-32 0z" fill="#1b2c46"/><circle cx="40" cy="19" r="2.600" fill="#f2c14e"/>', v: [.76, .98] },
+  sarto: { n: "Il sarto", to: "the tailor", s: "#ecc3a0", h: "#8b8178", c: "#4a3a30", x: '<path d="M30 61q-3 9 0 18M50 61q3 9 0 18" fill="none" stroke="#f2c14e" stroke-width="3"/>', v: [.84, .92] },
+  portiere: { n: "Il portiere", to: "the night porter", s: "#c98f66", h: "#1d1612", c: "#7a2433", x: '<path d="M33 63l7 4 7-4v8l-7-4-7 4z" fill="#f2c14e"/>', v: [.74, .92] },
+  giornalista: { n: "La giornalista", to: "the journalist", sub: "she", s: "#e9b994", h: "#1f1a18", c: "#c4562a", long: 1, x: '<path d="M58 80V64" stroke="#3a3a3a" stroke-width="4"/><rect x="53.500" y="52" width="9" height="13" rx="4.500" fill="#3a3a3a"/>', v: [1.18, 1.03] },
+  meccanico: { n: "Il meccanico", to: "the mechanic", s: "#dca578", h: "#3b2a20", c: "#3a5a7a", x: '<path d="M24 26q1-12 16-12t16 12z" fill="#c8332b"/><path d="M38 26h23q-1-5-9-5z" fill="#a3261f"/><path d="M29 41q3 12 11 12t11-12q-2 6-11 6t-11-6z" fill="#3b2a20" opacity=".35"/>', v: [.7, 1.02] },
+  fornaio: { n: "Il fornaio", to: "the baker", s: "#efc7a6", h: "#6a4325", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M34 47q6-3 12 0-3 3-6 1.500-3 1.500-6-1.500z" fill="#6a4325"/>', v: [.78, .97] },
   volpe: { n: "La volpe", to: "the fox", fox: 1, v: [1.5, 1.04] },
   tu: { v: [1, .94] }
 };
@@ -329,7 +344,7 @@ const F = {
   /* somebody repeats your order with a mistake: hear it, tap it, say it right. o: { title, lines, bad, ask, it, en, test, help, re } */
   slip: (who, q, qEn, o) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last, h = head(p, `What did ${P[who].sub || "he"} get wrong? Tap it.`);
     const s = p.add(el(`<div class="slip"><h5>${o.title}</h5>${o.lines.map(x => `<button>${x}</button>`).join("")}</div>`));
-    await p.tap($$("button", s), i => i === o.bad); p.chk(t); n.show(); $$("button", s).forEach((x, i) => { if (i !== o.bad) x.remove(); }); $("b", h).textContent = o.ask || "Tell him.";
+    await p.tap($$("button", s), i => i === o.bad); p.chk(t); n.show(); $$("button", s).forEach((x, i) => { if (i !== o.bad) x.remove(); }); $("b", h).textContent = o.ask || (P[who].sub ? "Tell her." : "Tell him.");
     const w = v => o.test(norm(v)), r = await sayOrType(p, { answer: o.it, heard: w, wrote: w, hint: () => o.help }); $$(".sot", p.box).forEach(x => x.remove()); if (!r) p.wrong = true;
     p.me(o.it, o.en); await speak(o.it); p.chk(t); await p.them(who, o.re[0], o.re[1]); },
 
@@ -385,11 +400,15 @@ const RULE = {
   "g43.2": "Chi asks who, for a person. Dove asks where, for a place."
 };
 const GRAM = [];
+/* a short way to write those lines: GR("place" or ["place", "place"], [[step, first line, English, who, before, word, after, English, answer, English, other good words], …]) */
+const GR = (at, L) => L.forEach(([id, f, fEn, who, a, w, b, en, r, rEn, alts]) => GRAM.push({ id, at: [].concat(at), f: [f, fEn], who, gap: [a, w, b], en, re: [r, rEn], alts }));
 /* the weakest step that the learner has met and does not know well yet. Nothing met? Then the step that the scene asks for */
 const gramStep = (want, p) => { const here = GRAM.filter(g => g.at.includes(p.sc.at)), all = LLGrammar.overview();
   const met = all.filter(x => x.met && !x.learned && !(p.usedG || []).includes(x.step.id) && here.some(g => g.id === x.step.id)).sort((a, b) => (a.score || 0) - (b.score || 0))[0];
   p.gs = p.gs || {}; const id = p.again ? p.gs[want] : met ? met.step.id : want; p.gs[want] = id; p.usedG = [...(p.usedG || []), id];
-  return { ...here.find(g => g.id === id), r: RULE[id], met: all.some(x => x.met && x.step.id === id) }; };
+  /* more than one line for this step here? Then each scene of the course gets another one */
+  const L = here.filter(g => g.id === id);
+  return { ...L[(p.sc.n || 0) % L.length], r: RULE[id], met: all.some(x => x.met && x.step.id === id) }; };
 /* the scenes of the courses: each scenes/<course>.js adds its own. { at, steps, end } */
 const SCENES = {};
 
@@ -414,7 +433,7 @@ class Mini extends Phone {
 
 /* ---------- the big scene: one long page, like a lesson ----------
    It opens the way a lesson opens: the photo fills the screen, and "Azione!" scrolls down to the first part. Then story lines, photos and exercises.
-   scene.cover = { ph, line }; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
+   scene.cover = { ph, line }, with steam: 1 when there is hot food in the photo; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
    One of them has fact: [it, en], a surprising fact from the course ("Lo sapevi?").
    The first line (0) and the first exercise stand together on the screen. That exercise is simple: F.reply(…, title, 1).
    ph = [address, what you see, [name + licence, address], which part of the photo] */
@@ -426,8 +445,8 @@ const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" al
 class Lesson extends Phone {
   start() { this.t = ++this.tok; this.big = true; this.card = null; this.r.classList.add("les"); this.bar(0); this.sc.cover ? this.hero(this.sc.cover) : this.loop(); }
   /* the same opening as a lesson */
-  hero({ ph: [src, alt, c, pos], line }) {
-    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>${CRED(c)}<div class="herotext"><p class="kicker">${ic(LS.CIAK, 17)}Italian in Action</p><h1 lang="it">${esc(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Azione!</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
+  hero({ ph: [src, alt, c, pos], line, steam }) {
+    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}">${steam ? '<div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>' : ""}${CRED(c)}<div class="herotext"><p class="kicker">${ic(LS.CIAK, 17)}Italian in Action</p><h1 lang="it">${esc(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Azione!</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
     const see = () => R.toggle("dark", h.offsetHeight - T.scrollTop > this.head); T.addEventListener("scroll", see, { passive: true });
     $(".next", h).onclick = e => { this.take(); h.style.height = h.offsetHeight + "px"; e.currentTarget.remove(); R.remove("onhero"); this.loop(); };
   }
