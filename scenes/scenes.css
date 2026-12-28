@@ -364,7 +364,7 @@ img,svg{display:block;max-width:100%}
 .ysg .ri svg{width:18px;height:18px}
 .ysl{margin-top:3px;font-size:14.5px}
 .nrow.brow i.tpi svg{color:var(--v);stroke:var(--v)}
-.cred{position:absolute;z-index:2;right:6px;top:6px;padding:3px 8px;border-radius:9px;background:rgba(31,26,21,.55);color:#fff;font-size:11px;line-height:1.4;text-decoration:none}
+.cred{position:absolute;z-index:2;right:6px;top:6px;padding:3px 8px;border-radius:9px;background:rgba(31,26,21,.55);color:#fff;font-size:12px;line-height:1.4;text-decoration:none}
 .sht,.rwd>*{max-width:480px}
 .sht{padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
 .dock:not(.inl){padding-bottom:calc(env(safe-area-inset-bottom) + 20px)}

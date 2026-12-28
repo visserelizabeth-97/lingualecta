@@ -32,7 +32,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 
 - Made for the phone first: 375 px wide, one column, thumbs. Buttons at least 44 px high.
 - Paper `#f7f2e8`, card `#fffcf6`, ink `#1f1a15`, muted `#7a6d60`, line `#e2d7c4`. Terracotta for the main button. Lessons have their own course colour (five colours at the top of `course.css`).
-- Inter everywhere. The serif (Fraunces) is only for the logo, the title on the cover of a lesson or a big scene, and the title of a story card. Titles 700. English lines are not in italics.
+- Inter everywhere. The serif (Fraunces) is only for the logo, the title on the cover of a lesson or a big scene, the four word cards before a lesson, and the title of a story card. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
 - Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).

@@ -92,7 +92,7 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
 1. Copy the best course: `cp -R lessons/pizza lessons/<new>`. Replace all content, also `PG`, `GLOSS`, `PHRASES`, `FUNC`, `CTX`, `INTRO`, `RECS`, `ING` and the notes, and remove `PRACTICE`.
 2. New `COURSE.key` and `meta.key`: `lingualecta:<name>:course`, `lingualecta:<name>:<lesson>:v1`. Two courses may never share one.
 3. `index.html`: title, descriptions, and the course drawing (`<symbol id=…>`, the same name as `COURSE.icon`).
-4. `course.css`: the colours of this course, only the five course colours at the top of the file. Purple (grammar), blue (Italian in Action), green (right, and buttons inside a card) and gold (a guess) are taken: choose something that is clearly another colour. Sizes, letters and buttons come from `ll-lesson.css`; do not change them here. The serif letter (Fraunces) is only for the title on the cover and the title of a story card.
+4. `course.css`: the colours of this course, only the five course colours at the top of the file. Purple (grammar), blue (Italian in Action), green (right, and buttons inside a card) and gold (a guess) are taken: choose something that is clearly another colour. Sizes, letters and buttons come from `ll-lesson.css`; do not change them here. The serif letter (Fraunces) is only for the title on the cover, the four word cards and the title of a story card.
 5. Add the course to `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
 6. The reward: skill `new-reward`.
 7. Put the new course in `RECS` of one or two related courses.
