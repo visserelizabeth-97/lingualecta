@@ -1070,7 +1070,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -1266,7 +1266,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -2622,7 +2622,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -2818,7 +2818,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -4002,7 +4002,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -4198,7 +4198,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -5459,7 +5459,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -5655,7 +5655,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -6880,7 +6880,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -7076,7 +7076,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -8338,7 +8338,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -8534,7 +8534,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -9790,7 +9790,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -9986,7 +9986,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -11293,7 +11293,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -11489,7 +11489,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -12682,7 +12682,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -12878,7 +12878,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",
@@ -14127,7 +14127,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"patent",
-     "src":"images/70c01889d0e1.jpg",
+     "src":"images/70c01889d0e1.avif",
      "title":"US3005282A Toy building brick (1958 filed, 1961 published) by Christiansen Godtfred Kirk - Lego brick, p.1, Fig. 1~6.png",
      "creator":"Christiansen, Godtfred Kirk",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:US3005282A_Toy_building_brick_(1958_filed,_1961_published)_by_Christiansen_Godtfred_Kirk_-_Lego_brick,_p.1,_Fig._1~6.png",
@@ -14323,7 +14323,7 @@ LLAPP.course("lego",{
     },
     {
      "id":"sets-1980s",
-     "src":"images/d19769c914c3.jpg",
+     "src":"images/d19769c914c3.avif",
      "title":"Lego Town Set 588 and Lego Space Set 483 (8042568664).jpg",
      "creator":"InSapphoWeTrust from Los Angeles, California, USA",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_Town_Set_588_and_Lego_Space_Set_483_(8042568664).jpg",

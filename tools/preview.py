@@ -44,6 +44,11 @@ if old:
     a = subprocess.run(['git', 'archive', old, 'index.html', 'app', 'lessons', 'images'], cwd=R, capture_output=True, check=True).stdout; subprocess.run(['tar', '-x', '-C', tmp], input=a, check=True)
 def uri(n):
     f = f'{root}/images/{n}'
+    tool = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'photo')          # tools/photo.swift: smaller copies, so that big photos fit
+    if not small and n.endswith('.jpg') and os.path.exists(f) and os.path.getsize(f) > 90000 and os.path.exists(tool):
+        o = os.path.join(tempfile.gettempdir(), 'small-' + n[:-4].replace('/', '-'))
+        subprocess.run([tool, f, o, '0', '0', '0', '0', '700'], capture_output=True)
+        if os.path.exists(o + '.jpg'): f = o + '.jpg'
     return BLANK if small and not n.startswith('find-') or not os.path.exists(f) or os.path.getsize(f) > (260000 if what == 'app' else 500000) else 'data:%s;base64,%s' % (MT[n.rsplit('.', 1)[1]], base64.b64encode(open(f, 'rb').read()).decode())
 page = 'index.html' if what == 'app' else f'lessons/{what}/index.html'; base = os.path.dirname(f'{root}/{page}')
 rd = lambda u: open(os.path.normpath(f'{base}/{u}'), encoding='utf-8').read()

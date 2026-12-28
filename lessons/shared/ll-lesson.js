@@ -48,7 +48,7 @@ function logDay(){ try{ const d = new Date(), k = d.getFullYear()+"-"+String(d.g
 let AC = null;
 function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC && AC.state==="suspended") AC.resume(); return AC; }
 function tone(freq, t0, dur, type="sine", gain=.18){
-  const c = ac(); if(!c || !S.sound) return;
+  const c = ac(); if(!c) return;
   const o = c.createOscillator(), g = c.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + t0);
   g.gain.setValueAtTime(0.0001, c.currentTime + t0);
@@ -121,7 +121,6 @@ const view = $("#view");
 const ICON = {
   speak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>',
   soundOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
-  soundOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
   hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
@@ -134,6 +133,7 @@ function words(text){
   const lower = text.toLowerCase();
   let m;
   while((m = re.exec(text))){
+    if(/vuol dire «[^»]*$/.test(text.slice(0, m.index))) continue; /* an English word in a question */
     out += esc(text.slice(i, m.index));
     let start = m.index, token = m[0], end = re.lastIndex;
     for(const ph of PHRASES){
@@ -203,7 +203,7 @@ XQ.tessere = {
   html(st, i){
     const a = S.qa[i] || { open:[] }, ph = PHOTOS[st.p], open = a.open || [], picked = a.pick!=null, right = picked && a.pick===st.ok;
     const n0 = open.length, stars = right ? (n0<=3 ? "★★★" : n0<=6 ? "★★" : "★") : "";
-    return pagebar() + `<h3 class="qtitle">${esc(st.title||"Cos'è?")}</h3>
+    return pagebar() + `<h3 class="qtitle">${words(st.title||"Cos'è?")}</h3>
       <p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! Meno tessere, più stelle.</p>
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" onclick="xqTile(${i},${k})" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
@@ -259,7 +259,7 @@ XQ.scrivi = {
   done: (st, a) => !!a && (a.ok || a.shown),
   html(st, i){
     const a = S.qa[i] || { n:0 }, done = !!(a.ok || a.shown);
-    return pagebar() + `<h3 class="qtitle">${esc(st.title||"Scrivi la parola")}</h3>
+    return pagebar() + `<h3 class="qtitle">${words(st.title||"Scrivi la parola")}</h3>
       <p class="qsent" data-say="${esc(done ? st.say : st.before+"…")}">${words(st.before)} <span class="blank ${done?"ok":""}">${done ? esc(st.word) : "&nbsp;"}</span>${esc(st.after)}</p>
       <p class="en" style="display:block">${esc(st.en)}</p>
       ${done ? "" : `<div class="xqwrite"><input id="xqIn${i}" class="xqin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(st.word[0])}…" aria-label="Scrivi la parola" onkeydown="if(event.key==='Enter'){event.preventDefault();xqCheck(${i})}" value="${esc(a.v||"")}">
@@ -284,7 +284,7 @@ XQ.ripeti = {
   html(st, i){
     const a = S.qa[i] || {}, heard = a.heard || [], ws = st.line.split(" ");
     const lit = ws.map(w=>{ const n = xqNorm(w); return `<span class="rpw ${a.end || heard.includes(n) ? (heard.includes(n)||!a.mic?"ok":"miss") : ""}">${esc(w)}</span>`; }).join(" ");
-    return pagebar() + `<h3 class="qtitle">Ripeti a voce</h3>
+    return pagebar() + `<h3 class="qtitle">${words("Ripeti a voce")}</h3>
       <p class="en" style="display:block">Listen, then say it out loud.</p>
       <div class="rpcard"><button class="rpplay" onclick="say(${esc(JSON.stringify(st.line))})" aria-label="Ascolta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
         <p class="rpline">${lit}</p></div>
@@ -403,13 +403,13 @@ function prDraw(){
   if(q.f==="abbina"){
     const m = (a && a.m) || [], sel = PR.sel, bad = PR.bad;
     const t = (side,k,label)=>`<button class="qopt abbt ${m.includes(k)?"right":(bad && bad[side]===k?"wrong":(sel && sel.side===side && sel.k===k?"sel":""))}" data-pab="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
-    body = `<h3 class="qtitle">Abbina le coppie</h3><p class="en" style="display:block">Match the words.</p>
+    body = `<h3 class="qtitle">${words("Abbina le coppie")}</h3><p class="en" style="display:block">Match the words.</p>
       ${m.length===4 ? `<div class="abpairs">${q.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`}`;
   }
   else if(q.f==="completa" || q.f==="ascolta"){
     const s = q.s, parts = s.it.split(s.gap), opts = q.opts || (q.opts = prShuffle(s.opts)), ok = opts.indexOf(s.gap);
-    body = (q.f==="ascolta" ? `<h3 class="qtitle">Ascolta e scegli</h3><div class="playrow"><button class="playbig js-prplay" data-t="${esc(s.it)}" aria-label="Ascolta">${ICON.soundOn}</button><button class="playslow js-prplay" data-t="${esc(s.it)}" data-slow="1">slow</button></div>`
-                             : `<h3 class="qtitle">Completa la frase</h3>`) +
+    body = (q.f==="ascolta" ? `<h3 class="qtitle">${words("Ascolta e scegli")}</h3><div class="playrow"><button class="playbig js-prplay" data-t="${esc(s.it)}" aria-label="Ascolta">${ICON.soundOn}</button><button class="playslow js-prplay" data-t="${esc(s.it)}" data-slow="1">slow</button></div>`
+                             : `<h3 class="qtitle">${words("Completa la frase")}</h3>`) +
       `<p class="qsent ${q.f==="ascolta"?"c":""}">${esc(parts[0])}<span class="blank ${a!=null?"ok":""}">${a!=null?esc(s.gap):"&nbsp;"}</span>${esc(parts.slice(1).join(s.gap))}</p>
        <p class="en" style="display:block${q.f==="ascolta"?";text-align:center":""}">${esc(s.en)}</p>
        <div class="choices ${q.f==="ascolta"?"col":""}">${opts.map((o,k)=>`<button class="qopt ${a==="skip"?(k===ok?"right":"dim"):cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>
@@ -418,14 +418,14 @@ function prDraw(){
   }
   else if(q.f==="significa" || q.f==="comesidice"){
     const it = q.f==="significa", ok = q.opts.indexOf(it ? q.w[1] : q.w[0]);
-    body = `<h3 class="qtitle">${it ? "Cosa vuol dire?" : "Come si dice?"}</h3>
+    body = `<h3 class="qtitle">${words(it ? "Cosa vuol dire?" : "Come si dice?")}</h3>
       <p class="prterm" ${it?`data-say="${esc(q.w[0])}"`:""}>${esc(it ? q.w[0] : q.w[1])}</p>
       <div class="choices col">${q.opts.map((o,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
     q.ok = ok;
   }
   else if(q.f==="tessere"){
     const t = q.t, ph = PHOTOS[t.p], open = (a && a.open) || [], picked = a && a.pick!=null;
-    body = `<h3 class="qtitle">Cos'è?</h3><p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! <i>Tap the tiles, guess whenever you like.</i></p>
+    body = `<h3 class="qtitle">${words("Cos'è?")}</h3><p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! <i>Tap the tiles, guess whenever you like.</i></p>
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" data-pz="${k}" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
@@ -433,13 +433,13 @@ function prDraw(){
   }
   else if(q.f==="qualefoto"){
     const t = q.t;
-    body = `<h3 class="qtitle">Quale foto?</h3><p class="prterm">${esc(t.ask)}</p>
+    body = `<h3 class="qtitle">${words("Quale foto?")}</h3><p class="prterm">${esc(t.ask)}</p>
       <div class="fotos">${t.photos.map((k,n)=>{ const ph = PHOTOS[k]; return `<button class="foto ${a!=null?(n===t.ok?"right":(n===a?"wrong":"dim")):""}" data-po="${n}" ${a!=null?"disabled":""} aria-label="Foto ${n+1}"><img src="${ph.src}" alt="" style="object-position:${ph.pos||"50% 50%"}">${a!=null&&(n===t.ok||n===a)?`<span class="fmark">${n===t.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>`;
     q.ok = t.ok;
   }
   else if(q.f==="toccafoto"){
     const t = q.t, ph = PHOTOS[t.p], s = a || { tries:[], found:false };
-    body = `<h3 class="qtitle">${esc(t.ask)}</h3><p class="en" style="display:block">${esc(t.en)}</p>
+    body = `<h3 class="qtitle">${words(t.ask)}</h3><p class="en" style="display:block">${esc(t.en)}</p>
       <div class="tcf"><button class="tcfb" id="prTap" ${s.found?"disabled":""} aria-label="${esc(t.ask)}"><img src="${ph.src}" alt="${esc(ph.alt)}"></button>
         ${s.tries.filter(x=>!x.hit).slice(-1).map(x=>s.found?"":`<span class="tcmiss" style="left:${x.x}%;top:${x.y}%"></span>`).join("")}
         ${s.found ? `<span class="tcring" style="left:${t.at[0]}%;top:${t.at[1]}%"></span><span class="tclab" style="left:${Math.min(t.at[0],70)}%;top:${t.at[1]}%">${esc(t.label)}</span>` : ""}</div>
@@ -448,7 +448,7 @@ function prDraw(){
   }
   else if(q.f==="grammar"){
     const g = q.g, ok = g.choices.indexOf(g.ok);
-    body = `<h3 class="qtitle">Quale va bene?</h3>
+    body = `<h3 class="qtitle">${words("Quale va bene?")}</h3>
       <p class="qsent">${esc(g.a)} <span class="blank ${a!=null?"ok":""}" style="min-width:70px">${a!=null?esc(g.ok):"&nbsp;"}</span> ${esc(g.b)}</p>
       <p class="en" style="display:block">${esc(g.en)}</p>
       <div class="choices two">${g.choices.map((c,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(c)}</button>`).join("")}</div>`;
@@ -457,7 +457,7 @@ function prDraw(){
   else if(q.f==="ordina"){
     const o = (a && a.o) || [], need = q.tiles.length - 1, full = o.length===need;
     const right = full && o.map(k=>q.tiles[k]).join(" ")===q.s.it;
-    body = `<h3 class="qtitle">Metti in ordine</h3><p class="en" style="display:block">${esc(q.s.en)}</p>
+    body = `<h3 class="qtitle">${words("Metti in ordine")}</h3><p class="en" style="display:block">${esc(q.s.en)}</p>
       <div class="ordline">${o.length ? o.map(k=>`<button class="tile ${full?(right?"ok":"no"):""}" data-pt="${k}" data-placed="1" ${full?"disabled":""}>${esc(q.tiles[k])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
       <div class="bank">${q.tiles.map((t,k)=>`<button class="tile ${o.includes(k)?"ghost":""}" data-pt="${k}" ${o.includes(k)||full?"disabled":""}>${esc(t)}</button>`).join("")}</div>`;
     q.right = right;
@@ -527,7 +527,7 @@ function prEnd(){
   S.practised = (S.practised||0) + 1; save();
   el.innerHTML = prHead().replace(/width:\d+%/,"width:100%") + `<div class="prbody prend">
     <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""></div>
-    <h2>${all ? "Perfetto!" : PR.ok >= n-2 ? "Bravo!" : "Ben fatto!"}</h2>
+    <h2>${words(all ? "Perfetto!" : PR.ok >= n-2 ? "Bravo!" : "Ben fatto!")}</h2>
     <p class="prscore"><b>${PR.ok}</b> su ${n}</p>
     <p class="prsub">${PR.round ? "Due giri finiti!" : "Primo giro finito."}<span>${PR.round ? "Two rounds done!" : "First round done. One more?"}</span></p>
     ${PR.round ? "" : `<button class="go ghost" id="prAgain">Un altro giro</button>`}
@@ -540,7 +540,7 @@ function prEnd(){
 function heroHTML(){
   const hp = PHOTOS[LESSON.hero];
   return `<div class="hero photo" id="hero">
-    <img class="himg" src="${hp.src}" alt="${esc(hp.alt)}" style="object-position:${hp.pos||"50% 50%"}">
+    <img class="himg" src="${hp.cover||hp.src}" alt="${esc(hp.alt)}" style="object-position:${hp.cover?"50% 50%":hp.pos||"50% 50%"}">
     <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
     ${hp.url?`<a class="hcred" href="${hp.url}" target="_blank" rel="noopener">Foto: ${esc(hp.credit)}</a>`:`<span class="hcred">${esc(hp.credit)}</span>`}
     ${heroText()}
@@ -549,8 +549,8 @@ function heroHTML(){
 function heroText(){
   return `<div class="herotext">
     <div class="kicker">Lezione ${LESSON.n} di ${COURSE.lessons.length}</div>
-    <h1>${esc(LESSON.it)}</h1>
-    <p class="titleen">${esc(LESSON.en)}</p>${INTRO[LESSON.id]?`<p class="hlede" data-say="${esc(INTRO[LESSON.id][0])}">${esc(INTRO[LESSON.id][0])}</p><p class="hlede-en">${esc(INTRO[LESSON.id][1])}</p>`:""}
+    <h1>${words(LESSON.it)}</h1>
+    <p class="titleen">${esc(LESSON.en)}</p>${INTRO[LESSON.id]?`<p class="hlede">${esc(INTRO[LESSON.id])}</p>`:""}
   </div>`;
 }
 function renderStep(i){
@@ -563,7 +563,7 @@ function renderStep(i){
   }
   else if(st.type==="warmup"){
     el.innerHTML = `<div class="label">Prima di iniziare</div>
-      <h2>Quattro parole</h2>
+      <h2>${words("Quattro parole")}</h2>
       <p class="vhint">Tocca le carte. <i>Tap the cards to see and hear the words.</i></p>
       <div class="vgrid">${WARM.map((w,i)=>`<div class="vcell"><button class="vcard ${i===0?"wiggle":""}" data-v="${i}" style="--c1:${w.c[0]};--c2:${w.c[1]};--c3:${w.c[2]}" aria-label="${esc(w.it)}">
         <span class="vin">
@@ -587,7 +587,7 @@ function renderStep(i){
 /* The pieces a story step is made of. A course adds its own kinds in its course.js: BLOCKS.map = b => mapFig(); */
 const BLOCKS = {
   label: b => `<div class="label">${esc(b.t)}</div>`,
-  h: b => `<h2>${esc(b.t)}</h2>`,
+  h: b => `<h2>${words(b.t)}</h2>`,
   p: b => para(b.it, b.en),
   fig: b => FIG[b.f]().replace("</div>", b.cap?`<div class="cap">${esc(b.cap)}</div></div>`:"</div>"),
   photo: b => photo(b.f),
@@ -647,7 +647,7 @@ function quizHTML(st, i){
   if(st.q==="grammar"){
     const arr = Array.isArray(a) ? a : [];
     const done = quizDone(st, arr), score = st.rows.filter((r,k)=>arr[k]===r.ok).length;
-    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.title)}</h3>${st.titleEn?`<p class="en">${esc(st.titleEn)}</p>`:""}` + st.rows.map((r,k)=>{
+    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${words(st.title)}</h3>${st.titleEn?`<p class="en">${esc(st.titleEn)}</p>`:""}` + st.rows.map((r,k)=>{
       const p = arr[k], has = p!=null;
       return `<div class="grow">
         <p class="qsent" data-say="${esc((has ? r.a+" "+r.ok+" "+r.b : r.a+"… "+r.b).trim())}">${words(r.a)} <span class="blank ${has?"ok":""}" style="min-width:70px">${has?esc(r.ok):"&nbsp;"}</span> ${words(r.b)}</p>
@@ -688,7 +688,7 @@ function quizHTML(st, i){
     const m = (a && a.m) || [], done = m.length===st.pairs.length;
     const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
     const t = (side,k,label)=>`<button class="qopt abbt ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
-    return pagebar() + `<h3 class="qtitle">${esc(st.title)}</h3>
+    return pagebar() + `<h3 class="qtitle">${words(st.title)}</h3>
       ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>`}
       ${done ? `<div class="qfb good"><b>${esc(st.good)}</b><p class="en">${esc(st.goodEn)}</p></div>` : ""}`;
   }
@@ -714,7 +714,7 @@ function quizHTML(st, i){
   }
   if(st.q==="ordina"){
     const o = (a && a.o) || [], done = o.length===st.target.length, shown = !!(a && a.shown), right = done && !shown && o.every((t,p)=>t===st.target[p]);
-    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.head)}</h3>
+    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${words(st.head)}</h3>
       <div class="ordline">${o.length ? o.map(t=>`<button class="tile ${done?(right?"ok":shown?"":"no"):""}" data-or="${i}" data-t="${t}" data-placed="1" ${done?"disabled":""}>${esc(st.tiles[t])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
       <div class="bank">${st.shuffled.map(t=>{ const used = o.includes(t); return `<button class="tile ${used?"ghost":""}" data-or="${i}" data-t="${t}" ${used||done?"disabled":""}>${esc(st.tiles[t])}</button>`; }).join("")}</div>
       ${done ? "" : `<button class="ordshow" data-orshow="${i}">Show the answer</button>`}
@@ -732,18 +732,16 @@ function quizHTML(st, i){
   }
   if(st.q==="tocca"){
     const done = a!=null, right = a===st.ok;
-    return pagebar() + `<h3 class="qtitle">${esc(st.ask)}</h3>
+    return pagebar() + `<h3 class="qtitle">${words(st.ask)}</h3>
       <p class="tocca${st.toks.every(t=>t.length===1)?" big":""}">${st.toks.map((t,k)=>`<button class="tw ${done?(k===st.ok?"ok":(k===a?"no":"")):""}" data-q="${i}" data-o="${k}" ${dis}>${esc(t)}</button>`).join(" ")}</p>
       <p class="en">${esc(st.en)}</p>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b></div>` : ""}`;
   }
   if(st.q==="stima"){
-    const done = a!=null, v = done ? st.truth : (STV[i] ?? st.start), per = st.per || 100, n = Math.round(v/per), moved = !!STT[i];
+    const done = a!=null, v = done ? st.truth : (STV[i] ?? st.start), moved = !!STT[i];
     const good = done && Math.abs(a.g - st.truth) <= st.near;
     return pagebar() + `<h3 class="qtitle" data-say="${esc(st.ask)}"><span class="qguess">Guess:</span> ${words(st.ask)}</h3>${st.askEn?`<p class="en">${esc(st.askEn)}</p>`:""}` + `
       <div class="stima">
-        ${st.dots===false?"":`<div class="sgrid" aria-hidden="true">${Array.from({length:Math.round(st.max/per)},(_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div>
-        <div class="slegend"><i></i> ${esc(st.legend || "= 100")}</div>`}
         <div class="sval">${done?(st.pre ?? "più di "):""}${num(v)}${st.unit?` <small>${esc(st.unit)}</small>`:""}</div>
         <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="${esc(st.aria || "Quanti?")}" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
       </div>
@@ -871,8 +869,7 @@ function ordTap(i, t, placed){
 }
 function stimaMove(i, v, input){
   STV[i] = v; const first = !STT[i]; STT[i] = true;
-  const st = STEPS[i], sec = input.closest(".qbody"), n = Math.round(v/(st.per||100));
-  sec.querySelectorAll(".sgrid i").forEach((x,k)=>x.classList.toggle("on", k<n));
+  const st = STEPS[i], sec = input.closest(".qbody");
   sec.querySelector(".sval").innerHTML = num(v) + (st.unit ? ` <small>${esc(st.unit)}</small>` : "");
   if(first){ const h = sec.querySelector(".shand"); if(h) h.remove(); const b = sec.querySelector(".js-check"); if(b) b.disabled = false; }
 }
@@ -965,7 +962,7 @@ function endHTML(){
     : { it:"Ogni lezione apre un lucchetto dello scrigno.", en:"Every lesson opens a lock on the chest." };
   const t = locksText(open, n);
   return `<div class="end">
-    <h2>Lezione completata!</h2>
+    <h2>${words("Lezione completata!")}</h2>
     ${fox(ef.it, ef.en)}
     ${prizeHTML(locks, found, all)}
     ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t[0] : `${open} di ${n} lucchetti aperti. ${t[0]}`}</b><i>${all ? "Tap the chest to open it." : `${open} of ${n} locks open. ${t[1]}`}</i></div>`}
@@ -1042,7 +1039,7 @@ function lookHTML(){
   const cs = LLFinds.SETS[name].courses, open = LLFinds.lookOpen(name);
   if(!open) return `<div class="setbox">
     <div class="lookwrap"><div class="lookfox sil">${lookSVG()}</div><span class="lq" aria-hidden="true">?</span></div>
-    <h3>Un look speciale ti aspetta</h3>
+    <h3>${words("Un look speciale ti aspetta")}</h3>
     <p class="cen">Finisci tutti i corsi del gruppo per vederlo.</p><p class="cen2">Finish every course in this set to see your new look.</p>
     <div class="setrow">${cs.map(id=>{ const c = LLFinds.COURSES[id], ok = LLFinds.full(id); return ok ? `<span class="setc ok"><i aria-hidden="true">✓</i>${esc(c.it)}</span>` : `<a class="setc" href="../${c.dir}/"><i aria-hidden="true">${LLFinds.count(id)}/${c.n}</i>${esc(c.it)}<span class="arr" aria-hidden="true">→</span></a>`; }).join("")}</div>
   </div>`;
@@ -1057,7 +1054,7 @@ function completeHTML(){
     const left = COURSE.lessons.filter(l=>!lessonState(l.id).done && l.id!==LESSON.id);
     return `<div class="nextbig"><div class="cdone">
       <div class="ck">Quasi! · Almost!</div>
-      <h2>Ultima lezione finita!</h2>
+      <h2>${words("Ultima lezione finita!")}</h2>
       <p class="cen">Finisci tutte le lezioni del corso per aprire lo scrigno.</p><p class="cen2">Finish every lesson in the course to open the chest.</p>
       ${left.map(l=>`<button class="go ice small" data-open="${l.id}">${esc(l.it)} <span class="arr" aria-hidden="true">→</span></button>`).join("")}
     </div></div>`;
@@ -1065,7 +1062,7 @@ function completeHTML(){
   const waiting = lookName() && LLFinds.lookOpen(lookName()) && !lookWorn();   /* first the look, then what to read next */
   return `<div class="nextbig"><div class="cdone">
     <div class="ck">Course complete!!!</div>
-    <h2>Corso completato!</h2>
+    <h2>${words("Corso completato!")}</h2>
     <p class="cen">${COURSE.done.it}</p><p class="cen2">${COURSE.done.en}</p>
     ${lookHTML()}
   </div></div>
@@ -1439,14 +1436,14 @@ function tenseSheet(lemma, form){
     <div class="slem">${esc(v.en)}</div>
     <div class="tseg" role="tablist">${TENSE3.map((t,i)=>`<button role="tab" data-k="${i}">${t.it}</button>`).join("")}</div>
     <p class="tense-en"></p>
-    <div class="vgrid"></div>`);
-  const order = [0,3,1,4,2,5];
+    <div class="vlist"></div>`);
   const draw = ()=>{
     const t = TENSE3[k];
     sh.querySelectorAll(".tseg button").forEach(c=>{ const on = +c.dataset.k===k; c.classList.toggle("on", on); c.setAttribute("aria-selected", on); });
     sh.querySelector(".tense-en").textContent = t.en.charAt(0).toUpperCase() + t.en.slice(1);
-    sh.querySelector(".vgrid").innerHTML = order.map(i=>{ const f = v.t[t.k][i]; return `<button class="vcell ${has(f)?"hit":""}" data-say="${esc(f)}"><small>${PERS[i]}</small><b>${esc(f)}</b></button>`; }).join("");
-    sh.querySelectorAll(".vcell").forEach(c=>c.onclick=()=>say(c.dataset.say));
+    sh.querySelector(".vlist").innerHTML = v.t[t.k].slice(0,6).map((f,i)=> f==="—" ? "" :
+      `<button class="vrow ${has(f)?"hit":""}" data-say="${esc(f)}"><span class="vr-it"><small>${PERS[i].replace(", ","/")}</small><b>${esc(f)}</b></span><span class="vr-en">${esc(verbEn(lemma, t.k, i))}</span></button>`).join("");
+    sh.querySelectorAll(".vrow").forEach(c=>c.onclick=()=>say(c.dataset.say));
   };
   sh.querySelectorAll(".tseg button").forEach(c=>c.onclick=()=>{ k = +c.dataset.k; draw(); SFX.tap(); });
   sh.querySelector(".js-sw") && (sh.querySelector(".js-sw").onclick = ()=>say(lemma));
@@ -1559,7 +1556,6 @@ function course(){
 /* ============================================================
    TOP BAR BUTTONS
    ============================================================ */
-function paintSound(){ $("#soundBtn").innerHTML = S.sound?ICON.soundOn:ICON.soundOff; $("#soundBtn").setAttribute("aria-pressed", S.sound); }
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
 function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; seenStep = -1; save(); if(window.LLGrammar){ LLGrammar.forget(LESSON.id); resolveSlots(); } }
 function resolveSlots(){
@@ -1699,12 +1695,10 @@ function startCourse(){
   document.title = LESSON.it + " · LinguaLecta";
   KEY = LESSON.key;
   /* guess belongs to an older question format; it stays so that saved lessons keep the same shape */
-  S = Object.assign({ step:0, guess:null, done:false, sound:true, found:[] , view:"lesson", qa:{} }, load());
+  S = Object.assign({ step:0, guess:null, done:false, found:[] , view:"lesson", qa:{} }, load());
   if(!S.qa) S.qa = {};
   saveCourse(LID);
-  $("#soundBtn").onclick = ()=>{ S.sound = !S.sound; save(); paintSound(); if(S.sound){ ac(); SFX.next(); } };
   $("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
-  paintSound();
   if(S.done && S.step >= STEPS.length-1 && S.view!=="course") restartLesson();
   RAW_STEPS = STEPS.slice();
   resolveSlots();

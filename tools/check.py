@@ -24,6 +24,25 @@ def js_json(course, script, *a):
     if not m: err(course, f'{script} stopped: {out.strip()[:300]}'); return None
     return json.loads(m.group(1))
 
+def size(p):
+    """width and height of a jpg"""
+    try: b = open(p, 'rb').read()
+    except OSError: return None
+    i = 2
+    while i < len(b) - 9:
+        if b[i] != 0xFF: i += 1; continue
+        if b[i+1] in (0xC0, 0xC1, 0xC2): return b[i+7] * 256 + b[i+8], b[i+5] * 256 + b[i+6]
+        i += 2 + b[i+2] * 256 + b[i+3]
+def sharp(c, d):
+    for k, p in d['photos'].items():
+        z = size(R + '/' + re.sub(r'\.avif$', '.jpg', (p.get('src') or '').replace('../../', '')))
+        if z and z[0] < 900: note(c, f'photo {k} is small and will not look sharp: {z[0]} x {z[1]}')
+    for i, l in d['lessons'].items():
+        p = d['photos'].get(l['meta'].get('hero') or '', {}); s = p.get('cover') or p.get('src') or ''
+        z = size(R + '/' + re.sub(r'\.avif$', '.jpg', s.replace('../../', '')))
+        if z and z[1] < 1400: note(f'{c}/{i}', f'the cover is too small: {z[0]} x {z[1]} (at least 1400 high)')
+        if s and not s.endswith('.svg') and not os.path.exists(R + '/' + s.replace('../../', '')): err(f'{c}/{i}', f'cover missing: {s}')
+
 def syntax():
     fs = [f'{d}/{f}' for d in ('app', 'app/courses', 'lessons/shared') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
     fs += [f'lessons/{c}/course.js' for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js')]
@@ -44,6 +63,7 @@ def content(c, d):
         if not os.path.exists(f'{R}/{l[3]}'): err(c, f'picture missing: {l[3]}')
     if not os.path.exists(f"{R}/{entry['photo']['src']}"): err(c, f"cover missing: {entry['photo']['src']}")
     if not entry['photo'].get('license'): note(c, 'the cover photo has no credit')
+    for v in d['noverb']: err(c, f'verb without English forms: {v} (add it to VERB_EN in ll-words.js)')
     f = entry['find']
     if not os.path.exists(f"{R}/images/find-{f['id']}.svg"): err(c, f"drawing missing: images/find-{f['id']}.svg")
     if f['pool'] not in d['pools']: err(c, f"unknown collection for the find: {f['pool']}")
@@ -119,7 +139,7 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values())))
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:

@@ -23,14 +23,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  mammut: ["In questo corso incontri gli animali giganti dell'era glaciale. Oggi conosci il mammut lanoso, un elefante con la pelliccia.",
-    "In this course you meet the giant animals of the Ice Age. Today you get to know the woolly mammoth, an elephant with a fur coat."],
-  smilodonte: ["Oggi incontri un grande predatore con due denti lunghissimi: la tigre dai denti a sciabola.",
-    "Today you meet a big predator with two very long teeth: the sabre-toothed cat."],
-  bradipo: ["Oggi incontri un bradipo grande come un elefante, che vive per terra e non sugli alberi.",
-    "Today you meet a sloth as big as an elephant, which lives on the ground and not in the trees."],
-  metalupo: ["Oggi incontri il metalupo: un lupo più grande e più forte dei lupi di oggi.",
-    "Today you meet the dire wolf: a wolf bigger and stronger than today's wolves."]
+  mammut: "In this course you meet the giant animals of the Ice Age. Today you get to know the woolly mammoth, an elephant with a fur coat.",
+  smilodonte: "Today you meet a big predator with two very long teeth: the sabre-toothed cat.",
+  bradipo: "Today you meet a sloth as big as an elephant, which lives on the ground and not in the trees.",
+  metalupo: "Today you meet the dire wolf: a wolf bigger and stronger than today's wolves."
 };
 
 /* the small drawing on the warm-up cards */
@@ -351,7 +347,7 @@ metalupo: {
       { k:"p", it:"Vengono tutti dal lago nero.", en:"They all come from the black lake." }
     ]},
     /* question 2 · format D "Fai una stima" */
-    { type:"quiz", q:"stima", legend:"= 100 metalupi", aria:"Quanti metalupi?", cta:"Continua", ask:"Quanti metalupi hanno trovato nel lago nero?", askEn:"How many dire wolves have been found in the black lake?",
+    { type:"quiz", q:"stima", aria:"Quanti metalupi?", cta:"Continua", ask:"Quanti metalupi hanno trovato nel lago nero?", askEn:"How many dire wolves have been found in the black lake?",
       min:100, max:5000, step:100, start:500, truth:3600, near:600,
       fact:"Più di 3.600! È l'animale più comune del lago nero.", factEn:"More than 3,600! It's the most common animal in the black lake." },
     { type:"story", cta:"Continua", blocks:[
@@ -704,7 +700,7 @@ const PRACTICE = {"mammut": {"words": [["il mammut", "the mammoth"], ["la neve",
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
+  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/cover-dna-modello.avif" },
   { href:"../../?go=courses/isole-evoluzione", it:"Le isole dell'evoluzione", en:"Islands Where Evolution Went Wild", img:"../../images/ie-iguana-d26635.avif" },
   { href:"../../?go=courses/architetti-animali", it:"Gli architetti del mondo animale", en:"The World's Greatest Animal Architects", img:"../../images/aa-castoro-c83339.avif" }
 ];

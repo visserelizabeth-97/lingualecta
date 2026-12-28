@@ -163,12 +163,12 @@ From `lessons/pizza/`, lesson `pomodoro`:
 ### D · Fai una stima (`stima`)
 
 - Good for: Guessing a number with a slider.
-- Needs: One checked number. `truth` between `min` and `max`, not in the middle; `near` = still counts as right; `per` = one block in the drawing.
-- Avoid: A long question. Keep it to about 6 words.
+- Needs: One checked number. `truth` between `min` and `max`, not in the middle; `near` = still counts as right; `unit` = what you count (gradi, chili).
+- Avoid: A long question. Keep it to about 6 words. No dots or blocks with a legend («● = 50 gradi»): only the big number and the slider.
 
 From `lessons/pizza/`, lesson `forno`:
 ```js
-{type:"quiz", q:"stima", cta:"Continua", ask:"Quanti gradi ci sono nel forno a legna?", askEn:"How many degrees is it in the wood-fired oven?", min:0, max:600, step:10, start:200, truth:485, near:40, per:50, unit:"gradi", legend:"= 50 gradi", pre:"circa ", aria:"Quanti gradi?", fact:"Circa 485 gradi! Il forno di casa, invece, arriva a circa 250 gradi.", factEn:"About 485 degrees! A home oven, on the other hand, only gets to about 250 degrees."}
+{type:"quiz", q:"stima", cta:"Continua", ask:"Quanti gradi ci sono nel forno a legna?", askEn:"How many degrees is it in the wood-fired oven?", min:0, max:600, step:10, start:200, truth:485, near:40, unit:"gradi", pre:"circa ", aria:"Quanti gradi?", fact:"Circa 485 gradi! Il forno di casa, invece, arriva a circa 250 gradi.", factEn:"About 485 degrees! A home oven, on the other hand, only gets to about 250 degrees."}
 ```
 
 ### E · Parla con la volpe (`chat`)
