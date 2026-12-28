@@ -69,44 +69,80 @@ const sheetHTML = s => { const n = s.c.all.length, d = DONE[s.c.id] || 0, full =
     <div class="cbox"><small>From the course</small><div><img src="${s.c.img}" alt=""><span><b>${s.c.t}</b>${less}<span class="${full ? "okk" : ""}">${state}</span></span></div>${d ? `<div class="cbar"><i style="width:${100 * d / n}%"></i></div>` : ""}</div>
     ${d ? "" : '<p class="why">This scene uses words from that course. It is easier if you do the course first, but you can also start now.</p>'}
     <button class="vb go1">Azione!</button>${second ? `<button class="vb gh go2">${second}</button>` : ""}</div>`; };
-const allHTML = () => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${YOURS.length} played</p>${YOURS.map((s, i) => `<button class="nrow noimg" data-k="y${i}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`;
 const openSheet = (p, h) => { $$(".shade", p).forEach(x => x.remove()); const s = el(`<div class="shade">${h}</div>`); p.append(s); const x = () => s.remove(); $(".shx", s).onclick = x; s.onclick = e => { if (e.target === s) x(); }; wireList(p, s);
   const say = (b, t) => { if (!b) return; const o = b.textContent; b.onclick = () => { b.textContent = t; setTimeout(() => b.textContent = o, 1700); }; };
   say($(".go1", s), "Not built yet"); say($(".go2", s), "Opens the course page"); };
-const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => (h => h && (openSheet(p, h), 1))(b.dataset.k === "all" ? allHTML() : b.dataset.k === "allc" ? coursesSheet() : /^co-/.test(b.dataset.k) ? courseSheet(by(b.dataset.k.slice(3))) : 0) || openScene(p, ALL[b.dataset.k]));
+const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => (h => h && (openSheet(p, h), 1))(b.dataset.k === "all" ? allHTML() : b.dataset.k === "recm" ? recSheet() : b.dataset.k === "allc" ? coursesSheet() : /^co-/.test(b.dataset.k) ? courseSheet(by(b.dataset.k.slice(3))) : 0) || openScene(p, ALL[b.dataset.k]));
 const isDone = c => (DONE[c.id] || 0) >= c.all.length;
-const fromLine = s => `<div class="frm"><img src="${s.c.img}" alt=""><span>From <b>${s.c.t}</b>${s.big ? "" : `, lesson ${s.i + 1}`} · ${s.min} min</span><i>✓ Finished</i></div>`;
+const fromLine = s => `<div class="frm"><img src="${s.c.img}" alt=""><span>From <b>${s.c.t}</b>${s.big ? "" : `, lesson ${s.i + 1}`} · ${s.min} min</span>${isDone(s.c) ? "<i>✓ Finished</i>" : `<i class="nf">${DONE[s.c.id] || 0} of ${s.c.all.length} lessons</i>`}</div>`;
 /* a scene from a finished course starts at once. The other scenes first show their card */
 const openScene = (p, s) => {
-  if (!isDone(s.c)) return openSheet(p, sheetHTML(s));
+  if (isDone(s.c)) return playScene(p, s);
+  openSheet(p, sheetHTML(s)); $(".go1", p).onclick = () => playScene(p, s); };
+const playScene = (p, s) => {
   $$(".shade,.scin", p).forEach(x => x.remove()); const o = el('<div class="scin"></div>'); p.append(o); let run = null;
-  if (s === TOP || (s.big && s.c === TOP.c)) run = new Lesson(o, { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG, from: fromLine(s) });
-  else if (s.c === TOP.c && s.i === 2) run = new Mini(o, { ...MINI, start: null, from: fromLine(s) });
-  else o.append(el(`<div class="ph pp"><div class="top"><span class="x">×</span><div class="bar"><i style="width:3%"></i></div></div><div class="talk">${fromLine(s)}<h4 class="nyt" lang="it">${s.t}</h4><p class="nyp">The first exercise comes here. I have not written this scene yet.</p></div></div>`));
+  if (s === TOP || (s.big && s.c === TOP.c)) run = new Lesson(o, { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG, from: fromLine(s), won: () => count(s) });
+  else if (s.c === TOP.c && s.i === 2) run = new Mini(o, { ...MINI, start: null, from: fromLine(s), won: () => count(s) });
+  else o.append(el(`<div class="ph pp"><div class="top"><span class="x">×</span><div class="bar"><i style="width:3%"></i></div></div><div class="talk">${fromLine(s)}<h4 class="nyt" lang="it">${s.t}</h4><p class="nyp">The first exercise comes here. I have not written this scene yet.</p><button class="vb cntp">Pretend I played it</button></div></div>`));
+  const cp = $(".cntp", o); if (cp) cp.onclick = () => count(s);
   const x = $(".top .x", o); x.removeAttribute("aria-hidden"); x.setAttribute("role", "button"); x.setAttribute("tabindex", "0"); x.setAttribute("aria-label", "Close");
   const shut = e => { e.stopPropagation(); if (run) { run.tok++; if (ACTIVE === run) ACTIVE = null; } if (SS) SS.cancel(); o.remove(); };
   x.addEventListener("click", shut, true); x.onkeydown = e => { if (e.key === "Enter") shut(e); }; };
 /* ---------- three versions of the Italian in Action page, and its place on Home ---------- */
 C.forEach(c => { c.l.forEach((x, i) => { ALL[`c-${c.id}-${i}`] = short(c.id, i, ""); }); ALL[`c-${c.id}-b`] = big(c.id); });
-const played = c => YOURS.filter(s => s.c === c).length, PBTN = `<i class="rp">${PLAY}</i>`;
-const nextCard = (s, k) => `<button class="nx" data-k="${k}"><img src="${s.img}" alt=""><span><b>${s.t}</b><span>${s.en} · ${s.min} min</span></span>${PBTN}</button>`;
-const ORD = [by("pizza"), by("pasta"), ...C.filter(c => !DONE[c.id])];
+const PBTN = `<i class="rp">${PLAY}</i>`;
+REC.concat(YOURS, [TOP]).forEach(s => { ALL[`c-${s.c.id}-${s.big ? "b" : s.i}`] = s; });
+const kof = s => `c-${s.c.id}-${s.big ? "b" : s.i}`;
+const ORD = ["pizza", "pasta", "marchi", "pompei", "dna", "ice", "crispr", "crispr2"].map(by);
+const scenesOf = c => c.l.map((x, i) => ALL[`c-${c.id}-${i}`]).concat(ALL[`c-${c.id}-b`]);
+/* what the learner in the phone has played: the first n scenes, course by course */
+const ST = { pl: new Set(), an: "" };
+const setN = n => { ST.pl.clear(); Object.keys(DONE).forEach(k => delete DONE[k]); let left = n, prev = true;
+  ORD.forEach(c => { const L = scenesOf(c), t = Math.min(left, L.length); left -= t; L.slice(0, t).forEach(s => ST.pl.add(kof(s))); const d = t >= L.length - 1 ? L.length : t ? Math.min(L.length, t + 2) : prev ? 2 : 0; prev = t >= L.length - 1; if (d) DONE[c.id] = d; });
+  ST.an = n >= 20 ? "wolf" : ""; };
+const isPl = s => ST.pl.has(kof(s)), third = c => (DONE[c.id] || 0) * 3 >= c.all.length;
+const played = c => scenesOf(c).filter(isPl).length;
+/* recommended: every scene you have not played, from courses that are at least one third done */
+const recAll = () => { const a = ORD.filter(third).flatMap(scenesOf).filter(s => !isPl(s)), full = s => isDone(s.c), did = s => !s.big && s.i < DONE[s.c.id];
+  return [...a.filter(s => s.big && full(s)), ...a.filter(did), ...a.filter(s => s.big && !full(s)), ...a.filter(s => !s.big && !did(s))]; };
 const crow = c => { const n = c.all.length, p = played(c); return `<button class="crw" data-k="co-${c.id}"><img src="${c.img}" alt=""><span><b>${c.t}</b><span>${p ? `${p} of ${n} played` : `${n} scenes`}</span></span>${CHEV}</button>`; };
-const courseSheet = c => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>${c.t}</h4><p>${played(c) ? `${played(c)} of ${c.all.length} played` : `${c.all.length} scenes`}</p>${c.l.map((x, i) => [`c-${c.id}-${i}`, x[1], "3 min", c.id === "pizza"]).concat([[`c-${c.id}-b`, c.b, "The big scene · 7 min", 0]]).map(r => `<button class="nrow noimg" data-k="${r[0]}"><i class="${r[3] ? "" : "nt"}">${r[3] ? "✓" : ""}</i><span><b>${r[1]}</b><span>${r[2]}</span></span>${CHEV}</button>`).join("")}</div>`;
-const srow = (s, k) => `<button class="nrow" data-k="${k}"><img src="${s.img}" alt="" style="object-position:${s.pos || "50% 50%"}"><span><b>${s.t}</b><span>${sub(s)} · ${s.min} min</span></span>${CHEV}</button>`;
-const topRow = (s, k) => `<button class="tr1" data-k="${k}"><img src="${s.img}" alt=""><span><b>${s.t}</b><span>${sub(s)} · ${s.min} min</span></span>${PBTN}</button>`;
-const newP = () => `<div class="pan np"><h4>New scenes<button data-k="allc">See all${CHEV}</button></h4>${MORE.map((s, i) => srow(s, "m" + i)).join("")}</div><button class="pld" data-k="all"><i>✓</i><b>Scenes you played</b><span>${YOURS.length}</span>${CHEV}</button>`;
-const recs = () => REC.map((s, i) => srow(s, "r" + i)).join("");
-const pageA = () => `${H}<div class="pan rb"><h4>Recommended scenes</h4>${topRow(TOP, "top")}${recs()}</div>${newP()}`;
-const pageB = () => `${H}<div class="pan rs"><h4>Recommended scenes</h4>${topRow(TOP, "top")}<div class="rsl">${recs()}</div></div>${newP()}`;
-{ const o = $("#pageOpts"), L = [["Light blue", 1, "The recommended scenes stand in a light blue card. The first one is bigger and has the big play button.", pageA], ["Strong blue", 0, "The same two lists, but the first scene stands on strong blue, so your eye goes there first.", pageB]];
-  L.forEach(([t, f, d, h], i) => { const n = el(`<div class="opt o3"><div class="oh"><h3>${"AB"[i]} · ${t}</h3>${f ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${d}</p><div class="hold">${ph(h(), 1, 1)}</div></div>`), q = $(".ph", n); o.append(n); wireList(q, q); }); }
+const courseSheet = c => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>${c.t}</h4><p>${played(c) ? `${played(c)} of ${c.all.length} played` : `${c.all.length} scenes`}</p>${scenesOf(c).map(s => `<button class="nrow noimg" data-k="${kof(s)}"><i class="${isPl(s) ? "" : "nt"}">${isPl(s) ? "✓" : ""}</i><span><b>${s.t}</b><span>${s.big ? "The big scene · 7 min" : "3 min"}</span></span>${CHEV}</button>`).join("")}</div>`;
+const srow = s => `<button class="nrow" data-k="${kof(s)}"><img src="${s.img || s.c.img}" alt="" style="object-position:${s.pos || "50% 50%"}"><span><b>${s.t}</b><span>${sub(s)} · ${s.min} min</span></span>${CHEV}</button>`;
+const topRow = s => `<button class="tr1" data-k="${kof(s)}"><img src="${s.img || s.c.img}" alt=""><span><b>${s.t}</b><span>${sub(s)} · ${s.min} min</span></span>${PBTN}</button>`;
+const recSheet = () => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Recommended scenes</h4>${recAll().map(srow).join("")}</div>`;
+
+/* the reward: every 10 scenes, in turn a streak freeze and an animal */
+const SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + [0, 60, 120].map(a => `<path transform="rotate(${a} 12 12)" d="M12 2.6v18.8M9.4 4.6 12 7.2l2.6-2.6M9.4 19.4l2.6-2.6 2.6 2.6"/>`).join("") + "</svg>";
+const PAW = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="11" rx="2" ry="2.6"/><ellipse cx="9.7" cy="6.6" rx="2" ry="2.7"/><ellipse cx="14.3" cy="6.6" rx="2" ry="2.7"/><ellipse cx="18" cy="11" rx="2" ry="2.6"/><path d="M12 11.4c-2.6 0-5.2 3.1-5.2 5.4 0 1.7 1.2 2.6 2.6 2.6 1 0 1.700-.5 2.600-.5s1.600.5 2.600.5c1.400 0 2.600-.9 2.600-2.600 0-2.300-2.600-5.400-5.200-5.400z"/></svg>';
+const isFr = n => n % 20 === 10, rwIc = n => `<i class="ri ${isFr(n) ? "fz" : "an"}">${isFr(n) ? SNOW : PAW}</i>`, rwT = n => isFr(n) ? "a streak freeze" : "a new animal";
+const me = () => `<img src="../../images/animals/${ST.an}.svg" alt="">`, FOX1 = '<img src="fox.svg" alt="">';
+const yours = () => { const n = ST.pl.size, k = n % 10, to = n - k + 10, left = 10 - k;
+  return `<button class="ys" data-k="all"><span class="ys1"><span class="ysa">${ST.an ? me() : FOX1}</span><b>${n}</b><span class="yst">${n === 1 ? "scene" : "scenes"}<br>played</span>${CHEV}</span>
+    <span class="ysd" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i class="${i < k ? "on" : ""}">${i < k ? "✓" : ""}</i>`).join("")}${rwIc(to)}</span>
+    <span class="ysl"><b>${left} more ${left === 1 ? "scene" : "scenes"}</b> for ${rwT(to)}!</span></button>`; };
+const allHTML = () => { const n = ST.pl.size, L = ORD.flatMap(scenesOf).filter(isPl).reverse();
+  return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${n} played</p><div class="lad">${[10, 20, 30, 40].map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${kof(s)}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`; };
+const pageA = () => { const R = recAll(), N = ORD.filter(c => !third(c));
+  return `${H}${yours()}${R.length ? `<div class="pan rb"><h4>Recommended scenes${R.length > 4 ? `<button data-k="recm">More${CHEV}</button>` : ""}</h4>${topRow(R[0])}${R.slice(1, 4).map(srow).join("")}</div>` : ""}${N.length ? `<div class="pan np"><h4>New scenes<button data-k="allc">See all${CHEV}</button></h4>${N.map(c => srow(ALL[`c-${c.id}-b`])).join("")}</div>` : '<p class="nomore">You played every scene. A new course brings new ones.</p>'}`; };
+setN(3);
+const P1 = el(ph(pageA(), 1, 1)); $("#pageOpts").append(P1);
+const redraw = pop => { $$(".shade,.scin,.rwd", P1).forEach(x => x.remove()); const b = $(".bd", P1); b.innerHTML = pageA(); b.scrollTop = 0; wireList(P1, P1); if (pop) { const d = $$(".ysd .on", P1).pop(); if (d) d.classList.add("pop"); $(".ys1 b", P1).classList.add("pop"); } };
+/* a scene counts once. The tenth one gives the reward */
+const count = s => { const was = isPl(s); ST.pl.add(kof(s)); const n = ST.pl.size, win = !was && n % 10 === 0; redraw(!was); chips(); if (win) reward(n); };
+const reward = n => { const fr = isFr(n), A = (n % 40 === 20 ? ["pug", "wolf", "elephant"] : ["tiger", "jaguar", "rhino"]), o = el(`<div class="rwd" role="dialog" aria-label="Reward"><small>${n} scenes played</small><h4 lang="it">Complimenti!</h4>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>Choose one.</p><div class="rch">${A.map(a => `<button data-a="${a}" aria-pressed="false"><img src="../../images/animals/${a}.svg" alt=""><span>${a[0].toUpperCase() + a.slice(1)}</span></button>`).join("")}</div>`}<button class="vb rok"${fr ? "" : " disabled"}>${fr ? "Great!" : "This one!"}</button></div>`);
+  P1.append(o); confetti({ r: o }); let a = ""; $$("[data-a]", o).forEach(b => b.onclick = () => { a = b.dataset.a; $$("[data-a]", o).forEach(x => x.setAttribute("aria-pressed", x === b)); $(".rok", o).disabled = false; }); $(".rok", o).onclick = () => { if (a) ST.an = a; redraw(); }; };
+const CH = [["3 scenes", 3], ["9 scenes", 9], ["Win the freeze", 9, 10], ["19 scenes", 19], ["Win the animal", 19, 20], ["All 44", 44]];
+const chips = cur => $$("#rchips button").forEach((b, i) => b.setAttribute("aria-pressed", i === cur));
+const winNow = () => count(recAll()[0] || ORD.flatMap(scenesOf).find(s => !isPl(s)));
+$("#rchips").innerHTML = CH.map(x => `<button aria-pressed="false">${x[0]}</button>`).join("");
+$$("#rchips button").forEach((b, i) => b.onclick = () => { setN(CH[i][1]); redraw(); if (CH[i][2]) winNow(); chips(i); });
+wireList(P1, P1); chips(0);
 /* Home, as it is in the app now, with one new part */
 const HNAV = '<div class="nav"><b>Home</b><span>Library</span><span>Discoveries</span><span>Italian</span></div>';
 const homeTop = `<div class="hmt"><span>🔥 4</span></div><div class="ll"><img src="fox.svg" alt=""><span lang="it">Dove eravamo?</span></div><div class="nx"><img src="../../images/cover-pasta-napoli.jpg" alt=""><span><b>Perché tante forme?</b><span>Why so many shapes?</span><em><i style="width:58%"></i></em></span>${PBTN}</div>`;
 const trend = `<div class="hrow"><b>Trending</b><span class="o">All</span></div><div class="trl">${[["../../images/cover-pompei-mattina.jpg", "Pompei"], ["../../images/cover-crispr-forbici.jpg", "CRISPR"], ["../../images/cover-dna-castello.jpg", "DNA"]].map(x => `<div><img src="${x[0]}" alt=""><b>${x[1]}</b></div>`).join("")}</div>`;
-const actb = `<button class="big act"><img src="${TOP.img}" alt=""><span class="t"><b>Italian in Action</b><span lang="it">${TOP.t}</span></span><span class="pl">${PLAY}</span></button>`;
-const prac = `<div class="hrow"><b>Practise Italian</b></div>${bigb("", "review", "Review", "7 to review")}${actb}<div class="tiles">${T3}</div>`;
+const actb = `<button class="big act"><img src="${TOP.img}" alt=""><span class="t"><b>Italian in Action</b><span>Play your next scene</span></span><span class="pl">${PLAY}</span></button>`;
+const prac = `<div class="hrow"><b>Practise Italian</b></div>${actb}${bigb("", "review", "Review", "7 to review")}<div class="tiles">${T3}</div>`;
 $("#homeOpts").innerHTML = `<div class="opt o3"><div class="hold">${ph(homeTop + trend + prac, 0, 1).replace(/<\/div>$/, HNAV + "</div>")}</div></div>`;
 { const b = $("#homeOpts .act"); b.onclick = () => $("#page").scrollIntoView(); const s = b.closest(".bd"); s.scrollTop = s.scrollHeight; }
 

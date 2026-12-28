@@ -30,7 +30,7 @@ class Lesson extends Phone {
   async loop() {
     const t = this.t, L = this.sc.steps;
     try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); await L[i](this); this.chk(t); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua"); }
-      ACTIVE = null; this.done = true; this.btn("Play again", () => this.idle(), "gh"); } catch (e) { if (e !== "stop") throw e; }
+      ACTIVE = null; this.done = true; if (this.sc.won) this.btn("Done", this.sc.won); else this.btn("Play again", () => this.idle(), "gh"); } catch (e) { if (e !== "stop") throw e; }
   }
   html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); }; }); return w; }
 }

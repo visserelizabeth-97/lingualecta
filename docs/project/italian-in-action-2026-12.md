@@ -58,8 +58,13 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 - **Italian page:** its own card under Words, Grammar and Phrases, with "See all". "Practise" belongs to those three, not to Italian in Action. The card has one flat colour, no gradient.
 - **Course page:** the same card, in the place of "Ripassa il corso".
-- **Home:** under "Practise Italian", a flat blue button of the same kind as Review, right under it, with a small photo of the course that is recommended first and the name of the scene. It opens the Italian in Action page.
-- **Italian in Action page:** two lists, "Recommended scenes" (the first one bigger, with a big play button) and "New scenes", then one line "Scenes you played". Two versions on the page (A light blue, B strong blue); not chosen yet.
+- **Home:** under "Practise Italian", a flat blue button of the same kind as Review and right above it, with a small photo of the course that is recommended first and the line "Play your next scene" (never the name of a scene). It opens the Italian in Action page.
+- **Write the missing word** has a neutral background (white and cream), not light blue.
+- **Italian in Action page**, from top to bottom:
+  1. "Your scenes", a strong blue card: the learner's animal, the number of scenes played, a row of 10 with a gold check for each scene, and "7 more scenes for a streak freeze!". A tap shows the rewards and all played scenes.
+  2. "Recommended scenes": unplayed scenes from courses that are finished or at least one third done. At most 4, "More" shows the rest. Order: big scene of a finished course, miniscenes of lessons done, big scene of a started course, other miniscenes. Only the first one is light blue and bigger, with a big play button.
+  3. "New scenes": the big scene of every other course. "See all" shows all courses.
+- **Reward:** every 10 scenes, in turn a streak freeze (10, 30, 50) and a new animal (20, 40, 60). A scene counts once; playing it again does not count. For an animal you choose 1 of 3 of the user's own drawings (`images/animals/`) that you do not have yet. It is not a Discovery and needs no page there. To settle when building: the app keeps at most 2 freezes (`llStreakInfo`), so a won freeze must come on top of those two, or it is lost.
 - **Scene of a finished course:** a tap opens the scene at once, without a card. One small line on its first page: cover, "From La pizza · 7 min", "✓ Finished".
 - **Before a scene of a course that is not finished:** a card with the title, the minutes, the course it belongs to and "Do the course first" if needed. No phrase to save and no number of exercises there.
 

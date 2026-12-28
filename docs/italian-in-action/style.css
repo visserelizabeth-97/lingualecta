@@ -593,3 +593,31 @@ article>.phr{margin:8px 0 2px}
 @media(prefers-reduced-motion:reduce){.scin{animation:none}}
 .les .lcard:first-child{margin-top:0;padding-top:0}.ltop:has(+.frm){height:100px}.live1 .ph{height:680px}
 #bigPhone .ph{height:680px}
+
+/* ---------- ninth round: your scenes on top, with the reward ---------- */
+#page .bd.scr{padding-bottom:18px}
+.gchips.bl{margin-top:12px}.gchips.bl button{border-color:var(--vl);color:var(--vd)}.gchips.bl button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.pan.rb{background:#fff;border-color:var(--line);padding-bottom:4px}.pan.rb>h4{color:var(--ink)}.pan.rb .nrow{border-color:var(--line)}
+.pan.rb>h4{align-items:center}.pan.rb>h4 button{border:0;background:none;padding:0;min-height:44px;margin:-10px 0;display:flex;align-items:center;gap:2px;font-size:14px;font-weight:700;color:var(--v)}
+.pan.rb .tr1{background:var(--vs);border-radius:16px;padding:11px 12px;margin:11px -4px 4px;width:calc(100% + 8px)}.pan.rb .tr1+.nrow{border-top:0}
+.ys{display:block;width:100%;margin-top:14px;padding:14px 16px 15px;border:0;border-radius:22px;background:var(--v);color:#fff;text-align:left}
+.ys1{display:flex;align-items:center;gap:12px}.ysa{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;border:3px solid #f2c14e}.ysa img{width:48px;height:48px;object-fit:contain}
+.ys1>b{font-size:56px;line-height:1;letter-spacing:-.04em;font-weight:800;display:inline-block}.yst{flex:1;font-size:17px;line-height:1.2;font-weight:700}
+.ysd{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) 38px;gap:5px;align-items:center;margin-top:14px}
+.ysd>i:not(.ri){font-style:normal;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:12px;font-weight:800;color:#4b3500}.ysd>i.on:not(.ri){background:#f2c14e}
+.ri{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff}.ri svg{width:23px;height:23px}.ri.fz{color:#2b7fb0}.ri.an{color:#b4561f}
+.ysl{display:block;margin-top:11px;font-size:15.5px;line-height:1.35}
+.pop{animation:pop .6s cubic-bezier(.3,1.7,.5,1) both}@keyframes pop{from{transform:scale(.2)}60%{transform:scale(1.25)}to{transform:none}}
+.lad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 8px}.lad span{display:grid;justify-items:center;gap:3px;padding:10px 0;border-radius:16px;background:#fff;border:1px solid var(--line)}.lad .ri{background:#eee7da;color:#8a7d6e}.lad b{font-size:18px;line-height:1.1}.lad small{font-size:12.5px;color:var(--ink2)}.lad .on{background:#fdf1cf;border-color:#f2c14e}.lad .on .ri{background:#f2c14e;color:#4b3500}
+.sht{max-height:88%;overflow-y:auto}
+.rwd{position:absolute;inset:0;z-index:8;background:var(--v);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 20px;overflow:hidden;animation:inx .3s ease}
+.rwd small{font-size:15px;font-weight:700}.rwd h4{font-size:34px;letter-spacing:-.03em;line-height:1.1}.rwd>b{font-size:20px;margin-top:10px}.rwd p{font-size:16px}
+.rbig{width:148px;height:148px;border-radius:50%;background:#fff;color:#2b7fb0;display:grid;place-items:center;margin-top:16px;border:6px solid #f2c14e;animation:pop .7s .15s cubic-bezier(.3,1.7,.5,1) both}.rbig svg{width:92px;height:92px}
+.rch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;margin-top:10px}.rch button{border:3px solid transparent;border-radius:18px;background:#fff;color:var(--ink);padding:10px 4px;font-weight:700;font-size:15px}.rch button[aria-pressed=true]{border-color:#f2c14e;background:#fff8e3}.rch img{width:78px;height:78px;margin:0 auto 6px;object-fit:contain}
+.rwd .rok{background:#f2c14e;color:#2e2100;margin-top:20px;width:100%;position:relative;z-index:2}.rwd .rok:disabled{opacity:.45}
+.frm i.nf{color:var(--ink2);font-weight:500}.nomore{margin:16px 4px;font-size:15.5px;color:var(--ink2);text-align:center}.cntp{margin-top:18px;width:100%}
+@media(prefers-reduced-motion:reduce){.pop,.rbig,.rwd{animation:none}}
+
+#homeOpts .act+.big{margin-top:10px}
+/* the missing word: neutral */
+.gap input{background:#fff}.bub:has(.gap){background:#fff;border-color:var(--line)}.bub .gap input{background:var(--paper)}

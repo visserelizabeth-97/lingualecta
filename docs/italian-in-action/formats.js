@@ -123,7 +123,7 @@ class Mini extends Phone {
     const t = this.t, L = this.sc.steps, miss = []; let done = 0;
     try { for (let i = 0; i < L.length; i++) { this.bar(done / L.length); this.screen(); if (!i && this.sc.from) this.card.append(el(this.sc.from)); this.wrong = false; if (await L[i](this) === false || this.wrong) miss.push(L[i]); else done++; this.chk(t); if (L.length > 1) { this.bar(done / L.length); await wait(800); this.chk(t); } }
       if (L.length > 1) { this.again = true; for (let i = 0; i < miss.length; i++) { this.screen(); await miss[i](this); this.chk(t); this.bar(++done / L.length); await wait(800); this.chk(t); } this.again = false; }
-      this.bar(1); if (this.sc.end) { this.screen(); this.sc.end(this); } ACTIVE = null; this.over = true; this.btn("Play again", () => this.sc.start ? this.idle() : this.play(), "gh");
+      this.bar(1); if (this.sc.end) { this.screen(); this.sc.end(this); } ACTIVE = null; this.over = true; if (this.sc.won) this.btn("Done", this.sc.won); else this.btn("Play again", () => this.sc.start ? this.idle() : this.play(), "gh");
     } catch (e) { if (e !== "stop") throw e; }
   }
 }
