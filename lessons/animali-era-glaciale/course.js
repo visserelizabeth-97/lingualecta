@@ -621,7 +621,7 @@ const FIG = {
       <g transform="translate(142 70) scale(.5)" style="--tusk:transparent;--tuskhl:transparent"><use href="#mammoth" width="240" height="170" color="#7b4f36"/></g>
       <path d="M110 60 l30 22 l-8 18 M280 54 l-22 30 l12 20 M300 150 l-30 -12" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
       <rect x="90" y="40" width="220" height="140" rx="18" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
-      <text x="200" y="200" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#f3e9db">Lyuba · 85 cm</text>
+      <text x="200" y="200" text-anchor="middle" font-size="16" font-weight="600" fill="#f3e9db">Lyuba · 85 cm</text>
     </svg></div>`,
   /* how wide the mouth opened: lion about 65°, Smilodon about 120° */
   jaw: ()=>{

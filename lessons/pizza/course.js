@@ -262,7 +262,7 @@ margherita: {
     /* question 4 · format A "Indovina il numero" */
     { type:"quiz", q:"numero", cta:"Continua",
       ask:"Quanti anni ha la regina Margherita nel 1889?", askEn:"How old is Queen Margherita in 1889?",
-      opts:["17","37","67"], unit:"anni", ok:1,
+      opts:["37","57","77"], unit:"anni", ok:0,
       good:"Giusto!", bad:"Quasi!",
       fact:"Ha 37 anni: è nata nel 1851. È la prima regina dell'Italia unita.",
       factEn:"She's 37: she was born in 1851. She's the first queen of united Italy." },

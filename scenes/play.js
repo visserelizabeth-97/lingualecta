@@ -404,8 +404,10 @@ const F = {
 
 /* the formats in which you type. They come in the second half of a scene, with words that you met before. tools/check.py reads this mark */
 ["gap", "fix", "dict", "price", "msg", "gram"].forEach(k => { const f = F[k]; F[k] = (...a) => Object.assign(f(...a), { types: 1 }); });
+/* for tools/check.py: the sentence to hear, and which word is wrong */
+{ const c = F.choose, x = F.fix; F.choose = (...a) => Object.assign(c(...a), { hear: a[0] }); F.fix = (it, bad, right, en) => Object.assign(x(it, bad, right, en), { bad: [nw(it)[bad], bad, nw(right)[0]] }); }
 /* one short line of the story above an exercise (big scene) */
-const LINE = (it, en, f) => Object.assign(async p => { p.html(PARA(it, en)); return f(p); }, { types: f.types });
+const LINE = (it, en, f) => Object.assign(async p => { p.html(PARA(it, en)); return f(p); }, f);
 
 /* ---------- the grammar step of the learner ----------
    RULE = the short reminder after a mistake, per step of the grammar path (ll-grammar.js). A step without a rule here is never asked.

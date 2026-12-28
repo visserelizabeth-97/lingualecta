@@ -381,7 +381,7 @@ calchi: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Le storie nella cenere" },
       { k:"p", it:"I calchi ci ricordano che a Pompei vivevano persone vere, come noi.", en:"The casts remind us that real people, like us, lived in Pompeii." },
-      { k:"p", it:"Nell'ultima lezione: come ritroviamo Pompei, e che cosa troviamo ancora oggi.", en:"In the last lesson: how we found Pompeii again, and what we're still finding today." }
+      { k:"p", it:"Ma come ritroviamo Pompei? E che cosa troviamo ancora oggi?", en:"But how do we find Pompeii again? And what do we still find today?" }
     ]},
     { type:"end" }
   ],

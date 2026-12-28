@@ -372,7 +372,7 @@ forbici: {
     /* question 3 · format A "Indovina il numero" */
     { type:"quiz", q:"numero", cta:"Continua",
       ask:"Quante lettere ha, più o meno, la guida di Cas9?", askEn:"About how many letters does Cas9's guide have?",
-      opts:["2","20","2.000"], unit:"lettere", ok:1,
+      opts:["20","2.000","200.000"], unit:"lettere", ok:0,
       good:"Giusto!", bad:"Quasi!",
       fact:"Circa venti lettere bastano per trovare un solo posto tra tre miliardi!", factEn:"About twenty letters are enough to find one single place among three billion!" },
     { type:"story", cta:"Continua", blocks:[

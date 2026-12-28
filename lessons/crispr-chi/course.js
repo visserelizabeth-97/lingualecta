@@ -305,7 +305,7 @@ gemelle: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"E adesso, chi decide?" },
       { k:"p", it:"Gli scienziati, i governi o i cittadini? Chi decide che cosa si può fare con CRISPR?", en:"Scientists, governments or citizens? Who decides what can be done with CRISPR?" }, { k:"fox", it:"È una domanda difficile, anche per una volpe.", en:"It's a hard question, even for a fox." },
-      { k:"p", it:"Nell'ultima lezione tocca a te.", en:"In the last lesson it's your turn." }
+      { k:"p", it:"E adesso tocca a te.", en:"And now it's your turn." }
     ]},
     { type:"end" }
   ],
