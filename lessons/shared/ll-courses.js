@@ -5,7 +5,7 @@
    id        name of the course in the app
    dir       folder in lessons/
    key       where the learner's progress is saved; the same as COURSE.key in course.js
-   topic     id of the topic page (luoghi, storia, scienza, business, cultura, natura, filosofia, miti, letteratura, fantasy)
+   topic     id of the topic page (luoghi, storia, scienza, business, cultura, natura, filosofia, miti, arte, pop, sport, attualita)
    short     short Italian name, for the lists of a fox look
    motif, hue  drawing and colour when there is no photo
    lessons   [id, Italian title, English title, picture]: the same ids as in course.js. One lesson = one lock.
