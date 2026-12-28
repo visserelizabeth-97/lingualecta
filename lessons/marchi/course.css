@@ -55,10 +55,6 @@
 .ixpin:focus circle{stroke-width:5}
 .ixart{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#fff;border-radius:12px}
 .ixart svg{width:40px;height:40px}
-.ixbtns{display:flex;gap:10px;margin-top:10px}
-.ixbtn{flex:1;height:46px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px}
-.ixbtn.ghost{background:#efe7d8;color:#3a3530}
-.ixbtn:disabled{opacity:.4}
 .ixstage{display:grid;place-items:center;background:linear-gradient(160deg,#f3f7f8,#dfecef);border-radius:14px;padding:8px}
 .ixbig{width:72%;height:auto}
 .ixcols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
@@ -74,7 +70,6 @@
 .ixkey{width:29px;height:36px;border-radius:50%;border:0;background:#f2efe6;font:inherit;font-weight:700;font-size:14px;color:#2f4a3e;box-shadow:0 3px 0 #2f4a3e}
 .ixkey:active{transform:translateY(2px);box-shadow:0 1px 0 #2f4a3e}
 .ixkey.wide{width:auto;padding:0 14px;border-radius:18px}
-.ixkey.go{background:#f2c45c}
 .ixyl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .ixyi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;background:#f3f0ea;opacity:.35;filter:grayscale(1);transition:all .25s}
 .ixyi.on{opacity:1;filter:none;background:#fff;border:1px solid var(--line)}

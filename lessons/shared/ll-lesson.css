@@ -56,7 +56,6 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .pagebar{display:flex;gap:8px;margin:2px 0 16px}
 .pagebar .chip{padding:6px 14px 6px 11px;font-size:14px}
 /* warm-up cards */
-.vhint{font-size:15px;color:var(--muted);margin:-6px 0 14px}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
 .vcell{position:relative;min-width:0}
 .vcell>.vcard{display:block;width:100%}
@@ -660,6 +659,8 @@ b.gmit{font-weight:700;color:var(--accent)}
 .cta.zooming{display:flex;gap:10px;align-items:center}
 .cta .zout{flex:none;width:58px;height:58px;border-radius:18px;border:1.5px solid var(--line);background:#fff;font-size:28px;color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer}
 .cta .zout[hidden]{display:none}
+/* green = you do something; the colour of the course = you go on */
+.cta.act .go{background:#2f8f6a;color:#fff;box-shadow:0 5px 0 #1f6a4e,0 10px 24px rgba(47,143,106,.25)}
 /* B · Chi è più grande? */
 .cfrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:14px}
 .cfvs{align-self:center;font-weight:700;color:var(--muted)}
@@ -676,7 +677,7 @@ b.gmit{font-weight:700;color:var(--accent)}
 .xqwrite{display:flex;gap:8px;margin-top:12px}
 .xqin{flex:1;min-width:0;font:500 19px var(--sans,system-ui);padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 .xqin:focus{outline:none;border-color:var(--accent)}
-.xqgo{border:0;border-radius:14px;padding:0 16px;background:var(--ink);color:#fff;font:600 15px var(--sans,system-ui);cursor:pointer}
+.xqgo{border:0;border-radius:14px;padding:0 16px;background:#2f8f6a;color:#fff;font:600 15px var(--sans,system-ui);cursor:pointer}
 .xqhint{margin:8px 2px 0;font-size:13px;color:var(--muted)}
 .xqlink{border:0;background:none;padding:0;margin-left:6px;color:var(--accent);font:600 14px var(--sans,system-ui);text-decoration:underline;cursor:pointer}
 /* G · Ripeti a voce */
@@ -686,16 +687,9 @@ b.gmit{font-weight:700;color:var(--accent)}
 .rpline{margin:0;font-size:21px;line-height:1.4;font-weight:600}
 .rpw.ok{color:var(--good)}
 .rpw.miss{color:var(--muted)}
-.rpbtns{display:flex;gap:10px;justify-content:center;margin-top:14px}
-.rpmic,.rpsaid{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 20px;font:600 16px var(--sans,system-ui);cursor:pointer}
-.rpmic{border:0;background:var(--ink);color:#fff}
-.rpmic svg{width:20px;height:20px}
-.rpmic.on{background:#c0392b;animation:rppulse 1.2s infinite}
-.rpsaid{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .rpskip{display:block;margin:10px auto 0;font-weight:500;color:var(--muted)}
 @keyframes rppulse{50%{box-shadow:0 0 0 8px rgba(192,57,43,.18)}}
 @media (prefers-reduced-motion:reduce){
-  .rpmic.on{animation:none}
 }
 /* interactive cards (marchi italiani) */
 .ix{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:14px;margin:6px 0 14px;box-shadow:0 6px 18px rgba(60,40,20,.06)}
@@ -705,15 +699,16 @@ b.gmit{font-weight:700;color:var(--accent)}
 .ixc{margin-left:auto;font-size:13px;font-weight:700;color:#6f6255}
 .ixsvg{width:100%;height:auto;display:block;border-radius:14px}
 .ixinfo{display:flex;gap:12px;align-items:center;margin-top:10px;min-height:56px;padding:10px 12px;border-radius:14px;background:#f6efe4}
-.ixinfo b{display:block;font-size:16px;line-height:1.3}
-.ixinfo span{display:block;font-size:15px}
-.ixinfo i{display:block;font-size:13px;color:#6f6255;margin-top:2px}
+.ixinfo p{margin:0;font-size:18px;line-height:1.5}
+.ixinfo p.en{margin-top:4px;font-size:15px}
+.ixen{margin-left:auto;padding:4px 11px;font-size:13px}
+.ixc + .ixen{margin-left:0}
+.show-en .ixen{background:var(--ink);color:#fff;border-color:var(--ink)}
 .ixrange{width:100%;margin:6px 0 2px;accent-color:var(--accent);height:30px}
 @media (prefers-reduced-motion:no-preference){
   .ixin{animation:ixslide .4s ease both}
   @keyframes ixslide{from{opacity:0;transform:translateY(8px)}}
 }
-.ixhint{margin:10px 2px 0;font-size:13px;color:#8a7d6e;text-align:center}
 /* "Before you start" fox pop-up (26 Dec 2026) */
 .pq-back{position:fixed;inset:0;z-index:200;background:rgba(24,16,10,0);display:flex;align-items:flex-end;justify-content:center;transition:background .25s}
 .pq-back.in{background:rgba(24,16,10,.58)}

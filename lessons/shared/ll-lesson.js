@@ -168,26 +168,36 @@ function fox(it, en){
    ============================================================ */
 function photoBare(k){ const p = PHOTOS[k]; return `<figure class="photo bare"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy" style="object-position:${p.pos||"50% 50%"}" data-credit="${esc(p.credit)} · ${esc(p.license)}"></figure>`; }
 function photo(k){ const p = PHOTOS[k]; return `<figure class="photo"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.cap||"")} <span style="opacity:.75">${p.url?`Foto: <a href="${p.url}" target="_blank" rel="noopener">${esc(p.credit)}</a>`:esc(p.credit)}</span></figcaption></figure>`; }
-let ZOOM = []; let ZI = 0;
-
-/* ===== step-by-step cards driven by the bottom button, like the DNA zoom (27 Dec 2026) =====
-   While a story page holds one of these cards, the big bottom button says "Avanti" and moves the card on;
-   the small button beside it goes back. When the card reaches its last step, the button becomes Continua again. */
+/* ===== interactive cards =====
+   A card you explore (an eruption hour by hour, a map, a zoom) stands alone in its story step: at most a label or a title above it, no other text.
+   The big button at the bottom of the page works the card: green, in English. When the card is finished it becomes Continua, and the next step brings the text.
+   STEPPERS.<name of the figure> = { n:()=>number of stages, get:()=>stage now (0 to n-1), set:k=>go to stage k, label:"Next",
+     icon:"›" (after the label), back:"‹" (leave out: no button back), wait:()=>true (no button for now: the learner has to do something in the card) } */
 const STEPPERS = {};
 function stepFig(){ const st = STEPS[S.step]; if(!st || st.type!=="story") return null; const b = st.blocks.find(b=>b.k==="fig" && STEPPERS[b.f]); return b ? STEPPERS[b.f] : null; }
-function zoomHere(){ const sp = stepFig(); if(!sp) return false; ZOOM.length = sp.n(); ZI = sp.get(); return true; }
-function zoomLabel(){ const sp = stepFig(); return (sp ? sp.label : "Avanti") + ' <span aria-hidden="true">›</span>'; }
 function zoomGo(k){
   const sp = stepFig(); if(!sp) return;
   k = Math.max(0, Math.min(sp.n()-1, k)); if(k === sp.get()) return;
   try{ SFX.tap(); }catch(e){}
-  sp.set(k); ZI = sp.get();
-  try{ updateChrome(); }catch(e){}
-  const zo = document.getElementById("zout"); if(zo){ zo.textContent = "‹"; zo.setAttribute("aria-label","Indietro"); }
-  const card = document.querySelector(`section.step[data-i="${S.step}"] .ix`);
+  sp.set(k);
+  updateChrome();
+  const sec = document.querySelector(`section.step[data-i="${S.step}"]`), card = sec && (sec.querySelector(".ix") || sec.querySelector(".zoomfig"));
   if(card) try{ const r = card.getBoundingClientRect(), topH = document.getElementById("top").offsetHeight, cta = document.querySelector(".cta"), ctaH = cta ? cta.offsetHeight : 96;
     if(r.top < topH || r.bottom > innerHeight - ctaH) scrollTo({ top: r.top + scrollY - topH - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }catch(e){}
 }
+/* what the bottom button does before it is Continua: a stage of a card, or the action of a question */
+function stepAct(){
+  const st = STEPS[S.step], sp = stepFig(), i = S.step;
+  if(sp) return sp.get() < sp.n()-1 ? { label:sp.label, icon:sp.icon||"›", wait:!!(sp.wait && sp.wait()), go:()=>zoomGo(sp.get()+1) } : null;
+  if(st.type!=="quiz" || quizDone(st, S.qa[i])) return null;
+  if(st.q==="stima") return { label:"Check", icon:"✓", wait:!STT[i], go:()=>checkStima(i) };
+  if(st.q==="ripeti") return { label: S.qa[i] && S.qa[i].rec ? "Listening…" : XQSR ? "Speak" : "I said it", icon:"", go:()=>xqMic(i) };
+  return null;
+}
+/* the text in a card looks like all text: Italian you can tap, English only after EN */
+const ixHead = (kicker, title, right) => `<div class="ixhead"><span class="ixk">${kicker}</span><b>${words(title)}</b>${right?`<span class="ixc">${right}</span>`:""}<button class="chip ixen" onclick="ixEn(this)">EN</button></div>`;
+const ixText = (it, en) => `<div class="ixinfo ixin"><div><p data-say="${esc(it)}">${words(it)}</p><p class="en">${esc(en)}</p></div></div>`;
+function ixEn(b){ b.closest("section").classList.toggle("show-en"); try{ SFX.tap(); }catch(e){} }
 
 /* ============================================================
    Extra lesson question formats from the board "Question formats for LinguaLecta lessons" (25 Dec 2026):
@@ -204,7 +214,7 @@ XQ.tessere = {
     const a = S.qa[i] || { open:[] }, ph = PHOTOS[st.p], open = a.open || [], picked = a.pick!=null, right = picked && a.pick===st.ok;
     const n0 = open.length, stars = right ? (n0<=3 ? "★★★" : n0<=6 ? "★★" : "★") : "";
     return pagebar() + `<h3 class="qtitle">${words(st.title||"Cos'è?")}</h3>
-      <p class="en" style="display:block">Tocca le tessere. Meno tessere, più stelle.</p>
+      <p class="en" style="display:block">Meno tessere, più stelle.</p>
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" onclick="xqTile(${i},${k})" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
@@ -263,7 +273,7 @@ XQ.scrivi = {
       <p class="qsent" data-say="${esc(done ? st.say : st.before+"…")}">${words(st.before)} <span class="blank ${done?"ok":""}">${done ? esc(st.word) : "&nbsp;"}</span>${esc(st.after)}</p>
       <p class="en" style="display:block">${esc(st.en)}</p>
       ${done ? "" : `<div class="xqwrite"><input id="xqIn${i}" class="xqin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(st.word[0])}…" aria-label="Scrivi la parola" onkeydown="if(event.key==='Enter'){event.preventDefault();xqCheck(${i})}" value="${esc(a.v||"")}">
-        <button class="xqgo" onclick="xqCheck(${i})">Controlla</button></div>
+        <button class="xqgo" onclick="xqCheck(${i})">Check</button></div>
         ${a.n ? `<p class="tryagain">Quasi! Prova ancora. <button class="xqlink" onclick="xqReveal(${i})">Show the answer</button></p>` : `<p class="xqhint">${st.word.length} lettere · gli accenti non contano</p>`}`}
       ${done ? `<div class="qfb ${a.ok?"good":"bad"}"><b>${a.ok?"Giusto!":"Ecco la parola: "+esc(st.word)}</b><p class="en">${esc(st.sayEn)}</p></div>` : ""}`;
   }
@@ -285,14 +295,11 @@ XQ.ripeti = {
     const a = S.qa[i] || {}, heard = a.heard || [], ws = st.line.split(" ");
     const lit = ws.map(w=>{ const n = xqNorm(w); return `<span class="rpw ${a.end || heard.includes(n) ? (heard.includes(n)||!a.mic?"ok":"miss") : ""}">${esc(w)}</span>`; }).join(" ");
     return pagebar() + `<h3 class="qtitle">${words("Ripeti a voce")}</h3>
-      <p class="en" style="display:block">Listen, then say it out loud.</p>
       <div class="rpcard"><button class="rpplay" onclick="say(${esc(JSON.stringify(st.line))})" aria-label="Ascolta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
         <p class="rpline">${lit}</p></div>
       <p class="en" style="display:block;text-align:center">${esc(st.en)}</p>
       ${a.end ? `<div class="qfb good"><b>${a.mic ? (heard.length >= Math.ceil(ws.length*0.6) ? "Bravissimo! Si capisce benissimo." : "Bene! Le parole verdi si capiscono.") : "Bene!"}</b></div>`
-        : `<div class="rpbtns">${XQSR ? `<button class="rpmic ${a.rec?"on":""}" onclick="xqMic(${i})" aria-label="Parla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>${a.rec?"Ti ascolto…":"Parla"}</button>` : ""}
-          <button class="rpsaid" onclick="xqSaid(${i})">L'ho detto</button></div>
-          <button class="xqlink rpskip" onclick="xqSaid(${i})">I can't speak right now</button>`}`;
+        : `<button class="xqlink rpskip" onclick="xqSaid(${i})">I can't speak right now</button>`}`;
   }
 };
 function xqSaid(i){ const a = Object.assign({}, S.qa[i] || {}); a.end = true; a.rec = false; try{ XQREC && XQREC.abort(); }catch(e){} SFX.pick(); xqSet(i, a); }
@@ -425,7 +432,7 @@ function prDraw(){
   }
   else if(q.f==="tessere"){
     const t = q.t, ph = PHOTOS[t.p], open = (a && a.open) || [], picked = a && a.pick!=null;
-    body = guessCard(`<h3 class="qtitle">${words("Cos'è?")}</h3><p class="en" style="display:block">Tocca le tessere. <i>Tap the tiles.</i></p>
+    body = guessCard(`<h3 class="qtitle">${words("Cos'è?")}</h3>
       <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
         <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" data-pz="${k}" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
@@ -564,7 +571,6 @@ function renderStep(i){
   else if(st.type==="warmup"){
     el.innerHTML = `<div class="label">Prima di iniziare</div>
       <h2>${words("Quattro parole")}</h2>
-      <p class="vhint">Tocca le carte. <i>Tap the cards to see and hear the words.</i></p>
       <div class="vgrid">${WARM.map((w,i)=>`<div class="vcell"><button class="vcard ${i===0?"wiggle":""}" data-v="${i}" style="--c1:${w.c[0]};--c2:${w.c[1]};--c3:${w.c[2]}" aria-label="${esc(w.it)}">
         <span class="vin">
           <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
@@ -751,8 +757,7 @@ function quizBody(st, i){
         <div class="sval">${done?(st.pre ?? "più di "):""}${num(v)}${st.unit?` <small>${esc(st.unit)}</small>`:""}</div>
         <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="${esc(st.aria || "Quanti?")}" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
       </div>
-      ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}`
-             : `<button class="go small js-check" data-q="${i}" ${moved?"":"disabled"}>Controlla</button>`}`;
+      ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
   if(st.q==="chat"){
     const c = Object.assign({ t:0, w:{} }, a || {}), msgs = [];
@@ -877,7 +882,7 @@ function stimaMove(i, v, input){
   STV[i] = v; const first = !STT[i]; STT[i] = true;
   const st = STEPS[i], sec = input.closest(".qbody");
   sec.querySelector(".sval").innerHTML = num(v) + (st.unit ? ` <small>${esc(st.unit)}</small>` : "");
-  if(first){ const h = sec.querySelector(".shand"); if(h) h.remove(); const b = sec.querySelector(".js-check"); if(b) b.disabled = false; }
+  if(first){ const h = sec.querySelector(".shand"); if(h) h.remove(); updateChrome(); }
 }
 function checkStima(i){
   const st = STEPS[i]; if(!STT[i] || S.qa[i]!=null) return;
@@ -1192,11 +1197,11 @@ function lesson(){
   const feed = $("#feed");
   for(let i=0;i<=S.step;i++) feed.appendChild(renderStep(i));
   cta = document.createElement("div"); cta.className = "cta";
-  cta.innerHTML = `<button class="zout" id="zout" aria-label="Zoom out" hidden>−</button><button class="go" id="go"></button>`;
+  cta.innerHTML = `<button class="zout" id="zout" aria-label="Back" hidden>−</button><button class="go" id="go"></button>`;
   feed.appendChild(cta);
   goBtn = $("#go");
   goBtn.onclick = next;
-  $("#zout").onclick = ()=>{ ac(); zoomGo(ZI-1); };
+  $("#zout").onclick = ()=>{ ac(); { const sp = stepFig(); if(sp) zoomGo(sp.get()-1); }; };
   if(S.step >= STEPS.length-1) feed.classList.add("finished");
   wire(feed);
   watchEnd();
@@ -1233,11 +1238,12 @@ function updateChrome(){
   slotCheck();
   const needsGuess = st.type==="quiz" && !noteShut(st, S.step) && !quizDone(st, S.qa[S.step]);
   const notRead = S.step > 0 && seenStep < S.step;
-  cta.classList.toggle("hidden", needsGuess || notRead || st.type==="end");
-  const zm = zoomHere() && ZI < ZOOM.length-1;
-  cta.classList.toggle("zooming", zoomHere());
-  const zo = $("#zout"); if(zo) zo.hidden = !(zoomHere() && ZI > 0);
-  goBtn.innerHTML = zm ? zoomLabel() : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
+  const act = stepAct(), sp = stepFig(), zo = $("#zout");
+  cta.classList.toggle("hidden", (act ? act.wait : needsGuess) || notRead || st.type==="end");
+  cta.classList.toggle("act", !!act);
+  cta.classList.toggle("zooming", !!sp);
+  zo.hidden = !(sp && sp.back && sp.get() > 0); if(!zo.hidden) zo.textContent = sp.back;
+  goBtn.innerHTML = act ? `${act.label} <span aria-hidden="true">${act.icon}</span>` : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
 }
 /* Grammar Spotlight followed by a fox chat: the learner reads the spotlight, taps Continua, and the chat appears right under it (the spotlight stays on screen).
    Other grammar questions sit under the spotlight straight away. */
@@ -1254,7 +1260,7 @@ function openNote(){
 function next(){
   ac();
   { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; } }
-  if(zoomHere() && ZI < ZOOM.length-1){ zoomGo(ZI+1); return; }
+  { const act = stepAct(); if(act){ if(!act.wait) act.go(); return; } }
   if(S.step >= STEPS.length-1) return;
   S.step++; S.total = STEPS.length; save(); logDay();
   const st = STEPS[S.step];
@@ -1376,7 +1382,6 @@ function wire(root){
   /* stuck? show the sentence in the right order (counts as not right) */
   root.querySelectorAll("[data-orshow]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.orshow, st = STEPS[i]; S.qa[i] = { o:st.target.slice(), shown:true }; save(); SFX.tap(); say(st.say); rerenderQ(i); });
   root.querySelectorAll("input[data-st]").forEach(r=>r.oninput=()=>stimaMove(+r.dataset.st, +r.value, r));
-  root.querySelectorAll(".js-check").forEach(b=>b.onclick=()=>checkStima(+b.dataset.q));
   root.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{ b.classList.toggle("on"); say(b.dataset.say); });
   root.querySelectorAll(".js-skip").forEach(b=>b.onclick=()=>answer(+b.dataset.q, "skip"));
   root.querySelectorAll(".js-play").forEach(b=>b.onclick=()=>{

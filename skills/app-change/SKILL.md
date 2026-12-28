@@ -36,6 +36,12 @@ Search `docs/` for the subject first: many choices were made by the user already
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
 - Fox chat: the fox speaks in soft apricot (`#fbe3cf`), the learner's answers are cream white. The two must never look the same.
 - A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
+- **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
+  - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
+  - No text that explains a button ("Tocca «Avanti»", "Tap the map"). Not on the card, not in the story.
+  - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
+  - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
+  - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
 - The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
