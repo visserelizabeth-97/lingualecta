@@ -170,7 +170,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/cover-crispr-saline.jpg", pos:"50% 50%", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", credit:"H. Zell", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg",
+  next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/cover-crispr-saline.avif", pos:"50% 50%", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", credit:"H. Zell", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg",
   qEn:"A young Spanish scientist, a pink lake and some very strange letters." },
   words: [ { it:"il virus", en:"the virus" }, { it:"il batterio", en:"the bacterium" }, { it:"la guerra", en:"the war" }, { it:"il nemico", en:"the enemy" } ]
   },
@@ -241,7 +241,7 @@ saline: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.jpg", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
+  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.avif", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
     qEn:"A photo of the enemy, a copy, and a protein that patrols the cell." },
   words: [ { it:"il sale", en:"salt" }, { it:"ripetere", en:"to repeat" }, { it:"strano", en:"strange" }, { it:"rosa", en:"pink" } ]
 },
@@ -319,7 +319,7 @@ memoria: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/cover-crispr-forbici.jpg", pos:"50% 50%", alt:"Vecchie forbici di ferro su una stoffa chiara", credit:"Haeferl", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg",
+  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/cover-crispr-forbici.avif", pos:"50% 50%", alt:"Vecchie forbici di ferro su una stoffa chiara", credit:"Haeferl", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg",
     qEn:"Two scientists, a walk in Puerto Rico, and scissors you can send anywhere." },
   words: [ { it:"la memoria", en:"the memory" }, { it:"tagliare", en:"to cut" }, { it:"riconoscere", en:"to recognise" }, { it:"la copia", en:"the copy" } ]
 },
@@ -391,7 +391,7 @@ forbici: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/cover-dna-modello.jpg", pos:"50% 50%", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", credit:"Ude · pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg",
+  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/cover-dna-modello.avif", pos:"50% 50%", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", credit:"Ude · pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg",
     qEn:"After the cut: how a cell repairs DNA, and a pencil that changes a single letter." },
   words: [ { it:"la guida", en:"the guide" }, { it:"il premio", en:"the prize" }, { it:"trovare", en:"to find" }, { it:"preciso", en:"precise" } ]
 },
@@ -531,7 +531,7 @@ victoria: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il piccolo KJ", en:"Little KJ", img:"../../images/cover-crispr-kj.jpg", pos:"50% 50%", alt:"Un neonato dorme tranquillo su una coperta bianca", credit:"Elizabeth", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg",
+  next: { it:"Il piccolo KJ", en:"Little KJ", img:"../../images/cover-crispr-kj.avif", pos:"50% 50%", alt:"Un neonato dorme tranquillo su una coperta bianca", credit:"Elizabeth", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg",
     qEn:"One baby, one wrong letter, and six months to make a medicine just for him." },
   words: [ { it:"la cura", en:"the cure, the treatment" }, { it:"il paziente", en:"the patient" }, { it:"il dolore", en:"the pain" }, { it:"guarire", en:"to get better, to heal" } ]
 },
@@ -743,18 +743,18 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  coverTaglio:{ src:"../../images/cover-dna-modello.jpg", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
-  coverForbici:{ src:"../../images/cover-crispr-forbici.jpg", alt:"Vecchie forbici di ferro su una stoffa chiara", pos:"50% 50%", cap:"Vecchie forbici.", credit:"Haeferl", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg" },
-  coverSaline:{ src:"../../images/cover-crispr-saline.jpg", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", pos:"50% 50%", cap:"Una salina in Spagna.", credit:"H. Zell", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg" },
-  coverYogurt:{ src:"../../images/cover-crispr-yogurt.jpg", alt:"Una ciotola di yogurt con mirtilli e mandorle", pos:"50% 50%", cap:"Una ciotola di yogurt.", credit:"Sannidhishetty", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Blueberry_Almond_Yogurt_Bowl.jpg" },
-  yogurt:{ src:"../../images/a255b5beaa98.jpg", alt:"Una piccola ciotola di vetro con yogurt bianco e un pezzo di frutta, su un tavolo di legno", pos:"50% 55%", cap:"Lo yogurt.", credit:"Susan Slater", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg" },
-  batterio:{ src:"../../images/a029546bf65a.jpg", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 15%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" },
-  fagi:{ cover:"../../images/cover-crispr-memoria.jpg", src:"../../images/be344de0795a.jpg", alt:"Al microscopio elettronico: tanti piccoli virus con la testa rotonda e le gambe sottili, attaccati alla parete di un batterio", pos:"50% 50%", cap:"Fagi su un batterio.", credit:"Professor Graham Beards", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
-  scienziate:{ src:"../../images/971d735c0dce.jpg", alt:"Due ritratti uno accanto all'altro: a sinistra Emmanuelle Charpentier, con i capelli scuri e ricci; a destra Jennifer Doudna, con i capelli chiari", pos:"50% 30%", cap:"Emmanuelle Charpentier e Jennifer Doudna.", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg" },
-  elica:{ src:"../../images/cover-dna-modello.jpg", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
+  coverTaglio:{ src:"../../images/cover-dna-modello.avif", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
+  coverForbici:{ src:"../../images/cover-crispr-forbici.avif", alt:"Vecchie forbici di ferro su una stoffa chiara", pos:"50% 50%", cap:"Vecchie forbici.", credit:"Haeferl", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg" },
+  coverSaline:{ src:"../../images/cover-crispr-saline.avif", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", pos:"50% 50%", cap:"Una salina in Spagna.", credit:"H. Zell", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg" },
+  coverYogurt:{ src:"../../images/cover-crispr-yogurt.avif", alt:"Una ciotola di yogurt con mirtilli e mandorle", pos:"50% 50%", cap:"Una ciotola di yogurt.", credit:"Sannidhishetty", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Blueberry_Almond_Yogurt_Bowl.jpg" },
+  yogurt:{ src:"../../images/a255b5beaa98.avif", alt:"Una piccola ciotola di vetro con yogurt bianco e un pezzo di frutta, su un tavolo di legno", pos:"50% 55%", cap:"Lo yogurt.", credit:"Susan Slater", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg" },
+  batterio:{ src:"../../images/a029546bf65a.avif", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 15%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" },
+  fagi:{ cover:"../../images/cover-crispr-memoria.avif", src:"../../images/be344de0795a.avif", alt:"Al microscopio elettronico: tanti piccoli virus con la testa rotonda e le gambe sottili, attaccati alla parete di un batterio", pos:"50% 50%", cap:"Fagi su un batterio.", credit:"Professor Graham Beards", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
+  scienziate:{ src:"../../images/971d735c0dce.avif", alt:"Due ritratti uno accanto all'altro: a sinistra Emmanuelle Charpentier, con i capelli scuri e ricci; a destra Jennifer Doudna, con i capelli chiari", pos:"50% 30%", cap:"Emmanuelle Charpentier e Jennifer Doudna.", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg" },
+  elica:{ src:"../../images/cover-dna-modello.avif", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
   sangue:{ src:"../../images/cr2-sangue.svg", alt:"Disegno: globuli rossi rotondi e alcuni globuli rossi a falce che scorrono nel sangue", pos:"50% 50%", cap:"Globuli rossi.", credit:"Disegno di LinguaLecta", license:"", url:"" },
-  kj:{ src:"../../images/cover-crispr-kj.jpg", alt:"Un neonato dorme tranquillo su una coperta bianca", pos:"50% 50%", cap:"Un neonato che dorme (non è KJ).", credit:"Elizabeth", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg" },
-  pomodori:{ cover:"../../images/cover-pizza-pomodoro.jpg", src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
+  kj:{ src:"../../images/cover-crispr-kj.avif", alt:"Un neonato dorme tranquillo su una coperta bianca", pos:"50% 50%", cap:"Un neonato che dorme (non è KJ).", credit:"Elizabeth", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg" },
+  pomodori:{ cover:"../../images/cover-pizza-pomodoro.avif", src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
   spaghetti:{ src:"../../images/1be14b3af268.avif", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina", pos:"50% 50%", cap:"Spaghetti.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
   margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" }
 };
@@ -944,7 +944,7 @@ const PRACTICE = {"yogurt": {"words": [["il virus", "the virus"], ["il batterio"
 /* what to read next, once the course is finished */
 const RECS = [
   { href:"../crispr-chi/", it:"CRISPR: chi decide?", en:"CRISPR 2: who decides?", img:"../../images/ph-piglet.avif" },
-  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/cover-dna-modello.jpg" },
+  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/cover-dna-modello.avif" },
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
   { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
   { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }

@@ -125,7 +125,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"I mangiamaccheroni", en:"The macaroni-eaters of Naples", img:"../../images/cover-pasta-napoli.jpg", pos:"50% 50%", alt:"Una padella piena di spaghetti al pomodoro su una tovaglia a quadri", credit:"Nicholas Gemini", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_e_pomodoro.jpg",
+  next: { it:"I mangiamaccheroni", en:"The macaroni-eaters of Naples", img:"../../images/cover-pasta-napoli.avif", pos:"50% 50%", alt:"Una padella piena di spaghetti al pomodoro su una tovaglia a quadri", credit:"Nicholas Gemini", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_e_pomodoro.jpg",
   qEn:"In Naples people ate pasta in the street, with their hands. Even a king! Why?" },
   words: [
   { it:"la pasta", en:"pasta" }, { it:"il viaggio", en:"the journey" }, { it:"il mercante", en:"the merchant" }, { it:"la leggenda", en:"the legend" }
@@ -433,19 +433,19 @@ const CTX = new Set(["cos'", "che cos'è", "in", "e", "ed", "ma", "nella", "nel"
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  coverNapoli:{ src:"../../images/cover-pasta-napoli.jpg", alt:"Una padella piena di spaghetti al pomodoro su una tovaglia a quadri", pos:"50% 50%", cap:"Spaghetti al pomodoro.", credit:"Nicholas Gemini", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_e_pomodoro.jpg" },
-  polotravel:{ cover:"../../images/cover-pasta-marcopolo.jpg", src:"../../images/pasta-polo-viaggio.avif", alt:"Una miniatura antica: Marco Polo in viaggio, con una barca, i cammelli e la porta di una città", pos:"30% 50%", cap:"Marco Polo in viaggio, miniatura del «Livre des merveilles», circa 1410.", credit:"Livre des merveilles · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Marco_Polo_traveling.JPG" },
+  coverNapoli:{ src:"../../images/cover-pasta-napoli.avif", alt:"Una padella piena di spaghetti al pomodoro su una tovaglia a quadri", pos:"50% 50%", cap:"Spaghetti al pomodoro.", credit:"Nicholas Gemini", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_e_pomodoro.jpg" },
+  polotravel:{ cover:"../../images/cover-pasta-marcopolo.avif", src:"../../images/pasta-polo-viaggio.avif", alt:"Una miniatura antica: Marco Polo in viaggio, con una barca, i cammelli e la porta di una città", pos:"30% 50%", cap:"Marco Polo in viaggio, miniatura del «Livre des merveilles», circa 1410.", credit:"Livre des merveilles · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Marco_Polo_traveling.JPG" },
   polo:{ src:"../../images/c1765d44412f.avif", alt:"Un ritratto di Marco Polo in mosaico: un uomo con la barba, un cappello rosso e un libro", cap:"Marco Polo, mosaico a Genova.", credit:"Salviati · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg" },
   spaghetti:{ src:"../../images/1be14b3af268.avif", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina verde", pos:"50% 40%", cap:"Spaghetti ad asciugare, Gragnano.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
-  factory:{ src:"../../images/pasta-fabbrica.jpg", alt:"Una vecchia foto di una strada di Napoli: lunghe tende di pasta asciugano davanti a una fabbrica", pos:"50% 50%", cap:"Una fabbrica di maccheroni a Napoli, nell'Ottocento.", credit:"Rijksmuseum", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Straatgezicht_in_Napels_met_de_zaak_van_pastamaker_Michele_Manzo_en_droogrekken_voor_pasta_NAPOLI_-_Fabbrica_di_Maccheroni_(titel_op_object),_RP-F-F01182-E.jpg" },
-  boys:{ src:"../../images/pasta-mangiamaccheroni.jpg", alt:"Una vecchia cartolina a colori: due ragazzi mangiano gli spaghetti con le mani", pos:"50% 50%", cap:"«Mangiamaccheroni», una cartolina di Napoli, circa 1895.", credit:"Photoglob Zürich", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Macaroni_eaters,_Napoli,_Italy,_ca._1895.jpg" },
+  factory:{ src:"../../images/pasta-fabbrica.avif", alt:"Una vecchia foto di una strada di Napoli: lunghe tende di pasta asciugano davanti a una fabbrica", pos:"50% 50%", cap:"Una fabbrica di maccheroni a Napoli, nell'Ottocento.", credit:"Rijksmuseum", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Straatgezicht_in_Napels_met_de_zaak_van_pastamaker_Michele_Manzo_en_droogrekken_voor_pasta_NAPOLI_-_Fabbrica_di_Maccheroni_(titel_op_object),_RP-F-F01182-E.jpg" },
+  boys:{ src:"../../images/pasta-mangiamaccheroni.avif", alt:"Una vecchia cartolina a colori: due ragazzi mangiano gli spaghetti con le mani", pos:"50% 50%", cap:"«Mangiamaccheroni», una cartolina di Napoli, circa 1895.", credit:"Photoglob Zürich", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Macaroni_eaters,_Napoli,_Italy,_ca._1895.jpg" },
   shapes:{ src:"../../images/3a26ff78fef7.avif", alt:"Pasta fresca fatta a mano su un tagliere: strisce larghe, ravioli rotondi, pasta lunga arrotolata e forme piccole", cap:"Pasta fresca fatta a mano.", credit:"Viaggiatore", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Formati_di_paste_01.JPG" },
-  fusilli:{ cover:"../../images/cover-pasta-forme.jpg", src:"../../images/78b057793c90.avif", alt:"Tanti fusilli gialli, corti e a spirale", credit:"Luigi Chiesa", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Fusilli_pasta.jpg" },
+  fusilli:{ cover:"../../images/cover-pasta-forme.avif", src:"../../images/78b057793c90.avif", alt:"Tanti fusilli gialli, corti e a spirale", credit:"Luigi Chiesa", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Fusilli_pasta.jpg" },
   orecchiette:{ src:"../../images/25ef5818d158.avif", alt:"Mani che tagliano piccoli pezzi di pasta su un tavolo di legno, accanto a un vassoio pieno di orecchiette fresche", pos:"60% 55%", cap:"Orecchiette fatte a mano, in Puglia.", credit:"Signorealex · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Orecchiette_pugliesi.JPG" },
   paccheri:{ src:"../../images/283e55e5dfe4.avif", alt:"Tre grandi paccheri ripieni su un piatto bianco, con una salsa arancione", credit:"Franz Conde", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Paccheri_di_Gragnano.jpg" },
-  carbonara:{ cover:"../../images/cover-pasta-carbonara.jpg", src:"../../images/4783cecb1a94.avif", alt:"Un nido di spaghetti alla carbonara con guanciale e pepe nero in un piatto bianco", pos:"50% 55%", credit:"Luca Nebuloni", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg" },
+  carbonara:{ cover:"../../images/cover-pasta-carbonara.avif", src:"../../images/4783cecb1a94.avif", alt:"Un nido di spaghetti alla carbonara con guanciale e pepe nero in un piatto bianco", pos:"50% 55%", credit:"Luca Nebuloni", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg" },
   vongole:{ src:"../../images/9690873a7fc9.avif", alt:"Un piatto di spaghetti alle vongole", credit:"Flickr user, retouched by AM", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg" },
-  colosseo:{ src:"../../images/b8bd7f6a3b99.jpg", alt:"Il Colosseo a Roma, nella luce del mattino", pos:"50% 40%", credit:"Paris Orlando", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg" }
+  colosseo:{ src:"../../images/b8bd7f6a3b99.avif", alt:"Il Colosseo a Roma, nella luce del mattino", pos:"50% 40%", credit:"Paris Orlando", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg" }
 };
 
 /* ============================================================
@@ -572,8 +572,8 @@ const PRACTICE = {"marcopolo": {"words": [["la pasta", "pasta"], ["il viaggio", 
 /* what to read next, once the course is finished */
 const RECS = [
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
-  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.jpg" },
-  { href:"../../?go=courses/roma-antica", it:"Roma antica", en:"Ancient Rome", img:"../../images/b8bd7f6a3b99.jpg" }
+  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" },
+  { href:"../../?go=courses/roma-antica", it:"Roma antica", en:"Ancient Rome", img:"../../images/b8bd7f6a3b99.avif" }
 ];
 
 /* ============================================================

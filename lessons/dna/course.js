@@ -137,7 +137,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/cover-dna-lettere.jpg", pos:"50% 50%", alt:"Tante vecchie lettere di legno per la stampa", credit:"Michellecornelison", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg",
+  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/cover-dna-lettere.avif", pos:"50% 50%", alt:"Tante vecchie lettere di legno per la stampa", credit:"Michellecornelison", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg",
   qEn:"The whole book of your body is written with just four letters. How?" },
   words: [
   { it:"il corpo", en:"the body" }, { it:"la cellula", en:"the cell" }, { it:"il castello", en:"the castle" }, { it:"la scoperta", en:"the discovery" }
@@ -208,7 +208,7 @@ lettere: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/cover-dna-scala.jpg", pos:"50% 50%", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", credit:"Colin", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg",
+  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/cover-dna-scala.avif", pos:"50% 50%", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", credit:"Colin", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg",
     qEn:"Nobody can see DNA. So how did a photo show its shape?" },
   words: [ { it:"la lettera", en:"the letter" }, { it:"la coppia", en:"the pair" }, { it:"il libro", en:"the book" }, { it:"il miliardo", en:"the billion" } ]
 },
@@ -287,7 +287,7 @@ elica: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/cover-dna-ricetta.jpg", pos:"50% 50%", alt:"Due mani piene di fragole rosse", credit:"Marc-Lautenbacher", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg",
+  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/cover-dna-ricetta.avif", pos:"50% 50%", alt:"Due mani piene di fragole rosse", credit:"Marc-Lautenbacher", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg",
     qEn:"Your DNA is a cookbook. What does it cook?" },
   words: [ { it:"la scala", en:"the staircase, the ladder" }, { it:"la foto", en:"the photo" }, { it:"la forma", en:"the shape" }, { it:"la scienziata", en:"the scientist (woman)" } ]
 },
@@ -363,7 +363,7 @@ ricetta: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cover-dna-errore.jpg", pos:"50% 50%", alt:"Tante piccole lettere di metallo, pronte per la stampa", credit:"Ralf Roletschek", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg",
+  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cover-dna-errore.avif", pos:"50% 50%", alt:"Tante piccole lettere di metallo, pronte per la stampa", credit:"Ralf Roletschek", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg",
     qEn:"Three billion letters, and one of them is wrong. Does it matter?" },
   words: [ { it:"la ricetta", en:"the recipe" }, { it:"il gene", en:"the gene" }, { it:"la proteina", en:"the protein" }, { it:"simile", en:"similar" } ]
 },
@@ -502,18 +502,18 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  coverErrore:{ src:"../../images/cover-dna-errore.jpg", alt:"Tante piccole lettere di metallo, pronte per la stampa", pos:"50% 50%", cap:"Lettere di metallo per la stampa.", credit:"Ralf Roletschek", license:"GFDL 1.2", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg" },
-  coverRicetta:{ src:"../../images/cover-dna-ricetta.jpg", alt:"Due mani piene di fragole rosse", pos:"50% 50%", cap:"Fragole fresche.", credit:"Marc-Lautenbacher", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg" },
-  coverElica:{ src:"../../images/cover-dna-scala.jpg", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", pos:"50% 50%", cap:"La scala dei Musei Vaticani.", credit:"Colin", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg" },
-  coverLettere:{ src:"../../images/cover-dna-lettere.jpg", alt:"Tante vecchie lettere di legno per la stampa", pos:"50% 50%", cap:"Lettere di legno per la stampa.", credit:"Michellecornelison", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg" },
-  coverCastello:{ src:"../../images/cover-dna-castello.jpg", alt:"Una torre rotonda di pietra del castello di Tubinga, tra gli alberi", pos:"50% 50%", cap:"Il castello di Tubinga.", credit:"Dktue", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Nordostturm_in_T%C3%BCbingen_von_Norden_aus_gesehen.jpg" },
-  miescher:{ src:"../../images/dna-miescher.jpg", alt:"Un vecchio ritratto in bianco e nero di Friedrich Miescher, un uomo con la barba e una giacca scura", pos:"50% 22%", cap:"Friedrich Miescher.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Miescher._Photograph._Wellcome_V0026860.jpg" },
-  franklin:{ src:"../../images/dna-franklin.jpg", alt:"Una foto in bianco e nero di Rosalind Franklin, una giovane donna con i capelli scuri, seduta a un tavolo", pos:"45% 40%", cap:"Rosalind Franklin a Parigi.", credit:"CSHL", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Rosalind-franklin-in-paris.jpg" },
-  crick:{ src:"../../images/60d1030afee2.jpg", alt:"Un disegno a matita di due fili a spirale che girano uno intorno all'altro, con piccole scritte e frecce", pos:"50% 50%", cap:"Il disegno della doppia elica di Francis Crick.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg" },
-  fragola:{ src:"../../images/c1b26b89792f.jpg", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
+  coverErrore:{ src:"../../images/cover-dna-errore.avif", alt:"Tante piccole lettere di metallo, pronte per la stampa", pos:"50% 50%", cap:"Lettere di metallo per la stampa.", credit:"Ralf Roletschek", license:"GFDL 1.2", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg" },
+  coverRicetta:{ src:"../../images/cover-dna-ricetta.avif", alt:"Due mani piene di fragole rosse", pos:"50% 50%", cap:"Fragole fresche.", credit:"Marc-Lautenbacher", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg" },
+  coverElica:{ src:"../../images/cover-dna-scala.avif", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", pos:"50% 50%", cap:"La scala dei Musei Vaticani.", credit:"Colin", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg" },
+  coverLettere:{ src:"../../images/cover-dna-lettere.avif", alt:"Tante vecchie lettere di legno per la stampa", pos:"50% 50%", cap:"Lettere di legno per la stampa.", credit:"Michellecornelison", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg" },
+  coverCastello:{ src:"../../images/cover-dna-castello.avif", alt:"Una torre rotonda di pietra del castello di Tubinga, tra gli alberi", pos:"50% 50%", cap:"Il castello di Tubinga.", credit:"Dktue", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Nordostturm_in_T%C3%BCbingen_von_Norden_aus_gesehen.jpg" },
+  miescher:{ src:"../../images/dna-miescher.avif", alt:"Un vecchio ritratto in bianco e nero di Friedrich Miescher, un uomo con la barba e una giacca scura", pos:"50% 22%", cap:"Friedrich Miescher.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Miescher._Photograph._Wellcome_V0026860.jpg" },
+  franklin:{ src:"../../images/dna-franklin.avif", alt:"Una foto in bianco e nero di Rosalind Franklin, una giovane donna con i capelli scuri, seduta a un tavolo", pos:"45% 40%", cap:"Rosalind Franklin a Parigi.", credit:"CSHL", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Rosalind-franklin-in-paris.jpg" },
+  crick:{ src:"../../images/60d1030afee2.avif", alt:"Un disegno a matita di due fili a spirale che girano uno intorno all'altro, con piccole scritte e frecce", pos:"50% 50%", cap:"Il disegno della doppia elica di Francis Crick.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg" },
+  fragola:{ src:"../../images/c1b26b89792f.avif", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
   base:{ src:"../../images/cfce5591d6c3.avif", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano, dal modello di Watson e Crick del 1953", pos:"50% 50%", cap:"Una «lettera» del modello di Watson e Crick, 1953.", credit:"Science Museum, London / Science and Society Picture Library", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg" },
-  elica:{ src:"../../images/cover-dna-modello.jpg", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
-  batterio:{ src:"../../images/a029546bf65a.jpg", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 50%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" }
+  elica:{ src:"../../images/cover-dna-modello.avif", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
+  batterio:{ src:"../../images/a029546bf65a.avif", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 50%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" }
 };
 
 /* ============================================================
