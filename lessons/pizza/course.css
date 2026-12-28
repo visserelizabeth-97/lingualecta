@@ -26,9 +26,6 @@
 .cdone .ck{color:#3a2212}
 .lookwrap{background:radial-gradient(circle at 50% 45%,rgba(255,225,170,.5),rgba(255,225,170,0) 68%)}
 .cdone .go{color:#3a2212;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
-.slot.got{background:linear-gradient(160deg,#f6e7cf,#e9cfa6)}
-.backlink{white-space:nowrap}
-.backlink svg{width:20px;height:20px;flex:none}
 .go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
 /* the folding pizza (lesson 1) */
 .fig.fold{display:flex;align-items:center;justify-content:space-between;gap:4px;background:none;padding:0}

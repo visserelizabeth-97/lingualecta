@@ -21,12 +21,7 @@ const COURSE = {
   key: "lingualecta:pompei:course",   /* where progress is saved: never change it */
   icon: "pompline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Storia · Pompei",
-  done: { it:"Congratulazioni! Ora conosci Pompei: la sua vita, il suo ultimo giorno e la sua scoperta.", en:"Congratulations! Now you know Pompeii: its life, its last day and its rediscovery." },
-  /* the new fox look at the end of the course (drawn in LOOK_ART) */
-  look: { name:"Captain", say:"Capitano!",
-    it:"Giacca blu e cappello da capitano, come Plinio il Vecchio, comandante delle navi!",
-    en:"A blue jacket and a hat, like Pliny the Elder, commander of the fleet!",
-    aria:"La volpe con il look Captain: giacca blu da capitano e cappello" }
+  done: { it:"Congratulazioni! Ora conosci Pompei: la sua vita, il suo ultimo giorno e la sua scoperta.", en:"Congratulations! Now you know Pompeii: its life, its last day and its rediscovery." }
 };
 
 /* lesson intros, shown under the title */
@@ -85,11 +80,7 @@ const LESSONS = {
   /* lesson 1: Una mattina a Pompei */
   mattina: {
   meta: { id:"mattina", n:1, it:"Una mattina a Pompei", en:"A morning in Pompeii", key:"lingualecta:pompei:mattina:v1",
-  hero:"forum", found:"pane", kind:"object", loot:"pane", nextId:"muri", addSay:"Aggiunto alle tue scoperte!",
-  endFox:{ it:"Guarda! Nello scrigno c'è un pane rotondo… di duemila anni fa!", en:"Look! There's a round loaf in the chest… from two thousand years ago!" },
-  app:{ id:"pompei/mattina:fact", kind:"fact", lessonId:"pompei/mattina", title:"Il pane di Pompei",
-    fact:"Pompeii had about thirty-five bakeries. Its round loaves, cut into eight pieces, were found still in the ovens.", topic:"Cibo e vita quotidiana", place:"Pompei", era:"I secolo d.C., prima del 79", href:"/courses/pompei",
-    image:{ src:"images/d2b663eb0e18.avif", alt:"Ruins of a bakery in Pompeii: a brick oven and hourglass-shaped millstones" } } },
+  hero:"forum", nextId:"muri" },
   warm: [
   { it:"il pane", en:"the bread", c:["#c98a3a","#a06a26","#7d521c"] },
   { it:"il fornaio", en:"the baker", c:["#b5532e","#8c3c1f","#6e2f18"] },
@@ -157,17 +148,11 @@ const LESSONS = {
 ],
   next: { it:"I muri parlano", en:"The walls talk", img:"../../images/a9393a364074.avif", pos:"50% 50%", alt:"Grandi lettere rosse dipinte su un vecchio muro", credit:"Katharine Sykes", url:"https://www.worldhistory.org/image/962/electoral-notices-pompeii/",
   qEn:"Election posters, love messages and insults: what the people of Pompeii wrote on their walls." },
-  disc: { id:"pompei/mattina:fact", it:"Il pane di Pompei", en:"Pompeii bread",
-  fact:"A Pompei ci sono circa trentacinque panetterie. Il pane è rotondo e diviso in otto pezzi: alcuni sono rimasti nel forno per quasi duemila anni.", factEn:"Pompeii had about thirty-five bakeries. The bread was round and divided into eight pieces: some loaves stayed in the oven for almost two thousand years." },
   words: [ { it:"il pane", en:"the bread" }, { it:"il fornaio", en:"the baker" }, { it:"la strada", en:"the street" }, { it:"la pietra", en:"the stone" } ]
   },
 muri: {
   meta: { id:"muri", n:2, it:"I muri parlano", en:"The walls talk", key:"lingualecta:pompei:muri:v1",
-    hero:"graffiti", found:"manifesto", kind:"object", loot:"manifesto", addSay:"Aggiunto alle tue scoperte!", nextId:"anfiteatro",
-    endFox:{ it:"Guarda! Nello scrigno c'è un manifesto rosso: «Vota per me!»", en:"Look! There's a red poster in the chest: 'Vote for me!'" },
-    app:{ id:"pompei/muri:fact", kind:"fact", lessonId:"pompei/muri", title:"Il manifesto elettorale",
-      fact:"Pompeii was in the middle of an election campaign when it was buried: painted red notices on the walls ask people to vote for candidates.", topic:"Politica e scrittura", place:"Pompei, via dell'Abbondanza", era:"79 d.C.", href:"/courses/pompei",
-      image:{ src:"images/101ef148b38b.avif", alt:"Big red painted letters across a long wall" } } },
+    hero:"graffiti", nextId:"anfiteatro" },
   warm: [
     { it:"il muro", en:"the wall", c:["#b5532e","#8c3c1f","#6e2f18"] },
     { it:"la scritta", en:"the writing, the inscription", c:["#c0392b","#962d22","#73231a"] },
@@ -227,17 +212,11 @@ muri: {
   ],
   next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.avif", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"", url:"",
     qEn:"The oldest stone amphitheatre we know, twenty thousand fans, and a riot that closed the arena." },
-  disc: { id:"pompei/muri:fact", it:"Il manifesto elettorale", en:"The election poster",
-    fact:"Quando il Vesuvio esplode, a Pompei c'è una campagna elettorale: sui muri ci sono manifesti rossi con i nomi dei candidati.", factEn:"When Vesuvius erupts, Pompeii is in the middle of an election campaign: the walls carry red notices with the candidates' names." },
   words: [ { it:"il muro", en:"the wall" }, { it:"la scritta", en:"the writing" }, { it:"votare", en:"to vote" }, { it:"il messaggio", en:"the message" } ]
 },
 anfiteatro: {
   meta: { id:"anfiteatro", n:3, it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", key:"lingualecta:pompei:anfiteatro:v1",
-    hero:"amphi", found:"elmo", kind:"object", loot:"elmo", addSay:"Aggiunto alle tue scoperte!", nextId:"vesuvio",
-    endFox:{ it:"Guarda! Nello scrigno c'è un elmo da gladiatore… è pesante!", en:"Look! There's a gladiator's helmet in the chest… it's heavy!" },
-    app:{ id:"pompei/anfiteatro:fact", kind:"fact", lessonId:"pompei/anfiteatro", title:"L'elmo del gladiatore",
-      fact:"Pompeii's amphitheatre, built in 70 BC, is the oldest stone Roman amphitheatre we know. It held about 20,000 people; after a riot in AD 59, Rome banned games there for ten years.", topic:"Spettacoli", place:"Pompei, anfiteatro", era:"70 a.C. – 79 d.C.", href:"/courses/pompei",
-      image:{ src:"images/7413684858fb.avif", alt:"A decorated bronze helmet with a wide brim and a face grille" } } },
+    hero:"amphi", nextId:"vesuvio" },
   warm: [
     { it:"il gladiatore", en:"the gladiator", c:["#9a6b3a","#7a5229","#5d3e1f"] },
     { it:"l'anfiteatro", en:"the amphitheatre", c:["#b5532e","#8c3c1f","#6e2f18"] },
@@ -298,17 +277,11 @@ anfiteatro: {
   ],
   next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.avif", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"", url:"",
     qEn:"A cloud shaped like a pine tree, a seventeen-year-old who writes it all down, and his uncle who sails towards the volcano." },
-  disc: { id:"pompei/anfiteatro:fact", it:"L'elmo del gladiatore", en:"The gladiator's helmet",
-    fact:"L'anfiteatro di Pompei, del 70 avanti Cristo, è il più antico anfiteatro romano in pietra che conosciamo. Ci entrano circa ventimila persone.", factEn:"Pompeii's amphitheatre, from 70 BC, is the oldest stone Roman amphitheatre we know. About twenty thousand people fit inside." },
   words: [ { it:"il gladiatore", en:"the gladiator" }, { it:"l'anfiteatro", en:"the amphitheatre" }, { it:"combattere", en:"to fight" }, { it:"la rissa", en:"the riot" } ]
 },
 vesuvio: {
   meta: { id:"vesuvio", n:4, it:"Il giorno del Vesuvio", en:"The day of Vesuvius", key:"lingualecta:pompei:vesuvio:v1",
-    hero:"vesuvius", found:"lettera", kind:"object", loot:"lettera", addSay:"Aggiunta alle tue scoperte!", nextId:"calchi",
-    endFox:{ it:"Nello scrigno c'è una lettera di Plinio: «Ti racconto la morte di mio zio…»", en:"In the chest there's a letter from Pliny: 'I'll tell you about my uncle's death…'" },
-    app:{ id:"pompei/vesuvio:fact", kind:"fact", lessonId:"pompei/vesuvio", title:"La lettera di Plinio",
-      fact:"Pliny the Younger, aged 17, watched the eruption from Misenum and described it in two letters to the historian Tacitus: the first eyewitness account of an eruption.", topic:"Il Vesuvio", place:"Miseno · Pompei", era:"79 d.C.", href:"/courses/pompei",
-      image:{ src:"images/90b1b2eb8130.avif", alt:"A stone relief of a Roman writer seated at a desk" } } },
+    hero:"vesuvius", nextId:"calchi" },
   warm: [
     { it:"il vulcano", en:"the volcano", c:["#c0503a","#94392a","#742d21"] },
     { it:"la cenere", en:"the ash", c:["#7d7468","#5f584f","#47423b"] },
@@ -370,17 +343,11 @@ vesuvio: {
   ],
   next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/5b87f77d8fda.avif", pos:"50% 50%", alt:"Una vecchia foto di un giardino romano con una vasca di marmo e operai sugli scavi", credit:"", url:"",
     qEn:"Holes in the hardened ash, an archaeologist with a bucket of plaster, and a gold bracelet that DNA reread in 2024." },
-  disc: { id:"pompei/vesuvio:fact", it:"La lettera di Plinio", en:"Pliny's letter",
-    fact:"Plinio il Giovane, a diciassette anni, guarda l'eruzione da Miseno e la racconta in due lettere: è il primo racconto di un'eruzione.", factEn:"Pliny the Younger, at seventeen, watched the eruption from Misenum and described it in two letters: the first account of an eruption." },
   words: [ { it:"il vulcano", en:"the volcano" }, { it:"la cenere", en:"the ash" }, { it:"la nuvola", en:"the cloud" }, { it:"scappare", en:"to run away" } ]
 },
 calchi: {
   meta: { id:"calchi", n:5, it:"Le forme nella cenere", en:"The shapes in the ash", key:"lingualecta:pompei:calchi:v1",
-    hero:"excav", found:"bracciale", kind:"object", loot:"bracciale", addSay:"Aggiunto alle tue scoperte!", nextId:"scavi",
-    endFox:{ it:"Nello scrigno c'è un bracciale d'oro a forma di serpente…", en:"In the chest there's a gold bracelet shaped like a snake…" },
-    app:{ id:"pompei/calchi:fact", kind:"fact", lessonId:"pompei/calchi", title:"Il bracciale d'oro",
-      fact:"From 1863 Giuseppe Fiorelli poured plaster into the hollows left in the ash. In the House of the Golden Bracelet an adult and a child were long thought to be mother and son; DNA in 2024 showed the adult was a man, not related to the child.", topic:"Archeologia", place:"Pompei, Casa del Bracciale d'Oro", era:"1863 · 2024", href:"/courses/pompei",
-      image:{ src:"images/b717fbaf5b69.avif", alt:"A gold bracelet shaped like a coiled snake" } } },
+    hero:"excav", nextId:"scavi" },
   warm: [
     { it:"il gesso", en:"the plaster", c:["#9aa6b2","#7a8692","#5e6873"] },
     { it:"il buco", en:"the hole", c:["#5e4128","#47301d","#352315"] },
@@ -444,17 +411,11 @@ calchi: {
   ],
   next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/c03378667f17.avif", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"", url:"",
     qEn:"A king looking for treasure, an inscription with the town's name, four million visitors and a painting that looks like pizza." },
-  disc: { id:"pompei/calchi:fact", it:"Il bracciale d'oro", en:"The gold bracelet",
-    fact:"Nella Casa del Bracciale d'Oro tutti pensavano a una mamma con il suo bambino. Nel 2024 il DNA dice che l'adulto è un uomo, e non è il padre.", factEn:"In the House of the Golden Bracelet everyone thought it was a mother and her child. In 2024 DNA showed the adult was a man, and not the father." },
   words: [ { it:"il gesso", en:"the plaster" }, { it:"il buco", en:"the hole" }, { it:"la forma", en:"the shape" }, { it:"l'archeologo", en:"the archaeologist" } ]
 },
 scavi: {
   meta: { id:"scavi", n:6, it:"Pompei ritrovata", en:"Pompeii rediscovered", key:"lingualecta:pompei:scavi:v1", last:true,
-    hero:"via", found:"focaccia", kind:"object", loot:"focaccia", addSay:"Aggiunto alle tue scoperte!",
-    endFox:{ it:"Nello scrigno c'è un piatto d'argento con un pane rotondo… una pizza romana?", en:"In the chest there's a silver plate with a round flatbread… a Roman pizza?" },
-    app:{ id:"pompei/scavi:fact", kind:"fact", lessonId:"pompei/scavi", title:"L'antenato della pizza",
-      fact:"In 2023 the new digs in Regio IX found a still-life fresco of a silver plate with a round flatbread and fruit: perhaps a distant ancestor of pizza, without tomato or mozzarella.", topic:"Archeologia", place:"Pompei, Regio IX", era:"2023", href:"/courses/pompei",
-      image:{ src:"images/pm-natura.svg", alt:"Drawing: a silver plate with a round flatbread, fruit and a cup of wine" } } },
+    hero:"via" },
   warm: [
     { it:"lo scavo", en:"the excavation, the dig", c:["#a0724a","#7d5636","#5f4128"] },
     { it:"il re", en:"the king", c:["#c9a03a","#a07d26","#7d611c"] },
@@ -512,8 +473,6 @@ scavi: {
     { type:"end" }
   ],
   next: null,
-  disc: { id:"pompei/scavi:fact", it:"L'antenato della pizza", en:"The ancestor of pizza",
-    fact:"Nel 2023 gli scavi trovano un dipinto con un pane rotondo e la frutta su un piatto d'argento: forse un lontano antenato della pizza.", factEn:"In 2023 the digs found a painting of a round flatbread with fruit on a silver plate: perhaps a distant ancestor of pizza." },
   words: [ { it:"lo scavo", en:"the dig" }, { it:"il re", en:"the king" }, { it:"il biglietto", en:"the ticket" }, { it:"il visitatore", en:"the visitor" } ]
 }
 };
@@ -698,9 +657,6 @@ const FIG = {
    PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
    ============================================================ */
 const PRACTICE = {"mattina": {"words": [["il pane", "the bread"], ["il fornaio", "the baker"], ["la strada", "the street"], ["la pietra", "the stone"], ["il forno", "the oven"], ["attraversare", "to cross"], ["il bancone", "the counter"], ["la salsa", "the sauce"]], "sents": [{"it": "Il fornaio cuoce il pane.", "en": "The baker bakes the bread.", "gap": "cuoce", "opts": ["cuoce", "legge", "vota"]}, {"it": "I carri passano tra le pietre.", "en": "The carts pass between the stones.", "gap": "passano", "opts": ["passano", "dormono", "cantano"]}], "order": [{"it": "Le strade sono fatte di pietre.", "en": "The streets are made of stones.", "trap": "è"}, {"it": "Molti romani mangiano per strada.", "en": "Many Romans eat in the street.", "trap": "mangia"}], "gram": [{"a": "", "b": "fornaio accende il forno.", "ok": "Il", "choices": ["Il", "La"], "en": "The baker lights the oven.", "why": "Fornaio is masculine: il."}, {"a": "Nella strada ci sono tre", "b": ".", "ok": "pietre", "choices": ["pietra", "pietre"], "en": "In the street there are three stones.", "why": "Many: pietra → pietre."}]}, "muri": {"words": [["il muro", "the wall"], ["la scritta", "the writing"], ["votare", "to vote"], ["il messaggio", "the message"], ["il nome", "the name"], ["le elezioni", "the elections"], ["il nemico", "the enemy"], ["rosso", "red"]], "sents": [{"it": "Sui muri ci sono tante scritte.", "en": "On the walls there's lots of writing.", "gap": "scritte", "opts": ["scritte", "pietre", "navi"]}, {"it": "Prima del voto i muri si riempiono di nomi.", "en": "Before the vote the walls fill with names.", "gap": "nomi", "opts": ["nomi", "pani", "fiumi"]}], "order": [{"it": "Tutti votano per Vatia.", "en": "Everyone votes for Vatia.", "trap": "vota"}, {"it": "Le scritte sono rosse.", "en": "The inscriptions are red."}], "gram": [{"a": "", "b": "scritte rosse sono manifesti.", "ok": "Le", "choices": ["La", "Le"], "en": "The red inscriptions are posters.", "why": "Many, feminine: le."}, {"a": "Sui", "b": "ci sono messaggi d'amore.", "ok": "muri", "choices": ["muro", "muri"], "en": "On the walls there are love messages.", "why": "Many: muro → muri."}]}, "anfiteatro": {"words": [["il gladiatore", "the gladiator"], ["l'anfiteatro", "the amphitheatre"], ["combattere", "to fight"], ["la rissa", "the riot"], ["il pubblico", "the crowd"], ["la spada", "the sword"], ["il tifoso", "the fan"], ["il terremoto", "the earthquake"]], "sents": [{"it": "I gladiatori combattono nell'arena.", "en": "The gladiators fight in the arena.", "gap": "combattono", "opts": ["combattono", "cucinano", "scrivono"]}, {"it": "Nel 62 c'è un forte terremoto.", "en": "In 62 there's a strong earthquake.", "gap": "terremoto", "opts": ["terremoto", "mercato", "biglietto"]}], "order": [{"it": "Il pubblico guarda i gladiatori.", "en": "The crowd watches the gladiators.", "trap": "guardano"}, {"it": "Roma punisce Pompei per dieci anni.", "en": "Rome punishes Pompeii for ten years."}], "gram": [{"a": "", "b": "gladiatori sono famosi.", "ok": "I", "choices": ["I", "Le"], "en": "The gladiators are famous.", "why": "Many, masculine: i."}, {"a": "L'anfiteatro è vecchio di più di cento", "b": ".", "ok": "anni", "choices": ["anno", "anni"], "en": "The amphitheatre is more than a hundred years old.", "why": "Many: anno → anni."}]}, "vesuvio": {"words": [["il vulcano", "the volcano"], ["la cenere", "the ash"], ["la nuvola", "the cloud"], ["scappare", "to run away"], ["la nave", "the ship"], ["lo zio", "the uncle"], ["la lettera", "the letter"], ["il tetto", "the roof"]], "sents": [{"it": "Per ore cade la cenere.", "en": "For hours the ash falls.", "gap": "cenere", "opts": ["cenere", "farina", "pioggia"]}, {"it": "Molte persone scappano.", "en": "Many people run away.", "gap": "scappano", "opts": ["scappano", "votano", "cuociono"]}], "order": [{"it": "La montagna esplode a mezzogiorno.", "en": "The mountain explodes at midday."}, {"it": "Plinio scrive due lettere.", "en": "Pliny writes two letters.", "trap": "scrivono"}], "gram": [{"a": "", "b": "nuvola è alta come un pino.", "ok": "La", "choices": ["Il", "La"], "en": "The cloud is as tall as a pine tree.", "why": "Nuvola is feminine: la."}, {"a": "Lo zio parte con le", "b": ".", "ok": "navi", "choices": ["nave", "navi"], "en": "The uncle sets off with the ships.", "why": "Many: nave → navi."}]}, "calchi": {"words": [["il gesso", "the plaster"], ["il buco", "the hole"], ["la forma", "the shape"], ["l'archeologo", "the archaeologist"], ["versare", "to pour"], ["l'osso", "the bone"], ["il bracciale", "the bracelet"], ["duro", "hard"]], "sents": [{"it": "Fiorelli versa il gesso nei buchi.", "en": "Fiorelli pours plaster into the holes.", "gap": "versa", "opts": ["versa", "vota", "canta"]}, {"it": "Il gesso diventa duro.", "en": "The plaster becomes hard.", "gap": "duro", "opts": ["duro", "rosso", "alto"]}], "order": [{"it": "Appaiono le forme delle persone.", "en": "The shapes of people appear.", "trap": "appare"}, {"it": "L'adulto ha un bracciale d'oro.", "en": "The adult has a gold bracelet."}], "gram": [{"a": "", "b": "calchi sono più di cento.", "ok": "I", "choices": ["I", "Le"], "en": "There are more than a hundred casts.", "why": "Many, masculine: i."}, {"a": "Nella cenere ci sono tanti", "b": ".", "ok": "buchi", "choices": ["buco", "buchi"], "en": "In the ash there are lots of holes.", "why": "Many: buco → buchi."}]}, "scavi": {"words": [["lo scavo", "the dig"], ["il re", "the king"], ["il biglietto", "the ticket"], ["il visitatore", "the visitor"], ["la statua", "the statue"], ["il tesoro", "the treasure"], ["la regione", "the region"], ["il piatto", "the plate"]], "sents": [{"it": "Il re cerca statue e tesori.", "en": "The king looks for statues and treasures.", "gap": "cerca", "opts": ["cerca", "beve", "dorme"]}, {"it": "Ogni anno arrivano milioni di visitatori.", "en": "Millions of visitors come every year.", "gap": "visitatori", "opts": ["visitatori", "gladiatori", "fornai"]}], "order": [{"it": "Gli scavi continuano ancora oggi.", "en": "The digs are still going on today.", "trap": "continua"}, {"it": "Sul piatto c'è un pane rotondo.", "en": "On the plate there's a round flatbread."}], "gram": [{"a": "", "b": "scavi cominciano nel 1748.", "ok": "Gli", "choices": ["Gli", "Le"], "en": "The digs begin in 1748.", "why": "Scavi starts with s + consonant: gli."}, {"a": "Fiorelli divide la città in nove", "b": ".", "ok": "regioni", "choices": ["regione", "regioni"], "en": "Fiorelli divides the town into nine regions.", "why": "Many: regione → regioni."}]}};
-
-/* the fox's new look: d = definitions, b = behind, c = body, h = in front of the head */
-const LOOK_ART = {"d": "<linearGradient id=\"lCapC\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#33497a\"/><stop offset=\"1\" stop-color=\"#17233f\"/></linearGradient><linearGradient id=\"lCapG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0b8\"/><stop offset=\"0.4\" stop-color=\"#f2c45c\"/><stop offset=\"0.75\" stop-color=\"#d4932f\"/><stop offset=\"1\" stop-color=\"#9a5f1e\"/></linearGradient>", "b": "", "c": "<path d=\"M8 112 C8 90 26 76 50 76 C74 76 92 90 92 112Z\" fill=\"url(#lCapC)\"/>\n  <path d=\"M40 78 L50 98 L60 78\" fill=\"#f7f4ec\"/><path d=\"M44 80 q6 6 12 0 q-6 10 -12 0z\" fill=\"#e8e2d2\"/>\n  <path d=\"M40 78 L36 112 M60 78 L64 112\" stroke=\"url(#lCapG)\" stroke-width=\"1.6\"/>\n  <g fill=\"url(#lCapG)\"><circle cx=\"42\" cy=\"92\" r=\"1.6\"/><circle cx=\"42\" cy=\"100\" r=\"1.6\"/><circle cx=\"42\" cy=\"108\" r=\"1.6\"/><circle cx=\"58\" cy=\"92\" r=\"1.6\"/><circle cx=\"58\" cy=\"100\" r=\"1.6\"/><circle cx=\"58\" cy=\"108\" r=\"1.6\"/></g>\n  <path d=\"M10 88 Q20 80 30 82 L30 87 Q20 86 12 92Z M90 88 Q80 80 70 82 L70 87 Q80 86 88 92Z\" fill=\"url(#lCapG)\"/>\n  <g stroke=\"url(#lCapG)\" stroke-width=\".9\"><path d=\"M12 91 v4\"/><path d=\"M88 91 v4\"/><path d=\"M15 91 v4\"/><path d=\"M85 91 v4\"/><path d=\"M18 91 v4\"/><path d=\"M82 91 v4\"/><path d=\"M21 91 v4\"/><path d=\"M79 91 v4\"/><path d=\"M24 91 v4\"/><path d=\"M76 91 v4\"/><path d=\"M27 91 v4\"/><path d=\"M73 91 v4\"/></g>", "h": "<path d=\"M12 26 Q50 40 88 26 Q78 2 50 8 Q22 2 12 26Z\" fill=\"#1f1a17\"/>\n  <path d=\"M12 26 Q50 40 88 26\" stroke=\"url(#lCapG)\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M14 24 Q22 6 50 9 Q78 6 86 24\" stroke=\"url(#lCapG)\" stroke-width=\"1.2\" fill=\"none\" opacity=\".8\"/>\n  <circle cx=\"50\" cy=\"21\" r=\"5\" fill=\"#f7f4ec\"/><circle cx=\"50\" cy=\"21\" r=\"3\" fill=\"#c4361f\"/><circle cx=\"50\" cy=\"21\" r=\"1.2\" fill=\"url(#lCapG)\"/>\n  <path d=\"M26 14 Q36 10 44 11\" stroke=\"#fff\" stroke-opacity=\".2\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\"/>"};
 
 /* what to read next, once the course is finished */
 const RECS = [

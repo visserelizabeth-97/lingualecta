@@ -20,12 +20,7 @@ const COURSE = {
   key: "lingualecta:crispr-chi:course",   /* where progress is saved: never change it */
   icon: "ccline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Scienza · CRISPR 2",
-  done: { it:"Congratulazioni! Ora conosci i fatti e le domande di CRISPR, e puoi decidere anche tu.", en:"Congratulations! Now you know the facts and the questions around CRISPR, and you can decide too." },
-  /* the new fox look at the end of the course (drawn in LOOK_ART) */
-  look: { name:"Doctor", say:"Dottoressa!",
-    it:"Camice verde, cuffia e stetoscopio: pronta per il reparto!",
-    en:"Green scrubs, a cap and a stethoscope: ready for the ward!",
-    aria:"La volpe con il look Doctor: camice verde da ospedale, cuffia e stetoscopio" }
+  done: { it:"Congratulazioni! Ora conosci i fatti e le domande di CRISPR, e puoi decidere anche tu.", en:"Congratulations! Now you know the facts and the questions around CRISPR, and you can decide too." }
 };
 
 /* lesson intros, shown under the title */
@@ -82,9 +77,7 @@ const LESSONS = {
   /* lesson 1: Il maiale che non si ammala */
   maiali: {
   meta: { id:"maiali", n:1, it:"Il maiale che non si ammala", en:"The pig that doesn't get ill", key:"lingualecta:crispr-chi:maiali:v1",
-  hero:"maiale", found:"maialino", kind:"lab", loot:"maialino", nextId:"zanzare", addSay:"Aggiunto al tuo laboratorio!",
-  endFox:{ it:"Guarda! Nello scrigno c'è un maialino… con una porta chiusa per i virus!", en:"Look! There's a piglet in the chest… with a door shut to viruses!" },
-  lab:{ n:25, sym:"Pr" } },
+  hero:"maiale", nextId:"zanzare" },
   warm: [
   { it:"il maiale", en:"the pig", c:["#d9819a","#b8607b","#934a61"] },
   { it:"la fattoria", en:"the farm", c:["#6f9a4a","#527a35","#3e5e28"] },
@@ -143,15 +136,11 @@ const LESSONS = {
 ],
   next: { it:"Le zanzare di Terni", en:"The mosquitoes of Terni", img:"../../images/ph-mosquito.avif", pos:"50% 50%", alt:"Una zanzara della malaria, molto da vicino", credit:"CDC / James D. Gathany", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
   qEn:"A lab in Umbria, a gene that copies itself, and a disease that kills half a million people a year." },
-  disc: { id:"crispr-chi/maiali:fact", it:"Il maiale senza PRRS", en:"The PRRS-proof pig",
-  fact:"Togliendo un pezzo della proteina CD163, il virus PRRS non entra più nelle cellule del maiale. La FDA dice sì nel 2025.", factEn:"By removing a piece of the CD163 protein, the PRRS virus can no longer get into the pig's cells. The FDA said yes in 2025." },
   words: [ { it:"il maiale", en:"the pig" }, { it:"la fattoria", en:"the farm" }, { it:"ammalarsi", en:"to get ill" }, { it:"la porta", en:"the door" } ]
   },
 zanzare: {
   meta: { id:"zanzare", n:2, it:"Le zanzare di Terni", en:"The mosquitoes of Terni", key:"lingualecta:crispr-chi:zanzare:v1",
-    hero:"zanzara", found:"zanzara", kind:"lab", loot:"zanzara", addSay:"Aggiunta al tuo laboratorio!", nextId:"lupi",
-    endFox:{ it:"Guarda! Nello scrigno c'è una zanzara… ma è chiusa in una gabbia!", en:"Look! There's a mosquito in the chest… but it's shut in a cage!" },
-    lab:{ n:26, sym:"Gd" } },
+    hero:"zanzara", nextId:"lupi" },
   warm: [
     { it:"la zanzara", en:"the mosquito", c:["#4a5a6b","#36434f","#28323b"] },
     { it:"la gabbia", en:"the cage", c:["#8a8278","#6b645c","#504b45"] },
@@ -212,15 +201,11 @@ zanzare: {
   ],
   next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/ig-direwolf-restoration.avif", pos:"50% 50%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
     qEn:"Three white pups in Texas, twenty changes in fourteen genes, and a big question: is it really a dire wolf?" },
-  disc: { id:"crispr-chi/zanzare:fact", it:"Il gene drive", en:"The gene drive",
-    fact:"Un gene drive si copia da solo e passa a quasi tutti i figli. A Terni, nelle gabbie, fa sparire le zanzare della malaria in meno di un anno.", factEn:"A gene drive copies itself and passes to almost all the young. In Terni, in cages, it wipes out malaria mosquitoes in less than a year." },
   words: [ { it:"la zanzara", en:"the mosquito" }, { it:"la gabbia", en:"the cage" }, { it:"la malattia", en:"the disease" }, { it:"scomparire", en:"to disappear" } ]
 },
 lupi: {
   meta: { id:"lupi", n:3, it:"Il ritorno del metalupo", en:"The return of the dire wolf", key:"lingualecta:crispr-chi:lupi:v1",
-    hero:"direwolf", found:"lupo", kind:"lab", loot:"lupo", addSay:"Aggiunto al tuo laboratorio!", nextId:"gemelle",
-    endFox:{ it:"Guarda! Nello scrigno c'è un cucciolo bianco… è un lupo o un metalupo?", en:"Look! There's a white pup in the chest… is it a wolf or a dire wolf?" },
-    lab:{ n:27, sym:"Dw" } },
+    hero:"direwolf", nextId:"gemelle" },
   warm: [
     { it:"il lupo", en:"the wolf", c:["#6b7480","#4f5762","#3b4149"] },
     { it:"il cucciolo", en:"the pup, the puppy", c:["#c9a06a","#a37e4c","#7f6138"] },
@@ -280,15 +265,11 @@ lupi: {
   ],
   next: { it:"Due gemelle in Cina", en:"Twin girls in China", img:"../../images/cc-embrione.svg", pos:"50% 50%", alt:"Disegno: un embrione di poche cellule", credit:"", url:"",
     qEn:"Hong Kong, 2018: a scientist announces the first babies with edited DNA, and the world says no." },
-  disc: { id:"crispr-chi/lupi:fact", it:"Il metalupo di Colossal", en:"Colossal's dire wolf",
-    fact:"Nel 2025 Colossal presenta tre lupi grigi con venti modifiche in quattordici geni, per renderli simili al metalupo.", factEn:"In 2025 Colossal presents three grey wolves with twenty changes in fourteen genes, to make them like the dire wolf." },
   words: [ { it:"il lupo", en:"the wolf" }, { it:"il cucciolo", en:"the pup" }, { it:"bianco", en:"white" }, { it:"tornare", en:"to come back" } ]
 },
 gemelle: {
   meta: { id:"gemelle", n:4, it:"Due gemelle in Cina", en:"Twin girls in China", key:"lingualecta:crispr-chi:gemelle:v1",
-    hero:"embrione", found:"embrione", kind:"lab", loot:"embrione", addSay:"Aggiunta al tuo laboratorio!", nextId:"decide",
-    endFox:{ it:"Nello scrigno c'è una linea rossa: è il confine che He Jiankui ha superato.", en:"In the chest there's a red line: it's the boundary He Jiankui crossed." },
-    lab:{ n:28, sym:"Em" } },
+    hero:"embrione", nextId:"decide" },
   warm: [
     { it:"l'embrione", en:"the embryo", c:["#d07a9a","#a8587a","#86455f"] },
     { it:"le gemelle", en:"the twin girls", c:["#e0a03a","#b47d1d","#8f6214"] },
@@ -349,15 +330,11 @@ gemelle: {
   ],
   next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.avif", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
     qEn:"Is it safe? Is it fair? Who pays? Three questions, the rules around the world, and your own answer." },
-  disc: { id:"crispr-chi/gemelle:fact", it:"La linea rossa", en:"The red line",
-    fact:"Nel 2018 He Jiankui cambia il DNA di due embrioni. Una modifica negli embrioni passa ai figli dei figli: per questo molti paesi la vietano.", factEn:"In 2018 He Jiankui changed the DNA of two embryos. A change in embryos passes to the children's children: that's why many countries ban it." },
   words: [ { it:"l'embrione", en:"the embryo" }, { it:"le gemelle", en:"the twin girls" }, { it:"la prigione", en:"the prison" }, { it:"nascere", en:"to be born" } ]
 },
 decide: {
   meta: { id:"decide", n:5, it:"Chi decide?", en:"Who decides?", key:"lingualecta:crispr-chi:decide:v1", last:true,
-    hero:"atene", found:"regole", kind:"lab", loot:"regole", addSay:"Aggiunte al tuo laboratorio!",
-    endFox:{ it:"Nello scrigno c'è una bilancia: da una parte i rischi, dall'altra le speranze.", en:"In the chest there's a pair of scales: risks on one side, hopes on the other." },
-    lab:{ n:29, sym:"Rg" } },
+    hero:"atene" },
   warm: [
     { it:"decidere", en:"to decide", c:["#3f6fa3","#2a5079","#203e5e"] },
     { it:"la regola", en:"the rule", c:["#8a5aa6","#6a4382","#503263"] },
@@ -417,8 +394,6 @@ decide: {
     { type:"end" }
   ],
   next: null,
-  disc: { id:"crispr-chi/decide:fact", it:"Le regole di CRISPR", en:"The rules of CRISPR",
-    fact:"Molti paesi, tra cui l'Italia, vietano di cambiare il DNA degli embrioni per far nascere un bambino. Le cure sulle cellule dei malati, invece, sono permesse se sono sicure.", factEn:"Many countries, Italy included, ban changing embryos' DNA to have a baby. Treatments on patients' cells, however, are allowed if they're safe." },
   words: [ { it:"decidere", en:"to decide" }, { it:"la regola", en:"the rule" }, { it:"giusto", en:"right, fair" }, { it:"vietare", en:"to ban" } ]
 }
 };
@@ -601,9 +576,6 @@ const FIG = {
    PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
    ============================================================ */
 const PRACTICE = {"maiali": {"words": [["il maiale", "the pig"], ["la fattoria", "the farm"], ["ammalarsi", "to get ill"], ["la porta", "the door"], ["la febbre", "the fever"], ["il maialino", "the piglet"], ["togliere", "to remove"], ["d'accordo", "in agreement"]], "sents": [{"it": "Il virus entra da una porta.", "en": "The virus gets in through a door.", "gap": "entra", "opts": ["entra", "canta", "dorme"]}, {"it": "Il maiale non si ammala.", "en": "The pig doesn't get ill.", "gap": "ammala", "opts": ["ammala", "mangia", "chiude"]}], "order": [{"it": "I maiali hanno la febbre.", "en": "The pigs have a fever.", "trap": "ha"}, {"it": "La porta è chiusa per il virus.", "en": "The door is closed to the virus."}], "gram": [{"a": "", "b": "maiale sta bene.", "ok": "Il", "choices": ["Il", "La"], "en": "The pig is fine.", "why": "Maiale is masculine: il."}, {"a": "In molte", "b": "c'è un virus.", "ok": "fattorie", "choices": ["fattoria", "fattorie"], "en": "On many farms there's a virus.", "why": "Many: fattoria → fattorie."}]}, "zanzare": {"words": [["la zanzara", "the mosquito"], ["la gabbia", "the cage"], ["la malattia", "the disease"], ["scomparire", "to disappear"], ["l'uovo", "the egg"], ["la femmina", "the female"], ["copiare", "to copy"], ["fermare", "to stop"]], "sents": [{"it": "Le zanzare portano la malaria.", "en": "Mosquitoes carry malaria.", "gap": "portano", "opts": ["portano", "leggono", "vendono"]}, {"it": "Il gene si copia da solo.", "en": "The gene copies itself.", "gap": "copia", "opts": ["copia", "beve", "apre"]}], "order": [{"it": "Le zanzare restano nelle gabbie.", "en": "The mosquitoes stay in the cages.", "trap": "resta"}, {"it": "Le femmine non fanno più uova.", "en": "The females don't lay eggs any more."}], "gram": [{"a": "", "b": "zanzare restano nelle gabbie.", "ok": "Le", "choices": ["La", "Le"], "en": "The mosquitoes stay in the cages.", "why": "Many, feminine: le."}, {"a": "A Terni ci sono grandi", "b": ".", "ok": "gabbie", "choices": ["gabbia", "gabbie"], "en": "In Terni there are big cages.", "why": "Many: gabbia → gabbie."}]}, "lupi": {"words": [["il lupo", "the wolf"], ["il cucciolo", "the pup"], ["bianco", "white"], ["tornare", "to come back"], ["il dente", "the tooth"], ["il cranio", "the skull"], ["la modifica", "the change"], ["spendere", "to spend"]], "sents": [{"it": "Colossal presenta tre cuccioli.", "en": "Colossal presents three pups.", "gap": "cuccioli", "opts": ["cuccioli", "pomodori", "maiali"]}, {"it": "Il metalupo torna, forse.", "en": "The dire wolf comes back, maybe.", "gap": "torna", "opts": ["torna", "scrive", "cucina"]}], "order": [{"it": "I cuccioli sono grandi e bianchi.", "en": "The pups are big and white.", "trap": "è"}, {"it": "Romolo e Remo nascono nel 2024.", "en": "Romulus and Remus are born in 2024."}], "gram": [{"a": "I cuccioli sono", "b": ".", "ok": "bianchi", "choices": ["bianco", "bianchi"], "en": "The pups are white.", "why": "Many, masculine: bianchi."}, {"a": "", "b": "lupo grigio è più piccolo.", "ok": "Il", "choices": ["Il", "La"], "en": "The grey wolf is smaller.", "why": "Lupo is masculine: il."}]}, "gemelle": {"words": [["l'embrione", "the embryo"], ["le gemelle", "the twin girls"], ["la prigione", "the prison"], ["nascere", "to be born"], ["l'annuncio", "the announcement"], ["proteggere", "to protect"], ["il tribunale", "the court"], ["sicuro", "safe"]], "sents": [{"it": "Sono nate due gemelle.", "en": "Twin girls have been born.", "gap": "nate", "opts": ["nate", "mangiate", "lette"]}, {"it": "He Jiankui va in prigione.", "en": "He Jiankui goes to prison.", "gap": "prigione", "opts": ["prigione", "cucina", "fattoria"]}], "order": [{"it": "Nessuno sa se è sicura.", "en": "No one knows if it's safe."}, {"it": "Le bambine non erano malate.", "en": "The girls weren't ill.", "trap": "era"}], "gram": [{"a": "", "b": "gemelle stanno bene.", "ok": "Le", "choices": ["La", "Le"], "en": "The twins are fine.", "why": "Many, feminine: le."}, {"a": "Due", "b": "sono nate in Cina.", "ok": "gemelle", "choices": ["gemella", "gemelle"], "en": "Twin girls were born in China.", "why": "Many: gemella → gemelle."}]}, "decide": {"words": [["decidere", "to decide"], ["la regola", "the rule"], ["giusto", "right, fair"], ["vietare", "to ban"], ["il paese", "the country"], ["pagare", "to pay"], ["il coltello", "the knife"], ["la speranza", "the hope"]], "sents": [{"it": "Ogni paese ha le sue regole.", "en": "Every country has its own rules.", "gap": "regole", "opts": ["regole", "zanzare", "uova"]}, {"it": "Anche l'Italia lo vieta.", "en": "Italy bans it too.", "gap": "vieta", "opts": ["vieta", "canta", "porta"]}], "order": [{"it": "Ora posso decidere anche io.", "en": "Now I can decide too.", "trap": "può"}, {"it": "Chi paga la cura?", "en": "Who pays for the treatment?"}], "gram": [{"a": "", "b": "regole cambiano da paese a paese.", "ok": "Le", "choices": ["La", "Le"], "en": "The rules vary from country to country.", "why": "Many, feminine: le."}, {"a": "Molti", "b": "vietano questa modifica.", "ok": "paesi", "choices": ["paese", "paesi"], "en": "Many countries ban this change.", "why": "Many: paese → paesi."}]}};
-
-/* the fox's new look: d = definitions, b = behind, c = body, h = in front of the head */
-const LOOK_ART = {"d": "<linearGradient id=\"drS\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5fb3a6\"/><stop offset=\"1\" stop-color=\"#3f9486\"/></linearGradient>", "b": "", "c": "<path d=\"M6 112 C6 88 26 76 50 76 C74 76 94 88 94 112Z\" fill=\"url(#drS)\"/><path d=\"M38 77 L50 92 L62 77\" fill=\"none\" stroke=\"#2c7468\" stroke-width=\"2.4\"/><rect x=\"62\" y=\"94\" width=\"14\" height=\"10\" rx=\"1.5\" fill=\"none\" stroke=\"#2c7468\" stroke-width=\"1.4\"/><path d=\"M66 94 V88\" stroke=\"#fff\" stroke-width=\"2\"/><path d=\"M32 78 C24 92 26 102 34 104 C40 106 44 100 44 94\" fill=\"none\" stroke=\"#3a3f47\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M68 78 C76 92 74 102 66 104\" fill=\"none\" stroke=\"#3a3f47\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"96\" r=\"4.2\" fill=\"#c9cfd6\" stroke=\"#3a3f47\" stroke-width=\"1.6\"/><g fill=\"none\" stroke=\"#000\" stroke-opacity=\".1\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M14 96 Q18 104 17 112\"/><path d=\"M86 96 Q82 104 83 112\"/></g>", "h": "<path d=\"M20 26 Q20 6 50 6 Q80 6 80 26 Q66 22 50 22 Q34 22 20 26Z\" fill=\"#5fb3a6\"/><path d=\"M20 26 Q34 22 50 22 Q66 22 80 26\" fill=\"none\" stroke=\"#2c7468\" stroke-width=\"1.8\"/><g fill=\"#fff\" opacity=\".35\"><circle cx=\"34\" cy=\"14\" r=\"1.6\"/><circle cx=\"46\" cy=\"11\" r=\"1.6\"/><circle cx=\"58\" cy=\"12\" r=\"1.6\"/><circle cx=\"68\" cy=\"16\" r=\"1.6\"/><circle cx=\"40\" cy=\"18\" r=\"1.6\"/><circle cx=\"62\" cy=\"19\" r=\"1.6\"/></g>"};
 
 /* what to read next, once the course is finished */
 const RECS = [

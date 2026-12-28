@@ -1,13 +1,15 @@
 /* LinguaLecta: the lesson engine every course shares (lessons/shared/ll-lesson.js)
    How a lesson looks and works: steps, questions, practice, sounds, reading aloud, saving, the course page.
    What a course says is in lessons/<course>/course.js, which is loaded after this file, defines
-     COURSE  LESSONS  PRACTICE  INTRO  PHOTOS  FIG  FLAKE  PHRASES  FUNC  CTX  LOOK_ART  RECS
+     COURSE  LESSONS  PRACTICE  INTRO  PHOTOS  FIG  FLAKE  PHRASES  FUNC  CTX  RECS
    and ends with startCourse(). A course may add question formats (XQ), story pieces (BLOCKS) and step-by-step
    cards (STEPPERS), or replace a function of this file by defining one with the same name.
+   The find of the course and the fox looks are in ll-finds.js.
    A change here changes every course. */
 
 /* the open lesson, filled in by startCourse() */
-let LESSON_IDS = [], LID, LESSON, STEPS, WARM, SPOTS, NEXT, DISCOVERY, KEY, S;
+let LESSON_IDS = [], LID, LESSON, STEPS, WARM, SPOTS, NEXT, KEY, S;
+let APP_ID, FIND, PRIZE;   /* the course's id in the app, its find (ll-finds.js), and what the chest shows at the end of this lesson */
 let RAW_STEPS = null;   /* the steps as written, before the grammar slots are filled */
 const ING = {};         /* small drawings for the "pick the right ones" question; a course adds its own */
 
@@ -22,7 +24,7 @@ function courseSum(){ try{ return JSON.parse(localStorage.getItem(COURSE.key)) |
    ============================================================ */
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} saveCourse(); }
-/* one summary of the whole course, read by the app (Home card, progress, the Ice Explorer look) */
+/* one summary of the whole course, read by the app (Home card, progress, finds and looks) */
 function lessonKey(id){ return LESSONS[id].meta.key; }
 function lessonState(id){ if(id===LESSON.id) return S; try{ return JSON.parse(localStorage.getItem(lessonKey(id))) || {}; }catch(e){ return {}; } }
 function saveCourse(cur){ try{ const c = courseSum(); c.lessons = c.lessons || {};
@@ -30,6 +32,7 @@ function saveCourse(cur){ try{ const c = courseSum(); c.lessons = c.lessons || {
   if(cur) c.cur = cur; else if(!c.cur) c.cur = LESSON.id;
   c.done = LESSON_IDS.every(id=>c.lessons[id] && c.lessons[id].done); c.t = Date.now();
   localStorage.setItem(COURSE.key, JSON.stringify(c)); }catch(e){} }
+function setCourse(k){ try{ const c = courseSum(); c[k] = 1; localStorage.setItem(COURSE.key, JSON.stringify(c)); }catch(e){} }
 function allDone(){ return LESSON_IDS.every(id=>{ const st = lessonState(id); return !!st.done; }); }
 function openLesson(id){
   try{ const k = lessonKey(id), st = JSON.parse(localStorage.getItem(k)) || {}; st.view = "lesson"; localStorage.setItem(k, JSON.stringify(st)); }catch(e){}
@@ -367,7 +370,7 @@ function practiceOffer(){
 function showAfterNext(scroll){
   const off = $("#prOffer"); if(off) off.classList.add("gone");
   const nx = $("#afterNext"); if(!nx) return; nx.hidden = false;
-  if(LESSON.last){ nx.innerHTML = completeHTML(); wire(nx); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 500); }
+  if(PRIZE.finale){ nx.innerHTML = completeHTML(); wire(nx); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 500); }
   if(scroll) setTimeout(()=>{ const y = nx.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6; scrollTo({ top:y, behavior:"smooth" }); }, 80);
 }
 /* the course page: practise every lesson finished so far */
@@ -930,24 +933,45 @@ function moreSheet(k){
 function foldHTML(N){
   return `<details class="nfold"><summary><span class="nftag">Ricordi?</span><span class="nft">${esc(N.title)}</span><span class="nfr">${hlEn(N.ruleEn || N.rule, N.hl)}</span></summary>${noteHTML(N)}</details>`;
 }
+/* ------------------------------------------------------------
+   The treasure chest: every finished lesson opens one lock, and the lesson that opens the last one opens the chest.
+   In it is the find of the course (ll-finds.js).
+   ------------------------------------------------------------ */
+function lockStates(){ return LESSON_IDS.map(id=>!!lessonState(id).done); }
+function locksText(open, n){
+  const left = n - open;
+  return left===0 ? ["Tutti i lucchetti sono aperti!", "All the locks are open!"]
+    : left===1 ? ["Ne manca solo uno!", "Only one left!"] : [`Ne mancano ${left}.`, `${left} to go.`];
+}
+function inPool(){ return `✓ In your ${LLFinds.POOLS[FIND.pool]}`; }
+function findCard(play){ return LLFinds.card(APP_ID, { base:"../../", play, fact:`<span data-say="${esc(FIND.fact)}">${words(FIND.fact)}</span>` }); }
+/* the chest with everything that comes out of it; openPrize() plays it */
+function prizeHTML(locks, found, opens){
+  const ready = locks.every(Boolean);   /* opens = a tap opens the chest, now or after this lesson's lock */
+  return `<div class="prizebox">
+    ${found ? "" : `<div class="chestwrap" id="chestWrap">${opens
+      ? `<button class="chest ${ready?"wiggle":""}" id="chest" aria-label="Apri lo scrigno">${chestSVG(COURSE.chest, locks)}</button>`
+      : `<div class="chest" id="chest" role="img" aria-label="Lo scrigno: ${locks.filter(Boolean).length} di ${locks.length} lucchetti aperti">${chestSVG(COURSE.chest, locks)}</div>`}</div>`}
+    <div class="findwrap" id="findWrap" ${found?"":"hidden"}>${findCard(false)}<button class="mbtn add" id="addDisc" ${found?"disabled":""}>${found ? inPool() : `+ Add to ${LLFinds.POOLS[FIND.pool]}`}</button></div>
+  </div>`;
+}
 function endHTML(){
-  const got = S.found.includes(LESSON.found), beast = LESSON.kind==="beast", ef = LESSON.endFox || { it:"Ho trovato qualcosa nella neve… Che cos'è?", en:"I found something in the snow… What is it?" };
+  const locks = lockStates(), me = LESSON_IDS.indexOf(LESSON.id), fresh = !S.lock; locks[me] = true;
+  const n = locks.length, open = locks.filter(Boolean).length, all = open===n, found = all && !!courseSum().find;
+  PRIZE = { me, n, open, all, found, fresh, finale: LESSON.last || (all && !found) };
+  if(fresh && !found) locks[me] = false;
+  const ef = found ? { it:"Ecco la tua scoperta!", en:"Here's your discovery!" }
+    : all ? { it:"È l'ultimo lucchetto! Che cosa c'è nello scrigno?", en:"It's the last lock! What's in the chest?" }
+    : { it:"Ogni lezione apre un lucchetto dello scrigno.", en:"Every lesson opens a lock on the chest." };
+  const t = locksText(open, n);
   return `<div class="end">
     <h2>Lezione completata!</h2>
     ${fox(ef.it, ef.en)}
-    <div class="chestwrap">
-      <button class="chest wiggle" id="chest" aria-label="Apri lo scrigno">${chestSVG(COURSE.chest)}</button>
-    </div>
-    <div class="disc" id="disc">
-      ${beast ? `<div class="ft">Bestiary · new page</div>` : LESSON.kind==="recipe" ? `<div class="ft">Cookbook · new recipe</div>` : LESSON.kind==="lab" ? `<div class="ft">Laboratorium · elemento n. ${LESSON.lab.n} · ${LESSON.lab.sym}</div>` : ""}
-      <h3>${esc(DISCOVERY.it)}</h3>
-      <div class="fen">${esc(DISCOVERY.en)}</div>
-      <div class="fd" data-say="${esc(DISCOVERY.fact)}">${words(DISCOVERY.fact)}</div>
-      <div class="fden">${esc(DISCOVERY.factEn)}</div>
-      <button class="mbtn add" id="addDisc">${got?(beast?"✓ In your Bestiary":LESSON.kind==="recipe"?"✓ In your Cookbook":LESSON.kind==="lab"?"✓ In your Laboratorium":"✓ In your Discoveries"):(beast?"+ Add to Bestiary":LESSON.kind==="recipe"?"+ Add to Cookbook":LESSON.kind==="lab"?"+ Add to Laboratorium":"+ Add to Discoveries")}</button>
-    </div>
+    ${prizeHTML(locks, found, all)}
+    ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t[0] : `${open} di ${n} lucchetti aperti. ${t[0]}`}</b><i>${all ? "Tap the chest to open it." : `${open} of ${n} locks open. ${t[1]}`}</i></div>`}
+    <button class="go nudge ${fresh && !all ? "wait" : ""}" id="lockNext" ${all && !found ? "hidden" : ""}>Continua <span aria-hidden="true">↓</span></button>
     <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
-      ${LESSON.last ? "" : `<div class="nextbig">
+      ${PRIZE.finale ? "" : `<div class="nextbig">
         <div class="nxcard">
           <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
           <div class="nxbody">
@@ -962,43 +986,113 @@ function endHTML(){
     </div></div>
   </div>`;
 }
-/* the last lesson: course complete, and a new fox look to put on */
-const LOOK_KEY = "lingualecta:foxlook";
-function lookWorn(){ try{ return localStorage.getItem(LOOK_KEY)===COURSE.look.name; }catch(e){ return false; } }
-function lookSVG(){
-  const L = LOOK_ART;
-  return `<svg viewBox="0 0 100 112" role="img" aria-label="${COURSE.look.aria}"><defs>${L.d}</defs><g transform="translate(0 7)">${L.b}</g>${L.c}<g transform="translate(0 7)"><image href="${FOX_HEAD}" x="14" y="6" width="72" height="72"/>${L.h}</g></svg>`;
+/* this lesson's lock springs open, shortly after the end of the lesson appears */
+function openLock(root){
+  const ch = root.querySelector("#chest"), msg = root.querySelector("#lockMsg"), lk = ch && ch.querySelectorAll(".lk")[PRIZE.me];
+  if(!lk) return;
+  setTimeout(()=>{
+    if(!ch.isConnected) return;
+    lk.classList.add("on","pop"); SFX.pick(); sparkle(lk);
+    S.lock = 1; save();
+    msg.classList.remove("wait"); msg.classList.add("appear"); say(PRIZE.all ? "Tutti i lucchetti sono aperti!" : "Un lucchetto aperto!");
+    if(PRIZE.all) ch.classList.add("wiggle"); else setTimeout(()=>{ root.querySelector("#lockNext").classList.remove("wait"); }, 700);
+  }, 1500);
 }
-function lookDesc(){ return `${COURSE.look.it}<span>${COURSE.look.en}</span>`; }
+/* tap on the chest: the locks fall, the lid opens, and the find comes out on its gold card */
+function openPrize(root, then){
+  const ch = root.querySelector("#chest"), wrap = root.querySelector("#findWrap"), ad = root.querySelector("#addDisc"), msg = root.querySelector("#lockMsg");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, T = calm ? .15 : 1;
+  if(!ch || ch.dataset.go || ch.querySelector(".lk:not(.on)")) return;
+  ch.dataset.go = 1; ch.classList.remove("wiggle"); ch.classList.add("shake"); SFX.tap(); if(msg) msg.hidden = true;
+  const L = [...ch.querySelectorAll(".lk")]; L.forEach((l,i)=>setTimeout(()=>{ l.classList.remove("pop"); l.classList.add("off"); }, (150 + i*70)*T));
+  const t = (450 + L.length*70)*T;
+  setTimeout(()=>{ ch.classList.remove("shake"); ch.classList.add("open"); ch.setAttribute("aria-label","Lo scrigno è aperto"); SFX.reveal(); sparkle(ch); }, t);
+  setTimeout(()=>{
+    root.querySelector("#chestWrap").hidden = true; wrap.hidden = false;
+    const card = wrap.querySelector(".findcard"); card.classList.add("play"); setTimeout(()=>{ SFX.find(); confetti(); say(FIND.it); }, 900*T); setTimeout(()=>card.classList.remove("play"), 2000);
+    const y = wrap.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 14;
+    scrollTo({ top:y, behavior: calm ? "auto" : "smooth" });
+  }, t + 1900*T);
+  ad.onclick = ()=>{
+    if(ad.disabled) return; ad.disabled = true;
+    setCourse("find"); ad.textContent = inPool();
+    SFX.done(); confetti(); sparkle(ad); say("Aggiunta alle tue scoperte!");
+    if(then) setTimeout(then, 1400);
+  };
+}
+function showAfter(){
+  const after = $("#after"), b = $("#lockNext"); if(b) b.hidden = true; after.hidden = false;
+  if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
+  const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
+  scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+/* ------------------------------------------------------------
+   Course complete. A fox look is for a whole set of courses (SETS in ll-finds.js)
+   ------------------------------------------------------------ */
+const LOOK_KEY = "lingualecta:foxlook";
+function lookName(){ return LLFinds.setOf(APP_ID); }
+function lookWorn(){ try{ return localStorage.getItem(LOOK_KEY)===lookName(); }catch(e){ return false; } }
+function lookSVG(){
+  const L = window.llSetLook(lookName());
+  return `<svg viewBox="0 0 100 112" role="img" aria-label="La volpe con il look ${lookName()}"><defs>${L.d}</defs><g transform="translate(0 7)">${L.b}</g>${L.c}<g transform="translate(0 7)"><image href="${FOX_HEAD}" x="14" y="6" width="72" height="72"/>${L.h}</g></svg>`;
+}
+function lookDesc(){ const s = LLFinds.SETS[lookName()]; return `${s.it}<span>${s.en}</span>`; }
+function lookHTML(){
+  const name = lookName(); if(!name) return "";
+  const cs = LLFinds.SETS[name].courses, open = LLFinds.lookOpen(name);
+  if(!open) return `<div class="setbox">
+    <div class="lookwrap"><div class="lookfox sil">${lookSVG()}</div><span class="lq" aria-hidden="true">?</span></div>
+    <h3>Un look speciale ti aspetta</h3>
+    <p class="cen">Finisci tutti i corsi del gruppo per vederlo.</p><p class="cen2">Finish every course in this set to see your new look.</p>
+    <div class="setrow">${cs.map(id=>{ const c = LLFinds.COURSES[id], ok = LLFinds.full(id); return ok ? `<span class="setc ok"><i aria-hidden="true">✓</i>${esc(c.it)}</span>` : `<a class="setc" href="../${c.dir}/"><i aria-hidden="true">${LLFinds.count(id)}/${c.n}</i>${esc(c.it)}<span class="arr" aria-hidden="true">→</span></a>`; }).join("")}</div>
+  </div>`;
+  const worn = lookWorn(), shown = worn || !!courseSum().look;
+  return `<div class="lookwrap ${shown?"lit":""}" id="lookWrap"><span class="lburst" aria-hidden="true"></span><div class="lookfox ${shown?"":"sil"}" id="lookFox">${lookSVG()}</div>${shown?"":`<span class="lq" id="lookQ" aria-hidden="true">?</span>`}</div>
+    <div class="lookname" id="lookName"><span>New fox look</span><b>${shown?name+"!":"???"}</b></div>
+    <p class="lookdesc" id="lookDesc">${shown?lookDesc():`Un nuovo look ti aspetta…<span>You finished the whole set! A new look is waiting for you…</span>`}</p>
+    ${shown ? `<button class="go ${worn?"worn":"nudge"}" id="wearLook">${worn?"✓ You're wearing it":"Put it on"}</button>` : `<button class="go nudge reveal" id="revealLook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Reveal</button>`}`;
+}
 function completeHTML(){
   if(!allDone()){
     const left = COURSE.lessons.filter(l=>!lessonState(l.id).done && l.id!==LESSON.id);
     return `<div class="nextbig"><div class="cdone">
       <div class="ck">Quasi! · Almost!</div>
       <h2>Ultima lezione finita!</h2>
-      <p class="cen">Finisci tutte le lezioni del corso per il premio finale.</p><p class="cen2">Finish every lesson in the course for the final prize.</p>
+      <p class="cen">Finisci tutte le lezioni del corso per aprire lo scrigno.</p><p class="cen2">Finish every lesson in the course to open the chest.</p>
       ${left.map(l=>`<button class="go ice small" data-open="${l.id}">${esc(l.it)} <span class="arr" aria-hidden="true">→</span></button>`).join("")}
     </div></div>`;
   }
-  const worn = lookWorn(), shown = worn || S.revealed;
+  const waiting = lookName() && LLFinds.lookOpen(lookName()) && !lookWorn();   /* first the look, then what to read next */
   return `<div class="nextbig"><div class="cdone">
     <div class="ck">Course complete!!!</div>
     <h2>Corso completato!</h2>
     <p class="cen">${COURSE.done.it}</p><p class="cen2">${COURSE.done.en}</p>
-    <div class="lookwrap ${shown?"lit":""}" id="lookWrap"><span class="lburst" aria-hidden="true"></span><div class="lookfox ${shown?"":"sil"}" id="lookFox">${lookSVG()}</div>${shown?"":`<span class="lq" id="lookQ" aria-hidden="true">?</span>`}</div>
-    <div class="lookname" id="lookName"><span>New fox look</span><b>${shown?COURSE.look.name+"!":"???"}</b></div>
-    <p class="lookdesc" id="lookDesc">${shown?lookDesc():`Un nuovo look ti aspetta…<span>A new look is waiting for you…</span>`}</p>
-    ${shown ? `<button class="go ${worn?"worn":"nudge"}" id="wearLook">${worn?"✓ You're wearing it":"Put it on"}</button>` : `<button class="go nudge reveal" id="revealLook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Reveal</button>`}
+    ${lookHTML()}
   </div></div>
-  <div class="recs" id="recs" ${worn?"":"hidden"}>
+  <div class="recs" id="recs" ${waiting?"hidden":""}>
     <h3>What next?</h3>
     <p class="recsub">Ti potrebbero piacere · You might like</p>
     ${RECS.map(r=>`<a class="rec" href="${r.href}"><img src="${r.img}" alt="" loading="lazy"><span><b>${esc(r.it)}</b><i>${esc(r.en)}</i></span><span class="arr" aria-hidden="true">→</span></a>`).join("")}
     <a class="go ghost lib" href="../../?go=library">Library</a>
   </div>`;
 }
-function lootSVG(){ return `<g transform="translate(66 -34) scale(1.3)"><use href="#${LESSON.loot}" width="100" height="100"/></g>`; }
-function chestSVG(theme){
+/* one padlock: iron when closed, gold when open (class on) */
+function lockSVG(on){
+  const sh = "M5 13 V7.5 a5 5 0 0 1 10 0 V13";
+  return `<g class="lk${on?" on":""}"><g class="sh"><path d="${sh}" fill="none" stroke="#3d444d" stroke-width="4"/><path d="${sh}" fill="none" stroke="#a3adb8" stroke-width="2.4"/><path class="shg" d="${sh}" fill="none" stroke="#fff1c2" stroke-width="2.4"/></g>
+    <rect x="1" y="11" width="18" height="15" rx="3.2" fill="#5b6570" stroke="#333a42" stroke-width="1.2"/><path d="M3.4 13.4 h13.2" stroke="#8d98a4" stroke-width="1.3" stroke-linecap="round"/>
+    <g class="gold"><rect x="1" y="11" width="18" height="15" rx="3.2" fill="#f2bf52" stroke="#9a6516" stroke-width="1.2"/><path d="M3.4 13.4 h13.2" stroke="#fff1c2" stroke-width="1.5" stroke-linecap="round"/></g>
+    <circle cx="10" cy="17.4" r="2.1" fill="#1f2328"/><path d="M9 18 h2 l.9 4.8 h-3.8z" fill="#1f2328"/></g>`;
+}
+/* one lock per lesson on the front of the chest: one row up to four, two rows above that */
+function locksSVG(locks){
+  const n = locks.length, one = n<=4, rows = one ? [n] : [Math.ceil(n/2), Math.floor(n/2)], s = one ? 1.22 : .98, pitch = one || rows[0]>3 ? 28.5 : 33;
+  let k = 0, o = "";
+  rows.forEach((c,r)=>{ for(let i=0;i<c;i++,k++){ const cx = 152 + (i-(c-1)/2)*pitch, y = (one ? 152 : 140+r*28) - (cx-152)*.054; o += `<g transform="translate(${(cx-10*s).toFixed(1)} ${y.toFixed(1)}) scale(${s})">${lockSVG(locks[k])}</g>`; } });
+  return `<g class="locks">${o}</g>`;
+}
+/* the chest, with its locks (an array: true = open) or, without them, already open */
+function chestSVG(theme, locks){
   const ice = theme==="ice";
   // geometry: body side A-B-C-D, front B-E-F-C, lid = half barrel over A,B,E,H
   const planks = [0.33,0.66].map(t=>{
@@ -1010,23 +1104,6 @@ function chestSVG(theme){
     const yl = 64 + (134-64)*t, xl = 60 + (80-60)*Math.pow(t,0.55);
     return `<path d="M${xl.toFixed(1)} ${yl.toFixed(1)} L${(xl+148).toFixed(1)} ${(yl-8).toFixed(1)}" stroke="#5a2f16" stroke-width="1.4" opacity=".4"/>`;
   }).join("");
-  // the tusk: a tapered, curving ivory horn built along a curve, root inside the chest
-  const B = (t,a,b,c,d)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;};
-  const P0=[102,152],P1=[20,44],P2=[164,-30],P3=[236,34];
-  const pt = t=>[B(t,P0[0],P1[0],P2[0],P3[0]),B(t,P0[1],P1[1],P2[1],P3[1])];
-  const nrm = t=>{const a=pt(Math.max(0,t-.002)),b=pt(Math.min(1,t+.002));const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l];};
-  const wd = t=>2.4+36*Math.pow(1-t,.8);
-  const N=60, side=(k)=>Array.from({length:N+1},(_,i)=>{const t=i/N,c=pt(t),n=nrm(t),w=wd(t)/2*k;return[c[0]+n[0]*w,c[1]+n[1]*w];});
-  const L=side(1),R=side(-1).reverse(), f=a=>a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1));
-  const tip=pt(1),tn=nrm(1),tg=[tn[1],-tn[0]];
-  const tuskD = "M"+f(L).join(" L")+` Q${(tip[0]-tg[0]*-3.5).toFixed(1)} ${(tip[1]-tg[1]*-3.5).toFixed(1)} `+f(R)[0]+" L"+f(R).slice(1).join(" L")+"Z";
-  const rings = [.12,.2,.28,.37,.46,.55,.64,.73,.81].map(t=>{const c=pt(t),n=nrm(t),w=wd(t)/2*.92,a=pt(t+.012);return `<path d="M${(c[0]+n[0]*w).toFixed(1)} ${(c[1]+n[1]*w).toFixed(1)} Q${(a[0]).toFixed(1)} ${(a[1]).toFixed(1)} ${(c[0]-n[0]*w).toFixed(1)} ${(c[1]-n[1]*w).toFixed(1)}"/>`;}).join("");
-  const hl = Array.from({length:31},(_,i)=>{const t=.06+i*.026,c=pt(t),n=nrm(t),w=wd(t)/2*.5;return (c[0]+n[0]*w).toFixed(1)+" "+(c[1]+n[1]*w).toFixed(1);});
-  const shade = Array.from({length:31},(_,i)=>{const t=.04+i*.028,c=pt(t),n=nrm(t),w=wd(t)/2*.62;return (c[0]-n[0]*w).toFixed(1)+" "+(c[1]-n[1]*w).toFixed(1);});
-  const tusk = `<path d="${tuskD}" fill="url(#cw-ivory)" stroke="#8f6c38" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M${shade.join(" L")}" stroke="#c9ad78" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
-    <g stroke="#a98652" stroke-width="1.1" fill="none" opacity=".42">${rings}</g>
-    <path d="M${hl.join(" L")}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`;
   const rivet = (x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff1c2"/><circle cx="${x}" cy="${y}" r="2.6" fill="url(#cw-gold)" stroke="#a8742a" stroke-width=".8"/>`;
   return `<svg viewBox="0 0 260 240" aria-hidden="true">
   <defs>
@@ -1035,7 +1112,6 @@ function chestSVG(theme){
     <linearGradient id="cw-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8703f"/><stop offset="1" stop-color="#8a4b2a"/></linearGradient>
     <linearGradient id="cw-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd877"/><stop offset=".55" stop-color="#eab24a"/><stop offset="1" stop-color="#c98a2c"/></linearGradient>
     <radialGradient id="cw-glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd877"/><stop offset="1" stop-color="#f5a742" stop-opacity="0"/></radialGradient>
-    <linearGradient id="cw-ivory" gradientUnits="userSpaceOnUse" x1="102" y1="152" x2="240" y2="26"><stop offset="0" stop-color="#d8bd8a"/><stop offset=".16" stop-color="#ecdab4"/><stop offset=".45" stop-color="#f8eed6"/><stop offset=".8" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e3c2"/></linearGradient>
     <clipPath id="cw-out"><path d="M-80 -160 L340 -160 L340 123 L227 123 L78 131 L33 119 L-80 119Z"/></clipPath>
     <linearGradient id="cw-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe8f5"/></linearGradient>
   </defs>
@@ -1058,9 +1134,7 @@ function chestSVG(theme){
   <path d="M40 190 L82 205 L82 214 L39 198Z" fill="#c98a2c"/>
   <path d="M82 202 L223 195 L222 206 L82 214Z" fill="url(#cw-gold)"/>
   ${rivet(84,146)}${rivet(85,200)}${rivet(218,138)}${rivet(216,194)}${rivet(56,134)}${rivet(60,198)}
-  <!-- lock -->
-  <path d="M136 126 h32 v16 q0 15 -16 24 q-16 -9 -16 -24z" fill="url(#cw-gold)" stroke="#b07a2a" stroke-width="1.5"/>
-  <circle cx="152" cy="140" r="4.6" fill="#5a3410"/><path d="M149.6 142 h4.8 l2 10 h-8.8z" fill="#5a3410"/>
+  ${locks ? locksSVG(locks) : ""}
   ${ice?`<g fill="#fff" opacity=".9"><path d="M84 207 q10 -9 22 -1 q-8 7 -22 1z"/><path d="M196 202 q10 -9 22 -2 q-8 8 -22 2z"/></g>
      <g stroke="#e6f3fa" stroke-width="1.4" stroke-linecap="round" opacity=".9">${[[112,176],[194,156],[60,164]].map(([x,y])=>`<path d="M${x-5} ${y} h10 M${x-2.5} ${y-4.3} l5 8.6 M${x+2.5} ${y-4.3} l-5 8.6"/>`).join("")}</g>`:""}
   <!-- lid -->
@@ -1077,20 +1151,11 @@ function chestSVG(theme){
       <path d="M62 58 L208 50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
       <g fill="#cfe8f5"><path d="M92 136 l4 16 l4 -16z"/><path d="M118 134 l3 11 l3 -11z"/><path d="M174 131 l4 15 l4 -15z"/><path d="M200 130 l3 10 l3 -10z"/><path d="M66 130 l3 12 l3 -12z"/></g>`:""}
   </g>
-  <!-- loot rises out of the chest -->
-  <g clip-path="url(#cw-out)"><g class="loot">${LESSON.loot==="tusk" ? tusk : lootSVG()}</g></g>
+  <!-- the find rises out of the chest -->
+  <g clip-path="url(#cw-out)"><g class="loot"><image href="${LLFinds.img(APP_ID, "../../")}" x="50" y="-52" width="164" height="164"/></g></g>
   <!-- sparkles -->
   <g class="twk" fill="#f3c55a"><path d="M24 48 l3.5 9 l9 3.5 l-9 3.5 l-3.5 9 l-3.5 -9 l-9 -3.5 l9 -3.5z"/><path d="M236 40 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5 -6.5 l-6.5 -2.5 l6.5 -2.5z"/><path d="M46 20 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g>
 </svg>`;
-}
-/* save the discovery where the main app's Discoveries page reads it */
-function addToAppDiscoveries(){
-  try{
-    const d = appData(); d.atlas = d.atlas || [];
-    const A = LESSON.app; if(!A) return;   /* Laboratorium finds: the app reads them from this lesson's saved state */
-    if(!d.atlas.some(x=>x.id===A.id)) d.atlas.push(Object.assign({ kind:"fact", sources:[], savedAt:new Date().toISOString() }, A));
-    localStorage.setItem("linguaviva:v1", JSON.stringify(d));
-  }catch(e){}
 }
 function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(()=>t.remove(), 2500); }
 function sparkle(el){
@@ -1261,35 +1326,12 @@ function wire(root){
     say(bt.dataset.say);
     const f = b.parentNode.querySelector(".foximg"); f.classList.remove("talk"); void f.offsetWidth; f.classList.add("talk");
   });
-  const ch = root.querySelector("#chest");
-  // second step: "+ Add to Discoveries" saves it; the tusk stays on the chest, then on to the next lesson
-  const collect = ()=>{
-    const ad = $("#addDisc");
-    if(!ad || ad.dataset.done) return;
-    ad.dataset.done = "1"; ad.disabled = true;
-    if(!S.found.includes(LESSON.found)){ S.found.push(LESSON.found); save(); }
-    addToAppDiscoveries();
-    ad.textContent = LESSON.kind==="beast" ? "✓ In your Bestiary" : LESSON.kind==="recipe" ? "✓ In your Cookbook" : LESSON.kind==="lab" ? "✓ In your Laboratorium" : "✓ In your Discoveries";
-    SFX.done(); confetti(); sparkle(ch); say(LESSON.addSay || "Aggiunta alle tue scoperte!");
-    setTimeout(()=>{
-      const after = $("#after"); after.hidden = false;
-      if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
-      const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
-      scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }, 1400);
-  };
-  if(ch) ch.onclick = ()=>{
-    if(ch.classList.contains("open")) return;
-    ch.classList.remove("wiggle"); ch.classList.add("shake"); SFX.tap();
-    setTimeout(()=>{ ch.classList.remove("shake"); ch.classList.add("open"); ch.setAttribute("aria-label","Lo scrigno è aperto"); SFX.reveal(); sparkle(ch); }, 360);
-    setTimeout(()=>{
-      $("#disc").classList.add("show"); SFX.find(); say(DISCOVERY.it);
-      const y = ch.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 40;
-      scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }, 1000);
-  };
-  const ad = root.querySelector("#addDisc");
-  if(ad) ad.onclick = collect;
+  if(root.querySelector(".end")){
+    const ch = root.querySelector("#chest"), ln = root.querySelector("#lockNext");
+    if(ch && PRIZE.fresh) openLock(root);
+    if(ch && PRIZE.all) ch.onclick = ()=>openPrize(root, showAfter);
+    if(ln) ln.onclick = ()=>{ SFX.next(); showAfter(); };
+  }
   const py = root.querySelector("#prYes"); if(py) py.onclick = ()=>{ SFX.next(); prStart(0, null); };
   const pn = root.querySelector("#prNo"); if(pn) pn.onclick = ()=>{ SFX.next(); showAfterNext(true); };
   const nl = root.querySelector("#nextLesson");
@@ -1301,21 +1343,21 @@ function wire(root){
     const f = $("#lookFox"), wrap = $("#lookWrap");
     f.classList.add("shake"); SFX.tap();
     setTimeout(()=>{
-      S.revealed = true; save();
+      setCourse("look");
       f.classList.remove("shake","sil"); f.classList.add("revealed"); wrap.classList.add("lit","burstgo"); const q = $("#lookQ"); if(q) q.remove();
-      const nm = $("#lookName b"); nm.textContent = COURSE.look.name + "!"; nm.classList.add("npop");
+      const nm = $("#lookName b"); nm.textContent = lookName() + "!"; nm.classList.add("npop");
       $("#lookDesc").innerHTML = lookDesc();
-      SFX.reveal(); confetti(); say(COURSE.look.say);
+      SFX.reveal(); confetti(); say(LLFinds.SETS[lookName()].say);
       setTimeout(()=>{ rv.outerHTML = `<button class="go nudge appear" id="wearLook">Put it on</button>`; wire($("#after")); }, 900);
     }, 750);
   };
   const wl = root.querySelector("#wearLook");
   if(wl) wl.onclick = ()=>{
     if(lookWorn()) return;
-    try{ localStorage.setItem(LOOK_KEY, COURSE.look.name); }catch(e){}
+    try{ localStorage.setItem(LOOK_KEY, lookName()); }catch(e){}
     wl.textContent = "✓ You're wearing it"; wl.classList.add("worn"); wl.classList.remove("nudge");
     const f = $("#lookFox"); if(f){ f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); }
-    SFX.done(); confetti(); say("Che bello! Ora sei un esploratore dei ghiacci.");
+    SFX.done(); confetti(); say(LLFinds.SETS[lookName()].wear);
     const rc = $("#recs"); if(rc){ setTimeout(()=>{ rc.hidden = false; rc.classList.add("in"); rc.scrollIntoView({ behavior:"smooth", block:"start" }); }, 1100); }
   };
   root.querySelectorAll(".js-saytext").forEach(b=>b.onclick=()=>say(b.dataset.t));
@@ -1475,8 +1517,7 @@ function course(){
   $(".bar").style.visibility = "hidden";
   $("#top").classList.remove("dark");
   const finished = st => st.done && st.step >= ((st===S ? STEPS.length : st.total) || 99) - 1;
-  /* each lesson's find sits on the shelf, drawn by its symbol in index.html */
-  const SHELF = COURSE.lessons.map(l=>{ const m = LESSONS[l.id].meta, box = document.getElementById(m.loot).getAttribute("viewBox"); return [l.id, m.found, `<svg viewBox="${box}"><use href="#${m.loot}"/></svg>`]; });
+  const locks = lockStates(), nOpen = locks.filter(Boolean).length, all = nOpen===locks.length, found = all && !!courseSum().find;
   view.innerHTML = `<div class="course">
     <a class="backlink" href="../../?go=library">${ICON.back} Tutti i corsi</a>
     <div class="chead">
@@ -1485,6 +1526,9 @@ function course(){
       <h1>${COURSE.title}</h1>
       <p>${COURSE.en}</p>
     </div>
+    <${all?"button":"div"} class="prize ${found?"found":all?"ready":""}" id="prize"><span class="chest ${found?"open":""}">${chestSVG(COURSE.chest, found ? null : locks)}</span><span class="prizet">
+      <b>${found ? esc(FIND.it) : all ? "Lo scrigno è pronto!" : `${nOpen} di ${locks.length} lucchetti aperti`}</b>
+      <i>${found ? inPool() : all ? "All the locks are open. Tap to open the chest." : "Finish every lesson to open the chest."}</i></span></${all?"button":"div"}>
     ${COURSE.lessons.map((l,i)=>{ const st = lessonState(l.id), here = l.id===LESSON.id;
       return `<button class="lrow ${here?"here":""}" data-lesson="${l.id}">
         <div class="n ${st.done?"done":""}">${st.done?"✓":i+1}</div>
@@ -1495,10 +1539,13 @@ function course(){
       <div class="cpi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
       <div class="cpt"><b>Ripassa il corso</b><span>${n ? `Parole, grammatica e frasi di ${n===1?"1 lezione":n+" lezioni"} · Practise what you've learned` : "Finish a lesson to practise it · Finisci una lezione per ripassare"}</span></div>
       <button class="go small" id="coursePrac" ${n?"":"disabled"}>Inizia</button></div>`; })()}
-    <div class="h3">Your discoveries</div>
-    <div class="shelf">${SHELF.map(([id,f,art])=>{ const got = (lessonState(id).found||[]).includes(f); return `<div class="slot ${got?"got":""}">${got?art:"?"}</div>`; }).join("")}</div>
-    <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
   </div>`;
+  const pz = view.querySelector("#prize");
+  if(all) pz.onclick = ()=>{
+    SFX.tap(); const box = document.createElement("div"); box.innerHTML = prizeHTML(locks, found, true); pz.replaceWith(box);
+    if(found){ const card = box.querySelector(".findcard"); card.classList.add("play"); setTimeout(()=>{ SFX.find(); say(FIND.it); }, 900); setTimeout(()=>card.classList.remove("play"), 2000); }
+    else { box.querySelector("#chest").onclick = ()=>openPrize(box); setTimeout(()=>openPrize(box), 350); }
+  };
   const cpb = view.querySelector("#coursePrac"); if(cpb) cpb.onclick = ()=>{ const B = courseBank(); if(B){ SFX.next(); prStart(0, B); } };
   view.querySelectorAll("[data-lesson]").forEach(o=>o.onclick = ()=>{
     SFX.next();
@@ -1645,9 +1692,10 @@ function pickLesson(){
 function startCourse(){
   PHRASES.sort((a,b)=>b.length-a.length);   /* the longest phrase wins */
   LESSON_IDS = COURSE.lessons.map(l=>l.id);
+  APP_ID = LLFinds.byKey(COURSE.key); FIND = LLFinds.FINDS[APP_ID];
   LID = pickLesson();
   const M = LESSONS[LID];
-  LESSON = M.meta; STEPS = M.steps; WARM = M.warm; SPOTS = M.spots; NEXT = M.next; DISCOVERY = M.disc;
+  LESSON = M.meta; STEPS = M.steps; WARM = M.warm; SPOTS = M.spots; NEXT = M.next;
   document.title = LESSON.it + " · LinguaLecta";
   KEY = LESSON.key;
   /* guess belongs to an older question format; it stays so that saved lessons keep the same shape */

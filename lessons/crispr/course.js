@@ -23,12 +23,7 @@ const COURSE = {
   key: "lingualecta:crispr:course",   /* where progress is saved: never change it */
   icon: "crisprline",   /* the drawing on the course page (a symbol in index.html) */
   kicker: "Scienza · CRISPR",
-  done: { it:"Congratulazioni! Ora conosci CRISPR: dallo yogurt dei batteri alle medicine e al cibo.", en:"Congratulations! Now you know CRISPR: from the bacteria in yogurt to medicines and food." },
-  /* the new fox look at the end of the course (drawn in LOOK_ART) */
-  look: { name:"Virus Hunter", say:"Cacciatrice di virus!",
-    it:"Tuta blu, visiera trasparente e il distintivo con il fago: pronta a cacciare i virus!",
-    en:"A blue suit, a clear visor and a phage badge: ready to hunt viruses!",
-    aria:"La volpe con il look Virus Hunter: tuta blu, visiera trasparente e il distintivo con il fago" }
+  done: { it:"Congratulazioni! Ora conosci CRISPR: dallo yogurt dei batteri alle medicine e al cibo.", en:"Congratulations! Now you know CRISPR: from the bacteria in yogurt to medicines and food." }
 };
 
 /* lesson intros, shown under the title */
@@ -122,9 +117,7 @@ const LESSONS = {
   /* lesson 1: Una guerra nello yogurt */
   yogurt: {
   meta: { id:"yogurt", n:1, it:"Una guerra nello yogurt", en:"A war in the yogurt", key:"lingualecta:crispr1:yogurt:v1",
-  hero:"yogurt", found:"fago", kind:"lab", loot:"fago", nextId:"saline", addSay:"Aggiunto al tuo laboratorio!",
-  endFox:{ it:"Guarda! Nello scrigno c'è un piccolo fago… per fortuna è finto!", en:"Look! There's a little phage in the chest… luckily it's a model!" },
-  lab:{ n:17, sym:"Fg" } },
+  hero:"yogurt", nextId:"saline" },
   warm: [
   { it:"il virus", en:"the virus", c:["#7a5aa6","#563c7d","#432f61"] },
   { it:"il batterio", en:"the bacterium", c:["#4f9a5a","#2f7240","#245a32"] },
@@ -190,15 +183,11 @@ const LESSONS = {
 ],
   next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/a029546bf65a.jpg", pos:"50% 50%", alt:"Un batterio a forma di bastoncino al microscopio elettronico", credit:"CDC / Evangeline Sowers, Janice Carr", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg",
   qEn:"A young Spanish scientist, a pink lake and some very strange letters." },
-  disc: { id:"crispr1/yogurt:fact", it:"Il fago", en:"The phage",
-  fact:"I fagi sono virus che attaccano solo i batteri. Sulla Terra ci sono più fagi che stelle nell'universo.", factEn:"Phages are viruses that attack only bacteria. There are more phages on Earth than stars in the universe." },
   words: [ { it:"il virus", en:"the virus" }, { it:"il batterio", en:"the bacterium" }, { it:"la guerra", en:"the war" }, { it:"il nemico", en:"the enemy" } ]
   },
 saline: {
   meta: { id:"saline", n:2, it:"Le saline di Alicante", en:"The salt pans of Alicante", key:"lingualecta:crispr1:saline:v1",
-    hero:"batterio", found:"sale", kind:"lab", loot:"sale", addSay:"Aggiunto al tuo laboratorio!", nextId:"memoria",
-    endFox:{ it:"Guarda! Nello scrigno c'è un barattolo di sale rosa…", en:"Look! There's a jar of pink salt in the chest…" },
-    lab:{ n:18, sym:"Hf" } },
+    hero:"batterio", nextId:"memoria" },
   warm: [
     { it:"il sale", en:"salt", c:["#d07a9a","#a8587a","#86455f"] },
     { it:"ripetere", en:"to repeat", c:["#3f7fbf","#2a5f99","#214a78"] },
@@ -265,15 +254,11 @@ saline: {
   ],
   next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.avif", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
     qEn:"A photo of the enemy, a copy, and a protein that patrols the cell." },
-  disc: { id:"crispr1/saline:fact", it:"Il microbo del sale", en:"The salt microbe",
-    fact:"Nelle saline di Santa Pola, Francisco Mojica trova nel DNA di un microbo delle lettere che si ripetono: CRISPR.", factEn:"In the salt pans of Santa Pola, Francisco Mojica finds repeating letters in a microbe's DNA: CRISPR." },
   words: [ { it:"il sale", en:"salt" }, { it:"ripetere", en:"to repeat" }, { it:"strano", en:"strange" }, { it:"rosa", en:"pink" } ]
 },
 memoria: {
   meta: { id:"memoria", n:3, it:"La memoria dei batteri", en:"The bacteria's memory", key:"lingualecta:crispr1:memoria:v1",
-    hero:"fagi", found:"album", kind:"lab", loot:"album", addSay:"Aggiunto al tuo laboratorio!", nextId:"forbici",
-    endFox:{ it:"Guarda! Nello scrigno c'è un album con le foto dei virus…", en:"Look! There's an album with photos of viruses in the chest…" },
-    lab:{ n:19, sym:"Cr" } },
+    hero:"fagi", nextId:"forbici" },
   warm: [
     { it:"la memoria", en:"the memory", c:["#3f7fa3","#1d4a6b","#163a55"] },
     { it:"tagliare", en:"to cut", c:["#c0503a","#94392a","#742d21"] },
@@ -347,15 +332,11 @@ memoria: {
   ],
   next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/971d735c0dce.avif", pos:"50% 30%", alt:"Due ritratti uno accanto all'altro: Emmanuelle Charpentier e Jennifer Doudna", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg",
     qEn:"Two scientists, a walk in Puerto Rico, and scissors you can send anywhere." },
-  disc: { id:"crispr1/memoria:fact", it:"L'album CRISPR", en:"The CRISPR album",
-    fact:"I batteri conservano un pezzo di ogni virus nel loro DNA. La proteina Cas usa questa «foto» per riconoscere il virus e tagliarlo.", factEn:"Bacteria keep a piece of every virus in their DNA. The Cas protein uses this 'photo' to recognise the virus and cut it." },
   words: [ { it:"la memoria", en:"the memory" }, { it:"tagliare", en:"to cut" }, { it:"riconoscere", en:"to recognise" }, { it:"la copia", en:"the copy" } ]
 },
 forbici: {
   meta: { id:"forbici", n:4, it:"Le forbici con il GPS", en:"Scissors with GPS", key:"lingualecta:crispr1:forbici:v1",
-    hero:"scienziate", found:"forbici", kind:"lab", nextId:"taglio", loot:"forbici", addSay:"Aggiunte al tuo laboratorio!",
-    endFox:{ it:"Guarda! Nello scrigno ci sono delle forbici… con un GPS!", en:"Look! There are some scissors in the chest… with a GPS!" },
-    lab:{ n:20, sym:"C9" } },
+    hero:"scienziate", nextId:"taglio" },
   warm: [
     { it:"la guida", en:"the guide", c:["#3f9a7a","#2a7258","#1f5a45"] },
     { it:"il premio", en:"the prize", c:["#d0a03a","#a87d1f","#866214"] },
@@ -423,15 +404,11 @@ forbici: {
   ],
   next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/470e322e5a02.avif", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla come il vetro", credit:"Illustrazione (AI)", url:"",
     qEn:"After the cut: how a cell repairs DNA, and a pencil that changes a single letter." },
-  disc: { id:"crispr1/forbici:fact", it:"Le forbici Cas9", en:"The Cas9 scissors",
-    fact:"Con una guida di circa venti lettere, Cas9 può tagliare il DNA in un posto preciso. Nobel per la chimica 2020.", factEn:"With a guide of about twenty letters, Cas9 can cut DNA in a precise place. Nobel Prize in Chemistry 2020." },
   words: [ { it:"la guida", en:"the guide" }, { it:"il premio", en:"the prize" }, { it:"trovare", en:"to find" }, { it:"preciso", en:"precise" } ]
 },
 taglio: {
   meta: { id:"taglio", n:5, it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", key:"lingualecta:crispr2:taglio:v1",
-  hero:"elica", found:"matita", kind:"lab", loot:"matita", nextId:"victoria", addSay:"Aggiunta al tuo laboratorio!",
-  endFox:{ it:"Guarda! Nello scrigno c'è una matita con la gomma… per il DNA!", en:"Look! There's a pencil with an eraser in the chest… for DNA!" },
-  lab:{ n:21, sym:"Be" } },
+  hero:"elica", nextId:"victoria" },
   warm: [
   { it:"riparare", en:"to repair", c:["#1f8073","#16605a","#104a44"] },
   { it:"la matita", en:"the pencil", c:["#e0a03a","#b47d1d","#8f6214"] },
@@ -500,15 +477,11 @@ taglio: {
 ],
   next: { it:"La cura di Victoria", en:"Victoria's cure", img:"../../images/cr2-sangue.svg", pos:"50% 50%", alt:"Disegno: globuli rossi rotondi e globuli rossi a falce nel sangue", credit:"Disegno di LinguaLecta", url:"",
   qEn:"A woman from Mississippi, a disease of one letter, and the world's first CRISPR medicine." },
-  disc: { id:"crispr2/taglio:fact", it:"La matita del DNA", en:"The DNA pencil",
-  fact:"Il base editing cambia una sola lettera del DNA senza tagliarlo, come una matita con la gomma.", factEn:"Base editing changes one letter of DNA without cutting it, like a pencil with an eraser." },
   words: [ { it:"riparare", en:"to repair" }, { it:"la matita", en:"the pencil" }, { it:"la gomma", en:"the eraser" }, { it:"lo strumento", en:"the tool" } ]
 },
 victoria: {
   meta: { id:"victoria", n:6, it:"La cura di Victoria", en:"Victoria's cure", key:"lingualecta:crispr2:victoria:v1",
-    hero:"sangue", found:"medicina", kind:"lab", loot:"medicina", addSay:"Aggiunta al tuo laboratorio!", nextId:"kj",
-    endFox:{ it:"Guarda! Nello scrigno c'è una piccola sacca… con le cellule di Victoria!", en:"Look! There's a small bag in the chest… with Victoria's cells!" },
-    lab:{ n:22, sym:"Cv" } },
+    hero:"sangue", nextId:"kj" },
   warm: [
     { it:"la cura", en:"the cure, the treatment", c:["#1f8073","#16605a","#104a44"] },
     { it:"il paziente", en:"the patient", c:["#3f7fbf","#2a5f99","#214a78"] },
@@ -571,15 +544,11 @@ victoria: {
   ],
   next: { it:"Il piccolo KJ", en:"Little KJ", img:"../../images/cr2-kj.svg", pos:"50% 50%", alt:"Disegno: tante piccole bolle luminose che vanno verso il fegato", credit:"Disegno di LinguaLecta", url:"",
     qEn:"One baby, one wrong letter, and six months to make a medicine just for him." },
-  disc: { id:"crispr2/victoria:fact", it:"La prima medicina CRISPR", en:"The first CRISPR medicine",
-    fact:"Casgevy, approvata nel Regno Unito il 16 novembre 2023, è la prima medicina CRISPR del mondo. Victoria Gray è stata la prima paziente americana.", factEn:"Casgevy, approved in the UK on 16 November 2023, is the world's first CRISPR medicine. Victoria Gray was the first American patient." },
   words: [ { it:"la cura", en:"the cure, the treatment" }, { it:"il paziente", en:"the patient" }, { it:"il dolore", en:"the pain" }, { it:"guarire", en:"to get better, to heal" } ]
 },
 kj: {
   meta: { id:"kj", n:7, it:"Il piccolo KJ", en:"Little KJ", key:"lingualecta:crispr2:kj:v1",
-    hero:"kj", found:"bolla", kind:"lab", loot:"bolla", addSay:"Aggiunta al tuo laboratorio!", nextId:"piatto",
-    endFox:{ it:"Guarda! Nello scrigno c'è una piccola bolla che brilla…", en:"Look! There's a small shining bubble in the chest…" },
-    lab:{ n:23, sym:"Np" } },
+    hero:"kj", nextId:"piatto" },
   warm: [
     { it:"il bambino", en:"the child, the baby", c:["#e0a03a","#b47d1d","#8f6214"] },
     { it:"raro", en:"rare", c:["#8a5aa6","#663f7d","#4f3061"] },
@@ -645,15 +614,11 @@ kj: {
   ],
   next: { it:"CRISPR nel piatto", en:"CRISPR on your plate", img:"../../images/pizza-sanmarzano.avif", pos:"50% 60%", alt:"Pomodori lunghi su una pianta: alcuni rossi, altri ancora verdi", credit:"Goldlocki", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
     qEn:"A tomato from Japan, a new law in Europe, and a question at the market." },
-  disc: { id:"crispr2/kj:fact", it:"La bolla di grasso", en:"The fat bubble",
-    fact:"Nel 2025 KJ è il primo bambino curato con una medicina CRISPR fatta solo per lui. La medicina arriva al fegato dentro piccolissime bolle di grasso.", factEn:"In 2025 KJ is the first child treated with a CRISPR medicine made just for him. The medicine reaches the liver inside tiny bubbles of fat." },
   words: [ { it:"il bambino", en:"the child, the baby" }, { it:"raro", en:"rare" }, { it:"il fegato", en:"the liver" }, { it:"su misura", en:"made to measure" } ]
 },
 piatto: {
   meta: { id:"piatto", n:8, it:"CRISPR nel piatto", en:"CRISPR on your plate", key:"lingualecta:crispr2:piatto:v1", last:true,
-    hero:"pomodori", found:"pomodoro", kind:"lab", loot:"pomodoro", addSay:"Aggiunto al tuo laboratorio!",
-    endFox:{ it:"Guarda! Nello scrigno c'è un pomodoro… con un'etichetta giapponese!", en:"Look! There's a tomato in the chest… with a Japanese label!" },
-    lab:{ n:24, sym:"Po" } },
+    hero:"pomodori" },
   warm: [
     { it:"il pomodoro", en:"the tomato", c:["#d0503a","#a8392a","#86301f"] },
     { it:"il mercato", en:"the market", c:["#d08a3a","#a8661f","#864f16"] },
@@ -719,8 +684,6 @@ piatto: {
     { type:"end" }
   ],
   next: null,
-  disc: { id:"crispr2/piatto:fact", it:"Il pomodoro GABA", en:"The GABA tomato",
-    fact:"Nel 2021 in Giappone arriva il primo cibo CRISPR in vendita: un pomodoro con più GABA.", factEn:"In 2021 the first CRISPR food on sale arrives in Japan: a tomato with more GABA." },
   words: [ { it:"il pomodoro", en:"the tomato" }, { it:"il mercato", en:"the market" }, { it:"la legge", en:"the law" }, { it:"comprare", en:"to buy" } ]
 }
 };
@@ -1075,9 +1038,6 @@ const FIG = {
    PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
    ============================================================ */
 const PRACTICE = {"yogurt": {"words": [["il virus", "the virus"], ["il batterio", "the bacterium"], ["la guerra", "the war"], ["il nemico", "the enemy"], ["lo yogurt", "yogurt"], ["il latte", "milk"], ["la fabbrica", "the factory"], ["scoppiare", "to burst"]], "sents": [{"it": "Nello yogurt ci sono miliardi di batteri.", "en": "There are billions of bacteria in yogurt.", "gap": "batteri", "opts": ["batteri", "fagi", "semi"]}, {"it": "I fagi attaccano solo i batteri.", "en": "Phages attack only bacteria.", "gap": "attaccano", "opts": ["attaccano", "mangiano", "dormono"]}, {"it": "Il batterio diventa una fabbrica di virus.", "en": "The bacterium becomes a virus factory.", "gap": "fabbrica", "opts": ["fabbrica", "finestra", "pizza"]}, {"it": "Alcuni batteri sopravvivono all'attacco.", "en": "Some bacteria survive the attack.", "gap": "sopravvivono", "opts": ["sopravvivono", "cantano", "vendono"]}], "order": [{"it": "Il fago attacca il batterio.", "en": "The phage attacks the bacterium."}, {"it": "I batteri hanno un nemico.", "en": "Bacteria have an enemy.", "trap": "ha"}], "gram": [{"a": "Nello yogurt ci sono tanti", "b": ".", "ok": "batteri", "choices": ["batterio", "batteri"], "en": "There are lots of bacteria in yogurt.", "why": "Many: batterio → batteri."}, {"a": "", "b": "guerra è invisibile.", "ok": "La", "choices": ["Il", "La"], "en": "The war is invisible.", "why": "Guerra is feminine: la."}, {"a": "I fagi", "b": "i batteri.", "ok": "attaccano", "choices": ["attacca", "attaccano"], "en": "Phages attack bacteria.", "why": "Many: attaccano."}, {"a": "Il virus", "b": "un nemico dei batteri.", "ok": "è", "choices": ["è", "sono"], "en": "The virus is an enemy of bacteria.", "why": "One: è."}], "photo": {"tessere": [{"p": "fagi", "opts": ["fagi su un batterio", "semi su un panino", "funghi su un albero"], "ok": 0, "fact": "Sono fagi su un batterio, al microscopio.", "en": "They're phages on a bacterium, under the microscope."}], "quale": [{"ask": "lo yogurt", "photos": ["batterio", "yogurt", "fagi"], "ok": 1}], "tocca": []}}, "saline": {"words": [["il sale", "salt"], ["ripetere", "to repeat"], ["strano", "strange"], ["rosa", "pink"], ["il microbo", "the microbe"], ["il fenicottero", "the flamingo"], ["la ripetizione", "the repeat"], ["il pezzo", "the piece"]], "sents": [{"it": "Il microbo ama il sale.", "en": "The microbe loves salt.", "gap": "sale", "opts": ["sale", "latte", "pane"]}, {"it": "In alcune saline l'acqua è rosa.", "en": "In some salt pans the water is pink.", "gap": "rosa", "opts": ["rosa", "verde", "nera"]}, {"it": "Un pezzo di trenta lettere si ripete.", "en": "A piece of thirty letters repeats.", "gap": "ripete", "opts": ["ripete", "rompe", "mangia"]}, {"it": "Molte riviste dicono di no.", "en": "Many journals say no.", "gap": "riviste", "opts": ["riviste", "saline", "forbici"]}], "order": [{"it": "Il microbo ha una memoria.", "en": "The microbe has a memory."}, {"it": "Mojica studia un microbo strano.", "en": "Mojica studies a strange microbe.", "trap": "studiano"}], "gram": [{"a": "", "b": "sale è bianco.", "ok": "Il", "choices": ["Il", "La"], "en": "Salt is white.", "why": "Sale is masculine: il."}, {"a": "I", "b": "sono rosa.", "ok": "fenicotteri", "choices": ["fenicottero", "fenicotteri"], "en": "Flamingos are pink.", "why": "Many: fenicottero → fenicotteri."}, {"a": "Mojica", "b": "il DNA del microbo.", "ok": "legge", "choices": ["legge", "leggono"], "en": "Mojica reads the microbe's DNA.", "why": "One person: legge."}, {"a": "Le saline", "b": "vicino ad Alicante.", "ok": "sono", "choices": ["è", "sono"], "en": "The salt pans are near Alicante.", "why": "Many: sono."}]}, "memoria": {"words": [["la memoria", "the memory"], ["tagliare", "to cut"], ["riconoscere", "to recognise"], ["la copia", "the copy"], ["il poliziotto", "the police officer"], ["la tasca", "the pocket"], ["il vaccino", "the vaccine"], ["controllare", "to check"]], "sents": [{"it": "Il batterio taglia un pezzo del virus.", "en": "The bacterium cuts a piece of the virus.", "gap": "taglia", "opts": ["taglia", "canta", "vende"]}, {"it": "Cas è come un poliziotto con la foto in tasca.", "en": "Cas is like a police officer with the photo in his pocket.", "gap": "tasca", "opts": ["tasca", "bocca", "pizza"]}, {"it": "Cas controlla ogni pezzo di DNA.", "en": "Cas checks every piece of DNA.", "gap": "controlla", "opts": ["controlla", "mangia", "dimentica"]}, {"it": "Dopo il primo incontro, il batterio riconosce il nemico.", "en": "After the first meeting, the bacterium recognises the enemy.", "gap": "riconosce", "opts": ["riconosce", "dimentica", "saluta"]}], "order": [{"it": "Cas taglia il DNA del virus.", "en": "Cas cuts the virus's DNA."}, {"it": "I figli hanno la memoria.", "en": "The children have the memory.", "trap": "ha"}], "gram": [{"a": "", "b": "memoria dei batteri funziona in tre passi.", "ok": "La", "choices": ["Il", "La"], "en": "The bacteria's memory works in three steps.", "why": "Memoria is feminine: la."}, {"a": "Cas", "b": "il DNA del virus.", "ok": "taglia", "choices": ["taglia", "tagliano"], "en": "Cas cuts the virus's DNA.", "why": "One: taglia."}, {"a": "I batteri", "b": "un pezzo del virus.", "ok": "conservano", "choices": ["conserva", "conservano"], "en": "Bacteria keep a piece of the virus.", "why": "Many: conservano."}, {"a": "Il batterio fa una", "b": "della foto.", "ok": "copia", "choices": ["copia", "coppia"], "en": "The bacterium makes a copy of the photo.", "why": "Copia = copy; coppia = pair."}], "photo": {"tessere": [{"p": "fagi", "opts": ["virus su un batterio", "perle su una collana", "api su un fiore"], "ok": 0, "fact": "Sono fagi, i virus dei batteri, al microscopio.", "en": "They're phages, the bacteria's viruses, under the microscope."}], "quale": [], "tocca": []}}, "forbici": {"words": [["la guida", "the guide"], ["il premio", "the prize"], ["trovare", "to find"], ["preciso", "precise"], ["le forbici", "the scissors"], ["l'indirizzo", "the address"], ["lo strumento", "the tool"], ["la chimica", "chemistry"]], "sents": [{"it": "Cas9 trova il DNA grazie a una guida.", "en": "Cas9 finds DNA thanks to a guide.", "gap": "guida", "opts": ["guida", "pizza", "lampada"]}, {"it": "La guida è come un indirizzo nel GPS.", "en": "The guide is like an address in a GPS.", "gap": "indirizzo", "opts": ["indirizzo", "albero", "fiume"]}, {"it": "Con CRISPR cambiare il DNA è facile e veloce.", "en": "With CRISPR, changing DNA is easy and quick.", "gap": "veloce", "opts": ["veloce", "costoso", "lento"]}, {"it": "Nel 2020 vincono il premio Nobel per la chimica.", "en": "In 2020 they win the Nobel Prize in Chemistry.", "gap": "premio", "opts": ["premio", "pranzo", "prezzo"]}], "order": [{"it": "Le forbici sono precise.", "en": "The scissors are precise."}, {"it": "Cas9 va dove vuoi tu.", "en": "Cas9 goes wherever you want.", "trap": "vanno"}], "gram": [{"a": "", "b": "forbici di Cas9 sono precise.", "ok": "Le", "choices": ["Le", "I"], "en": "Cas9's scissors are precise.", "why": "Forbici is feminine plural: le."}, {"a": "Due", "b": "vincono il premio Nobel.", "ok": "scienziate", "choices": ["scienziata", "scienziate"], "en": "Two scientists win the Nobel Prize.", "why": "Two women: scienziate."}, {"a": "Migliaia di laboratori", "b": "queste forbici.", "ok": "usano", "choices": ["usa", "usano"], "en": "Thousands of labs use these scissors.", "why": "Many: usano."}, {"a": "La guida", "b": "circa venti lettere.", "ok": "ha", "choices": ["ha", "hanno"], "en": "The guide has about twenty letters.", "why": "One: ha."}], "photo": {"tessere": [], "quale": [{"ask": "Charpentier e Doudna", "photos": ["fagi", "scienziate", "yogurt"], "ok": 1}], "tocca": [{"p": "scienziate", "ask": "Tocca Emmanuelle Charpentier.", "en": "Tap Emmanuelle Charpentier.", "x": [3, 47], "y": [10, 80], "at": [25, 45], "label": "Emmanuelle Charpentier"}]}}, "taglio": {"words": [["riparare", "to repair"], ["la matita", "the pencil"], ["la gomma", "the eraser"], ["lo strumento", "the tool"], ["il sarto", "the tailor"], ["l'ago", "the needle"], ["spegnere", "to switch off"], ["il modello", "the template"]], "sents": [{"it": "La cellula ripara il taglio.", "en": "The cell repairs the cut.", "gap": "ripara", "opts": ["ripara", "mangia", "canta"]}, {"it": "Spesso la cellula perde qualche lettera.", "en": "The cell often loses a few letters.", "gap": "perde", "opts": ["perde", "vende", "ama"]}, {"it": "Il base editing è come una matita con la gomma.", "en": "Base editing is like a pencil with an eraser.", "gap": "gomma", "opts": ["gomma", "forchetta", "lampada"]}, {"it": "Così il gene si spegne.", "en": "That way the gene switches off.", "gap": "spegne", "opts": ["spegne", "sveglia", "ride"]}], "order": [{"it": "La matita cambia una lettera.", "en": "The pencil changes one letter."}, {"it": "Gli scienziati hanno tre strumenti.", "en": "Scientists have three tools.", "trap": "ha"}], "gram": [{"a": "", "b": "matita cambia una lettera.", "ok": "La", "choices": ["Il", "La"], "en": "The pencil changes one letter.", "why": "Matita is feminine: la."}, {"a": "Gli scienziati hanno tre", "b": ".", "ok": "strumenti", "choices": ["strumento", "strumenti"], "en": "Scientists have three tools.", "why": "Many: strumento → strumenti."}, {"a": "La cellula", "b": "il DNA.", "ok": "ripara", "choices": ["ripara", "riparano"], "en": "The cell repairs the DNA.", "why": "One: ripara."}, {"a": "Le forbici", "b": "il DNA.", "ok": "tagliano", "choices": ["taglia", "tagliano"], "en": "The scissors cut the DNA.", "why": "Many: tagliano."}]}, "victoria": {"words": [["la cura", "the treatment"], ["il paziente", "the patient"], ["il dolore", "the pain"], ["guarire", "to get better"], ["la mamma", "the mum"], ["la nascita", "birth"], ["caro", "expensive"], ["la speranza", "hope"]], "sents": [{"it": "Victoria ha tante crisi di dolore.", "en": "Victoria has many pain crises.", "gap": "dolore", "opts": ["dolore", "fame", "sonno"]}, {"it": "I dottori prendono le sue cellule del sangue.", "en": "The doctors take her blood cells.", "gap": "sangue", "opts": ["sangue", "sale", "latte"]}, {"it": "La cura è molto cara.", "en": "The treatment is very expensive.", "gap": "cara", "opts": ["cara", "dolce", "verde"]}, {"it": "Per tante persone è una speranza nuova.", "en": "For many people it's a new hope.", "gap": "speranza", "opts": ["speranza", "finestra", "pizza"]}], "order": [{"it": "Victoria è una mamma americana.", "en": "Victoria is an American mum."}, {"it": "I dottori cambiano le cellule.", "en": "The doctors change the cells.", "trap": "cambia"}], "gram": [{"a": "", "b": "cura di Victoria funziona.", "ok": "La", "choices": ["Il", "La"], "en": "Victoria's treatment works.", "why": "Cura is feminine: la."}, {"a": "Victoria ha quattro", "b": ".", "ok": "figli", "choices": ["figlio", "figli"], "en": "Victoria has four children.", "why": "Many: figlio → figli."}, {"a": "I dottori", "b": "le cellule in laboratorio.", "ok": "cambiano", "choices": ["cambia", "cambiano"], "en": "The doctors change the cells in the lab.", "why": "Many: cambiano."}, {"a": "Victoria", "b": "la prima paziente americana.", "ok": "è", "choices": ["è", "sono"], "en": "Victoria is the first American patient.", "why": "One person: è."}]}, "kj": {"words": [["il bambino", "the baby"], ["raro", "rare"], ["il fegato", "the liver"], ["su misura", "made to measure"], ["i genitori", "the parents"], ["la dose", "the dose"], ["la bolla", "the bubble"], ["il grasso", "fat"]], "sents": [{"it": "Nel DNA di KJ c'è una lettera sbagliata.", "en": "There's a wrong letter in KJ's DNA.", "gap": "sbagliata", "opts": ["sbagliata", "bellissima", "lunga"]}, {"it": "È una malattia rarissima.", "en": "It's an extremely rare disease.", "gap": "rarissima", "opts": ["rarissima", "famosissima", "velocissima"]}, {"it": "La medicina viaggia dentro bolle di grasso.", "en": "The medicine travels inside bubbles of fat.", "gap": "bolle", "opts": ["bolle", "scatole", "navi"]}, {"it": "KJ torna a casa con i suoi genitori.", "en": "KJ goes home with his parents.", "gap": "genitori", "opts": ["genitori", "dottori", "fagi"]}], "order": [{"it": "La medicina va nel fegato.", "en": "The medicine goes to the liver."}, {"it": "KJ torna a casa.", "en": "KJ goes home.", "trap": "tornano"}], "gram": [{"a": "", "b": "fegato pulisce il sangue.", "ok": "Il", "choices": ["Il", "La"], "en": "The liver cleans the blood.", "why": "Fegato is masculine: il."}, {"a": "KJ riceve tre", "b": ".", "ok": "dosi", "choices": ["dose", "dosi"], "en": "KJ gets three doses.", "why": "-e → -i: dose → dosi."}, {"a": "I dottori", "b": "di provare.", "ok": "decidono", "choices": ["decide", "decidono"], "en": "The doctors decide to try.", "why": "Many: decidono."}, {"a": "La medicina", "b": "nel sangue.", "ok": "viaggia", "choices": ["viaggia", "viaggiano"], "en": "The medicine travels in the blood.", "why": "One: viaggia."}]}, "piatto": {"words": [["il pomodoro", "the tomato"], ["il mercato", "the market"], ["la legge", "the law"], ["comprare", "to buy"], ["il contadino", "the farmer"], ["la pianta", "the plant"], ["sicuro", "safe"], ["le regole", "the rules"]], "sents": [{"it": "Anche i contadini usano CRISPR.", "en": "Farmers use CRISPR too.", "gap": "contadini", "opts": ["contadini", "pirati", "re"]}, {"it": "Nel 2021 in Giappone arriva un pomodoro CRISPR.", "en": "In 2021 a CRISPR tomato arrives in Japan.", "gap": "pomodoro", "opts": ["pomodoro", "gelato", "treno"]}, {"it": "L'Unione Europea approva una nuova legge.", "en": "The European Union approves a new law.", "gap": "legge", "opts": ["legge", "pizza", "strada"]}, {"it": "Compreresti un pomodoro CRISPR?", "en": "Would you buy a CRISPR tomato?", "gap": "pomodoro", "opts": ["pomodoro", "castello", "fago"]}], "order": [{"it": "Il pomodoro ha più GABA.", "en": "The tomato has more GABA."}, {"it": "I contadini usano CRISPR.", "en": "Farmers use CRISPR.", "trap": "usa"}], "gram": [{"a": "", "b": "pomodoro viene dal Giappone.", "ok": "Il", "choices": ["Il", "La"], "en": "The tomato comes from Japan.", "why": "Pomodoro is masculine: il."}, {"a": "", "b": "piante CRISPR hanno nuove regole.", "ok": "Le", "choices": ["Le", "I"], "en": "CRISPR plants have new rules.", "why": "Piante is feminine plural: le."}, {"a": "Non tutti", "b": "d'accordo.", "ok": "sono", "choices": ["è", "sono"], "en": "Not everyone agrees.", "why": "Tutti (many): sono."}, {"a": "Al mercato vendono tanti", "b": ".", "ok": "pomodori", "choices": ["pomodoro", "pomodori"], "en": "They sell lots of tomatoes at the market.", "why": "Many: pomodoro → pomodori."}], "photo": {"tessere": [{"p": "pomodori", "opts": ["pomodori sulla pianta", "peperoncini", "fragole"], "ok": 0, "fact": "Sono pomodori lunghi sulla pianta: alcuni rossi, altri ancora verdi.", "en": "They're long tomatoes on the plant: some red, some still green."}], "quale": [{"ask": "il pomodoro", "photos": ["margherita", "pomodori", "spaghetti"], "ok": 1}], "tocca": []}}};
-
-/* the fox's new look: d = definitions, b = behind, c = body, h = in front of the head */
-const LOOK_ART = {"d": "<linearGradient id=\"vhV\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#eaf6fb\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#9fd6e6\" stop-opacity=\".14\"/></linearGradient><linearGradient id=\"vhS\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5aa0d8\"/><stop offset=\"1\" stop-color=\"#3d7fb8\"/></linearGradient>", "b": "", "c": "<path d=\"M6 112 C6 88 26 76 50 76 C74 76 94 88 94 112Z\" fill=\"url(#vhS)\"/><path d=\"M50 77 V112\" stroke=\"#2c5f8c\" stroke-width=\"2.2\"/><path d=\"M47 80 h6 v5 h-6z\" fill=\"#d9dee3\"/><path d=\"M40 77 Q50 84 60 77\" fill=\"none\" stroke=\"#2c5f8c\" stroke-width=\"2\"/><rect x=\"62\" y=\"92\" width=\"16\" height=\"12\" rx=\"2\" fill=\"#fff\" stroke=\"#2c5f8c\" stroke-width=\"1\"/><path d=\"M70 94.5 l4 2.5 v4.5 l-4 2.5 l-4 -2.5 v-4.5z\" fill=\"#b8a5d9\" stroke=\"#6a52a3\" stroke-width=\"1\"/><path d=\"M64 102 l12 -9\" stroke=\"#c0392b\" stroke-width=\"1.8\"/><rect x=\"22\" y=\"96\" width=\"14\" height=\"8\" rx=\"1.5\" fill=\"#f4d03f\"/><path d=\"M25 100 h8\" stroke=\"#3d3a44\" stroke-width=\"1.2\"/><g fill=\"none\" stroke=\"#000\" stroke-opacity=\".1\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M14 96 Q18 104 17 112\"/><path d=\"M86 96 Q82 104 83 112\"/></g>", "h": "<path d=\"M15 20 Q50 8 85 20 L85 25 Q50 14 15 25Z\" fill=\"#2c5f8c\"/><path d=\"M16 24 Q50 14 84 24 L82 66 Q50 80 18 66Z\" fill=\"url(#vhV)\" stroke=\"#7fb2d1\" stroke-width=\"1.6\"/><path d=\"M24 30 Q30 26 38 26\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".8\"/><path d=\"M76 34 Q78 46 76 56\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".55\"/>"};
 
 /* what to read next, once the course is finished */
 const RECS = [
