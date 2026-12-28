@@ -34,7 +34,7 @@ class Lesson extends Phone {
   }
   html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); }; }); return w; }
 }
-const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#6d4fa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
+const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
 
 /* the big scene of the pizza course */
 const BIG = [

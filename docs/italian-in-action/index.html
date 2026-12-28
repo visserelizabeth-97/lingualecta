@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Italian in Action: designs</title>
-<meta name="claude:search" content="Design proposal for Italian in Action, a new part of the language app LinguaLecta. Shows a playable miniscene with 8 exercises, a playable big scene, a list of 19 exercise formats to try, what research says about learning words, and a plan for repeating words, phrases and grammar. Violet, with a fox. Also called a prototype, mock-up or feature plan.">
+<meta name="claude:search" content="Design proposal for Italian in Action, a new part of the language app LinguaLecta. Shows a playable miniscene with 8 exercises, a playable big scene, a list of 19 exercise formats to try, what research says about learning words, and a plan for repeating words, phrases and grammar. Blue, with a fox. Also called a prototype, mock-up or feature plan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
     <p>After a lesson you do a miniscene: 8 exercises, one per screen. There is no title page, no scrolling and no “Continua”. The next one comes by itself.</p>
     <p>A small story runs through them. You order a Margherita with Giulia, and at the end something is missing. Play it with sound on.</p>
     <p class="hint">The microphone really listens if your browser allows it. The page may reload once after you say yes. You can always type instead.</p>
-    <nav class="jump" aria-label="On this page"><a href="#big">The big scene</a><a href="#formats">All exercises</a><a href="#why">The research</a><a href="#repeat">How words come back</a><a href="#grammar">Grammar</a><a href="#page">The page</a><a href="#courses">All 44 scenes</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#big">The big scene</a><a href="#formats">All exercises</a><a href="#why">The research</a><a href="#repeat">How words come back</a><a href="#grammar">Grammar</a><a href="#home">Home</a><a href="#page">Its own page</a><a href="#courses">All 44 scenes</a></nav>
   </div>
   <div id="heroPhone"></div>
 </div></header>
@@ -89,7 +89,7 @@
       <li><b>Miniscene:</b> the step from the Spotlight in that lesson. If there was none, your weakest one.</li>
       <li><b>Big scene:</b> two wishes, with the two steps you find hardest.</li>
       <li><b>Harder now:</b> you type the word, instead of choosing between two sentences.</li>
-      <li><b>Wrong?</b> The blue Refresher card shows the rule, and you try again.</li>
+      <li><b>Wrong?</b> The light purple Refresher card shows the rule, and you try again.</li>
       <li><b>One wish per step.</b> The fox is hungry, thirsty, tired or lost. That fits in any scene, so I write each wish only once.</li>
     </ol>
     <p style="margin-top:28px;font-weight:700">Same scene, different learner. Pick a grammar step:</p>
@@ -97,15 +97,17 @@
   </div><div id="gphone"></div></div>
 </div></section>
 
-<section id="page"><div class="in">
+<section id="home"><div class="in">
+  <h2>On Home</h2>
+  <p class="lead">Italian in Action gets its own part, with its own title. It does not stand under “Practise Italian”, because that belongs to Words, Grammar and Phrases. You see it after your first lesson, because before that there is no scene for you yet.</p>
+  <div class="opts two" id="homeOpts"></div>
+</div></section>
+
+<section class="s" id="page"><div class="in">
   <h2>The Italian in Action page</h2>
-  <p class="lead">The list you chose. The first phone works: tap a scene, or “See all”.</p>
-  <div class="opts">
-    <div class="opt o3"><div class="oh"><h3>The page</h3></div><p class="ot">Your scenes and New scenes are two separate cards, like Your phrases and Everyday phrases. Your scenes is one line without a photo.</p><div id="listPhone"></div></div>
-    <div class="opt o3"><div class="oh"><h3>After “See all”</h3></div><p class="ot">All scenes you have played, also without photos. Tap one to play it again.</p><div id="allPhone"></div></div>
-    <div class="opt o3"><div class="oh"><h3>What is recommended?</h3></div><p class="ot">Only scenes from a course you finished or started. At most four at a time, in this order:</p>
-      <div><ol class="rules"><li><b>The big scene of a finished course</b>Here: pizza, 4 of 4 lessons.</li><li><b>Miniscenes of lessons you did</b>Here: lessons 1 and 2 of pasta.</li><li><b>The big scene of a course you started</b>Here: pasta, 2 of 4 lessons.</li></ol><p class="ot rl"><b>Nothing started yet?</b> Then nothing is recommended, and you only see New scenes.</p></div></div>
-  </div>
+  <p class="lead">Three cleaner versions, without the bar at the top. All three work: tap a scene, a course or a button.</p>
+  <div class="opts" id="pageOpts"></div>
+  <p class="droppd"><b>Which scene is at the top?</b> First the big scene of a course you finished, then a miniscene of a lesson you did, then the big scene of a course you started. Nothing started yet? Then you only see the courses.</p>
 </div></section>
 
 <section class="w" id="beforeS"><div class="in">
@@ -128,22 +130,16 @@
 
 <section class="w" id="courses"><div class="in">
   <h2>All 44 scenes, as a first plan</h2>
-  <p class="lead">36 miniscenes and 8 big scenes. The last lesson of a course has no miniscene, because the big scene follows it. For a miniscene you only read the small story that runs through the 8 exercises. The words in violet are the first words of that lesson, and the green line is the phrase you can save.</p>
+  <p class="lead">36 miniscenes and 8 big scenes. The last lesson of a course has no miniscene, because the big scene follows it. For a miniscene you only read the small story that runs through the 8 exercises. The words in blue are the first words of that lesson, and the green line is the phrase you can save.</p>
   <div class="crs" id="crs"></div>
 </div></section>
 
-<section id="colour"><div class="in">
-  <h2>Which purple?</h2>
-  <p class="lead">Tap one and this whole page changes. I would take Violet: it stays clearly apart from the blue of Grammar and the orange of Words.</p>
-  <div class="cols" id="colours"></div>
-</div></section>
-
-<section class="w" id="build"><div class="in">
+<section id="build"><div class="in">
   <h2>Good to know before we build</h2>
   <div class="three" style="margin-top:28px">
     <div><h3>Start with pizza</h3><ul><li>First the memory: the four points above. Without them nothing comes back at the right time.</li><li>Then La pizza: 3 miniscenes, 1 big scene and the Italian in Action page.</li><li>You play it on your phone. Then I write the other 7 courses.</li></ul></div>
     <div><h3>The weak points</h3><ul><li><b>The voices</b>Everybody speaks with your phone's one Italian voice. I only make it higher or lower. Real recordings would help most, later.</li><li><b>The microphone</b>It works in Chrome and Safari, but probably not when the site is opened from an icon on an iPhone's home screen. Typing always works.</li><li><b>The Italian</b>A native speaker should check the new sentences, as with your lessons.</li></ul></div>
-    <div><h3>What disappears</h3><ul><li>“Practise this lesson” and “Ripassa il corso”. Words and grammar stay in Italian › Practise.</li><li>The purple of the second CRISPR course. It needs another colour, or it looks like Italian in Action.</li></ul></div>
+    <div><h3>What disappears</h3><ul><li>“Practise this lesson” and “Ripassa il corso”. Words and grammar stay in Italian › Practise.</li><li>The blue of Grammar in the app. Grammar becomes light purple, and blue now belongs to Italian in Action.</li></ul></div>
   </div>
 </div></section>
 </main>

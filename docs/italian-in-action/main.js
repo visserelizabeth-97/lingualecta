@@ -1,6 +1,5 @@
 /* The pages around the scenes, the list of formats, and the plan. */
 {
-const CO = [["violet", "Violet", "Clear and warm. Easy to tell apart from blue and orange.", "#6d4fa8"], ["plum", "Plum", "Warmer and more red. Closer to the orange buttons.", "#7d3f86"], ["lavender", "Lavender", "ChatGPT's colour. Soft and grey, and close to the blue of Grammar.", "#79629a"]];
 const C = [
  { id: "pizza", t: "La pizza", e: "Pizza: From the Street to the Oven", img: "../../images/pizza-da-michele.jpg", b: "Una serata in pizzeria", be: "An evening at the pizzeria", w: "Order for you and the fox, notice the waiter's mistake, and tell the story of the queen.", s: "done",
    l: [["Pizza a portafoglio", "In fila per la pizza", "Buy *la pizza* from *il venditore* in *la strada*. Pay from *il portafoglio*."], ["Il pomodoro arriva dall'America", "Al mercato", "Buy *il pomodoro* and a small *pianta*. “Costano come *l'oro*!”"], ["La Margherita", "Verde, bianco, rosso", "Tell a friend about *la regina*, *il re* and *la bandiera*. Ask for more *basilico*."], ["Facciamo la pizza", "In cucina con la nonna", "Follow her voice: *la farina*, *l'impasto*, *la pala*, *il forno*."]] },
@@ -61,15 +60,12 @@ const bsc = (s, lab, sub, btn, cls = "") => `<div class="bsc ${cls}"><img src="$
 const sub = s => `${s.c.t}`;
 const nrow = (s, k) => `<button class="nrow" data-k="${k}"><img src="${s.img}" alt="" style="object-position:${s.pos || "50% 50%"}"><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`;
 const ALL = { top: TOP }; YOURS.forEach((s, i) => ALL["y" + i] = s); REC.forEach((s, i) => ALL["r" + i] = s); MORE.forEach((s, i) => ALL["m" + i] = s);
-const listHTML = () => `${H}<div style="height:12px"></div>${bigb("v", "ciak", TOP.t, "Recommended for you", "button", 'data-k="top"')}
-  <div class="pan"><h4>Your scenes</h4><div class="yline"><button data-k="y0"><i>✓</i><b>${YOURS[0].t}</b></button><button data-k="all">See all ${YOURS.length}${CHEV}</button></div></div>
-  <div class="pan"><h4>New scenes</h4><p class="grp v">Recommended for you</p>${REC.map((s, i) => nrow(s, "r" + i)).join("")}<p class="grp">More scenes</p>${MORE.map((s, i) => nrow(s, "m" + i)).join("")}</div>`;
 /* what you see after a tap on a scene, before it starts */
 const sheetHTML = s => { const n = s.c.all.length, d = DONE[s.c.id] || 0, full = d >= n;
   const state = full ? "✓ You finished this course" : d ? `${d} of ${n} lessons done` : `${n} lessons, not started yet`;
   const less = s.big ? "" : `<span>Lesson ${s.i + 1}: ${s.c.l[s.i][0]}</span>`, lessDone = !s.big && d > s.i;
   const second = full || lessDone ? "" : d ? "Finish the course first" : "Do the course first";
-  return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>${s.t}</h4><p>${s.en} · ${s.big ? 7 : 3} min</p>
+  return `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>${s.t}</h4><p>${s.en ? s.en + " · " : ""}${s.big ? 7 : 3} min</p>
     <div class="cbox"><small>From the course</small><div><img src="${s.c.img}" alt=""><span><b>${s.c.t}</b>${less}<span class="${full ? "okk" : ""}">${state}</span></span></div>${d ? `<div class="cbar"><i style="width:${100 * d / n}%"></i></div>` : ""}</div>
     ${d ? "" : '<p class="why">This scene uses words from that course. It is easier if you do the course first, but you can also start now.</p>'}
     <button class="vb go1">Azione!</button>${second ? `<button class="vb gh go2">${second}</button>` : ""}</div>`; };
@@ -77,10 +73,34 @@ const allHTML = () => `<div class="sht"><button class="shx" aria-label="Close">�
 const openSheet = (p, h) => { $$(".shade", p).forEach(x => x.remove()); const s = el(`<div class="shade">${h}</div>`); p.append(s); const x = () => s.remove(); $(".shx", s).onclick = x; s.onclick = e => { if (e.target === s) x(); }; wireList(p, s);
   const say = (b, t) => { if (!b) return; const o = b.textContent; b.onclick = () => { b.textContent = t; setTimeout(() => b.textContent = o, 1700); }; };
   const g1 = $(".go1", s); if (g1) { const n0 = $("h4", s).textContent; if (n0 === "Verde, bianco, rosso") g1.onclick = () => { x(); $("#heroPhone").scrollIntoView(); }; else if (n0 === "Una serata in pizzeria") g1.onclick = () => { x(); $("#big").scrollIntoView(); }; else say(g1, "Not built yet"); } say($(".go2", s), "Opens the course page"); };
-const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => openSheet(p, b.dataset.k === "all" ? allHTML() : sheetHTML(ALL[b.dataset.k])));
-{ const h = $("#listPhone"); h.innerHTML = ph(listHTML(), 1, 1); wireList($(".ph", h), h);
-  const a = $("#allPhone"); a.innerHTML = ph(listHTML(), 1, 0); $(".ph", a).append(el(`<div class="shade">${allHTML()}</div>`)); wireList($(".ph", h), a); $$("#allPhone .shx").forEach(b => b.onclick = null); $$("#allPhone [data-k]").forEach(b => { b.tabIndex = -1; b.onclick = null; });
-  $("#before").innerHTML = [["Course finished", TOP, "Nothing extra to choose. You see which course it belongs to."], ["Course half done", REC[2], "You can start now, or finish the course first."], ["Course not started", MORE[0], "The course gets its own button, with one line that says why."]].map(([t, s, d]) => `<div class="opt o3"><div class="oh"><h3>${t}</h3></div><p class="ot">${d}</p><div class="ph fix still"><div class="bd">${listHTML()}</div>${NAV}<div class="shade">${sheetHTML(s)}</div></div></div>`).join("");
+const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => openSheet(p, b.dataset.k === "all" ? allHTML() : b.dataset.k === "allc" ? coursesSheet() : /^co-/.test(b.dataset.k) ? courseSheet(by(b.dataset.k.slice(3))) : sheetHTML(ALL[b.dataset.k])));
+/* ---------- three versions of the Italian in Action page, and its place on Home ---------- */
+C.forEach(c => { c.l.forEach((x, i) => { ALL[`c-${c.id}-${i}`] = short(c.id, i, ""); }); ALL[`c-${c.id}-b`] = big(c.id); });
+const played = c => YOURS.filter(s => s.c === c).length, PBTN = `<i class="rp">${PLAY}</i>`;
+const nextCard = (s, k) => `<button class="nx" data-k="${k}"><img src="${s.img}" alt=""><span><b>${s.t}</b><span>${s.en} · ${s.min} min</span></span>${PBTN}</button>`;
+const ORD = [by("pizza"), by("pasta"), ...C.filter(c => !DONE[c.id])];
+const crow = c => { const n = c.all.length, p = played(c); return `<button class="crw" data-k="co-${c.id}"><img src="${c.img}" alt=""><span><b>${c.t}</b><span>${p ? `${p} of ${n} played` : `${n} scenes`}</span></span>${CHEV}</button>`; };
+const courseSheet = c => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>${c.t}</h4><p>${played(c) ? `${played(c)} of ${c.all.length} played` : `${c.all.length} scenes`}</p>${c.l.map((x, i) => [`c-${c.id}-${i}`, x[1], "3 min", c.id === "pizza"]).concat([[`c-${c.id}-b`, c.b, "The big scene · 7 min", 0]]).map(r => `<button class="nrow noimg" data-k="${r[0]}"><i class="${r[3] ? "" : "nt"}">${r[3] ? "✓" : ""}</i><span><b>${r[1]}</b><span>${r[2]}</span></span>${CHEV}</button>`).join("")}</div>`;
+const pageA = () => `${H}${nextCard(TOP, "top")}<div class="crl">${ORD.map(crow).join("")}</div>`;
+const gcard = (s, k) => `<button class="gc" data-k="${k}"><img src="${s.img}" alt="" style="object-position:${s.pos || "50% 50%"}"><b>${s.t}</b><span>${s.min} min</span></button>`;
+const GT = [["For you", () => `<div class="gg">${gcard(TOP, "top")}${REC.map((s, i) => gcard(s, "r" + i)).join("")}</div>`], ["All", () => `<div class="gg">${gcard(TOP, "top")}${REC.map((s, i) => gcard(s, "r" + i)).join("")}${MORE.map((s, i) => gcard(s, "m" + i)).join("")}</div>`], ["Played", () => YOURS.map((s, i) => `<button class="nrow noimg" data-k="y${i}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")]];
+const pageB = () => `${H}<div class="gt">${GT.map((g, i) => `<button aria-pressed="${!i}">${g[0]}</button>`).join("")}</div><div class="gb">${GT[0][1]()}</div>`;
+const pageC = () => `${H}<div class="one"><div class="ll"><img src="fox.svg" alt=""><span lang="it">Dove andiamo?</span></div>${nextCard(TOP, "top")}<button class="oth">Another scene</button><button class="lnk" data-k="allc">All scenes</button></div>`;
+{ const o = $("#pageOpts"), L = [["One scene, then your courses", 1, "At the top the scene that fits you now, as a photo, like the lesson at the top of Home. Under it one line per course. Tap a course to see its scenes and which ones you played.", pageA], ["Photos", 0, "Every scene is a photo with its name and the minutes. Three buttons at the top: For you, All and Played.", pageB], ["Only one scene", 0, "The fox suggests one scene. “Another scene” gives you the next one. The rest is behind “All scenes”.", pageC]];
+  L.forEach(([t, f, d, h], i) => { const n = el(`<div class="opt o3"><div class="oh"><h3>${"ABC"[i]} · ${t}</h3>${f ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${d}</p><div class="hold">${ph(h(), 1, 1)}</div></div>`), p = $(".ph", n); o.append(n); wireList(p, p);
+    if (i === 1) { const g = $$(".gt button", p), b = $(".gb", p); g.forEach((x, k) => x.onclick = () => { g.forEach(y => y.setAttribute("aria-pressed", y === x)); b.innerHTML = GT[k][1](); wireList(p, b); }); }
+    if (i === 2) { let k = 0; const Q = ["top", "r0", "r1", "r2"]; $(".oth", p).onclick = () => { k = (k + 1) % Q.length; const c = el(nextCard(ALL[Q[k]], Q[k])); $(".nx", p).replaceWith(c); wireList(p, c.parentNode); }; } }); }
+/* Home, as it is in the app now, with one new part */
+const HNAV = '<div class="nav"><b>Home</b><span>Library</span><span>Discoveries</span><span>Italian</span></div>';
+const homeTop = `<div class="hmt"><span>🔥 4</span></div><div class="ll"><img src="fox.svg" alt=""><span lang="it">Dove eravamo?</span></div><div class="nx"><img src="../../images/cover-pasta-napoli.jpg" alt=""><span><b>Perché tante forme?</b><span>Why so many shapes?</span><em><i style="width:58%"></i></em></span>${PBTN}</div>`;
+const trend = `<div class="hrow"><b>Trending</b><span class="o">All</span></div><div class="trl">${[["../../images/cover-pompei-mattina.jpg", "Pompei"], ["../../images/cover-crispr-forbici.jpg", "CRISPR"], ["../../images/cover-dna-castello.jpg", "DNA"]].map(x => `<div><img src="${x[0]}" alt=""><b>${x[1]}</b></div>`).join("")}</div>`;
+const prac = `<div class="hrow"><b>Practise Italian</b></div>${bigb("", "review", "Review", "7 to review")}<div class="tiles">${T3}</div>`;
+const actRow = `<div class="hrow"><b>Italian in Action</b><span>See all${CHEV}</span></div>`;
+$("#homeOpts").innerHTML = [["One card", 1, "Its own part, right under the lesson you are in. The card is the same as on the Italian page.", actRow + bsc(TOP, "", "Recommended for you", "Azione!") + trend + prac], ["A row of scenes", 0, "Looks like Trending: photos you can swipe. You see more scenes, but Home gets fuller.", actRow + `<div class="trl trs">${[TOP, ...REC].map(s => `<div><img src="${s.img}" alt=""><b>${s.t}</b><span>${s.min} min</span></div>`).join("")}</div>` + trend + prac]].map(([t, f, d, h], i) => `<div class="opt o3"><div class="oh"><h3>${"AB"[i]} · ${t}</h3>${f ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${d}</p><div class="hold">${ph(homeTop + h, 0, 1).replace(/<\/div>$/, HNAV + "</div>")}</div></div>`).join("");
+
+const coursesSheet = () => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>All scenes</h4>${ORD.map(crow).join("")}</div>`;
+{
+  $("#before").innerHTML = [["Course finished", TOP, "Nothing extra to choose. You see which course it belongs to."], ["Course half done", REC[2], "You can start now, or finish the course first."], ["Course not started", MORE[0], "The course gets its own button, with one line that says why."]].map(([t, s, d]) => `<div class="opt o3"><div class="oh"><h3>${t}</h3></div><p class="ot">${d}</p><div class="ph fix still"><div class="bd">${pageA()}</div>${NAV}<div class="shade">${sheetHTML(s)}</div></div></div>`).join("");
   $$("#before .ph button:not(.psv)").forEach(b => { b.tabIndex = -1; }); }
 
 /* ---------- options that are still open ---------- */
@@ -90,7 +110,6 @@ const O = {
   ] },
 };
 
-$("#colours").innerHTML = CO.map(c => `<button class="sw"><span class="a" style="background:${c[3]}">${c[1]}</span><span class="b">${c[2]}</span></button>`).join("");
 
 $$("[data-g]").forEach(box => { const g = box.dataset.g; O[g].o.forEach((o, i) => {
   const n = el(`<div class="opt o3"><div class="oh"><h3>${o[0]}</h3>${o[1] ? '<span class="pick">My favourite</span>' : ""}</div><p class="ot">${o[2]}</p><div class="hold">${o[3]}</div></div>`);
@@ -159,5 +178,4 @@ $("#gchips").innerHTML = G.map(g => `<button>${g.n}</button>`).join(""); $$("#gc
 
 const phr = p => `<span class="phr"><b lang="it">${p[0]}</b> ${p[1]}</span>`;
 $("#crs").innerHTML = C.map(c => `<article><h3><span>${c.t}</span>${c.b}</h3><p>${c.w}</p>${phr(c.bp)}<ul>${c.l.map((l, i) => `<li><b>${l[1]}${/[?!]$/.test(l[1]) ? "" : "."}</b> ${mk(l[2])}${phr(c.p[i])}</li>`).join("")}</ul></article>`).join("");
-$$("#colours .sw").forEach((b, i) => { b.onclick = () => { root.dataset.c = CO[i][0]; $$("#colours .sw").forEach((x, k) => x.setAttribute("aria-pressed", k === i)); }; b.setAttribute("aria-pressed", i === 0); });
 }

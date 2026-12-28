@@ -1,6 +1,6 @@
 # Italian in Action (28 Dec 2026)
 
-Replaces "Practise this lesson" and "Ripassa il corso". The learner is the main character. More listening, speaking and typing than in a lesson. Colour: violet.
+Replaces "Practise this lesson" and "Ripassa il corso". The learner is the main character. More listening, speaking and typing than in a lesson. Colour: blue (`#2f6aa8`), and Grammar is light purple in return (user's choice, 28 Dec 2026).
 
 - The user's page, to play and look at: https://claude.ai/artifact/9Jpfj9T1vKbhNAa4FtdGWC
 - The same page in this repo: [`docs/italian-in-action/`](../italian-in-action/index.html). The code of the formats is in `formats.js` (`F`) and `play.js` (`E`).
@@ -58,7 +58,8 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 - **Italian page:** its own card under Words, Grammar and Phrases, with "See all". "Practise" belongs to those three, not to Italian in Action. The card has one flat colour, no gradient.
 - **Course page:** the same card, in the place of "Ripassa il corso".
-- **Italian in Action page:** "Your scenes" is one line without photos. "New scenes" is a separate card (Recommended for you, More scenes).
+- **Home:** its own part with its own title, never under "Practise Italian". Two versions are on the page (A one card, B a row of photos); not chosen yet.
+- **Italian in Action page:** three versions without the bar at the top (A one scene and then the courses, B photos, C only one scene); not chosen yet.
 - **Before a scene:** the title, the minutes, the course it belongs to and "Do the course first" if needed. No phrase to save and no number of exercises there.
 
 ## Words that come back
