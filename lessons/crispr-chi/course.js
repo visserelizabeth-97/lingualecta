@@ -129,8 +129,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Le zanzare di Terni", en:"The mosquitoes of Terni", img:"../../images/ph-mosquito.avif", pos:"50% 50%", alt:"Una zanzara della malaria, molto da vicino", credit:"CDC / James D. Gathany", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
-  qEn:"A lab in Umbria, a gene that copies itself, and a disease that kills half a million people a year." },
+  next: { it:"Le zanzare di Terni", en:"The mosquitoes of Terni", img:"../../images/ph-mosquito.avif", pos:"50% 50%", alt:"Una zanzara della malaria, molto da vicino", credit:"CDC / James D. Gathany", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg" },
   words: [ { it:"il maiale", en:"the pig" }, { it:"la fattoria", en:"the farm" }, { it:"ammalarsi", en:"to get ill" }, { it:"la porta", en:"the door" } ]
   },
 zanzare: {
@@ -196,8 +195,7 @@ zanzare: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/cover-chi-lupi.avif", pos:"50% 50%", alt:"Un lupo grigio guarda dritto verso di te", credit:"Cephas", url:"https://commons.wikimedia.org/wiki/File:Canis_lupus_PO.jpg",
-    qEn:"Three white pups in Texas, twenty changes in fourteen genes, and a big question: is it really a dire wolf?" },
+  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/cover-chi-lupi.avif", pos:"50% 50%", alt:"Un lupo grigio guarda dritto verso di te", credit:"Cephas", url:"https://commons.wikimedia.org/wiki/File:Canis_lupus_PO.jpg" },
   words: [ { it:"la zanzara", en:"the mosquito" }, { it:"la gabbia", en:"the cage" }, { it:"la malattia", en:"the disease" }, { it:"scomparire", en:"to disappear" } ]
 },
 lupi: {
@@ -260,8 +258,7 @@ lupi: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Due gemelle in Cina", en:"Twin girls in China", img:"../../images/cc-embrione.svg", pos:"50% 50%", alt:"Disegno: un embrione di poche cellule", credit:"", url:"",
-    qEn:"Hong Kong, 2018: a scientist announces the first babies with edited DNA, and the world says no." },
+  next: { it:"Due gemelle in Cina", en:"Twin girls in China", img:"../../images/cc-embrione.svg", pos:"50% 50%", alt:"Disegno: un embrione di poche cellule", credit:"", url:"" },
   words: [ { it:"il lupo", en:"the wolf" }, { it:"il cucciolo", en:"the pup" }, { it:"bianco", en:"white" }, { it:"tornare", en:"to come back" } ]
 },
 gemelle: {
@@ -325,8 +322,7 @@ gemelle: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.avif", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
-    qEn:"Is it safe? Is it fair? Who pays? Three questions, the rules around the world, and your own answer." },
+  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.avif", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" },
   words: [ { it:"l'embrione", en:"the embryo" }, { it:"le gemelle", en:"the twin girls" }, { it:"la prigione", en:"the prison" }, { it:"nascere", en:"to be born" } ]
 },
 decide: {

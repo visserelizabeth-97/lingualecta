@@ -137,8 +137,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/cover-dna-lettere.avif", pos:"50% 50%", alt:"Tante vecchie lettere di legno per la stampa", credit:"Michellecornelison", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg",
-  qEn:"The whole book of your body is written with just four letters. How?" },
+  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/cover-dna-lettere.avif", pos:"50% 50%", alt:"Tante vecchie lettere di legno per la stampa", credit:"Michellecornelison", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg" },
   words: [
   { it:"il corpo", en:"the body" }, { it:"la cellula", en:"the cell" }, { it:"il castello", en:"the castle" }, { it:"la scoperta", en:"the discovery" }
 ]
@@ -208,8 +207,7 @@ lettere: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/cover-dna-scala.avif", pos:"50% 50%", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", credit:"Colin", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg",
-    qEn:"Nobody can see DNA. So how did a photo show its shape?" },
+  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/cover-dna-scala.avif", pos:"50% 50%", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", credit:"Colin", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg" },
   words: [ { it:"la lettera", en:"the letter" }, { it:"la coppia", en:"the pair" }, { it:"il libro", en:"the book" }, { it:"il miliardo", en:"the billion" } ]
 },
 elica: {
@@ -287,8 +285,7 @@ elica: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/cover-dna-ricetta.avif", pos:"50% 50%", alt:"Due mani piene di fragole rosse", credit:"Marc-Lautenbacher", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg",
-    qEn:"Your DNA is a cookbook. What does it cook?" },
+  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/cover-dna-ricetta.avif", pos:"50% 50%", alt:"Due mani piene di fragole rosse", credit:"Marc-Lautenbacher", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg" },
   words: [ { it:"la scala", en:"the staircase, the ladder" }, { it:"la foto", en:"the photo" }, { it:"la forma", en:"the shape" }, { it:"la scienziata", en:"the scientist (woman)" } ]
 },
 ricetta: {
@@ -363,8 +360,7 @@ ricetta: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cover-dna-errore.avif", pos:"50% 50%", alt:"Tante piccole lettere di metallo, pronte per la stampa", credit:"Ralf Roletschek", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg",
-    qEn:"Three billion letters, and one of them is wrong. Does it matter?" },
+  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cover-dna-errore.avif", pos:"50% 50%", alt:"Tante piccole lettere di metallo, pronte per la stampa", credit:"Ralf Roletschek", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg" },
   words: [ { it:"la ricetta", en:"the recipe" }, { it:"il gene", en:"the gene" }, { it:"la proteina", en:"the protein" }, { it:"simile", en:"similar" } ]
 },
 errore: {

@@ -971,6 +971,11 @@ function prizeHTML(locks, found, opens){
     <div class="findwrap" id="findWrap" ${found?"":"hidden"}>${findCard(false)}<button class="mbtn add" id="addDisc" ${found?"disabled":""}>${found ? inPool() : `+ Add to ${LLFinds.POOLS[FIND.pool]}`}</button></div>
   </div>`;
 }
+/* the photographer's name, small on the photo of the next lesson; our own drawings have none */
+function nextCredit(){
+  const p = NEXT.url ? NEXT : Object.values(PHOTOS).find(x=>x.url && (x.src===NEXT.img || x.cover===NEXT.img));
+  return p ? `<a class="hcred" href="${p.url}" target="_blank" rel="noopener">Foto: ${esc(p.credit)}</a>` : "";
+}
 function endHTML(){
   const locks = lockStates(), me = LESSON_IDS.indexOf(LESSON.id), fresh = !S.lock; locks[me] = true;
   const n = locks.length, open = locks.filter(Boolean).length, all = open===n, found = all && !!courseSum().find;
@@ -989,13 +994,12 @@ function endHTML(){
     <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
       ${PRIZE.finale ? "" : `<div class="nextbig">
         <div class="nxcard">
-          <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
+          <div class="nxpic"><img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">${nextCredit()}</div>
           <div class="nxbody">
             <div class="nx-t">${esc(NEXT.it)}</div>
             <div class="ten">${esc(NEXT.en)}</div>
-            <p class="nxq">${esc(NEXT.qEn)}</p>
+            <p class="nxq">${esc(INTRO[LESSON.nextId])}</p>
             <button class="go nudge" id="nextLesson">Inizia la lezione ${LESSON.n+1} <span class="arr" aria-hidden="true">→</span></button>
-            <div class="credit">Foto: ${NEXT.url?`<a href="${NEXT.url}" target="_blank" rel="noopener">${esc(NEXT.credit)}</a>`:esc(NEXT.credit)}</div>
           </div>
         </div>
       </div>`}

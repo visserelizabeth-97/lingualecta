@@ -39,7 +39,7 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 - A friend with a good story, not a school book. Begin with a scene, a question or a mistake that everybody believes.
 - Speak to the reader ("Guarda!", "E tu?"). Concrete things you can see, smell or count.
 - The fox says at most one short thing per lesson, "Lo sai? …", with a fact that is not in the text.
-- Every lesson ends with a reason to open the next one (`next.qEn`: one teaser in English).
+- Every lesson ends with a reason to open the next one . The card of the next lesson shows that lesson's own opening sentence (`INTRO`) by itself; never write a separate teaser, never a list of things.
 - No exclamation mark after every sentence, no jokes about people's suffering, no stereotypes about Italians.
 
 ## 5. A lesson

@@ -140,8 +140,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"I muri parlano", en:"The walls talk", img:"../../images/cover-pompei-muri.avif", pos:"50% 50%", alt:"Grandi lettere rosse dipinte su un vecchio muro di Pompei", credit:"Tyler Bell", url:"https://commons.wikimedia.org/wiki/File:Graffito_(43004753422).jpg",
-  qEn:"Election posters, love messages and insults: what the people of Pompeii wrote on their walls." },
+  next: { it:"I muri parlano", en:"The walls talk", img:"../../images/cover-pompei-muri.avif", pos:"50% 50%", alt:"Grandi lettere rosse dipinte su un vecchio muro di Pompei", credit:"Tyler Bell", url:"https://commons.wikimedia.org/wiki/File:Graffito_(43004753422).jpg" },
   words: [ { it:"il pane", en:"the bread" }, { it:"il fornaio", en:"the baker" }, { it:"la strada", en:"the street" }, { it:"la pietra", en:"the stone" } ]
   },
 muri: {
@@ -204,8 +203,7 @@ muri: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.avif", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"Marco Ober", url:"https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Pompeii,_Exterior,_Sunset.jpg",
-    qEn:"The oldest stone amphitheatre we know, twenty thousand fans, and a riot that closed the arena." },
+  next: { it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", img:"../../images/78061279c3a5.avif", pos:"50% 50%", alt:"L'esterno di un anfiteatro di pietra, con archi e scale", credit:"Marco Ober", url:"https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Pompeii,_Exterior,_Sunset.jpg" },
   words: [ { it:"il muro", en:"the wall" }, { it:"la scritta", en:"the writing" }, { it:"votare", en:"to vote" }, { it:"il messaggio", en:"the message" } ]
 },
 anfiteatro: {
@@ -269,8 +267,7 @@ anfiteatro: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.avif", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"Commonists", url:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
-    qEn:"A cloud shaped like a pine tree, a seventeen-year-old who writes it all down, and his uncle who sails towards the volcano." },
+  next: { it:"Il giorno del Vesuvio", en:"The day of Vesuvius", img:"../../images/bb00af548d4a.avif", pos:"50% 50%", alt:"Le rovine del foro di Pompei con il Vesuvio dietro", credit:"Commonists", url:"https://commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg" },
   words: [ { it:"il gladiatore", en:"the gladiator" }, { it:"l'anfiteatro", en:"the amphitheatre" }, { it:"combattere", en:"to fight" }, { it:"la rissa", en:"the riot" } ]
 },
 vesuvio: {
@@ -337,8 +334,7 @@ vesuvio: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/cover-pompei-calchi.avif", pos:"50% 50%", alt:"Il calco di gesso di una persona seduta, con le mani davanti al viso", credit:"Jebulon", url:"https://commons.wikimedia.org/wiki/File:Cast_sitting_victim_Pompeii.jpg",
-    qEn:"Holes in the hardened ash, an archaeologist with a bucket of plaster, and a gold bracelet that DNA reread in 2024." },
+  next: { it:"Le forme nella cenere", en:"The shapes in the ash", img:"../../images/cover-pompei-calchi.avif", pos:"50% 50%", alt:"Il calco di gesso di una persona seduta, con le mani davanti al viso", credit:"Jebulon", url:"https://commons.wikimedia.org/wiki/File:Cast_sitting_victim_Pompeii.jpg" },
   words: [ { it:"il vulcano", en:"the volcano" }, { it:"la cenere", en:"the ash" }, { it:"la nuvola", en:"the cloud" }, { it:"scappare", en:"to run away" } ]
 },
 calchi: {
@@ -405,8 +401,7 @@ calchi: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/pm-abbondanza.avif", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"© Ad Meskens / Wikimedia Commons", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg",
-    qEn:"A king looking for treasure, an inscription with the town's name, four million visitors and a painting that looks like pizza." },
+  next: { it:"Pompei ritrovata", en:"Pompeii rediscovered", img:"../../images/pm-abbondanza.avif", pos:"50% 50%", alt:"Una lunga strada romana dritta, con pietre per attraversare e case in rovina", credit:"© Ad Meskens / Wikimedia Commons", url:"https://commons.wikimedia.org/wiki/File:Pompeii_Via_dell%27_Abbondanza_01.jpg" },
   words: [ { it:"il gesso", en:"the plaster" }, { it:"il buco", en:"the hole" }, { it:"la forma", en:"the shape" }, { it:"l'archeologo", en:"the archaeologist" } ]
 },
 scavi: {
