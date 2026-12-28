@@ -4,7 +4,7 @@ All approved by the user. They were made with the pizza course: for every new co
 
 | Nr | Format | What you do | In | How to write it |
 |---|---|---|---|---|
-| 1 | Match by ear | hear a word, tap what it means | M B | `F.match([["la strada", "the street"], …])`, always 4 words, in 2 columns: loudspeakers and meanings. The Italian word is never next to the loudspeaker: after a right answer it takes its place. A word that was hard before takes the place of the last one |
+| 1 | Match by ear | hear a word, tap what it means | M B | `F.match([["la strada", "the street"], …])`, always 4 words, in 2 columns: loudspeakers and meanings. The Italian word is never next to the loudspeaker: after a right answer it takes its place. When all are found, each meaning slides next to its word with a small line between them, as in the lessons. A word that was hard before takes the place of the last one |
 | 2 | Put in order | build the sentence | M B | `F.order(it, en, [3 wrong words], "From lesson 1", [who, answer, English])` |
 | 3 | Write the missing word | type the word, no choices | M B T | `F.gap(before, word, after, en, { who, alts })` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose(it, en, [3 sentences], who)` |

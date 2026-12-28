@@ -11,7 +11,6 @@ const root = document.documentElement, FOX = "../images/48a74b311806.svg", LS = 
 /* ---------- icons ---------- */
 const ic = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I = {
-  ciak: '<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
   sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
 };
@@ -246,7 +245,12 @@ const F = {
     const cb = deaf(p, () => g.classList.add("txt")); S.forEach(b => b.onclick = () => pick(b)); if (p.live) next();
     await new Promise(res => $$(".mw", g).forEach(b => b.onclick = () => { if (!cur) return next();
       if (b.dataset.i === cur.dataset.i) { [b, cur].forEach(x => { x.classList.remove("on"); x.classList.add("ok"); x.disabled = true; }); cur = null; if (S.every(x => x.disabled)) res(); else setTimeout(next, 380); }
-      else { first = false; bad.add(cur.dataset.i); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); speak(pairs[cur.dataset.i][0]); } })); cb.remove(); if (!p.again) pairs.forEach((x, i) => LS.remember("w:" + x[0], !bad.has(String(i)), { en: x[1] })); return first; }, { words: own.length }),
+      else { first = false; bad.add(cur.dataset.i); b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); speak(pairs[cur.dataset.i][0]); } })); cb.remove();
+    /* all found: every meaning slides next to its own word, and a small line joins them, as in the lessons */
+    await wait(calm() ? 0 : 450); const M = $$(".mw", g), all = [...S, ...M], at = x => { const r = x.getBoundingClientRect(); return [r.left, r.top]; }, was = all.map(at); g.innerHTML = ""; g.classList.add("pr");
+    S.forEach(s => { s.removeAttribute("aria-label"); const row = el('<div></div>'); row.append(s, el('<i aria-hidden="true"></i>'), M.find(m => m.dataset.i === s.dataset.i)); g.append(row); });
+    all.forEach((x, k) => { const n = at(x); move(x, [{ transform: `translate(${was[k][0] - n[0]}px,${was[k][1] - n[1]}px)` }, { transform: "none" }], 600); }); $$("i", g).forEach((x, k) => move(x, [{ transform: "scaleX(0)" }, { transform: "none" }], 320, { delay: 520 + k * 90, fill: "backwards" })); p.reads(true); await wait(calm() ? 0 : 1100);
+    if (!p.again) pairs.forEach((x, i) => LS.remember("w:" + x[0], !bad.has(String(i)), { en: x[1] })); return first; }, { words: own.length }),
 
   order: (it, en, traps, old, re) => async p => { const t = p.t; head(p, "Tap the words in the right order.", old); cue(p, en);
     const W = it.split(" "), all = [...W, ...traps], L = p.add(el('<div class="lineb" aria-label="Your sentence"></div>')), C = p.add(el(`<div class="chips">${shuffle(all.map((_, i) => i)).map(k => `<button data-k="${k}" lang="it">${esc(all[k])}</button>`).join("")}</div>`)), h = p.add(el('<div class="fb" role="status"></div>')); let o = [], first = true, n = 0, busy = false;
@@ -418,7 +422,7 @@ class Lesson extends Phone {
   start() { this.t = ++this.tok; this.big = true; this.card = null; this.r.classList.add("les"); this.bar(0); this.sc.cover ? this.hero(this.sc.cover) : this.loop(); }
   /* the same opening as a lesson */
   hero({ ph: [src, alt, c, pos], line }) {
-    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>${CRED(c)}<div class="herotext"><p class="kicker">Italian in Action</p><h1 lang="it">${esc(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Inizia ↓</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
+    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>${CRED(c)}<div class="herotext"><p class="kicker">${ic(LS.CIAK, 17)}Italian in Action</p><h1 lang="it">${esc(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Inizia ↓</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
     const see = () => R.toggle("dark", h.offsetHeight - T.scrollTop > this.head); T.addEventListener("scroll", see, { passive: true });
     $(".next", h).onclick = e => { this.take(); h.style.height = h.offsetHeight + "px"; e.currentTarget.remove(); R.remove("onhero"); this.loop(); };
   }

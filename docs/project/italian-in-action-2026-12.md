@@ -11,7 +11,7 @@ Replaces "Practise this lesson" and "Ripassa il corso". The learner is the main 
 
 The user tried five openings and chose **one long page, like a regular lesson**. This wins from anything older below.
 
-- No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Inizia", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo.
+- No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Inizia", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo. Above the title a blue label "Italian in Action" with the same clapperboard as in the rest of the app, the English title close under the Italian one, and the story sentence apart from them (chosen by the user on 28 December 2026).
 - One normal Italian sentence sets the scene, and the first exercise is right below it, on the screen at once. That exercise is always simple, but not easy. Then you scroll down through exercises, story lines and photos.
 - It is just you, without the fox or another animal (big scene). The fox is still in the miniscenes.
 - 6 minutes at most: 11 or 12 exercises. Regular exercises (matching words, putting words in order) and enough repetition, most of all at the end.

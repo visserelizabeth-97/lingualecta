@@ -376,6 +376,11 @@ img,svg{display:block;max-width:100%}
 .mine{display:block;width:100%;min-height:44px;border:0;background:none;color:inherit;font:inherit;text-align:left}
 .me .psv.t{margin:0 15px 12px auto}
 .tf{gap:14px}.chs{gap:12px}.mt>div{gap:11px}
+/* all pairs found: word, small line, meaning */
+.mt.pr{grid-template-columns:1fr;gap:11px}
+.mt.pr>div{grid-template-columns:1fr 26px 1fr;gap:0;align-items:center}
+.mt.pr i{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px;transform-origin:left}
+.mt.pr .ok{opacity:1}
 #page{padding-left:18px;padding-right:18px}
 .ys{margin-top:16px;padding:15px 18px 16px}
 .ysg{margin-top:8px}.ysl{margin-top:7px}
@@ -411,10 +416,11 @@ img,svg{display:block;max-width:100%}
 @keyframes steam{0%{transform:translateY(20px) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateY(-160px) scale(1.4);opacity:0}}
 .hero .cred{top:calc(var(--top) + 6px);right:10px;background:none;opacity:.75}
 .herotext{position:relative;z-index:2;padding-bottom:28px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;animation:fade .8s ease .2s both}
-.hero h1{margin:8px 0 10px;font-size:40px;font-weight:600;line-height:1.04;letter-spacing:-.025em;animation:fade .9s ease .6s both}
-.titleen{font-size:20px;opacity:.75;animation:fade .9s ease 1.2s both}
-.hlede{font-size:17px;line-height:1.45;margin-top:14px;animation:fade .9s ease 1.5s both}
+/* the label in the blue of Italian in Action; the English title belongs to the Italian one, the line of the story stands apart */
+.kicker{display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border-radius:99px;background:var(--v);color:#fff;font-size:14px;line-height:1.2;font-weight:600;text-shadow:none;animation:fade .8s ease .2s both}
+.hero h1{margin:14px 0 6px;font-size:40px;font-weight:600;line-height:1.04;letter-spacing:-.025em;animation:fade .9s ease .6s both}
+.titleen{font-size:18px;line-height:1.35;color:rgba(255,255,255,.8);animation:fade .9s ease 1.2s both}
+.hlede{font-size:17px;line-height:1.45;font-weight:500;margin-top:24px;animation:fade .9s ease 1.5s both}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
 .hero .next{position:relative;z-index:2;background:#fff;color:#2a1a10;box-shadow:0 5px 0 #e1c79b,0 10px 24px rgba(0,0,0,.25)}
 /* the first part: photo, one sentence and the first exercise together on the screen */

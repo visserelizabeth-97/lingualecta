@@ -63,7 +63,7 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 
 ## How a big scene is built
 
-1. **Opening, exactly like a lesson:** a photo fills the screen and slowly zooms out, the title and **one short English sentence** fade in, and "Inizia" scrolls down. The sentence says where you are and what you need ("It's evening in Naples. You're hungry."). It is just you: no fox and no other animal in a big scene.
+1. **Opening, exactly like a lesson:** a photo fills the screen and slowly zooms out, the title and **one short English sentence** fade in, and "Inizia" scrolls down. Above the title stands the blue label "Italian in Action" with the clapperboard (`LLScenes.CIAK`, the symbol used everywhere for Italian in Action); the English title is close under the Italian one, the sentence stands apart. This goes by itself. The sentence says where you are and what you need ("It's evening in Naples. You're hungry."). It is just you: no fox and no other animal in a big scene.
 2. **The first part of the page:** a new photo (not the one of the opening), **one normal, full Italian sentence that sets the scene** ("Entri in una piccola pizzeria a Napoli.", so not a list of things), and right below it the first exercise. All of it is on the screen at once.
 3. **The first exercise is always simple, but not easy:** one clear thing to do, little on the screen, no typing and no speaking, but you have to understand the Italian. Use `F.reply(…, title, 1)` with two short answers that look alike ("Per una pizza." / "Per una persona."). `check.py` watches this.
 4. **First half:** listening, tapping and speaking.
