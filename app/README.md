@@ -18,6 +18,8 @@ New courses do not go in here: they have their own page in `lessons/` (see `less
 
 ## Good to know
 
+- Italian in Action has its own page, `scenes/`. The app only has the blue button on Home (`LAction`), the card on the Italian page (`LActionCard`) and the scenes in the Library search (`mI`). They read `lessons/shared/ll-scenes.js`.
+- A streak freeze won with scenes comes on top of the two of the streak (`llStreakInfo`). An animal won with scenes does not use up a choice in Discoveries (`llAniOwn`).
 - The finds and fox looks of the courses in `lessons/` come from `lessons/shared/ll-courses.js` (finds) and `ll-finds.js` (looks).
 - A locked find or look whose course does not exist yet says "placeholder". That word is `LLSOONTXT` in `app.js`. It goes away by itself when the course is added to `ll-courses.js`.
 - The files share their names through one object, `LLAPP`. The first lines of `app.js` say what it takes from each file, and the last line of each file says what it gives.

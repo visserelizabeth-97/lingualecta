@@ -16,6 +16,7 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `shared/ll-prereq.js` | The "Before you start" pop-up of the two CRISPR courses |
 | `shared/ll-courses.js` | **The list of courses.** The app and the lessons both read it |
 | `shared/ll-finds.js`, `shared/ll-finds.css` | How the rewards work: locks, finds, the fox looks for sets of courses, the gold card (also used by the app) |
+| `shared/ll-scenes.js` | **The list of scenes** of Italian in Action, their topics, and what the learner played. The scenes themselves are in `../scenes/` |
 | `shared/ll-audio.js`, `shared/ll-look.js` | Audio and the drawings of the fox's looks |
 
 **A change in `shared/` changes all eight courses.** A change in a course folder changes only that course.
@@ -35,6 +36,8 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 5. Add the course to `shared/ll-courses.js`: one entry with its texts, photo, lessons and find. The top of that file explains every field. The course then shows up by itself in the topic page, search, Home and Discoveries.
 6. Save the drawing of the find as `images/find-<id>.svg`, 400 × 400, without a background.
 7. Run `python3 tools/check.py <folder>`. It plays every lesson and says what is missing.
+
+8. Write its scenes for Italian in Action (skill `new-scene`). Until they are in `shared/ll-scenes.js`, the course shows the old practice from `PRACTICE`; after that, a scene follows every lesson and the big scene is on the course page.
 
 How to write a good course is in `skills/new-course/`.
 

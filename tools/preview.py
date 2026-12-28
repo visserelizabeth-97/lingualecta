@@ -4,6 +4,7 @@
   python3 tools/preview.py app                              the app, new learner           -> _preview_app.html
   python3 tools/preview.py app pasta=all pizza=2            finished pasta, 2 pizza lessons
   python3 tools/preview.py pizza pizza=3                    the pizza course page          -> _preview_pizza.html
+  python3 tools/preview.py scenes pizza=2                   the Italian in Action page     -> _preview_scenes.html
   python3 tools/preview.py app pasta=all --old origin/main  the same learner in an older version -> _preview_app_old.html
 
   --store f.json   use exactly this saved progress (localStorage as JSON)
@@ -49,8 +50,8 @@ def uri(n):
         o = os.path.join(tempfile.gettempdir(), 'small-' + n[:-4].replace('/', '-'))
         subprocess.run([tool, f, o, '0', '0', '0', '0', '700'], capture_output=True)
         if os.path.exists(o + '.jpg'): f = o + '.jpg'
-    return BLANK if small and not n.startswith('find-') or not os.path.exists(f) or os.path.getsize(f) > (260000 if what == 'app' else 500000) else 'data:%s;base64,%s' % (MT[n.rsplit('.', 1)[1]], base64.b64encode(open(f, 'rb').read()).decode())
-page = 'index.html' if what == 'app' else f'lessons/{what}/index.html'; base = os.path.dirname(f'{root}/{page}')
+    return BLANK if small and not n.startswith('find-') or not os.path.exists(f) or os.path.getsize(f) > (260000 if what == 'app' else 200000 if what == 'scenes' else 500000) else 'data:%s;base64,%s' % (MT[n.rsplit('.', 1)[1]], base64.b64encode(open(f, 'rb').read()).decode())
+page = 'index.html' if what == 'app' else 'scenes/index.html' if what == 'scenes' else f'lessons/{what}/index.html'; base = os.path.dirname(f'{root}/{page}')
 rd = lambda u: open(os.path.normpath(f'{base}/{u}'), encoding='utf-8').read()
 def js(u):
     t = rd(u)
@@ -60,6 +61,9 @@ def js(u):
         a = 'let s=document.createElement("script");s.src="app/"+file+".js";'; assert a in t
         t = t.replace(a, 'if(window.__C[file]){try{(0,eval)(window.__C[file]);LLDONE[file]=1;return ok()}catch(e){console.error("LOAD "+file+" "+e);return no()}}' + a)
         t = t.replace('var da=LLAPP.catalog', 'window.__go=Kc;var da=LLAPP.catalog', 1).replace('location.replace(to)', '(window.__to=to)')
+    if u == 'page.js':                 # the scenes of all courses are in the page already, and links stay here
+        t = re.sub(r'const load = dir => .*', 'const load = async dir => {};', t).replace('location.href = to', '(window.__to = to)').replace('history.replaceState(null, "", location.pathname);', '')
+        t = '\n'.join('</script><script>' + rd(f) for f in sorted(os.listdir(root + '/scenes')) if f.endswith('.js') and f not in ('play.js', 'page.js')) + '</script><script>' + t; return t
     return t.replace('</script', '<\\/script')
 later = {os.path.relpath(f, root + '/app')[:-3]: js(os.path.relpath(f, root)) for f in glob.glob(root + '/app/courses/*.js')[:0 if not small else 1] + [root + '/app/dictionary.js', root + '/app/practice.js']} if what == 'app' else {}
 h = rd(os.path.basename(page)); defer = []
@@ -70,6 +74,10 @@ def tag(m):
     if m.group(1): defer.append(c); return ''
     return c
 h = re.sub(r'<script (defer )?src="([^"]+)"></script>', tag, h).replace('</body>', ''.join(defer) + '</body>')
-finds = {n[5:-4]: uri(n) for n in os.listdir(root + '/images') if n.startswith('find-')}; e = lambda o: json.dumps(o).replace('</', '<\\/')
+finds = {n[5:-4]: uri(n) for n in os.listdir(root + '/images') if n.startswith('find-') and what != 'scenes'}; e = lambda o: json.dumps(o).replace('</', '<\\/')
 h = h.replace('<head>', '<head><script>window.__C=%s;window.__FI=%s;try{localStorage.clear();var __s=%s;for(var k in __s)localStorage.setItem(k,__s[k])}catch(e){document.title="NO STORAGE "+e}</script>' % (e(later), e(finds), e(learner())), 1)
+if what == 'scenes':                   # photos are filled in while the page runs, from the light copies
+    P = {f'images/{n}': uri(('small/' if os.path.exists(f'{root}/images/small/{n}') else '') + n) for n in set(re.findall(r'"?([\w-]+\.avif)', ''.join(open(f'{root}/{f}', encoding='utf-8').read() for f in ['lessons/shared/ll-scenes.js', 'lessons/shared/ll-courses.js'] + ['scenes/' + x for x in os.listdir(root + '/scenes') if x.endswith('.js')])))}
+    P.update({f'images/animals/{n}': uri('animals/' + n) for n in os.listdir(root + '/images/animals')}); P['images/48a74b311806.svg'] = uri('48a74b311806.svg')
+    h = h.replace('<head>', '<head><script>var __P=%s;new MutationObserver(()=>document.querySelectorAll("img:not([data-p]),image:not([data-p])").forEach(i=>{i.dataset.p=1;var a=i.tagName=="IMG"?"src":"href",m=(i.getAttribute(a)||"").replace("small/","").match(/images.*/);if(m&&__P[m[0]])i.setAttribute(a,__P[m[0]])})).observe(document,{childList:true,subtree:true})</script>' % e(P), 1)
 o = f"_preview_{what}{'_old' if old else ''}.html"; open(f'{R}/{o}', 'w', encoding='utf-8').write(h); print(o, len(h.encode()) // 1024, 'KB')
