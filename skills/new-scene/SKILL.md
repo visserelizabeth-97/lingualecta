@@ -32,12 +32,34 @@ A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at 
 
 1. Read the lessons of the course (`course.js`: stories, `WARM`, `PRACTICE`). List per lesson the 5 to 8 words that matter and the sentences the learner has read.
 2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
-3. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
-4. `python3 tools/check.py`: a robot plays every scene and makes mistakes on purpose. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
-5. Photos without a small copy: the user runs `bash tools/small.sh` in the Terminal.
-6. Tell the user which Italian sentences are new. A native speaker has to check them.
+3. **Look critically at the formats for this topic** (see "Do the formats fit this topic?"). Tell the user what you suggest, before you write the scenes.
+4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
+5. `python3 tools/check.py`: a robot plays every scene and makes mistakes on purpose. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
+6. Photos without a small copy: the user runs `bash tools/small.sh` in the Terminal.
+7. Tell the user which Italian sentences are new. A native speaker has to check them.
 
 Then the course page and the end of each lesson switch from the old practice to the scenes by themselves.
+
+## Do the formats fit this topic?
+
+The 19 formats were made with the pizza course, and some clearly come from a restaurant. So do this for **every new course and every new kind of topic**, never skip it:
+
+1. Go through all 19 in [formats.md](formats.md) and put each one in a group: fits as it is, fits with other content, needs a change, does not fit here.
+2. Ask what people really do in this place, and which exercise would feel like that. At a doctor you point to where it hurts; at a station you listen for a platform. If no format does that, think of a new one.
+3. **Suggest it to the user**, short and in plain language: which formats you change, which you leave out, and at most 3 new ones, each with why it is better here. Say which one you would pick. If everything fits, say that in one line.
+4. A new or clearly changed format: show it first in the design page. Build it in `play.js` only after the user says yes. Then add it to formats.md (also the number of formats, here and in the docs) and to the robot in `tools/lib/scenes.js`.
+
+A format that does not fit is left out, not forced in. Ideas to start from, not approved formats:
+
+| Format | At the restaurant | Somewhere else |
+|---|---|---|
+| Read the menu | menu | train times, opening hours, museum plan, medicine label, weather for the week |
+| They get it wrong | your order | your name or time at the desk, your ticket, the address in a taxi |
+| The shopping list | food for the sauce | what goes in the suitcase, what to bring on a walk |
+| How much is it? | the bill | a time, a platform, a room number, a year, a phone number |
+| The next table | whose pizza | whose suitcase, ticket or painting |
+| What do you think? | the pizza | a painting, a hotel room, a film |
+
 
 ## How a big scene is built
 
@@ -98,7 +120,7 @@ The same sentence in the same format is not repetition, it is the same exercise.
 
 ## Grammar in a scene
 
-Every scene has one `F.gram("<step>")`, in the second half. In a miniscene the fox wants something, and the learner needs one small word for it. In a big scene the learner needs it: the first line is then a line of the story ("C'è l'acqua, ma non ci sono bicchieri.").
+Every scene has one `F.gram("<step>")`, in the second half. It is always a small conversation, never a loose sentence with a gap: somebody speaks, the learner answers in the green bubble with one word missing, and they react. In a miniscene the fox wants something. In a big scene the waiter (or somebody else in the story) speaks to you: "Ecco l'acqua!" / "Grazie! Dove sono __ bicchieri?" / "I bicchieri? Arrivano subito!". The first line must make the answer logical.
 
 - **Which step the learner gets:** the weakest grammar step they have met and do not know well (under 80% or fewer than 3 times), if there is a line for it in this place. If there is none, the step that you wrote in the scene. So the same scene has other grammar for another learner.
 - The answer changes the score of that step (`LLGrammar.practice`), only for a step the learner has met.
@@ -116,7 +138,7 @@ Every scene has one `F.gram("<step>")`, in the second half. In a miniscene the f
 | g03.2 | I and you | For I the verb ends in -o, for you it ends in -i. |
 | g43.2 | Questions: chi, dove | Chi asks who, for a person. Dove asks where, for a place. |
 
-- **Per place** (`at`, such as "street", "market", "pizzeria") the course file needs one line for each of these 8 steps. A big scene has a place of its own ("dinner"), with lines without the fox: `GRAM.push({ id, at:[…], f:[fox or story, English], who, gap:[before, word, after], en, re:[answer, English] })`. Keep a word that is typed elsewhere in the scene out of it, and do not let the first line say the answer.
+- **Per place** (`at`, such as "street", "market", "pizzeria") the course file needs one line for each of these 8 steps. A big scene has a place of its own ("dinner"), with lines without the fox: `GRAM.push({ id, at:[…], f:[what the fox or, in a big scene, "who" says, English], who, gap:[before, word, after], en, re:[answer, English] })`. Keep a word that is typed elsewhere in the scene out of it, and do not let the first line say the answer.
 - Another step in the scenes? Add its rule to `RULE`, and a line for every place that exists. `check.py` says which are missing.
 
 ## Topics

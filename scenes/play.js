@@ -19,14 +19,14 @@ const PLAY = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"
 
 /* ---------- people (drawn, flat) ---------- */
 const P = {
-  cameriere: { n: "Il cameriere", s: "#e8b88f", h: "#2c211b", c: "#fff", x: '<path d="M33 63l7 4 7-4v9l-7-4-7 4z" fill="#2c211b"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#2c211b"/>', v: [.82, .96] },
-  venditore: { n: "Il venditore", s: "#dca578", h: "#3b2a20", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M29 60q11 9 22 0l-3 8q-8 4-16 0z" fill="#c4412f"/>', v: [.72, 1.02] },
-  nonna: { n: "La nonna", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
+  cameriere: { n: "Il cameriere", to: "the waiter", s: "#e8b88f", h: "#2c211b", c: "#fff", x: '<path d="M33 63l7 4 7-4v9l-7-4-7 4z" fill="#2c211b"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#2c211b"/>', v: [.82, .96] },
+  venditore: { n: "Il venditore", to: "the seller", s: "#dca578", h: "#3b2a20", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M29 60q11 9 22 0l-3 8q-8 4-16 0z" fill="#c4412f"/>', v: [.72, 1.02] },
+  nonna: { n: "La nonna", to: "your grandmother", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
   giulia: { n: "Giulia", s: "#e9b994", h: "#5a3220", c: "#2f8060", long: 1, v: [1.2, .98] },
   anna: { n: "Anna", s: "#c98f66", h: "#241a17", c: "#d98a2b", long: 1, v: [1.28, .98] },
   luca: { n: "Luca", s: "#e3ae83", h: "#6a4325", c: "#3a6ea8", v: [.86, 1] },
-  signora: { n: "Una signora", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
-  volpe: { n: "La volpe", fox: 1, v: [1.5, 1.04] },
+  signora: { n: "Una signora", to: "the lady", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
+  volpe: { n: "La volpe", to: "the fox", fox: 1, v: [1.5, 1.04] },
   tu: { v: [1, .94] }
 };
 const av = k => { const p = P[k];
@@ -300,9 +300,15 @@ const F = {
     const L = p.add(el(`<ul class="tks">${ticks.map(x => `<li>${x[0]}</li>`).join("")}</ul>`)), li = $$("li", L), test = v => ticks.map((x, i) => { const y = x[1].test(norm(v)); li[i].classList.toggle("on", y); return y; }).every(Boolean);
     const w = typed(p, { area: 1, label: "Send", answer: it, check: test, hint: () => "Not everything is ticked yet." }), a = $("textarea", p.box); a.oninput = () => test(a.value); const r = await w; const v = a.value.trim(); $(".tf", p.box).remove(); L.remove(); p.add(el(`<div class="me" lang="it">${esc(v)}</div>`)); await wait(500); p.chk(t); await p.them(who, re[0], re[1]); return r; },
 
-  /* somebody needs something: here sits the grammar step of this learner. In a miniscene the fox says it; in a big scene it is you, and the line is part of the story */
-  gram: n => async p => { const g = gramStep(n, p), t = p.t; if (p.big) p.html(PARA(g.f[0], g.f[1])); head(p, p.big ? "What do you say? Write the missing word." : "The fox wants something. Write the missing word."); if (!p.big) p.them("volpe", g.f[0], g.f[1]).catch(() => {}); const [a, w, b] = g.gap, s = [a, w].filter(Boolean).join(" ") + (/^[.,!?]/.test(b) ? "" : " ") + b, box = el("<div></div>"); box.append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(g.en)}</p>`));
-    const r = await typed(p, { lead: box, answer: w, check: v => [w, ...(g.alts || [])].some(x => nw(v).join("") === nw(x).join("")), hint: () => "", rule: `<div class="spot"><b>Grammar Spotlight: Refresher</b>${g.r}</div>` }); if (g.met && !p.again) LLGrammar.practice(g.id, r); $(".tf", p.box).remove(); p.me(s, g.en); await speak(s); p.chk(t); await p.them(g.who, g.re[0], g.re[1]); return r; },
+  /* somebody needs something: here sits the grammar step of this learner. It is a small conversation: somebody speaks (the fox in a miniscene, the waiter in a big scene),
+     you answer in your own green bubble, where one word is missing, and they react */
+  gram: n => async p => { const g = gramStep(n, p), t = p.t, from = p.big ? g.who : "volpe"; p.them(from, g.f[0], g.f[1]).catch(() => {});
+    head(p, from === g.who ? `Answer ${P[from].to || P[from].n}.` : "Help the fox.");
+    const [a, w, b] = g.gap, s = [a, w].filter(Boolean).join(" ") + (/^[.,!?]/.test(b) ? "" : " ") + b, box = el('<div class="me ask"></div>'); box.append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(g.en)}</p>`));
+    const r = await typed(p, { lead: box, answer: w, check: v => [w, ...(g.alts || [])].some(x => nw(v).join("") === nw(x).join("")), hint: () => "", rule: `<div class="spot"><b>Grammar Spotlight: Refresher</b>${g.r}</div>` }); if (g.met && !p.again) LLGrammar.practice(g.id, r);
+    /* the same bubble, now finished: it stays in its place, with the English open */
+    $(".tf", p.box).remove(); const m = p.me(s, g.en), k = $(".mine", m); m.style.animation = "none"; k.classList.add("on"); k.setAttribute("aria-expanded", "true");
+    await speak(s); p.chk(t); await p.them(g.who, g.re[0], g.re[1]); return r; },
 
   /* say one of the answers, or tap it. opts: { it, en, re, reEn } with no:1 for the ones that do not fit.
      simple = 1: the first exercise of a big scene. Two short answers, only to tap, and everything is there at once */
@@ -358,7 +364,7 @@ const LINE = (it, en, f) => Object.assign(async p => { p.html(PARA(it, en)); ret
 
 /* ---------- the grammar step of the learner ----------
    RULE = the short reminder after a mistake, per step of the grammar path (ll-grammar.js). A step without a rule here is never asked.
-   Each course file adds its own lines to GRAM: { id, at:["street", …], f:[what the fox says (at a place of a big scene: a line of the story), English], who, gap:[before, word, after], alts, en, re:[answer, English] } */
+   Each course file adds its own lines to GRAM: { id, at:["street", …], f:[what the fox says (at a place of a big scene: what "who" says to you), English], who, gap:[before, word, after], alts, en, re:[answer, English] } */
 const RULE = {
   "g01.1": "Words ending in -o change to -i, words ending in -a change to -e.",
   "g41.1": "Il for a masculine word, la for a feminine word.",

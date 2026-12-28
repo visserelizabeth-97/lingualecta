@@ -19,6 +19,7 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 - **Typing comes in the second half**, with words the learner has already met. `check.py` watches this.
 - A tap on your own green answer shows the English, just like a tap on what the other person says. A miniscene then waits a little longer before it goes on.
 - Every big scene has one little surprising fact from its course, in the card "Lo sapevi?" under a photo.
+- The formats come from the pizza course, and some are clearly for a restaurant. For every new course or kind of topic, Claude looks critically at the stored formats and suggests changed or new ones where that is needed or nice (asked by the user on 28 December 2026).
 - No hurry: "Answer quickly" became "Listen and answer", and the question does not repeat itself after 8 seconds.
 - What people say is never on top of a photo; their small round picture stays.
 
@@ -58,7 +59,7 @@ M = miniscene, B = big scene.
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer` |
 | 18 | How much is it? | write the price you hear | M B | `F.price` |
-| 19 | Somebody needs something | the grammar step of this learner; the fox in a miniscene, you in a big scene | M B | `F.gram` |
+| 19 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your green bubble with one word missing, they react | M B | `F.gram` |
 
 Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 

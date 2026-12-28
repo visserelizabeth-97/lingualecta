@@ -427,3 +427,8 @@ img,svg{display:block;max-width:100%}
 .turn{position:relative;display:inline-block;text-align:left}
 .turn input{width:100%;height:46px;box-sizing:border-box;border:1.5px solid var(--v);border-radius:13px;background:var(--vs);padding:0 8px;margin:3px 0;font-size:18px;font-weight:500;line-height:1.2;vertical-align:baseline}
 .turn s{position:absolute;inset:0 auto 0 0;display:grid;place-items:center;font-size:18px;font-weight:500;color:var(--bad);pointer-events:none;white-space:nowrap}
+/* your own answer with one word missing: a green bubble like all your answers */
+.ask{padding:11px 15px}
+.ask .gap{font-size:17px;line-height:1.7}
+.ask .gap input{background:#fff;padding:3px 6px;min-width:44px}
+.ask .cu2{margin-top:3px;font-size:14px;color:var(--muted);text-align:left}

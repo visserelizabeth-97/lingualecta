@@ -1,6 +1,6 @@
 # The 19 formats
 
-All approved by the user. There are 19, one set for both kinds of scenes: 17 can be in a miniscene (M), 17 in a big scene (B). **T = the learner types: only in the second half of a scene.** All 19 have the look of a lesson by themselves: do not style an exercise in a course file. `who` is a key of `P` in `scenes/play.js`: cameriere, venditore, nonna, giulia, anna, luca, signora, volpe. A new person is one line there.
+All approved by the user. They were made with the pizza course: for every new course or kind of topic, first check which ones fit and suggest changed or new ones ("Do the formats fit this topic?" in SKILL.md). There are 19, one set for both kinds of scenes: 17 can be in a miniscene (M), 17 in a big scene (B). **T = the learner types: only in the second half of a scene.** All 19 have the look of a lesson by themselves: do not style an exercise in a course file. `who` is a key of `P` in `scenes/play.js`: cameriere, venditore, nonna, giulia, anna, luca, signora, volpe. A new person is one line there.
 
 | Nr | Format | What you do | In | How to write it |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ All approved by the user. There are 19, one set for both kinds of scenes: 17 can
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say(en, it, { alts, who, re })` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer(who, question, en, { cue, it, en, has:[/pattern/], help, re })` |
 | 18 | How much is it? | write the price you hear | M B T | `F.price(it, en, number, who)`; harder: three prices and as last thing the title "How much is it all together?" |
-| 19 | Somebody needs something | the grammar step of this learner. In a miniscene the fox asks; in a big scene it is you | M B T | `F.gram("g41.1")`, see "Grammar in a scene" in SKILL.md |
+| 19 | Somebody needs something | the grammar step of this learner. A small conversation: the fox (miniscene) or the waiter (big scene) speaks, you answer in your green bubble with one word missing, they react | M B T | `F.gram("g41.1")`, see "Grammar in a scene" in SKILL.md |
 
 Patterns are tested on small letters without accents and without commas and points: `/perche non vien/`.
 
