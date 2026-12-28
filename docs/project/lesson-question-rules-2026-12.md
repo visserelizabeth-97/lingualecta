@@ -5,16 +5,15 @@ Board with all formats, grouped by category, with both rule blocks: https://clau
 ## Every lesson
 - Warm-up: tap the 4 word cards. Not counted.
 - Then exactly 4 questions.
-- Lesson with a Grammar Spotlight: 1 grammar question + 3 mix questions. Lesson without one: 4 mix questions.
+- 3 mix questions + 1 grammar slot. The slot gives grammar in about 7 in 10 lessons, else a normal question.
 - Questions sit between story cards, never two in a row (the grammar one may follow the Spotlight directly).
 - Never the same format twice in one lesson.
 - No small tags after an answer (no "Giusto!", "Bravissimo!", "Di più!", "Quasi!" pills): the buttons already turn green or red (user, 14 Dec).
 
-## Grammar question
-- Always directly under the Grammar Spotlight, practising that same pattern.
-- Picked from the Grammar row only: F Era o aveva, K Il la o le, 8 Trova l'errore, 5 Metti in ordine, N Metti in ordine (grammar), L Uno o tanti (listening), M Cosa senti alla fine (listening), O La volpe chiede (fox chat).
-- Only formats that fit the pattern.
-- Rotate within a course: a grammar format is not used again until the other fitting ones have had a turn; never the same grammar format in two lessons in a row.
+## Grammar question (rewritten 28 Dec 2026)
+- Grammar follows the learner, not the course. The app looks up the learner's step and fills the lesson's slot; a course does not choose or rotate its grammar.
+- Rhythm: a new step (Spotlight + Quale va bene?) → the same step again (Refresher + Metti in ordine) → an older, weak step (Refresher + La volpe chiede) → the next new step.
+- The full rule, the path of 22 steps and how to write a new one: `skills/new-course/exercise-formats.md`, "The grammar slot".
 
 ## Mix questions
 - Pool: the rows marked "mix pool" on the board. These are Understand the story (1, 2), Words (3, 4, 7, 9), Listen and speak (6, G, P), Story games (A–E) and Photos (H, I, J). The pool leaves out the Grammar row and V (outside lessons only).
@@ -28,12 +27,6 @@ Board with all formats, grouped by category, with both rule blocks: https://clau
 - Max 2 per course for any format (3 and 4: max 3).
 - Not the same format in the same place in two lessons in a row.
 - Formats a course didn't use get a head start in the next course.
-
-## Example: 4-lesson Ice Age course (* = grammar question after the Spotlight), as built
-- L1: 3 Completa · F Era o aveva* · A Numero · 6 Ascolta
-- L2: 1 Scegli · K Il, la o le?* · 4 Abbina · I Quale foto
-- L3: 2 Vero o falso · N Metti in ordine* · C Chi sono · 3 Completa
-- L4: 7 Tocca · D Stima · O La volpe chiede* · P Ascolta e abbina
 
 ## Practice and review (outside lessons) — 14 Dec 2026, PR #31
 The old practice formats (typed answers, letter tiles, picture picks, tables, old chats) are removed from the app; practice uses the board's formats.
@@ -49,7 +42,6 @@ The old practice formats (typed answers, letter tiles, picture picks, tables, ol
 - In the app's verb sheet: 2 tenses at A1, 3 at A2, 5 from B1.
 
 ## Open assumptions (from Claude, not yet confirmed by the user)
-- The grammar question counts as one of the 4.
 - Grammar-row formats are used only in the grammar slot, not in the mix.
 - 5 Metti in ordine and 8 Trova l'errore count as grammar formats.
 

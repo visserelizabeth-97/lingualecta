@@ -250,18 +250,47 @@ From `lessons/pizza/`, lesson `forno`:
 
 ## The grammar slot (`slot`)
 
-Every lesson has exactly one, after the story card that shows the pattern best. The app fills it for each learner (about 7 in 10 lessons) with the next grammar step: a Spotlight with "Quale va bene?", "Metti in ordine", or "La volpe chiede". You do not choose the grammar.
+Every lesson has exactly one, after the story card that shows the pattern best. **Grammar follows the learner, not the course.** When a lesson opens, the app looks up which step this learner is at and fills the slot. You never choose the grammar for a lesson, and a course is never chosen for its grammar.
+
+The rhythm, for every learner:
+
+| Turn | What | Looks like |
+|---|---|---|
+| 1 | a new step: the next one in `PATH` | Grammar Spotlight + "Quale va bene?", with sentences from this story if they contain the step's words |
+| 2 | the same step again | fox "Ricordi?" + "Grammar Spotlight: Refresher" + Metti in ordine |
+| 3 | an older step: the one with the lowest score | the Refresher card + La volpe chiede |
+
+Then turn 1 again, with the next new step.
+
+- About 7 in 10 lessons get grammar (65 to 75%). The others show the `fallback`.
+- A step counts only when all its questions are answered. If not, it comes back in the next lesson.
+- Practice in the app also changes the score, so weak steps come back sooner.
+
+The path (22 steps, `PATH` in `lessons/shared/ll-grammar.js`): one/many · il, la · i, le · è, ha · c'è, ci sono · sono, hanno · non · describing words -o/-a · -are verbs · describing words -i/-e · numbers 1–10 · -ere/-ire verbs · I and you -o/-i · in, a · chi, dove · numbers 11–20 · days · tens · months · big numbers · dates and years · telling the time.
 
 You do write:
 
 - `fallback`: a normal question for learners who get no grammar this time. A format that this lesson does not use yet; best `completa`, `scegli`, `vf` or `tocca`.
-- `own`: the examples of the grammar steps in words of this course. Written once per course (`PG` in `lessons/pizza/course.js`) and passed to every slot. Copy that block and replace every sentence. Without `own` the learner gets mammoth sentences.
+- `own`: the examples of the grammar steps in words of this course. Written once per course (`PG` in `lessons/pizza/course.js`) and passed to every slot. Copy that block and replace every sentence. Needed for g01.1, g41.1, g41.2, g02.2, g42.1, g03.1, g42.4 and g42.7: without `own` the learner gets mammoth sentences there. The other steps have everyday sentences that fit every course.
 
 ```js
 { type:"quiz", q:"slot", cta:"Continua", own:PG, fallback:{ type:"quiz", q:"completa", cta:"Continua", … } }
 ```
 
-Rules in Spotlights are in English with the Italian forms highlighted. New grammar steps go in `lessons/shared/ll-grammar.js`, for all courses at once.
+Rules in Spotlights are in English with the Italian forms highlighted.
+
+### A new grammar step
+
+In `lessons/shared/ll-grammar.js`, for all courses at once:
+
+1. Everyday basics come before special topics. Put the id in `PATH` at the right place: a step uses only grammar from earlier steps where possible.
+2. One step is one choice between two forms (`è` / `ha`), never a whole table.
+3. Write in `STEPS`: `name`, `title`, `rule`, `ruleEn`, `hl`, 2 `pairs`, 2 `choices`, 2 `rows`, `order` with a wrong tile, and `chat` with 2 questions of 3 replies. Each wrong reply says in English why it is wrong.
+4. Everyday sentences (home, food, travel, animals), so they fit every course. The wrong form must really be wrong in the sentence.
+5. `groups`: the forms the app may blank out in story sentences. Leave it empty when the sentence alone does not show which form is right.
+6. Write its `MORE` text: a lead, 5 points, a table, 6 examples and a tip.
+
+`check.py` tests all of this and the rhythm. Next to write: common irregular verbs, then `era` / `aveva`.
 
 ## Only for practice, not in lessons
 

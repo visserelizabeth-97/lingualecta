@@ -3276,7 +3276,7 @@ function llGPractice(only){let all=llGOver(),met=all.filter(x=>x.met||x.started)
  let first=only?all.filter(x=>x.step.id===only):[],rest=met.filter(x=>x.step.id!==only).slice(0,4);
  return[...li(first.flatMap(x=>llGItems(x.step))),...li(rest.flatMap(x=>llGItems(x.step)))]}
 function llGWords(S){return(S.hl||[]).join(" · ")}
-function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),[more,setMore]=(0,vn.useState)(!1),hl=t=>{let H=(S.hl||[]).map(x=>x.toLowerCase());return String(t).split(/(\s+)/).map((w,k)=>H.includes(w.replace(/[.,!?:;«»()]/g,"").toLowerCase())?LLh("b",{key:k},w):w)};
+function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),[more,setMore]=(0,vn.useState)(!1),hl=t=>llGmHl(t,S.hl);
  return LLh("div",{className:"gs-card"+(en?" en":"")},LLh("span",{className:"gs-pill"},"Grammar Spotlight"),LLh("div",{className:"gs-t"},S.title),
   LLh("p",{className:"gs-rule"},hl(S.ruleEn||S.rule)),
   LLh("div",{className:"gs-pairs"},(S.pairs||[]).map((p,k)=>LLh("div",{key:k,className:"gs-pair"},LLh("b",null,p.w),LLh("span",{className:"gs-m"},p.m),LLh("span",{className:"gs-ex",lang:"it"},hl(p.ex)),LLh("span",{className:"gs-en"},p.exEn)))),
@@ -3304,7 +3304,7 @@ function LGrammar(){let{state:e,ready:a}=oe(),[open,setOpen]=(0,vn.useState)(nul
    S.met||S.started?LLh("button",{type:"button",className:"btn accent gr-go",onClick:()=>setOpen("gstep:"+S.step.id)},"Practise this"):LLh("p",{className:"lw-sub gr-later"},"It comes up in your stories when you get there."))}))}
 /* ---- Grammar Spotlight "More about this rule" pop-up (24 Dec 2026) ---- */
 function llGmText(t){return String(t||"").split(/\*([^*]+)\*/).map((x,i)=>i%2?LLh("b",{key:i,className:"gm-it"},x):x)}
-function llGmHl(t,H){H=(H||[]).map(x=>x.toLowerCase());return String(t).split(/(\s+)/).map((w,k)=>H.includes(w.replace(/[.,!?:;«»()]/g,"").toLowerCase())?LLh("b",{key:k},w):w)}
+function llGmHl(t,H){H=(H||[]).filter(Boolean).slice().sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));if(!H.length)return String(t);return String(t).split(new RegExp("(?<![A-Za-zÀ-ÿ'])("+H.join("|")+")(?![A-Za-zÀ-ÿ])","i"+"g")).map((w,k)=>k%2?LLh("b",{key:k},w):w)}
 function LGMore({S,onClose}){let M=S.more||{},T=M.table;
  (0,vn.useEffect)(()=>{let k=t=>{t.key==="Escape"&&(t.stopPropagation(),onClose())};window.addEventListener("keydown",k,!0);return()=>window.removeEventListener("keydown",k,!0)},[]);
  return LLh("div",{className:"gm-ov",onClick:t=>{t.stopPropagation();onClose()}},LLh("div",{className:"gm-panel",role:"dialog","aria-modal":"true",onClick:t=>t.stopPropagation()},
