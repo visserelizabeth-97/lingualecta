@@ -443,7 +443,7 @@ button.prize{cursor:pointer}
 .copt.bpop{animation:bubin .45s cubic-bezier(.2,.9,.3,1.2) both}
 .copt.ok{background:#e3f0e3;border-color:#2f6b3f;color:#2f6b3f;transform:scale(1.03)}
 .copt.no{animation:cshake .35s ease-in-out}
-.cb.fox{background:#fffcf6;border:1.5px solid #e2d7c4;border-radius:18px 18px 18px 6px}
+.cb.fox{background:#fbe3cf;border:1.5px solid #f0cdb0;border-radius:18px 18px 18px 6px}
 .cb.me{align-self:flex-end;background:#f1e8d8;border:1.5px solid #e6d9c2;border-radius:18px 18px 6px 18px}
 .cb .en{margin:4px 0 0;font-size:14px}
 .cb.on .en{display:block}

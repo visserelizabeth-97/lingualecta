@@ -62,6 +62,8 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 - Ask before downloading: name, source and size, as one list for the whole course.
 - Cut and scale with `tools/photo.swift` (the first lines say how), save as `images/<short-name>.jpg`, plus a smaller AVIF copy. The sandbox cannot make that one: give the user one command for all new photos, `bash tools/photos.sh images/a.jpg images/b.jpg`. The page then uses the `.avif`, and old phones get the `.jpg` by themselves. Until then, or where the script says so, use the `.jpg`.
 - `alt` says what is on the photo. `credit`, `license`, `url` always filled in.
+- **Every drawing is finished work**, like a page from a good picture book: light and shadow (gradients, a shadow under everything), a background with depth, real shapes and small details (a crust with burnt spots, windows with shutters). No flat ovals, no stick people, no single icon on an empty background, no map with invented coasts. `tools/drawing.py` has people, trees, tomatoes, clouds and maps in our style. Good examples: `corona` and `vicolo` (pizza), `napoli1500` (pasta), `campo` (crispr). Text in a drawing at least 12 px and never on top of something else. Look at it at phone size before you use it.
+- Diagrams (letters, cells, steps) may stay simple, but neat.
 - No good photo: make a drawing. Never an AI picture of a real person, place or animal presented as real.
 
 ## 7. Building it
