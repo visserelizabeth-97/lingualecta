@@ -54,7 +54,10 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Word-order exercises have no line that explains them ("Tocca le parole in ordine"): the empty line is enough.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
 - Purple is grammar, blue (`#2f6aa8`) is Italian in Action, green is phrases, orange is words and Practise. Do not mix them.
-- The orange practice button has the same words on Home and on the Italian page: "Practise", with "11 to review" under it.
+- The orange practice button has the same words on Home and on the Italian page: "Practise", with "10 quick questions" under it (a round always has 10). No "to review" number.
+- Home (user, 28 Dec 2026): the big card says where the learner is ("La pizza · Lesson 3 of 4") or how long the course is ("4 short lessons"). Trending keeps its name, shows only courses that are not started yet, with the number of lessons. No Words, Grammar and Phrases tiles on Home; they are on the Italian page.
+- Italian page: a tile that is still at zero shows what there is to learn (300 words, 22 steps, 48 phrases). Grammar is counted in "steps", never "patterns".
+- Library and Discoveries stay as they are (user, 28 Dec 2026, after seeing alternatives).
 - Small photo cards (Trending, Library, topic pages) show the light copy in `images/small/`, never the full photo: `LCover` with `small`. After a new course or topic photo: `bash tools/small.sh`.
 - Library: a topic with at least one course, also a planned one, is a normal tile that opens. Only a topic without any course is faded, with the see-through label "Coming soon" (same style as "Continue" on Home).
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
