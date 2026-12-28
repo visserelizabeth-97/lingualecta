@@ -38,7 +38,7 @@ const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").match
 
 /* the big scene of the pizza course */
 const BIG = [
-  async p => { p.html(`<div class="ltop"><img src="../../images/pizza-da-michele.jpg" alt="A Neapolitan pizza with tomato, mozzarella and basil"><h4 lang="it">Una serata in pizzeria</h4></div>`); head(p, "Answer the waiter."); await E.prenotato(p); },
+  async p => { p.html(`<div class="ltop"><img src="../../images/pizza-da-michele.jpg" alt="A Neapolitan pizza with tomato, mozzarella and basil"><h4 lang="it">Una serata in pizzeria</h4></div>${p.sc.from || ""}`); head(p, "Answer the waiter."); await E.prenotato(p); },
   async p => { p.html(`${PHO("../../images/pizza-pizzaiolo.jpg", "A pizza maker at a wood-fired oven")}${PARA("Il pizzaiolo lavora vicino a voi.", "The pizza maker works near you.")}`); await F.dict("Metto la pizza nel forno con la pala.", "I put the pizza in the oven with the peel.", "venditore")(p); },
   async p => { p.html(`<div class="hungry"><img src="fox.svg" alt="The fox"></div>`); await F.gram(G[2])(p); },
   async p => { p.html(PARA("Al tavolo vicino parlano Anna e Luca.", "At the next table, Anna and Luca are talking.")); await E.tavolo(p); },

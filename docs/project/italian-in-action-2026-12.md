@@ -60,7 +60,8 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 - **Course page:** the same card, in the place of "Ripassa il corso".
 - **Home:** under "Practise Italian", a flat blue button of the same kind as Review, right under it, with a small photo of the course that is recommended first and the name of the scene. It opens the Italian in Action page.
 - **Italian in Action page:** two lists, "Recommended scenes" (the first one bigger, with a big play button) and "New scenes", then one line "Scenes you played". Two versions on the page (A light blue, B strong blue); not chosen yet.
-- **Before a scene:** the title, the minutes, the course it belongs to and "Do the course first" if needed. No phrase to save and no number of exercises there.
+- **Scene of a finished course:** a tap opens the scene at once, without a card. One small line on its first page: cover, "From La pizza · 7 min", "✓ Finished".
+- **Before a scene of a course that is not finished:** a card with the title, the minutes, the course it belongs to and "Do the course first" if needed. No phrase to save and no number of exercises there.
 
 ## Words that come back
 

@@ -72,8 +72,20 @@ const sheetHTML = s => { const n = s.c.all.length, d = DONE[s.c.id] || 0, full =
 const allHTML = () => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>Your scenes</h4><p>${YOURS.length} played</p>${YOURS.map((s, i) => `<button class="nrow noimg" data-k="y${i}"><i>✓</i><span><b>${s.t}</b><span>${sub(s)}</span></span>${CHEV}</button>`).join("")}</div>`;
 const openSheet = (p, h) => { $$(".shade", p).forEach(x => x.remove()); const s = el(`<div class="shade">${h}</div>`); p.append(s); const x = () => s.remove(); $(".shx", s).onclick = x; s.onclick = e => { if (e.target === s) x(); }; wireList(p, s);
   const say = (b, t) => { if (!b) return; const o = b.textContent; b.onclick = () => { b.textContent = t; setTimeout(() => b.textContent = o, 1700); }; };
-  const g1 = $(".go1", s); if (g1) { const n0 = $("h4", s).textContent; if (n0 === "Verde, bianco, rosso") g1.onclick = () => { x(); $("#heroPhone").scrollIntoView(); }; else if (n0 === "Una serata in pizzeria") g1.onclick = () => { x(); $("#big").scrollIntoView(); }; else say(g1, "Not built yet"); } say($(".go2", s), "Opens the course page"); };
-const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => openSheet(p, b.dataset.k === "all" ? allHTML() : b.dataset.k === "allc" ? coursesSheet() : /^co-/.test(b.dataset.k) ? courseSheet(by(b.dataset.k.slice(3))) : sheetHTML(ALL[b.dataset.k])));
+  say($(".go1", s), "Not built yet"); say($(".go2", s), "Opens the course page"); };
+const wireList = (p, r) => $$("[data-k]", r).forEach(b => b.onclick = () => (h => h && (openSheet(p, h), 1))(b.dataset.k === "all" ? allHTML() : b.dataset.k === "allc" ? coursesSheet() : /^co-/.test(b.dataset.k) ? courseSheet(by(b.dataset.k.slice(3))) : 0) || openScene(p, ALL[b.dataset.k]));
+const isDone = c => (DONE[c.id] || 0) >= c.all.length;
+const fromLine = s => `<div class="frm"><img src="${s.c.img}" alt=""><span>From <b>${s.c.t}</b>${s.big ? "" : `, lesson ${s.i + 1}`} · ${s.min} min</span><i>✓ Finished</i></div>`;
+/* a scene from a finished course starts at once. The other scenes first show their card */
+const openScene = (p, s) => {
+  if (!isDone(s.c)) return openSheet(p, sheetHTML(s));
+  $$(".shade,.scin", p).forEach(x => x.remove()); const o = el('<div class="scin"></div>'); p.append(o); let run = null;
+  if (s === TOP || (s.big && s.c === TOP.c)) run = new Lesson(o, { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG, from: fromLine(s) });
+  else if (s.c === TOP.c && s.i === 2) run = new Mini(o, { ...MINI, start: null, from: fromLine(s) });
+  else o.append(el(`<div class="ph pp"><div class="top"><span class="x">×</span><div class="bar"><i style="width:3%"></i></div></div><div class="talk">${fromLine(s)}<h4 class="nyt" lang="it">${s.t}</h4><p class="nyp">The first exercise comes here. I have not written this scene yet.</p></div></div>`));
+  const x = $(".top .x", o); x.removeAttribute("aria-hidden"); x.setAttribute("role", "button"); x.setAttribute("tabindex", "0"); x.setAttribute("aria-label", "Close");
+  const shut = e => { e.stopPropagation(); if (run) { run.tok++; if (ACTIVE === run) ACTIVE = null; } if (SS) SS.cancel(); o.remove(); };
+  x.addEventListener("click", shut, true); x.onkeydown = e => { if (e.key === "Enter") shut(e); }; };
 /* ---------- three versions of the Italian in Action page, and its place on Home ---------- */
 C.forEach(c => { c.l.forEach((x, i) => { ALL[`c-${c.id}-${i}`] = short(c.id, i, ""); }); ALL[`c-${c.id}-b`] = big(c.id); });
 const played = c => YOURS.filter(s => s.c === c).length, PBTN = `<i class="rp">${PLAY}</i>`;
@@ -100,8 +112,10 @@ $("#homeOpts").innerHTML = `<div class="opt o3"><div class="hold">${ph(homeTop +
 
 const coursesSheet = () => `<div class="sht"><button class="shx" aria-label="Close">×</button><h4>All scenes</h4>${ORD.map(crow).join("")}</div>`;
 {
-  $("#before").innerHTML = [["Course finished", TOP, "Nothing extra to choose. You see which course it belongs to."], ["Course half done", REC[2], "You can start now, or finish the course first."], ["Course not started", MORE[0], "The course gets its own button, with one line that says why."]].map(([t, s, d]) => `<div class="opt o3"><div class="oh"><h3>${t}</h3></div><p class="ot">${d}</p><div class="ph fix still"><div class="bd">${pageA()}</div>${NAV}<div class="shade">${sheetHTML(s)}</div></div></div>`).join("");
-  $$("#before .ph button:not(.psv)").forEach(b => { b.tabIndex = -1; }); }
+  $("#before").innerHTML = [["Course half done", REC[2], "You can start now, or finish the course first."], ["Course not started", MORE[0], "The course gets its own button, with one line that says why."]].map(([t, s, d]) => `<div class="opt o3"><div class="oh"><h3>${t}</h3></div><p class="ot">${d}</p><div class="ph fix still"><div class="bd">${pageA()}</div>${NAV}<div class="shade">${sheetHTML(s)}</div></div></div>`).join("");
+  $$("#before .ph button:not(.psv)").forEach(b => { b.tabIndex = -1; });
+  const n = el('<div class="opt o3"><div class="oh"><h3>Course finished</h3></div><p class="ot">No card. The scene opens straight away, and one small line on its first page says which course it is from.</p><div class="live1"></div></div>');
+  $("#before").prepend(n); new Lesson($(".live1", n), { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG, from: fromLine(TOP) }); }
 
 /* ---------- options that are still open ---------- */
 const O = {
@@ -126,7 +140,7 @@ $("#courseCards").innerHTML = [
 
 /* ---------- the two playable examples ---------- */
 new Mini($("#heroPhone"), MINI);
-new Lesson($("#bigPhone"), { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG });
+new Lesson($("#bigPhone"), { img: "../../images/pizza-da-michele.jpg", place: "", steps: BIG, from: fromLine(TOP) });
 
 /* ---------- the list of exercise formats: tap one and it opens in the phone ---------- */
 const FL = [
