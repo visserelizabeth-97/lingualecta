@@ -235,7 +235,7 @@ XQ.toccafoto = {
         ${!a.found && miss.length ? `<span class="tcmiss" style="left:${miss[miss.length-1].x}%;top:${miss[miss.length-1].y}%"></span>` : ""}
         ${a.found ? (()=>{ const t = a.at || (st.ats ? st.ats[0] : st.at); return `<span class="tcring" style="left:${t[0]}%;top:${t[1]}%"></span><span class="tclab" style="left:${Math.min(t[0],st.labelMax || 58)}%;top:${t[1]}%">${esc(st.label)}</span>`; })() : ""}</div>
       <p class="fcred">Foto: ${esc(ph.credit)}</p>
-      ${!a.found && miss.length ? `<p class="tryagain">No, prova ancora!${miss.length>=2?` <button class="xqlink" onclick="xqShowTap(${i})">Show me</button>`:""}</p>` : ""}
+      ${!a.found && miss.length ? `<p class="tryagain">No, prova ancora!</p>${miss.length>=2?`<button class="showans" onclick="xqShowTap(${i})">Show the answer</button>`:""}` : ""}
       ${a.found ? `<div class="qfb ${a.gave?"bad":"good"}"><b>${a.gave ? "Ecco!" : "Sì, giusto!"}</b></div><div style="height:8px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
 };
@@ -274,7 +274,7 @@ XQ.scrivi = {
       <p class="en" style="display:block">${esc(st.en)}</p>
       ${done ? "" : `<div class="xqwrite"><input id="xqIn${i}" class="xqin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(st.word[0])}…" aria-label="Scrivi la parola" onkeydown="if(event.key==='Enter'){event.preventDefault();xqCheck(${i})}" value="${esc(a.v||"")}">
         <button class="xqgo" onclick="xqCheck(${i})">Check</button></div>
-        ${a.n ? `<p class="tryagain">Quasi! Prova ancora. <button class="xqlink" onclick="xqReveal(${i})">Show the answer</button></p>` : `<p class="xqhint">${st.word.length} lettere · gli accenti non contano</p>`}`}
+        ${a.n ? `<p class="tryagain">Quasi! Prova ancora.</p><button class="showans" onclick="xqReveal(${i})">Show the answer</button>` : `<p class="xqhint">${st.word.length} lettere · gli accenti non contano</p>`}`}
       ${done ? `<div class="qfb ${a.ok?"good":"bad"}"><b>${a.ok?"Giusto!":"Ecco la parola: "+esc(st.word)}</b><p class="en">${esc(st.sayEn)}</p></div>` : ""}`;
   }
 };
@@ -465,7 +465,7 @@ function prDraw(){
     const o = (a && a.o) || [], need = q.tiles.length - 1, full = o.length===need;
     const right = full && o.map(k=>q.tiles[k]).join(" ")===q.s.it;
     body = `<h3 class="qtitle">${words("Metti in ordine")}</h3><p class="en" style="display:block">${esc(q.s.en)}</p>
-      <div class="ordline">${o.length ? o.map(k=>`<button class="tile ${full?(right?"ok":"no"):""}" data-pt="${k}" data-placed="1" ${full?"disabled":""}>${esc(q.tiles[k])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="ordline">${o.length ? o.map(k=>`<button class="tile ${full?(right?"ok":"no"):""}" data-pt="${k}" data-placed="1" ${full?"disabled":""}>${esc(q.tiles[k])}</button>`).join("") : ""}</div>
       <div class="bank">${q.tiles.map((t,k)=>`<button class="tile ${o.includes(k)?"ghost":""}" data-pt="${k}" ${o.includes(k)||full?"disabled":""}>${esc(t)}</button>`).join("")}</div>`;
     q.right = right;
   }
@@ -727,9 +727,9 @@ function quizBody(st, i){
   if(st.q==="ordina"){
     const o = (a && a.o) || [], done = o.length===st.target.length, shown = !!(a && a.shown), right = done && !shown && o.every((t,p)=>t===st.target[p]);
     return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${words(st.head)}</h3>
-      <div class="ordline">${o.length ? o.map(t=>`<button class="tile ${done?(right?"ok":shown?"":"no"):""}" data-or="${i}" data-t="${t}" data-placed="1" ${done?"disabled":""}>${esc(st.tiles[t])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="ordline">${o.length ? o.map(t=>`<button class="tile ${done?(right?"ok":shown?"":"no"):""}" data-or="${i}" data-t="${t}" data-placed="1" ${done?"disabled":""}>${esc(st.tiles[t])}</button>`).join("") : ""}</div>
       <div class="bank">${st.shuffled.map(t=>{ const used = o.includes(t); return `<button class="tile ${used?"ghost":""}" data-or="${i}" data-t="${t}" ${used||done?"disabled":""}>${esc(st.tiles[t])}</button>`; }).join("")}</div>
-      ${done ? "" : `<button class="ordshow" data-orshow="${i}">Show the answer</button>`}
+      ${done ? "" : `<button class="showans" data-orshow="${i}">Show the answer</button>`}
       ${done ? `<div class="qfb ${right?"good":shown?"shown":"bad"}"><b>${right?"Giusto!":shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:"}</b><p class="p" data-say="${esc(st.say)}">${hl(words(st.say), [st.hlw])}</p><p class="en" style="display:block">${esc(st.noteEn)}</p></div>` : ""}`;
   }
   if(st.q==="pick"){
@@ -892,19 +892,31 @@ function checkStima(i){
 }
 /* Grammar Spotlight card */
 function hl(html, forms){ forms.forEach(f=>{ html = html.split(`data-w="${f}">`).join(`data-w="${f}" data-hl="1">`); }); return html.replace(/<span class="w" (data-w="[^"]+") data-hl="1">/g,'<span class="w hlw" $1>'); }
+function noteTag(t){ return `<div class="nt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>${t}</div>`; }
+function noteBody(N){
+  return `<div class="npairs ${N.pairs.length>2?"three":""}">
+      ${N.pairs.map(p=>`<div class="npair"><div class="nw">${esc(p.w)}</div><div class="nm">${esc(p.m)}</div><div class="nex" data-say="${esc(p.ex)}">${hl(words(p.ex), p.hl || N.hl)}</div><p class="en">${esc(p.exEn)}</p></div>`).join("")}
+    </div>
+    <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button>${N.more?`<button class="nmore js-nmore" data-nk="${esc(noteKey(N))}">More about this rule<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:""}</div>`;
+}
 function noteHTML(N){
   N = N || LESSON.note;
   return `<div class="note">
-    <div class="nt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Grammar Spotlight</div>
+    ${noteTag("Grammar Spotlight")}
     <h3>${esc(N.title)}</h3>
     <p class="rule">${hlEn(N.ruleEn || N.rule, N.hl)}</p>
-    <div class="npairs ${N.pairs.length>2?"three":""}">
-      ${N.pairs.map(p=>`<div class="npair"><div class="nw">${esc(p.w)}</div><div class="nm">${esc(p.m)}</div><div class="nex" data-say="${esc(p.ex)}">${hl(words(p.ex), p.hl || N.hl)}</div><p class="en">${esc(p.exEn)}</p></div>`).join("")}
-    </div>
-    <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button>${N.more?`<button class="nmore js-nmore" data-nk="${esc(noteKey(N))}">More about this rule<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:""}</div>
+    ${noteBody(N)}
   </div>`;
 }
-/* a step the learner has met before: one line, tap to see the whole Spotlight */
+/* a step the learner has met before: the fox asks "Ricordi?", and a tap opens the same card */
+function foldHTML(N){
+  return `<div class="foxrow ricordi"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ricordi?</div></div>
+  <details class="note nfold"><summary>${noteTag("Grammar Spotlight: Refresher")}<svg class="nfarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    <h3>${esc(N.title)}</h3>
+    <p class="rule">${hlEn(N.ruleEn || N.rule, N.hl)}</p></summary>
+    ${noteBody(N)}
+  </details>`;
+}
 /* ---------- Grammar Spotlight: English rule + "More about this rule" pop-up (24 Dec 2026) ---------- */
 const NOTE_REG = {};
 /* English text with the Italian forms highlighted */
@@ -937,9 +949,6 @@ function moreSheet(k){
   </div>`);
   sh.querySelectorAll(".js-gmx").forEach(b=>b.onclick=closePop);
   sh.querySelectorAll(".js-gme").forEach(b=>b.onclick=()=>{ const e = M.examples[+b.dataset.i]; if(e) say(e.it, b); });
-}
-function foldHTML(N){
-  return `<details class="nfold"><summary><span class="nftag">Ricordi?</span><span class="nft">${esc(N.title)}</span><span class="nfr">${hlEn(N.ruleEn || N.rule, N.hl)}</span></summary>${noteHTML(N)}</details>`;
 }
 /* ------------------------------------------------------------
    The treasure chest: every finished lesson opens one lock, and the lesson that opens the last one opens the chest.

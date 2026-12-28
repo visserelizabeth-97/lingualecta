@@ -361,14 +361,15 @@ button.prize{cursor:pointer}
 .qopt.sel{background:#fff3ec;border-color:var(--accent)}
 .qopt.abbt.right{opacity:.6}
 .qopt.abbt.sel{background:#ebe8e3;border-color:#5f5953;color:#1f1a15}
-.nfold{margin:4px 0 14px;border-radius:18px;background:#eef4fb;border:1px solid #d7e4f3}
-.nfold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px}
+.nfold>summary{list-style:none;cursor:pointer;position:relative}
 .nfold>summary::-webkit-details-marker{display:none}
-.nftag{font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#2f6aa8;background:#fff;border-radius:999px;padding:5px 9px}
-.nft{font:700 15px var(--sans)}
-.nfr{flex-basis:100%;font-size:15px;line-height:1.4}
-.nfold[open]>summary .nfr{display:none}
-.nfold .note{margin:0;border:0}
+.nfold h3{font-size:22px}
+.nfarr{position:absolute;right:0;top:2px;width:20px;height:20px;color:var(--accent);transition:transform .2s}
+.nfold[open] .nfarr{transform:rotate(180deg)}
+.foxrow.ricordi{align-items:center;margin:8px 0 12px}
+.foxrow.ricordi .foximg{width:54px;height:54px}
+.foxrow.ricordi .bubble{flex:0 1 auto;font-weight:400}
+.foxrow.ricordi+.note{margin-top:0}
 .qbody.qin{animation:qin .35s ease-out}
 @keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
@@ -399,8 +400,8 @@ button.prize{cursor:pointer}
 .hintbtn[disabled]{opacity:.4}
 /* N · Metti in ordine */
 .ordline{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 14px;margin:8px 0 14px;border-bottom:2px solid var(--line)}
-.ordhint{font-size:15px;color:var(--muted)}
-.ordshow{display:block;margin:14px auto 0;background:none;border:0;padding:10px 12px;min-height:44px;font:600 14px var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.showans{display:block;width:max-content;min-height:44px;margin:16px auto 0;padding:0 20px;border:1.5px solid #e2d7c4;border-radius:14px;background:#fffcf6;color:#5c5046;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.showans:active{background:#f1e8d8}
 .qfb.shown{background:#f3efe8;border-color:#e2d7c4}
 .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .tile{height:50px;padding:0 16px;border-radius:14px;font-size:18px;font-weight:500;border:2px solid var(--line);background:#fff;transition:transform .15s}
@@ -431,7 +432,7 @@ button.prize{cursor:pointer}
 .cfox.bpop{animation:bubin .5s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:left bottom}
 .cb.me.bpop{animation:bubin .5s cubic-bezier(.2,.9,.3,1.2) both,okfade 1.6s ease .5s both;transform-origin:right bottom}
 @keyframes bubin{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
-@keyframes okfade{from{background:#e3f0e3;border-color:#2f6b3f}to{background:#f1e8d8;border-color:#e6d9c2}}
+@keyframes okfade{from{background:#cfe5cc;border-color:#2f6b3f}to{background:#e4eddf;border-color:#ccdcc4}}
 .cb.typing{display:inline-flex;gap:5px;padding:15px 16px;cursor:default}
 .cb.typing i{width:7px;height:7px;border-radius:50%;background:#b8a992;animation:tdot 1s ease-in-out infinite}
 .cb.typing i:nth-child(2){animation-delay:.15s}
@@ -439,14 +440,14 @@ button.prize{cursor:pointer}
 @keyframes tdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 .copt{transition:background .25s,border-color .25s,color .25s,transform .25s}
 .copt.bpop{animation:bubin .45s cubic-bezier(.2,.9,.3,1.2) both}
-.copt.ok{background:#e3f0e3;border-color:#2f6b3f;color:#2f6b3f;transform:scale(1.03)}
+.copt.ok{background:#cfe5cc;border-color:#2f6b3f;color:#2f6b3f;transform:scale(1.03)}
 .copt.no{animation:cshake .35s ease-in-out}
-.cb.fox{background:#fbe3cf;border:1.5px solid #f0cdb0;border-radius:18px 18px 18px 6px}
-.cb.me{align-self:flex-end;background:#f1e8d8;border:1.5px solid #e6d9c2;border-radius:18px 18px 6px 18px}
+.cb.fox{background:#fff3df;border:1.5px solid #e9d8bd;border-radius:18px 18px 18px 6px}
+.cb.me{align-self:flex-end;background:#e4eddf;border:1.5px solid #ccdcc4;border-radius:18px 18px 6px 18px}
 .cb .en{margin:4px 0 0;font-size:14px}
 .cb.on .en{display:block}
 .copts{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:4px 0}
-.copt{max-width:88%;text-align:left;padding:11px 15px;border-radius:18px 18px 6px 18px;border:1.5px solid #e2d7c4;background:#fffcf6;font-size:17px;line-height:1.35}
+.copt{max-width:88%;text-align:left;padding:11px 15px;border-radius:18px 18px 6px 18px;border:1.5px solid #e2d7c4;background:#fff;font-size:17px;line-height:1.35}
 .copt:active{transform:scale(.98)}
 .copt.no{background:#fbe9df;border-color:#9a3412;color:#9a3412}
 .copt.no .en{margin:3px 0 0;font-size:13px;color:#9a3412;opacity:.85}
@@ -613,7 +614,7 @@ body.prop{overflow:hidden}
 .cprac .go.small{width:auto;margin:0;padding:10px 16px;font-size:15px}
 
 /* Grammar Spotlight: English rule + More pop-up (24 Dec 2026) */
-.note .rule b.hlw,.nfr b.hlw{font-weight:700;color:var(--accent)}
+.note .rule b.hlw{font-weight:700;color:var(--accent)}
 .note .ntools{align-items:center}
 .note .nmore{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:#fbeee6;color:var(--accent);border-radius:99px;padding:7px 13px;font:600 14px var(--sans);cursor:pointer}
 .note .nmore svg{width:15px;height:15px}

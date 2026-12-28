@@ -17,7 +17,7 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
 - The chat starts at the top of the screen, right under the fox.
 - The user usually answers the fox only twice (sometimes 3 at most). E, V and O each have 2 answers.
 - Reply options are neutral (light card, thin beige border, bubble shape on the right). Only a wrong reply turns red (and stays disabled); you try again.
-- The user's sent bubbles are a warm tint (#f1e8d8, border #e6d9c2), just slightly different from the fox's bubbles (#fffcf6, border #e2d7c4).
+- Colours (user's choice, 28 Dec 2026): the fox is vanilla (#fff3df, border #e9d8bd), replies to choose are white, the user's sent bubbles are soft sage (#e4eddf, border #ccdcc4). A right reply first flashes a stronger green (#cfe5cc). A wrong reply stays red.
 - Audio: the fox speaks its first line by itself. Every reply you tap is read aloud (right or wrong), and after a right one the fox's next line follows.
 - Tap any bubble (the fox's or yours) to hear it again and toggle its English. The EN button shows all translations.
 - E (in a lesson): 2 options each time (the user's rule for lesson chats).

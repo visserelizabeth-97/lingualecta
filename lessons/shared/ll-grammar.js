@@ -12,8 +12,8 @@
 var STEPS = [
  { id:"g01.1", g:"g01", name:"One, many", title:"Uno o tanti?",
    rule:"Una parola in -o diventa -i. Una parola in -a diventa -e.", ruleEn:"Words ending in -o change to -i, words ending in -a change to -e.",
-   hl:["denti","zanne"],
-   pairs:[ { w:"-o → -i", m:"one → many", ex:"un dente, due denti", exEn:"one tooth, two teeth", hl:["denti"] },
+   hl:["lupi","zanne"],
+   pairs:[ { w:"-o → -i", m:"one → many", ex:"un lupo, due lupi", exEn:"one wolf, two wolves", hl:["lupi"] },
            { w:"-a → -e", m:"one → many", ex:"una zanna, due zanne", exEn:"one tusk, two tusks", hl:["zanne"] } ],
    groups:[],
    choices:["zanna","zanne"],

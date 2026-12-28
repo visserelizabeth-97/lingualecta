@@ -34,7 +34,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Inter everywhere in the app; only the logo has a serif. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
-- Fox chat: the fox speaks in soft apricot (`#fbe3cf`), the learner's answers are cream white. The two must never look the same.
+- Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
 - A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
 - **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
   - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
@@ -43,6 +43,9 @@ Search `docs/` for the subject first: many choices were made by the user already
   - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
   - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
 - The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
+- A grammar step met before: a small fox says "Ricordi?" in a white bubble, and under it the Grammar Spotlight card with the label "Grammar Spotlight: Refresher" (same colours; title and rule show, a tap opens the rest). Never another colour. `foldHTML` in `ll-lesson.js`.
+- "Show the answer" is always the same small button in the middle (`.showans`): thin border, 44px high, no icon, never underlined text, always these words.
+- Word-order exercises have no line that explains them ("Tocca le parole in ordine"): the empty line is enough.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
 - Nothing blocks a learner: "I can't listen right now", "Maybe later", "Continue anyway".
