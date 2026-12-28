@@ -34,7 +34,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Inter everywhere in the app; only the logo has a serif. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
-- Fox chat: the fox speaks in soft apricot (`#fbe3cf`), the learner's answers are cream white. The two must never look the same.
+- Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
 - A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
 - **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
   - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
