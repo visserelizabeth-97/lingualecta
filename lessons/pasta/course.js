@@ -125,8 +125,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"I mangiamaccheroni", en:"The macaroni-eaters of Naples", img:"../../images/cover-pasta-napoli.avif", pos:"50% 50%", alt:"Una padella piena di spaghetti al pomodoro su una tovaglia a quadri", credit:"Nicholas Gemini", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_e_pomodoro.jpg",
-  qEn:"In Naples people ate pasta in the street, with their hands. Even a king! Why?" },
+  next: { it:"I mangiamaccheroni", en:"The macaroni-eaters of Naples", img:"../../images/cover-pasta-napoli.avif", pos:"50% 50%", alt:"Una padella piena di spaghetti al pomodoro su una tovaglia a quadri", credit:"Nicholas Gemini", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_e_pomodoro.jpg" },
   words: [
   { it:"la pasta", en:"pasta" }, { it:"il viaggio", en:"the journey" }, { it:"il mercante", en:"the merchant" }, { it:"la leggenda", en:"the legend" }
 ]
@@ -202,8 +201,7 @@ napoli: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Perché tante forme?", en:"Why so many shapes?", img:"../../images/78b057793c90.avif", pos:"50% 50%", alt:"Tanti fusilli gialli, a spirale", credit:"Luigi Chiesa · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Fusilli_pasta.jpg",
-    qEn:"Little ears, butterflies, shells… why does Italy have more than 300 pasta shapes?" },
+  next: { it:"Perché tante forme?", en:"Why so many shapes?", img:"../../images/78b057793c90.avif", pos:"50% 50%", alt:"Tanti fusilli gialli, a spirale", credit:"Luigi Chiesa · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Fusilli_pasta.jpg" },
   words: [ { it:"la foglia", en:"the leaf" }, { it:"la macchina", en:"the machine" }, { it:"la strada", en:"the street" }, { it:"le mani", en:"the hands" } ]
 },
 
@@ -279,8 +277,7 @@ forme: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La carbonara", en:"Let's cook a carbonara", img:"../../images/4783cecb1a94.avif", pos:"50% 55%", alt:"Un piatto di spaghetti alla carbonara con guanciale e pepe nero", credit:"Luca Nebuloni · CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg",
-    qEn:"Five ingredients and no cream: can you cook Rome's most famous pasta?" },
+  next: { it:"La carbonara", en:"Let's cook a carbonara", img:"../../images/4783cecb1a94.avif", pos:"50% 55%", alt:"Un piatto di spaghetti alla carbonara con guanciale e pepe nero", credit:"Luca Nebuloni · CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg" },
   words: [ { it:"la forma", en:"the shape" }, { it:"il sugo", en:"the sauce" }, { it:"la farfalla", en:"the butterfly" }, { it:"l'orecchio", en:"the ear" } ]
 },
 

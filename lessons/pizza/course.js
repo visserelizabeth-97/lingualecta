@@ -118,8 +118,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Il pomodoro arriva dall'America", en:"The tomato comes from America", img:"../../images/pizza-sanmarzano.avif", pos:"50% 45%", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", credit:"Goldlocki · GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
-  qEn:"For years Italians thought the tomato was poisonous. How did it end up on every pizza?" },
+  next: { it:"Il pomodoro arriva dall'America", en:"The tomato comes from America", img:"../../images/pizza-sanmarzano.avif", pos:"50% 45%", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", credit:"Goldlocki · GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
   words: [
   { it:"la pizza", en:"pizza" }, { it:"il venditore", en:"the seller" }, { it:"il portafoglio", en:"the wallet" }, { it:"la strada", en:"the street" }
 ]
@@ -190,8 +189,7 @@ pomodoro: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La Margherita", en:"A pizza for the queen?", img:"../../images/pizza-margherita.avif", pos:"50% 50%", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", credit:"Stu Spivack · CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg",
-    qEn:"Red, white and green: was the most famous pizza in the world really made for a queen?" },
+  next: { it:"La Margherita", en:"A pizza for the queen?", img:"../../images/pizza-margherita.avif", pos:"50% 50%", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", credit:"Stu Spivack · CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" },
   words: [ { it:"il pomodoro", en:"the tomato" }, { it:"la pianta", en:"the plant" }, { it:"il veleno", en:"the poison" }, { it:"l'oro", en:"gold" } ]
 },
 
@@ -277,8 +275,7 @@ margherita: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Facciamo la pizza", en:"Let's make a pizza", img:"../../images/pizza-forno.avif", pos:"50% 60%", alt:"Un forno a legna rotondo, con il fuoco acceso e una pala", credit:"Zacatillo1 · CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg",
-    qEn:"Four ingredients, a very hot oven and ninety seconds: can you make a real Neapolitan pizza?" },
+  next: { it:"Facciamo la pizza", en:"Let's make a pizza", img:"../../images/pizza-forno.avif", pos:"50% 60%", alt:"Un forno a legna rotondo, con il fuoco acceso e una pala", credit:"Zacatillo1 · CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" },
   words: [ { it:"la regina", en:"the queen" }, { it:"il re", en:"the king" }, { it:"la bandiera", en:"the flag" }, { it:"il basilico", en:"basil" } ]
 },
 

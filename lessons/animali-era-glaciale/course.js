@@ -128,8 +128,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.avif", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
-  qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" },
+  next: { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.avif", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG" },
   words: [
   { it:"il mammut", en:"the mammoth" },
   { it:"il pelo", en:"fur, hair" },
@@ -218,8 +217,7 @@ smilodonte: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il bradipo gigante", en:"The giant ground sloth", img:"../../images/ig-megatherium-model.avif", pos:"50% 30%", alt:"Un modello di bradipo gigante, in piedi sulle zampe di dietro", credit:"Hunsvotti · CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg",
-    qEn:"It had huge claws… but it only ate leaves. So what were the claws for?" },
+  next: { it:"Il bradipo gigante", en:"The giant ground sloth", img:"../../images/ig-megatherium-model.avif", pos:"50% 30%", alt:"Un modello di bradipo gigante, in piedi sulle zampe di dietro", credit:"Hunsvotti · CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg" },
   words: [ { it:"i denti", en:"the teeth" }, { it:"la bocca", en:"the mouth" }, { it:"il lago", en:"the lake" }, { it:"il coltello", en:"the knife" }, { it:"il · la · le", en:"the" } ]
 },
 
@@ -304,8 +302,7 @@ bradipo: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il metalupo", en:"The dire wolf", img:"../../images/ig-direwolf-restoration.avif", pos:"50% 45%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman · public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
-    qEn:"A wolf bigger than any wolf today… but was it really a wolf?" },
+  next: { it:"Il metalupo", en:"The dire wolf", img:"../../images/ig-direwolf-restoration.avif", pos:"50% 45%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman · public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
   words: [ { it:"il bradipo", en:"the sloth" }, { it:"l'albero", en:"the tree" }, { it:"le foglie", en:"the leaves" }, { it:"gli artigli", en:"the claws" }, { it:"c'era · c'erano", en:"there was · there were" } ]
 },
 

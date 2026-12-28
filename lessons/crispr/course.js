@@ -170,8 +170,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/cover-crispr-saline.avif", pos:"50% 50%", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", credit:"H. Zell", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg",
-  qEn:"A young Spanish scientist, a pink lake and some very strange letters." },
+  next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/cover-crispr-saline.avif", pos:"50% 50%", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", credit:"H. Zell", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg" },
   words: [ { it:"il virus", en:"the virus" }, { it:"il batterio", en:"the bacterium" }, { it:"la guerra", en:"the war" }, { it:"il nemico", en:"the enemy" } ]
   },
 saline: {
@@ -241,8 +240,7 @@ saline: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.avif", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
-    qEn:"A photo of the enemy, a copy, and a protein that patrols the cell." },
+  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.avif", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
   words: [ { it:"il sale", en:"salt" }, { it:"ripetere", en:"to repeat" }, { it:"strano", en:"strange" }, { it:"rosa", en:"pink" } ]
 },
 memoria: {
@@ -319,8 +317,7 @@ memoria: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/cover-crispr-forbici.avif", pos:"50% 50%", alt:"Vecchie forbici di ferro su una stoffa chiara", credit:"Haeferl", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg",
-    qEn:"Two scientists, a walk in Puerto Rico, and scissors you can send anywhere." },
+  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/cover-crispr-forbici.avif", pos:"50% 50%", alt:"Vecchie forbici di ferro su una stoffa chiara", credit:"Haeferl", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg" },
   words: [ { it:"la memoria", en:"the memory" }, { it:"tagliare", en:"to cut" }, { it:"riconoscere", en:"to recognise" }, { it:"la copia", en:"the copy" } ]
 },
 forbici: {
@@ -393,8 +390,7 @@ forbici: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/cover-dna-modello.avif", pos:"50% 50%", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", credit:"Ude · pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg",
-    qEn:"After the cut: how a cell repairs DNA, and a pencil that changes a single letter." },
+  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/cover-dna-modello.avif", pos:"50% 50%", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", credit:"Ude · pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
   words: [ { it:"la guida", en:"the guide" }, { it:"il premio", en:"the prize" }, { it:"trovare", en:"to find" }, { it:"preciso", en:"precise" } ]
 },
 taglio: {
@@ -466,8 +462,7 @@ taglio: {
   ]},
   { type:"end" }
 ],
-  next: { it:"La cura di Victoria", en:"Victoria's cure", img:"../../images/cr2-sangue.svg", pos:"50% 50%", alt:"Disegno: globuli rossi rotondi e globuli rossi a falce nel sangue", credit:"Disegno di LinguaLecta", url:"",
-  qEn:"A woman from Mississippi, a disease of one letter, and the world's first CRISPR medicine." },
+  next: { it:"La cura di Victoria", en:"Victoria's cure", img:"../../images/cr2-sangue.svg", pos:"50% 50%", alt:"Disegno: globuli rossi rotondi e globuli rossi a falce nel sangue", credit:"Disegno di LinguaLecta", url:"" },
   words: [ { it:"riparare", en:"to repair" }, { it:"la matita", en:"the pencil" }, { it:"la gomma", en:"the eraser" }, { it:"lo strumento", en:"the tool" } ]
 },
 victoria: {
@@ -533,8 +528,7 @@ victoria: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il piccolo KJ", en:"Little KJ", img:"../../images/cover-crispr-kj.avif", pos:"50% 50%", alt:"Un neonato dorme tranquillo su una coperta bianca", credit:"Elizabeth", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg",
-    qEn:"One baby, one wrong letter, and six months to make a medicine just for him." },
+  next: { it:"Il piccolo KJ", en:"Little KJ", img:"../../images/cover-crispr-kj.avif", pos:"50% 50%", alt:"Un neonato dorme tranquillo su una coperta bianca", credit:"Elizabeth", url:"https://commons.wikimedia.org/wiki/File:Newborn_baby_sleeps_in_a_basket.jpg" },
   words: [ { it:"la cura", en:"the cure, the treatment" }, { it:"il paziente", en:"the patient" }, { it:"il dolore", en:"the pain" }, { it:"guarire", en:"to get better, to heal" } ]
 },
 kj: {
@@ -603,8 +597,7 @@ kj: {
     ]},
     { type:"end" }
   ],
-  next: { it:"CRISPR nel piatto", en:"CRISPR on your plate", img:"../../images/pizza-sanmarzano.avif", pos:"50% 60%", alt:"Pomodori lunghi su una pianta: alcuni rossi, altri ancora verdi", credit:"Goldlocki", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg",
-    qEn:"A tomato from Japan, a new law in Europe, and a question at the market." },
+  next: { it:"CRISPR nel piatto", en:"CRISPR on your plate", img:"../../images/pizza-sanmarzano.avif", pos:"50% 60%", alt:"Pomodori lunghi su una pianta: alcuni rossi, altri ancora verdi", credit:"Goldlocki", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
   words: [ { it:"il bambino", en:"the child, the baby" }, { it:"raro", en:"rare" }, { it:"il fegato", en:"the liver" }, { it:"su misura", en:"made to measure" } ]
 },
 piatto: {

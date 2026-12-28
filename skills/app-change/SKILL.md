@@ -42,8 +42,11 @@ Search `docs/` for the subject first: many choices were made by the user already
   - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
   - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
   - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
+- The four word cards before a lesson have clear room between them: 22px above and below, 14px beside (`.vgrid`).
+- The chest sits right under the fox, without a gap. Room for the find appears only when the chest opens (last lesson).
 - The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
 - A grammar step met before: a small fox says "Ricordi?" in a white bubble, and under it the Grammar Spotlight card with the label "Grammar Spotlight: Refresher" (same colours; title and rule show, a tap opens the rest). Never another colour. `foldHTML` in `ll-lesson.js`.
+- The card of the next lesson: photo with the photographer's name small on the photo itself, title, the opening question of that lesson, button. Nothing below the button.
 - "Show the answer" is always the same small button in the middle (`.showans`): thin border, 44px high, no icon, never underlined text, always these words.
 - Word-order exercises have no line that explains them ("Tocca le parole in ordine"): the empty line is enough.
 - Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
