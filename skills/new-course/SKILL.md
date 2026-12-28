@@ -1,0 +1,76 @@
+---
+name: new-course
+description: Plan and write a LinguaLecta course or lesson - story, Italian level, tone, fact check, photos, questions and practice. Use when the user wants a new course, module or lesson, wants to rebuild an old course in the new format, or wants to change the text or questions of a lesson.
+---
+
+# A new course
+
+The user decides the topic, the plan and the reward. You do the rest. Do not start writing before the plan is agreed, unless the user says you can go ahead.
+
+## 1. The plan (show this first, short)
+
+- Title in Italian and English, topic page, and one sentence on why it is surprising.
+- 4 to 8 lessons. Per lesson: title, the one question that pulls you in, 2–4 facts, a photo or drawing, one interactive thing.
+- The question table (lesson × 3 places), made with [exercise-formats.md](exercise-formats.md). Read that file now.
+- 2 or 3 ideas for the find: see the skill `new-reward`.
+- Does it build on another course? Then lesson 1 gets the "Before you start" pop-up (`lessons/shared/ll-prereq.js`).
+
+An old course on the topic may exist in `app/courses/` or in the git history: reuse its good parts, not its format.
+
+## 2. Facts
+
+- Check every date, number, name and "first / biggest / oldest" on the web, in two independent sources; prefer museums, universities, official sites, scientific papers.
+- A legend is told as a legend ("dice la storia… ma è vera?"). Disagreement among experts is said in simple words, and often makes the best story.
+- Write the facts and their sources in the notes at the end of `course.js`. What you could not confirm stays out.
+- News, prices, visitor numbers: write the year in the notes.
+
+## 3. The Italian
+
+- A1–A2. Sentences of 7–9 words on average, seldom more than 15. One idea per sentence.
+- Mostly present tense, also for history. Imperfetto and passato prossimo only where natural. No passato remoto, no congiuntivo unless it is a fixed phrase.
+- 125–230 words of story per lesson, in 5–6 story cards of 2–3 sentences. About 5 minutes.
+- New words come back at least three times: warm-up, story, question or practice.
+- The 4 warm-up words are the ones you need for the story. Nouns with their article.
+- Every Italian text has English next to it: natural British English, not word for word.
+- Say in the summary that a native speaker should read it before wide release.
+
+## 4. The tone
+
+- A friend with a good story, not a school book. Begin with a scene, a question or a mistake that everybody believes.
+- Speak to the reader ("Guarda!", "E tu?"). Concrete things you can see, smell or count.
+- The fox says at most one short thing per lesson, "Lo sai? …", with a fact that is not in the text.
+- Every lesson ends with a reason to open the next one (`next.qEn`: one teaser in English).
+- No exclamation mark after every sentence, no jokes about people's suffering, no stereotypes about Italians.
+
+## 5. A lesson
+
+`hero` → `warmup` → story cards with 3 questions and 1 grammar slot between them → `end`.
+
+- First card: `label` with place and time, a drawing or photo, 2 sentences.
+- Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.
+- One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
+- `PRACTICE` per lesson: 6–8 `words`, 2 `sents`, 2 `order` (with a wrong `trap` word), 2 `gram`.
+
+## 6. Photos
+
+- Only free licences: public domain, CC0, CC BY, CC BY-SA. Wikimedia Commons first. Open the photo's own page and copy author, licence and address from there.
+- Look at every photo before you use it. Is it really the thing, is the subject visible on a phone, is it sharp?
+- Ask before downloading: name, source and size, as one list for the whole course.
+- Save as `images/<short-name>.jpg`, long side about 1400 px, plus a smaller AVIF copy. The sandbox cannot make that one: give the user one command for all new photos, `bash tools/photos.sh images/a.jpg images/b.jpg`. The page then uses the `.avif`, and old phones get the `.jpg` by themselves. Until then, or where the script says so, use the `.jpg`.
+- `alt` says what is on the photo. `credit`, `license`, `url` always filled in.
+- No good photo: make a drawing. Never an AI picture of a real person, place or animal presented as real.
+
+## 7. Building it
+
+1. Copy a folder: `cp -R lessons/pompei lessons/<new>` (or `pizza` when there are recipes). Replace all content, also `PG`, `GLOSS`, `LEMMA`, `PHRASES`, `FUNC`, `CTX`, `INTRO`, `RECS`, `ING` and the notes.
+2. New `COURSE.key` and `meta.key`: `lingualecta:<name>:course`, `lingualecta:<name>:<lesson>:v1`. Two courses may never share one.
+3. `index.html`: title, descriptions, and the course drawing (`<symbol id=…>`, the same name as `COURSE.icon`).
+4. `course.css`: the colours of this course.
+5. Add the course to `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
+6. The reward: skill `new-reward`.
+7. Put the new course in `RECS` of one or two related courses.
+8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
+9. `python3 tools/preview.py <folder>`, and look at every lesson at phone size: photos, drawings, the place of the labels, the longest question.
+10. Read all Italian once more from start to end, only as a reader.
+
+Then report: lessons, reward, questions per format, facts you left out or doubt, and what a native speaker should check.

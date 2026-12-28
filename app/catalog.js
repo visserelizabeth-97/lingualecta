@@ -1,33 +1,6 @@
-/* The course list: titles, texts and cover photos. The lessons are in lessons/ (new) and app/courses/ (old). */
+/* The courses without a page in lessons/: planned ones ("coming soon") and old ones (app/courses/).
+   Courses in lessons/ are NOT here: they are in lessons/shared/ll-courses.js and are added at the bottom. */
 (window.LLAPP=window.LLAPP||{}).catalog=[
- {
-  "id":"pompei",
-  "topicId":"storia",
-  "title":"Pompeii",
-  "titleIt":"Pompei",
-  "externalHref":"lessons/pompei/",
-  "lessonCount":6,
-  "tagline":"Bread before dawn, walls that talk, gladiators, the day of Vesuvius and the shapes in the ash.",
-  "description":"Travel back to ancient Pompeii, a thriving Roman city whose story was dramatically changed by the eruption of Mount Vesuvius in AD 79. Discover its fascinating secrets, from gladiators and mysterious graffiti to the devastating eruption and the extraordinary rediscovery of a city buried for centuries.",
-  "motif":"volcano",
-  "hue":"terracotta",
-  "photo":{
-   "src":"images/921ad5b3be9a.avif",
-   "alt":"Aerial view of the ruins of Pompeii, with the amphitheatre, the modern town around them and Mount Vesuvius behind",
-   "position":"center 60%",
-   "credit":"source not recorded yet",
-   "license":"",
-   "source":""
-  },
-  "modules":[
-   {"id":"mattina","n":1,"title":"Una mattina a Pompei","titleEn":"A morning in Pompeii","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"muri","n":2,"title":"I muri parlano","titleEn":"The walls talk","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"anfiteatro","n":3,"title":"Gladiatori all'anfiteatro","titleEn":"Gladiators at the amphitheatre","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"vesuvio","n":4,"title":"Il giorno del Vesuvio","titleEn":"The day of Vesuvius","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"calchi","n":5,"title":"Le forme nella cenere","titleEn":"The shapes in the ash","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"scavi","n":6,"title":"Pompei ritrovata","titleEn":"Pompeii rediscovered","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
  {
   "id":"roma-antica",
   "topicId":"storia",
@@ -87,116 +60,6 @@
   ]
  },
  {
-  "id":"pasta-pizza",
-  "topicId":"cultura",
-  "title":"Secrets of Italian Pasta",
-  "titleIt":"I segreti della pasta",
-  "externalHref":"lessons/pasta/",
-  "lessonCount":4,
-  "tagline":"Marco Polo, the macaroni-eaters of Naples, 300 shapes and a carbonara, in four short stories.",
-  "description":"Did Marco Polo really bring pasta from China? Why did the people of Naples eat it with their fingers, and why does every shape have its own sauce? Learn the stories behind Italy's favourite food, and cook a real carbonara.",
-  "motif":"amphora",
-  "hue":"gold",
-  "photo":{
-   "src":"images/c473c6dd433e.avif",
-   "alt":"An old hand-coloured photo of a street in Naples: long curtains of pasta hang to dry on wooden frames in front of a workshop, with workers and passers-by",
-   "position":"center 50%",
-   "credit":"Giorgio Sommer, Wikimedia Commons",
-   "license":"Public domain",
-   "source":"https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._6204_-_Napoli_-_Fabbrica_di_maccheroni.jpg"
-  },
-  "modules":[
-   {"id":"marcopolo","n":1,"title":"Chi ha inventato la pasta?","titleEn":"Who invented pasta?","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"napoli","n":2,"title":"I mangiamaccheroni","titleEn":"The macaroni-eaters of Naples","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"forme","n":3,"title":"Perché tante forme?","titleEn":"Why so many shapes?","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true},
-   {"id":"carbonara","n":4,"title":"La carbonara","titleEn":"Let's cook a carbonara","blurb":"","motif":"book","funFact":"","versions":[],"comingSoon":true}
-  ]
- },
- {
-  "id":"pizza",
-  "topicId":"cultura",
-  "title":"Pizza: From the Street to the Oven",
-  "titleIt":"La pizza",
-  "externalHref":"lessons/pizza/",
-  "lessonCount":4,
-  "tagline":"Street pizza in old Naples, the tomato's journey, a queen's legend and a wood-fired oven, in four short stories.",
-  "description":"How did a cheap street snack from Naples become the world's favourite food? Fold a pizza like a wallet, follow the tomato from Mexico, find out whether the Margherita was really made for a queen, and bake a real Neapolitan pizza in ninety seconds.",
-  "motif":"volcano",
-  "hue":"terracotta",
-  "photo":{
-   "src":"images/pizza-margherita.avif",
-   "alt":"A Margherita pizza with tomato, mozzarella and basil leaves",
-   "position":"center 50%",
-   "credit":"Stu Spivack, Wikimedia Commons",
-   "license":"CC BY-SA 2.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg"
-  },
-  "modules":[]
- },
- {
-  "id":"dna",
-  "topicId":"scienza",
-  "title":"How DNA Works",
-  "titleIt":"Il libro della vita",
-  "externalHref":"lessons/dna/",
-  "lessonCount":5,
-  "tagline":"A castle laboratory, four letters, a famous photo and one wrong letter, in five short stories.",
-  "description":"Zoom into your body until you reach the letters of life. Find DNA in a castle kitchen with Friedrich Miescher, learn its four-letter alphabet, see how Rosalind Franklin's Photo 51 revealed the double helix, read your genes like recipes, and find out how one wrong letter causes sickle cell disease. The first step before the CRISPR courses.",
-  "motif":"dna",
-  "hue":"olive",
-  "photo":{
-   "src":"images/066d314705ca.jpg",
-   "alt":"An old black and white portrait of Friedrich Miescher, a man with a beard",
-   "position":"center 25%",
-   "credit":"Unknown photographer, Wikimedia Commons",
-   "license":"Public domain",
-   "source":"https://commons.wikimedia.org/wiki/File:Friedrich_Miescher.jpg"
-  },
-  "modules":[]
- },
- {
-  "id":"crispr1",
-  "topicId":"scienza",
-  "title":"CRISPR: From Bacteria to Medicine",
-  "titleIt":"CRISPR: le forbici del DNA",
-  "externalHref":"lessons/crispr/",
-  "lessonCount":8,
-  "tagline":"A war in the yogurt, scissors with GPS, the first CRISPR medicine and a tomato from Japan.",
-  "description":"Where does CRISPR come from, and what can it do today? Watch viruses attack the bacteria in yogurt, travel to the salt pans of Alicante, discover how bacteria remember their enemies and how Charpentier and Doudna turned that memory into scissors for DNA. Then see how a cell repairs a cut, meet Victoria Gray and the first CRISPR medicine, follow baby KJ, and visit a market in Japan for the first CRISPR tomato. Best after Il libro della vita.",
-  "motif":"crispr",
-  "hue":"blue",
-  "photo":{
-   "src":"images/971d735c0dce.avif",
-   "alt":"Two portraits side by side: Emmanuelle Charpentier and Jennifer Doudna",
-   "position":"center 30%",
-   "credit":"Hallbauer & Fioretti; Duncan.Hull / The Royal Society, Wikimedia Commons",
-   "license":"CC BY-SA 4.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg"
-  },
-  "modules":[]
- },
- {
-  "id":"crispr2",
-  "topicId":"scienza",
-  "title":"CRISPR 2: Who Decides?",
-  "titleIt":"CRISPR: chi decide?",
-  "externalHref":"lessons/crispr-chi/",
-  "lessonCount":5,
-  "tagline":"A pig that never gets ill, mosquitoes in Terni, white wolves in Texas and the babies that shocked the world.",
-  "description":"CRISPR can change almost any DNA. But what should it change, and who decides? Meet the PRRS-proof pigs approved in 2025, visit the gene-drive mosquitoes in cages in Terni, judge the dire wolves of Colossal, follow the story of He Jiankui and the first gene-edited babies, and weigh the rules around the world. Best after the CRISPR course.",
-  "motif":"crispr",
-  "hue":"violet",
-  "photo":{
-   "src":"images/ph-piglet.avif",
-   "alt":"A piglet standing in a meadow at sunset",
-   "position":"center",
-   "credit":"Basile Morin",
-   "license":"CC BY-SA 4.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg"
-  },
-  "modules":[]
- },
- {
   "id":"lego",
   "topicId":"business",
   "title":"LEGO: The Billion-Dollar Brick",
@@ -219,35 +82,6 @@
    {"id":"minifigure","n":3,"title":"Le piccole figure che cambiarono tutto","titleEn":"The Tiny Figures That Changed Everything","blurb":"Astronauts, pirates and knights: the little yellow figure with a smile.","motif":"star","funFact":"A giant minifigure, all made of bricks, in a shark costume: its face smiles from inside the shark's mouth! The minifigure was born in 1978 and today about fifteen are made every second. And if a face is sad? Turn the head: on the other side there's often a happy face.","versions":[],"journey":{"later":true,"id":"lego/minifigure@A2","lessonKey":"lego/minifigure","level":"A2","patterns":true,"hook":{"imageId":"minifig-parts"},"images":[{"id":"minifig-parts","src":"images/225ba060b08d.avif","title":"Lego minifigure legs.jpg","creator":"Achim Raschka","sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":false,"alt":"Toy figure parts laid out: heads, bodies and many different legs","caption":"A figure in parts.","ratio":1.833810888252149}]},"journeyA1":{"later":true,"id":"lego/minifigure@A1","lessonKey":"lego/minifigure","level":"A1","patterns":true,"hook":{"imageId":"minifig-parts"},"images":[{"id":"minifig-parts","src":"images/225ba060b08d.avif","title":"Lego minifigure legs.jpg","creator":"Achim Raschka","sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_minifigure_legs.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":false,"alt":"Toy figure parts laid out: heads, bodies and many different legs","caption":"A figure in parts.","ratio":1.833810888252149}]}},
    {"id":"crisi","n":4,"title":"Quando LEGO rischiò di fallire","titleEn":"When LEGO Almost Went Bankrupt","blurb":"Too many ideas, too many pieces: you're the boss in 2004. What do you do?","motif":"coin","funFact":"In 2008 LEGO opened a website where fans can put forward their own designs. If a design gets 10,000 supporters, LEGO reviews it. The first set born this way, in 2011, was a Japanese submarine: the Shinkai 6500. Today there's also a treehouse and many other fan-designed sets.","versions":[],"journey":{"later":true,"id":"lego/crisi@A2","lessonKey":"lego/crisi","level":"A2","patterns":true,"hook":{"imageId":"lego-hq"},"images":[{"id":"lego-hq","src":"images/75fab7239efc.avif","title":"Lego corporate headquarters 2024-08-02.jpg","creator":"Quinntropy","sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":false,"alt":"A modern office building with large windows","caption":"LEGO headquarters, Billund.","ratio":1.7777777777777777}]},"journeyA1":{"later":true,"id":"lego/crisi@A1","lessonKey":"lego/crisi","level":"A1","patterns":true,"hook":{"imageId":"lego-hq"},"images":[{"id":"lego-hq","src":"images/75fab7239efc.avif","title":"Lego corporate headquarters 2024-08-02.jpg","creator":"Quinntropy","sourceUrl":"https://commons.wikimedia.org/wiki/File:Lego_corporate_headquarters_2024-08-02.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":false,"alt":"A modern office building with large windows","caption":"LEGO headquarters, Billund.","ratio":1.7777777777777777}]}},
    {"id":"mondo","n":5,"title":"Come LEGO ha conquistato il mondo","titleEn":"How LEGO Conquered the World","blurb":"Star Wars, a hit film, giant sets and the fans who design them.","motif":"star","funFact":"The Ultimate Collector Series Millennium Falcon, set 75192, has 7,541 pieces. Inside are the ship's rooms: open the roof and you see them all! But it isn't the biggest set: the Death Star has 9,023 pieces and the Eiffel Tower 10,001.","versions":[],"journey":{"later":true,"id":"lego/mondo@A2","lessonKey":"lego/mondo","level":"A2","patterns":true,"hook":{"imageId":"giant-minifig"},"images":[{"id":"giant-minifig","src":"images/d581ef8c00bf.avif","title":"Legoland Billund - Minifigure Speedway 04.jpg","creator":"Kigsz","sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":false,"alt":"A giant toy figure in a racing outfit at a theme park","caption":"A giant figure, Legoland.","ratio":1.3763440860215055}]},"journeyA1":{"later":true,"id":"lego/mondo@A1","lessonKey":"lego/mondo","level":"A1","patterns":true,"hook":{"imageId":"giant-minifig"},"images":[{"id":"giant-minifig","src":"images/d581ef8c00bf.avif","title":"Legoland Billund - Minifigure Speedway 04.jpg","creator":"Kigsz","sourceUrl":"https://commons.wikimedia.org/wiki/File:Legoland_Billund_-_Minifigure_Speedway_04.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","modified":false,"alt":"A giant toy figure in a racing outfit at a theme park","caption":"A giant figure, Legoland.","ratio":1.3763440860215055}]}}
-  ]
- },
- {
-  "id":"marchi-italiani",
-  "topicId":"business",
-  "title":"Italian Brands that Conquered the World",
-  "titleIt":"I marchi italiani che hanno conquistato il mondo",
-  "externalHref":"lessons/marchi/",
-  "lessonCount":8,
-  "photo":{
-   "src":"images/ph-vespa2.avif",
-   "alt":"A red Vespa parked on a stone street in Todi",
-   "position":"center",
-   "credit":"Livioandronico2013",
-   "license":"CC BY-SA 4.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Vespa_a_Todi.JPG"
-  },
-  "tagline":"A hazelnut spread, a coffee pot, a scooter, a tiny car, a red racer, a typewriter and a pair of glasses.",
-  "description":"A chocolate spread, a pair of sunglasses, a cup of espresso: some of the world's best-known products started in small Italian workshops. Follow the families, the risks and the ideas that turned them into global brands.",
-  "motif":"bag",
-  "hue":"gold",
-  "modules":[
-   {"id":"ferrero","n":1,"title":"Ferrero: la storia della Nutella","titleEn":"Ferrero: The Story of Nutella","blurb":"","motif":"cup","funFact":"","versions":[],"comingSoon":true},
-   {"id":"prada","n":2,"title":"Prada: un impero del lusso","titleEn":"Prada: The Luxury Fashion Empire","blurb":"","motif":"bag","funFact":"","versions":[],"comingSoon":true},
-   {"id":"luxottica","n":3,"title":"Luxottica: il gigante degli occhiali","titleEn":"Luxottica: The Eyewear Giant","blurb":"","motif":"glasses","funFact":"","versions":[],"comingSoon":true},
-   {"id":"barilla","n":4,"title":"Barilla: l'impero della pasta","titleEn":"Barilla: The Pasta Empire","blurb":"","motif":"amphora","funFact":"","versions":[],"comingSoon":true},
-   {"id":"illy","n":5,"title":"Illy: il mondo dell'espresso italiano","titleEn":"Illy: The World of Italian Espresso","blurb":"","motif":"cup","funFact":"","versions":[],"comingSoon":true},
-   {"id":"olivetti","n":6,"title":"Olivetti: la pioniera della tecnologia italiana","titleEn":"Olivetti: Italy's Technology Pioneer","blurb":"","motif":"gear","funFact":"","versions":[],"comingSoon":true},
-   {"id":"moncler","n":7,"title":"Moncler: dalla montagna al lusso","titleEn":"Moncler: From Mountain Clothing to Luxury","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true}
   ]
  },
  {
@@ -367,31 +201,6 @@
    "license":"CC BY-SA 4.0",
    "source":"https://commons.wikimedia.org/wiki/File:Black-headed_weaver_(Ploceus_cucullatus_bohndorffi)_male_nest_building.jpg"
   }
- },
- {
-  "id":"animali-glaciali",
-  "topicId":"natura",
-  "title":"Ice Age Animals",
-  "titleIt":"Gli animali dell'era glaciale",
-  "tagline":"Four Ice Age giants in four short stories, five minutes each.",
-  "motif":"snow",
-  "hue":"lapis",
-  "externalHref":"lessons/animali-era-glaciale/",
-  "photo":{
-   "src":"images/ig-lyuba-7d1a2c.avif",
-   "alt":"A life-size cast of Lyuba, the baby mammoth, lying on her side with her trunk curled",
-   "position":"center 50%",
-   "credit":"Thomas Quine, Wikimedia Commons",
-   "license":"CC BY-SA 2.0",
-   "source":"https://commons.wikimedia.org/wiki/File:Baby_Mammoth_Lyuba.jpg"
-  },
-  "description":"Four Ice Age giants in four short stories, five minutes each.",
-  "modules":[
-   {"id":"mammut-lanoso","n":1,"title":"Il mammut lanoso","titleEn":"The Woolly Mammoth","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
-   {"id":"sciabola","n":2,"title":"La tigre dai denti a sciabola","titleEn":"The Sabre-Toothed Cat","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
-   {"id":"bradipo-gigante","n":3,"title":"Il bradipo gigante","titleEn":"The Giant Ground Sloth","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true},
-   {"id":"metalupo","n":4,"title":"Il metalupo","titleEn":"The Dire Wolf","blurb":"","motif":"snow","funFact":"","versions":[],"comingSoon":true}
-  ]
  },
  {
   "id":"isole-evoluzione",
@@ -1193,3 +1002,5 @@
   ]
  }
 ];
+LLAPP.catalog=window.LLCourses.map(c=>({id:c.id,topicId:c.topic,title:c.title,titleIt:c.titleIt,externalHref:"lessons/"+c.dir+"/",lessonCount:c.lessons.length,tagline:c.tagline,description:c.description,motif:c.motif,hue:c.hue,photo:c.photo,question:c.question,
+ modules:c.lessons.map((l,i)=>({id:l[0],n:i+1,title:l[1],titleEn:l[2],blurb:"",motif:c.motif,funFact:"",versions:[],comingSoon:!0}))})).concat(LLAPP.catalog);
