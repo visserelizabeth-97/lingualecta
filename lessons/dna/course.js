@@ -25,16 +25,11 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  castello: ["In questo corso scopri come funziona il DNA: il libro che costruisce il tuo corpo. Oggi un giovane medico trova il DNA in un castello.",
-    "In this course you'll find out how DNA works: the book that builds your body. Today a young doctor finds DNA in a castle."],
-  lettere: ["Il DNA scrive con solo quattro lettere. Oggi scopri quali sono e come stanno in coppia.",
-    "DNA writes with only four letters. Today you'll find out which ones they are and how they pair up."],
-  elica: ["Che forma ha il DNA? Oggi segui Rosalind Franklin e la foto più famosa della scienza.",
-    "What shape is DNA? Today you follow Rosalind Franklin and the most famous photo in science."],
-  ricetta: ["Un gene è come una ricetta. Oggi scopri come la cellula legge il DNA e prepara le proteine.",
-    "A gene is like a recipe. Today you'll find out how the cell reads DNA and makes proteins."],
-  errore: ["Che cosa succede se una lettera è sbagliata? Oggi scopri come una sola lettera può cambiare il sangue.",
-    "What happens if one letter is wrong? Today you'll find out how a single letter can change your blood."]
+  castello: "In this course you'll find out how DNA works: the book that builds your body. Today a young doctor finds DNA in a castle.",
+  lettere: "DNA writes with only four letters. Today you'll find out which ones they are and how they pair up.",
+  elica: "What shape is DNA? Today you follow Rosalind Franklin and the most famous photo in science.",
+  ricetta: "A gene is like a recipe. Today you'll find out how the cell reads DNA and makes proteins.",
+  errore: "What happens if one letter is wrong? Today you'll find out how a single letter can change your blood."
 };
 
 /* the small drawing on the warm-up cards */
@@ -77,7 +72,7 @@ const LESSONS = {
   /* lesson 1: Il DNA in un castello */
   castello: {
   meta: { id:"castello", n:1, it:"Il DNA in un castello", en:"DNA in a castle", key:"lingualecta:dna:castello:v1",
-  hero:"miescher", nextId:"lettere" },
+  hero:"coverCastello", nextId:"lettere" },
   warm: [
   { it:"il corpo", en:"the body", c:["#3f9a7a","#2a7258","#1f5a45"] },
   { it:"la cellula", en:"the cell", c:["#4f86c6","#2f5f99","#244a78"] },
@@ -123,7 +118,7 @@ const LESSONS = {
   ]},
   /* question 3 · format D "Stima" */
   { type:"quiz", q:"stima", cta:"Continua", ask:"Se srotoli il DNA di una sola cellula, quanto è lungo?", askEn:"If you unroll the DNA of just one cell, how long is it?",
-    min:0, max:400, step:10, start:20, truth:200, near:30, per:50, unit:"centimetri", legend:"= 50 centimetri", pre:"circa ", aria:"Quanti centimetri?",
+    min:0, max:400, step:10, start:20, truth:200, near:30, unit:"centimetri", pre:"circa ", aria:"Quanti centimetri?",
     fact:"Circa due metri! Tutto piegato dentro un nucleo che non puoi neanche vedere.", factEn:"About two metres! All folded up inside a nucleus you can't even see." },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un filo lunghissimo" },
@@ -142,7 +137,7 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/470e322e5a02.avif", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla su uno sfondo scuro", credit:"Illustrazione (AI)", url:"",
+  next: { it:"Quattro lettere", en:"Four letters", img:"../../images/cover-dna-lettere.jpg", pos:"50% 50%", alt:"Tante vecchie lettere di legno per la stampa", credit:"Michellecornelison", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg",
   qEn:"The whole book of your body is written with just four letters. How?" },
   words: [
   { it:"il corpo", en:"the body" }, { it:"la cellula", en:"the cell" }, { it:"il castello", en:"the castle" }, { it:"la scoperta", en:"the discovery" }
@@ -150,7 +145,7 @@ const LESSONS = {
   },
 lettere: {
   meta: { id:"lettere", n:2, it:"Quattro lettere", en:"Four letters", key:"lingualecta:dna:lettere:v1",
-    hero:"elica", nextId:"elica" },
+    hero:"coverLettere", nextId:"elica" },
   warm: [
     { it:"la lettera", en:"the letter", c:["#3f9a5a","#2a7240","#1f5a32"] },
     { it:"la coppia", en:"the pair", c:["#d9534f","#a83a36","#86302c"] },
@@ -213,13 +208,13 @@ lettere: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/4a5134abd119.avif", pos:"50% 30%", alt:"Una foto in bianco e nero di Rosalind Franklin al microscopio", credit:"MRC Laboratory of Molecular Biology", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg",
+  next: { it:"La scala a chiocciola", en:"The spiral staircase", img:"../../images/cover-dna-scala.jpg", pos:"50% 50%", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", credit:"Colin", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg",
     qEn:"Nobody can see DNA. So how did a photo show its shape?" },
   words: [ { it:"la lettera", en:"the letter" }, { it:"la coppia", en:"the pair" }, { it:"il libro", en:"the book" }, { it:"il miliardo", en:"the billion" } ]
 },
 elica: {
   meta: { id:"elica", n:3, it:"La scala a chiocciola", en:"The spiral staircase", key:"lingualecta:dna:elica:v1",
-    hero:"franklin", nextId:"ricetta" },
+    hero:"coverElica", nextId:"ricetta" },
   warm: [
     { it:"la scala", en:"the staircase, the ladder", c:["#8a5aa6","#663f7d","#4f3061"] },
     { it:"la foto", en:"the photo", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -292,13 +287,13 @@ elica: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/c1b26b89792f.avif", pos:"50% 50%", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata", credit:"Lexonthewolf", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg",
+  next: { it:"Il libro di ricette", en:"The recipe book", img:"../../images/cover-dna-ricetta.jpg", pos:"50% 50%", alt:"Due mani piene di fragole rosse", credit:"Marc-Lautenbacher", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg",
     qEn:"Your DNA is a cookbook. What does it cook?" },
   words: [ { it:"la scala", en:"the staircase, the ladder" }, { it:"la foto", en:"the photo" }, { it:"la forma", en:"the shape" }, { it:"la scienziata", en:"the scientist (woman)" } ]
 },
 ricetta: {
   meta: { id:"ricetta", n:4, it:"Il libro di ricette", en:"The recipe book", key:"lingualecta:dna:ricetta:v1",
-    hero:"fragola", nextId:"errore" },
+    hero:"coverRicetta", nextId:"errore" },
   warm: [
     { it:"la ricetta", en:"the recipe", c:["#d9663f","#a8432a","#86331f"] },
     { it:"il gene", en:"the gene", c:["#3f9a5a","#2a7240","#1f5a32"] },
@@ -341,7 +336,7 @@ ricetta: {
     ]},
     /* question 3 · format D "Stima" */
     { type:"quiz", q:"stima", cta:"Continua", ask:"E con uno scimpanzé? Quanto DNA abbiamo uguale?", askEn:"And with a chimpanzee? How much of our DNA is the same?",
-      min:0, max:100, step:1, start:50, truth:98, near:3, per:10, unit:"%", legend:"= 10%", pre:"circa ", aria:"Quanto per cento?",
+      min:0, max:100, step:1, start:50, truth:98, near:3, unit:"%", pre:"circa ", aria:"Quanto per cento?",
       fact:"Circa il 98%! Lo scimpanzé è il nostro parente più vicino.", factEn:"About 98%! The chimpanzee is our closest relative." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Anche una fragola" },
@@ -368,13 +363,13 @@ ricetta: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cfce5591d6c3.avif", pos:"50% 50%", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano", credit:"Science Museum, London", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg",
+  next: { it:"Un errore di stampa", en:"A misprint", img:"../../images/cover-dna-errore.jpg", pos:"50% 50%", alt:"Tante piccole lettere di metallo, pronte per la stampa", credit:"Ralf Roletschek", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg",
     qEn:"Three billion letters, and one of them is wrong. Does it matter?" },
   words: [ { it:"la ricetta", en:"the recipe" }, { it:"il gene", en:"the gene" }, { it:"la proteina", en:"the protein" }, { it:"simile", en:"similar" } ]
 },
 errore: {
   meta: { id:"errore", n:5, it:"Un errore di stampa", en:"A misprint", key:"lingualecta:dna:errore:v1", last:true,
-    hero:"base" },
+    hero:"coverErrore" },
   warm: [
     { it:"l'errore", en:"the mistake", c:["#d9534f","#a83a36","#86302c"] },
     { it:"il sangue", en:"the blood", c:["#b3261e","#86190f","#6b140c"] },
@@ -507,12 +502,17 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  miescher:{ src:"../../images/066d314705ca.jpg", alt:"Un vecchio ritratto in bianco e nero di Friedrich Miescher, un uomo con la barba e una giacca scura", pos:"50% 22%", cap:"Friedrich Miescher.", credit:"Fotografo sconosciuto · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Friedrich_Miescher.jpg" },
-  franklin:{ src:"../../images/4a5134abd119.avif", alt:"Una foto in bianco e nero di Rosalind Franklin, una giovane donna con i capelli corti e scuri, che guarda nel microscopio", pos:"50% 30%", cap:"Rosalind Franklin, 1955.", credit:"MRC Laboratory of Molecular Biology", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg" },
-  crick:{ src:"../../images/60d1030afee2.avif", alt:"Un disegno a matita di due fili a spirale che girano uno intorno all'altro, con piccole scritte e frecce", pos:"50% 50%", cap:"Il disegno della doppia elica di Francis Crick.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg" },
-  fragola:{ src:"../../images/c1b26b89792f.avif", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
+  coverErrore:{ src:"../../images/cover-dna-errore.jpg", alt:"Tante piccole lettere di metallo, pronte per la stampa", pos:"50% 50%", cap:"Lettere di metallo per la stampa.", credit:"Ralf Roletschek", license:"GFDL 1.2", url:"https://commons.wikimedia.org/wiki/File:2009-04-18-noerdlingen-rr-05.jpg" },
+  coverRicetta:{ src:"../../images/cover-dna-ricetta.jpg", alt:"Due mani piene di fragole rosse", pos:"50% 50%", cap:"Fragole fresche.", credit:"Marc-Lautenbacher", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Organic-strawberries_Canada.jpg" },
+  coverElica:{ src:"../../images/cover-dna-scala.jpg", alt:"La grande scala a chiocciola dei Musei Vaticani, vista dall'alto", pos:"50% 50%", cap:"La scala dei Musei Vaticani.", credit:"Colin", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Vatican_Museums_Spiral_Staircase_2012.jpg" },
+  coverLettere:{ src:"../../images/cover-dna-lettere.jpg", alt:"Tante vecchie lettere di legno per la stampa", pos:"50% 50%", cap:"Lettere di legno per la stampa.", credit:"Michellecornelison", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood_letterpres_type_at_Washington_University_in_St._Louis.jpg" },
+  coverCastello:{ src:"../../images/cover-dna-castello.jpg", alt:"Una torre rotonda di pietra del castello di Tubinga, tra gli alberi", pos:"50% 50%", cap:"Il castello di Tubinga.", credit:"Dktue", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Nordostturm_in_T%C3%BCbingen_von_Norden_aus_gesehen.jpg" },
+  miescher:{ src:"../../images/dna-miescher.jpg", alt:"Un vecchio ritratto in bianco e nero di Friedrich Miescher, un uomo con la barba e una giacca scura", pos:"50% 22%", cap:"Friedrich Miescher.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Miescher._Photograph._Wellcome_V0026860.jpg" },
+  franklin:{ src:"../../images/dna-franklin.jpg", alt:"Una foto in bianco e nero di Rosalind Franklin, una giovane donna con i capelli scuri, seduta a un tavolo", pos:"45% 40%", cap:"Rosalind Franklin a Parigi.", credit:"CSHL", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Rosalind-franklin-in-paris.jpg" },
+  crick:{ src:"../../images/60d1030afee2.jpg", alt:"Un disegno a matita di due fili a spirale che girano uno intorno all'altro, con piccole scritte e frecce", pos:"50% 50%", cap:"Il disegno della doppia elica di Francis Crick.", credit:"Wellcome Collection", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Pencil_sketch_of_the_DNA_double_helix_by_Francis_Crick_Wellcome_L0051225.jpg" },
+  fragola:{ src:"../../images/c1b26b89792f.jpg", alt:"Una mano con un contagocce tira fuori un filo rosa e appiccicoso da una fragola schiacciata, sopra un colino di metallo", pos:"50% 50%", cap:"Il DNA di una fragola.", credit:"Lexonthewolf", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:DNA_of_a_strawberry.jpg" },
   base:{ src:"../../images/cfce5591d6c3.avif", alt:"Una piastra di metallo a forma di base del DNA, con una grande A scritta a mano, dal modello di Watson e Crick del 1953", pos:"50% 50%", cap:"Una «lettera» del modello di Watson e Crick, 1953.", credit:"Science Museum, London / Science and Society Picture Library", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Template_from_Crick_and_Watson%E2%80%99s_DNA_molecular_model,_1953._(9660573227).jpg" },
-  elica:{ src:"../../images/470e322e5a02.avif", alt:"Una doppia elica rosa e blu che brilla come il vetro, su uno sfondo scuro con piccoli punti di luce", pos:"50% 50%", cap:"Illustrazione: la doppia elica.", credit:"Illustrazione (AI)", license:"", url:"" },
+  elica:{ src:"../../images/cover-dna-modello.jpg", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
   batterio:{ src:"../../images/a029546bf65a.jpg", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 50%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" }
 };
 
@@ -547,7 +547,7 @@ function zoomArt(a){
 }
 function zoomInner(){
   const z = ZOOM[ZI], n = ZOOM.length;
-  return `<div class="zhead"><div><div class="zk">Esplora · zoom</div><h2 class="zt">Viaggio dentro il corpo</h2></div><button class="chip" onclick="zoomEn(this)" aria-pressed="false">EN</button></div>
+  return `<div class="zhead"><div><div class="zk">Esplora · zoom</div><h2 class="zt">${words("Viaggio dentro il corpo")}</h2></div><button class="chip" onclick="zoomEn(this)" aria-pressed="false">EN</button></div>
     <div class="zpic">${zoomArt(z.art)}<span class="zsc">${ZI+1}/${n}</span></div>
     <div class="ztext" aria-live="polite">
       <p class="zl"><b>${esc(z.label)}</b> <span>${esc(z.labelEn)}</span></p>
@@ -564,7 +564,7 @@ function zoomGo(k){
   const en = el.closest("section") && el.closest("section").classList.contains("show-en");
   el.innerHTML = zoomInner();
   try{ SFX.tap(); }catch(e){}
-  if(S.sound) say(ZOOM[ZI].it);
+  say(ZOOM[ZI].it);
   try{ updateChrome(); }catch(e){}
   try{ const y = el.getBoundingClientRect().top + scrollY - document.getElementById("top").offsetHeight - 8; scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }catch(e){}
 }

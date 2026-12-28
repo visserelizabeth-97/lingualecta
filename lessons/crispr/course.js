@@ -28,22 +28,14 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  yogurt: ["In questo corso scopri da dove viene CRISPR: un'arma segreta dei batteri, oggi famosa in tutto il mondo. Oggi c'è una guerra invisibile nello yogurt.",
-    "In this course you'll find out where CRISPR comes from: a secret weapon of bacteria, now famous all over the world. Today there's an invisible war in the yogurt."],
-  saline: ["Oggi andiamo in Spagna, nelle saline rosa. Uno scienziato trova un messaggio strano nel DNA di un microbo.",
-    "Today we go to Spain, to the pink salt pans. A scientist finds a strange message in a microbe's DNA."],
-  memoria: ["I batteri si ricordano dei virus! Oggi scopri come funziona la loro memoria, in tre passi.",
-    "Bacteria remember viruses! Today you'll find out how their memory works, in three steps."],
-  forbici: ["Oggi due scienziate trasformano la memoria dei batteri in uno strumento: forbici che tagliano il DNA dove vuoi.",
-    "Today two scientists turn the bacteria's memory into a tool: scissors that cut DNA wherever you want."],
-  taglio: ["Da questa lezione vedi CRISPR al lavoro, in medicina e in cucina. Oggi scopri che cosa fa la cellula dopo il taglio, e come si corregge una sola lettera.",
-    "From this lesson on you see CRISPR at work, in medicine and in the kitchen. Today you'll find out what the cell does after the cut, and how a single letter is corrected."],
-  victoria: ["Oggi conosci Victoria Gray: la prima persona curata con una medicina CRISPR.",
-    "Today you meet Victoria Gray: the first person treated with a CRISPR medicine."],
-  kj: ["Oggi conosci KJ, un bambino molto malato, e una medicina fatta solo per lui.",
-    "Today you meet KJ, a very sick baby, and a medicine made just for him."],
-  piatto: ["CRISPR non è solo in ospedale. Oggi scopri il primo cibo modificato con CRISPR.",
-    "CRISPR isn't only in hospitals. Today you'll find out about the first food edited with CRISPR."]
+  yogurt: "In this course you'll find out where CRISPR comes from: a secret weapon of bacteria, now famous all over the world. Today there's an invisible war in the yogurt.",
+  saline: "Today we go to Spain, to the pink salt pans. A scientist finds a strange message in a microbe's DNA.",
+  memoria: "Bacteria remember viruses! Today you'll find out how their memory works, in three steps.",
+  forbici: "Today two scientists turn the bacteria's memory into a tool: scissors that cut DNA wherever you want.",
+  taglio: "From this lesson on you see CRISPR at work, in medicine and in the kitchen. Today you'll find out what the cell does after the cut, and how a single letter is corrected.",
+  victoria: "Today you meet Victoria Gray: the first person treated with a CRISPR medicine.",
+  kj: "Today you meet KJ, a very sick baby, and a medicine made just for him.",
+  piatto: "CRISPR isn't only in hospitals. Today you'll find out about the first food edited with CRISPR."
 };
 
 /* the small drawing on the warm-up cards */
@@ -114,7 +106,7 @@ const LESSONS = {
   /* lesson 1: Una guerra nello yogurt */
   yogurt: {
   meta: { id:"yogurt", n:1, it:"Una guerra nello yogurt", en:"A war in the yogurt", key:"lingualecta:crispr1:yogurt:v1",
-  hero:"yogurt", nextId:"saline" },
+  hero:"coverYogurt", nextId:"saline" },
   warm: [
   { it:"il virus", en:"the virus", c:["#7a5aa6","#563c7d","#432f61"] },
   { it:"il batterio", en:"the bacterium", c:["#4f9a5a","#2f7240","#245a32"] },
@@ -178,13 +170,13 @@ const LESSONS = {
   ]},
   { type:"end" }
 ],
-  next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/a029546bf65a.jpg", pos:"50% 50%", alt:"Un batterio a forma di bastoncino al microscopio elettronico", credit:"CDC / Evangeline Sowers, Janice Carr", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg",
+  next: { it:"Le saline di Alicante", en:"The salt pans of Alicante", img:"../../images/cover-crispr-saline.jpg", pos:"50% 50%", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", credit:"H. Zell", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg",
   qEn:"A young Spanish scientist, a pink lake and some very strange letters." },
   words: [ { it:"il virus", en:"the virus" }, { it:"il batterio", en:"the bacterium" }, { it:"la guerra", en:"the war" }, { it:"il nemico", en:"the enemy" } ]
   },
 saline: {
   meta: { id:"saline", n:2, it:"Le saline di Alicante", en:"The salt pans of Alicante", key:"lingualecta:crispr1:saline:v1",
-    hero:"batterio", nextId:"memoria" },
+    hero:"coverSaline", nextId:"memoria" },
   warm: [
     { it:"il sale", en:"salt", c:["#d07a9a","#a8587a","#86455f"] },
     { it:"ripetere", en:"to repeat", c:["#3f7fbf","#2a5f99","#214a78"] },
@@ -249,7 +241,7 @@ saline: {
     ]},
     { type:"end" }
   ],
-  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.avif", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
+  next: { it:"La memoria dei batteri", en:"The bacteria's memory", img:"../../images/be344de0795a.jpg", pos:"50% 50%", alt:"Tanti piccoli virus con la testa rotonda attaccati a un batterio, al microscopio elettronico", credit:"Professor Graham Beards", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg",
     qEn:"A photo of the enemy, a copy, and a protein that patrols the cell." },
   words: [ { it:"il sale", en:"salt" }, { it:"ripetere", en:"to repeat" }, { it:"strano", en:"strange" }, { it:"rosa", en:"pink" } ]
 },
@@ -327,13 +319,13 @@ memoria: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/971d735c0dce.avif", pos:"50% 30%", alt:"Due ritratti uno accanto all'altro: Emmanuelle Charpentier e Jennifer Doudna", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg",
+  next: { it:"Le forbici con il GPS", en:"Scissors with GPS", img:"../../images/cover-crispr-forbici.jpg", pos:"50% 50%", alt:"Vecchie forbici di ferro su una stoffa chiara", credit:"Haeferl", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg",
     qEn:"Two scientists, a walk in Puerto Rico, and scissors you can send anywhere." },
   words: [ { it:"la memoria", en:"the memory" }, { it:"tagliare", en:"to cut" }, { it:"riconoscere", en:"to recognise" }, { it:"la copia", en:"the copy" } ]
 },
 forbici: {
   meta: { id:"forbici", n:4, it:"Le forbici con il GPS", en:"Scissors with GPS", key:"lingualecta:crispr1:forbici:v1",
-    hero:"scienziate", nextId:"taglio" },
+    hero:"coverForbici", nextId:"taglio" },
   warm: [
     { it:"la guida", en:"the guide", c:["#3f9a7a","#2a7258","#1f5a45"] },
     { it:"il premio", en:"the prize", c:["#d0a03a","#a87d1f","#866214"] },
@@ -399,13 +391,13 @@ forbici: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/470e322e5a02.avif", pos:"50% 50%", alt:"Una doppia elica rosa e blu che brilla come il vetro", credit:"Illustrazione (AI)", url:"",
+  next: { it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", img:"../../images/cover-dna-modello.jpg", pos:"50% 50%", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", credit:"Ude · pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg",
     qEn:"After the cut: how a cell repairs DNA, and a pencil that changes a single letter." },
   words: [ { it:"la guida", en:"the guide" }, { it:"il premio", en:"the prize" }, { it:"trovare", en:"to find" }, { it:"preciso", en:"precise" } ]
 },
 taglio: {
   meta: { id:"taglio", n:5, it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", key:"lingualecta:crispr2:taglio:v1",
-  hero:"elica", nextId:"victoria" },
+  hero:"coverTaglio", nextId:"victoria" },
   warm: [
   { it:"riparare", en:"to repair", c:["#1f8073","#16605a","#104a44"] },
   { it:"la matita", en:"the pencil", c:["#e0a03a","#b47d1d","#8f6214"] },
@@ -522,7 +514,7 @@ victoria: {
     ]},
     /* question 3 · format D "Fai una stima" */
     { type:"quiz", q:"stima", cta:"Continua", ask:"Negli Stati Uniti, quanto costa la cura?", askEn:"In the United States, how much does the treatment cost?",
-      min:0, max:5, step:0.1, start:0.5, truth:2.2, near:0.4, per:1, unit:"milioni di dollari", legend:"= 1 milione", pre:"circa ", aria:"Quanti milioni di dollari?",
+      min:0, max:5, step:0.1, start:0.5, truth:2.2, near:0.4, unit:"milioni di dollari", pre:"circa ", aria:"Quanti milioni di dollari?",
       fact:"Circa 2,2 milioni di dollari! È molto cara: per questo non tutti i malati possono averla.", factEn:"About 2.2 million dollars! It's very expensive: that's why not every patient can have it." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Non è facile" },
@@ -751,14 +743,18 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  yogurt:{ src:"../../images/a255b5beaa98.avif", alt:"Una piccola ciotola di vetro con yogurt bianco e un pezzo di frutta, su un tavolo di legno", pos:"50% 55%", cap:"Lo yogurt.", credit:"Susan Slater", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg" },
+  coverTaglio:{ src:"../../images/cover-dna-modello.jpg", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
+  coverForbici:{ src:"../../images/cover-crispr-forbici.jpg", alt:"Vecchie forbici di ferro su una stoffa chiara", pos:"50% 50%", cap:"Vecchie forbici.", credit:"Haeferl", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Haslach_an_der_M%C3%BChl_-_Textiles_Zentrum_Haslach_-_23_-_Scheren.jpg" },
+  coverSaline:{ src:"../../images/cover-crispr-saline.jpg", alt:"Una fila di piccole montagne di sale bianco tra le vasche rosse di una salina spagnola", pos:"50% 50%", cap:"Una salina in Spagna.", credit:"H. Zell", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Salinas_del_Carmen_01.jpg" },
+  coverYogurt:{ src:"../../images/cover-crispr-yogurt.jpg", alt:"Una ciotola di yogurt con mirtilli e mandorle", pos:"50% 50%", cap:"Una ciotola di yogurt.", credit:"Sannidhishetty", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Blueberry_Almond_Yogurt_Bowl.jpg" },
+  yogurt:{ src:"../../images/a255b5beaa98.jpg", alt:"Una piccola ciotola di vetro con yogurt bianco e un pezzo di frutta, su un tavolo di legno", pos:"50% 55%", cap:"Lo yogurt.", credit:"Susan Slater", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Yoghurt_in_bowl_011715.jpg" },
   batterio:{ src:"../../images/a029546bf65a.jpg", alt:"Un batterio a forma di bastoncino al microscopio elettronico, su un filtro pieno di buchi rotondi", pos:"50% 15%", cap:"Un batterio al microscopio.", credit:"CDC / Evangeline Sowers, Janice Carr · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Escherichia_coli_(SEM).jpg" },
-  fagi:{ src:"../../images/be344de0795a.avif", alt:"Al microscopio elettronico: tanti piccoli virus con la testa rotonda e le gambe sottili, attaccati alla parete di un batterio", pos:"50% 50%", cap:"Fagi su un batterio.", credit:"Professor Graham Beards", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
-  scienziate:{ src:"../../images/971d735c0dce.avif", alt:"Due ritratti uno accanto all'altro: a sinistra Emmanuelle Charpentier, con i capelli scuri e ricci; a destra Jennifer Doudna, con i capelli chiari", pos:"50% 30%", cap:"Emmanuelle Charpentier e Jennifer Doudna.", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg" },
-  elica:{ src:"../../images/470e322e5a02.avif", alt:"Una doppia elica rosa e blu che brilla come il vetro, su uno sfondo scuro", pos:"50% 50%", cap:"Illustrazione: la doppia elica.", credit:"Illustrazione (AI)", license:"", url:"" },
+  fagi:{ cover:"../../images/cover-crispr-memoria.jpg", src:"../../images/be344de0795a.jpg", alt:"Al microscopio elettronico: tanti piccoli virus con la testa rotonda e le gambe sottili, attaccati alla parete di un batterio", pos:"50% 50%", cap:"Fagi su un batterio.", credit:"Professor Graham Beards", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Phage.jpg" },
+  scienziate:{ src:"../../images/971d735c0dce.jpg", alt:"Due ritratti uno accanto all'altro: a sinistra Emmanuelle Charpentier, con i capelli scuri e ricci; a destra Jennifer Doudna, con i capelli chiari", pos:"50% 30%", cap:"Emmanuelle Charpentier e Jennifer Doudna.", credit:"Hallbauer & Fioretti; Duncan.Hull / The Royal Society", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg" },
+  elica:{ src:"../../images/cover-dna-modello.jpg", alt:"Un modello della doppia elica del DNA fatto di tante palline rosse, bianche e blu", pos:"50% 50%", cap:"La doppia elica: ogni pallina è un atomo.", credit:"Ude · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:DNA_Helix_CPK.jpg" },
   sangue:{ src:"../../images/cr2-sangue.svg", alt:"Disegno: globuli rossi rotondi e alcuni globuli rossi a falce che scorrono nel sangue", pos:"50% 50%", cap:"Globuli rossi.", credit:"Disegno di LinguaLecta", license:"", url:"" },
   kj:{ src:"../../images/cr2-kj.svg", alt:"Disegno: tante piccole bolle luminose che viaggiano nel sangue verso il fegato", pos:"50% 50%", cap:"Le bolle verso il fegato.", credit:"Disegno di LinguaLecta", license:"", url:"" },
-  pomodori:{ src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
+  pomodori:{ cover:"../../images/cover-pizza-pomodoro.jpg", src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 60%", cap:"Pomodori sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
   spaghetti:{ src:"../../images/1be14b3af268.avif", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina", pos:"50% 50%", cap:"Spaghetti.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
   margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" }
 };
@@ -808,7 +804,7 @@ window.c9Go = function(d){
   el.querySelector(".ixc").textContent = (C9.s+1)+"/4";
   const info = el.querySelector(".ixinfo"); info.innerHTML = `<div><b data-say="${C9TXT[C9.s][0]}">${C9TXT[C9.s][0]}</b><i>${C9TXT[C9.s][1]}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin");
   const h = el.querySelector(".ixhint"); if(h) h.textContent = C9.s<3 ? "Tocca «Avanti» qui sotto." : "Fatto! Ora puoi continuare.";
-  if(S.sound) try{ say(C9TXT[C9.s][0]); }catch(e){}
+  try{ say(C9TXT[C9.s][0]); }catch(e){}
 };
 /* the big bottom button moves this card on, step by step */
 STEPPERS.cas9 = { n:()=>4, get:()=>C9.s, label:"Avanti", set:k=>c9Go(k - C9.s) };
@@ -1039,8 +1035,8 @@ const PRACTICE = {"yogurt": {"words": [["il virus", "the virus"], ["il batterio"
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../crispr-chi/", it:"CRISPR: chi decide?", en:"CRISPR 2: who decides?", img:"../../images/ig-direwolf-restoration.avif" },
-  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
+  { href:"../crispr-chi/", it:"CRISPR: chi decide?", en:"CRISPR 2: who decides?", img:"../../images/ph-piglet.avif" },
+  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/cover-dna-modello.jpg" },
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
   { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
   { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }

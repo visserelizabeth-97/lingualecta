@@ -25,16 +25,11 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  maiali: ["In questo corso scopri le domande di CRISPR: che cosa possiamo fare, e chi lo decide? Oggi conosci un maiale che non si ammala.",
-    "In this course you'll explore the questions around CRISPR: what can we do, and who decides? Today you meet a pig that doesn't get ill."],
-  zanzare: ["Oggi andiamo a Terni, in Umbria: in un laboratorio ci sono zanzare con un gene che si copia da solo.",
-    "Today we go to Terni, in Umbria: in a lab there are mosquitoes with a gene that copies itself."],
-  lupi: ["Un animale scomparso può tornare? Oggi incontri tre cuccioli bianchi del Texas.",
-    "Can an extinct animal come back? Today you meet three white pups from Texas."],
-  gemelle: ["Oggi scopri la storia più discussa di CRISPR: due bambine con il DNA cambiato.",
-    "Today you discover the most debated story in CRISPR: two baby girls with changed DNA."],
-  decide: ["Ultima lezione: è sicuro? È giusto? Chi paga? Oggi decidi anche tu.",
-    "Last lesson: is it safe? Is it fair? Who pays? Today you decide too."]
+  maiali: "In this course you'll explore the questions around CRISPR: what can we do, and who decides? Today you meet a pig that doesn't get ill.",
+  zanzare: "Today we go to Terni, in Umbria: in a lab there are mosquitoes with a gene that copies itself.",
+  lupi: "Can an extinct animal come back? Today you meet three white pups from Texas.",
+  gemelle: "Today you discover the most debated story in CRISPR: two baby girls with changed DNA.",
+  decide: "Last lesson: is it safe? Is it fair? Who pays? Today you decide too."
 };
 
 /* the small drawing on the warm-up cards */
@@ -180,7 +175,7 @@ zanzare: {
     ]},
     /* question 3 · format D "Fai una stima" */
     { type:"quiz", q:"stima", cta:"Continua", ask:"Quante specie di zanzare ci sono nel mondo?", askEn:"How many species of mosquito are there in the world?",
-      min:0, max:5000, step:100, start:500, truth:3500, near:500, per:500, unit:"specie", legend:"= 500 specie", pre:"circa ", aria:"Quante specie di zanzare?",
+      min:0, max:5000, step:100, start:500, truth:3500, near:500, unit:"specie", pre:"circa ", aria:"Quante specie di zanzare?",
       fact:"Circa 3.500! Ma solo una quarantina portano la malaria.", factEn:"About 3,500! But only about forty carry malaria." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una scelta difficile" },
@@ -199,13 +194,13 @@ zanzare: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/ig-direwolf-restoration.avif", pos:"50% 50%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
+  next: { it:"Il ritorno del metalupo", en:"The return of the dire wolf", img:"../../images/cover-chi-lupi.jpg", pos:"50% 50%", alt:"Un lupo grigio guarda dritto verso di te", credit:"Cephas", url:"https://commons.wikimedia.org/wiki/File:Canis_lupus_PO.jpg",
     qEn:"Three white pups in Texas, twenty changes in fourteen genes, and a big question: is it really a dire wolf?" },
   words: [ { it:"la zanzara", en:"the mosquito" }, { it:"la gabbia", en:"the cage" }, { it:"la malattia", en:"the disease" }, { it:"scomparire", en:"to disappear" } ]
 },
 lupi: {
   meta: { id:"lupi", n:3, it:"Il ritorno del metalupo", en:"The return of the dire wolf", key:"lingualecta:crispr-chi:lupi:v1",
-    hero:"direwolf", nextId:"gemelle" },
+    hero:"coverLupi", nextId:"gemelle" },
   warm: [
     { it:"il lupo", en:"the wolf", c:["#6b7480","#4f5762","#3b4149"] },
     { it:"il cucciolo", en:"the pup, the puppy", c:["#c9a06a","#a37e4c","#7f6138"] },
@@ -328,7 +323,7 @@ gemelle: {
     ]},
     { type:"end" }
   ],
-  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.avif", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+  next: { it:"Chi decide?", en:"Who decides?", img:"../../images/2c742f916d27.jpg", pos:"50% 40%", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", credit:"Raffaello, pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
     qEn:"Is it safe? Is it fair? Who pays? Three questions, the rules around the world, and your own answer." },
   words: [ { it:"l'embrione", en:"the embryo" }, { it:"le gemelle", en:"the twin girls" }, { it:"la prigione", en:"the prison" }, { it:"nascere", en:"to be born" } ]
 },
@@ -466,14 +461,15 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
-  maiale:{ src:"../../images/ph-piglet.avif", alt:"Un maialino in piedi in un prato, alla luce del tramonto", pos:"28% 50%", cap:"Un maialino.", credit:"Basile Morin", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg" },
-  zanzara:{ src:"../../images/ph-mosquito.avif", alt:"Una zanzara Anopheles gambiae sulla pelle, molto da vicino", pos:"50% 50%", cap:"Anopheles gambiae, la zanzara della malaria.", credit:"CDC / James D. Gathany", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg" },
-  direwolf:{ src:"../../images/ig-direwolf-restoration.avif", alt:"Un disegno di un metalupo che cammina", pos:"50% 50%", cap:"Il metalupo, come lo immaginano gli scienziati.", credit:"Erwin S. Christman", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
-  lion:{ src:"../../images/ig-lion.avif", alt:"Foto 2", pos:"55% 40%", cap:"", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
+  coverLupi:{ src:"../../images/cover-chi-lupi.jpg", alt:"Un lupo grigio guarda dritto verso di te", pos:"50% 50%", cap:"Un lupo grigio.", credit:"Cephas", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Canis_lupus_PO.jpg" },
+  maiale:{ cover:"../../images/cover-chi-maiali.jpg", src:"../../images/ph-piglet.avif", alt:"Un maialino in piedi in un prato, alla luce del tramonto", pos:"28% 50%", cap:"Un maialino.", credit:"Basile Morin", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Standing_piglet_at_golden_hour_in_Don_Det_Laos.jpg" },
+  zanzara:{ cover:"../../images/cover-chi-zanzare.jpg", src:"../../images/ph-mosquito.avif", alt:"Una zanzara Anopheles gambiae sulla pelle, molto da vicino", pos:"50% 50%", cap:"Anopheles gambiae, la zanzara della malaria.", credit:"CDC / James D. Gathany", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg" },
+  direwolf:{ src:"../../images/ig-direwolf-restoration.jpg", alt:"Un disegno di un metalupo che cammina", pos:"50% 50%", cap:"Il metalupo, come lo immaginano gli scienziati.", credit:"Erwin S. Christman", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
+  lion:{ src:"../../images/ig-lion.jpg", alt:"Foto 2", pos:"55% 40%", cap:"", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
   mammut:{ src:"../../images/ig-mammut-909a3b.avif", alt:"Foto 3", pos:"50% 50%", cap:"", credit:"Royal BC Museum, Wikimedia Commons", license:"CC BY-SA", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
-  skullwall:{ src:"../../images/ig-direwolf-wall.avif", alt:"Un muro arancione con tanti crani di metalupo", pos:"50% 50%", cap:"Il muro dei crani di metalupo a La Brea, Los Angeles.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" },
+  skullwall:{ src:"../../images/ig-direwolf-wall.jpg", alt:"Un muro arancione con tanti crani di metalupo", pos:"50% 50%", cap:"Il muro dei crani di metalupo a La Brea, Los Angeles.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" },
   embrione:{ src:"../../images/cc-embrione.svg", alt:"Disegno: un embrione di quattro cellule", pos:"50% 45%", cap:"Un embrione di poche cellule.", credit:"", license:"", url:"" },
-  atene:{ src:"../../images/2c742f916d27.avif", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", pos:"50% 40%", cap:"La Scuola di Atene di Raffaello.", credit:"Raffaello, pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" }
+  atene:{ cover:"../../images/cover-chi-decide.jpg", src:"../../images/2c742f916d27.jpg", alt:"L'affresco di Raffaello La Scuola di Atene: filosofi che parlano sotto un grande arco", pos:"50% 40%", cap:"La Scuola di Atene di Raffaello.", credit:"Raffaello, pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" }
 };
 
 /* ============================================================
@@ -513,7 +509,7 @@ window.gdGo = function(d){
   el.querySelector("#gdsvg").innerHTML = gdScene(GD.g, d===0 ? GD.g : pg); el.querySelector(".ixc").textContent = `gen. ${GD.g+1}/6`;
   const info = el.querySelector(".ixinfo"); info.innerHTML = `<div><b data-say="${GDTXT[GD.g][0]}">${GDTXT[GD.g][0]}</b><i>${GDTXT[GD.g][1]}</i></div>`; info.classList.remove("ixin"); void info.offsetWidth; info.classList.add("ixin");
   const h = el.querySelector(".ixhint"); if(h) h.textContent = GD.g<5 ? "Tocca «Prossima generazione» qui sotto." : "Fatto! Ora puoi continuare.";
-  if(S.sound) try{ say(GDTXT[GD.g][0]); }catch(e){}
+  try{ say(GDTXT[GD.g][0]); }catch(e){}
 };
 /* the big bottom button moves this card on, step by step */
 STEPPERS.driveIx = { n:()=>6, get:()=>GD.g, label:"Prossima generazione", set:k=>gdGo(k - GD.g) };
@@ -579,8 +575,8 @@ const PRACTICE = {"maiali": {"words": [["il maiale", "the pig"], ["la fattoria",
 
 /* what to read next, once the course is finished */
 const RECS = [
-  { href:"../crispr/", it:"CRISPR: le forbici del DNA", en:"CRISPR", img:"../../images/971d735c0dce.avif" },
-  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/066d314705ca.jpg" },
+  { href:"../crispr/", it:"CRISPR: le forbici del DNA", en:"CRISPR", img:"../../images/cover-crispr-forbici.jpg" },
+  { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/cover-dna-modello.jpg" },
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
   { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" },
   { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" }

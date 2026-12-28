@@ -46,6 +46,8 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 
 `hero` → `warmup` → story cards with 3 questions and 1 grammar slot between them → `end`.
 
+- Cover: Italian title, English line, and one opening sentence (`INTRO`) **only in English**: what you will discover today, and in lesson 1 also what the course is about.
+- Every Italian title can be tapped word by word, like the text. So every word in a title needs a meaning in `GLOSS`, and every verb its English in `VERB_EN` (`ll-words.js`). `check.py` finds the missing ones.
 - First card: `label` with place and time, a drawing or photo, 2 sentences.
 - Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.
 - One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
@@ -55,8 +57,10 @@ An old course on the topic may exist in `app/courses/` or in the git history: re
 
 - Only free licences: public domain, CC0, CC BY, CC BY-SA. Wikimedia Commons first. Open the photo's own page and copy author, licence and address from there.
 - Look at every photo before you use it. Is it really the thing, is the subject visible on a phone, is it sharp?
+- **Covers are the most important photos.** Every lesson has its own: a beautiful, colourful photo of one clear thing you want to eat, touch or visit (a pizza, tomatoes on the plant, a fire in an oven). No old prints, portraits, diagrams, split pictures or heads that are cut off: those go inside the lesson. Commons marks its best ones as "Quality image" and "Featured picture": search there first.
+- **Every photo is sharp.** A cover fills the screen: an upright cut-out of about 1300 × 1800 px, saved as `images/cover-<course>-<lesson>.jpg` (at least 1400 px high). A photo in a lesson: 1200–1600 px wide, never under 900. Take the large original, never enlarge a small one. `check.py` warns about small photos. Original too small: choose another photo.
 - Ask before downloading: name, source and size, as one list for the whole course.
-- Save as `images/<short-name>.jpg`, long side about 1400 px, plus a smaller AVIF copy. The sandbox cannot make that one: give the user one command for all new photos, `bash tools/photos.sh images/a.jpg images/b.jpg`. The page then uses the `.avif`, and old phones get the `.jpg` by themselves. Until then, or where the script says so, use the `.jpg`.
+- Cut and scale with `tools/photo.swift` (the first lines say how), save as `images/<short-name>.jpg`, plus a smaller AVIF copy. The sandbox cannot make that one: give the user one command for all new photos, `bash tools/photos.sh images/a.jpg images/b.jpg`. The page then uses the `.avif`, and old phones get the `.jpg` by themselves. Until then, or where the script says so, use the `.jpg`.
 - `alt` says what is on the photo. `credit`, `license`, `url` always filled in.
 - No good photo: make a drawing. Never an AI picture of a real person, place or animal presented as real.
 

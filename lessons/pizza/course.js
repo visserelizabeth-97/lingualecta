@@ -24,14 +24,10 @@ const COURSE = {
 
 /* lesson intros, shown under the title */
 const INTRO = {
-  portafoglio: ["In questo corso scopri la storia della pizza, dalle strade di Napoli al forno a legna. Oggi c'è una pizza piegata in quattro, da mangiare per strada.",
-    "In this course you'll discover the story of pizza, from the streets of Naples to the wood-fired oven. Today there's a pizza folded in four, to eat in the street."],
-  pomodoro: ["Una pizza senza pomodoro? Oggi scopri come il pomodoro arriva dall'America in Italia.",
-    "A pizza without tomato? Today you'll find out how the tomato came from America to Italy."],
-  margherita: ["Oggi scopri la storia della Margherita: una pizza per una regina… o forse no?",
-    "Today you'll discover the story of the Margherita: a pizza for a queen… or maybe not?"],
-  forno: ["Oggi andiamo in pizzeria: ingredienti, impasto e forno a legna. Facciamo la pizza!",
-    "Today we go to a pizzeria: ingredients, dough and a wood-fired oven. Let's make a pizza!"]
+  portafoglio: "In this course you'll discover the story of pizza, from the streets of Naples to the wood-fired oven. Today there's a pizza folded in four, to eat in the street.",
+  pomodoro: "A pizza without tomato? Today you'll find out how the tomato came from America to Italy.",
+  margherita: "Today you'll discover the story of the Margherita: a pizza for a queen… or maybe not?",
+  forno: "Today we go to a pizzeria: ingredients, dough and a wood-fired oven. Let's make a pizza!"
 };
 
 /* the small drawing on the warm-up cards */
@@ -49,7 +45,7 @@ const LESSONS = {
   /* lesson 1: Pizza a portafoglio */
   portafoglio: {
   meta: { id:"portafoglio", n:1, it:"Pizza a portafoglio", en:"Street pizza in old Naples", key:"lingualecta:pizza:portafoglio:v1",
-  hero:"venditore", nextId:"pomodoro", spotPhoto:"venditore" },
+  hero:"coverPortafoglio", nextId:"pomodoro", spotPhoto:"venditore" },
   warm: [
   { it:"la pizza", en:"pizza", c:["#d9663f","#a8432a","#86331f"] },
   { it:"il venditore", en:"the seller", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -343,7 +339,7 @@ forno: {
     ]},
     /* question 3 · format D "Fai una stima" */
     { type:"quiz", q:"stima", cta:"Continua", ask:"Quanti gradi ci sono nel forno a legna?", askEn:"How many degrees is it in the wood-fired oven?",
-      min:0, max:600, step:10, start:200, truth:485, near:40, per:50, unit:"gradi", legend:"= 50 gradi", pre:"circa ", aria:"Quanti gradi?",
+      min:0, max:600, step:10, start:200, truth:485, near:40, unit:"gradi", pre:"circa ", aria:"Quanti gradi?",
       fact:"Circa 485 gradi! Il forno di casa, invece, arriva a circa 250 gradi.", factEn:"About 485 degrees! A home oven, on the other hand, only gets to about 250 degrees." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Velocissima!" },
@@ -427,13 +423,14 @@ const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", 
    PHOTOS
    ============================================================ */
 const PHOTOS = {
+  coverPortafoglio:{ src:"../../images/cover-pizza-portafoglio.jpg", alt:"Una pizza napoletana con pomodoro, mozzarella, basilico e il bordo alto con macchie scure", pos:"50% 50%", cap:"Una pizza napoletana.", credit:"Gatorfan252525", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_in_Fort_Lauderdale,_Florida.jpg" },
   venditore:{ src:"../../images/pizza-venditore-1858.avif", alt:"Una stampa antica a colori: un venditore di pizze con il cappello e una sciarpa, dietro un tavolo con le pizze, un coltello e una lanterna", pos:"50% 8%", cap:"Il pizzaiuolo, da «Usi e costumi di Napoli», 1858.", credit:"Francesco De Bourcard · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:BOURCARD(1858)_p2.172_-_IL_PIZZAIUOLO.jpg" },
-  sanmarzano:{ src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 30%", cap:"Pomodori San Marzano sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
-  margherita:{ src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza Margherita.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" },
-  regina:{ src:"../../images/pizza-regina.avif", alt:"Una vecchia foto in bianco e nero: la regina Margherita con una corona di perle e tante collane", pos:"50% 20%", cap:"La regina Margherita di Savoia, nell'Ottocento.", credit:"H. Le Lieure · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Queen_Margharitha_di_Savoia.jpg" },
+  sanmarzano:{ cover:"../../images/cover-pizza-pomodoro.jpg", src:"../../images/pizza-sanmarzano.avif", alt:"Pomodori lunghi su una pianta: alcuni sono rossi, altri ancora verdi", pos:"50% 30%", cap:"Pomodori San Marzano sulla pianta.", credit:"Goldlocki", license:"GFDL", url:"https://commons.wikimedia.org/wiki/File:TomateSanMarzano.jpg" },
+  margherita:{ cover:"../../images/cover-pizza-margherita.jpg", src:"../../images/pizza-margherita.avif", alt:"Una pizza Margherita con pomodoro, mozzarella e foglie di basilico", pos:"50% 50%", cap:"Una pizza Margherita.", credit:"Stu Spivack", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Pizza_Margherita_stu_spivack.jpg" },
+  regina:{ src:"../../images/pizza-regina.jpg", alt:"Una vecchia foto in bianco e nero: la regina Margherita con una corona di perle e tante collane", pos:"50% 20%", cap:"La regina Margherita di Savoia, nell'Ottocento.", credit:"H. Le Lieure · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Queen_Margharitha_di_Savoia.jpg" },
   pizzaiolo:{ src:"../../images/pizza-pizzaiolo.avif", alt:"Un pizzaiolo con il cappello bianco mette la pizza nel forno a legna con una lunga pala", pos:"50% 40%", cap:"Un pizzaiolo al forno a legna.", credit:"Dimitri Neyt · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg" },
-  damichele:{ src:"../../images/pizza-da-michele.avif", alt:"Una pizza napoletana vista dall'alto: pomodoro, mozzarella, una foglia di basilico e il bordo alto con macchie scure", pos:"50% 50%", cap:"Una pizza dell'Antica Pizzeria da Michele, a Napoli.", credit:"Leandro Neumann Ciuffo", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg" },
-  forno:{ src:"../../images/pizza-forno.avif", alt:"Un forno a legna rotondo con piccole piastrelle rosse, il fuoco acceso dentro e una pala di metallo", pos:"50% 45%", cap:"Un forno a legna per la pizza.", credit:"Zacatillo1", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" }
+  damichele:{ src:"../../images/pizza-da-michele.jpg", alt:"Una pizza napoletana vista dall'alto: pomodoro, mozzarella, una foglia di basilico e il bordo alto con macchie scure", pos:"50% 50%", cap:"Una pizza dell'Antica Pizzeria da Michele, a Napoli.", credit:"Leandro Neumann Ciuffo", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg" },
+  forno:{ cover:"../../images/cover-pizza-forno.jpg", src:"../../images/pizza-forno.avif", alt:"Un forno a legna rotondo con piccole piastrelle rosse, il fuoco acceso dentro e una pala di metallo", pos:"50% 45%", cap:"Un forno a legna per la pizza.", credit:"Zacatillo1", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg" }
 };
 
 /* ============================================================
@@ -544,7 +541,7 @@ const PRACTICE = {"portafoglio": {"words": [["la pizza", "pizza"], ["il venditor
 const RECS = [
   { href:"../pasta/", it:"I segreti della pasta", en:"Secrets of Italian pasta", img:"../../images/4783cecb1a94.avif" },
   { href:"../animali-era-glaciale/", it:"Gli animali dell'era glaciale", en:"Ice Age Animals", img:"../../images/ig-mammut-909a3b.avif" },
-  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" }
+  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.jpg" }
 ];
 
 /* ============================================================

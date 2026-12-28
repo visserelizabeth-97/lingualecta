@@ -280,7 +280,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-gem",
-     "src":"images/mk-gem-3f2a1c.avif",
+     "src":"images/mk-gem-3f2a1c.jpg",
      "title":"Vintage diamond engagement ring.jpg",
      "creator":"CatherineLewis1976",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
@@ -591,7 +591,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mk-gem",
-     "src":"images/mk-gem-3f2a1c.avif",
+     "src":"images/mk-gem-3f2a1c.jpg",
      "title":"Vintage diamond engagement ring.jpg",
      "creator":"CatherineLewis1976",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
@@ -886,7 +886,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-ad",
-     "src":"images/mc-chesterfield-1923.avif",
+     "src":"images/mc-chesterfield-1923.jpg",
      "title":"Chesterfield ad 1923-03.png",
      "creator":"Liggett & Myers Tobacco Co.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Chesterfield_ad_1923-03.png",
@@ -899,7 +899,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-cowboy",
-     "src":"images/mc-monument-valley.avif",
+     "src":"images/mc-monument-valley.jpg",
      "title":"00 5891 Monument Valley. - Navajo Indian Reservation.jpg",
      "creator":"W. Bulach",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:00_5891_Monument_Valley._-_Navajo_Indian_Reservation.jpg",
@@ -925,7 +925,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-camel",
-     "src":"images/mc-camel-doctors.avif",
+     "src":"images/mc-camel-doctors.jpg",
      "title":"More Doctors Smoke Camels.jpg",
      "creator":"Internet Archive Book Images (Ladies' Home Journal, 1948)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:More_Doctors_Smoke_Camels.jpg",
@@ -1221,7 +1221,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-ad",
-     "src":"images/mc-chesterfield-1923.avif",
+     "src":"images/mc-chesterfield-1923.jpg",
      "title":"Chesterfield ad 1923-03.png",
      "creator":"Liggett & Myers Tobacco Co.",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Chesterfield_ad_1923-03.png",
@@ -1234,7 +1234,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-cowboy",
-     "src":"images/mc-monument-valley.avif",
+     "src":"images/mc-monument-valley.jpg",
      "title":"00 5891 Monument Valley. - Navajo Indian Reservation.jpg",
      "creator":"W. Bulach",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:00_5891_Monument_Valley._-_Navajo_Indian_Reservation.jpg",
@@ -1260,7 +1260,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"mc-camel",
-     "src":"images/mc-camel-doctors.avif",
+     "src":"images/mc-camel-doctors.jpg",
      "title":"More Doctors Smoke Camels.jpg",
      "creator":"Internet Archive Book Images (Ladies' Home Journal, 1948)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:More_Doctors_Smoke_Camels.jpg",
@@ -1565,7 +1565,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"cc-bottle",
-     "src":"images/cc-ad-1924.avif",
+     "src":"images/cc-ad-1924.jpg",
      "title":"Coca-Cola ad 1924-04.png",
      "creator":"The Coca-Cola Company (1924)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Coca-Cola_ad_1924-04.png",
@@ -1881,7 +1881,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"cc-bottle",
-     "src":"images/cc-ad-1924.avif",
+     "src":"images/cc-ad-1924.jpg",
      "title":"Coca-Cola ad 1924-04.png",
      "creator":"The Coca-Cola Company (1924)",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Coca-Cola_ad_1924-04.png",
@@ -2186,7 +2186,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"ce-flakes",
-     "src":"images/ce-cornflakes.avif",
+     "src":"images/ce-cornflakes.jpg",
      "title":"Corn flakes in a bowl.jpg",
      "creator":"JIP",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Corn_flakes_in_a_bowl.jpg",
@@ -2476,7 +2476,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"ce-flakes",
-     "src":"images/ce-cornflakes.avif",
+     "src":"images/ce-cornflakes.jpg",
      "title":"Corn flakes in a bowl.jpg",
      "creator":"JIP",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Corn_flakes_in_a_bowl.jpg",
@@ -2757,7 +2757,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"bo-basket",
-     "src":"images/bo-basket.avif",
+     "src":"images/bo-basket.jpg",
      "title":"Locally made hand bag in Ghana.jpg",
      "creator":"Hasslaebetch",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Locally_made_hand_bag_in_Ghana.jpg",
@@ -3036,7 +3036,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"bo-basket",
-     "src":"images/bo-basket.avif",
+     "src":"images/bo-basket.jpg",
      "title":"Locally made hand bag in Ghana.jpg",
      "creator":"Hasslaebetch",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Locally_made_hand_bag_in_Ghana.jpg",
@@ -3330,7 +3330,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"rb-capsule",
-     "src":"images/rb-capsule.avif",
+     "src":"images/rb-capsule.jpg",
      "title":"Capsule from Sage Cheshire CAP1 'N502FB Red Bull Stratos' (51263864727).jpg",
      "creator":"Alan Wilson from Peterborough, Cambs, UK",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Capsule_from_Sage_Cheshire_CAP1_%E2%80%98N502FB_Red_Bull_Stratos%E2%80%99_(51263864727).jpg",
@@ -3632,7 +3632,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"rb-capsule",
-     "src":"images/rb-capsule.avif",
+     "src":"images/rb-capsule.jpg",
      "title":"Capsule from Sage Cheshire CAP1 'N502FB Red Bull Stratos' (51263864727).jpg",
      "creator":"Alan Wilson from Peterborough, Cambs, UK",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Capsule_from_Sage_Cheshire_CAP1_%E2%80%98N502FB_Red_Bull_Stratos%E2%80%99_(51263864727).jpg",
@@ -3921,7 +3921,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"sv-hayez",
-     "src":"images/sv-hayez.avif",
+     "src":"images/sv-hayez.jpg",
      "title":"El Beso (Pinacoteca de Brera, Milán, 1859).jpg",
      "creator":"Francesco Hayez",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg",
@@ -3934,7 +3934,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"sv-baci",
-     "src":"images/sv-baci.avif",
+     "src":"images/sv-baci.jpg",
      "title":"Baci perugina.jpg",
      "creator":"Fabuio",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Baci_perugina.jpg",
@@ -4225,7 +4225,7 @@ LLAPP.course("marketing",{
    "images":[
     {
      "id":"sv-hayez",
-     "src":"images/sv-hayez.avif",
+     "src":"images/sv-hayez.jpg",
      "title":"El Beso (Pinacoteca de Brera, Milán, 1859).jpg",
      "creator":"Francesco Hayez",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg",
@@ -4238,7 +4238,7 @@ LLAPP.course("marketing",{
     },
     {
      "id":"sv-baci",
-     "src":"images/sv-baci.avif",
+     "src":"images/sv-baci.jpg",
      "title":"Baci perugina.jpg",
      "creator":"Fabuio",
      "sourceUrl":"https://commons.wikimedia.org/wiki/File:Baci_perugina.jpg",

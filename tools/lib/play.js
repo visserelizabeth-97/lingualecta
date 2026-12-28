@@ -19,7 +19,7 @@ var MISS={};(function(){var o=words;words=function(t){var r=o.apply(this,argumen
 var COV={};(globalThis.__FN||[]).forEach(n=>{var f=globalThis[n];if(typeof f==="function"){COV[n]=0;var w=function(...a){COV[n]++;return f.apply(this,a)};try{globalThis[n]=w}catch(e){}}});
 snap("load");
 var rs=+A[4]||1,rnd=n=>{rs=(rs*48271)%2147483647;return rs%n};
-var SKIP=/^(closeBtn|soundBtn|enTop|rdGo|rdPause|rdStop|go)$/;
+var SKIP=/^(closeBtn|enTop|rdGo|rdPause|rdStop|go)$/;
 function cands(){var root=document.querySelector(".sheet-back,.pq-sheet")||null;if(!root){var pr=document.getElementById("prBox");if(pr&&!pr.hidden)root=pr}
  if(!root){var ss=document.querySelectorAll("#view section");root=ss[ss.length-1]||document.getElementById("view")}
  var l=root.querySelectorAll("*").filter(e=>!e.disabled&&!SKIP.test(e.id)&&!e.closest("[hidden]")&&(typeof e.onclick==="function"||e.at.has("onclick")||e.localName==="input"||e.localName==="button"||(e._l&&e._l.click)));
@@ -32,7 +32,7 @@ function goVisible(){var g=document.getElementById("go"),c=document.querySelecto
 if(A[5]==="course"){try{course()}catch(e){OUT.push("  !! "+e)}__advance(500);snap("course()");for(var i=0;i<40;i++)if(!act())break;document.getElementById("closeBtn").click();__advance(300);snap("close")}
 else{
  var guardN=0;while(guardN++<70){var st0=S.step,n=6+rnd(5);for(var i=0;i<n;i++)if(!act())break;
-  if(guardN===3){["enTop","rdGo","rdPause","rdPause","rdStop","soundBtn"].forEach(id=>{var b=document.getElementById(id);if(b){__fire(b,"click");__advance(300);snap("top "+id)}})}
+  if(guardN===3){["enTop","rdGo","rdPause","rdPause","rdStop"].forEach(id=>{var b=document.getElementById(id);if(b){__fire(b,"click");__advance(300);snap("top "+id)}})}
   for(var i=0;i<40&&typeof quizDone==="function"&&STEPS[S.step]&&STEPS[S.step].type==="quiz"&&!quizDone(STEPS[S.step],S.qa[S.step]);i++)if(!act())break;
   var pb=document.getElementById("prBox");if(pb&&!pb.hidden){for(var i=0;i<60&&!pb.hidden;i++)act();if(!pb.hidden){prClose();__advance(100);snap("prClose")}}
   document.querySelectorAll(".sheet-back").forEach(x=>{__fire(x,"click")});__fire(document,"keydown",{key:"Escape"});

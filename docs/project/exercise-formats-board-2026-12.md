@@ -9,7 +9,7 @@ Canvas: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua (25 phones, 6 rows)
 - Trova l'errore: no Grammar Spotlight strip on the exercise.
 - Scrivi la parola: no "La parola che manca" label.
 - Chi sono? (riddle): the fox says "Solve the riddle." in English. The main button is "Give me a hint" (next clue, then crosses out a wrong answer) until the right answer is chosen, then "Continua". Wrong taps say "prova ancora".
-- Fai una stima: short question ("Quanto era alto un mammut?"). Slider makes a mammoth grow next to a person; a moving hand shows the drag. Answer: about 3 m.
+- Fai una stima: short question ("Quanto era alto un mammut?"). Slider makes a mammoth grow next to a person; a moving hand shows the drag. Answer: about 3 m. No dots with a legend («● = 50 gradi»): only the big number and the slider (28 Dec 2026).
 - Era o aveva: 2 sentences only.
 - Quale foto: "Dov'è la casa di ossa?", with bigger, brighter photos.
 

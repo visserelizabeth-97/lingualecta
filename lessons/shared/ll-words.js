@@ -263,7 +263,16 @@ const GLOSS = {
   "volta":"time (la prima volta = the first time)", "volte":"times (tante volte = many times)", "vota":"votes", "votano":"vote", "votare":"to vote", "voto":"vote",
   "vulcano":"volcano", "vuoi":"you want", "vuol":"wants (vuol dire = means)", "vuol dire":"means", "vuole":"wants (volere = to want)", "watson":"Watson (a name)",
   "wilkins":"Wilkins (a name)", "x":"X", "yogurt":"yogurt", "york":"New York (a city)", "zampe":"paws, legs", "zanna":"tusk", "zanne":"tusks", "zanzara":"mosquito", "zanzare":"mosquitoes",
-  "zio":"uncle", "zoom":"zoom", "zuppe":"soups", "è":"is", "è il contrario":"it's the other way round", "è nata":"was born"
+  "zio":"uncle", "zoom":"zoom", "zuppe":"soups", "è":"is", "è il contrario":"it's the other way round", "è nata":"was born",
+  /* words from the titles */
+  "abbina":"match! (abbinare = to match)", "aperta":"open", "ben":"well (ben fatto! = well done!)", "bene":"well, good", "bucato":"laundry, washing", "cambiamo":"we change, let's change (cambiare)", "completa":"complete! (completare = to complete)",
+  "completata":"completed", "continua":"continue; continues (continuare)", "controllo":"check, control", "crede":"believes (credere)", "dagli":"from the, by the", "dice":"says (dire)", "difficoltà":"difficulty, trouble",
+  "diversa":"different", "diversi":"different", "domanda":"question", "favore":"favour (per favore = please)", "fine":"end", "finita":"finished", "foto":"photo, photos",
+  "frase":"sentence", "idea":"idea", "insetto":"insect", "inventato":"invented (inventare)", "misteriosa":"mysterious", "nera":"black", "ordine":"order (mettere in ordine = to put in order)",
+  "parla":"speaks, talks (parlare)", "pazzesca":"crazy", "pericolosi":"dangerous", "pista":"track, racetrack", "proboscide":"trunk (of an elephant)", "processo":"trial (in court); process", "protetto":"protected",
+  "ravioli":"ravioli (filled pasta)", "riparazione":"repair", "ripeti":"repeat! (ripetere = to repeat)", "scegli":"choose! (scegliere = to choose)", "scelta":"choice", "scrivi":"write! (scrivere = to write)", "silenzio":"silence",
+  "simili":"similar", "sorpresa":"surprise", "storie":"stories", "teste":"heads", "tocca":"tap!, touch! (toccare = to touch)", "tranquilla":"quiet, calm", "va":"goes (andare); va bene = is right, is fine",
+  "visitare":"to visit", "visto":"seen (vedere)"
 };
 
 /* verbs: which verb each word form belongs to */
@@ -358,7 +367,7 @@ const VERBS = (()=>{
   chiamarsi:{ en:"to be called", t:[L("mi chiamo,ti chiami,si chiama,ci chiamiamo,vi chiamate,si chiamano"),L("mi sono chiamato/a,ti sei chiamato/a,si è chiamato/a,ci siamo chiamati/e,vi siete chiamati/e,si sono chiamati/e"),L("mi chiamavo,ti chiamavi,si chiamava,ci chiamavamo,vi chiamavate,si chiamavano")] },
   raccontare:{ en:"to tell", t:are("raccont") }, portare:{ en:"to bring, to carry", t:are("port") }, mandare:{ en:"to send", t:are("mand") },
   mangiare:{ en:"to eat", t:[L("mangio,mangi,mangia,mangiamo,mangiate,mangiano"),L("ho mangiato,hai mangiato,ha mangiato,abbiamo mangiato,avete mangiato,hanno mangiato"),L("mangiavo,mangiavi,mangiava,mangiavamo,mangiavate,mangiavano")] },
-  trovare:{ en:"to find", t:are("trov") }, inventare:{ en:"to invent", t:are("invent") }, costare:{ en:"to cost", t:are("cost") },
+  trovare:{ en:"to find", t:are("trov") }, inventare:{ en:"to invent", t:are("invent") }, costare:{ en:"to cost", t:Object.assign(are("cost"), { 1:L("sono costato/a,sei costato/a,è costato/a,siamo costati/e,siete costati/e,sono costati/e") }) },
   asciugare:{ en:"to dry", t:[L("asciugo,asciughi,asciuga,asciughiamo,asciugate,asciugano"),L("ho asciugato,hai asciugato,ha asciugato,abbiamo asciugato,avete asciugato,hanno asciugato"),L("asciugavo,asciugavi,asciugava,asciugavamo,asciugavate,asciugavano")] },
   durare:{ en:"to last", t:are("dur") }, alzare:{ en:"to lift", t:are("alz") }, cucinare:{ en:"to cook", t:are("cucin") },
   tagliare:{ en:"to cut", t:[L("taglio,tagli,taglia,tagliamo,tagliate,tagliano"),L("ho tagliato,hai tagliato,ha tagliato,abbiamo tagliato,avete tagliato,hanno tagliato"),L("tagliavo,tagliavi,tagliava,tagliavamo,tagliavate,tagliavano")] },
@@ -451,3 +460,39 @@ const VERBS = (()=>{
   add("giocare", v("to play","gioco,giochi,gioca,giochiamo,giocate,giocano","giocato","giocavo,giocavi,giocava,giocavamo,giocavate,giocavano"));
   add("nascere", v("to be born","nasco,nasci,nasce,nasciamo,nascete,nascono","nato","nascevo,nascevi,nasceva,nascevamo,nascevate,nascevano","e"));
 })();
+
+/* The English next to each verb form: verbEn("andare", tense 0-2, person 0-5) → "I go".
+   One entry per verb: "go,went" (leave the past out when it is regular: "walk").
+   be … = am/is/was · * = I knew, not "I used to know" · it: = he/she makes no sense here · third part = another meaning in the passato */
+const VERB_EN = {
+  essere:"be", avere:"have,had*", fare:"do,did", andare:"go,went", stare:"stay", sapere:"know,knew*,found out", dire:"say,said", volere:"want*", sentire:"hear,heard",
+  toccare:"touch", vedere:"see,saw", vivere:"live", dormire:"sleep,slept", camminare:"walk", cacciare:"hunt", nevicare:"it:snow", arrabbiarsi:"get angry,got angry",
+  sbagliare:"make a mistake,made a mistake", dovere:"have to,had to*", venire:"come,came", uscire:"go out,went out", nascere:"be born", scrivere:"write,wrote", mettere:"put,put",
+  scendere:"go down,went down", prendere:"take,took", aggiungere:"add", cuocere:"cook", spegnere:"turn off,turned off", bollire:"boil", servire:"serve", partire:"leave,left",
+  preferire:"prefer,preferred*", vendere:"sell,sold", sbattere:"beat,beat", tornare:"come back,came back", arrivare:"arrive", diventare:"become,became", chiamarsi:"be called",
+  raccontare:"tell,told", portare:"bring,brought", mandare:"send,sent", mangiare:"eat,ate", trovare:"find,found", inventare:"invent", costare:"it:cost,cost", asciugare:"dry",
+  durare:"it:last", alzare:"lift", cucinare:"cook", tagliare:"cut,cut", mescolare:"stir,stirred", guardare:"look", usare:"use", pensare:"think,thought*", cominciare:"begin,began",
+  bastare:"it:be enough", sembrare:"seem*", piegare:"fold", piacere:"be liked", comprare:"buy,bought", chiamare:"call", preparare:"prepare", provare:"try", lavorare:"work", riposare:"rest",
+  impastare:"knead", girare:"turn", scivolare:"slide,slid", allargare:"stretch", credere:"believe*", crescere:"grow,grew", scegliere:"choose,chose", descrivere:"describe", mancare:"be missing",
+  parlare:"speak,spoke", fotografare:"photograph", mostrare:"show", studiare:"study", cambiare:"change", copiare:"copy", leggere:"read,read", scoprire:"discover", correggere:"correct",
+  decidere:"decide", vincere:"win,won", costruire:"build,built", aprire:"open", morire:"die", succedere:"it:happen", difendere:"defend", potere:"can,could*", conoscere:"know,knew*,met",
+  muovere:"move", aiutare:"help", ricordare:"remember*", stampare:"print", attaccare:"attack", conservare:"keep,kept", controllare:"check", pubblicare:"publish", trasformare:"transform",
+  funzionare:"work", colorare:"colour", amare:"love*", ripetere:"repeat", riconoscere:"recognise", sopravvivere:"survive", incontrare:"meet,met", riparare:"repair", approvare:"approve",
+  sperare:"hope*", viaggiare:"travel,travelled", perdere:"lose,lost", ricevere:"receive", guarire:"get better,got better", pulire:"clean", giocare:"play",
+  "volere dire":"mean,meant*", muoversi:"move", pesare:"weigh*", cercare:"look for,looked for", spostare:"move", entrare:"enter", restare:"stay", tirare:"pull", sparire:"disappear", separarsi:"split up,split up"
+};
+function verbEn(lemma, t, i){
+  let e = VERB_EN[lemma]; if(!e) return "";
+  const it = e.startsWith("it:"); if(it) e = e.slice(3);
+  const state = e.includes("*"), [base, irr, found] = e.replace("*","").split(",");
+  const who = it && i===2 ? "it" : ["I","you","he/she","we","you (all)","they"][i], third = i===2;
+  const [v, ...more] = base.split(" "), rest = more.length ? " " + more.join(" ") : "";
+  if(v==="be") return `${who} ${t===0 ? ["am","are","is","are","are","are"][i] : i===0||third ? "was" : "were"}${rest}`;
+  if(t===0){
+    if(!third || v==="can") return `${who} ${base}`;
+    return `${who} ${v==="have" ? "has" : /(s|sh|ch|x|z|o)$/.test(v) ? v+"es" : /[^aeiou]y$/.test(v) ? v.slice(0,-1)+"ies" : v+"s"}${rest}`;
+  }
+  const past = irr || (/e$/.test(v) ? v+"d" : /[^aeiou]y$/.test(v) ? v.slice(0,-1)+"ied" : v+"ed") + rest;
+  if(t===1) return `${who} ${found || past}`;
+  return `${who} ${state ? past : "used to " + base}`;
+}

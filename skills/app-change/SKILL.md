@@ -33,6 +33,8 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Paper `#f7f2e8`, card `#fffcf6`, ink `#1f1a15`, muted `#7a6d60`, line `#e2d7c4`. Terracotta for the main button. Lessons have their own course colour.
 - Inter everywhere in the app; only the logo has a serif. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
+- At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
+- Verb forms: one list, io to loro from top to bottom, on every line the Italian on the left and its English on the right.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
 - Nothing blocks a learner: "I can't listen right now", "Maybe later", "Continue anyway".
 - Rewards may be festive; everything else moves shortly and only to explain. Respect `prefers-reduced-motion`.
