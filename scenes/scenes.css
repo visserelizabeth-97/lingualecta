@@ -229,7 +229,9 @@ img,svg{display:block;max-width:100%}
 .mt button{width:100%;min-height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 10px;line-height:1.2}
 .ms{color:var(--v)}
 .ms span,.txt .ms svg{display:none}
-.txt .ms span{display:block;color:var(--ink)}
+.txt .ms span,.ms.ok span{display:block;color:var(--ink)}
+.ms.ok svg{display:none}
+.ms.ok span{color:inherit}
 .ms.on{border-color:var(--v)!important;background:var(--vs)!important}
 .mt .ok{border-color:#c4dcc4;background:#e3f0e3;color:#215a2b;opacity:.75}
 .chs{display:grid;gap:10px}
@@ -378,6 +380,8 @@ img,svg{display:block;max-width:100%}
 .nws{margin-top:28px}.nws>h2{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 /* the sentence you are building stays in sight while you choose the words */
+.sent b{font-weight:600;color:var(--vd)}
+.hole{display:inline-block;width:5.2em;height:1.1em;margin:0 3px;border-bottom:2px solid var(--v);vertical-align:-.15em}
 .tua .sent{position:sticky;top:-6px;z-index:1;background:var(--paper);padding:8px 0 10px}
 .sent{font-size:18px;font-weight:500;text-align:center;line-height:1.35}
 /* after you choose a line of the menu only that line stays, so there is room to say it */

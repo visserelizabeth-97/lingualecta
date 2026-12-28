@@ -239,7 +239,7 @@ const GAP = (a, b, w = 7) => el(`<p class="gap" lang="it">${a ? esc(a) + " " : "
 
 /* ---------- the formats ---------- */
 const F = {
-  /* 4 words in 2 columns: the sounds on the left, the meanings on the right. The Italian word is never next to the loudspeaker; "I can't listen" puts it in its place */
+  /* 4 words in 2 columns: the sounds on the left, the meanings on the right. The Italian word is never next to the loudspeaker: it takes its place after a right answer, or after "I can't listen" */
   match: own => Object.assign(async p => { const back = p.big ? null : LS.due("w").find(w => w.en && !own.some(x => x[0] === w.v)), pairs = back ? [...own.slice(0, 3), [back.v, back.en]] : own, bad = new Set(); head(p, "Hear a word. Tap what it means."); const N = pairs.map((_, i) => i);
     const g = p.add(el(`<div class="mt"><div>${shuffle(N).map(i => `<button class="ms" data-i="${i}" aria-label="Sound">${ic(I.sound, 24)}<span lang="it">${esc(pairs[i][0])}</span></button>`).join("")}</div><div>${shuffle(N).map(i => `<button class="mw" data-i="${i}">${esc(pairs[i][1])}</button>`).join("")}</div></div>`)), S = $$(".ms", g);
     let cur = null, first = true; const pick = b => { S.forEach(x => x.classList.remove("on")); cur = b; if (!b) return; b.classList.add("on"); speak(pairs[b.dataset.i][0]); }, next = () => pick(S.find(x => !x.disabled));
@@ -330,11 +330,13 @@ const F = {
     const w = v => o.test(norm(v)) && nw(v).length > 1, r = await sayOrType(p, { answer: o.it, heard: w, wrote: w, hint: () => o.help }); $$(".sot", p.box).forEach(x => x.remove()); if (!r) p.wrong = true;
     p.me(o.it, o.en); await speak(o.it); p.chk(t); await p.them(who, o.re[0], o.re[1]); },
 
-  /* choose your opinion and say it. sentence(a, b) and english(a, b) build it; re(i) = what they say back */
-  opinion: (who, q, qEn, A, B, sentence, english, re) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); const h = head(p, "What do you think? Say it."), d = p.add(el("<div class='tua'></div>")); let a = 0, b = 0;
+  /* the sentence starts with 2 blanks. Choose one thing from each row; when both are filled, say it. sentence(a, b) and english(a, b) build it; re(i) = what they say back */
+  opinion: (who, q, qEn, A, B, sentence, english, re) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); const h = head(p, "What do you think? Fill in the blanks."), d = p.add(el("<div class='tua'></div>")); let a = -1, b = -1;
     d.innerHTML = `<p class="sent" lang="it"></p><div class="chips">${A.map(x => `<button>${x[0]}</button>`).join("")}</div><div class="chips">${B.map(x => `<button>${x[0]}</button>`).join("")}</div>`;
-    const [c1, c2] = $$(".chips", d), it = () => sentence(A[a][0], B[b][0]), draw = () => { $(".sent", d).textContent = it(); $$("button", c1).forEach((x, i) => x.setAttribute("aria-pressed", i === a)); $$("button", c2).forEach((x, i) => x.setAttribute("aria-pressed", i === b)); };
-    $$("button", c1).forEach((x, i) => x.onclick = () => { a = i; draw(); speak(A[i][0]); }); $$("button", c2).forEach((x, i) => x.onclick = () => { b = i; draw(); speak(B[i][0]); }); draw();
+    const [c1, c2] = $$(".chips", d), it = () => sentence(A[a][0], B[b][0]), full = () => a > -1 && b > -1, hole = (X, i) => i < 0 ? '<span class="hole" role="img" aria-label="blank"></span>' : `<b>${esc(X[i][0])}</b>`,
+      draw = () => { $(".sent", d).innerHTML = esc(sentence("\u0001", "\u0002")).replace("\u0001", () => hole(A, a)).replace("\u0002", () => hole(B, b)); if (full()) { $("b", h).textContent = "Now say it."; done(); } $$("button", c1).forEach((x, i) => x.setAttribute("aria-pressed", i === a)); $$("button", c2).forEach((x, i) => x.setAttribute("aria-pressed", i === b)); };
+    let done; const both = new Promise(r => { done = r; });
+    $$("button", c1).forEach((x, i) => x.onclick = () => { a = i; draw(); speak(A[i][0]); }); $$("button", c2).forEach((x, i) => x.onclick = () => { b = i; draw(); speak(B[i][0]); }); draw(); await both; p.chk(t);
     await sayOrType(p, { get answer() { return it(); }, heard: g => said(g, [it()]), wrote: v => fits(v, [it()]), hint: v => holes(v, [it()]) }); p.chk(t); d.remove(); $$(".sot", p.box).forEach(x => x.remove()); h.remove();
     p.me(it(), english(A[a][1], B[b][1])); await speak(it()); p.chk(t); await p.them(who, ...re(a)); }
 };

@@ -90,7 +90,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 Built (`remember` and `due` in `ll-scenes.js`): a word, an exercise or a saved phrase comes back after 1 day, 3 days, 1 week and 3 weeks. Wrong: back the next day.
 
-- "Match by ear" has 4 words in 2 columns, loudspeakers on the left and meanings on the right, never the Italian word next to the loudspeaker (chosen by the user). A word that is due takes the place of the last one.
+- "Match by ear" has 4 words in 2 columns, loudspeakers on the left and meanings on the right, never the Italian word next to the loudspeaker: after a right answer the word takes its place (chosen by the user). "What do you think?" starts with 2 blanks in the sentence, and the button "Speak" comes when both are filled. A word that is due takes the place of the last one.
 - A miniscene gets one exercise extra that went wrong in another scene ("From an earlier scene"), or else a saved phrase to say.
 - The grammar step is the weakest one that the learner has met.
 

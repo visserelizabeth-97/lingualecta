@@ -4,7 +4,7 @@ All approved by the user. There are 19, one set for both kinds of scenes: 17 can
 
 | Nr | Format | What you do | In | How to write it |
 |---|---|---|---|---|
-| 1 | Match by ear | hear a word, tap what it means | M B | `F.match([["la strada", "the street"], …])`, always 4 words, in 2 columns: loudspeakers and meanings. The Italian word is never next to the loudspeaker. A word that was hard before takes the place of the last one |
+| 1 | Match by ear | hear a word, tap what it means | M B | `F.match([["la strada", "the street"], …])`, always 4 words, in 2 columns: loudspeakers and meanings. The Italian word is never next to the loudspeaker: after a right answer it takes its place. A word that was hard before takes the place of the last one |
 | 2 | Put in order | build the sentence | M B | `F.order(it, en, [3 wrong words], "From lesson 1", [who, answer, English])` |
 | 3 | Write the missing word | type the word, no choices | M B T | `F.gap(before, word, after, en, { who, alts })` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose(it, en, [3 sentences], who)` |
@@ -17,7 +17,7 @@ All approved by the user. There are 19, one set for both kinds of scenes: 17 can
 | 11 | The next table | listen to two people: whose is it? | M B | `F.whose([[who, it, en], …], title, [2 names], [{ pic, label, who:0 or 1 }])` |
 | 12 | The shopping list | listen and take the right things | M B | `F.list(who, it, en, title, [[drawing, "il sale", 1 = take it], …], [answer, English])`. Drawings: `ING` |
 | 13 | Send a message | type a message, ticks show what to say | M B T | `F.msg(who, it, en, [[what to say, /pattern/], …], example, en, [answer, English])` |
-| 14 | What do you think? | choose your opinion and say it | B | `F.opinion(who, it, en, list, list, sentence, English, reaction)` |
+| 14 | What do you think? | the sentence has 2 blanks: fill them, then say it | B | `F.opinion(who, it, en, list, list, sentence, English, reaction)` |
 | 15 | Write what you hear | type the whole sentence | M B T | `F.dict(it, en, who)` |
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say(en, it, { alts, who, re })` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer(who, question, en, { cue, it, en, has:[/pattern/], help, re })` |
