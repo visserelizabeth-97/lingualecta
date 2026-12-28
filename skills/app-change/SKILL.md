@@ -45,7 +45,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - The four word cards before a lesson have clear room between them: 22px above and below, 14px beside (`.vgrid`).
 - The chest sits right under the fox, without a gap. Room for the find appears only when the chest opens (last lesson).
 - The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
-- The Grammar Spotlight is always blue, everywhere: lessons, Refresher, "More about this rule" and the Grammar page. Card `#eef4fb`, border `#d7e4f3`, label, highlighted words and links `#2f6aa8`, tiles white. No other card in a lesson has this blue. The questions under it keep the normal colours.
+- Grammar is always light purple, also its tile and buttons. The Grammar Spotlight has that colour, everywhere: lessons, Refresher, "More about this rule" and the Grammar page. Card `#f5f0fc`, border `#e3d8f3`, label, highlighted words and links `#7a5cae`, tiles white. No other card in a lesson has this purple. Blue belongs to Italian in Action (user's choice, 28 Dec 2026). The questions under it keep the normal colours.
 - A grammar step met before: a small fox says "Ricordi?" in a white bubble, and under it the Grammar Spotlight card with the label "Grammar Spotlight: Refresher" (same colours; title and rule show, a tap opens the rest). `foldHTML` in `ll-lesson.js`.
 - The card of the next lesson: photo with the photographer's name small on the photo itself, title, the opening question of that lesson, button. Nothing below the button.
 - "Show the answer" is always the same small button in the middle (`.showans`): thin border, 44px high, no icon, never underlined text, always these words.
