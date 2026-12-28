@@ -181,6 +181,11 @@ def card_photos():
     t = ''.join(open(f'{R}/{f}', encoding='utf-8').read() for f in ('lessons/shared/ll-courses.js', 'app/catalog.js', 'app/app.js'))
     return sorted(set(re.findall(r'"?photo"?\s*:\s*\{\s*"?src"?\s*:\s*"images/([\w-]+)\.(?:avif|jpg)"', t)) | set(re.findall(r'"([\w-]+)\.avif"', open(f'{R}/lessons/shared/ll-scenes.js', encoding='utf-8').read())))
 def small():
+    for d, _, fs in os.walk(R + '/images'):   # Chrome shows an AVIF made of tiles as an empty box when its width or height is odd
+        for n in fs:
+            if not n.endswith('.avif'): continue
+            b = open(f'{d}/{n}', 'rb').read(4000); z = [(int.from_bytes(b[m.end() + 4:m.end() + 8], 'big'), int.from_bytes(b[m.end() + 8:m.end() + 12], 'big')) for m in re.finditer(b'ispe', b)]
+            if b'grid' in b and z and (max(z)[0] % 2 or max(z)[1] % 2): err(os.path.relpath(f'{d}/{n}', R), f'odd size {max(z)[0]} x {max(z)[1]}: empty in Chrome. Run bash tools/photos.sh again on the .jpg')
     for n in card_photos():
         p = f'{R}/images/small/{n}.avif'
         if not os.path.exists(p): err(f'images/{n}', 'no light copy for the small cards: run bash tools/small.sh')
