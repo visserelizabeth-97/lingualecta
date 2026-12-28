@@ -17,7 +17,7 @@ Board with all formats, grouped by category, with both rule blocks: https://clau
 - Rotate within a course: a grammar format is not used again until the other fitting ones have had a turn; never the same grammar format in two lessons in a row.
 
 ## Mix questions
-- Pool: the rows marked "mix pool" on the board. These are Understand the story (1, 2), Words (3, 4, 7, 9), Listen and speak (6, G), Story games (A–E) and Photos (H, I, J). The pool leaves out the Grammar row and V (outside lessons only).
+- Pool: the rows marked "mix pool" on the board. These are Understand the story (1, 2), Words (3, 4, 7, 9), Listen and speak (6, G, P), Story games (A–E) and Photos (H, I, J). The pool leaves out the Grammar row and V (outside lessons only).
 - Weight 1 for every format; 3 Completa la frase and 4 Abbina le coppie weight 1.5.
 - Only formats the lesson has content for (photo formats need a photo, D needs a number, listening needs a sentence).
 - The mix questions of a lesson come from at least 2 different rows; at most 1 listening or speaking question per lesson.
@@ -33,7 +33,7 @@ Board with all formats, grouped by category, with both rule blocks: https://clau
 - L1: 3 Completa · F Era o aveva* · A Numero · 6 Ascolta
 - L2: 1 Scegli · K Il, la o le?* · 4 Abbina · I Quale foto
 - L3: 2 Vero o falso · N Metti in ordine* · C Chi sono · 3 Completa
-- L4: 7 Tocca · D Stima · O La volpe chiede* · 4 Abbina
+- L4: 7 Tocca · D Stima · O La volpe chiede* · P Ascolta e abbina
 
 ## Practice and review (outside lessons) — 14 Dec 2026, PR #31
 The old practice formats (typed answers, letter tiles, picture picks, tables, old chats) are removed from the app; practice uses the board's formats.

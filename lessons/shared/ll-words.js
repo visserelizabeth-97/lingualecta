@@ -31,7 +31,7 @@ const GLOSS = {
   "battere":"(not the word here: batteri)", "batteri":"bacteria", "batterio":"bacterium", "bel":"nice, beautiful", "bella":"lovely, beautiful",
   "belle":"beautiful, pretty", "bellissimo":"very beautiful", "bende":"bandages", "benvenuto":"welcome", "bevono":"they drink", "bialetti":"Bialetti (a surname and a coffee pot brand)", "bianca":"white", "bianchi":"white",
   "bianco":"white", "biglietto":"ticket", "bilancia":"scales", "bloccano":"block; get stuck (si bloccano)", "blu":"blue", "bocca":"mouth", "bolla":"bubble",
-  "bolle":"boils", "borbone":"Bourbon (a royal family)", "bordo":"edge, rim", "boschi":"woods, forests", "bottiglia":"bottle", "bracciale":"bracelet", "branco":"pack", "bravi":"good, skilled",
+  "bolle":"boils", "borbone":"Bourbon (a royal family)", "bordo":"edge, rim", "boschi":"woods, forests", "bottiglia":"bottle", "bracciale":"bracelet", "branco":"pack", "bravi":"good, skilled", "bravo":"well done!",
   "brilla":"shines (brillare)", "brjullov":"Bryullov (a Russian painter)", "broccoli":"broccoli", "brodo":"broth", "bruciacchiato":"slightly charred", "buchi":"holes", "buco":"hole",
   "buon appetito":"enjoy your meal!", "buona":"good", "buone":"good, tasty", "buongiorno":"good morning", "buoni":"good", "buonissima":"delicious, really good",
   "burro":"butter", "c'":"there", "c'era":"there was", "c'è":"there is", "cacce":"hunts", "cadi":"you fall", "cadono":"fall", "cagnoline":"female dogs",

@@ -125,11 +125,9 @@ const LESSONS = {
       { k:"p", it:"Due metri in ogni cellula. E nel tuo corpo ci sono migliaia di miliardi di cellule!", en:"Two metres in every cell. And there are thousands of billions of cells in your body!" },
       { k:"p", it:"Se metti in fila tutto il tuo DNA, arrivi al Sole e torni indietro, tante volte.", en:"If you lay all your DNA end to end, you reach the Sun and come back, many times." }
   ]},
-  /* question 4 · format 6 "Ascolta e scegli" (listening) */
-  { type:"quiz", q:"ascolta", cta:"Continua",
-    line:"Il DNA è un filo lunghissimo.", before:"Il DNA è un filo", after:".", en:"DNA is a very, very long thread.",
-    opts:["lunghissimo","piccolissimo","bellissimo"], ok:0,
-    good:"Giusto! Hai sentito bene.", bad:"No: un filo lunghissimo.", skipped:"Nessun problema! Era: un filo lunghissimo." },
+  /* question 4 · format P "Ascolta e abbina" (listening) */
+  { type:"quiz", q:"suoni", cta:"Continua",
+    pairs:[ ["sola","single"], ["filo","thread"], ["sole","sun"], ["fila","row"] ], order:[1,2,3,0] },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Un libro segreto" },
       { k:"p", it:"Ma che cosa c'è scritto su questo filo? Miescher non lo sa.", en:"But what's written on this thread? Miescher doesn't know." },

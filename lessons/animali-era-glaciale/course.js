@@ -366,10 +366,9 @@ metalupo: {
       { k:"p", it:"Sorpresa: non era un vero lupo! Era un lontano parente. Le due famiglie si sono separate quasi sei milioni di anni fa.", en:"Surprise: it wasn't a real wolf! It was a distant relative. The two families split almost six million years ago." },
       { k:"fox", it:"Lo sai? I metalupi ci sono anche nella serie TV «Il Trono di Spade»!", en:"Did you know? Dire wolves are in the TV series Game of Thrones too!" }
     ]},
-    /* question 4 · format 4 "Abbina le coppie" */
-    { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
-      pairs:[ ["il lupo","wolf"], ["il branco","pack"], ["il cranio","skull"], ["la preda","prey"] ], order:[3,1,0,2],
-      good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+    /* question 4 · format P "Ascolta e abbina" (listening) */
+    { type:"quiz", q:"suoni", cta:"Continua",
+      pairs:[ ["nero","black"], ["denti","teeth"], ["vero","real"], ["tanti","many"] ], order:[2,3,0,1] },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La fine dell'era glaciale" },
       { k:"amap", f:"wolf" },

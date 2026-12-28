@@ -21,7 +21,7 @@ Make a table first (lesson × place) and fill it in before writing questions. A 
 | muri | vf | tocca | ascolta |
 | anfiteatro | tessere | stima | riddle |
 | vesuvio | foto | confronto | scegli |
-| calchi | chat | scrivi | completa |
+| calchi | chat | scrivi | suoni |
 | scavi | ripeti | numero | abbina |
 
 ## In every format
@@ -113,9 +113,23 @@ From `lessons/pompei/`, lesson `calchi`:
 - Needs: A sentence that has not been read on screen word for word just before.
 - Avoid: Three words that sound nothing alike. The "I can't listen right now" link is automatic; `skipped` is its answer.
 
-From `lessons/pizza/`, lesson `portafoglio`:
+From `lessons/pompei/`, lesson `muri`:
 ```js
-{type:"quiz", q:"ascolta", cta:"Continua", line:"La pizza costa poco e piace a tutti.", before:"La pizza costa poco e piace a", after:".", en:"Pizza costs little and everyone likes it.", opts:["tutti", "nessuno", "pochi"], ok:0, good:"Giusto! Hai sentito bene.", bad:"No: piace a tutti.", skipped:"Nessun problema! Era: piace a tutti."}
+{type:"quiz", q:"ascolta", cta:"Continua", line:"Sui muri ci sono messaggi d'amore.", before:"Sui muri ci sono messaggi d'", after:".", en:"On the walls there are love messages.", opts:["amore", "acqua", "oro"], ok:0, good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore."}
+```
+
+### P · Ascolta e abbina (`suoni`)
+
+- Good for: Hearing the small difference between words that sound alike. Four sound buttons on the left, four written Italian words on the right.
+- Needs: 4 single words from the story of this lesson, before the question. Two pairs that sound alike: another last letter (filo / fila), one or two n's (nomi / nonni), one other sound (casa / cosa, nero / vero).
+- The learner reads no English during the exercise. When all four are matched, each word stands next to its English and can be heard again. Write that English short (1 or 2 words).
+- `order` mixes the right-hand side: no word right beside its own sound.
+- At most once per lesson, instead of `ascolta` or `ripeti`; at most 2 per course, 1 is normal. Best late in the lesson, when the words are known.
+- Avoid: Articles (il, la give it away), words that sound exactly the same (a / ha), four words that sound nothing alike, names and numbers. The title, the feedback and "I can't listen right now" are automatic.
+
+From `lessons/pompei/`, lesson `calchi`:
+```js
+{type:"quiz", q:"suoni", cta:"Continua", pairs:[["casa", "house"], ["oro", "gold"], ["cosa", "thing"], ["loro", "their"]], order:[1, 2, 3, 0]}
 ```
 
 ### G · Ripeti a voce (`ripeti`)

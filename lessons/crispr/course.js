@@ -450,11 +450,9 @@ taglio: {
       { k:"p", it:"Oggi gli scienziati hanno tre strumenti: le forbici per spegnere un gene, la matita per cambiare una lettera, e il «prime editing» per riscrivere una piccola parola.", en:"Today scientists have three tools: scissors to switch off a gene, a pencil to change one letter, and 'prime editing' to rewrite a short word." },
       { k:"p", it:"Ma funzionano davvero nelle persone? Nella prossima lezione conosci Victoria.", en:"But do they really work in people? In the next lesson you'll meet Victoria." }
   ]},
-  /* question 4 · format 6 "Ascolta e scegli" (listening) */
-  { type:"quiz", q:"ascolta", cta:"Continua",
-    line:"La matita cambia una sola lettera.", before:"La matita cambia una sola", after:".", en:"The pencil changes just one letter.",
-    opts:["lettera","ricetta","forbice"], ok:0,
-    good:"Giusto! Hai sentito bene.", bad:"No: una sola lettera.", skipped:"Nessun problema! Era: una sola lettera." },
+  /* question 4 · format P "Ascolta e abbina" (listening) */
+  { type:"quiz", q:"suoni", cta:"Continua",
+    pairs:[ ["taglio","cut"], ["spesso","often"], ["taglia","it cuts"], ["pezzo","piece"] ], order:[3,2,1,0] },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dal laboratorio all'ospedale" },
       { k:"p", it:"Forbici, matita e gomma: gli strumenti ci sono.", en:"Scissors, pencil and eraser: the tools are there." },
