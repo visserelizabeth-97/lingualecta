@@ -433,18 +433,16 @@ class Lesson extends Phone {
   }
   /* the bar at the top lies over the page */
   get head() { return $(".top", this.r).offsetHeight; }
-  /* a photo and one line of the story. Under the first one the exercise follows at once; later it comes in the next part of the page */
-  async tale(s, first) { const t = this.t, w = this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`); if (first) return w.classList.add("tl1"); await wait(300); this.chk(t);
-    let on = 1; speak(s.it).then(() => { if (on && s.fact && this.ok(t)) speak(s.fact[0]); }); await this.go("Continua ↓"); on = 0; if (SS) SS.cancel(); this.more(); }
+  /* a photo and one line of the story, and the exercise right below it, so no part of the page looks empty. hold: the page stays at the photo until the learner touches it */
+  tale(s) { this.hold = true; this.r.addEventListener("pointerdown", () => { this.hold = false; }, { once: true });
+    this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
-  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, c.offsetHeight > T.clientHeight - h ? end : top))); }); }
+  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
   /* the button takes room at the bottom: keep the last line in sight */
   btn(...a) { const b = super.btn(...a); this.down(); return b; }
-  /* a second exercise on the same page gets its own card */
-  more() { this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); this.down(); }
   async loop() {
     const t = this.t, L = this.sc.steps;
-    try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) await this.tale(s, !i); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
+    try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) this.tale(s); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
       this.over = true; ACTIVE = null; this.btn("Done", this.sc.won); } catch (e) { if (e !== "stop") throw e; }
   }
   html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); if (w.parentNode === this.box) this.down(); }; }); return w; }
