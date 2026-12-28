@@ -191,7 +191,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .chest .loot{filter:drop-shadow(0 0 5px #fff6d6) drop-shadow(0 0 16px rgba(255,214,110,.75)) drop-shadow(0 6px 6px rgba(90,50,10,.25))}
 .chest.open .loot{animation:tfloat 3.2s ease-in-out 1.3s infinite alternate}
 @keyframes tfloat{from{transform:translateY(-8px)}to{transform:translateY(-13px)}}
-.chestwrap{padding-top:72px}   /* room for the find above the open chest */
+.chestwrap{margin-top:-14px;padding-top:0;transition:padding-top .5s ease}   /* the chest sits right under the fox */
+.chestwrap:has(.chest.open){padding-top:86px}   /* room for the find, only when the chest opens */
+@media (prefers-reduced-motion:reduce){.chestwrap{transition:none}}
 .chestwrap[hidden],.findwrap[hidden],.lockmsg[hidden],#lockNext[hidden]{display:none}
 .lockmsg.wait,#lockNext.wait{visibility:hidden}   /* keeps its place, so the page does not jump */
 div.chest{cursor:default}
