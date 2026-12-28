@@ -15,7 +15,7 @@ The user decides the topic and agrees to the plan. You do the rest, also choosin
 - The find: one great idea, in one line. See the skill `new-reward`.
 - Does it build on another course? Then lesson 1 gets the "Before you start" pop-up (`lessons/shared/ll-prereq.js`).
 
-An old course on the topic may exist in `app/courses/` or in the git history: reuse its good parts, not its format.
+An old course on the topic may exist in the git history (`app/courses/`, removed on 28 Dec 2026): reuse its good parts, not its format.
 
 ## 2. Facts
 

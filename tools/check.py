@@ -44,7 +44,7 @@ def sharp(c, d):
         if s and not s.endswith('.svg') and not os.path.exists(R + '/' + s.replace('../../', '')): err(f'{c}/{i}', f'cover missing: {s}')
 
 def syntax():
-    fs = [f'{d}/{f}' for d in ('app', 'app/courses', 'lessons/shared', 'scenes') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
+    fs = [f'{d}/{f}' for d in ('app', 'lessons/shared', 'scenes') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
     fs += [f'lessons/{c}/course.js' for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js')]
     code = 'for(const f of %s){try{new Function(readFile(f).replace(/^let |^const /gm,"var "))}catch(e){print(f+": "+e+" line "+e.line)}}' % json.dumps(fs)
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True)

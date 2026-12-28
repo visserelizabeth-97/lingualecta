@@ -12,7 +12,7 @@
 
 In the app page, __go("/atlas") in the browser opens a page. Delete the _preview files afterwards: rm _preview_*
 """
-import base64, glob, json, os, re, subprocess, sys, tempfile
+import base64, json, os, re, subprocess, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 MT = {'svg': 'image/svg+xml', 'avif': 'image/avif', 'jpg': 'image/jpeg', 'png': 'image/png', 'webp': 'image/webp'}
@@ -65,7 +65,7 @@ def js(u):
         t = re.sub(r'const load = dir => .*', 'const load = async dir => {};', t).replace('location.href = to', '(window.__to = to)').replace('history.replaceState(null, "", location.pathname);', '')
         t = '\n'.join('</script><script>' + rd(f) for f in sorted(os.listdir(root + '/scenes')) if f.endswith('.js') and f not in ('play.js', 'page.js')) + '</script><script>' + t; return t
     return t.replace('</script', '<\\/script')
-later = {os.path.relpath(f, root + '/app')[:-3]: js(os.path.relpath(f, root)) for f in glob.glob(root + '/app/courses/*.js')[:0 if not small else 1] + [root + '/app/dictionary.js', root + '/app/practice.js']} if what == 'app' else {}
+later = {os.path.relpath(f, root + '/app')[:-3]: js(os.path.relpath(f, root)) for f in [root + '/app/dictionary.js', root + '/app/practice.js']} if what == 'app' else {}
 h = rd(os.path.basename(page)); defer = []
 h = re.sub(r'<link[^>]*(?:googleapis|icon)[^>]*>', '', h)
 h = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>' + re.sub(r'url\((?!["\']?data)[^)]*\)', 'none', rd(m.group(1))) + '</style>', h)
