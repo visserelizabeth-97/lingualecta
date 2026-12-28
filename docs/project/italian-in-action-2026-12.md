@@ -58,8 +58,8 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 - **Italian page:** its own card under Words, Grammar and Phrases, with "See all". "Practise" belongs to those three, not to Italian in Action. The card has one flat colour, no gradient.
 - **Course page:** the same card, in the place of "Ripassa il corso".
-- **Home:** its own part with its own title, never under "Practise Italian". Two versions are on the page (A one card, B a row of photos); not chosen yet.
-- **Italian in Action page:** three versions without the bar at the top (A one scene and then the courses, B photos, C only one scene); not chosen yet.
+- **Home:** under "Practise Italian", a flat blue button of the same kind as Review, right under it, with a small photo of the course that is recommended first and the name of the scene. It opens the Italian in Action page.
+- **Italian in Action page:** two lists, "Recommended scenes" (the first one bigger, with a big play button) and "New scenes", then one line "Scenes you played". Two versions on the page (A light blue, B strong blue); not chosen yet.
 - **Before a scene:** the title, the minutes, the course it belongs to and "Do the course first" if needed. No phrase to save and no number of exercises there.
 
 ## Words that come back
