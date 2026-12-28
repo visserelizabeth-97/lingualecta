@@ -366,49 +366,8 @@ forno: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
-  "fetta":"slice",
-  "europei":"Europeans",
-  "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
-  "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
-  "hanno":"they have (quanti anni hanno? = how old are they?)", "nessuno":"no one", "comincia":"begins, starts", "città":"city, town", "napoli":"Naples",
-  "verdi":"green", "ad":"to (before a vowel)", "sole":"sun", "ora":"now", "mani":"hands", "dieci":"ten", "re":"king", "dita":"fingers",
-  "va":"goes (va bene = it's fine, goes well)", "diventa":"becomes (diventare)", "mare":"sea", "foto":"photo", "stelle":"stars", "anno":"year", "mano":"hand",
-  "farina":"flour", "d'":"of (before a vowel)", "tu":"you", "io":"I", "roma":"Rome", "cinquanta":"fifty (gli anni Cinquanta = the 1950s)", "uova":"eggs", "sale":"salt",
-  "olio":"oil", "minuti":"minutes", "pronta":"ready", "sa":"knows", "viene":"comes", "uomini":"men", "sulla":"on the", "bene":"well", "bravo":"well done!",
-  "caffè":"coffee", "calda":"hot, warm", "dice":"says (dire = to say)", "fa":"makes, does (fa scivolare = slides)", "falso":"false", "hai":"you have (avere)",
-  "lavoro":"work, job", "nessun":"no (nessun problema = no problem)", "pane":"bread", "perché":"why; because", "pizza":"pizza", "problema":"problem",
-  "sentito":"heard (sentire)", "sera":"evening", "tocca":"tap! touch! (toccare)", "abitanti":"inhabitants", "agosto":"August", "alle":"at (the)",
-  "antartide":"Antarctica", "aprile":"April", "are":"(-are verbs)", "arrivati":"arrived", "baffi":"whiskers", "bambini":"children", "bambino":"child",
-  "bosco":"wood, forest", "caccia":"hunts", "cacciano":"they hunt", "calcio":"football", "cammina":"walks", "camminano":"they walk", "campo":"field",
-  "capodanno":"New Year's Day", "cento":"a hundred", "chiuso":"closed", "classe":"class", "com'":"how (com'è = how is)", "criniera":"mane", "curiosi":"curious",
-  "data":"date", "denta":"(wrong form: denti)", "dente":"tooth", "dicembre":"December", "diciannove":"nineteen", "diciassette":"seventeen", "diciotto":"eighteen",
-  "dodici":"twelve", "domani":"tomorrow", "domenica":"Sunday", "dormire":"to sleep", "dormono":"they sleep", "duemila":"two thousand", "elefanti":"elephants",
-  "euro":"euros", "faccia":"face", "febbraio":"February", "femminile":"feminine", "gennaio":"January", "giocatori":"players", "giorni":"days", "giovedì":"Thursday",
-  "giugno":"June", "grotte":"caves", "has":"(English: ha)", "have":"(English: hanno)", "ieri":"yesterday", "intelligenti":"clever", "is":"(English: è)", "letto":"bed",
-  "luglio":"July", "luna":"moon", "lunedì":"Monday", "lupi":"wolves", "maggio":"May", "mangiare":"to eat", "mangiavano":"they ate, used to eat", "mangio":"I eat",
-  "martedì":"Tuesday", "marzo":"March", "maschile":"masculine", "mattina":"morning", "meno":"less, minus", "mercoledì":"Wednesday", "mesi":"months", "metro":"metre",
-  "mezza":"half (e mezza = half past)", "mezzogiorno":"midday", "mia":"my", "mille":"a thousand", "millennio":"millennium", "mucca":"cow", "muso":"muzzle, snout",
-  "natale":"Christmas", "nelle":"in the", "nevica":"it snows", "nonna":"grandmother", "novanta":"ninety", "nove":"nine", "novembre":"November", "numero":"number",
-  "ore":"hours", "orsi":"bears", "orso":"bear", "ottanta":"eighty", "ottobre":"October", "parte":"part; leaves", "pecore":"sheep (many)", "pesce":"fish",
-  "piccolo":"small", "pipistrelli":"bats", "plurale":"plural", "pranziamo":"we have lunch", "primo":"first", "proboscide":"trunk", "quand'":"when (quand'è = when is)",
-  "quante":"how many", "quaranta":"forty", "quattordici":"fourteen", "quattromila":"four thousand", "quattromille":"(not a word: quattromila)", "quindici":"fifteen",
-  "ragno":"spider", "rotta":"broken", "sabato":"Saturday", "scusa":"sorry, excuse me", "sedici":"sixteen", "sessanta":"sixty", "settanta":"seventy",
-  "settembre":"September", "settimana":"week", "squadra":"team", "stata":"been (è stata trovata = was found)", "studenti":"students", "tomba":"tomb",
-  "trecento":"three hundred", "tredici":"thirteen", "tremila":"three thousand", "treno":"train", "trenta":"thirty", "trentotto":"thirty-eight", "trovata":"found",
-  "uccello":"bird", "undici":"eleven", "vacanza":"holiday", "vado":"I go", "vanno":"they go", "vedi":"you see (vedere)", "venerdì":"Friday", "venti":"twenty",
-  "venticinque":"twenty-five", "ventuno":"twenty-one", "vivo":"I live", "vivono":"they live", "zanni":"(wrong form: zanne)", "pizze":"pizzas", "forno":"oven",
-  "porta":"gate, door", "pomodoro":"tomato", "loro":"them, they", "pomodori":"tomatoes", "gialli":"yellow", "cuoco":"cook", "uomo":"man",
-  "san":"Saint (San Marzano: a town near Naples)", "margherita":"Margherita (a name; also a daisy)", "prepara":"makes, prepares (preparare)", "alla":"to the",
-  "mozzarella":"mozzarella", "grazie":"thank you", "noi":"we, us", "mette":"puts (mettere = to put)", "gradi":"degrees", "cuoce":"cooks, bakes (cuocere)",
-  "zucchero":"sugar", "case":"houses", "nera":"black", "riso":"rice", "me":"me", "nell'":"in the"
-});
-/* verbs: which verb each word form belongs to */
-Object.assign(LEMMA, {
-  "nata":"nascere", "ho":"avere", "hanno":"avere", "va":"andare", "scrive":"scrivere", "mangiano":"mangiare", "diventa":"diventare", "usiamo":"usare", "sa":"sapere",
-  "viene":"venire", "dice":"dire", "dire":"dire", "hai":"avere", "sentito":"sentire", "vuol":"volere", "sei":"essere", "tocca":"toccare", "mangiavano":"mangiare",
-  "mangio":"mangiare", "mangiare":"mangiare", "vado":"andare", "vanno":"andare", "vedi":"vedere", "vivo":"vivere", "vivono":"vivere", "dormono":"dormire",
-  "cammina":"camminare", "camminano":"camminare", "caccia":"cacciare", "cacciano":"cacciare", "nevica":"nevicare", "mette":"mettere", "prepara":"preparare",
-  "cuoce":"cuocere"
+  "nessuno":"no one", "comincia":"begins, starts", "sole":"sun", "fa":"makes, does (fa scivolare = slides)", "lavoro":"work, job", "perché":"why; because",
+  "porta":"gate, door"
 });
 const PHRASES = ["port'alba","lo sai","che cosa","c'è","c'era","per strada","in piedi","per questo","pomi d'oro","pomo d'oro","piano piano","un po'","buon appetito","un filo d'olio","di più","in realtà","forse però","patrimonio dell'umanità","da tutte le parti"];
 /* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */

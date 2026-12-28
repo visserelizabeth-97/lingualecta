@@ -374,49 +374,14 @@ carbonara: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
-  "casa":"home, house", "dopo":"after", "viaggio":"journey, trip", "ventiquattro":"twenty-four", "chiama":"calls (si chiama = is called)", "marco":"Marco (a name)",
-  "ha":"has", "libro":"book", "pasta":"pasta", "italia":"Italy", "vera":"true", "nata":"born (nascere = to be born)", "suo":"his, her, its", "spaghetti":"spaghetti",
-  "prima":"before; first", "scrive":"writes", "paese":"town, village; country", "fanno":"they make, they do", "anche":"also, too, even", "mangiano":"they eat",
-  "hanno":"they have (quanti anni hanno? = how old are they?)", "nasce":"is born", "nessuno":"nobody, no one", "solo":"only; alone (da solo = on his own)",
-  "tanti":"many, lots of", "così":"so, like this", "comincia":"begins, starts", "città":"city, town", "napoli":"Naples", "circa":"about, around",
-  "cinquecento":"five hundred (il Cinquecento = the 1500s)", "verdi":"green", "arriva":"arrives", "costa":"costs", "ad":"to (before a vowel)", "sole":"sun",
-  "ora":"now; hour", "mani":"hands", "sono":"I am; they are", "dieci":"ten", "re":"king", "dita":"fingers", "va":"goes (va bene = it's fine, goes well)",
-  "tutta":"all, the whole", "guarda":"look!", "diventa":"becomes", "mare":"sea", "foto":"photo", "servono":"they're needed, they serve", "stelle":"stars", "anno":"year",
-  "mano":"hand", "un po'":"a little, some", "farina":"flour", "d'":"of (before a vowel)", "tu":"you", "io":"I", "roma":"Rome",
-  "cinquanta":"fifty (gli anni Cinquanta = the 1950s)", "uova":"eggs", "sale":"salt", "olio":"oil", "mescola":"stir! mix!", "subito":"straight away, at once",
-  "minuti":"minutes", "pronta":"ready", "sa":"knows", "viene":"comes", "uomini":"men", "sulla":"on the", "niente":"nothing, no", "bene":"well, good",
-  "bravo":"well done!", "caffè":"coffee", "calda":"hot, warm", "caldo":"hot; heat (fa caldo = it's hot)", "centro":"centre, middle", "dice":"says", "esatto":"exactly!",
-  "fa":"makes, does (fa caldo = it's hot)", "facciamo":"we do, let's do", "falso":"false", "hai":"you have (hai sentito = you heard)", "lavoro":"work, job",
-  "nessun":"no (nessun problema = no problem)", "pane":"bread", "perché":"why; because", "piccoli":"small, little", "pizza":"pizza", "problema":"problem",
-  "sei":"six; you are", "sentito":"heard (sentire = to hear)", "sera":"evening", "su":"on, out of", "terra":"earth, ground", "tocca":"tap! touch!",
-  "delle":"some, of the", "un'":"a", "abitanti":"inhabitants", "agosto":"August", "alle":"at (the)", "antartide":"Antarctica", "aprile":"April", "are":"(-are verbs)",
-  "arrivati":"arrived", "baffi":"whiskers", "bambini":"children", "bambino":"child", "bosco":"wood, forest", "caccia":"hunts", "cacciano":"they hunt",
-  "calcio":"football", "cammina":"walks", "camminano":"they walk", "campo":"field", "capodanno":"New Year's Day", "cento":"a hundred", "chiuso":"closed",
-  "classe":"class", "com'":"how (com'è = how is)", "criniera":"mane", "curiosi":"curious", "data":"date", "denta":"(wrong form: denti)", "dente":"tooth",
-  "dicembre":"December", "diciannove":"nineteen", "diciassette":"seventeen", "diciotto":"eighteen", "dodici":"twelve", "domani":"tomorrow", "domenica":"Sunday",
-  "dormire":"to sleep", "dormono":"they sleep", "duemila":"two thousand", "elefanti":"elephants", "euro":"euros", "faccia":"face", "febbraio":"February",
-  "femminile":"feminine", "gennaio":"January", "giocatori":"players", "giorni":"days", "giovedì":"Thursday", "giugno":"June", "grotte":"caves", "has":"(English: ha)",
-  "have":"(English: hanno)", "ieri":"yesterday", "intelligenti":"clever", "is":"(English: è)", "letto":"bed", "luglio":"July", "luna":"moon", "lunedì":"Monday",
-  "lupi":"wolves", "maggio":"May", "mangi":"you eat", "mangiare":"to eat", "mangiavano":"they ate, used to eat", "mangio":"I eat", "martedì":"Tuesday", "marzo":"March",
-  "maschile":"masculine", "mattina":"morning", "meno":"less; minus", "mercoledì":"Wednesday", "mesi":"months", "metro":"metre", "mezza":"half (e mezza = half past)",
-  "mezzogiorno":"midday", "mia":"my", "mille":"a thousand", "millennio":"millennium", "mucca":"cow", "muso":"muzzle, snout", "natale":"Christmas", "nelle":"in the",
-  "nevica":"it snows", "nonna":"grandmother", "novanta":"ninety", "nove":"nine", "novembre":"November", "numero":"number",
-  "ore":"hours (che ore sono? = what time is it?)", "orsi":"bears", "orso":"bear", "ottanta":"eighty", "ottobre":"October", "parte":"part; leaves",
-  "pecore":"sheep (many)", "pesce":"fish", "piccolo":"small", "pipistrelli":"bats", "plurale":"plural", "pranziamo":"we have lunch", "primo":"first",
-  "proboscide":"trunk", "quand'":"when (quand'è = when is)", "quante":"how many", "quaranta":"forty", "quattordici":"fourteen", "quattromila":"four thousand",
-  "quattromille":"(wrong form: quattromila)", "quindici":"fifteen", "ragno":"spider", "rotta":"broken", "sabato":"Saturday", "scusa":"sorry, excuse me",
-  "sedici":"sixteen", "sessanta":"sixty", "settanta":"seventy", "settembre":"September", "settimana":"week", "sopra":"on top, above", "squadra":"team",
-  "stata":"been (è stata trovata = was found)", "studenti":"students", "tomba":"tomb", "trecento":"three hundred", "tredici":"thirteen", "tremila":"three thousand",
-  "treno":"train", "trenta":"thirty", "trentotto":"thirty-eight", "trovata":"found", "uccello":"bird", "undici":"eleven", "vacanza":"holiday", "vado":"I go",
-  "vanno":"they go", "vedi":"you see", "venerdì":"Friday", "venti":"twenty", "venticinque":"twenty-five", "ventuno":"twenty-one", "vivo":"I live", "vivono":"they live",
-  "zanni":"(wrong form: zanne)", "arrabbia":"gets angry (si arrabbia)", "attenzione":"careful!, attention", "quali":"which (ones)", "sbagli":"you get it wrong"
-});
-/* verbs: which verb each word form belongs to */
-Object.assign(LEMMA, {
-  "nata":"nascere", "ho":"avere", "hanno":"avere", "va":"andare", "scrive":"scrivere", "mangiano":"mangiare", "diventa":"diventare", "usiamo":"usare", "sa":"sapere",
-  "viene":"venire", "dice":"dire", "dire":"dire", "hai":"avere", "sentito":"sentire", "vuol":"volere", "sei":"essere", "tocca":"toccare", "mangiavano":"mangiare",
-  "mangio":"mangiare", "mangiare":"mangiare", "vado":"andare", "vanno":"andare", "vedi":"vedere", "vivo":"vivere", "vivono":"vivere", "dormono":"dormire",
-  "cammina":"camminare", "camminano":"camminare", "caccia":"cacciare", "cacciano":"cacciare", "nevica":"nevicare"
+  "viaggio":"journey, trip", "chiama":"calls (si chiama = is called)", "suo":"his, her, its", "prima":"before; first", "fanno":"they make, they do",
+  "anche":"also, too, even", "nessuno":"nobody, no one", "solo":"only; alone (da solo = on his own)", "tanti":"many, lots of", "così":"so, like this",
+  "comincia":"begins, starts", "circa":"about, around", "cinquecento":"five hundred (il Cinquecento = the 1500s)", "sole":"sun", "sono":"I am; they are",
+  "tutta":"all, the whole", "servono":"they're needed, they serve", "un po'":"a little, some", "mescola":"stir! mix!", "subito":"straight away, at once",
+  "niente":"nothing, no", "caldo":"hot; heat (fa caldo = it's hot)", "centro":"centre, middle", "esatto":"exactly!", "fa":"makes, does (fa caldo = it's hot)",
+  "facciamo":"we do, let's do", "hai":"you have (hai sentito = you heard)", "lavoro":"work, job", "perché":"why; because", "piccoli":"small, little",
+  "sei":"six; you are", "su":"on, out of", "tocca":"tap! touch!", "delle":"some, of the", "meno":"less; minus", "quattromille":"(wrong form: quattromila)",
+  "sopra":"on top, above", "arrabbia":"gets angry (si arrabbia)", "attenzione":"careful!, attention", "quali":"which (ones)"
 });
 const PHRASES = ["lo sai","che cos'è","c'è","c'era","al dente","per fortuna","mangiamaccheroni","mangiafoglia","va bene","con certezza","buon appetito","un po'","a volte","tutti i giorni","finché"];
 /* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */

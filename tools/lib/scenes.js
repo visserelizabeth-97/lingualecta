@@ -44,6 +44,8 @@ var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no s
   if (LS.BY[KEY_].big) { if (sc.steps.length > 12) say(sc.steps.length + " exercises (a big scene has 11 or 12: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
   var ty = sc.steps.findIndex(f => f.types); if (ty >= 0 && ty < sc.steps.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");
   Object.keys(RULE).forEach(r => { if (!LLGrammar.STEPS.some(x => x.id === r)) say("RULE: unknown grammar step " + r); if (!GRAM.some(g => g.id === r && g.at.includes(sc.at))) say("no fox line for grammar step " + r + " at " + sc.at); }); }
+if (typeof GRAM !== "undefined") GRAM.filter(g => sc && g.at.includes(sc.at)).forEach(g => [g.f[0], ...g.gap, g.re[0]].forEach(x => wd(x || "")));
+if (typeof NOMEAN !== "undefined") NOMEAN.forEach(w => say("word without a meaning in ll-words.js: " + w));
 [...new Set(bad)].forEach(x => __print("!! " + x));
 __print("JSON" + JSON.stringify({ heads, reward: !!q(".rwd"), store: __store }));
 })();

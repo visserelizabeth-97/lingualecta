@@ -49,6 +49,11 @@ img,svg{display:block;max-width:100%}
 .th{display:flex;gap:9px;align-items:flex-end;max-width:94%;animation:say .38s cubic-bezier(.22,.8,.26,1);transform-origin:0 100%}
 .bub{border:1.5px solid var(--vl);background:var(--vs);border-radius:18px 18px 18px 5px;padding:9px 13px;text-align:left;font-size:17px;line-height:1.35;color:var(--ink);min-height:44px}
 .bub.fox{background:#fff3df;border-color:#e9d8bd}
+.bub[role],.mine,.lp{cursor:pointer}
+/* a word you tap, and the small card with its meaning */
+.gl{cursor:pointer;border-radius:4px;transition:background .15s}.gl:active,.gl.on{background:rgba(127,184,207,.4)}
+.gcard{position:fixed;z-index:80;max-width:min(280px,calc(100vw - 24px));padding:9px 14px 10px;border-radius:14px;background:#fffdf9;border:1px solid var(--line);box-shadow:0 10px 30px rgba(31,26,21,.2);animation:up .18s ease}
+.gcard b{display:block;font-size:17px;font-weight:600;line-height:1.3}.gcard span{display:block;font-size:15px;line-height:1.35;color:var(--ink2)}
 .bub .en,.op .en,.mine .en{display:none;font-size:14px;color:var(--muted);margin-top:3px}
 .show-en .en,.bub.on .en,.mine.on .en{display:block!important}
 .bub .nm{display:block;font-size:12px;font-weight:600;color:var(--v);margin-bottom:1px}
@@ -88,7 +93,7 @@ img,svg{display:block;max-width:100%}
 .spot{background:#f5f0fc;border:1px solid #e3d8f3;border-radius:17px;padding:12px 14px;font-size:15.5px;line-height:1.4}
 .spot b{display:block;font-size:13px;color:var(--blue)}
 .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.shop button{border:2px solid var(--line);background:#fff;border-radius:15px;padding:7px 4px 6px;font-size:14px;font-weight:500}
+.shop .pc{text-align:center}.shop button,.shop .pc{border:2px solid var(--line);background:#fff;border-radius:15px;padding:7px 4px 6px;font-size:14px;font-weight:500}
 .shop svg{height:42px;margin:0 auto 2px}
 .shop span{display:block}
 .bare button{height:92px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -98,7 +103,7 @@ img,svg{display:block;max-width:100%}
 .bare.said span{max-height:36px;opacity:1;line-height:1.2}
 @media (prefers-reduced-motion:reduce){.bare svg,.bare span{transition:none}}
 .shop button[aria-pressed=true]{border-color:var(--v);background:var(--vs)}
-.shop button.ok{border-color:var(--good);background:#e3f0e3}
+.shop button.ok,.shop .pc.ok{border-color:var(--good);background:#e3f0e3}
 .shop button.no{border-color:var(--bad);background:#fbe9df}
 .slip{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;align-self:stretch}
 .slip h5{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--muted)}
@@ -246,8 +251,10 @@ img,svg{display:block;max-width:100%}
 .ms.on{border-color:var(--v)!important;background:var(--vs)!important}
 .mt .ok{border-color:#c4dcc4;background:#e3f0e3;color:#215a2b;opacity:.75}
 .chs{display:grid;gap:10px}
+.chs .rd{display:flex;align-items:center;min-height:56px;box-sizing:border-box;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:500;padding:8px 16px}.chs .rd:not(.ok){opacity:.6}
 .chs button{min-height:56px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:500;text-align:left;padding:8px 16px}
 .chs .ok{border-color:var(--good);background:#e3f0e3}
+.toks .tk{font-weight:500;font-size:18px}
 .toks button{border:1.5px solid var(--line);background:#fff;border-radius:13px;min-height:46px;padding:0 13px;font-weight:500;font-size:18px;margin:3px 0}
 .mini .lineb{min-height:104px;align-content:flex-start;align-items:flex-start}
 .card2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-size:16px;font-weight:500}
