@@ -59,7 +59,7 @@ M = miniscene, B = big scene.
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer` |
 | 18 | How much is it? | write the price you hear | M B | `F.price` |
-| 19 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your green bubble with one word missing, they react | M B | `F.gram` |
+| 19 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B | `F.gram` |
 
 Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 

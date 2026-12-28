@@ -120,7 +120,7 @@ The same sentence in the same format is not repetition, it is the same exercise.
 
 ## Grammar in a scene
 
-Every scene has one `F.gram("<step>")`, in the second half. It is always a small conversation, never a loose sentence with a gap: somebody speaks, the learner answers in the green bubble with one word missing, and they react. In a miniscene the fox wants something. In a big scene the waiter (or somebody else in the story) speaks to you: "Ecco l'acqua!" / "Grazie! Dove sono __ bicchieri?" / "I bicchieri? Arrivano subito!". The first line must make the answer logical.
+Every scene has one `F.gram("<step>")`, in the second half. It is always a small conversation, never a loose sentence with a gap: somebody speaks, the learner answers in their own bubble with one word missing, and they react. The bubble is white while the word is missing and turns green when it is right: **green always means right**, never use it for something that still has to be done. In a miniscene the fox wants something. In a big scene the waiter (or somebody else in the story) speaks to you: "Ecco l'acqua!" / "Grazie! Dove sono __ bicchieri?" / "I bicchieri? Arrivano subito!". The first line must make the answer logical.
 
 - **Which step the learner gets:** the weakest grammar step they have met and do not know well (under 80% or fewer than 3 times), if there is a line for it in this place. If there is none, the step that you wrote in the scene. So the same scene has other grammar for another learner.
 - The answer changes the score of that step (`LLGrammar.practice`), only for a step the learner has met.

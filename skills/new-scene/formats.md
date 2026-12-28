@@ -22,7 +22,7 @@ All approved by the user. They were made with the pizza course: for every new co
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say(en, it, { alts, who, re })` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer(who, question, en, { cue, it, en, has:[/pattern/], help, re })` |
 | 18 | How much is it? | write the price you hear | M B T | `F.price(it, en, number, who)`; harder: three prices and as last thing the title "How much is it all together?" |
-| 19 | Somebody needs something | the grammar step of this learner. A small conversation: the fox (miniscene) or the waiter (big scene) speaks, you answer in your green bubble with one word missing, they react | M B T | `F.gram("g41.1")`, see "Grammar in a scene" in SKILL.md |
+| 19 | Somebody needs something | the grammar step of this learner. A small conversation: the fox (miniscene) or the waiter (big scene) speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B T | `F.gram("g41.1")`, see "Grammar in a scene" in SKILL.md |
 
 Patterns are tested on small letters without accents and without commas and points: `/perche non vien/`.
 

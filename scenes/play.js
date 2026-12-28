@@ -301,13 +301,13 @@ const F = {
     const w = typed(p, { area: 1, label: "Send", answer: it, check: test, hint: () => "Not everything is ticked yet." }), a = $("textarea", p.box); a.oninput = () => test(a.value); const r = await w; const v = a.value.trim(); $(".tf", p.box).remove(); L.remove(); p.add(el(`<div class="me" lang="it">${esc(v)}</div>`)); await wait(500); p.chk(t); await p.them(who, re[0], re[1]); return r; },
 
   /* somebody needs something: here sits the grammar step of this learner. It is a small conversation: somebody speaks (the fox in a miniscene, the waiter in a big scene),
-     you answer in your own green bubble, where one word is missing, and they react */
+     you answer in your own bubble, where one word is missing (white, and green when it is right), and they react */
   gram: n => async p => { const g = gramStep(n, p), t = p.t, from = p.big ? g.who : "volpe"; p.them(from, g.f[0], g.f[1]).catch(() => {});
     head(p, from === g.who ? `Answer ${P[from].to || P[from].n}.` : "Help the fox.");
     const [a, w, b] = g.gap, s = [a, w].filter(Boolean).join(" ") + (/^[.,!?]/.test(b) ? "" : " ") + b, box = el('<div class="me ask"></div>'); box.append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(g.en)}</p>`));
     const r = await typed(p, { lead: box, answer: w, check: v => [w, ...(g.alts || [])].some(x => nw(v).join("") === nw(x).join("")), hint: () => "", rule: `<div class="spot"><b>Grammar Spotlight: Refresher</b>${g.r}</div>` }); if (g.met && !p.again) LLGrammar.practice(g.id, r);
     /* the same bubble, now finished: it stays in its place, with the English open */
-    $(".tf", p.box).remove(); const m = p.me(s, g.en), k = $(".mine", m); m.style.animation = "none"; k.classList.add("on"); k.setAttribute("aria-expanded", "true");
+    $(".tf", p.box).remove(); const m = p.me(s, g.en), k = $(".mine", m); m.style.animation = "none"; move(m, [{ background: "#fff", borderColor: "#e2d7c4" }, { background: "#cfe5cc", offset: .5 }, {}], 700); k.classList.add("on"); k.setAttribute("aria-expanded", "true");
     await speak(s); p.chk(t); await p.them(g.who, g.re[0], g.re[1]); return r; },
 
   /* say one of the answers, or tap it. opts: { it, en, re, reEn } with no:1 for the ones that do not fit.
