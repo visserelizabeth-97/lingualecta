@@ -12,7 +12,7 @@ Live: https://visserelizabeth-97.github.io/lingualecta/ (GitHub Pages, from `mai
 | `lessons/shared/ll-courses.js` | **the list of courses**, the one place where a course is added |
 | `lessons/shared/` | what all courses share. A change here changes every course |
 | `app/` | the main app: Home, Library, Discoveries, Italian |
-| `images/` | photos (`x.avif` with `x.jpg` next to it) and finds (`find-<id>.svg`) |
+| `images/` | photos (`x.avif` with `x.jpg` next to it) and finds (`find-<id>.svg`); `images/small/` = light copies for small cards |
 | `tools/` | `check.py` (tests everything), `preview.py` (a page to look at) |
 | `docs/` | earlier decisions. Newest wins; `docs/project/` is the most complete |
 
