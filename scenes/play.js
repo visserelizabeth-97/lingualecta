@@ -77,6 +77,15 @@ const psv = (it, long) => `<button class="psv${long ? " t" : ""}" data-p="${esc(
 const pline = it => `<div class="pline"><span><b lang="it">${esc(it)}</b><span>${esc(LS.PHRASES[it])}</span></span>${psv(it)}</div>`;
 document.addEventListener("click", e => { const b = e.target.closest(".psv"); if (!b) return; e.stopPropagation(); const on = LS.togglePhrase(b.dataset.p); $$(".psv").forEach(x => { if (x.dataset.p === b.dataset.p) x.setAttribute("aria-pressed", on); }); }, true);
 
+/* ---------- movement: nothing jumps ---------- */
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE = "cubic-bezier(.22,.8,.26,1)";
+const move = (n, frames, ms, o = {}) => { if (n && n.animate && !calm()) return n.animate(frames, { duration: ms, easing: EASE, ...o }); };
+/* takes something away: it fades, and what is below slides up */
+const fold = n => { if (!n || n.__f) return; n.__f = 1; n.onclick = null; n.style.pointerEvents = "none"; const h = n.offsetHeight;
+  if (!move(n, [{ height: h + "px", opacity: 1 }, { opacity: 0, offset: .45 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, borderWidth: 0, marginBottom: "-14px", opacity: 0 }], 260)) return n.remove();
+  n.style.overflow = "hidden"; setTimeout(() => n.remove(), 250); };
+
 /* ---------- the screen ---------- */
 class Phone {
   /* scene = { steps, from, end, won } ; shut = what the close button does ; live = false: the first exercise waits for a first tap (a new page may not make sound before that) */
@@ -86,6 +95,7 @@ class Phone {
     $(".x", this.r).onclick = () => { this.stop(); shut(); };
     $(".enb", this.r).onclick = e => { this.en = !this.en; e.currentTarget.setAttribute("aria-pressed", this.en); this.r.classList.toggle("show-en", this.en); };
     if (live) this.take(); else this.r.addEventListener("click", () => { if (ACTIVE !== this && !this.over) this.take(); }, true);
+    ["touchstart", "wheel"].forEach(e => this.talk.addEventListener(e, () => { this.gy = null; }, { passive: true }));   /* the learner scrolls: stop pulling */
     this.start(); }
   stop() { this.over = true; this.tok++; if (ACTIVE === this) ACTIVE = null; if (SS) SS.cancel(); try { REC && REC.abort(); } catch (e) {} }
   bar(p) { $(".bar i", this.r).style.width = Math.max(3, p * 100) + "%"; $(".bar", this.r).setAttribute("aria-valuenow", Math.round(p * 100)); }
@@ -98,7 +108,10 @@ class Phone {
   /* where the answers stand: at the bottom, or in the story (lesson format) */
   place() { return this.dock; }
   add(n) { this.box.append(n); this.down(); return n; }
-  down() { requestAnimationFrame(() => { this.talk.scrollTop = this.talk.scrollHeight; }); }
+  down() { requestAnimationFrame(() => this.glide(this.talk.scrollHeight - this.talk.clientHeight)); }
+  /* one soft scroll. A new goal on the way only bends it, so two movements never pull at the same time */
+  glide(y) { const T = this.talk; if (calm()) { T.scrollTop = y; return; } const run = this.gy == null; this.gy = Math.max(0, y); if (!run) return; let at = T.scrollTop, was = 0;
+    const f = now => { if (this.gy == null || this.over) { this.gy = null; return; } const dt = was ? Math.min(50, now - was) : 16, d = this.gy - at; was = now; at += d * (1 - Math.exp(-dt / 95)); if (Math.abs(d) < 1) { T.scrollTop = this.gy; this.gy = null; return; } T.scrollTop = at; requestAnimationFrame(f); }; requestAnimationFrame(f); }
   btn(label, fn, cls = "") { this.dock.innerHTML = ""; const b = el(`<button class="next ${cls}">${label}</button>`); if (cls === "gh") b.style.cssText = "background:#fff;color:var(--v);border:1.5px solid var(--v)"; b.onclick = fn; this.dock.append(b); return b; }
   go(label) { const t = this.t; return new Promise((r, x) => this.btn(label, () => { this.dock.innerHTML = ""; this.ok(t) ? r() : x("stop"); })); }
   /* somebody speaks. hidden = only sound, the words can be shown */
@@ -106,9 +119,11 @@ class Phone {
     const t = this.t, p = P[who], foxy = p.fox ? " fox" : "";
     const n = el(`<div class="th">${av(who)}<button class="bub${foxy}" aria-label="Hear it again"><span class="nm">${p.n}</span><span class="tx"></span></button></div>`), b = $(".bub", n), x = $(".tx", n);
     const wavy = `<span class="wave">${"<i></i>".repeat(18)}</span>`, full = `${esc(it)}<span class="en">${esc(en || "")}</span>`;
-    x.innerHTML = o.hidden ? wavy : full; this.add(n);
+    /* after your answer they think for a moment */
+    if (this.live && $$(".me", this.box).length && !o.now) { x.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; this.add(n); await wait(620); this.chk(t); move(b, [{ transform: "scale(.94)" }, { transform: "none" }], 260); move(x, [{ opacity: 0 }, { opacity: 1 }], 260); }
+    x.innerHTML = o.hidden ? wavy : full; n.isConnected ? this.down() : this.add(n);
     const talkit = async slow => { b.classList.add("speaking"); await speak(it, who, slow); b.classList.remove("speaking"); };
-    let shown = !o.hidden; n.show = () => { if (!shown) { shown = true; x.innerHTML = full; if (n.sb) n.sb.remove(); this.down(); } };
+    let shown = !o.hidden; n.show = () => { if (!shown) { shown = true; x.innerHTML = full; fold(n.sb); this.down(); } };
     b.onclick = () => { if (shown && !p.en) b.classList.toggle("on"); talkit(o.hidden && !shown); };
     if (o.hidden) { n.sb = el(`<button class="sbtn">I can't listen right now</button>`); n.sb.onclick = () => { n.show(); }; this.add(n.sb); }
     this.last = n; if (this.live) { await talkit(); this.chk(t); } return n;
@@ -118,25 +133,34 @@ class Phone {
   async reply(opts, o = {}) {
     const t = this.t, d = this.place(); d.innerHTML = "";
     const say = !o.tap, bs = opts.map(q => el(`<button class="op"><span class="w">${esc(q.it)}</span><span class="en">${esc(q.en || "")}</span></button>`));
-    bs.forEach(b => d.append(b));
-    const mic = el(`<button class="mic" aria-label="Speak">${ic(I.mic, 30)}</button>`), mn = el(`<p class="mn"><span class="a">Say one of them, or tap it</span><span class="b">Tap your answer</span></p>`);
-    if (say) { const ns = el('<button class="sbtn nsp">I can\'t speak right now</button>'), quiet = () => { mic.remove(); ns.remove(); mn.innerHTML = "Tap your answer"; }; d.append(mic, mn, ns); ns.onclick = () => { this.mute = true; quiet(); }; if (this.mute) quiet(); } if (o.extra) d.append(o.extra); this.down();
+    const mic = el(`<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button>`), mn = el(`<p class="mn"><span class="a">Say one of them, or tap it.</span><span class="b">Tap your answer.</span></p>`); if (!o.tap) d.append(mn); bs.forEach(b => d.append(b));
+    if (say) { const ns = el('<button class="sbtn nsp">I can\'t speak right now</button>'), quiet = () => { fold(mic); fold(ns); mn.innerHTML = "Tap your answer."; }; d.append(mic, ns); ns.onclick = () => { this.mute = true; quiet(); }; if (this.mute) { mic.remove(); ns.remove(); mn.innerHTML = "Tap your answer."; } } if (o.extra) d.append(o.extra); this.down();
     for (;;) {
       const got = await new Promise(res => {
         bs.forEach((b, i) => b.onclick = () => res({ i, tap: 1 }));
         mic.onclick = async () => {
-          mic.classList.add("rec"); $(".a", mn).textContent = "Listening…";
+          mic.classList.add("rec");
           const g = await hear(p => bs.forEach((b, i) => { $(".w", b).innerHTML = opts[i].it.split(" ").map(w => p.split(" ").includes(norm(w)) ? `<mark>${esc(w)}</mark>` : esc(w)).join(" "); }));
-          mic.classList.remove("rec"); $(".a", mn).textContent = "Say one of them, or tap it"; if (g === null) return;
+          mic.classList.remove("rec"); $(".a", mn).textContent = "Say one of them, or tap it."; if (g === null) return;
           const sc = opts.map(q => score(g, q.it)), m = Math.max(...sc), i = sc.indexOf(m);
           if (m >= .5 && sc.filter(x => x === m).length === 1) res({ i }); else $(".a", mn).textContent = g ? "I didn't catch that. Say it again?" : "I heard nothing. Try again, or tap.";
         };
       });
       this.chk(t); const q = opts[got.i], b = bs[got.i]; bs.forEach(x => { x.style.pointerEvents = "none"; });
       if (q.no) { this.wrong = true; b.classList.add("no"); b.disabled = true; if (got.tap) await speak(q.it, o.v); this.chk(t); if (q.re) await this.them(q.who || o.who, q.re, q.reEn, { hidden: o.hidden }); if (q.fix) this.add(q.fix()); if (d !== this.dock) { this.card.append(d); this.down(); } }
-      else { b.classList.add("ok"); if (got.tap) await speak(q.it, o.v); else await wait(500); this.chk(t); d.innerHTML = ""; if (!o.quiet) this.me(q.it, q.en); if (q.re) await this.them(q.who || o.who, q.re, q.reEn, { hidden: o.hidden }); return q; }
+      else { b.classList.add("ok"); if (got.tap) await speak(q.it, o.v); else await wait(500); this.chk(t); await this.took(d, b, o.quiet ? null : () => this.me(q.it, q.en)); this.chk(t); if (q.re) await this.them(q.who || o.who, q.re, q.reEn, { hidden: o.hidden }); return q; }
       bs.forEach(x => { if (!x.disabled) x.style.pointerEvents = ""; });
     }
+  }
+  /* the answer you tapped slides to its place in the conversation, the other answers fade away */
+  async took(d, b, say) {
+    if (!d.animate || calm()) { d.innerHTML = ""; if (say) say(); return; }
+    const from = b.getBoundingClientRect(), h = d.offsetHeight; [...d.children].forEach(x => { if (x !== b || !say) move(x, [{ opacity: 1 }, { opacity: 0 }], 170, { fill: "forwards" }); }); await wait(170);
+    d.innerHTML = ""; if (!say) return;
+    const n = say(), hold = el('<div class="hold" aria-hidden="true"></div>'), to = n.getBoundingClientRect(); n.style.animation = "none";
+    /* the room of the answers closes slowly, so the page does not jump */
+    n.after(hold); move(hold, [{ height: Math.max(0, h - to.height) + "px" }, { height: 0 }], 420); setTimeout(() => hold.remove(), 410);
+    move(n, [{ transform: `translate(${from.right - to.right}px,${from.top - to.top}px)`, background: "#cfe5cc" }, { transform: "none" }], 420); await wait(300);
   }
   /* tap one of the things in the talk area until it is right */
   tap(list, isOk) { const t = this.t, w = new Promise((r, x) => list.forEach((b, i) => b.onclick = async () => {
@@ -175,7 +199,7 @@ const good2 = async (p, it, en, who) => { const t = p.t; p.add(el(`<div class="g
 /* the big sound button */
 const sound = (p, it, who, slow) => { const n = p.add(el(`<div class="sndr"><button class="snd" aria-label="Listen">${ic(I.sound, 34)}</button>${slow ? '<button class="slw">Slower</button>' : ""}</div>`)), b = $(".snd", n);
   n.play = async s => { b.classList.add("speaking"); await speak(it, who, s); b.classList.remove("speaking"); }; b.onclick = () => n.play(); if (slow) $(".slw", n).onclick = () => n.play(1); if (p.live) n.play(); return n; };
-const deaf = (p, fn) => { const b = p.add(el(`<button class="sbtn">I can't listen right now</button>`)); b.onclick = () => { fn(); b.remove(); }; return b; };
+const deaf = (p, fn) => { const b = p.add(el(`<button class="sbtn">I can't listen right now</button>`)); b.onclick = () => { fn(); fold(b); }; return b; };
 const FIELD = 'autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="it"';
 
 /* type the answer. Wrong: a hint, then the answer, and you write it yourself. That is why there is no "Continue" */
@@ -196,10 +220,10 @@ function typed(p, o) {
 function sayOrType(p, o) {
   const t = p.t, d = p.add(el('<div class="sot"></div>')), type = r => { d.innerHTML = ""; return typed(p, { into: d, area: 1, check: o.wrote, hint: o.hint, answer: o.answer }).then(x => x && r); };
   return new Promise(res => { let first = true, n = 0; if (p.mute || root.classList.contains("nomic")) return type(true).then(res);
-    const mic = d.appendChild(el(`<button class="mic" aria-label="Speak">${ic(I.mic, 32)}</button>`)), lab = d.appendChild(el('<p class="mn" role="status">Tap and say it</p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button><button class="sbtn">Show the answer</button></div>')), [ty, sh] = $$("button", row);
+    const mic = d.appendChild(el(`<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button>`)), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button><button class="sbtn">Show the answer</button></div>')), [ty, sh] = $$("button", row);
     const show = () => { lab.innerHTML = `Say: <b lang="it">${esc(o.answer)}</b>`; };
     ty.onclick = () => { p.mute = true; type(first).then(res); }; sh.onclick = () => { first = false; show(); sh.remove(); };
-    mic.onclick = async () => { if (!p.ok(t) || mic.classList.contains("rec")) return; mic.classList.add("rec"); lab.textContent = "Listening…"; const g = await hear(() => {}); mic.classList.remove("rec"); if (!p.ok(t) || !d.contains(mic)) return;
+    mic.onclick = async () => { if (!p.ok(t) || mic.classList.contains("rec")) return; mic.classList.add("rec"); lab.textContent = ""; const g = await hear(() => {}); mic.classList.remove("rec"); if (!p.ok(t) || !d.contains(mic)) return;
       if (g === null) return type(first).then(res); if (!g) { lab.textContent = "I heard nothing. Tap and try again."; return; }
       if (o.heard(g)) { d.innerHTML = ""; return res(first); }
       if (++n > 1) { first = false; show(); } else lab.textContent = "I didn't catch that. Say it once more."; }; });
@@ -251,19 +275,20 @@ const F = {
     const okk = v => o.has.every(r => r.test(norm(v))), r = await sayOrType(p, { answer: o.it, heard: okk, wrote: okk, hint: () => o.help || "Not yet. Listen once more." }); n.show(); $$(".sot,.card2", p.box).forEach(x => x.remove());
     p.me(o.it, o.en); await speak(o.it); p.chk(t); if (o.re) await p.them(who, o.re[0], o.re[1]); return r; },
 
-  price: (it, en, num, who, old) => async p => { head(p, "Listen. How much is it?", old); const s = sound(p, it, who, 1), box = el(`<div><p class="gap prc"><input type="text" inputmode="decimal" size="6" autocomplete="off" aria-label="The price"> €</p></div>`), show = String(num.toFixed(2)).replace(".", ",");
+  price: (it, en, num, who, old, title) => async p => { head(p, title || "Listen. How much is it?", old); const s = sound(p, it, who, 1), box = el(`<div><p class="gap prc"><input type="text" inputmode="decimal" size="6" autocomplete="off" aria-label="The price"> €</p></div>`), show = String(num.toFixed(2)).replace(".", ",");
     const r = await typed(p, { lead: box, answer: show, check: v => Math.abs(parseFloat(v.replace(",", ".").replace(/[^0-9.]/g, "")) - num) < .001, hint: () => "Not that one. Listen again, slower." }); s.remove(); await good2(p, it, en, who); return r; },
 
   msg: (who, q, qEn, ticks, it, en, re) => async p => { const t = p.t; head(p, "Write back."); p.them(who, q, qEn).catch(() => {});
     const L = p.add(el(`<ul class="tks">${ticks.map(x => `<li>${x[0]}</li>`).join("")}</ul>`)), li = $$("li", L), test = v => ticks.map((x, i) => { const y = x[1].test(norm(v)); li[i].classList.toggle("on", y); return y; }).every(Boolean);
     const w = typed(p, { area: 1, label: "Send", answer: it, check: test, hint: () => "Not everything is ticked yet." }), a = $("textarea", p.box); a.oninput = () => test(a.value); const r = await w; const v = a.value.trim(); $(".tf", p.box).remove(); L.remove(); p.add(el(`<div class="me" lang="it">${esc(v)}</div>`)); await wait(500); p.chk(t); await p.them(who, re[0], re[1]); return r; },
 
-  /* the fox wants something: here sits the grammar step of this learner */
-  gram: n => async p => { const g = gramStep(n, p), t = p.t; head(p, "The fox wants something. Write the missing word."); p.them("volpe", g.f[0], g.f[1]).catch(() => {}); const [a, w, b] = g.gap, s = [a, w].filter(Boolean).join(" ") + (/^[.,!?]/.test(b) ? "" : " ") + b, box = el("<div></div>"); box.append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(g.en)}</p>`));
+  /* somebody needs something: here sits the grammar step of this learner. In a miniscene the fox says it; in a big scene it is you, and the line is part of the story */
+  gram: n => async p => { const g = gramStep(n, p), t = p.t; if (p.big) p.html(PARA(g.f[0], g.f[1])); head(p, p.big ? "What do you say? Write the missing word." : "The fox wants something. Write the missing word."); if (!p.big) p.them("volpe", g.f[0], g.f[1]).catch(() => {}); const [a, w, b] = g.gap, s = [a, w].filter(Boolean).join(" ") + (/^[.,!?]/.test(b) ? "" : " ") + b, box = el("<div></div>"); box.append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(g.en)}</p>`));
     const r = await typed(p, { lead: box, answer: w, check: v => [w, ...(g.alts || [])].some(x => nw(v).join("") === nw(x).join("")), hint: () => "", rule: `<div class="spot"><b>Grammar Spotlight: Refresher</b>${g.r}</div>` }); if (g.met && !p.again) LLGrammar.practice(g.id, r); $(".tf", p.box).remove(); p.me(s, g.en); await speak(s); p.chk(t); await p.them(g.who, g.re[0], g.re[1]); return r; },
 
-  /* say one of the answers, or tap it. opts: { it, en, re, reEn } with no:1 for the ones that do not fit */
-  reply: (who, q, qEn, opts, title) => async p => { head(p, title || `Answer ${P[who].to || P[who].n}.`); await p.them(who, q, qEn); await p.reply(opts, { who }); },
+  /* say one of the answers, or tap it. opts: { it, en, re, reEn } with no:1 for the ones that do not fit.
+     simple = 1: the first exercise of a big scene. Two short answers, only to tap, and everything is there at once */
+  reply: (who, q, qEn, opts, title, simple) => Object.assign(async p => { head(p, title || `Answer ${P[who].to || P[who].n}.`); const z = p.them(who, q, qEn); simple ? z.catch(() => {}) : await z; await p.reply(opts, { who, tap: simple }); }, { simple }),
 
   /* listen and take the right things. items: [drawing, "il sale", 1 = take it] */
   list: (who, q, qEn, title, items, re) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, title);
@@ -286,11 +311,10 @@ const F = {
     const ds = things.map(d => p.add(el(`<div class="dish">${d.pic}<div><b>${d.label}</b><div class="seg">${names.map(x => `<button aria-pressed="false">${x}</button>`).join("")}</div></div></div>`)));
     await Promise.all(ds.map((d, i) => p.tap($$("button", d), k => k === things[i].who))); p.chk(t); cb.remove(); show(); await wait(p.big ? 200 : 1500); },
 
-  /* four people say something. L: [[who, it, en, [[answer, English, 1 = right]…]]…] */
-  quick: L => async p => { for (let k = 0; k < L.length; k++) { const [w, it, en, A] = L[k]; if (p.screen) p.screen(); else if (k) { p.last.remove(); $$(".me,.xh", p.box).forEach(x => x.remove()); }
-      head(p, `Answer quickly. ${k + 1} of ${L.length}`); const z = p.them(w, it, en, { hidden: 1 }); z.catch(() => {}); const n = p.last, t = p.t; let left = true;
-      if (p.live) (async () => { await wait(8000); if (left && p.ok(t) && !$(".rec", p.r)) speak(it, w); })();
-      await p.reply(A.map(a => ({ it: a[0], en: a[1], no: !a[2] })), { who: w }); left = false; n.show(); await wait(500); p.chk(t); } },
+  /* two to four people say something, one after the other. No hurry: they wait. L: [[who, it, en, [[answer, English, 1 = right]…]]…] */
+  people: L => async p => { for (let k = 0; k < L.length; k++) { const [w, it, en, A] = L[k]; if (p.screen) p.screen(); else if (k) { p.last.remove(); $$(".me,.xh", p.box).forEach(x => x.remove()); }
+      head(p, `Listen and answer. ${k + 1} of ${L.length}`); const z = p.them(w, it, en, { hidden: 1 }); z.catch(() => {}); const n = p.last, t = p.t;
+      await p.reply(A.map(a => ({ it: a[0], en: a[1], no: !a[2] })), { who: w }); n.show(); await wait(500); p.chk(t); } },
 
   /* read a menu or a list, find the right line, and ask for it. o: { title, lines:[[name, price, small text]], ok, then, it, en, test, help, re } */
   menu: (who, q, qEn, ask, o) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); const h = head(p, ask), s = p.add(el(`<div class="slip"><h5>${o.title}</h5>${o.lines.map(x => `<button><span>${x[0]}<small>${x[2]}</small></span>${x[1]}</button>`).join("")}</div>`));
@@ -307,9 +331,14 @@ const F = {
     p.me(it(), english(A[a][1], B[b][1])); await speak(it()); p.chk(t); await p.them(who, ...re(a)); }
 };
 
+/* the formats in which you type. They come in the second half of a scene, with words that you met before. tools/check.py reads this mark */
+["gap", "fix", "dict", "price", "msg", "gram"].forEach(k => { const f = F[k]; F[k] = (...a) => Object.assign(f(...a), { types: 1 }); });
+/* one short line of the story above an exercise (big scene) */
+const LINE = (it, en, f) => Object.assign(async p => { p.html(PARA(it, en)); return f(p); }, { types: f.types });
+
 /* ---------- the grammar step of the learner ----------
    RULE = the short reminder after a mistake, per step of the grammar path (ll-grammar.js). A step without a rule here is never asked.
-   Each course file adds its own lines to GRAM: { id, at:["street", …], f:[what the fox says, English], who, gap:[before, word, after], alts, en, re:[answer, English] } */
+   Each course file adds its own lines to GRAM: { id, at:["street", …], f:[what the fox says (at a place of a big scene: a line of the story), English], who, gap:[before, word, after], alts, en, re:[answer, English] } */
 const RULE = {
   "g01.1": "Words ending in -o change to -i, words ending in -a change to -e.",
   "g41.1": "Il for a masculine word, la for a feminine word.",
@@ -334,32 +363,51 @@ class Mini extends Phone {
   start() { this.t = ++this.tok; this.r.classList.add("mini"); this.bar(0); this.card = this.talk; this.loop(); }
   /* the answers come right under the question */
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
-  screen() { this.talk.innerHTML = ""; this.dock.innerHTML = ""; this.talk.scrollTop = 0; this.card = this.talk.appendChild(el('<div class="mx"></div>')); return this.card; }
+  /* the old exercise leaves before the new one comes */
+  async out() { if (move(this.card, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-22px)" }], 180, { fill: "forwards", easing: "ease-in" })) await wait(170); }
+  screen() { this.gy = null; this.talk.innerHTML = ""; this.dock.innerHTML = ""; this.talk.scrollTop = 0; this.card = this.talk.appendChild(el('<div class="mx"></div>')); return this.card; }
   /* sc.id(i) = the name of exercise i, to bring it back another day when it goes wrong */
   async loop() {
     const t = this.t, L = this.sc.steps, miss = []; let done = 0;
-    try { for (let i = 0; i < L.length; i++) { this.bar(done / L.length); this.screen(); if (!i && this.sc.from) this.card.append(el(this.sc.from)); this.wrong = false;
+    try { for (let i = 0; i < L.length; i++) { this.bar(done / L.length); if (i) await this.out(); this.screen(); if (!i && this.sc.from) this.card.append(el(this.sc.from)); this.wrong = false;
         const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (ok) done++; else miss.push(L[i]); this.sc.result(i, ok); this.bar(done / L.length); await wait(800); this.chk(t); }
-      this.again = true; for (const x of miss) { this.screen(); await x(this); this.chk(t); this.bar(++done / L.length); await wait(800); this.chk(t); }
-      this.bar(1); this.screen(); this.sc.end(this); this.over = true; ACTIVE = null; this.btn("Done", this.sc.won);
+      this.again = true; for (const x of miss) { await this.out(); this.screen(); await x(this); this.chk(t); this.bar(++done / L.length); await wait(800); this.chk(t); }
+      this.bar(1); await this.out(); this.screen(); this.sc.end(this); this.over = true; ACTIVE = null; this.btn("Done", this.sc.won);
     } catch (e) { if (e !== "stop") throw e; }
   }
 }
 
-/* ---------- the big scene: like a lesson. Cards that move down, "Continua", and an exercise on every page ---------- */
+/* ---------- the big scene: one long page, like a lesson ----------
+   It opens the way a lesson opens: the photo fills the screen, and "Inizia" scrolls down to the first part. Then story lines, photos and exercises.
+   scene.cover = { ph, line }; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
+   The first line (0) and the first exercise stand together on the screen. That exercise is simple: F.reply(…, title, 1).
+   ph = [address, what you see, [name + licence, address], which part of the photo] */
 const PARA = (it, en) => `<button class="lp">${esc(it)}<span class="en">${esc(en)}</span></button>`;
 /* a photo always has its credit: [name, address] */
 const CRED = c => `<a class="cred" href="${c[1]}" target="_blank" rel="noopener">Photo: ${esc(c[0])}</a>`;
-const PHO = (src, alt, c) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"></div>${CRED(c)}</figure>`;
+const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ""}></div>${CRED(c)}</figure>`;
 
 class Lesson extends Phone {
-  /* the first page is an exercise already */
-  start() { this.t = ++this.tok; this.big = true; this.card = null; this.r.classList.add("les"); this.bar(0); this.loop(); }
+  start() { this.t = ++this.tok; this.big = true; this.card = null; this.r.classList.add("les"); this.bar(0); this.sc.cover ? this.hero(this.sc.cover) : this.loop(); }
+  /* the same opening as a lesson */
+  hero({ ph: [src, alt, c, pos], line }) {
+    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>${CRED(c)}<div class="herotext"><p class="kicker">Italian in Action</p><h1 lang="it">${esc(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Inizia ↓</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
+    const see = () => R.toggle("dark", h.offsetHeight - T.scrollTop > this.head); T.addEventListener("scroll", see, { passive: true });
+    $(".next", h).onclick = e => { this.take(); h.style.height = h.offsetHeight + "px"; e.currentTarget.remove(); R.remove("onhero"); this.loop(); };
+  }
+  /* the bar at the top lies over the page */
+  get head() { return $(".top", this.r).offsetHeight; }
+  /* a photo and one line of the story. Under the first one the exercise follows at once; later it comes in the next part of the page */
+  async tale(s, first) { const t = this.t, w = this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}`); if (first) return w.classList.add("tl1"); await wait(300); this.chk(t); speak(s.it); await this.go("Continua ↓"); if (SS) SS.cancel(); this.more(); }
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
-  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - 6; T.scrollTo({ top: Math.min(end, Math.max(T.scrollTop, c.offsetHeight > T.clientHeight ? end : top)), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }); }
+  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, c.offsetHeight > T.clientHeight - h ? end : top))); }); }
+  /* the button takes room at the bottom: keep the last line in sight */
+  btn(...a) { const b = super.btn(...a); this.down(); return b; }
+  /* a second exercise on the same page gets its own card */
+  more() { this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); this.down(); }
   async loop() {
     const t = this.t, L = this.sc.steps;
-    try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua"); }
+    try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) await this.tale(s, !i); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
       this.over = true; ACTIVE = null; this.btn("Done", this.sc.won); } catch (e) { if (e !== "stop") throw e; }
   }
   html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); }; }); return w; }

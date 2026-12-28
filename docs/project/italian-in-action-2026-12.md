@@ -3,18 +3,32 @@
 Replaces "Practise this lesson" and "Ripassa il corso". The learner is the main character. More listening, speaking and typing than in a lesson. Colour: blue (`#2f6aa8`), and Grammar is light purple in return (user's choice, 28 Dec 2026).
 
 - The user's page, to play and look at: https://claude.ai/artifact/9Jpfj9T1vKbhNAa4FtdGWC
-- The same page in this repo: [`docs/italian-in-action/`](../italian-in-action/index.html). The code that the app uses is in `scenes/play.js`.
+- The code that the app uses is in `scenes/play.js`; the design page plays the same code.
 - **Built in the app on 28 December 2026**, in `scenes/` and `lessons/shared/ll-scenes.js`, with the scenes of the pizza course. The other seven courses keep the old practice until the user has played the pizza scenes on a phone and their scenes are written. When the last one is done: delete the old practice (`PRACTICE`, `practiceOffer`, `courseBank`, `prStart` and what belongs to it, `.proffer`, `.cprac`).
 - How to write a scene: skill `new-scene` (`skills/new-scene/`). That is the newest version of the rules.
+
+## The newest look (28 December 2026, chosen by the user)
+
+The user tried five openings and chose **one long page, like a regular lesson**. This wins from anything older below.
+
+- No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Inizia", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo.
+- One normal Italian sentence sets the scene, and the first exercise is right below it, on the screen at once. That exercise is always simple, but not easy. Then you scroll down through exercises, story lines and photos.
+- It is just you, without the fox or another animal (big scene). The fox is still in the miniscenes.
+- 6 minutes at most: 11 or 12 exercises. Regular exercises (matching words, putting words in order) and enough repetition, most of all at the end.
+- **All 19 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, equally wide answers, one wide button "Speak".
+- **Typing comes in the second half**, with words the learner has already met. `check.py` watches this.
+- No hurry: "Answer quickly" became "Listen and answer", and the question does not repeat itself after 8 seconds.
+- What people say is never on top of a photo; their small round picture stays.
 
 ## Two kinds
 
 | | Miniscene | Big scene |
 |---|---|---|
 | When | after each lesson, except the last one of a course | after the last lesson of a course |
-| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | like a lesson: cards that move down, "Continua", photos, moving drawings |
-| Length | 8 exercises, about 3 min | 11 exercises, about 7 min |
-| Story | a very light one | a short line per page. The first page is already an exercise |
+| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, "Continua ↓", photos |
+| Length | 8 exercises, about 3 min | 11 or 12 exercises, 6 min at most |
+| Where | only at the end of its lesson | the Italian in Action page, Home, Italian, course page, search |
+| Story | a very light one | an opening, one sentence that sets the scene, and short lines between the exercises |
 
 The fox asks after a lesson: "Ready to use the Italian you learned in this lesson in action?" (Yes, let's go! / No, thanks). What went wrong comes back once at the end ("Once more"). The progress bar never goes back.
 
@@ -24,16 +38,16 @@ M = miniscene, B = big scene.
 
 | Nr | Format | What you do | In | Code |
 |---|---|---|---|---|
-| 1 | Match by ear | hear a word, tap what it means | M | `F.match` |
+| 1 | Match by ear | hear a word, tap what it means | M B | `F.match` |
 | 2 | Put in order | build the sentence, 3 words too many | M B | `F.order` |
 | 3 | Write the missing word | type the word, no choices | M B | `F.gap` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose` |
 | 5 | Find the mistake | tap the wrong word, write the right one | M | `F.fix` |
 | 6 | Say it without the text | the text disappears before you speak | M B | `F.repeat` |
 | 7 | Answer the waiter | say or tap an answer, he reacts | M B | `F.reply` |
-| 8 | Quick answers | 4 people, 3 answers each | M B | `F.quick` |
+| 8 | Answer a few people (was "Quick answers") | 2 to 4 people, 3 answers each | M B | `F.people` |
 | 9 | The waiter gets it wrong | hear the mistake, tap it, tell him. The order stands under the question | M B | `F.slip` |
-| 10 | Read the menu | find the fox's pizza and order it. The menu stands under the fox's chat | B | `F.menu` |
+| 10 | Read the menu | find the right pizza and order it | B | `F.menu` |
 | 11 | The next table | listen to two people: whose pizza is it? | M B | `F.whose` |
 | 12 | The grandmother's message | listen and take the right things | M B | `F.list` |
 | 13 | Send a message | type a message, ticks show what to say | M B | `F.msg` |
@@ -42,7 +56,7 @@ M = miniscene, B = big scene.
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say` |
 | 17 | Answer in your own words | no answers to choose from | M B | `F.answer` |
 | 18 | How much is it? | write the price you hear | M B | `F.price` |
-| 19 | The fox wants something | the grammar step of this learner | M B | `F.gram` |
+| 19 | Somebody needs something | the grammar step of this learner; the fox in a miniscene, you in a big scene | M B | `F.gram` |
 
 Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
@@ -63,11 +77,11 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 - **Write the missing word** has a neutral background (white and cream), not light blue.
 - **Italian in Action page**, from top to bottom:
   1. "Your scenes", a slim strong blue card without the fox: the number of scenes played, one thin gold line towards the next reward (no round checks: they looked like a streak) and "7 more for a streak freeze". A tap shows the rewards and all played scenes.
-  2. "Recommended scenes": unplayed scenes from courses that are finished or at least one third done. At most 4, "More" shows the rest. Order: big scene of a finished course, miniscenes of lessons done, big scene of a started course, other miniscenes. Only the first one is light blue and bigger, with a big play button.
-  3. "New scenes": browse by practical topic, without a search bar. Nine topics hold all scenes; each scene has one topic (`TOPICS` in `main.js`). A topic can later also hold scenes without a course. Chosen (28 December 2026): a row of topic buttons that you push sideways, with one list below it. Tapping a button changes the list on the same page, and the page remembers the topic after a scene. In a list: scenes of courses the learner knows first, played scenes last with a check.
+  2. "Recommended scenes": unplayed scenes from courses that are finished or at least one third done. At most 4, "More" shows the rest. Changed later on 28 December 2026: only big scenes are on this page, on Home and in the search; miniscenes are only at the end of their lesson, but do count for the reward. Finished courses first. Only the first one is light blue and bigger, with a big play button.
+  3. "New scenes": browse by practical topic, without a search bar. Nine topics hold all big scenes; each has one topic (`TOPICS` in `ll-scenes.js`). A recommended scene is not shown here again. A topic can later also hold scenes without a course. Chosen (28 December 2026): a row of topic buttons that you push sideways, with one list below it. Tapping a button changes the list on the same page, and the page remembers the topic after a scene. In a list: scenes of courses the learner knows first, played scenes last with a check.
 - **Library search:** finds courses and scenes. Courses first (white, photo, tag "Course"), then scenes (blue, clapperboard, tag "Scene"), at most 3 scenes and "Show all". Italian and English words work. Inter everywhere, never the serif letter.
 - **Reward:** every 10 scenes, in turn a streak freeze (10, 30, 50) and a new animal (20, 40, 60). A scene counts once; playing it again does not count. For an animal you choose 1 of 3 of the user's own drawings (`images/animals/`) that you do not have yet. It is not a Discovery and needs no page there. A won freeze comes on top of the two that the streak gives. On the reward screen the three animals are greyed out until you tap one.
-- **Scene of a finished course:** a tap opens the scene at once, without a card. One small line on its first page: cover, "From La pizza · 7 min", "✓ Finished".
+- **Scene of a finished course:** a tap opens the scene at once, without a card.
 - **Before a scene of a course that is not finished:** a card with the title, the minutes, the course it belongs to and "Do the course first" if needed. No phrase to save and no number of exercises there.
 
 ## Words that come back

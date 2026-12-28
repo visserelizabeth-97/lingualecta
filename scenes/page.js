@@ -22,16 +22,17 @@ const yours = () => { const n = LS.count(), k = n % 10, to = n - k + 10;
   return `<button class="ys" data-o="all"><span class="ys1"><b>${n}</b><span class="yst">${n === 1 ? "scene" : "scenes"} played</span>${CHEV}</span>
     <span class="ysg"><span class="ysb"><i style="width:${Math.max(3, k * 10)}%"></i></span>${rwIc(to)}</span><span class="ysl">${to - n} more for ${isFr(to) ? "a streak freeze" : "a new animal"}</span></button>`; };
 /* new scenes by topic. The page remembers the topic. Known courses first, played scenes last */
-const TT = LS.TOPICS.filter(t => t.list.length);
-const topic = () => TT.find(t => t.id === LS.state().topic) || TT[0];
-const topics = () => { const T = topic(), o = s => LS.played(s) ? 2 : LS.known(s.c) ? 0 : 1;
-  return `<h2>New scenes</h2><div class="bwc">${TT.map(t => `<button data-t="${t.id}" aria-pressed="${t === T}">${ic(t.d, 19)}${t.en}</button>`).join("")}</div><div class="bwl">${[...T.list].sort((a, b) => o(a) - o(b)).map(brow).join("")}</div>`; };
+const fresh = t => { const R = LS.recommended(); return t.list.filter(s => !R.includes(s)); };   /* what is recommended is not shown twice */
+const tops = () => LS.TOPICS.filter(t => fresh(t).length);
+const topic = () => { const T = tops(); return T.find(t => t.id === LS.state().topic) || T[0]; };
+const topics = () => { const T = topic(), TT = tops(); if (!T) return ""; const o = s => LS.played(s) ? 2 : LS.known(s.c) ? 0 : 1;
+  return `<h2>New scenes</h2><div class="bwc">${TT.map(t => `<button data-t="${t.id}" aria-pressed="${t === T}">${ic(t.d, 19)}${t.en}</button>`).join("")}</div><div class="bwl">${fresh(T).sort((a, b) => o(a) - o(b)).map(brow).join("")}</div>`; };
 function draw() {
   const R = LS.recommended();
   page.innerHTML = `<a class="back" href="../?go=words">${ic('<path d="m15 6-6 6 6 6"/>', 18)} Italian</a><h1>Italian in Action</h1>${yours()}${R.length ? `<div class="pan rb"><h2>Recommended scenes${R.length > 4 ? `<button data-o="rec">More${CHEV}</button>` : ""}</h2>${topRow(R[0])}${R.slice(1, 4).map(srow).join("")}</div>` : ""}<div class="nws">${topics()}</div>`;
   wire(page); showTopic();
 }
-const showTopic = () => { const w = $(".bwc"), b = $("[aria-pressed=true]", w); w.scrollLeft = b.offsetLeft - w.offsetLeft - (w.clientWidth - b.offsetWidth) / 2; };
+const showTopic = () => { const w = $(".bwc"); if (!w) return; const b = $("[aria-pressed=true]", w); w.scrollLeft = b.offsetLeft - w.offsetLeft - (w.clientWidth - b.offsetWidth) / 2; };
 function wire(r) {
   $$("[data-k]", r).forEach(b => b.onclick = () => open(LS.BY[b.dataset.k]));
   $$("[data-o]", r).forEach(b => b.onclick = () => sheet(b.dataset.o === "all" ? allHTML() : `<h2>Recommended scenes</h2>${LS.recommended().map(srow).join("")}`));
@@ -45,12 +46,12 @@ function sheet(h, bye) {
   const key = e => { if (e.key === "Escape") shut(true); }, shut = away = user => { s.remove(); document.body.classList.remove("lock"); document.removeEventListener("keydown", key); away = null; if (was && was.isConnected) was.focus({ preventScroll: true }); if (user === true && bye) bye(); };
   $(".shx", s).onclick = () => shut(true); s.onclick = e => { if (e.target === s) shut(true); }; document.addEventListener("keydown", key); wire(s); $(".shx", s).focus({ preventScroll: true }); return s;
 }
-const allHTML = () => { const n = LS.count(), P = LS.state().played, L = LS.ALL.filter(LS.played).sort((a, b) => P[a.k] < P[b.k] ? 1 : -1), z = Math.floor(n / 40) * 40;
-  return `<h2>Your scenes</h2><p>${n} played</p><div class="lad">${[10, 20, 30, 40].map(x => x + z).map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${s.k}"><i>✓</i><span><b lang="it">${s.it}</b><span>${s.c.titleIt}</span></span>${CHEV}</button>`).join("")}`; };
+const allHTML = () => { const n = LS.count(), P = LS.state().played, L = LS.BIG.filter(LS.played).sort((a, b) => P[a.k] < P[b.k] ? 1 : -1), z = Math.floor(n / 40) * 40;
+  return `<h2>Your scenes</h2><p>${n} played${n > L.length ? `, ${L.length ? n - L.length + " of them" : "all of them"} short ones after a lesson` : ""}</p><div class="lad">${[10, 20, 30, 40].map(x => x + z).map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${s.k}"><i>✓</i><span><b lang="it">${s.it}</b><span>${s.c.titleIt}</span></span>${CHEV}</button>`).join("")}`; };
 
 /* ---------- opening a scene ----------
-   A scene of a finished course, or of a lesson that is done, starts at once. The others first show which course they belong to */
-const knows = s => LS.full(s.c) || (!s.big && LLFinds.doneIn(s.c.id).includes(s.lesson));
+   A miniscene (after a lesson) and the big scene of a finished course start at once. The others first show which course they belong to */
+const knows = s => !s.big || LS.full(s.c);
 const goBack = s => ({ lesson: `../lessons/${s.c.dir}/?l=${s.big ? s.c.lessons[s.c.lessons.length - 1][0] : s.lesson}&then=1`, course: `../lessons/${s.c.dir}/?course=1`, library: "../?go=library", italian: "../?go=words", home: "../" })[FROM];
 /* leave = after a scene that came from another page */
 const leave = s => { const to = goBack(s); if (to) location.href = to; else { history.replaceState(null, "", location.pathname); draw(); } };
@@ -58,7 +59,7 @@ function open(s, live = true) {
   if (knows(s)) return play(s, live);
   const d = LS.did(s.c), n = s.c.lessons.length;
   const x = sheet(`<h2 lang="it">${s.it}</h2><p>${s.en} · ${s.min} min</p>
-    <div class="cbox"><small>From the course</small><div>${cover(s.c)}<span><b lang="it">${s.c.titleIt}</b>${s.big ? "" : `<span>Lesson ${s.n}: ${s.lessonIt}</span>`}<span>${d ? `${d} of ${n} lessons done` : `${n} lessons, not started yet`}</span></span></div>${d ? `<div class="cbar"><i style="width:${100 * d / n}%"></i></div>` : ""}</div>
+    <div class="cbox"><small>From the course</small><div>${cover(s.c)}<span><b lang="it">${s.c.titleIt}</b><span>${d ? `${d} of ${n} lessons done` : `${n} lessons, not started yet`}</span></span></div>${d ? `<div class="cbar"><i style="width:${100 * d / n}%"></i></div>` : ""}</div>
     ${d ? "" : '<p class="why">This scene uses words from that course. It is easier if you do the course first, but you can also start now.</p>'}
     <button class="vb go1">Azione!</button><a class="vb gh" href="../lessons/${s.c.dir}/">${d ? "Finish the course first" : "Do the course first"}</a>`, () => { if (FROM && !live) leave(s); });
   $(".go1", x).onclick = () => play(s, true);
@@ -74,13 +75,13 @@ async function before(s) {
 }
 async function play(s, live) {
   if (away) away(); $$(".scin").forEach(x => x.remove());
-  const o = el('<div class="scin" role="dialog" aria-modal="true"></div>'); o.setAttribute("aria-label", s.it); document.body.append(o); document.body.classList.add("lock");
+  const o = el('<div class="scin" role="dialog" aria-modal="true"></div>'); if (s.big) o.classList.add("now"); o.setAttribute("aria-label", s.it); document.body.append(o); document.body.classList.add("lock");
   const shut = () => { o.remove(); document.body.classList.remove("lock"); };
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
   const S = SCENES[s.k], from = fromLine(s), ids = S.steps.map((_, i) => `x:${s.k}#${i}`), steps = [...S.steps];
   if (!s.big) { const b = await before(s); if (b) { steps.splice(5, 0, b.f); ids.splice(5, 0, b.id); } }
   const phr = `<div class="pbox"><small>Save a phrase</small>${S.end.p.map(pline).join("")}</div>${S.end.back ? `<div class="card2"><small>${S.end.back[0]}</small>${S.end.back[1]}</div>` : ""}`;
-  const sc = { at: S.at, from, steps, result: (i, ok) => { if (!s.big) LS.remember(ids[i], ok); },
+  const sc = { at: S.at, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps, result: (i, ok) => { if (!s.big) LS.remember(ids[i], ok); },
     end: p => { confetti(p); p.add(el(`<div class="mend"><img src="${FOX}" alt=""><h2 lang="it">Ben fatto!</h2><p>${S.end.t}</p>${phr}</div>`)); },
     won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (!goBack(s)) grow(); } } };
   if (s.big) sc.steps = [...S.steps, async p => { p.html(S.last()); confetti(p); p.add(el(`<div class="mend"><h2 lang="it">Ce l'hai fatta!</h2>${phr}</div>`)); await wait(300); }];

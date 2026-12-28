@@ -3,18 +3,19 @@
    the lessons (the question after a lesson, the card on the course page) and the scenes page all read this list.
    What happens in a scene is in scenes/<folder of the course>.js.
 
-   LIST     one line per scene: [key, Italian title, English title, topic, photo, what you do, more words for the search]
-            key = "<course id>/<lesson id>" for the miniscene after that lesson, "<course id>/big" for the big scene after the last lesson.
+   LIST     a miniscene: [key, Italian title, English title], key = "<course id>/<lesson id>". It is only shown after that lesson.
+            the big scene: [key, Italian title, English title, topic, photo, what you do, more words for the search], key = "<course id>/big".
+            Only big scenes are on the Italian in Action page, on Home, on the Italian page and in the Library search.
             photo = a file in images/, or "" when there is no fitting one yet (then the drawing of the topic is shown).
             A course without scenes in this list keeps its old practice ("Practise this lesson", "Ripassa il corso").
-   TOPICS   practical topics, each scene has one. A topic without scenes is not shown.
+   TOPICS   practical topics, each big scene has one. A topic without scenes is not shown.
    PHRASES  what a learner can save from the scenes: [Italian, English, the meaning of each word]. They also work on the Phrases page */
 (function(){
 var LIST = [
-  ["pizza/portafoglio", "In fila per la pizza", "In line for pizza", "eat", "cover-pizza-portafoglio.avif", "Buy a folded pizza in the street, and pay for it.", "seller wallet street venditore strada"],
-  ["pizza/pomodoro", "Al mercato", "At the market", "shop", "cover-pizza-pomodoro.avif", "Buy tomatoes and a small basil plant for your grandmother.", "tomato market vegetables nonna pomodori pianta"],
-  ["pizza/margherita", "Verde, bianco, rosso", "Green, white, red", "eat", "cover-pizza-margherita.avif", "Order a Margherita with Giulia and look for your wallet.", "queen flag basil waiter regina bandiera basilico"],
-  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "pizza-da-michele.avif", "Order for you and the fox, notice the waiter's mistake, and tell the story of the queen.", "table book menu bill message tavolo forno"]
+  ["pizza/portafoglio", "In fila per la pizza", "In line for pizza"],
+  ["pizza/pomodoro", "Al mercato", "At the market"],
+  ["pizza/margherita", "Verde, bianco, rosso", "Green, white, red"],
+  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, notice the waiter's mistake, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
 ];
 var TOPICS = [
   ["eat", "Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "restaurant ristorante bar menu order waiter food eat drink hungry coffee"],
@@ -41,11 +42,12 @@ var PHRASES = {}, GLOSSES = {};
 ].forEach(function(p){ PHRASES[p[0]] = p[1]; GLOSSES[p[0]] = p[2].split("|"); });
 
 /* ---------- the scenes ---------- */
-var MIN = 3, MINBIG = 7, C = {}, BY = {};
+var MIN = 3, MINBIG = 6, C = {}, BY = {};
 window.LLCourses.forEach(function(c){ C[c.id] = c; });
 var ALL = LIST.map(function(a){ var p = a[0].split("/"), c = C[p[0]], big = p[1] === "big", l = c.lessons.find(function(x){ return x[0] === p[1]; });
   return BY[a[0]] = { k:a[0], c:c, big:big, lesson:big ? "" : p[1], n:big ? 0 : c.lessons.indexOf(l) + 1, lessonIt:l ? l[1] : "", it:a[1], en:a[2], topic:TOPICS.find(function(t){ return t.id === a[3]; }), img:a[4] ? "images/" + a[4] : "", what:a[5], kw:a[6] || "", min:big ? MINBIG : MIN }; });
-TOPICS.forEach(function(t){ t.list = ALL.filter(function(s){ return s.topic === t; }); });
+var BIG = ALL.filter(function(s){ return s.big; });
+TOPICS.forEach(function(t){ t.list = BIG.filter(function(s){ return s.topic === t; }); });
 function of(course){ return ALL.filter(function(s){ return s.c.id === course; }); }
 
 /* ---------- what the learner did ----------
@@ -57,14 +59,13 @@ function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
 function day(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function played(s){ return !!state().played[s.k]; }
 function count(){ var p = state().played; return ALL.filter(function(s){ return p[s.k]; }).length; }
-function lessonDone(c, id){ var L = window.LLFinds.lessonsOf(c.id); return !!(L[id] && L[id].done); }
 function did(c){ return window.LLFinds.count(c.id); }
 function full(c){ return window.LLFinds.full(c.id); }
 function known(c){ return did(c) * 3 >= c.lessons.length; }   /* at least one third done */
-/* scenes to play next: the big scene of a finished course, miniscenes of lessons done, the big scene of a started course, the other miniscenes */
+/* big scenes to play next: first those of finished courses, then those of courses you are in */
 function recommended(){
-  var p = state().played, a = ALL.filter(function(s){ return !p[s.k] && known(s.c); });
-  function r(s){ return s.big ? (full(s.c) ? 0 : 2) : lessonDone(s.c, s.lesson) ? 1 : 3; }
+  var p = state().played, a = BIG.filter(function(s){ return !p[s.k] && known(s.c); });
+  function r(s){ return full(s.c) ? 0 : 1; }
   return a.map(function(s, i){ return [r(s), i, s]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; }).map(function(x){ return x[2]; });
 }
 /* a scene counts once. Every tenth one gives a reward: in turn a streak freeze (10, 30…) and an animal (20, 40…) */
@@ -104,12 +105,12 @@ function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u03
 var IDX = null;
 function find(q){
   var T = norm(q).split(" ").filter(function(x){ return x.length > 1; }); if(!T.length) return [];
-  IDX = IDX || ALL.map(function(s){ return { s:s, f:[[3, s.it + " " + s.en], [1.8, s.c.titleIt + " " + s.c.title], [1.5, s.what + " " + s.kw], [1, s.topic.it + " " + s.topic.en + " " + s.topic.kw]].map(function(x){ return [x[0], norm(x[1]).split(" ")]; }) }; });
+  IDX = IDX || BIG.map(function(s){ return { s:s, f:[[3, s.it + " " + s.en], [1.8, s.c.titleIt + " " + s.c.title], [1.5, s.what + " " + s.kw], [1, s.topic.it + " " + s.topic.en + " " + s.topic.kw]].map(function(x){ return [x[0], norm(x[1]).split(" ")]; }) }; });
   function hit(w, t){ return w === t ? 1 : w.indexOf(t) === 0 || (t.length > 4 && w.indexOf(t.slice(0, -1)) === 0) ? .8 : 0; }
   return IDX.map(function(x){ var n = 0; for(var i = 0; i < T.length; i++){ var b = Math.max.apply(null, x.f.map(function(f){ return f[0] * Math.max.apply(null, f[1].map(function(w){ return hit(w, T[i]); })); })); if(!b) return null; n += b; } return [n, x.s]; })
     .filter(Boolean).sort(function(a, b){ return b[0] - a[0]; }).map(function(x){ return x[1]; });
 }
-window.LLScenes = { ALL:ALL, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
+window.LLScenes = { ALL:ALL, BIG:BIG, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
   of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
   remember:remember, due:due, phrases:phrases, togglePhrase:togglePhrase, find:find };
 })();

@@ -22,7 +22,7 @@ function type(f) { var i = q("input,textarea", f), b = q(".fb b[lang]", f);
 var last = "", same = 0;
 while (n++ < 900) {
   tick(200); flush(); var o = q(".scin"); if (!o) { say("the scene is gone"); break; }
-  var s = scr(); if (!s) continue;
+  var s = scr(); if (!s) { var go = q(".hero .next", o); if (go) __fire(go, "click"); continue; }
   if (s !== cur) { if (cur) seen.push(cur.__t); cur = s; s.__t = ""; }
   var h = q(".xh b", s), ht = h ? h.textContent : ""; if (heads[heads.length - 1] !== ht && ht) heads.push(ht);
   LOG.forEach(x => { s.__t += " " + x.slice(4).replace(/@.*$/, ""); }); LOG = []; s.__t += " " + s.textContent.replace(/\s+/g, " ").slice(0, 900);
@@ -40,6 +40,8 @@ if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length 
 var won = (JSON.parse(__store["lingualecta:action"] || "{}").played || {}); if (!won[KEY_]) say("the scene does not count as played");
 var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
   if (!LS.BY[KEY_].big && sc.steps.length !== 8) say(sc.steps.length + " exercises (a miniscene has 8)");
+  if (LS.BY[KEY_].big) { if (sc.steps.length > 12) say(sc.steps.length + " exercises (a big scene has 11 or 12: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
+  var ty = sc.steps.findIndex(f => f.types); if (ty >= 0 && ty < sc.steps.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");
   Object.keys(RULE).forEach(r => { if (!LLGrammar.STEPS.some(x => x.id === r)) say("RULE: unknown grammar step " + r); if (!GRAM.some(g => g.id === r && g.at.includes(sc.at))) say("no fox line for grammar step " + r + " at " + sc.at); }); }
 [...new Set(bad)].forEach(x => __print("!! " + x));
 __print("JSON" + JSON.stringify({ heads, reward: !!q(".rwd"), store: __store }));

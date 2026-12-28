@@ -188,7 +188,7 @@ def small():
 
 def scenes(only):
     """Italian in Action: every scene in ll-scenes.js is right, and a robot plays it to the end (tools/lib/scenes.js)"""
-    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:!!s.topic&&(s.big||s.n>0),last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
+    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:s.big?!!s.topic:s.n>0,last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
     if not m: return err('ll-scenes.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
     L = json.loads(m.group(1))
