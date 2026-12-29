@@ -2,6 +2,7 @@
 
 One plan for courses, scenes and Practise together. It joins the approved designs ("LinguaLecta designs") with the content we make.
 **Status: a plan. Not built yet.** Newest wins: where this differs from an older note, this one counts.
+It is made for dozens of courses and scenes, taken in any order (part 13).
 
 ## 1. In short
 
@@ -24,7 +25,7 @@ One plan for courses, scenes and Practise together. It joins the approved design
 **Who takes care of what**
 
 - **Within a course: the writer.** Words of lesson 1 return in lesson 2, 3 or 4, because we plan that before writing.
-- **Between courses: the app.** Learners choose their own order, so only the app knows what they have had.
+- **Between courses: the app.** Courses are chosen for their story, in any order. So only the app knows what a learner has had.
 
 ## 2. What I counted (44 lessons, 8 courses)
 
@@ -132,7 +133,7 @@ Here nothing is written beforehand: the whole round is open spots. The order in 
 
 1. **Story first.** Write the lesson or scene complete. Leave out the spots, and it must still be right.
 2. **A lesson spot uses only sentences of this story.** Never add a sentence to a story to bring back a word.
-3. **A scene spot uses only lines written for that place, that person and that moment** (start, middle, end). The general line is not good enough: in Practise someone says "Sono venti euro", but in our pizzeria the bill is € 8.50.
+3. **A scene spot uses only lines made for that kind of place, that person and that moment** (start, middle, end). Lines that many scenes share are **neutral**: no price, no time, no name, no dish. In Practise someone says "Sono venti euro", but in our pizzeria the bill is € 8.50.
 4. **No line may repeat or contradict** something else in the scene.
 5. **One unknown thing at a time.** The other words come from this lesson or are common words.
 6. **Never mention another course.** "Ricordi?" is enough.
@@ -156,12 +157,12 @@ Before writing, a **word plan**, shown to the user in the short course plan:
 - [ ] Two spots per lesson: word and grammar, each with a fallback.
 - [ ] For each lesson word one short sentence of at most 10 words with its English (`SENT`). See part 8, piece 4.
 - [ ] The story can ask at least 3 grammar steps with its own sentences.
-- [ ] One **phrase situation** that belongs to the course. Pizza has "Al bar e al ristorante". If none fits (health, travel, the phone), write a new situation with 8 phrases.
+- [ ] One **phrase situation** that belongs to the course. Pizza has "Al bar e al ristorante". If none fits (health, travel, the phone), write a new situation with 8 phrases. In the end each of the 9 scene topics has 2 situations, 144 phrases in all.
 
 ### A new scene
 
-- [ ] For every place: the 8 grammar lines (later 14, see part 8, piece 7).
-- [ ] For every place: at least 6 phrase lines from at least 2 situations, each with its moment, person and reaction.
+- [ ] Every place is a **kind of place** from the shared collection (part 13): street, market, restaurant, station … Its lines are there already. Only a new kind of place needs lines: 8 grammar steps and 6 phrases from at least 2 situations, each with its moment, person and reaction, in 2 versions.
+- [ ] Lines with a flavour of this story are welcome, but not needed. They go first.
 - [ ] The miniscene asks the words of its lesson that the lesson did not ask.
 - [ ] Every lesson word that did not return in a later lesson or miniscene is used in the big scene.
 - [ ] Big scene: 1 grammar spot and 1 phrase spot with a fallback.
@@ -173,7 +174,7 @@ Before writing, a **word plan**, shown to the user in the short course plan:
 - [ ] Always 10, also for somebody who starts today, and also for somebody who has mastered everything.
 - [ ] Follows the order of part 4. Ends with the approved progress page.
 
-### A new grammar step
+### A new grammar step (only with the next level, part 14)
 
 - [ ] In the lesson: rule, more examples, two sets of sentences of its own.
 - [ ] In the scenes: a short rule and one line for every place.
@@ -187,7 +188,10 @@ Before writing, a **word plan**, shown to the user in the short course plan:
 - lesson words that never returned;
 - phrase situations without a scene;
 - grammar steps with few sentences in the stories;
-- places without enough lines.
+- kinds of place without enough lines;
+- which question formats, scene formats, topics and places are used least, so that course 30 does not feel like course 3;
+- words that many courses use and that are not in our 300 yet (now *vicino, terra, cambiare, entrare, anche*): the list can grow from our own stories;
+- courses whose Italian nobody has checked yet.
 
 We read it *after* the topic is chosen. The user chooses courses for their story, and that stays so. The list only helps to choose between two words that both fit: *bere* or *assaggiare*, *letto* or *branda*.
 
@@ -201,15 +205,17 @@ Each piece is tested and saved by itself. Nothing goes live until the user says 
 | 2 | The shared memory; old counters, scores and separate memories removed | "Mastered" everywhere, one set of numbers |
 | 3 | The approved designs: Italian page (Sand), the three pages, the progress page after a round or scene | The new look |
 | 4 | Practise rounds from the shared memory, and the sentence collection | Rounds that fit you |
-| 5 | The open spots: words in lessons, phrases in scenes, better choice of grammar | Old words and phrases turn up in new stories |
-| 6 | Skills, `check.py`, `needs.py` and the READMEs | New courses and scenes come out right by themselves |
+| 5 | The open spots: words in lessons, phrases in scenes, better choice of grammar; the collection of places | Old words and phrases turn up in new stories |
+| 6 | Skills, `check.py`, `needs.py`, `new.py`, `italian.py` and the READMEs | New courses and scenes come out right by themselves |
 | 7 | Repair the 8 courses (part 10) | Lesson words return more |
+| 8 | **One** new course as a trial, with its scenes. Improve the skills where it hurts | One new course |
+| 9 | Only then the dozens, when the user wants them | |
 
 **Piece 4, sentences.** On day 2 a word must stand in a sentence. The old practice after each lesson has 226 short sentences with English. The earlier idea was to delete that practice when a course has scenes. **Keep the sentences** (as `SENT`), delete the rest. Together with the stories, 133 of the 168 different lesson words then have a sentence of at most 10 words, and 133 of the 300 common words. So 35 lesson words and 167 common words still need one. Those are new Italian sentences: a native speaker has to read them.
 
 **Piece 5, grammar rhythm.** The rule of 20 December was: new step, repeat it, an older step. The repeat may now also happen in a scene or in Practise. Then the next lesson can go on: about 15 instead of 11 steps in 44 lessons, still with grammar in about 7 of 10 lessons.
 
-**Later, separate decisions:** scenes for the other seven courses; six more steps in scenes (è/ha, sono/hanno, -i/-e, -ere/-ire, in/a, numbers 1 to 10), so 14 in all; the past tense, which the stories use often and the path does not teach.
+**Later, separate decisions:** scenes for the other seven courses; six more steps in scenes (è/ha, sono/hanno, -i/-e, -ere/-ire, in/a, numbers 1 to 10), so 14 in all. New grammar steps, also the past tense, belong to the next level (part 14).
 
 ### Shape of the data
 
@@ -218,7 +224,7 @@ Each piece is tested and saved by itself. Nothing goes live until the user says 
 { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ q:"completa", … } }
 { type:"quiz", q:"slot", cta:"Continua", own:PG, fallback:{ … } }              // grammar, as now
 
-/* scenes/<course>.js: lines per place and moment. PHR(place, moment, [[phrase, who, what they say, English, reaction, English], …]) */
+/* scenes/places.js (shared), or scenes/<course>.js for lines with the flavour of that story. PHR(kind of place, moment, [[phrase, who, what they say, English, reaction, English], …]) */
 PHR("market", "end", [["Basta così, grazie.", "venditore", "Altro?", "Anything else?", "Va bene. Buona giornata!", "All right. Have a nice day!"]]);
 F.phrase("end")               // miniscene: only there when a phrase is due
 F.phrase("end", F.answer(…))  // big scene: with its fallback
@@ -230,7 +236,7 @@ const SENT = { forno:[["la pala", "…", "…"]] };
 LLKnow.met(id)  LLKnow.answer(id, ok, helped)  LLKnow.due(type, { course, among })  LLKnow.stage(id)  LLKnow.counts()
 ```
 
-An id is `w:la pala`, `p:Basta così, grazie.` or `g:g41.1`.
+An id is `w:pala`, `p:Basta così, grazie.` or `g:g41.1`. A word is stored without its article, so the same word from two courses is one word. Two meanings are two words: *macchina* is "car" in the common words and "machine" in the pasta course, so `w:macchina` and `w:macchina#machine`.
 
 ## 9. What changes in the GitHub skills
 
@@ -239,15 +245,19 @@ An id is `w:la pala`, `p:Basta così, grazie.` or `g:g41.1`.
 - **Add** a step before writing: the word plan (part 6) and `python3 tools/needs.py`.
 - **Add** the two spots per lesson, `SENT`, and the phrase situation of the course.
 - **Add** the eight rules of part 5 as "The story comes first".
-- **Keep** "A course is read on its own".
+- **Keep** "A course is read on its own", and add: "It is somebody's first course and somebody else's fortieth. Every course has the same level and the same kind of sentences."
+- **Change** the "Before you start" pop-up: only when a story cannot be understood without the other course (CRISPR). Not for language.
+- **Start** with `python3 tools/new.py` (part 13).
 
 ### `new-course/exercise-formats.md`
 - **Add** the word spot: what the app puts there, which questions are a good fallback.
-- **Change** "A new grammar step": also the scene line for every place, and a form to write on day 3.
+- **Change** "A new grammar step": also the scene line for every kind of place, and a form to write on day 3. Above it: "Not now. New steps come with the next level (B1)."
 - **Change** 80% and "learned" to the four stages.
 
 ### `new-scene/SKILL.md` and `formats.md`
 - **Add** `F.phrase` and `PHR`: places, moments, at least 6 lines from 2 situations, with the three examples of part 4.
+- **Add** the collection of places: first look which kind of place it is, write lines only for a new kind.
+- **Change** "Courses that follow each other get different topics" to: "Take the topic with the fewest scenes that fits. There is no order of courses."
 - **Add** "Read the scene with every filling".
 - **Change** which grammar step comes: what is due, not "under 80% or fewer than 3 times".
 - **Change** what comes back in a miniscene: only through the spots, no loose extra exercise.
@@ -287,6 +297,10 @@ The active copies of the skills are protected, so after piece 6 the user runs on
 | A phrase of a spot is not asked elsewhere in the same scene | error | new |
 | 5 made-up learners get 10 good questions: new, 1 lesson, halfway, one who makes many mistakes, all mastered | error | new |
 | No file except `ll-know.js` keeps a score | error | new |
+| The same word with another English in two courses | error, unless marked as two meanings | 3 to look at: *macchina, strada, bambino* |
+| A shared line with a number, a price or a time | error | new |
+| Photos of one course at most 10 MB | note | 10 to 31 MB |
+| Text that points to an order: "in the last course", "as you learned before" | error | partly tested |
 
 For the old courses these are notes until piece 7 is done. Then they become errors for all.
 
@@ -316,7 +330,63 @@ So with one round a day you master about three quarters, and with two rounds eve
 | New Italian sentences contain mistakes | Listed for a native speaker, as now. **This is the biggest open point** |
 | The forms of a word are not recognised (*tagliare, taglia*) | The verb tables and meanings we have; when in doubt the app does not use the word |
 
-## 13. Research
+## 13. Dozens of courses, in any order
+
+The plan above was counted with 8 courses. This is what happens with 40 (about 5 or 6 lessons each).
+
+| What | 8 courses | 40 courses | Problem? |
+|---|---|---|---|
+| Work per learner per day | about 33 questions | the same | No. It depends on how much you do in a day, not on how many courses there are |
+| Filling a word spot | good | better | No, see the test below |
+| Scene lines written by hand | about 30 for pizza alone | about 2,200 | **Yes** → collection of places |
+| Lesson words of one learner | 176 | 880 | **Yes** → rare words rest |
+| Common words that no lesson has | 73 | 0 after about 9 new courses | No. Then the list grows from our own stories |
+| Everyday phrases | 48, enough for about 7 weeks | too few | **Yes** → a new situation with each new topic, up to 144 |
+| Grammar steps | 22, enough for about 60 lessons (11 or 12 courses) | too few | Later → next level (part 14) |
+| Photos | 108 MB | about 540 MB | **Yes** → smaller copies |
+| Testing everything | 23 seconds | about 2 minutes | No. While writing we test one course, 3 seconds |
+| Italian to be checked by a native speaker | a lot | the biggest job | **Yes** → a list per course |
+| Animals for played scenes | 3, enough for 60 scenes | 220 scenes | Later: about 8 more |
+
+### Any order: tested
+
+I put the 8 courses in 300 arbitrary orders and looked how often the story of a lesson already has a sentence with a lesson word that this learner met before, in whichever course:
+
+| Lessons done | 1 to 10 | 11 to 20 | 21 to 30 | more than 30 |
+|---|---|---|---|---|
+| A word fits | 72% | 94% | 99% | 100% |
+
+So more courses make this better, in every order. For somebody's very first lesson nothing can return, and the written question stands there. (Not every word that fits is due that day, so in practice it is a bit lower. Then a common word comes.)
+
+What "any order" means for writing:
+
+- No course is easier or harder than another. No "beginner" course.
+- Two courses may have the same lesson word. That is good: for a learner who knows it, the card says "Ricordi?" and the word counts as a return.
+- A course never needs words from another course. Its own words get their meaning on the page.
+- "Later" and "earlier" in this plan always mean: within one course.
+
+### What we do so that it stays little work
+
+1. **A collection of places** (`scenes/places.js`). About 20 kinds: street, market, shop, restaurant, bar, station, train, hotel, museum, doctor, pharmacy, somebody's home, phone … Each has its neutral lines for grammar and phrases once, in 2 versions, so about 560 lines in total and not 2,200. A new scene in a known kind of place needs no new lines. The app takes the version you saw longest ago.
+2. **Rare words rest.** If more than 40 things are waiting, rare story words go to sleep. They wake up when a story uses them. Common words, phrases and grammar never sleep. After the return of one month, a word only comes back through stories.
+3. **An empty form for a new course** (`python3 tools/new.py`). It makes the folder with every blank already in place: 4 words, the questions, the two spots, the sentences, the scenes. `check.py` lists which blanks are still open. So a course cannot miss a part.
+4. **One course is one folder.** In the shared files a new course adds only its own line. Meanings of its words stay in its own folder, not in `ll-words.js`, which every lesson loads.
+5. **One chat per course, each in its own copy of the project.** On 29 December two chats made test pages with the same name in the same folder and I looked at the wrong one. `preview.py` gets the name of the branch in the file name.
+6. **Smaller photos.** GitHub Pages allows a site of at most 1 GB ([their limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), page read). At 13.5 MB per course that is about 70 courses. The old-style JPG copies take 68 of the 108 MB and are only for old browsers, so they can be much smaller.
+7. **A reading list for the native speaker** (`python3 tools/italian.py <course>`): all Italian of one course with its English, on one page. A course keeps the date on which it was checked.
+8. **Numbers are counted, never typed.** "300 words", "22 steps" and "48 phrases" come from the lists, so the pages stay right when the lists grow.
+
+**The most important advice:** build pieces 1 to 6 before making many courses. A course that is made now has to be repaired later; a course that is made after that comes out right.
+
+## 14. Next level: B1 (idea of the user, 29 Dec 2026). Not yet
+
+**Do not build this. Remember it.** When a learner reaches the next level, the whole app goes with them from about A2 to B1: the grammar, the courses, the scenes and Practise.
+
+- New grammar steps belong here, the past tense too. No new steps before that. Until then the 22 steps keep returning, each time with sentences from another story.
+- What we already do so that it stays possible: grammar follows the learner, one shared memory, counted numbers, and no level in the text of the app.
+- To decide when we get there: when somebody is ready for it; whether each story gets a second, B1 text with the same facts and photos, or B1 only comes in new courses; and what happens with somebody who wants to go back.
+
+## 15. Research
 
 What the plan rests on. "Summary" means that I saw a search summary or the abstract, not the whole paper.
 
