@@ -1,7 +1,4 @@
-/* LinguaLecta course: CRISPR: chi decide?. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
-:root{
-  --accent:#1b7568; --edge:#0f4f46; --accent-hi:#2a9a8a; --head1:#1f8073; --head2:#0d3d37;
-}
+/* LinguaLecta course: CRISPR: chi decide?. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 @media (prefers-reduced-motion:no-preference){
   .gd-m.flip{animation:gdflip .6s cubic-bezier(.3,1.6,.5,1) both}
   @keyframes gdflip{from{transform:scale(.2)}}

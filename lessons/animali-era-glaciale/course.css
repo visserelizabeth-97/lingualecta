@@ -1,6 +1,5 @@
-/* LinguaLecta course: Gli animali dell'era glaciale. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
+/* LinguaLecta course: Gli animali dell'era glaciale. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 :root{
-  --accent:#b5532e; --edge:#8c3c1f; --accent-hi:#d4683a; --head1:#2a5878; --head2:#0b1626;
   --night1:#0b1626; --night2:#16324a; --ice:#7fb8cf; --ice-deep:#2f6f8a;
 }
 /* the night sky: cold instead of warm */

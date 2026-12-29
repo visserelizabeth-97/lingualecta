@@ -1,7 +1,4 @@
-/* LinguaLecta course: La pizza. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
-:root{
-  --accent:#b5532e; --edge:#8c3c1f; --accent-hi:#d4683a; --head1:#a5612c; --head2:#4a2c17;
-}
+/* LinguaLecta course: La pizza. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 .hero .steam{display:block}
 /* the folding pizza (lesson 1) */
 .fig.fold{display:flex;align-items:center;justify-content:space-between;gap:4px;background:none;padding:0}

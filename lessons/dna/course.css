@@ -1,7 +1,4 @@
-/* LinguaLecta course: Il libro della vita. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
-:root{
-  --accent:#2f8f6a; --edge:#1f6a4e; --accent-hi:#3fae84; --head1:#2f8f6a; --head2:#0f3d33;
-}
+/* LinguaLecta course: Il libro della vita. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 /* ===== DNA course (24 Dec 2026): zoom journey + base-pair game ===== */
 .zoomfig{padding:16px 16px 18px;background:linear-gradient(#f3f8f5,#fff)}
 .zk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}

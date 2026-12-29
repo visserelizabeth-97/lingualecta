@@ -60,7 +60,7 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
 - First card: `label` with place and time, a drawing or photo, 2 sentences. Start in the middle of a scene (somebody does something, somewhere), not with an explanation.
 - **No tiny scrolls.** A screen that is just too high makes room by itself (`fitStep`: less air, a slightly lower photo). Help it: a photo and two short paragraphs fit on a phone, a third paragraph usually does not. More to tell? Make it two story cards. Look at it at 390 × 664 and 375 × 740.
 - **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
-  - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
+  - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (orange) when the card is finished. A small button beside it goes back.
   - No text that explains a button ("Tocca «Avanti»", "Tap the map"). Not on the card, not in the story.
   - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
   - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
@@ -92,7 +92,7 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
 1. Copy the best course: `cp -R lessons/pizza lessons/<new>`. Replace all content, also `PG`, `GLOSS`, `PHRASES`, `FUNC`, `CTX`, `INTRO`, `RECS`, `ING` and the notes, and remove `PRACTICE`.
 2. New `COURSE.key` and `meta.key`: `lingualecta:<name>:course`, `lingualecta:<name>:<lesson>:v1`. Two courses may never share one.
 3. `index.html`: title, descriptions, and the course drawing (`<symbol id=…>`, the same name as `COURSE.icon`).
-4. `course.css`: the colours of this course, only the five course colours at the top of the file. Purple (grammar), blue (Italian in Action), green (right, and buttons inside a card) and gold (a guess) are taken: choose something that is clearly another colour. Sizes, letters and buttons come from `ll-lesson.css`; do not change them here. The serif letter (Fraunces) is only for the title on the cover, the four word cards and the title of a story card.
+4. `course.css`: only the styles of the drawings of this course. **Every course has the same orange** (choice of the user), so no colours for buttons, labels or the title card here; `check.py` gives an error. Purple (grammar), blue (Italian in Action), green (right, and buttons inside a card) and gold (a guess) have a meaning. Sizes, letters and buttons come from `ll-lesson.css`; do not change them here. The serif letter (Fraunces) is only for the title on the cover, the four word cards and the title of a story card.
 5. Add the course to `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
 6. The reward: skill `new-reward`.
 7. Put the new course in `RECS` of one or two related courses.

@@ -1,9 +1,8 @@
 /* LinguaLecta: the look every lesson shares (lessons/shared/ll-lesson.css)
    Each course adds its own colours and the styles of its own drawings in lessons/<course>/course.css, which is loaded
    after this file, so a rule there wins over the same rule here. A change here changes every course.
-   A course sets only its five colours: --accent (buttons, labels), --edge (the dark side under a button), --accent-hi
-   (the light side), --head1 and --head2 (the course page and "course done"). Never blue (Italian in Action), purple
-   (grammar) or red (a wrong answer). Everything else that courses share stays in this file. */
+   Every course has the same orange, so a course never sets a colour of these: --accent (buttons, labels), --edge (the
+   dark side under a button), --accent-hi (the light side), --head1 and --head2 (the course page and "course done"). */
 :root{
   --paper:#f7f2ea; --card:#fffdf9; --ink:#231d19; --muted:#7a6e64; --line:#e8dfd2; --good:#4f7a3a;
   --accent:#b5532e; --edge:#8c3c1f; --accent-hi:#d4683a; --accent-ink:#fff; --head1:#a5612c; --head2:#4a2c17;

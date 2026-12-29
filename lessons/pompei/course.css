@@ -1,7 +1,4 @@
-/* LinguaLecta course: Pompei. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
-:root{
-  --accent:#b5532e; --edge:#8c3c1f; --accent-hi:#d4683a; --head1:#a5612c; --head2:#4a2c17;
-}
+/* LinguaLecta course: Pompei. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 /* eruption, Cas9 and gene-drive animations (27 Dec 2026) */
 @media (prefers-reduced-motion:no-preference){
   .eru-ash circle{animation:eruash 2s linear infinite}

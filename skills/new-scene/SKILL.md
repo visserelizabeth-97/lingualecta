@@ -18,6 +18,16 @@ In Italian in Action the learner is the main character and uses the Italian of a
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
 
+## The five rules for every new scene
+
+1. **It opens like a lesson.** Then a new photo, one normal Italian sentence, and a simple first exercise right below it.
+2. **One long page that you scroll down**, with photos in between.
+3. **First half:** listen, tap and speak. **Second half:** repeat, and type words you have already met.
+4. **Speaking:** the instruction stands above the answers, with one clear button "Speak".
+5. **No hurry, anywhere.**
+
+Rules 1 and 2 are for a big scene; a miniscene has one exercise per screen. Rules 3, 4 and 5 are for both. The user chose these rules: keep them, also when a course asks for something new.
+
 ## Files
 
 | What | Where |

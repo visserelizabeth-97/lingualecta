@@ -1,7 +1,4 @@
-/* LinguaLecta course: I marchi italiani. Colours and drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
-:root{
-  --accent:#b5532e; --edge:#8c3c1f; --accent-hi:#d4683a; --head1:#a5612c; --head2:#4a2c17;
-}
+/* LinguaLecta course: I marchi italiani. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 .ixpin:focus{outline:none}
 .ixpin:focus circle{stroke-width:5}
 .ixart{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#fff;border-radius:12px}
