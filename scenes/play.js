@@ -155,10 +155,12 @@ class Phone {
     const f = now => { if (this.gy == null || this.over) { this.gy = null; return; } const dt = was ? Math.min(50, now - was) : 16, d = this.gy - at; was = now; at += d * (1 - Math.exp(-dt / 95)); if (Math.abs(d) < 1) { T.scrollTop = this.gy; this.gy = null; return; } T.scrollTop = at; requestAnimationFrame(f); }; requestAnimationFrame(f); }
   btn(label, fn, cls = "") { this.dock.innerHTML = ""; const b = el(`<button class="next ${cls}">${label}</button>`); if (cls === "gh") b.style.cssText = "background:#fff;color:var(--v);border:1.5px solid var(--v)"; b.onclick = fn; this.dock.append(b); return b; }
   go(label) { const t = this.t; return new Promise((r, x) => this.btn(label, () => { hush(); this.dock.innerHTML = ""; this.ok(t) ? r() : x("stop"); })); }
+  /* the colour of a person: the first one (and always the fox) vanilla, the next ones t2, t3, t4. It stays the same in the whole scene */
+  tone(who) { if (P[who].fox) return ""; const T = this.tones || (this.tones = []); if (!T.includes(who)) T.push(who); const i = T.indexOf(who) % 4; return i ? " t" + (i + 1) : ""; }
   /* somebody speaks. hidden = only sound, the words can be shown. Ready as soon as the words are on the screen; n.voice = when the voice is done */
   async them(who, it, en, o = {}) {
-    const t = this.t, p = P[who], foxy = p.fox ? " fox" : "", hidden = o.hidden && !this.deaf;
-    const n = el(`<div class="th">${av(who)}<div class="bub${foxy}" role="button" tabindex="0" data-say="${esc(it)}"><span class="nm">${p.n}</span><span class="tx"></span></div></div>`), b = $(".bub", n), x = $(".tx", n);
+    const t = this.t, p = P[who], hidden = o.hidden && !this.deaf;
+    const n = el(`<div class="th${this.tone(who)}">${av(who)}<div class="bub" role="button" tabindex="0" data-say="${esc(it)}"><span class="nm">${p.n}</span><span class="tx"></span></div></div>`), b = $(".bub", n), x = $(".tx", n);
     const wavy = `<span class="wave">${"<i></i>".repeat(18)}</span>`, full = `${p.en ? esc(it) : wd(it)}<span class="en">${esc(en || "")}</span>`;
     /* after your answer they think for a moment */
     if (this.live && $$(".me", this.box).length && !o.now) { x.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; this.add(n); await wait(TYPING); this.chk(t); move(b, [{ transform: "scale(.94)" }, { transform: "none" }], 260); move(x, [{ opacity: 0 }, { opacity: 1 }], 260); }
@@ -342,7 +344,7 @@ const F = {
     drop(C); h.remove(); L.remove(); if (!re) good2(p, it, en); else { p.me(it, en); speak(it); p.chk(t); await p.them(re[0], re[1], re[2]); } return first; },
 
   gap: (a, w, b, en, o = {}) => async p => { head(p, "Write the missing word.", o.old); const s = [a, w].filter(Boolean).join(" ") + (b ? (/^[.,!?]/.test(b) ? "" : " ") + b : "");
-    const W = [w, ...(o.alts || [])], box = el(o.who ? `<div class="th wide">${av(o.who)}<div class="bub"><span class="nm">${P[o.who].n}</span></div></div>` : `<div></div>`); (o.who ? $(".bub", box) : box).append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(en)}</p>`));
+    const W = [w, ...(o.alts || [])], box = el(o.who ? `<div class="th wide${p.tone(o.who)}">${av(o.who)}<div class="bub"><span class="nm">${P[o.who].n}</span></div></div>` : `<div></div>`); (o.who ? $(".bub", box) : box).append(GAP(a, b, w.length + 1), el(`<p class="cu2">${esc(en)}</p>`));
     const r = await typed(p, { lead: box, answer: w, check: v => W.some(x => near(nw(v).join(""), nw(x).join(""))), hint: () => `Not yet. It starts with <b class="in" lang="it">${esc(w.slice(0, 2))}</b>` }); speak(s, o.who); return r; },
 
   choose: (it, en, opts, who) => async p => { const t = p.t; head(p, "Which sentence do you hear?"); const s = sound(p, it, who), g = p.add(el(`<div class="chs">${opts.map(x => `<button lang="it">${esc(x)}</button>`).join("")}</div>`)); let first = true;

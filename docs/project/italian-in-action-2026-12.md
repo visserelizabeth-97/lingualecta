@@ -39,7 +39,8 @@ This wins from anything older on this page.
 - **More repetition** of the words of the course, and every exercise is the next thing in the story.
 - **The big scene has the rhythm of a lesson** (the user found lessons nicer): chapters with a big title, a bit more story, at most five moments to say or write something, one playful moment (you hear the ingredients, choose them, and see your pizza being made) and one small surprise (your pizza goes to the wrong table).
 - **Every exercise practises Italian from the lessons:** a word, a phrase or a blank with grammar. Only finding a mistake on a bill "doesn't teach me Italian". At the bill you now ask "Quanto costa la mia pizza?" (lesson 2 had "Quanto costano i pomodori?").
-- **Less blue:** text is dark, as in lessons. Blue is for buttons, the progress bar and the soft bubble of the person who speaks.
+- **Less blue:** text is dark, as in lessons. Blue is for buttons and the progress bar.
+- **Speech bubbles are not all light blue:** vanilla as in lessons, and another soft colour for every next person in the scene.
 
 ## Two kinds
 

@@ -114,7 +114,8 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 
 This is in `scenes/play.js` and `scenes/scenes.css`, for all 20 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
 
-- **Text is dark ink, never blue.** Blue is only for buttons, the progress bar, the soft bubble of the person who speaks and the line of a box to fill in. Labels and names are grey-brown (the user: "less blueish text").
+- **Text is dark ink, never blue.** Blue is only for buttons, the progress bar and the line of a box to fill in. Labels and names are grey-brown (the user: "less blueish text").
+- **Speech bubbles:** the first person has the vanilla of the fox chat in a lesson; every next person in the scene gets another soft colour (lilac, soft blue, sand) and keeps it. The page does this by itself (`tone` in `play.js`). Never green or red: those mean right and wrong.
 - The title of a chapter as in a lesson (serif, 30 px) or a small grey label, a photo with its credit below it, the story in 20 px, and the raised button "Continua ↓", as in a lesson.
 - Calm text: instructions 18 px and half bold (600), answers 16 or 17 px and normal. Nothing in an exercise is bigger or bolder than that.
 - **Speaking:** the instruction ("Say one of them, or tap it.") stands above the answers, the answers are white bubbles on your side, as in the fox chat, then one wide button "Speak", then "I can't speak right now".
