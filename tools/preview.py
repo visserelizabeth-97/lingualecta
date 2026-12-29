@@ -63,7 +63,7 @@ page = 'index.html' if what == 'app' else 'scenes/index.html' if what == 'scenes
 rd = lambda u: open(os.path.normpath(f'{base}/{u}'), encoding='utf-8').read()
 def js(u):
     t = rd(u)
-    t = t.replace('return (base || "") + "images/find-" + FINDS[id].id + ".svg";', 'return window.__FI[FINDS[id].id];').replace('dir+"48a74b311806.svg"', json.dumps(uri('48a74b311806.svg')))
+    t = t.replace('return (base || "") + "images/find-" + FINDS[id].id + ".svg";', 'return window.__FI[FINDS[id].id];').replace('dir+"48a74b311806.svg"', json.dumps(uri('48a74b311806.svg'))).replace("(base||\"../../images/\")+'animals/'+ani+'.svg'", 'window.__AN[ani]')
     t = re.sub(r'(?:\.\./\.\./)?images/([\w/-]+\.(?:svg|avif|jpg|png|webp))', lambda m: uri(m.group(1)), t)
     if u.endswith('app/app.js'):   # files that load later, page changes, and moves to a lesson page
         a = 'let s=document.createElement("script");s.src='; assert a in t
@@ -84,7 +84,7 @@ def tag(m):
     return c
 h = re.sub(r'<script (defer )?src="([^"]+)"></script>', tag, h).replace('</body>', ''.join(defer) + '</body>')
 finds = {n[5:-4]: uri(n) for n in os.listdir(root + '/images') if n.startswith('find-') and what != 'scenes'}; e = lambda o: json.dumps(o).replace('</', '<\\/')
-h = h.replace('<head>', '<head><script>window.__C=%s;window.__FI=%s;try{localStorage.clear();var __s=%s;for(var k in __s)localStorage.setItem(k,__s[k])}catch(e){document.title="NO STORAGE "+e}</script>' % (e(later), e(finds), e(learner())), 1)
+h = h.replace('<head>', '<head><script>window.__C=%s;window.__FI=%s;window.__AN=%s;try{localStorage.clear();var __s=%s;for(var k in __s)localStorage.setItem(k,__s[k])}catch(e){document.title="NO STORAGE "+e}</script>' % (e(later), e(finds), e({n[:-4]: uri('animals/' + n) for n in os.listdir(root + '/images/animals')} if os.path.isdir(root + '/images/animals') else {}), e(learner())), 1)
 if what == 'scenes':                   # photos are filled in while the page runs, from the light copies
     P = {f'images/{n}': uri(('small/' if os.path.exists(f'{root}/images/small/{n}') else '') + n) for n in set(re.findall(r'"?([\w-]+\.avif)', ''.join(open(f'{root}/{f}', encoding='utf-8').read() for f in ['lessons/shared/ll-scenes.js', 'lessons/shared/ll-courses.js'] + ['scenes/' + x for x in os.listdir(root + '/scenes') if x.endswith('.js')])))}
     P.update({f'images/animals/{n}': uri('animals/' + n) for n in os.listdir(root + '/images/animals')}); P['images/48a74b311806.svg'] = uri('48a74b311806.svg')

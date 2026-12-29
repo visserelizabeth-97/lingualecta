@@ -27,7 +27,7 @@ while (n++ < 900) {
   var h = q(".xh b", s), ht = h ? h.textContent : ""; if (heads[heads.length - 1] !== ht && ht) heads.push(ht);
   LOG.forEach(x => { s.__t += " " + x.slice(4).replace(/@.*$/, ""); }); LOG = []; s.__t += " " + s.textContent.replace(/\s+/g, " ").slice(0, 900);
   var sig = o.outerHTML.length + ht + s.__k; if (sig === last) { if (++same > 60) { say("stuck at: " + ht + " | " + s.textContent.slice(-120)); break; } } else { same = 0; last = sig; }
-  var done = qa(".next").find(b => b.textContent === "Done"); if (done) { if (cur) seen.push(cur.__t); var ps = qa(".lpg .psv").length; if (!ps) say("no phrase to save at the end"); __fire(qa(".lpg .psv")[0], "click"); __fire(done, "click"); tick(500); flush(); break; }
+  var done = qa(".next").find(b => b.textContent === "Done"); if (done) { if (cur) seen.push(cur.__t); SCENES[KEY_].end.p.forEach(p => { if (!LLKnow.list("p").some(x => x.id === "p:" + p)) say("the phrase did not get into the memory: " + p); }); __fire(done, "click"); tick(500); flush(); break; }
   var f = q(".tf", s); if (f && q("button[type=submit]", f)) {
     if (/^Write the missing word/.test(ht) && !f.__c && !q(".xh span", s)) { f.__c = 1; type(f); var w = norm(q("input", f).value), k = seen.filter(t => norm(t).split(" ").includes(w)).length; if (k < 2) say("«" + w + "» must be typed, but was only in " + k + " exercises before"); continue; }
     type(f); continue; }

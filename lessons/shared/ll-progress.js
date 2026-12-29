@@ -5,7 +5,7 @@
    LLProgress.page(o)    → the last page, an element. o = {
         was: LLKnow.snap() from before the round, kind: the small line on top ("Practise"), say: what the fox says (html),
         scene: true for a scene (blue), look: the outfit when the learner has not chosen one, base: the way to images/,
-        main: [text, what it does], other: [text, what it does], more: html under the list, close: what the cross does } */
+        main: [text, what it does], other: [text, what it does], close: what the cross does } */
 (function(){
 "use strict";
 var K = window.LLKnow;
@@ -15,8 +15,8 @@ var ICON = {
   w:'<rect x="5" y="4" width="12" height="15" rx="2"/><path d="M8 4V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2"/><path d="M8 9h6M8 12h4"/>',
   p:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   g:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"/><path d="M8 8h6M8 11h4"/>',
-  flag:'<path d="M6 21V4h11l-2.5 4L17 12H6"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
-var NAME = { w:"Words", p:"Phrases", g:"Grammar" }, COLOR = { w:"#c4561f", p:"#2f7a4a", g:"#7a5cae" }, ALL = { w:300, p:48, g:22 }, UNIT = { w:"words", p:"phrases", g:"steps" };
+  flag:'<path d="M6 21V4h11l-2.5 4L17 12H6"/>', sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>' };
+var STAGE = ["New", "Started", "Learning", "Mastered"], NAME = { w:"Words", p:"Phrases", g:"Grammar" }, COLOR = { w:"#c4561f", p:"#2f7a4a", g:"#7a5cae" }, ALL = { w:300, p:48, g:22 }, UNIT = { w:"words", p:"phrases", g:"steps" };
 function esc(t){ return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
 ICON.scene = window.LLScenes ? LLScenes.CIAK : "";
 function ic(k, s){ return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + "</svg>"; }
@@ -31,19 +31,22 @@ function flag(g){ return '<span class="lpg-goal" role="img" aria-label="Next goa
 
 /* what a thing is called in the list: words and phrases in Italian, a grammar step by its name */
 function nameOf(i){ if(i[0] !== "g"){ var x = K.get(i); return [x.it, x.en, "it"]; } var s = window.LLGrammar && LLGrammar.BY[i.slice(2)]; return s ? [s.name, (s.hl || []).join(" · "), "en"] : null; }
-/* three at most, of different kinds first */
-function pick(ids){ var by = { p:[], w:[], g:[] }, out = []; ids.forEach(function(i){ by[i[0]].push(i); }); while(out.length < 3 && ids.length > out.length) ["w", "p", "g"].forEach(function(t){ if(out.length < 3 && by[t].length) out.push(by[t].shift()); }); return out; }
+/* three at most: what came furthest first, and different kinds after each other */
+function pick(ids, now){ var by = { p:[], w:[], g:[] }, out = []; ids.sort(function(a, b){ return now[b] - now[a]; }).forEach(function(i){ by[i[0]].push(i); });
+  while(out.length < 3 && ids.length > out.length) ["w", "p", "g"].forEach(function(t){ if(out.length < 3 && by[t].length) out.push(by[t].shift()); });
+  return out.sort(function(a, b){ return now[b] - now[a]; }); }
 
 function page(o){
   var was = o.was || {}, now = K.snap(), up = Object.keys(now).filter(function(i){ return now[i] > (was[i] || 0); });
-  var done = up.filter(function(i){ return now[i] === 3; }), begun = up.filter(function(i){ return !was[i]; }), title = done.length ? "Mastered today" : begun.length ? "Started today" : "Getting stronger", list = pick(done.length ? done : o.short ? [] : begun.length ? begun : up);
+  /* one list with one title, after Practise and after a scene. Every line says itself how far it is: the same dots as on the Words, Phrases and Grammar pages, with the word next to them */
+  var list = pick(up, now);
   var rows = ["w", "p", "g"].map(function(t){
     var B = sum(t, now), A = sum(t, was, B.goal), n = up.filter(function(i){ return i[0] === t; }).length;
     var say = B.mastered ? "<b data-n=\"" + B.mastered + "\">" + A.mastered + "</b> mastered" : B.started ? "<b data-n=\"" + B.started + "\">" + A.started + "</b> started" : B.all + " to learn";
     return '<div style="--c:' + COLOR[t] + '"><span class="lpg-ic">' + ic(t, 20) + "</span><p><b>" + NAME[t] + "</b>" + (n ? '<em aria-label="' + n + ' stronger">+' + n + "</em>" : "") + "<span>" + say + '</span></p><span class="lpg-line"><span class="lpg-bar"><i style="--w:' + (B.a + B.b).toFixed(1) + "%;--o:" + (A.a + A.b).toFixed(1) + '%"></i><i style="--w:' + B.a.toFixed(1) + "%;--o:" + A.a.toFixed(1) + '%"></i></span>' + flag(B.goal) + "</span></div>"; }).join("");
-  var els = list.map(function(i){ var x = nameOf(i); return x ? '<li style="--c:' + COLOR[i[0]] + '"><button type="button" ' + (x[2] === "it" ? 'data-say="' + esc(x[0]) + '"' : "disabled") + "><i>" + ic("check", 15) + "</i><span><b" + (x[2] === "it" ? ' lang="it"' : "") + ">" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small></span></button></li>" : ""; }).join("");
+  var els = list.map(function(i){ var x = nameOf(i), it = x && x[2] === "it", n = now[i]; return x ? '<li style="--c:' + COLOR[i[0]] + '"><button type="button" ' + (it ? 'data-say="' + esc(x[0]) + '"' : "disabled") + "><i>" + ic(it ? "sound" : "g", 16) + "</i><span><b" + (it ? ' lang="it"' : "") + ">" + esc(x[0]) + "</b><small>" + esc(x[1]) + '</small></span><em><span aria-hidden="true">' + [1, 2, 3].map(function(k){ return "<i" + (k <= n ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" + STAGE[n] + "</em></button></li>" : ""; }).join("");
   var d = document.createElement("div"); d.className = "lpg" + (o.scene ? " scene" : "");
-  d.innerHTML = (o.close ? '<button type="button" class="lpg-x" aria-label="Close">×</button>' : "") + '<div class="lpg-in"><p class="lpg-k">' + (o.scene ? ic("scene", 15) : "") + esc(o.kind) + '</p><div class="lpg-fox"><span>' + llFoxWhole(o.base, o.look) + "</span><h2>" + o.say + '</h2></div><div class="lpg-three">' + rows + "</div>" + (els ? "<h3>" + title + '</h3><ul class="lpg-list' + (done.length ? "" : " soft") + '">' + els + "</ul>" : "") + (o.more || "") + "</div>" +
+  d.innerHTML = (o.close ? '<button type="button" class="lpg-x" aria-label="Close">×</button>' : "") + '<div class="lpg-in"><p class="lpg-k">' + (o.scene ? ic("scene", 15) : "") + esc(o.kind) + '</p><div class="lpg-fox"><span>' + llFoxWhole(o.base, o.look) + "</span><h2>" + o.say + '</h2></div><div class="lpg-three">' + rows + "</div>" + (els ? '<h3>Stronger today</h3><ul class="lpg-list">' + els + "</ul>" : "") + "</div>" +
     (o.main ? '<div class="lpg-foot"><button type="button" class="lpg-main">' + o.main[0] + "</button>" + (o.other ? '<button type="button" class="lpg-other">' + o.other[0] + "</button>" : "") + "</div>" : "");
   function on(c, f){ var b = d.querySelector(c); if(b && f) b.onclick = f; }
   on(".lpg-x", o.close); on(".lpg-main", o.main && o.main[1]); on(".lpg-other", o.other && o.other[1]);

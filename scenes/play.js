@@ -108,9 +108,6 @@ function hear(onPart) {
 const score = (got, it) => { const g = new Set(got.split(" ")), w = norm(it).split(" "); return w.filter(x => g.has(x)).length / w.length; };
 
 /* ---------- phrases you can save: they go to the Phrases page ---------- */
-const psv = (it, long) => `<button class="psv${long ? " t" : ""}" data-p="${esc(it)}" aria-pressed="${LS.phrases().includes(it)}" aria-label="Save this phrase"></button>`;
-const pline = it => `<div class="pline"><span><b lang="it">${esc(it)}</b><span>${esc(LS.PHRASES[it])}</span></span>${psv(it)}</div>`;
-document.addEventListener("click", e => { const b = e.target.closest(".psv"); if (!b) return; e.stopPropagation(); const on = LS.togglePhrase(b.dataset.p); $$(".psv").forEach(x => { if (x.dataset.p === b.dataset.p) x.setAttribute("aria-pressed", on); }); }, true);
 
 /* ---------- movement: nothing jumps ---------- */
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -170,9 +167,12 @@ class Phone {
     if (hidden) { n.sb = el(`<button class="sbtn">I can't listen right now</button>`); n.sb.onclick = () => { this.deaf = true; n.show(); }; this.add(n.sb); }
     this.last = n; n.voice = this.live ? lit(after(it, who, 0, on)) : VOICE; return n;
   }
+  /* what the learner said in this exercise, and after it whether that went well. Once wrong stays wrong for today: then it comes back in Practise (page.js, LLScenes.learned) */
+  tells(it) { (this.mine = this.mine || []).push(norm(it)); }
+  noted(ok) { const S = this.said = this.said || {}; (this.mine || []).forEach(it => { S[it] = ok && S[it] !== false; }); this.mine = []; return ok; }
   /* what you said. A tap shows the English */
-  me(it, en) {
-    const n = el(`<div class="me"><div class="mine" role="button" tabindex="0" aria-expanded="false" data-say="${esc(it)}">${wd(it)}<span class="en">${esc(en)}</span></div>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mine", n);
+  me(it, en) { this.tells(it);
+    const n = el(`<div class="me"><div class="mine" role="button" tabindex="0" aria-expanded="false" data-say="${esc(it)}">${wd(it)}<span class="en">${esc(en)}</span></div></div>`), b = $(".mine", n);
     b.onclick = e => { if (e.target.closest(".w")) return; const on = b.classList.toggle("on"); if (on) speak(it); b.setAttribute("aria-expanded", on); this.reads(on); if (n.parentNode === this.box) this.down(); }; return this.add(n);
   }
   /* somebody reads the English: a miniscene then waits a little longer before the next exercise */
@@ -255,9 +255,9 @@ const holes = (v, A) => { const r = A.map(it => hits(v, it)).sort((p, q) => q.h.
 /* ---------- the parts every format is made of ---------- */
 const head = (p, t, old) => p.add(el(`<div class="xh"><b>${t}</b>${p.again ? "<span>Once more</span>" : old ? `<span>${old}</span>` : ""}</div>`));
 const cue = (p, en) => p.add(el(`<p class="cue">${esc(en)}</p>`));
-const good2 = (p, it, en, who) => { p.add(el(`<div class="gd"><b lang="it">${wd(it)}</b><span>${esc(en)}</span></div>`)); speak(it, who); };
+const good2 = (p, it, en, who) => { p.tells(it); p.add(el(`<div class="gd"><b lang="it">${wd(it)}</b><span>${esc(en)}</span></div>`)); speak(it, who); };
 /* "say this in Italian": the exact English sentence, and A = all good answers (ANS). Afterwards your own words stand in your bubble */
-const sayThis = async (p, en, A, help) => { const c = cue(p, en); p.won = ""; const r = await sayOrType(p, { answer: A[0], heard: g => said(g, A), wrote: v => wrote(v, A), hint: help || (v => holes(v, A)) }); const it = typeof p.won === "string" && p.won || A[0]; drop(...$$(".sot", p.box)); p.me(it, en); speak(it); return [r, c]; };
+const sayThis = async (p, en, A, help) => { const c = cue(p, en); p.won = ""; p.tells(A[0]); const r = await sayOrType(p, { answer: A[0], heard: g => said(g, A), wrote: v => wrote(v, A), hint: help || (v => holes(v, A)) }); const it = typeof p.won === "string" && p.won || A[0]; drop(...$$(".sot", p.box)); p.me(it, en); speak(it); return [r, c]; };
 /* the big sound button */
 const sound = (p, it, who, slow) => { const n = p.add(el(`<div class="sndr"><button class="sbig" aria-label="Listen">${ic(I.sound, 34)}</button>${slow ? '<button class="slw">Slower</button>' : ""}</div>`)), b = $(".sbig", n);
   n.play = async s => { b.classList.add("speaking"); await speak(it, who, s); b.classList.remove("speaking"); }; b.onclick = () => n.play(); if (slow) $(".slw", n).onclick = () => n.play(1); if (p.live) n.play(); return n; };
@@ -505,7 +505,7 @@ class Mini extends Phone {
   async loop() {
     const t = this.t, L = this.sc.steps, miss = []; let done = 0;
     try { for (let i = 0; i < L.length; i++) { this.bar(done / L.length); if (i) await this.out(); this.screen(); if (!i && this.sc.from) this.card.append(el(this.sc.from)); this.wrong = false;
-        const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (ok) done++; else miss.push(L[i]); this.bar(done / L.length); await this.rest(); this.chk(t); }
+        const ok = this.noted(await L[i](this) !== false && !this.wrong); this.chk(t); if (ok) done++; else miss.push(L[i]); this.bar(done / L.length); await this.rest(); this.chk(t); }
       this.again = true; for (const x of miss) { await this.out(); this.screen(); await x(this); this.chk(t); this.bar(++done / L.length); await this.rest(); this.chk(t); }
       this.bar(1); await this.out(); this.screen(); this.sc.end(this); this.over = true; ACTIVE = null; this.btn("Done", this.sc.won);
     } catch (e) { if (e !== "stop") throw e; }
@@ -540,12 +540,12 @@ class Lesson extends Phone {
   /* a little too high for the screen? Then the photo gives up exactly that much, so nobody has to scroll for the last bit. What is really longer still scrolls */
   fit() { const c = this.card, d = c && $(".tl1 .lph div", c); if (!d) return; const now = d.offsetHeight, goal = this.ph && this.ph.d === d ? this.ph.h : now, over = Math.ceil(c.offsetHeight - now + goal - (this.talk.clientHeight - this.head));
     if (over > 0 && goal - over >= 84) { this.ph = { d, h: goal - over }; d.style.height = goal - over + "px"; } }
-  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { this.fit(); const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && !this.last && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
+  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { this.fit(); const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && !this.done && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
   /* the button takes room at the bottom: keep the last line in sight */
   btn(...a) { const b = super.btn(...a); this.hold = false; this.down(); return b; }
   async loop() {
     const t = this.t, L = this.sc.steps;
-    try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) this.tale(s); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
+    try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) this.tale(s); this.wrong = false; const ok = this.noted(await L[i](this) !== false && !this.wrong); this.chk(t); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
       this.over = true; ACTIVE = null; this.btn("Done", this.sc.won); } catch (e) { if (e !== "stop") throw e; }
   }
   html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.dataset.it; b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(it); if (w.parentNode === this.box) this.down(); }; }); return w; }
