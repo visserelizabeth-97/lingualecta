@@ -231,6 +231,7 @@ def memory():
     """the shared memory (ll-know.js) with a made-up calendar, the lists of common words and phrases, and the grammar path"""
     d = shared([S + 'core', S + 'know'], 'know.js'); print(f"Memory: {d.get('words')} common words, {d.get('phrases')} phrases.")
     print(f"Grammar path: {shared([S + 'core', S + 'know', S + 'grammar'], 'grammar.js').get('steps')} steps.")
+    shared([S + 'core', S + 'know', S + 'grammar', 'app/round'], 'round.js'); print('Rounds of Practise: played.')
     for d in ('app', 'lessons/shared', 'scenes'):
         for f in os.listdir(f'{R}/{d}'):
             if f.endswith('.js') and f != 'll-know.js' and 'lingualecta:know' in open(f'{R}/{d}/{f}', encoding='utf-8').read(): err(f'{d}/{f}', 'touches the memory itself: only ll-know.js may do that')
@@ -324,7 +325,7 @@ def app(info):
             if done: o[d['key']] = json.dumps({'lessons': {i: {'done': True, 'step': 12, 'total': 13} for i in done}, 'cur': (ids + ids[-1:])[len(done)], 't': 1000 + n})
         return json.dumps(o) if o else ''
     C = next(iter(info.values()))['courses']
-    pages = ['/library', '/atlas', '/notebook', '/words', '/mywords', '/phrases', '/grammar', '/account', '/review', '/quiz'] + ['/topics/' + t for t in sorted({c['topic'] for c in C if c.get('topic')})]
+    pages = ['/library', '/atlas', '/words', '/mywords', '/phrases', '/grammar', '/account'] + ['/topics/' + t for t in sorted({c['topic'] for c in C if c.get('topic')})]
     def go(part):
         p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([store(part), json.dumps(pages)])};', LIB + 'dom.js', LIB + 'app.js'], cwd=R, capture_output=True, text=True, timeout=300); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
         if not m: return err('app', f'does not start ({part}): ' + (p.stdout + p.stderr).strip()[:300])

@@ -27,7 +27,7 @@ while (n++ < 900) {
   var h = q(".xh b", s), ht = h ? h.textContent : ""; if (heads[heads.length - 1] !== ht && ht) heads.push(ht);
   LOG.forEach(x => { s.__t += " " + x.slice(4).replace(/@.*$/, ""); }); LOG = []; s.__t += " " + s.textContent.replace(/\s+/g, " ").slice(0, 900);
   var sig = o.outerHTML.length + ht + s.__k; if (sig === last) { if (++same > 60) { say("stuck at: " + ht + " | " + s.textContent.slice(-120)); break; } } else { same = 0; last = sig; }
-  var done = qa(".next").find(b => b.textContent === "Done"); if (done) { if (cur) seen.push(cur.__t); var ps = qa(".mend .psv").length; if (!ps) say("no phrase to save at the end"); __fire(qa(".mend .psv")[0], "click"); __fire(done, "click"); tick(500); flush(); break; }
+  var done = qa(".next").find(b => b.textContent === "Done"); if (done) { if (cur) seen.push(cur.__t); var ps = qa(".lpg .psv").length; if (!ps) say("no phrase to save at the end"); __fire(qa(".lpg .psv")[0], "click"); __fire(done, "click"); tick(500); flush(); break; }
   var f = q(".tf", s); if (f && q("button[type=submit]", f)) {
     if (/^Write the missing word/.test(ht) && !f.__c && !q(".xh span", s)) { f.__c = 1; type(f); var w = norm(q("input", f).value), k = seen.filter(t => norm(t).split(" ").includes(w)).length; if (k < 2) say("«" + w + "» must be typed, but was only in " + k + " exercises before"); continue; }
     type(f); continue; }
@@ -40,7 +40,7 @@ while (n++ < 900) {
 }
 if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length - 1]);
 var won = (JSON.parse(__store["lingualecta:action"] || "{}").played || {}); if (!won[KEY_]) say("the scene does not count as played");
-var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
+var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { if (!sc.end.can || /^(you|now|to) |[.!]$/i.test(sc.end.can)) say("end.can is missing: what can you do now? (\"order a pizza\")"); if (!/Now you can/.test(seen.join(" "))) say("the last page does not say what you can do now"); sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
   var plain = sc.steps.map(f => f.spot ? f.other : f).filter(Boolean), spots = sc.steps.filter(f => f.spot);
   if (!LS.BY[KEY_].big && plain.length !== 5) say(plain.length + " exercises (a miniscene has 5: 1 to 2 minutes, and a phrase spot)");
   if (LS.BY[KEY_].big) { var mt = plain.map((f, i) => f.words ? i : -1).filter(i => i >= 0); if (mt.length > 1) say(mt.length + " times «Ascolta e abbina»: one at most in a big scene"); if (mt.length && mt[0] < 2) say("«Ascolta e abbina» comes after at least two other exercises"); } else if (plain[0].words) say("a scene does not start with «Ascolta e abbina»: first something happens");

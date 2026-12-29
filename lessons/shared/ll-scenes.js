@@ -71,7 +71,7 @@ function recommended(){
 function rewardAt(n){ return n % 20 === 10 ? "freeze" : "animal"; }
 function finish(s){
   var x = state(), first = !x.played[s.k]; x.played[s.k] = day(); save(x);
-  try{ var L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"), t = day(); if(!L.includes(t)){ L.push(t); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){}
+  LLKnow.today();
   var n = count(); if(!first || n % 10 || x.won.includes(n)) return null;
   x.won.push(n); if(rewardAt(n) === "freeze") x.freezes.push(day()); save(x);
   return { n:n, kind:rewardAt(n) };

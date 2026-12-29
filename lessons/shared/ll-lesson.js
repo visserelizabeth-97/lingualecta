@@ -39,8 +39,7 @@ function openLesson(id){
   saveCourse(id); location.href = "?l=" + id;
 }
 /* learning days, shared with the app's streak on Home */
-function logDay(){ try{ const d = new Date(), k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"); if(!L.includes(k)){ L.push(k); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
+function logDay(){ LLKnow.today(); }
 
 /* ============================================================
    SPEECH (browser Italian voice, if available)

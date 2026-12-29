@@ -93,7 +93,7 @@ SCENES["pizza/portafoglio"] = { at: "stall", kind: "market", steps: [
   F.gram("g41.1"),
   F.gap("Paga tu! Io non ho il", "portafoglio", ".", "You pay! I don't have a wallet.", { who: "volpe" }),
   F.phrase("end")
-], end: { t: "You paid. The fox forgot the wallet.", p: ["Una pizza a portafoglio, per favore."] } };
+], end: { can: "buy a street pizza", t: "You paid. I forgot my wallet.", p: ["Una pizza a portafoglio, per favore."] } };
 
 /* ---------- after lesson 2: at the market, for your grandmother's sauce ---------- */
 SCENES["pizza/pomodoro"] = { at: "sauce", kind: "market", steps: [
@@ -104,7 +104,7 @@ SCENES["pizza/pomodoro"] = { at: "sauce", kind: "market", steps: [
   F.price("Costano tre euro e venti al chilo.", "They're three euros twenty a kilo.", 3.2, "venditore"),
   F.gram("g01.1"),
   F.phrase("end")
-], end: { t: "Your grandmother can make her sauce.", p: ["Quanto costano i pomodori?"] } };
+], end: { can: "shop at the market", t: "Your grandmother can make her sauce.", p: ["Quanto costano i pomodori?"] } };
 
 /* ---------- after lesson 3: a Margherita with Giulia ---------- */
 SCENES["pizza/margherita"] = { at: "pizzeria", kind: "restaurant", steps: [
@@ -114,7 +114,7 @@ SCENES["pizza/margherita"] = { at: "pizzeria", kind: "restaurant", steps: [
   F.match([["la regina", "the queen"], ["la bandiera", "the flag"], ["il basilico", "basil"], ["il pomodoro", "the tomato"]]),
   F.gram("g05.1"),
   F.order("Dov'è il mio portafoglio?", "Where is my wallet?", ["la", "mia", "sono"], "From lesson 1", ["volpe", "Eccolo! È qui da me.", "Here it is! I have it."])
-], end: { t: "The fox had your wallet all evening.", p: ["Ancora un po' di basilico, per favore.", "Dov'è il mio portafoglio?"], back: ["Back from earlier lessons", "il pomodoro, il portafoglio"] } };
+], end: { can: "talk to a waiter", t: "I had your wallet all evening.", p: ["Ancora un po' di basilico, per favore.", "Dov'è il mio portafoglio?"] } };
 
 /* ---------- after the last lesson: an evening at the pizzeria. It is just you, without the fox. Five chapters, 10 exercises (one is playful: the pizza you make), about 6 minutes.
    It has the rhythm of a lesson: a chapter, a picture, a bit of story, one thing to do. You say or write something at most five times.
@@ -151,5 +151,5 @@ SCENES["pizza/big"] = { at: "dinner", kind: "restaurant", cover: { ph: ["../imag
   F.phrase("end", async p => { await p.them("cameriere", "Ecco il tuo caffè!", "Here's your coffee!"); return F.order("Quanto costa la mia pizza?", "How much is my pizza?", ["costano", "il", "mio"], "From lesson 2", ["cameriere", "Sei euro. E con l'acqua e il caffè, otto euro e cinquanta.", "Six euros. And with the water and the coffee, eight euros fifty."], "Ask him. Tap the words in the right order.")(p); }),
   async p => { await p.them("signora", "Scusa! È tuo questo?", "Excuse me! Is this yours?"); return F.gap("Sì, è il mio", "portafoglio", "! Grazie!", "Yes, it's my wallet! Thank you!")(p); }
 ], last: () => `${STREET}${PARA("Torni a casa. Buonanotte, Napoli!", "You walk home. Good night, Naples!")}`,
-  end: { p: ["Un tavolo vicino al forno, per favore.", "Scusi, è la mia pizza!", "Una Margherita e una bottiglia d'acqua, per favore."] } };
+  end: { can: "order a pizza", p: ["Un tavolo vicino al forno, per favore.", "Scusi, è la mia pizza!", "Una Margherita e una bottiglia d'acqua, per favore."] } };
 }

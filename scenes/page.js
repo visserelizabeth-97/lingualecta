@@ -73,11 +73,13 @@ async function play(s, live) {
   const shut = () => { if (DIRECT) return; o.remove(); document.body.classList.remove("lock"); };   /* from a course the scene stays until the course is back, so this page is never seen */
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
   const S = SCENES[s.k], from = fromLine(s), steps = stepsOf(S);
-  const phr = `<div class="pbox"><small>Save a phrase</small>${S.end.p.map(pline).join("")}</div>${S.end.back ? `<div class="card2"><small>${S.end.back[0]}</small>${S.end.back[1]}</div>` : ""}`;
+  /* the last page, the same as after a round of Practise: the fox says what you can do now, three bars, the phrases to save */
+  const was = LLKnow.snap(), last = p => { p.last = true; confetti(p); p.add(LLProgress.page({ was, scene: true, kind: "Italian in Action", base: "../images/", look: "Adventurer", short: true, speak,
+    say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}`, more: `<div class="pbox"><small>Save a phrase</small>${S.end.p.map(pline).join("")}</div>` })); };
   const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps,
-    end: p => { confetti(p); p.add(el(`<div class="mend"><img src="${FOX}" alt=""><h2 lang="it">Ben fatto!</h2><p>${S.end.t}</p>${phr}</div>`)); },
+    end: last,
     won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (!goBack(s)) grow(); } } };
-  if (s.big) sc.steps = [...steps, async p => { p.html(S.last()); confetti(p); p.add(el(`<div class="mend"><h2 lang="it">Ce l'hai fatta!</h2>${phr}</div>`)); await wait(300); }];
+  if (s.big) sc.steps = [...steps, async p => { p.html(S.last()); await wait(300); }, async p => { last(p); await wait(300); }];
   new (s.big ? Lesson : Mini)(o, sc, () => { shut(); leave(s); }, live);
 }
 /* back on the page: the gold line grows a little */

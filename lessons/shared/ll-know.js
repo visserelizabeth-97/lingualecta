@@ -13,7 +13,7 @@
    LLKnow.answer(id, ok, helped, x)     an answer. helped = there was something to choose or to tap. Gives { was, now }: the stage before and after
    LLKnow.due(type, { among, course })  what should be asked today, the most urgent first. among = only these ids (the words of a story)
    LLKnow.save(id, x) / drop(id)        the learner saves it, or takes it away · LLKnow.saved(type) = the saved ones, newest first
-   LLKnow.get(id) · stage(id) · list(type) · counts(type) · waiting() · snap()                                                                                      */
+   LLKnow.get(id) · stage(id) · list(type) · counts(type) · waiting() · snap() · today()                                                                                      */
 (function(){
 "use strict";
 var KEY = "lingualecta:know";
@@ -80,7 +80,9 @@ function saved(type){ return list(type).filter(function(r){ return r.s; }).sort(
 function snap(){ load(); var o = {}; Object.keys(S.v).forEach(function(i){ o[i] = S.v[i].n; }); return o; }
 /* rounds of Practise done today */
 function round(done){ load(); var t = day(); if(S.r.d !== t) S.r = { d:t, n:0 }; if(done){ S.r.n++; keep(); } return S.r.n; }
+/* today counts for the streak: after a lesson, a scene or a round of Practise */
+function today(){ try{ var L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"), t = day(); if(L.indexOf(t) < 0){ L.push(t); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
 function reset(){ raw = null; S = { v:{}, r:{} }; try{ localStorage.removeItem(KEY); }catch(e){} }
 
-window.LLKnow = { TWO:TWO, day:day, bare:bare, id:id, met:met, answer:answer, due:due, waiting:waiting, get:get, stage:stage, list:list, counts:counts, save:save, drop:drop, has:has, saved:saved, snap:snap, round:round, reset:reset };
+window.LLKnow = { TWO:TWO, day:day, bare:bare, id:id, met:met, answer:answer, due:due, waiting:waiting, get:get, stage:stage, list:list, counts:counts, save:save, drop:drop, has:has, saved:saved, snap:snap, round:round, today:today, reset:reset };
 })();

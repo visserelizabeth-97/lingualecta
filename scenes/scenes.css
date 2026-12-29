@@ -254,8 +254,6 @@ img,svg{display:block;max-width:100%}
 .toks .tk{font-weight:500;font-size:18px}
 .toks button{border:1.5px solid var(--line);background:#fff;border-radius:13px;min-height:46px;padding:0 13px;font-weight:500;font-size:18px;margin:3px 0}
 .mini .lineb{min-height:104px;align-content:flex-start;align-items:flex-start}
-.card2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-size:16px;font-weight:500}
-.card2 small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:3px}
 .tks{list-style:none;padding:0;display:grid;gap:7px}
 .tks li{padding-left:34px;position:relative;font-size:16px;font-weight:500;min-height:26px}
 .tks li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:13px;display:grid;place-items:center}
@@ -263,12 +261,7 @@ img,svg{display:block;max-width:100%}
 .tua{display:grid;gap:11px}
 .mini .me .psv{display:none}
 .mini .th{max-width:100%}
-.mend{display:flex;flex-direction:column;gap:12px;text-align:center}
-.mend>img{width:104px;height:104px;margin:14px auto 0}
-.mend h2{font-size:28px;letter-spacing:-.02em}
-.mend>p{color:var(--ink2);margin-top:-8px}
-.mend .pbox{margin:6px 0 0}
-.mend .card2{text-align:left}
+.lpg .pbox{margin:14px 0 4px}
 .les .lcard .th,.les .lcard .xh{max-width:100%}
 .nsp{margin:4px auto 0}
 .nomic .nsp{display:none}
