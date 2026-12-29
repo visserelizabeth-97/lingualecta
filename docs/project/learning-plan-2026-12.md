@@ -1,7 +1,7 @@
 # Learning plan: words, phrases and grammar that come back (29 Dec 2026)
 
 One plan for courses, scenes and Practise together. It joins the approved designs ("LinguaLecta designs") with the content we make.
-**Status: a plan. Not built yet.** Newest wins: where this differs from an older note, this one counts.
+**Status: pieces 1 to 6 are built (29 December 2026).** How it works now is in the skills and READMEs; this note keeps the reasons and the counts from before. Built differently: no `SENT` (every lesson word has a short sentence in the story itself), no "Save a phrase", and one list "Today's progress" on the last page. Still open: repairing the 8 courses (piece 7), scenes for seven courses, and B1. Newest wins: where this differs from an older note, this one counts.
 It is made for dozens of courses and scenes, taken in any order (part 13).
 
 ## 1. In short

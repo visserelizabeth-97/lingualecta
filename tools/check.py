@@ -4,6 +4,8 @@
   python3 tools/check.py                 everything (about half a minute)
   python3 tools/check.py pompei          one course (folder in lessons/)
   python3 tools/check.py --quick         without replaying the lessons
+  python3 tools/check.py pompei --plan   also the word plan of an older course, line by line
+  python3 tools/check.py pompei --words  also every question the word spot can ask
 
 ERROR = must be fixed. note = breaks a rule for good lessons; fix it in a new course, leave old ones unless asked.
 """
@@ -124,6 +126,36 @@ def wording(c, d):
     if len(place) > 1 and len(set(place)) == 1: note(c, 'numero: the right number is always the ' + ('smallest', 'middle', 'largest')[min(place[0], 2)])
     for k, z in d['svgtext']:
         if z < 14.5: note(c, f'drawing {k}: text of {z} is too small to read on a phone (14.5 at least in a drawing 400 wide)')
+# made before the word plan existed (29 Dec 2026): what is missing there is one note per course. Every newer course gets an error. Take a course off this list when it is repaired
+OLD = {'animali-era-glaciale', 'crispr', 'crispr-chi', 'dna', 'marchi', 'pasta', 'pizza', 'pompei'}
+def wordplan(c, d):
+    """the words of a lesson come back: often enough in the lesson, in its questions, in a later lesson and in the scenes"""
+    W, ids, bad = d['words'], list(d['words']), []; name = lambda i: i[2:].split('#')[0]
+    for n, i in enumerate(ids):
+        w, later = W[i], ids[n + 1:]; use = {x: w['told'].get(x, 0) + w['quiz'].get(x, 0) for x in w['warm']}
+        for x, k in use.items():
+            if k < 3: bad.append((i, f'«{name(x)}» is used {k} times besides its card (3 at least)'))
+            if x not in w['short']: bad.append((i, f'«{name(x)}» has no sentence of at most 10 words in the story: Practise needs one'))
+        if len(set(w['warm']) & set(w['asked'])) < 2: bad.append((i, 'the questions ask fewer than 2 of the 4 words'))
+        if not set(w['warm']) & set(d['core']): bad.append((i, 'no everyday word among the 4 (python3 tools/needs.py shows which are wanted)'))
+        back = {x for x in w['warm'] if any(x in W[j]['told'] or x in W[j]['quiz'] for j in later)}
+        if later and len(back) < 2: bad.append((i, f'{len(back)} of the 4 words come back in a later lesson (2 at least)'))
+        S = d['scenewords']; after = [k for k in S if k == 'big' or k in later]
+        if S: bad += [(i, f'«{name(x)}» never comes back: not in a later lesson, not in a later miniscene, not in the big scene') for x in w['warm'] if x not in back and not any(x in S[k] for k in after)]
+    if c in OLD and '--plan' not in sys.argv:
+        if bad: note(c, f'{len(bad)} gaps in the word plan (an older course; to see them: python3 tools/check.py {c} --quick --plan)')
+    else:
+        for i, m in bad: (note if c in OLD else err)(f'{c}/{i}', m)
+    if c not in OLD:
+        kb = sum(os.path.getsize(f) for p in d['photos'].values() for f in [f"{R}/{(p.get('src') or '').replace('../../', '')}"] if os.path.isfile(f)) / 1e6
+        if kb > 10: note(c, f'the photos are {kb:.0f} MB together (10 at most)')
+
+def blanks(c):
+    """what is still open (___) in a course that was made with tools/new.py"""
+    for f in (f'lessons/{c}/course.js', f'lessons/{c}/index.html', f'scenes/{c}.js', 'lessons/shared/ll-courses.js', 'lessons/shared/ll-scenes.js'):
+        L = [n + 1 for n, l in enumerate(open(f'{R}/{f}', encoding='utf-8').read().split('\n')) if '___' in l] if os.path.exists(f'{R}/{f}') else []
+        if L: err(f, f'{len(L)} lines are still open (___): line ' + ', '.join(map(str, L[:12])) + (' …' if len(L) > 12 else ''))
+
 def across(info):
     """a cover or a question is used only once in the whole app"""
     cov, ask = collections.defaultdict(list), collections.defaultdict(list)
@@ -134,6 +166,12 @@ def across(info):
             for q in [q for s in l['steps'] if s.get('type') == 'quiz' for q in (s, s.get('fallback') or {})]:
                 a = q.get('ask') or q.get('stmt') or q.get('line')
                 if a: ask[re.sub(r'\W+', ' ', a.lower()).strip()].append(f'{c}/{i}')
+    word = collections.defaultdict(dict); two = {k for d in info.values() for k in d['two']}
+    for c, d in info.items():
+        for l in d['lessons'].values():
+            for w in l.get('words') or []: word[re.sub(r"^(il|lo|la|i|gli|le|l'|un|una|uno|un')\s*", '', w['it'].lower())].setdefault(re.sub(r'^(the|to|an|a) ', '', w['en'].lower()), c)
+    for k, v in word.items():
+        if len(v) > 1 and k not in two: note('words', f"«{k}» has two meanings: " + ', '.join(f'{e} ({c})' for e, c in v.items()) + '. The same thing? Use the same English. Something else? Add it to TWO in ll-know.js')
     for k, v in cov.items():
         if len(v) > 1: note(v[0], f'the same cover photo as {", ".join(v[1:])}: {k}')
     for k, v in ask.items():
@@ -168,7 +206,7 @@ def content(c, d):
         if s and not os.path.exists(f'{R}/{s}'): err(c, f'photo missing: {s}')
         if s and not p.get('alt'): note(c, f'photo {k} has no alt text')
         if s and not s.endswith('.svg') and not p.get('credit'): note(c, f'photo {k} has no credit')
-    if set(d['practice']) != set(d['lessons']): note(c, f"PRACTICE is missing for: {sorted(set(d['lessons']) - set(d['practice']))}")
+    if not d['scenewords'] and set(d['practice']) != set(d['lessons']): note(c, f"PRACTICE is missing for: {sorted(set(d['lessons']) - set(d['practice']))}")
     used, keys, prev, bare = collections.Counter(), [], [], []
     for i, l in d['lessons'].items():
         w = f'{c}/{i}'; T = [s['type'] for s in l['steps']]; keys.append(l['meta'].get('key'))
@@ -194,7 +232,7 @@ def content(c, d):
         same = [q for k, q in enumerate(mix) if k < len(prev) and prev[k] == q]
         if same: note(w, f'same format in the same place as the lesson before: {same}')
         prev = mix; used.update(mix)
-    if bare: note(c, f"no word spot in: {', '.join(bare)} (every new lesson needs one)")
+    if bare: (note if c in OLD else err)(c, f"no word spot in: {', '.join(bare)} (every new lesson needs one)")
     tf = [f['ok'] for l in d['lessons'].values() for s in l['steps'] for f in [s['fallback'] if s.get('of') == 'word' else s] if f.get('q') == 'vf']
     if len(tf) > 1 and len(set(tf)) == 1: note(c, f"all {len(tf)} vero/falso questions have the same answer ({'vero' if tf[0] == 'v' else 'falso'})")
     if len(set(keys)) != len(keys) or None in keys: err(c, 'every lesson needs its own meta.key')
@@ -361,8 +399,9 @@ def main():
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); memory(); small(); print('Questions per course:')
-    info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); colours(c); recs(c)
+    for c in a or all_: blanks(c)
+    info = {c: js_json(c, 'inspect.js', c) for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); wordplan(c, d); colours(c); recs(c)
     across(info)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values()))); app(info)
@@ -375,4 +414,5 @@ def main():
     for n in notes: print('note ', n)
     for e in dict.fromkeys(errors): print('ERROR', e)
     print(f'\n{len(set(errors))} errors, {len(notes)} notes'); sys.exit(bool(errors))
-main()
+if __name__ == '__main__': main()
+

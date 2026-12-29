@@ -384,7 +384,7 @@ Object.assign(GLOSS, {
   "sopra":"on top, above", "arrabbia":"gets angry (si arrabbia)", "attenzione":"careful!, attention", "quali":"which (ones)"
 });
 const PHRASES = ["lo sai","che cos'è","c'è","c'era","al dente","per fortuna","mangiamaccheroni","mangiafoglia","va bene","con certezza","buon appetito","un po'","a volte","tutti i giorni","finché"];
-/* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
+/* words that nobody saves: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "venezia", "marco", "polo", "cina", "italia", "america", "sicilia", "trabia", "al-idrisi", "idrisi", "napoli", "roma", "spaghetti", "puglia"]);
 
 /* ============================================================

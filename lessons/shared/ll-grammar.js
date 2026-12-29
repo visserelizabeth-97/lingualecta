@@ -4,7 +4,7 @@
      new step → repeat that step once → an older step → new step → repeat → older → …
    A step counts as done only when every question under it is answered; if not, the same step comes back at the next slot.
    Questions are built from the lesson's own story when it contains the step's words; otherwise the step's own sentences are used.
-   Progress: localStorage "lingualecta:gpath"; scores also go to the app (linguaviva:v1 → grammar[gXX]) so app practice and the Grammar page see them. */
+   Where the learner is in the rhythm: localStorage "lingualecta:gpath". What the learner knows of a step: the shared memory (ll-know.js, "g:g01.1"), which Practise, the scenes and the Grammar page read too. */
 (function(){
 "use strict";
 

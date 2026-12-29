@@ -93,7 +93,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 - **Every speaking exercise has "I can't speak right now".** You then type the answer, or tap it when there are answers to choose from; in "What do you think?" the scene just goes on, without typing (asked by the user). It counts for the rest of that scene.
 - Order on the screen: somebody speaks, then the question, then the thing to tap.
 - Wrong: first a hint, then the answer, and you write it yourself (a price is just given).
-- At least one phrase to save per scene, shown at the end.
+- One to three sentences per scene go to the phrases by themselves, when it went well (29 December: no "Save a phrase").
 
 ## Where it stands
 

@@ -4,15 +4,16 @@ Open this only when you choose or write the questions of a lesson. The picture v
 
 ## Choosing
 
-1. Per lesson: 3 questions from this list + 1 grammar slot. Never the same format twice in a lesson, never two questions in a row.
-2. The 3 questions come from at least 2 groups. At most 1 from "Listen and speak".
+1. Per lesson: 2 questions from this list, 1 grammar spot and 1 word spot with a question from this list behind it. Never the same format twice in a lesson, never two questions in a row.
+2. The 3 questions (your 2 and the one behind the word spot) come from at least 2 groups. At most 1 from "Listen and speak".
 3. Per course: each format at most 2 times; `completa` and `abbina` at most 3.
 4. Not the same format in the same place in two lessons in a row.
 5. Start with the formats that the last course used least (`python3 tools/check.py <last course>` counts them).
 6. Take the format that fits the content: a photo, a surprising number, a common mistake. Not the other way round.
 
-7. The fallbacks of the grammar slot differ too: not the same format in every lesson.
+7. The fallbacks of the grammar spot differ too: not the same format in every lesson.
 8. No question that another course already asks (`check.py` tells).
+9. Together the questions ask at least 2 of the 4 words of the lesson.
 
 `python3 tools/check.py <course>` checks rules 1 to 4 and 8.
 
@@ -253,56 +254,49 @@ From `lessons/pizza/`, lesson `forno`:
 {type:"quiz", q:"pick", cta:"Continua", ask:"Quali sono i quattro ingredienti dell'impasto?", askEn:"Which are the four ingredients of the dough? Tap them.", items:[{k:"farina", it:"la farina", en:"flour", ok:1}, {k:"uova", it:"le uova", en:"eggs", why:"Niente uova! Nell'impasto della pizza non ci sono.", whyEn:"No eggs! There are none in pizza dough."}, {k:"acqua", it:"l'acqua", en:"water", ok:1}, {k:"burro", it:"il burro", en:"butter", why:"Niente burro: la pizza napoletana non lo usa.", whyEn:"No butter: Neapolitan pizza doesn't use it."}, {k:"sale", it:"il sale", en:"salt", ok:1}, {k:"latte", it:"il latte", en:"milk", why:"Niente latte: solo acqua.", whyEn:"No milk: just water."}, {k:"lievito", it:"il lievito", en:"yeast", ok:1}, {k:"zucchero", it:"lo zucchero", en:"sugar", why:"Niente zucchero! A Napoli qualcuno si arrabbia.", whyEn:"No sugar! Someone in Naples would get angry."}], fact:"Ecco i quattro ingredienti: la farina, l'acqua, il sale e il lievito. Niente di più!", factEn:"Here are the four ingredients: flour, water, salt and yeast. Nothing more!"}
 ```
 
-## The grammar slot (`slot`)
+## The two open spots (`slot`)
 
-Every lesson has exactly one, after the story card that shows the pattern best. **Grammar follows the learner, not the course.** When a lesson opens, the app looks up which step this learner is at and fills the slot. You never choose the grammar for a lesson, and a course is never chosen for its grammar.
+Every lesson has exactly one of each. They follow the learner, not the course: when a lesson opens, the app looks in the shared memory (`lessons/shared/ll-know.js`) what this learner has to see again. You never choose that, and a course is never chosen for it. You write what stands there for everybody else: the `fallback`, a question just as good as the others.
 
-The rhythm, for every learner:
+### The word spot
 
-| Turn | What | Looks like |
-|---|---|---|
-| 1 | a new step: the next one in `PATH` | Grammar Spotlight + "Quale va bene?", with sentences from this story if they contain the step's words |
-| 2 | the same step again | fox "Ricordi?" + "Grammar Spotlight: Refresher" + Metti in ordine |
-| 3 | an older step: the one with the lowest score | the Refresher card + La volpe chiede |
+```js
+{ type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"tocca", cta:"Continua", … } }
+```
 
-Then turn 1 again, with the next new step.
+- The app takes a sentence of 5 to 11 words from the story **above** the spot, with a word that is due today, from any course. Not one of today's 4 words, and not a word that another question of this lesson asks.
+- A word that was right once is tapped ("Tocca la parola che vuol dire «lake»."). A word that was right on two days is written. The fox says "Ricordi?" above it.
+- Put it late, as question 3 or 4: more sentences are told by then. `python3 tools/check.py <course> --quick --words` prints every question that it can ask. Read them.
+- Good behind it: `tocca`, `scegli`, `completa`, `ascolta`, `vf`, `scrivi`. Not a guess (`numero`, `stima`, `confronto`) and not a photo question: those belong to the story, so everybody has to see them.
 
-- About 7 in 10 lessons get grammar (65 to 75%). The others show the `fallback`.
-- A step counts only when all its questions are answered. If not, it comes back in the next lesson.
-- Practice in the app also changes the score, so weak steps come back sooner.
-
-The path (22 steps, `PATH` in `lessons/shared/ll-grammar.js`): one/many · il, la · i, le · è, ha · c'è, ci sono · sono, hanno · non · describing words -o/-a · -are verbs · describing words -i/-e · numbers 1–10 · -ere/-ire verbs · I and you -o/-i · in, a · chi, dove · numbers 11–20 · days · tens · months · big numbers · dates and years · telling the time.
-
-You do write:
-
-- `fallback`: a normal question for learners who get no grammar this time. A format that this lesson does not use yet; best `completa`, `scegli`, `vf` or `tocca`.
-- `own`: the examples of the grammar steps in words of this course. Written once per course (`PG` in `lessons/pizza/course.js`) and passed to every slot. Copy that block and replace every sentence. Needed for g01.1, g41.1, g41.2, g02.2, g42.1, g03.1, g42.4 and g42.7: without `own` the learner gets mammoth sentences there. The other steps have everyday sentences that fit every course.
+### The grammar spot
 
 ```js
 { type:"quiz", q:"slot", cta:"Continua", own:PG, fallback:{ type:"quiz", q:"completa", cta:"Continua", … } }
 ```
 
-Rules in Spotlights are in English with the Italian forms highlighted.
+It stands after the story card that shows a clear plural, article or verb. The rhythm, for every learner:
 
-### A new grammar step
+| Turn | What | Looks like |
+|---|---|---|
+| 1 | a new step: the next one in `PATH` | Grammar Spotlight + "Quale va bene?", with sentences from this story if they contain the step's words |
+| 2 | the same step again | fox "Ricordi?" + "Grammar Spotlight: Refresher" + Metti in ordine |
+| 3 | an older step: the one that is due | the Refresher card + La volpe chiede |
 
-In `lessons/shared/ll-grammar.js`, for all courses at once:
+Then turn 1 again, with the next new step.
 
-1. Everyday basics come before special topics. Put the id in `PATH` at the right place: a step uses only grammar from earlier steps where possible.
-2. One step is one choice between two forms (`è` / `ha`), never a whole table.
-3. Write in `STEPS`: `name`, `title`, `rule`, `ruleEn`, `hl`, 2 `pairs`, 2 `choices`, 2 `rows`, `order` with a wrong tile, and `chat` with 2 questions of 3 replies. Each wrong reply says in English why it is wrong.
-4. Everyday sentences (home, food, travel, animals), so they fit every course. The wrong form must really be wrong in the sentence.
-5. `groups`: the forms the app may blank out in story sentences. Leave it empty when the sentence alone does not show which form is right.
-6. Write its `MORE` text: a lead, 5 points, a table, 6 examples and a tip.
+- About 7 in 10 lessons get grammar (65 to 75%). The others show the `fallback`.
+- A step counts only when all its questions are answered. If not, it comes back in the next lesson.
+- The answers go to the shared memory, so Practise, scenes and lessons all know them. Started = right on one day, Learning = on two days, Mastered = on three days, the last time without help.
+- `own`: the examples of the grammar steps in words of this course, written once per course (`PG` in `lessons/pizza/course.js`) and passed to every grammar spot. Copy that block and replace every sentence. Needed for g01.1, g41.1, g41.2, g02.2, g42.1, g03.1, g42.4 and g42.7: without `own` the learner gets mammoth sentences there. The other steps have everyday sentences that fit every course.
+- Best behind it: `completa`, `scegli`, `vf` or `tocca`, a format that this lesson does not use yet.
 
-`check.py` tests all of this and the rhythm. Next to write: common irregular verbs, then `era` / `aveva`.
+Rules in Spotlights are in English with the Italian forms highlighted. The 22 steps, how to write a new one, and what comes later: [grammar-steps.md](grammar-steps.md).
 
 ## Only for practice, not in lessons
 
-"Al bar con la volpe" (V), "Trova l'errore" (8), "Era o aveva" (F), "Il, la o le?" (K), "Uno o tanti?" (L), "Cosa senti alla fine?" (M).
-
-**"Trova l'errore" never has the same wrong word twice in a row.** The sentences are in `ll-grammar.js` (`WRONG`). A new one: another wrong word than the ones that are there, in another place in the sentence, and only one word that can be repaired.
+Practise has its own formats, `PQ…` in `app/app.js`. "Trova l'errore" is one of them.
 
 ## A new format
 
-Only if the user asks for one, or agrees to one. Show it as a picture first. Then `XQ.name = { done(st, a), html(st, i) }` in the course's `course.js`; if a second course uses it, move it to `lessons/shared/ll-lesson.js`. Add it here with a real example, and to the board.
+Only if the user asks for one, or agrees to one. Show it as a picture first. Then `XQ.name = { done(st, a), html(st, i) }` in the course's `course.js`; if a second course uses it, move it to `lessons/shared/ll-lesson.js`. Add it here with a real example.

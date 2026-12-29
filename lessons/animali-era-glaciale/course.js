@@ -423,8 +423,8 @@ const PHRASES = [
   "più grande", "che cos'è", "si chiama", "il doppio", "lo guarda", "di dietro", "vuol dire", "in branco", "più forte", "si muove", "in piedi", "ha visto", "di terra",
   "in tanti", "c'è più", "c'erano", "è morto", "in alto", "di oggi", "del sud", "lo sai", "c'era", "dov'è", "c'è"
 ];
-/* words that can't be added to My Words (articles, prepositions, names…) */
-/* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
+/* words that nobody saves (articles, prepositions, names…) */
+/* words that nobody saves: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set([
   "il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "siberia", "lyuba", "wrangel", "egitto", "europa", "asia", "america", "spagna", "alaska",
   "beringia", "los", "angeles", "california", "jefferson", "thomas", "megalonyx", "jeffersonii", "sid", "manny", "dna", "tv", "argentina"

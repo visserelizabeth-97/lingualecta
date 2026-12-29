@@ -24,15 +24,17 @@ Nr. 20 is the playful moment of a big scene (29 December 2026). "What is it?" (r
 | 18 | How much is it? | write the price you hear. "Show the answer" gives it, and you go on | M B T | `F.price(it, en, number, who)`; harder: three prices and as last thing the title "How much is it all together?" |
 | 19 | Somebody needs something | the grammar step of this learner. A small conversation: the fox (miniscene) or the waiter (big scene) speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B T | `F.gram("g41.1")`, see "Grammar in a scene" in SKILL.md |
 | 20 | Make it yourself | you hear what goes on the pizza and take the right things out of nine, as with the shopping list (one is named with "niente": a trap). When they are right, the pizza is made before your eyes | B | `F.make(who, it, en, title, [[name of `BOWL`, 1 = right], …], [order in which things land], [last line, English])`. The drawing (`DOUGH`, `TOP`, `BOWL` in `play.js`) is a pizza: another topic needs its own |
+| spot | A phrase that comes back | somebody says something to you, you say the phrase that is due. Not a format to choose: an open spot | M B | `F.phrase("start", "middle" or "end")`, in a big scene with your own exercise behind it: `F.phrase("end", F.order(…))` |
 
 `ANS("the best answer", "(una|la) Margherita" + PF, …)` = the list of all good answers. `(a|b|)` is one of these or nothing, `PF` every way to say please. Capitals, accents, commas and one small typing slip in a long word do not matter.
 
 A big scene has `cover` (the opening photo and one English sentence), `story` (what comes before which exercise: `title` = a new chapter, or a small `label`; a photo `ph`, not needed at a playful moment; one to three Italian sentences) and `steps`:
 
 ```js
-SCENES["pizza/big"] = { at: "dinner", cover: { ph: […], line: "It's evening in Naples. You're hungry." },
+SCENES["pizza/big"] = { at: "dinner", kind: "restaurant", cover: { ph: […], line: "It's evening in Naples. You're hungry." },
   story: { 0: { ph: […], title: "Il tavolo", it: "Arrivi in una piccola pizzeria a Napoli.", en: "You arrive at a small pizzeria in Naples." }, 2: { … }, 4: { … } },
-  steps: [ F.reply(…), LINE("Il cameriere ripete l'ordine.", "The waiter repeats the order.", F.slip(…)), … ] }
+  steps: [ F.reply(…), LINE("Il cameriere ripete l'ordine.", "The waiter repeats the order.", F.slip(…)), … ],
+  end: { can: "order a pizza", t: "…", p: ["…"] } }
 ```
 
 One part of `story`, not 0, also has `fact: [it, en]`: the surprising fact from the course. `ph` = [address, what you see, [name + licence, address], which part of the photo]. `LINE(it, en, exercise)` puts one story line above an exercise, without a photo. After `last` (the drawing and the line of the last page) comes `end: { p: [phrases], back: [title, words] }`. A miniscene has `end: { t: "one funny sentence", p: [phrases] }`.

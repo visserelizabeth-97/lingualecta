@@ -12,8 +12,19 @@ The user decides the topic and agrees to the plan. You do the rest, also choosin
 - Title in Italian and English, topic page, and one sentence on why it is surprising.
 - 4 to 8 lessons. Per lesson: title, the one question that pulls you in, 2–4 facts, a photo or drawing, one interactive thing.
 - The question table (lesson × 3 places), made with [exercise-formats.md](exercise-formats.md). Read that file now.
+- **The word plan**, a small table: per lesson the 4 words, which of them are everyday words (at least 1, better 2), and in which later lesson or scene each one returns.
+- One situation of everyday phrases that belongs to the topic (`ll-core.js`: 48 phrases in 6 situations, and 24 extra). None fits (health, travel, the phone)? Suggest a new situation with 8 phrases.
 - The find: one great idea, in one line. See the skill `new-reward`.
-- Does it build on another course? Then lesson 1 gets the "Before you start" pop-up (`lessons/shared/ll-prereq.js`).
+- "Before you start" (`lessons/shared/ll-prereq.js`) only when a story cannot be understood without another course, as with CRISPR. Never for language.
+
+The user chooses courses for their story, in any order. A course is somebody's first and somebody else's fortieth: always the same level (A1 to A2), and never a course chosen for its words or grammar. After the topic is chosen, `python3 tools/needs.py` shows what the site still lacks: common words that are in no lesson, formats that are used least. Use it only to choose between two things that both fit; about 8 of those words per course is good.
+
+**The story comes first.**
+
+1. Write the lesson complete. Leave out the open spots, and it is still right.
+2. Never add a sentence to bring back a word or a grammar step.
+3. One unknown thing at a time: the other words come from this lesson or are common words.
+4. A word that does not fit the story stays out. It then returns in a scene.
 
 An old course on the topic may exist in the git history (`app/courses/`, removed on 28 Dec 2026): reuse its good parts, not its format.
 
@@ -29,8 +40,13 @@ An old course on the topic may exist in the git history (`app/courses/`, removed
 - A1–A2. Sentences of 7–9 words on average, seldom more than 15. One idea per sentence.
 - Mostly present tense, also for history. Imperfetto and passato prossimo only where natural. No passato remoto, no congiuntivo unless it is a fixed phrase.
 - 125–230 words of story per lesson, in 5–6 story cards of 2–3 sentences. About 5 minutes.
-- New words come back at least three times: warm-up, story, question or practice.
-- The 4 warm-up words are the ones you need for the story. Nouns with their article.
+- **The 4 words of a lesson** are the ones you need for the story, nouns with their article. `check.py` gives an error when one of these is missing:
+  - each is used at least 3 times in its lesson, besides its card (story and questions);
+  - each stands in a story sentence of at most 10 words: Practise uses that sentence;
+  - the questions ask at least 2 of them;
+  - at least 1 of them is one of the 300 common words;
+  - at least 2 of them return in a later lesson, and each of them in a later lesson, a later miniscene or the big scene.
+- A word that another course also teaches gets the same English there. That is good: for a learner who knows it, it counts as a return.
 - Every Italian text has English next to it: natural British English, not word for word.
 - **Nearly every Italian word can be tapped for its meaning**, also in answers, feedback and bubbles. Where a meaning would give the answer away, the words open after answering. The page does this by itself; you make sure that every word has a meaning (`check.py` lists the missing ones). Meanings go in `lessons/shared/ll-words.js`, for all courses at once. Only a word that means something else in this course goes in `Object.assign(GLOSS, { … })` in `course.js`.
 - **The learner can be a man or a woman, and we don't know which.** Never "Bravo!", "Benvenuto", "sei pronto?". Use "Perfetto!", "Giusto!", "Ciao!", "Si parte!".
@@ -48,9 +64,11 @@ An old course on the topic may exist in the git history (`app/courses/`, removed
 
 ## 5. A lesson
 
-`hero` → `warmup` → story cards with 3 questions and 1 grammar slot between them → `end`.
+`hero` → `warmup` → story cards with 2 questions of yours, 1 grammar spot and 1 word spot between them → `end`.
 
-The grammar slot fills itself: the app looks up which grammar step the learner is at (new step → same step again → an older step). You only write the `fallback` and the course's `own` examples. The full rule and the path are in `exercise-formats.md`, "The grammar slot".
+The word spot: a word that this learner met before, in any course, and that has to come back today. The app looks for it in the story **above** the spot, so put it late in the lesson (question 3 or 4) and write enough sentences of 5 to 11 words. The first times the learner taps the word, later they write it. You write only the `fallback`: a normal question for learners without such a word.
+
+The grammar spot fills itself: the app looks up which grammar step the learner is at (new step → same step again → an older step). You only write the `fallback` and the course's `own` examples. The full rule and the path are in `exercise-formats.md`, "The two open spots".
 
 - Cover: Italian title, English line, and the opening (`INTRO`): **1 sentence, only in English, that makes you curious**, 45 to 90 characters.
   - A question or a hook about the strangest thing in the lesson: "How do you eat a hot pizza in the street without a plate, a table or a fork?"
@@ -65,9 +83,9 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
   - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
   - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
   - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
-- Never two questions in a row. The slot comes right after the card that shows a clear plural, article or verb.
+- Never two questions in a row. The grammar spot comes right after the card that shows a clear plural, article or verb.
 - One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
-- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They are the practice of the course, so a course is not finished without them; do not write `PRACTICE`. First look critically at the stored exercise formats: do they fit this topic? **A new or changed format: ask the user first.**
+- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They are the practice of the course, so a course is not finished without them; `PRACTICE` stays empty. First look critically at the stored exercise formats: do they fit this topic? **A new or changed format: ask the user first.**
 
 ## 6. Photos
 
@@ -89,17 +107,18 @@ The grammar slot fills itself: the app looks up which grammar step the learner i
 
 ## 7. Building it
 
-1. Copy the best course: `cp -R lessons/pizza lessons/<new>`. Replace all content, also `PG`, `GLOSS`, `PHRASES`, `FUNC`, `CTX`, `INTRO`, `RECS`, `ING` and the notes, and remove `PRACTICE`.
-2. New `COURSE.key` and `meta.key`: `lingualecta:<name>:course`, `lingualecta:<name>:<lesson>:v1`. Two courses may never share one.
+1. `python3 tools/new.py <folder> "Titolo" "English title" <topic> <lesson1> <lesson2> …` makes an empty form with every part in place: the lessons with both open spots, the scenes, and the lines in the two lists. What still has to be written is marked `___`; `check.py` says which lines are open. Look in `lessons/pizza/course.js` how a part looks when it is written.
+2. Keep the names under which progress is saved (`COURSE.key`, `meta.key`) as the form made them.
 3. `index.html`: title, descriptions, and the course drawing (`<symbol id=…>`, the same name as `COURSE.icon`).
 4. `course.css`: only the styles of the drawings of this course. **Every course has the same orange** (choice of the user), so no colours for buttons, labels or the title card here; `check.py` gives an error. Purple (grammar), blue (Italian in Action), green (right, and buttons inside a card) and gold (a guess) have a meaning. Sizes, letters and buttons come from `ll-lesson.css`; do not change them here. The serif letter (Fraunces) is only for the title on the cover, the four word cards and the title of a story card.
-5. Add the course to `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
+5. Fill in its entry in `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
 6. The reward: skill `new-reward`.
 7. Put the new course in `RECS` of one or two related courses.
 8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
 9. `python3 tools/preview.py <folder>`, and look at every lesson at phone size: photos, drawings, the place of the labels, the longest question.
-10. Read all Italian once more from start to end, only as a reader.
+10. The scenes: skill `new-scene`.
+11. Read all Italian once more from start to end, only as a reader. Then `python3 tools/italian.py <folder>`: a page with all Italian and its English, for a native speaker.
 
-11. The scenes: skill `new-scene`.
+One chat per course, on a branch of its own. The photos of one course are at most 10 MB together.
 
 Then report: lessons, reward, questions per format, facts you left out or doubt, and what a native speaker should check.

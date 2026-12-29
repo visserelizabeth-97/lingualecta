@@ -1,6 +1,6 @@
 ---
 name: new-scene
-description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 20 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
+description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 20 exercise formats, the grammar step of the learner, topics, open spots for words, phrases and grammar, and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
 ---
 
 # A new scene
@@ -11,7 +11,7 @@ In Italian in Action the learner is the main character and uses the Italian of a
 |---|---|---|
 | When | after every lesson, except the last one of the course | after the last lesson |
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 to 6 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
-| Length | exactly 5 exercises, **1 to 2 minutes, really** | **9 to 11 exercises in 4 or 5 chapters** and a last page, **6 minutes at most** |
+| Length | exactly 5 exercises and a phrase spot, **1 to 2 minutes, really** | **9 to 11 exercises in 4 or 5 chapters** and a last page, **6 minutes at most** |
 | Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
 | Look | the same as in a lesson, all 20 formats | the same as in a lesson, all 20 formats |
 | Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
@@ -51,24 +51,25 @@ The user asked for this after playing the pizza scenes (29 December 2026). It wi
 
 | What | Where |
 |---|---|
-| The list of scenes, topics, phrases to save | `lessons/shared/ll-scenes.js` (`LIST`, `TOPICS`, `PHRASES`) |
+| The list of scenes, topics, sentences that a scene teaches | `lessons/shared/ll-scenes.js` (`LIST`, `TOPICS`, `PHRASES`) |
 | What happens in the scenes of one course | `scenes/<folder of the course>.js` |
 | The formats (`F.…`), people (`P`), grammar rules (`RULE`) | `scenes/play.js`. Every format has a comment that says what goes in |
+| Lines for every kind of place (street, market, restaurant, shop, station, hotel, museum, doctor) | `scenes/places.js` |
 | What lessons and scenes share: the card of a word, "Ascolta e abbina" | `lessons/shared/ll-parts.js` and `.css` |
 | The page "Italian in Action", rewards | `scenes/page.js`, look: `scenes/scenes.css` |
 | All formats in a table, with what goes in | [formats.md](formats.md) |
 
 ## Steps
 
-1. Read the lessons of the course (`course.js`: stories and `WARM`). List per lesson the 5 to 8 words that matter and the sentences the learner has read.
+1. Read the lessons of the course (`course.js`: stories and `warm`). List per lesson the 5 to 8 words that matter and the sentences the learner has read. `python3 tools/check.py <course> --quick --plan` lists the lesson words that never come back: the scenes have to use those. `python3 tools/needs.py` shows which topics, places and formats are used least.
 2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
 3. **Look critically at the formats for this topic** (see "Do the formats fit this topic?"). Tell the user what you suggest, before you write the scenes.
-4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
-5. `python3 tools/check.py`: a robot plays every scene and makes mistakes on purpose. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
+4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the sentences of `end.p` in `PHRASES` with the meaning of every word. A course made with `tools/new.py` has the empty form already.
+5. `python3 tools/check.py <course>`: a robot plays every scene with every phrase and grammar step it can get, and makes mistakes on purpose. **It prints what can stand in every phrase spot: read the scene once with each of them.** Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
 6. Photos without a small copy: the user runs `bash tools/small.sh` in the Terminal.
-7. Tell the user which Italian sentences are new. A native speaker has to check them.
+7. `python3 tools/italian.py <course>` makes a page with all Italian of the course, for a native speaker. Give it to the user.
 
-Then the course page and the end of each lesson switch from the old practice to the scenes by themselves.
+The course page and the end of each lesson then show the scenes by themselves. From a course a scene opens directly, never the page Italian in Action first. After the last lesson the offer says that the big scene is optional and can be found later.
 
 ## Do the formats fit this topic?
 
@@ -146,7 +147,7 @@ The same sentence in the same format is not repetition, it is the same exercise.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button everywhere.
 - Wrong: first a hint, then the answer, and the learner writes it. Only a price is just given, and you go on. No points taken away, no red screens. What went wrong comes back once at the end ("Once more"), and on another day in a later miniscene.
 - A miniscene has 5 different formats: it starts with a meeting with a person, then something to say, `F.match` as second or third, and the grammar step (`F.gram`, always in it), and one more. Only the last two may ask to type. At least 1 to listen, 1 to speak and 1 to type. Count 15 to 25 seconds for each. No long messages (`F.msg`) in a miniscene. The five together are one small story, and the ending fits what happened in it. Two scenes after each other do not have the same order.
-- Usually one of the 5 uses a word from an earlier lesson of the course (`"From lesson 1"`).
+- One of the 5 may use a word from an earlier lesson of the course (`"From lesson 1"`). Every other thing that comes back does so in an open spot, never in a loose extra exercise.
 - **A sentence to listen to has at most 8 words** (`F.choose`). `check.py` tells.
 - **Every Italian word on the screen can be tapped for its meaning**, in the card of the lessons (`ll-parts.js`), and only that word: a tap on the bubble itself shows the English of the sentence. So: story lines, bubbles, your own answers, the sentence around a gap. Not on an answer that still has to be chosen; those open after the right one. The player does this (`wd` in `play.js`), so a new format uses `wd()` for its Italian too. Every word needs a meaning in `lessons/shared/ll-words.js`; `check.py` lists the missing ones.
 - **`F.fix`: always another wrong word**, at another place in the sentence and of another kind (a number, a thing, a verb, an article). `check.py` looks at all scenes of the course.
@@ -161,15 +162,15 @@ The same sentence in the same format is not repetition, it is the same exercise.
 - Natural spoken Italian. The learner has no known gender: never "bravo" or "sei stanca" to the learner ("Perfetto!" works). The fox is female: "sono stanca".
 - Every line has English, shown only after a tap.
 - `ANS(…)` holds all good answers, see "You are in the story".
-- The end of a scene is one dry, funny sentence in English ("You paid, and the fox ate half.") and at least one phrase to save. Choose phrases that help in a real street, not facts from the lesson.
+- The end of a scene is one dry, funny sentence in English ("You paid, and I ate half."), said by the fox. See "The last page".
 - Never invent a fact. A photo keeps its credit: `PHO(src, alt, [name + licence, address])`.
 
 ## Grammar in a scene
 
-Every scene has one `F.gram("<step>")`, in the second half. It is always a small conversation, never a loose sentence with a gap: somebody speaks, the learner answers in their own bubble with one word missing, and they react. The bubble is white while the word is missing and turns green when it is right: **green always means right**, never use it for something that still has to be done. In a miniscene the fox wants something. In a big scene the waiter (or somebody else in the story) speaks to you: "Ecco l'acqua!" / "Grazie! Dove sono __ bicchieri?" / "I bicchieri? Arrivano subito!". The first line must make the answer logical.
+Every scene has one `F.gram("<step>")`, in the second half: the grammar spot. It is always a small conversation, never a loose sentence with a gap: somebody speaks, the learner answers in their own bubble with one word missing, and they react. The bubble is white while the word is missing and turns green when it is right: **green always means right**, never use it for something that still has to be done. In a miniscene the fox wants something. In a big scene the waiter (or somebody else in the story) speaks to you: "Ecco l'acqua!" / "Grazie! Dove sono __ bicchieri?" / "I bicchieri? Arrivano subito!". The first line must make the answer logical.
 
-- **Which step the learner gets:** the weakest grammar step they have met and do not know well (under 80% or fewer than 3 times), if there is a line for it in this place. If there is none, the step that you wrote in the scene. So the same scene has other grammar for another learner.
-- The answer changes the score of that step (`LLGrammar.practice`), only for a step the learner has met.
+- **Which step the learner gets:** a step they have met and that is due today, if there is a line for it in this place. If there is none, the step that you wrote in the scene. So the same scene has other grammar for another learner.
+- The answer goes to the shared memory (`LLKnow`), only for a step the learner has met.
 - After a mistake: a purple box "Grammar Spotlight: Refresher" with one rule of one or two short sentences in English. Purple is grammar, blue is Italian in Action.
 - The order of the steps is `PATH` in `lessons/shared/ll-grammar.js` (22 steps). These have a rule in `RULE` and can be asked in a scene:
 
@@ -184,12 +185,37 @@ Every scene has one `F.gram("<step>")`, in the second half. It is always a small
 | g03.2 | I and you | For I the verb ends in -o, for you it ends in -i. |
 | g43.2 | Questions: chi, dove | Chi asks who, for a person. Dove asks where, for a place. |
 
-- **Per place** (`at`, such as "street", "market", "pizzeria") the course file needs one line for each of these 8 steps. A big scene has a place of its own ("dinner"), with lines without the fox: `GRAM.push({ id, at:[…], f:[what the fox or, in a big scene, "who" says, English], who, gap:[before, word, after], en, re:[answer, English] })`. Keep a word that is typed elsewhere in the scene out of it, and do not let the first line say the answer.
-- Another step in the scenes? Add its rule to `RULE`, and a line for every place that exists. `check.py` says which are missing.
+- **The lines for these 8 steps belong to the kind of place** (`scenes/places.js`), so a scene in a known kind of place needs none. Lines with the flavour of your story are welcome: `GRAM.push({ id, at:["dinner"], f:[what the fox or, in a big scene, "who" says, English], who, gap:[before, word, after], en, re:[answer, English] })`. They go first. Keep a word that is typed elsewhere in the scene out of it, and do not let the first line say the answer.
+- No new grammar steps now: they come with the next level (B1).
+
+## The open spots: what comes back
+
+A scene is good without them. The app fills them for this learner, from the shared memory (`lessons/shared/ll-know.js`).
+
+| Spot | Miniscene | Big scene |
+|---|---|---|
+| Grammar, `F.gram("g41.1")` | 1 | 1 |
+| Phrase, `F.phrase("end")` | 1, a sixth short exercise, only when a phrase is due | 1, `F.phrase("end", F.…)`: the exercise that you wrote stands there when no phrase is due |
+| Word | the last word of `F.match`, by itself: only words of this course or common words | none: a word from elsewhere breaks the evening |
+
+- **Where:** `"start"` (you come in), `"middle"` (you have ordered, you are looking around) or `"end"` (you pay, you say goodbye). Choose the moment at which somebody would really say something to you.
+- **Which place:** `at` = the name of this place in your story ("dinner"), `kind` = what kind of place it is ("restaurant"). Look first which kind fits. Only a new kind of place needs lines in `places.js`: 8 for grammar and at least 6 for phrases, from at least 2 situations, for all three moments.
+- **Lines in `places.js` fit every story:** no price, no number above two, no time, no name, no dish. A line with the flavour of your story stands in your own file: `PHR("dinner", "end", [["Il conto, per favore.", who, what they say first, English, what they answer, English]])`. The phrase itself must be one of the phrases in `ll-core.js`.
+- What comes in a spot is not asked elsewhere in the scene, and it does not contradict the story.
+
+## The last page
+
+Every scene ends with the same page as a round of Practise (`LLProgress.page`): the whole fox in its costume says "Now you can …!", then the bars and the list "Today's progress". You write only:
+
+`end: { can:"order a pizza", t:"I ate half of it.", p:["Ancora un po' di basilico, per favore."] }`
+
+- `can`: what you can do now, after "Now you can". Something practical, not a fact.
+- `t`: one dry, funny line of the fox about what happened, in English.
+- `p`: one to three sentences that the learner **says** in this scene and can use in a real street. They go to the phrases by themselves, but only when it went well. There is no "Save a phrase" button.
 
 ## Topics
 
-Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops and services, Travel, Museums and sights, Friends and family, Health, Phone and messages, Weather and nature, Work and news. A topic without scenes is not shown. Courses that follow each other get different topics. Later there can also be scenes without a course.
+Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops and services, Travel, Museums and sights, Friends and family, Health, Phone and messages, Weather and nature, Work and news. A topic without scenes is not shown. Take the topic with the fewest scenes that fits (`tools/needs.py`); there is no order of courses. Later there can also be scenes without a course.
 
 ## Choices of the user, so do not change them
 
@@ -205,6 +231,6 @@ Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops a
 - Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
 - Reward: every 10 scenes, in turn a streak freeze (10, 30, 50) and an animal, 1 of 3 (20, 40, 60). The three animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
 - One typeface everywhere: Inter.
-- Dropped formats: On the phone, The interpreter, Is that my number?, Follow the voice.
+- Dropped formats: On the phone, The interpreter, Is that my number?, Follow the voice, Say it without the text, What is it?, Check the bill.
 
 The whole story of the design: `docs/project/italian-in-action-2026-12.md`.
