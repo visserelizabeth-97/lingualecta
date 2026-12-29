@@ -54,6 +54,14 @@ def colours(c):
     """every course has the same orange: those colours are set once, in ll-lesson.css"""
     for k in re.findall(r'(--(?:accent|edge|accent-hi|head1|head2)):', open(f'{R}/lessons/{c}/course.css', encoding='utf-8').read()): err(c, f'course.css sets {k}: every course has the same orange, from ll-lesson.css')
 
+def recs(c):
+    """"What next?" on the last page of a course: every link goes to a course that exists, with a picture that exists"""
+    m = re.search(r'const RECS\s*=\s*\[(.*?)\n\];', open(f'{R}/lessons/{c}/course.js', encoding='utf-8').read(), re.S)
+    if not m: return err(c, 'RECS is missing: which courses come next?')
+    for h, i in re.findall(r'href:\s*"([^"]*)".*?img:\s*"([^"]*)"', m[1]):
+        if not re.fullmatch(r'\.\./[\w-]+/', h) or not os.path.exists(f'{R}/lessons/{c}/{h}course.js') or h == f'../{c}/': err(c, f'RECS: {h} is not another course')
+        if not os.path.exists(f'{R}/lessons/{c}/{i}'): err(c, f'RECS: picture missing: {i}')
+
 def cards(c, d):
     """an interactive card stands alone, and no text explains the buttons"""
     for i, l in d['lessons'].items():
@@ -292,7 +300,7 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); grammar(); small(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); colours(c)
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); colours(c); recs(c)
     across(info)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values()))); app(info)
