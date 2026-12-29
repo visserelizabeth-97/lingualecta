@@ -652,8 +652,8 @@ const PRACTICE = {"mammut": {"words": [["il mammut", "the mammoth"], ["la neve",
 /* what to read next, once the course is finished */
 const RECS = [
   { href:"../dna/", it:"Il libro della vita", en:"How DNA works", img:"../../images/cover-dna-modello.avif" },
-  { href:"../../?go=courses/isole-evoluzione", it:"Le isole dell'evoluzione", en:"Islands Where Evolution Went Wild", img:"../../images/ie-iguana-d26635.avif" },
-  { href:"../../?go=courses/architetti-animali", it:"Gli architetti del mondo animale", en:"The World's Greatest Animal Architects", img:"../../images/aa-castoro-c83339.avif" }
+  { href:"../pompei/", it:"Pompei", en:"Pompeii: a Roman town under the ash", img:"../../images/921ad5b3be9a.avif" },
+  { href:"../pizza/", it:"La pizza", en:"The story of pizza", img:"../../images/pizza-margherita.avif" }
 ];
 
 /* ============================================================
