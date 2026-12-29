@@ -67,24 +67,17 @@ function open(s, live = true) {
 const FILES = {};
 const load = dir => FILES[dir] = FILES[dir] || new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${dir}.js`; s.onload = ok; s.onerror = () => { delete FILES[dir]; s.remove(); no(); }; document.head.append(s); });
 const fromLine = s => `<div class="frm">${cover(s.c)}<span>From <b lang="it">${s.c.titleIt}</b>${s.big ? "" : `, lesson ${s.n}`} · ${s.min} min</span>${LS.full(s.c) ? "<i>✓ Finished</i>" : `<i class="nf">${LS.did(s.c)} of ${s.c.lessons.length} lessons</i>`}</div>`;
-/* one exercise from before in a miniscene: what went wrong in another scene, or else a saved phrase */
-async function before(s) {
-  for (const x of LS.due("x")) { const [k, i] = x.v.split("#"), o = LS.BY[k]; if (!o || o === s) continue;
-    try { await load(o.c.dir); } catch (e) { continue; } const f = SCENES[k] && SCENES[k].steps[i]; if (f) return { id: x.id, f: p => { const t = f(p); const h = $(".xh", p.box); if (h && !$("span", h)) h.append(el("<span>From an earlier scene</span>")); return t; } }; }
-  const ph = LS.due("p").find(x => LS.PHRASES[x.v] && LS.phrases().includes(x.v)); return ph && { id: ph.id, f: F.say(LS.PHRASES[ph.v], ph.v, { old: "A phrase you saved" }) };
-}
 async function play(s, live) {
   if (away) away(); $$(".scin").forEach(x => x.remove());
   const o = el('<div class="scin" role="dialog" aria-modal="true"></div>'); if (s.big) o.classList.add("now"); o.setAttribute("aria-label", s.it); document.body.append(o); document.body.classList.add("lock");
   const shut = () => { if (DIRECT) return; o.remove(); document.body.classList.remove("lock"); };   /* from a course the scene stays until the course is back, so this page is never seen */
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
-  const S = SCENES[s.k], from = fromLine(s), ids = S.steps.map((_, i) => `x:${s.k}#${i}`), steps = [...S.steps];
-  if (!s.big) { const b = await before(s); if (b) { steps.splice(4, 0, b.f); ids.splice(4, 0, b.id); } }
+  const S = SCENES[s.k], from = fromLine(s), steps = stepsOf(S);
   const phr = `<div class="pbox"><small>Save a phrase</small>${S.end.p.map(pline).join("")}</div>${S.end.back ? `<div class="card2"><small>${S.end.back[0]}</small>${S.end.back[1]}</div>` : ""}`;
-  const sc = { at: S.at, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps, result: (i, ok) => { if (!s.big) LS.remember(ids[i], ok); },
+  const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps,
     end: p => { confetti(p); p.add(el(`<div class="mend"><img src="${FOX}" alt=""><h2 lang="it">Ben fatto!</h2><p>${S.end.t}</p>${phr}</div>`)); },
     won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (!goBack(s)) grow(); } } };
-  if (s.big) sc.steps = [...S.steps, async p => { p.html(S.last()); confetti(p); p.add(el(`<div class="mend"><h2 lang="it">Ce l'hai fatta!</h2>${phr}</div>`)); await wait(300); }];
+  if (s.big) sc.steps = [...steps, async p => { p.html(S.last()); confetti(p); p.add(el(`<div class="mend"><h2 lang="it">Ce l'hai fatta!</h2>${phr}</div>`)); await wait(300); }];
   new (s.big ? Lesson : Mini)(o, sc, () => { shut(); leave(s); }, live);
 }
 /* back on the page: the gold line grows a little */

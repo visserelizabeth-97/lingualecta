@@ -4,7 +4,7 @@
 var A = __ARGS, KEY_ = A[0], rs = +A[1] || 1, rnd = n => { rs = (rs * 48271) % 2147483647; return rs % n; };
 globalThis.__store = A[2] ? JSON.parse(A[2]) : {}; __seed(rs * 77);
 location.pathname = "/scenes/"; location.search = "?s=" + KEY_ + "&from=lesson"; __parsePage(__read("index.html"));
-var bad = [], say = x => bad.push(x), tick = ms => { for (var i = 0; i < ms; i += 40) { __advance(40); drainMicrotasks(); } };
+var fills = [], bad = [], say = x => bad.push(x), tick = ms => { for (var i = 0; i < ms; i += 40) { __advance(40); drainMicrotasks(); } };
 var flush = () => { LOG.forEach(x => { if (/^(ERR|console)/.test(x) && !/ stop$/.test(x)) say(x); }); LOG = LOG.filter(x => /^say /.test(x)); };
 if (typeof setUnhandledRejectionCallback === "function") setUnhandledRejectionCallback((p, e) => { if (e !== "stop") say("REJECTED " + e + " line " + (e && e.line)); });
 Object.getPrototypeOf(document.body).scrollTo = () => {};
@@ -33,24 +33,31 @@ while (n++ < 900) {
     type(f); continue; }
   var sp = qa(".sbtn", s).find(x => /can't speak/.test(x.textContent)); if (sp && !q(".op", s)) { __fire(sp, "click"); continue; }
   var sg = qa(".shop button", s); if (sg.length && q(".next.chk", o)) { var no = sg.filter(b => b.classList.contains("no")); if (!s.__l) { s.__l = 1; sg.forEach(b => __fire(b, "click")); } else no.forEach(b => __fire(b, "click")); __fire(q(".next.chk", o), "click"); continue; }
+  /* the words in order, after two mistakes: the answer is on the screen */
+  var bh = q(".fb b[lang]", s), ch = qa(".chips button[data-k]", s); if (bh && ch.length) { var want = bh.textContent.split(" ")[qa(".lineb button", s).length], hit = ch.find(b => !b.disabled && b.textContent === want); if (hit) { __fire(hit, "click"); continue; } }
   var C = [...qa(".op", s), ...qa(".abb .abbt", s), ...qa(".chs button", s), ...qa(".toks button", s), ...qa(".slip button", s), ...qa(".seg button", s), ...qa(".chips button", s), ...qa(".dock .next", o)].filter(b => vis(b) && !b.classList.contains("ok") && (b.style.pointerEvents !== "none"));
   if (C.length) __fire(C[rnd(C.length)], "click");
 }
 if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length - 1]);
 var won = (JSON.parse(__store["lingualecta:action"] || "{}").played || {}); if (!won[KEY_]) say("the scene does not count as played");
 var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
-  if (!LS.BY[KEY_].big && sc.steps.length !== 5) say(sc.steps.length + " exercises (a miniscene has 5: 1 to 2 minutes)");
-  if (LS.BY[KEY_].big) { var mt = sc.steps.map((f, i) => f.words ? i : -1).filter(i => i >= 0); if (mt.length > 1) say(mt.length + " times «Ascolta e abbina»: one at most in a big scene"); if (mt.length && mt[0] < 2) say("«Ascolta e abbina» comes after at least two other exercises"); } else if (sc.steps[0].words) say("a scene does not start with «Ascolta e abbina»: first something happens");
+  var plain = sc.steps.map(f => f.spot ? f.other : f).filter(Boolean), spots = sc.steps.filter(f => f.spot);
+  if (!LS.BY[KEY_].big && plain.length !== 5) say(plain.length + " exercises (a miniscene has 5: 1 to 2 minutes, and a phrase spot)");
+  if (LS.BY[KEY_].big) { var mt = plain.map((f, i) => f.words ? i : -1).filter(i => i >= 0); if (mt.length > 1) say(mt.length + " times «Ascolta e abbina»: one at most in a big scene"); if (mt.length && mt[0] < 2) say("«Ascolta e abbina» comes after at least two other exercises"); } else if (plain[0].words) say("a scene does not start with «Ascolta e abbina»: first something happens");
   /* every good answer is accepted, also without accents, and has a meaning for every word */
-  sc.steps.forEach(f => (f.all || []).forEach(a => { wd(a); if (!fits(a.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), [a])) say("its own answer is not accepted: " + a); }));
-  sc.steps.forEach(f => { if (f.words && f.words !== 4) say("F.match has " + f.words + " words, it must be 4"); });
-  if (LS.BY[KEY_].big) { if (sc.steps.length > 11) say(sc.steps.length + " exercises (a big scene has 9 to 11: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (Object.values(sc.story || {}).filter(x => x.title).length < 4) say("a big scene has 4 or 5 chapters: title in the story parts"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
-  sc.steps.forEach(f => { if (f.hear && f.hear.split(" ").length > 8) say("F.choose: " + f.hear.split(" ").length + " words is too long to hear at once (8 at most): " + f.hear); });
-  var fx = Object.values(SCENES).flatMap(x => x.steps).filter(f => f.bad).map(f => f.bad); fx.forEach((b, i) => { if (fx.findIndex(x => x[0] === b[0] || x[2] === b[2]) !== i) say("F.fix: «" + b[0] + "» is wrong in two scenes of this course, take another word"); }); if (fx.length > 2 && new Set(fx.map(b => b[1])).size === 1) say("F.fix: the wrong word is always word " + (fx[0][1] + 1) + " of the sentence");
-  var ty = sc.steps.findIndex(f => f.types); if (ty >= 0 && ty < sc.steps.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");
-  Object.keys(RULE).forEach(r => { if (!LLGrammar.STEPS.some(x => x.id === r)) say("RULE: unknown grammar step " + r); if (!GRAM.some(g => g.id === r && g.at.includes(sc.at))) say("no fox line for grammar step " + r + " at " + sc.at); }); }
+  plain.forEach(f => (f.all || []).forEach(a => { wd(a); if (!fits(a.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), [a])) say("its own answer is not accepted: " + a); }));
+  plain.forEach(f => { if (f.words && f.words !== 4) say("F.match has " + f.words + " words, it must be 4"); });
+  if (LS.BY[KEY_].big) { if (plain.length > 11) say(plain.length + " exercises (a big scene has 9 to 11: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (Object.values(sc.story || {}).filter(x => x.title).length < 4) say("a big scene has 4 or 5 chapters: title in the story parts"); if (!plain[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
+  plain.forEach(f => { if (f.hear && f.hear.split(" ").length > 8) say("F.choose: " + f.hear.split(" ").length + " words is too long to hear at once (8 at most): " + f.hear); });
+  var fx = Object.values(SCENES).flatMap(x => x.steps.map(f => f.spot ? f.other : f)).filter(f => f && f.bad).map(f => f.bad); fx.forEach((b, i) => { if (fx.findIndex(x => x[0] === b[0] || x[2] === b[2]) !== i) say("F.fix: «" + b[0] + "» is wrong in two scenes of this course, take another word"); }); if (fx.length > 2 && new Set(fx.map(b => b[1])).size === 1) say("F.fix: the wrong word is always word " + (fx[0][1] + 1) + " of the sentence");
+  var ty = plain.findIndex(f => f.types); if (ty >= 0 && ty < plain.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");
+  Object.keys(RULE).forEach(r => { if (!LLGrammar.STEPS.some(x => x.id === r)) say("RULE: unknown grammar step " + r); if (!GRAM.some(g => g.id === r && (g.at.includes(sc.at) || g.at.includes(sc.kind)))) say("no line for grammar step " + r + " at " + sc.at); });
+  /* the phrase spot: one per scene, at least 3 phrases fit there, and none of them is asked elsewhere in the scene */
+  if (spots.length !== 1) say(spots.length + " phrase spots: every scene has one, F.phrase(\"start\" | \"middle\" | \"end\")");
+  spots.forEach(s => { var L = fillings({ at: sc.at, kind: sc.kind || sc.at }, s.when); fills = L.map(x => x.it); if (LS.BY[KEY_].big && !s.other) say("the phrase spot of a big scene needs an exercise for everybody else: F.phrase(\"" + s.when + "\", F.…)"); if (L.length < 2) say("only " + L.length + " phrases fit at " + sc.at + ", " + s.when + ": at least 2");
+    var asked = plain.flatMap(f => (f.all || []).slice(0, 1).map(norm)); L.forEach(x => { if (!LLCore.P[x.id]) say("PHR: unknown phrase " + x.it); if (asked.includes(norm(x.it))) say("«" + x.it + "» is already asked in this scene"); [x.q, x.re[0], x.it].forEach(wd); }); }); }
 if (typeof GRAM !== "undefined") GRAM.filter(g => sc && g.at.includes(sc.at)).forEach(g => [g.f[0], ...g.gap, g.re[0]].forEach(x => wd(x || "")));
 if (typeof NOMEAN !== "undefined") NOMEAN.forEach(w => say("word without a meaning in ll-words.js: " + w));
 [...new Set(bad)].forEach(x => __print("!! " + x));
-__print("JSON" + JSON.stringify({ heads, reward: !!q(".rwd"), store: __store }));
+__print("JSON" + JSON.stringify({ heads, reward: !!q(".rwd"), fills, store: __store }));
 })();

@@ -265,16 +265,54 @@ def scenes(only):
         mine = [s for s in L if s['id'] == i]
         if len(mine) != mine[0]['n']: err(i, f"{len(mine)} scenes in ll-scenes.js, but a course with {mine[0]['n']} lessons needs {mine[0]['n'] - 1} miniscenes and the big scene")
     def robot(j):
-        k, seed, done = j; store = json.dumps({'lingualecta:action': json.dumps(done)}) if done else ''
-        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), store])};', LIB + 'dom.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
-        if not re.search(r'^JSON', out, re.M): err('scene ' + k, 'stopped: ' + out.strip()[:300])
+        k, seed, done = j
+        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), json.dumps(done) if done else ""])};', LIB + 'dom.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
+        m = re.search(r'^JSON(.*)$', out, re.M)
+        if not m: err('scene ' + k, 'stopped: ' + out.strip()[:300]); return
         for x in out.splitlines():
             if x.startswith('!!'): err('scene ' + k, x[3:260])
+        d = json.loads(m.group(1)); after = json.loads(d['store'].get('lingualecta:know', '{}')).get('v', {})
+        for i, r in (json.loads(done['lingualecta:know'])['v'] if done else {}).items():
+            if after.get(i, {}).get('k') is None and after.get(i, {}).get('w') is None: err('scene ' + k, f'{i} was due, but was not asked')
+        return d
     K = [s for s in L if not only or s['dir'] in only]
-    # the last one: a learner with a mistake from an earlier scene, which comes back as one extra exercise
-    jobs = [(s['k'], n, None) for s in K for n in (3, 7, 23, 41)] + [(s['k'], 5, {'mem': {f"x:{o['k']}#0": {'d': '2025-01-01', 'g': 0}}}) for s in K for o in [next(x for x in L if x is not s and not x['k'].endswith('/big'))]]
-    with ThreadPoolExecutor(os.cpu_count() or 4) as ex: list(ex.map(robot, jobs))
-    print(f'Played {len(K)} scenes, {len(jobs)} times.')
+    know = lambda v: {'lingualecta:know': json.dumps({'v': v, 'r': {}})}
+    with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        first = dict(zip([s['k'] for s in K], ex.map(robot, [(s['k'], 3, None) for s in K])))
+        # every phrase that fits, for a learner on the first, the second and the third day; and every grammar step
+        fill = [(k, 5 + n, know({'p:' + p: {'n': n, 'm': '2025-01-01', 't': '2025-01-02'}})) for k, d in first.items() if d for p in d['fills'] for n in (0, 1, 2)]
+        jobs = [(s['k'], n, None) for s in K for n in (7, 23, 41)] + fill + [(s['k'], 11, know({'g:' + g: {'n': 1, 'm': '2025-01-01', 't': '2025-01-02'}})) for s in K for g in ('g01.1', 'g41.1', 'g41.2', 'g08.1', 'g43.1', 'g05.1', 'g03.2', 'g43.2')]
+        list(ex.map(robot, jobs))
+    print(f'Played {len(K)} scenes, {len(K) + len(jobs)} times.')
+    for k, d in first.items():
+        if d and only: print(f"  {k}, the phrase spot: " + ' · '.join(d['fills']))
+    places()
+
+def places():
+    """the collection of places (scenes/places.js): every kind of place is complete, and its lines fit every story"""
+    code = f"""globalThis.window=globalThis;var localStorage={{getItem:()=>null,setItem(){{}}}},O={{}};for(const f of ["core","words"])load("lessons/shared/ll-"+f+".js");
+      var GR=(at,L)=>{{(O[at]=O[at]||{{g:[],p:[]}}).g.push(...L)}},PHR=(at,w,L)=>{{(O[at]=O[at]||{{g:[],p:[]}}).p.push(...L.map(x=>[w,...x]))}};load("scenes/places.js");
+      print("JSON"+JSON.stringify({{O,sit:Object.fromEntries(Object.values(LLCore.P).map(p=>[p.it,p.sit])),gloss:Object.keys(GLOSS)}}))"""
+    p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
+    if not m: return err('places.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
+    d = json.loads(m.group(1)); G = set(d['gloss']); rules = re.findall(r'^  "(g[\d.]+)":', open(R + '/scenes/play.js', encoding='utf-8').read(), re.M)
+    for f in os.listdir(R + '/scenes'):   # the lines of one story never hide under the name of a kind of place
+        if f not in ('play.js', 'places.js', 'page.js', 'pics.js') and f.endswith('.js'):
+            t = open(f'{R}/scenes/{f}', encoding='utf-8').read()
+            for at in set(re.findall(r'\bat: \[([^\]]*)\]', t) + re.findall(r'\b(?:PHR|GR)\((\[[^\]]*\]|"[^"]*")', t)):
+                for n in re.findall(r'"([^"]+)"', at):
+                    if n in d['O']: err(f'scenes/{f}', f'lines of this story for "{n}": that is a kind of place (places.js). Give the scene a name of its own: at:"…", kind:"{n}"')
+    for at, x in d['O'].items():
+        for r in rules:
+            if not any(g[0] == r for g in x['g']): err('places.js ' + at, f'no line for grammar step {r}')
+        S = {d['sit'].get(q[1]) for q in x['p']}
+        if len(x['p']) < 6 or len(S) < 2 or {q[0] for q in x['p']} != {'start', 'middle', 'end'}: err('places.js ' + at, f"{len(x['p'])} phrases from {len(S)} situations: at least 6, from 2 situations, for start, middle and end")
+        for q in x['p']:
+            if q[1] not in d['sit']: err('places.js ' + at, 'unknown phrase: ' + q[1])
+        for it in [t for g in x['g'] for t in (g[1], g[4], g[5], g[6], g[8])] + [t for q in x['p'] for t in (q[3], q[5])]:
+            if re.search(r"\d|\beuro\b|\b(tre|quattro|cinque|sette|otto|nove|dieci|venti|trenta|cento|mezzogiorno|mezzanotte)\b", it, re.I): err('places.js ' + at, f'a price, a time or a number does not fit every story: {it}')
+            for w in re.findall(r"[a-zà-ÿ]+'?", it.lower().replace('’', "'")):
+                if w not in G and w.rstrip("'") not in G and not any(w in k.split() or w in re.split(r"[ ']", k) for k in G if ' ' in k or "'" in k): err('places.js', f'word without a meaning in ll-words.js: {w}')
 
 def app(info):
     """the main app really starts, and every page opens: for a new learner, one halfway, and one who finished everything (tools/lib/app.js)"""
