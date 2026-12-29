@@ -372,8 +372,6 @@ Object.assign(GLOSS, {
 const PHRASES = ["port'alba","lo sai","che cosa","c'è","c'era","per strada","in piedi","per questo","pomi d'oro","pomo d'oro","piano piano","un po'","buon appetito","un filo d'olio","di più","in realtà","forse però","patrimonio dell'umanità","da tutte le parti"];
 /* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "napoli", "europa", "port'alba", "alexandre", "dumas", "messico", "italia", "america", "cina", "pietro", "andrea", "mattioli", "antonio", "latini", "san", "marzano", "vesuvio", "umberto", "margherita", "raffaele", "esposito", "unesco", "roma", "tomatl"]);
-/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
-const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", "nei", "a", "al", "di", "con", "del", "della", "dell'", "dei", "dai", "dalla", "dall'", "da", "su", "sul", "sulla", "per", "che", "non", "così", "si", "c'", "all'", "tra", "come", "più", "sua", "suo", "o", "ogni", "solo", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "lì", "li", "lo", "la", "ne", "invece", "prima", "intanto", "ecco", "allora", "forse", "tanto", "tanta", "tante", "tanti", "mentre", "però", "sopra", "alla", "dalla", "d'", "vicino", "quasi", "subito"]);
 
 /* ============================================================
    PHOTOS

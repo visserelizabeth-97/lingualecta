@@ -218,13 +218,22 @@ def reward(c, d):
         a = js_json(c, 'reward.js', '?l=' + ids[0], store([]))
         if a and (a['open'] != 1 or a['card'] or a['got']): err(c, f'the first lesson should open exactly one lock: {a}')
 
-def grammar():
-    """the grammar path: every step is complete, and a new learner gets new, repeat, older in the order of PATH"""
-    p = subprocess.run([JSC, '-e', 'var window=this,_s={},localStorage={getItem:function(k){return k in _s?_s[k]:null},setItem:function(k,v){_s[k]=String(v)}};', R + '/lessons/shared/ll-grammar.js', LIB + 'grammar.js'], capture_output=True, text=True, timeout=60)
+def shared(files, test):
+    """runs a test in tools/lib with only these files of lessons/shared/ and an empty memory"""
+    p = subprocess.run([JSC, '-e', 'var window=this,_s={},localStorage={getItem:function(k){return k in _s?_s[k]:null},setItem:function(k,v){_s[k]=String(v)},removeItem:function(k){delete _s[k]}};', *(f'{R}/{f}.js' for f in files), LIB + test], cwd=R, capture_output=True, text=True, timeout=300)
     m = re.search(r'^JSON(.*)$', p.stdout, re.M)
-    if not m: return err('ll-grammar.js', 'stopped: ' + (p.stdout + p.stderr).strip()[:300])
-    d = json.loads(m.group(1)); print(f"Grammar path: {d['steps']} steps.")
-    for w, x in d['bad']: err(f'll-grammar.js {w}', x)
+    if not m: err(test, 'stopped: ' + (p.stdout + p.stderr).strip()[:300]); return {'bad': []}
+    d = json.loads(m.group(1))
+    for w, x in d['bad']: err(f'{test[:-3]} {w}', x)
+    return d
+S = 'lessons/shared/ll-'
+def memory():
+    """the shared memory (ll-know.js) with a made-up calendar, the lists of common words and phrases, and the grammar path"""
+    d = shared([S + 'core', S + 'know'], 'know.js'); print(f"Memory: {d.get('words')} common words, {d.get('phrases')} phrases.")
+    print(f"Grammar path: {shared([S + 'core', S + 'know', S + 'grammar'], 'grammar.js').get('steps')} steps.")
+    for d in ('app', 'lessons/shared', 'scenes'):
+        for f in os.listdir(f'{R}/{d}'):
+            if f.endswith('.js') and f != 'll-know.js' and 'lingualecta:know' in open(f'{R}/{d}/{f}', encoding='utf-8').read(): err(f'{d}/{f}', 'touches the memory itself: only ll-know.js may do that')
 
 def card_photos():
     """names of the photos on the small cards: one per course, one per topic and one per scene"""
@@ -243,7 +252,7 @@ def small():
 
 def scenes(only):
     """Italian in Action: every scene in ll-scenes.js is right, and a robot plays it to the end (tools/lib/scenes.js)"""
-    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:s.big?!!s.topic:s.n>0,last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
+    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","core","know","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:s.big?!!s.topic:s.n>0,last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
     if not m: return err('ll-scenes.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
     L = json.loads(m.group(1))
@@ -298,7 +307,7 @@ def main():
     all_ = sorted(c for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js'))
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
-    syntax(); grammar(); small(); print('Questions per course:')
+    syntax(); memory(); small(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
     for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); colours(c); recs(c)
     across(info)

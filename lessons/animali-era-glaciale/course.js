@@ -429,13 +429,6 @@ const FUNC = new Set([
   "il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "siberia", "lyuba", "wrangel", "egitto", "europa", "asia", "america", "spagna", "alaska",
   "beringia", "los", "angeles", "california", "jefferson", "thomas", "megalonyx", "jeffersonii", "sid", "manny", "dna", "tv", "argentina"
 ]);
-/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
-const CTX = new Set([
-  "cos'", "che cos'è", "in", "e", "ma", "nella", "nel", "a", "al", "di", "con", "del", "della", "dell'", "su", "per", "che", "non", "così", "si", "c'", "dai", "dalla",
-  "all'", "tra", "come", "te", "secondo", "più", "sua", "o", "ogni", "solo", "sempre", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "da", "dei", "però",
-  "lui", "loro", "tuo", "suo", "delle", "degli", "sugli", "sulle", "nello", "mi", "dov'", "dov'è", "troppo", "fuori", "quale", "quanti", "chi", "sì", "no", "spesso",
-  "insieme", "quasi", "del sud"
-]);
 
 /* ============================================================
    PHOTOS

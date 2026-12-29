@@ -1,7 +1,7 @@
 /* LinguaLecta: the lesson engine every course shares (lessons/shared/ll-lesson.js)
    How a lesson looks and works: steps, questions, practice, sounds, reading aloud, saving, the course page.
    What a course says is in lessons/<course>/course.js, which is loaded after this file, defines
-     COURSE  LESSONS  PRACTICE  INTRO  PHOTOS  FIG  FLAKE  PHRASES  FUNC  CTX  RECS
+     COURSE  LESSONS  PRACTICE  INTRO  PHOTOS  FIG  FLAKE  PHRASES  FUNC  RECS
    and ends with startCourse(). A course may add question formats (XQ), story pieces (BLOCKS) and step-by-step
    cards (STEPPERS), or replace a function of this file by defining one with the same name.
    The find of the course and the fox looks are in ll-finds.js.
@@ -481,6 +481,7 @@ function prAnswer(v){
   const q = PR.q[PR.i]; if(PR.a!=null) return;
   PR.a = v;
   if(v!=="skip"){ if(v===q.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); }
+  if(v!=="skip"){ const w = q.f==="significa" || q.f==="comesidice" ? LLKnow.id(q.w[0], q.w[1]) : q.f==="completa" || q.f==="ascolta" ? wordOf(q.s.gap) : ""; if(w && LLKnow.get(w)) LLKnow.answer(w, v===q.ok, true); }
   if(q.f==="completa"||q.f==="ascolta") say(q.s.it); else if(q.f==="grammar") say((q.g.a+" "+q.g.ok+" "+q.g.b).trim()); else if(q.f==="comesidice") say(q.w[0]); else if(q.f==="significa") say(q.w[0]);
   prDraw();
 }
@@ -572,7 +573,7 @@ function renderStep(i){
         <span class="vin">
           <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
           <span class="vface vback"><span class="vit" style="color:var(--ink)">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></span>
-        </span></button>${inMyWords(w.it)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words"><span class="vplus" aria-hidden="true">+</span>My Words</button>`}</div>`).join("")}</div>`;
+        </span></button>${inMyWords(w.it, w.en)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words"><span class="vplus" aria-hidden="true">+</span>My Words</button>`}</div>`).join("")}</div>`;
   }
   else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML(st.note) : st.pre==="fold" ? foldHTML(st.note) : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
   else if(st.type==="end"){ el.innerHTML = endHTML(); }
@@ -881,7 +882,7 @@ function abTap(i, side, k){
   if(st.q==="suoni" && side==="it" && ABB && ABB.i===i && ABB.side!==side && ABB.k!==k) hear();
   if(!ABB || ABB.i!==i || ABB.side===side){ ABB = { i, side, k }; SFX.tap(); if(side==="it") hear(); }
   else if(ABB.k===k){ m.push(k); S.qa[i] = Object.assign({}, old, { m }); ABB = null; SFX.pick(); hear(); save(); }
-  else { ABW = { i }; ABW[ABB.side] = ABB.k; ABW[side] = k; ABB = null; SFX.tap(); setTimeout(()=>{ if(ABW && ABW.i===i){ ABW = null; rerenderQ(i); } }, 800); }
+  else { if(st.q==="abbina") S.qa[i] = Object.assign({ m:[] }, old, { x:[...(old.x || []), side==="it" ? k : ABB.k] }); ABW = { i }; ABW[ABB.side] = ABB.k; ABW[side] = k; ABB = null; SFX.tap(); setTimeout(()=>{ if(ABW && ABW.i===i){ ABW = null; rerenderQ(i); } }, 800); }
   rerenderQ(i);
 }
 /* "I can't listen right now": the English takes the place of the sounds, and the exercise goes on */
@@ -1253,12 +1254,33 @@ function slotScore(st, a){
   if(st.q==="chat"){ const n = st.turns.length, w = Object.keys((a && a.w) || {}).length; return [Math.max(0, n - w), n]; }
   return [1,1];
 }
+/* a word from the four cards, with a short sentence of this lesson, for the day it comes back in Practise */
+function warmExtra(w){
+  const b = LLKnow.bare(w.it), P = PRACTICE[LESSON.id], x = { c:APP_ID };
+  const s = P && P.sents.find(s=>LLKnow.bare(s.gap)===b); if(s) return Object.assign(x, { ex:s.it, exEn:s.en, form:s.gap, cue:w.en });
+  storyLines(RAW_STEPS || STEPS).some(l=>{ const t = l.it.split(/\s+/), k = t.findIndex(f=>LLKnow.bare(f.replace(/[.,!?:;]+$/, ""))===b); if(k < 0 || t.length > 10) return false; Object.assign(x, { ex:l.it, exEn:l.en, form:t[k].replace(/[.,!?:;]+$/, ""), cue:w.en }); return true; });
+  return x;
+}
+/* the sentences of the story, each with its English; at = the step they stand in */
+function storyLines(steps){
+  return steps.flatMap((s, at)=>s.type!=="story" ? [] : s.blocks.filter(b=>b.k==="p" && b.it).flatMap(b=>{ const I = sentences(b.it), E = sentences(b.en); return I.length===E.length ? I.map((it, n)=>({ it:it.trim(), en:E[n].trim(), at })) : []; }));
+}
+/* which words a question asks, and whether they were right: [[id, right, helped]]. helped = there was something to choose or to tap */
+function askedWords(st, a){
+  const wrote = !!(a && a.ok && !a.n);
+  if(st.wid) return st.q!=="scrivi" ? [[st.wid, a===st.ok, true]] : a.shown && !a.v ? [] : [[st.wid, wrote, false]];
+  if(st.q==="abbina") return st.pairs.map((p, k)=>[LLKnow.id(p[0], p[1]), !(a.x || []).includes(k), true]).filter(x=>LLKnow.get(x[0]));
+  const w = st.q==="tocca" && /«/.test(st.ask) ? st.toks[st.ok] : st.q==="completa" || st.q==="ascolta" && a!=="skip" ? st.opts[st.ok] : st.q==="scrivi" && (a.ok || a.v) ? st.word : "";
+  const i = w && wordOf(w); return i ? [st.q==="scrivi" ? [i, wrote, false] : [i, a===st.ok, true]] : [];
+}
+/* every answered question of a lesson goes to the shared memory, once */
 function slotCheck(){
   const st = STEPS[S.step];
-  if(!st || !st.slot || !window.LLGrammar || !quizDone(st, S.qa[S.step])) return;
+  if(!st || st.type!=="quiz" || !quizDone(st, S.qa[S.step])) return;
   S.gdone = S.gdone || {};
   if(S.gdone[S.step]) return;
   S.gdone[S.step] = 1; save();
+  if(!st.slot){ askedWords(st, S.qa[S.step]).forEach(x=>LLKnow.answer(x[0], x[1], x[2])); return; }
   /* the answer was shown, not given: like a skipped question, the same step comes back at the next grammar spot */
   if(S.qa[S.step] && S.qa[S.step].shown) return;
   const r = slotScore(st, S.qa[S.step]); LLGrammar.complete(st.slot, r[0], r[1]);
@@ -1298,7 +1320,8 @@ function openNote(){
 }
 function next(){
   ac();
-  { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; } }
+  { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; }
+    if(cur && cur.type==="warmup") WARM.forEach(w=>LLKnow.met(LLKnow.id(w.it, w.en), Object.assign({ it:w.it, en:w.en }, warmExtra(w)))); }   /* the four words are met: they come back in Practise by themselves */
   { const act = stepAct(); if(act){ if(!act.wait) act.go(); return; } }
   if(S.step >= STEPS.length-1) return;
   S.step++; S.total = STEPS.length; save(); logDay();
@@ -1382,7 +1405,7 @@ function wire(root){
     e.stopPropagation();
     if(b.classList.contains("done")) return;
     const w = WARM[+b.dataset.v];
-    addToMyWords(w.it, w.en, { kind:"word" });
+    addToMyWords(w.it, w.en, warmExtra(w));
     b.classList.add("done"); b.disabled = true; b.innerHTML = `${ICON.check||"✓"} In My Words`; b.removeAttribute("aria-label");
     SFX.pick(); toast("Added to My Words");
   });
@@ -1394,13 +1417,13 @@ function wire(root){
     d.classList.add("seen");
     const lab = document.createElement("div"); lab.className = "spotlabel"; lab.dataset.s = i;
     lab.style.left = sp.x + "%"; lab.style.top = sp.y + "%"; lab.style.setProperty("--t", SIDE[sp.side||"t"]);
-    const have = inMyWords(sp.it);
+    const have = inMyWords(sp.it, sp.en);
     lab.innerHTML = `<span class="slt"><b>${esc(sp.it)}</b><i>${esc(sp.en)}</i></span>` + (have
       ? `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`
       : `<button type="button" class="sadd" aria-label="Add ${esc(sp.it)} to My Words">+</button>`);
     box.appendChild(lab);
     const sb = lab.querySelector("button.sadd");
-    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { kind:"word" }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`; SFX.pick(); toast("Added to My Words"); };
+    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { c:APP_ID }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`; SFX.pick(); toast("Added to My Words"); };
     box.querySelectorAll(".dotbtn.seen").length === SPOTS.length ? SFX.pick() : SFX.tap();
   });
   root.querySelectorAll(".bubble").forEach(b=>b.onclick=e=>{
@@ -1567,14 +1590,14 @@ function course(){
    TOP BAR BUTTONS
    ============================================================ */
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
-function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.mix = newMix(); seenStep = -1; save(); if(window.LLGrammar){ LLGrammar.forget(LESSON.id); resolveSlots(); } }
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.mix = newMix(); seenStep = -1; save(); LLGrammar.forget(LESSON.id); resolveSlots(); }
 function resolveSlots(){
   if(!RAW_STEPS) return;   /* a restart while the lesson is still starting: startCourse() does it */
   const paras = RAW_STEPS.filter(s=>s.type==="story").flatMap(s=>s.blocks.filter(b=>b.k==="p" && b.it));
   /* about 7 in 10 lessons get grammar; when this one doesn't, the slot's ordinary question is asked instead */
   STEPS = RAW_STEPS.map((s,i)=>{
     if(!(s.type==="quiz" && s.q==="slot")) return s;
-    const g = window.LLGrammar ? LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras }) : null;
+    const g = LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras });
     return g || s.fallback || null;
   }).filter(Boolean);
 }

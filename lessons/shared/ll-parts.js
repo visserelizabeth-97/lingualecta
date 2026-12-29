@@ -2,7 +2,7 @@
    - the small sounds of a tap and a right answer (SFX)
    - the card of a word: its meaning, listen, verb forms, add to My Words. Opens on every <span class="w" data-w="key in GLOSS">
    - "Ascolta e abbina": sounds on the left, words on the right (matchHTML)
-   Loaded after ll-words.js. The page itself gives: esc(text), say(text), canSpeak, and FUNC and CTX (words that cannot be saved, or only with their sentence). */
+   Loaded after ll-words.js. The page itself gives: esc(text), say(text), canSpeak, and FUNC (words that cannot be saved). */
 
 /* ---------- sounds (no files) ---------- */
 let AC = null;
@@ -47,16 +47,22 @@ function matchHTML(pairs, order, right, s, attr, wrap){
 /* ---------- the card of a word ---------- */
 let popEl = null;
 function closePop(){ if(popEl){ popEl.remove(); popEl=null; } document.querySelectorAll(".w.hl").forEach(w=>w.classList.remove("hl")); }
-function appData(){ try{ return JSON.parse(localStorage.getItem("linguaviva:v1")) || {}; }catch(e){ return {}; } }
-function inMyWords(word){ const d = appData(); return !!(d.cards && d.cards[word] && !d.cards[word].core); }
-function addToMyWords(word, en, extra){
-  try{
-    const d = appData(); d.cards = d.cards || {};
-    if(!d.cards[word]) d.cards[word] = Object.assign({ word, en, due:new Date().toISOString(), intervalDays:0, ease:2.5, reps:0, courseId:"animali-glaciali", kind:"word" }, extra);
-    else if(d.cards[word].core){ d.cards[word] = Object.assign({}, d.cards[word], { core:false, courseId:"animali-glaciali" }, extra); } /* a core word saved in a lesson becomes yours */
-    localStorage.setItem("linguaviva:v1", JSON.stringify(d));
-    return true;
-  }catch(e){ return false; }
+/* My Words is part of the shared memory (ll-know.js). A verb is saved as its basic form: taglia → tagliare */
+const wordId = (word, en) => LLKnow.id(word, en);
+function inMyWords(word, en){ return LLKnow.has(wordId(word, en)); }
+/* x = { ex: the sentence it stands in, exEn, form: the word as it stands there, cue: the English of that form } */
+function addToMyWords(word, en, x){ LLKnow.save(wordId(word, en), Object.assign({ it:word, en }, x)); return true; }
+/* Which word of the shared memory is this? form = the word as it stands in a sentence, en = its meaning there (GLOSS). Gives its id, or "" when in doubt:
+   muri → w:muro · taglia → w:tagliare · l'acqua → w:acqua. Only words the learner has met, and the common words */
+const ENDINGS = [["i","o"],["i","e"],["e","a"],["chi","co"],["ghi","go"],["che","ca"],["ghe","ga"],["i","io"],["a","o"],["e","o"]];
+const meaning = en => String(en || "").toLowerCase().split(/[;,(\/]/).map(x=>x.trim().replace(/^(the|a|an|to|some)\s+/, "")).filter(Boolean);
+function sameMeaning(a, b){ return meaning(a).some(x=>meaning(b).some(y=>{ const n = Math.min(x.length, y.length); return x===y || n >= 3 && !/\s/.test(x+y) && x.slice(0, Math.max(3, n-2))===y.slice(0, Math.max(3, n-2)); })); }
+function wordOf(form, en){
+  const b = LLKnow.bare(form.replace(/[.,!?:;«»"“”()…]/g, "")); if(!b || FUNC.has(b)) return "";
+  en = en || GLOSS[b] || "";
+  const lemma = LEMMA[b]; if(lemma){ const i = LLKnow.id(lemma), r = LLKnow.get(i); return r ? i : ""; }
+  for(const w of [b, ...ENDINGS.filter(([x])=>b.endsWith(x)).map(([x, y])=>b.slice(0, -x.length) + y)]){ const i = LLKnow.id(w, en), r = LLKnow.get(i); if(r && sameMeaning(r.en, en)) return i; }
+  return "";
 }
 function openSheet(html){
   closePop();
@@ -67,9 +73,9 @@ function openSheet(html){
   return popEl.querySelector(".sheet");
 }
 /* My Words keeps the sentence the word is in, not the whole paragraph */
-const SENT = t => t.match(/[^.!?]+[.!?]+[»"”)]*\s*|[^.!?]+$/g) || [t];
+const sentences = t => t.match(/[^.!?]+[.!?]+[»"”)]*\s*|[^.!?]+$/g) || [t];
 function oneSentence(w, el, it, en){
-  const I = SENT(it), E = SENT(en); if(!el || I.length < 2) return [it, en];
+  const I = sentences(it), E = sentences(en); if(!el || I.length < 2) return [it, en];
   const same = [...el.querySelectorAll(".w")].filter(x=>x.textContent===w.textContent), nth = Math.max(0, same.indexOf(w));
   let at = -1; for(let k=0;k<=nth;k++){ const p = it.indexOf(w.textContent, at + 1); if(p < 0) break; at = p; }
   let end = 0; const n = I.findIndex(x=>(end += x.length) > at);
@@ -83,7 +89,9 @@ function wordSheet(w){
   const enEl = (sayEl && sayEl.querySelector(".en")) || (w.closest(".para") && w.closest(".para").querySelector(".en")) || (sayEl && sayEl.nextElementSibling && sayEl.nextElementSibling.classList.contains("en") ? sayEl.nextElementSibling : null);
   const [sentence, sentEn] = oneSentence(w, sayEl, whole, (enEl && enEl.textContent) || "");
   const canAdd = !FUNC.has(key);
-  const saved = canAdd && inMyWords(key);
+  /* what is saved: the verb (tagliare, to cut) or the word itself, with the sentence it stands in when that is short */
+  const word = verb ? lemma : key, mean = verb ? verb.en : en, short = sentence && sentEn && sentence.trim().split(/\s+/).length <= 10;
+  const saved = canAdd && inMyWords(word, mean);
   const sh = openSheet(`
     <div class="sw"><b>${esc(form)}</b>${canSpeak?`<button class="round js-sw" aria-label="Ascolta">${SPEAKER}</button>`:""}</div>
     <div class="sen">${esc(en)}</div>
@@ -94,7 +102,7 @@ function wordSheet(w){
     </div>`);
   const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(form);
   const add = sh.querySelector(".js-add");
-  if(add) add.onclick = ()=>{ if(addToMyWords(key, en, Object.assign({ lemma: lemma || key, example: sentence, sentenceEn: sentEn }, CTX.has(key) && sentence ? { ctx:true } : {}))){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
+  if(add) add.onclick = ()=>{ if(addToMyWords(word, mean, short ? { ex:sentence.trim(), exEn:sentEn.trim(), form, cue:en } : {})){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
   const tb = sh.querySelector(".js-tenses"); if(tb) tb.onclick = ()=>tenseSheet(lemma, key.replace(/^c'/,""));
 }
 /* verb forms: only the three tenses an A2 learner needs (14 Dec 2026) */

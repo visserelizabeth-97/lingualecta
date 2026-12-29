@@ -386,8 +386,6 @@ Object.assign(GLOSS, {
 const PHRASES = ["lo sai","che cos'è","c'è","c'era","al dente","per fortuna","mangiamaccheroni","mangiafoglia","va bene","con certezza","buon appetito","un po'","a volte","tutti i giorni","finché"];
 /* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "venezia", "marco", "polo", "cina", "italia", "america", "sicilia", "trabia", "al-idrisi", "idrisi", "napoli", "roma", "spaghetti", "puglia"]);
-/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
-const CTX = new Set(["cos'", "che cos'è", "in", "e", "ed", "ma", "nella", "nel", "nei", "a", "al", "di", "con", "del", "della", "dell'", "dai", "dalla", "dall'", "da", "su", "sul", "sulle", "per", "che", "non", "così", "si", "c'", "all'", "tra", "come", "più", "sua", "suo", "o", "ogni", "solo", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "lì", "li", "lo", "ne", "invece", "prima", "intanto", "finché", "ecco", "allora", "forse", "tanto", "tanta", "tante", "tanti"]);
 
 /* ============================================================
    PHOTOS

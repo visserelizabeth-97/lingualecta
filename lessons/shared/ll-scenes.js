@@ -50,10 +50,10 @@ TOPICS.forEach(function(t){ t.list = BIG.filter(function(s){ return s.topic === 
 function of(course){ return ALL.filter(function(s){ return s.c.id === course; }); }
 
 /* ---------- what the learner did ----------
-   lingualecta:action = { played:{ key: day }, won:[10,20…], freezes:[day…], animals:[…], mem:{ … }, topic:"eat" } */
+   lingualecta:action = { played:{ key: day }, won:[10,20…], freezes:[day…], animals:[…], topic:"eat" } */
 var KEY = "lingualecta:action";
 function read(k){ try{ return JSON.parse(localStorage.getItem(k)) || {}; }catch(e){ return {}; } }
-function state(){ var s = read(KEY); s.played = s.played || {}; s.won = s.won || []; s.freezes = s.freezes || []; s.animals = s.animals || []; s.mem = s.mem || {}; return s; }
+function state(){ var s = read(KEY); s.played = s.played || {}; s.won = s.won || []; s.freezes = s.freezes || []; s.animals = s.animals || []; return s; }
 function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
 function day(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function played(s){ return !!state().played[s.k]; }
@@ -82,22 +82,11 @@ function have(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:anima
 function animals(){ var h = have(); return ANIMALS.filter(function(a){ return !h.includes(a[0]); }).slice(0, 3); }
 function takeAnimal(k){ var h = have(), x = state(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); if(!x.animals.includes(k)) x.animals.push(k); save(x); }
 
-/* ---------- what comes back later ----------
-   mem[id] = { d:the day it comes back, g:how often it went well }. ids: "w:<Italian>" a word, "x:<scene>#<nr>" an exercise, "p:<Italian>" a saved phrase */
-var GAPS = [1, 3, 7, 21];
-function later(n){ var d = new Date(); d.setDate(d.getDate() + n); return day(d); }
-function remember(id, ok, extra){
-  var x = state(), m = x.mem[id]; if(!m && ok && id[0] === "x") return;   /* an exercise only comes back when it went wrong */
-  var g = ok ? (m ? m.g + 1 : 1) : 0; if(m && ok && m.d > day()) g = m.g;   /* twice on one day counts once */
-  if(g > GAPS.length) delete x.mem[id]; else x.mem[id] = Object.assign({}, m, extra, { d:m && ok && m.d > day() ? m.d : later(ok ? GAPS[Math.max(0, g - 1)] : 1), g:g });
-  save(x);
-}
-function due(type){ var m = state().mem, t = day(); return Object.keys(m).filter(function(k){ return k[0] === type && m[k].d <= t; }).sort(function(a, b){ return m[a].g - m[b].g || (m[a].d < m[b].d ? -1 : 1); }).map(function(k){ return Object.assign({ id:k, v:k.slice(2) }, m[k]); }); }
-
-/* ---------- saved phrases: the same list as the Phrases page ---------- */
-function phrases(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:phrases") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function togglePhrase(it){ var a = phrases(), on = !a.includes(it), x = state(); a = on ? [it].concat(a) : a.filter(function(p){ return p !== it; });
-  try{ localStorage.setItem("lingualecta:phrases", JSON.stringify(a)); }catch(e){} if(on) x.mem["p:" + it] = { d:later(1), g:0 }; else delete x.mem["p:" + it]; save(x); return on; }
+/* ---------- saved phrases: they are in the shared memory (ll-know.js), like every word and grammar step ---------- */
+var K = window.LLKnow;
+Object.keys(PHRASES).forEach(function(it){ var g = GLOSSES[it], i = "p:" + it; if(!window.LLCore.P[i]) window.LLCore.P[i] = { id:i, it:it, en:PHRASES[it], sit:"scene", clash:[], w:it.split(" ").map(function(t, n){ return [t, g[n]]; }) }; });
+function phrases(){ return K.saved("p").map(function(p){ return p.it; }); }
+function togglePhrase(it){ var i = "p:" + it, on = !K.has(i); if(on) K.save(i, window.LLCore.P[i] ? null : { it:it, en:PHRASES[it] || "" }); else K.drop(i); return on; }
 
 /* ---------- search: Italian and English words of the title, the course, what you do, and the topic ---------- */
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -111,5 +100,5 @@ function find(q){
 }
 window.LLScenes = { ALL:ALL, BIG:BIG, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
   of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
-  remember:remember, due:due, phrases:phrases, togglePhrase:togglePhrase, find:find };
+  phrases:phrases, togglePhrase:togglePhrase, find:find };
 })();
