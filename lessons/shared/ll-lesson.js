@@ -1,7 +1,7 @@
 /* LinguaLecta: the lesson engine every course shares (lessons/shared/ll-lesson.js)
    How a lesson looks and works: steps, questions, practice, sounds, reading aloud, saving, the course page.
    What a course says is in lessons/<course>/course.js, which is loaded after this file, defines
-     COURSE  LESSONS  PRACTICE  INTRO  PHOTOS  FIG  FLAKE  PHRASES  FUNC  CTX  RECS
+     COURSE  LESSONS  PRACTICE  INTRO  PHOTOS  FIG  FLAKE  PHRASES  FUNC  RECS
    and ends with startCourse(). A course may add question formats (XQ), story pieces (BLOCKS) and step-by-step
    cards (STEPPERS), or replace a function of this file by defining one with the same name.
    The find of the course and the fox looks are in ll-finds.js.
@@ -39,32 +39,7 @@ function openLesson(id){
   saveCourse(id); location.href = "?l=" + id;
 }
 /* learning days, shared with the app's streak on Home */
-function logDay(){ try{ const d = new Date(), k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"); if(!L.includes(k)){ L.push(k); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
-
-/* ============================================================
-   SOUNDS (Web Audio, no files)
-   ============================================================ */
-let AC = null;
-function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC && AC.state==="suspended") AC.resume(); return AC; }
-function tone(freq, t0, dur, type="sine", gain=.18){
-  const c = ac(); if(!c) return;
-  const o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + t0);
-  g.gain.setValueAtTime(0.0001, c.currentTime + t0);
-  g.gain.exponentialRampToValueAtTime(gain, c.currentTime + t0 + .012);
-  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
-  o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05);
-}
-function bell(freq, t0, dur=.9, gain=.14){ tone(freq,t0,dur,"sine",gain); tone(freq*2.01,t0,dur*.6,"sine",gain*.35); tone(freq*3.02,t0,dur*.35,"triangle",gain*.12); }
-const SFX = {
-  tap(){ tone(520,0,.07,"triangle",.07); },
-  next(){ tone(660,0,.09,"sine",.12); tone(880,.06,.12,"sine",.09); },
-  pick(){ bell(784,0,.5,.12); bell(1175,.09,.6,.1); },
-  reveal(){ [523,659,784,1047].forEach((f,i)=>bell(f,i*.11,.9,.13)); bell(1568,.5,1.2,.08); },
-  find(){ [880,1109,1319,1760].forEach((f,i)=>bell(f,i*.07,.7,.07)); },
-  done(){ [392,523,659,784].forEach((f,i)=>bell(f,i*.12,.8,.13)); [523,659,784,1047].forEach(f=>bell(f,.55,1.6,.07)); }
-};
+function logDay(){ LLKnow.today(); }
 
 /* ============================================================
    SPEECH (browser Italian voice, if available)
@@ -73,9 +48,10 @@ const canSpeak = "speechSynthesis" in window;
 let itVoice = null;
 function pickVoice(){ if(!canSpeak) return; const v = speechSynthesis.getVoices(); itVoice = v.find(x=>/^it/i.test(x.lang) && /google|alice|federica|luca|elsa/i.test(x.name)) || v.find(x=>/^it/i.test(x.lang)) || null; }
 if(canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text, el){
+/* after = 1: first let the sentence that is being said come to its end */
+function say(text, el, after){
   if(!canSpeak) return;
-  speechSynthesis.cancel();
+  if(!after) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); u.lang = "it-IT"; u.rate = .88; if(itVoice) u.voice = itVoice;
   if(el){ el.classList.add("speaking"); u.onend = u.onerror = ()=>el.classList.remove("speaking"); }
   speechSynthesis.speak(u);
@@ -119,8 +95,7 @@ function sayAll(sec){
 const $ = (s,r=document)=>r.querySelector(s);
 const view = $("#view");
 const ICON = {
-  speak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>',
-  soundOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
+  speak:SPEAKER, soundOn:LOUD,   /* ll-parts.js */
   hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
@@ -374,9 +349,10 @@ function sceneOffer(s){
   return `<div class="proffer scoffer" id="prOffer">
     <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">${s.big ? FOX_ASK_BIG : FOX_ASK}</div></div>
     <h3 lang="it">${esc(s.it)}</h3>
-    <p class="prsub">About ${s.min} min</p>
+    <p class="prsub">About ${s.min} min${s.big ? " · optional" : ""}</p>
     <a class="go blue" id="scYes" href="${sceneURL(s, "lesson")}">Yes, let's go!</a>
     <button class="go ghost" id="prNo">No, thanks <span class="arr" aria-hidden="true">→</span></button>
+    ${s.big ? `<p class="sclater">You can always find it later in Italian in Action.</p>` : ""}
   </div>`;
 }
 function sceneCard(s){
@@ -504,6 +480,7 @@ function prAnswer(v){
   const q = PR.q[PR.i]; if(PR.a!=null) return;
   PR.a = v;
   if(v!=="skip"){ if(v===q.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); }
+  if(v!=="skip"){ const w = q.f==="significa" || q.f==="comesidice" ? LLKnow.id(q.w[0], q.w[1]) : q.f==="completa" || q.f==="ascolta" ? wordOf(q.s.gap) : ""; if(w && LLKnow.get(w)) LLKnow.answer(w, v===q.ok, true); }
   if(q.f==="completa"||q.f==="ascolta") say(q.s.it); else if(q.f==="grammar") say((q.g.a+" "+q.g.ok+" "+q.g.b).trim()); else if(q.f==="comesidice") say(q.w[0]); else if(q.f==="significa") say(q.w[0]);
   prDraw();
 }
@@ -595,9 +572,9 @@ function renderStep(i){
         <span class="vin">
           <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
           <span class="vface vback"><span class="vit" style="color:var(--ink)">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></span>
-        </span></button>${inMyWords(w.it)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words"><span class="vplus" aria-hidden="true">+</span>My Words</button>`}</div>`).join("")}</div>`;
+        </span></button>${inMyWords(w.it, w.en)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} Saved</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Save ${esc(w.it)}"><span class="vplus" aria-hidden="true">+</span>Save</button>`}</div>`).join("")}</div>`;
   }
-  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML(st.note) : st.pre==="fold" ? foldHTML(st.note) : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
+  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML(st.note) : st.pre==="fold" ? foldHTML(st.note) : st.pre==="word" ? RICORDI : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
   else if(st.type==="end"){ el.innerHTML = endHTML(); }
   else if(st.type==="story"){
     const hasText = st.blocks.some(b=>b.k==="p");
@@ -630,7 +607,7 @@ function quizDone(st, a){
   if(XQ[st.q]) return XQ[st.q].done(st, a);
   if(a==null) return false;
   if(st.q==="grammar") return Array.isArray(a) && st.rows.every((r,k)=>a[k]!=null);
-  if(st.q==="abbina" || st.q==="suoni") return a==="skip" || (!!a.m && a.m.length===st.pairs.length);
+  if(st.q==="abbina" || st.q==="suoni") return !!a.m && a.m.length===st.pairs.length;
   if(st.q==="riddle") return !!a.done;
   if(st.q==="pick") return !!a.s && st.items.filter(t=>t.ok).every(t=>a.s.includes(st.items.indexOf(t)));
   if(st.q==="ordina") return !!a.o && a.o.length===st.target.length;
@@ -732,14 +709,8 @@ function quizBody(st, i){
   }
   /* sounds on the left, the written words on the right; the words and their English come when all are matched */
   if(st.q==="suoni"){
-    const m = (a && a.m) || [], skipped = a==="skip", done = quizDone(st, a);
-    const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
-    const t = (side,k,n)=>`<button class="qopt abbt ${side==="it"?"snd":""} ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${side==="it"?`aria-label="Suono ${n+1}"`:""} ${m.includes(k)?"disabled":""}>${side==="it" ? ICON.soundOn + WAVE : esc(st.pairs[k][0])}</button>`;
-    return `<h3 class="qtitle">${words("Ascolta e abbina")}</h3>
-      ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right snd"><button type="button" class="sndb js-saytext" data-t="${esc(p[0])}" aria-label="Ascolta">${ICON.soundOn}</button><span>${words(p[0])}</span></span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>
-        <div class="qfb ${skipped?"skip":"good"}"><b>${words(skipped?"Nessun problema!":"Perfetto! Hai sentito bene.")}</b></div>`
-      : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,k)).join("")}</div><div>${st.order.map(k=>t("w",k)).join("")}</div></div>
-        <button class="showans js-skip" data-q="${i}">I can't listen right now</button>`}`;
+    const cls = (side,k)=> ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : "");
+    return `<h3 class="qtitle">${words("Ascolta e abbina")}</h3>` + matchHTML(st.pairs, st.order, 0, { m:(a && a.m) || [], txt:!!(a && a.txt), cls }, `data-ab="${i}"`, words);
   }
   if(st.q==="abbina"){
     const m = (a && a.m) || [], done = m.length===st.pairs.length;
@@ -789,7 +760,8 @@ function quizBody(st, i){
   }
   if(st.q==="tocca"){
     const done = a!=null, right = a===st.ok;
-    return pagebar() + `<h3 class="qtitle">${words(st.ask)}</h3>
+    const find = /«(.+)»/.exec(st.ask);   /* "Tocca la parola che vuol dire «flag»." */
+    return pagebar() + (find ? `<div class="askc"><span class="askl find">Tap the word</span><b>${esc(find[1])}</b></div>` : `<h3 class="qtitle">${words(st.ask)}</h3>`) + `
       <p class="tocca${st.toks.every(t=>t.length===1)?" big":""}">${st.toks.map((t,k)=>done ? `<span class="tw ${k===st.ok?"ok":(k===a?"no":"")}">${t.length===1?esc(t):words(t)}</span>` : `<button class="tw" data-q="${i}" data-o="${k}">${esc(t)}</button>`).join(" ")}</p>
       <p class="en">${esc(st.en)}</p>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${words(right?st.good:st.bad)}</b></div>` : ""}`;
@@ -856,9 +828,9 @@ function answer(i, val, row){
       SFX.pick(); say(o.it);
       setTimeout(()=>{
         c.t++; S.qa[i] = c; save(); CH[i].typing = true; rerenderQ(i);
-        setTimeout(()=>{ CH[i].typing = false; CH[i].busy = false; rerenderQ(i); say(c.t < st.turns.length ? st.turns[c.t].fox.it : st.end.it);
-          const last = sec && [...sec.querySelectorAll(".cb")].pop(); if(last && S.step===i) last.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 950);
-      }, 600);
+        setTimeout(()=>{ CH[i].typing = false; CH[i].busy = false; rerenderQ(i); say(c.t < st.turns.length ? st.turns[c.t].fox.it : st.end.it, null, 1);
+          const last = sec && [...sec.querySelectorAll(".cb")].pop(); if(last && S.step===i) last.scrollIntoView({ block:"nearest", behavior:"smooth" }); }, 550);   /* the same pace as in a scene: TYPING and FLASH in scenes/play.js */
+      }, 350);
       return;
     }
     else { c.w = Object.assign({}, c.w, { [c.t+"-"+val]:1 }); SFX.tap(); say(o.it); }
@@ -873,7 +845,7 @@ function answer(i, val, row){
     (val===r.ok ? SFX.pick : SFX.tap)();
     say((r.a+" "+r.ok+" "+r.b).trim());
   } else {
-    if(S.qa[i]!=null && !(st.q==="suoni" && val==="skip")) return;
+    if(S.qa[i]!=null) return;
     S.qa[i] = val;
     if(val==="skip"){ if(canSpeak) speechSynthesis.cancel(); SFX.tap(); }
     else {
@@ -902,18 +874,19 @@ function showFeedback(sec){
   const low = sec.getBoundingClientRect().bottom - (innerHeight - (cta && cta.offsetHeight || 96));
   if(low > 0) scrollBy({ top:low, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
-/* a small sound wave for the sound buttons */
-const WAVE = `<span class="wave" aria-hidden="true">${[6,12,8,16,22,14,18,9,13,6].map(h=>`<i style="height:${h}px"></i>`).join("")}</span>`;
 function abTap(i, side, k){
-  const st = STEPS[i], m = ((S.qa[i] && S.qa[i].m) || []).slice();
+  const st = STEPS[i], old = S.qa[i] || {}, m = (old.m || []).slice(), loud = st.q!=="suoni" || !old.txt;
   if(m.includes(k)) return;
   ABW = null;
-  if(st.q==="suoni" && side==="it" && ABB && ABB.i===i && ABB.side!==side && ABB.k!==k) say(st.pairs[k][0]);
-  if(!ABB || ABB.i!==i || ABB.side===side){ ABB = { i, side, k }; SFX.tap(); if(side==="it") say(st.pairs[k][0]); }
-  else if(ABB.k===k){ m.push(k); S.qa[i] = { m }; ABB = null; SFX.pick(); say(st.pairs[k][0]); save(); }
-  else { ABW = { i }; ABW[ABB.side] = ABB.k; ABW[side] = k; ABB = null; SFX.tap(); setTimeout(()=>{ if(ABW && ABW.i===i){ ABW = null; rerenderQ(i); } }, 800); }
+  const hear = ()=>{ if(loud) say(st.pairs[k][0]); };
+  if(st.q==="suoni" && side==="it" && ABB && ABB.i===i && ABB.side!==side && ABB.k!==k) hear();
+  if(!ABB || ABB.i!==i || ABB.side===side){ ABB = { i, side, k }; SFX.tap(); if(side==="it") hear(); }
+  else if(ABB.k===k){ m.push(k); S.qa[i] = Object.assign({}, old, { m }); ABB = null; SFX.pick(); hear(); save(); }
+  else { if(st.q==="abbina") S.qa[i] = Object.assign({ m:[] }, old, { x:[...(old.x || []), side==="it" ? k : ABB.k] }); ABW = { i }; ABW[ABB.side] = ABB.k; ABW[side] = k; ABB = null; SFX.tap(); setTimeout(()=>{ if(ABW && ABW.i===i){ ABW = null; rerenderQ(i); } }, 800); }
   rerenderQ(i);
 }
+/* "I can't listen right now": the English takes the place of the sounds, and the exercise goes on */
+function abText(i){ if(canSpeak) speechSynthesis.cancel(); ABB = ABW = null; S.qa[i] = Object.assign({ m:[] }, S.qa[i], { txt:1 }); SFX.tap(); save(); rerenderQ(i); }
 function hint(i){
   const st = STEPS[i], r = Object.assign({ h:0, x:[], o:[] }, S.qa[i] || {});
   if(r.done) return;
@@ -963,8 +936,9 @@ function noteHTML(N){
   </div>`;
 }
 /* a step the learner has met before: the fox asks "Ricordi?", and a tap opens the same card */
+const RICORDI = `<div class="foxrow ricordi"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ricordi?</div></div>`;
 function foldHTML(N){
-  return `<div class="foxrow ricordi"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ricordi?</div></div>
+  return `${RICORDI}
   <details class="note nfold"><summary>${noteTag("Grammar Spotlight: Refresher")}<svg class="nfarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     <h3>${esc(N.title)}</h3>
     <p class="rule">${hlEn(N.ruleEn || N.rule, N.hl)}</p></summary>
@@ -1281,12 +1255,33 @@ function slotScore(st, a){
   if(st.q==="chat"){ const n = st.turns.length, w = Object.keys((a && a.w) || {}).length; return [Math.max(0, n - w), n]; }
   return [1,1];
 }
+/* a word from the four cards, with a short sentence of this lesson, for the day it comes back in Practise */
+function warmExtra(w){
+  const b = LLKnow.bare(w.it), P = PRACTICE[LESSON.id], x = { c:APP_ID };
+  const s = P && P.sents.find(s=>LLKnow.bare(s.gap)===b); if(s) return Object.assign(x, { ex:s.it, exEn:s.en, form:s.gap, cue:w.en });
+  storyLines(RAW_STEPS || STEPS).some(l=>{ const t = l.it.split(/\s+/), k = t.findIndex(f=>LLKnow.bare(f.replace(/[.,!?:;]+$/, ""))===b); if(k < 0 || t.length > 10) return false; Object.assign(x, { ex:l.it, exEn:l.en, form:t[k].replace(/[.,!?:;]+$/, ""), cue:w.en }); return true; });
+  return x;
+}
+/* the sentences of the story, each with its English; at = the step they stand in */
+function storyLines(steps){
+  return steps.flatMap((s, at)=>s.type!=="story" ? [] : s.blocks.filter(b=>b.k==="p" && b.it).flatMap(b=>{ const I = sentences(b.it), E = sentences(b.en); return I.length===E.length ? I.map((it, n)=>({ it:it.trim(), en:E[n].trim(), at })) : []; }));
+}
+/* which words a question asks, and whether they were right: [[id, right, helped]]. helped = there was something to choose or to tap */
+function askedWords(st, a){
+  const wrote = !!(a && a.ok && !a.n);
+  if(st.wid) return st.q!=="scrivi" ? [[st.wid, a===st.ok, true]] : a.shown && !a.v ? [] : [[st.wid, wrote, false]];
+  if(st.q==="abbina") return st.pairs.map((p, k)=>[LLKnow.id(p[0], p[1]), !(a.x || []).includes(k), true]).filter(x=>LLKnow.get(x[0]));
+  const w = st.q==="tocca" && /«/.test(st.ask) ? st.toks[st.ok] : st.q==="completa" || st.q==="ascolta" && a!=="skip" ? st.opts[st.ok] : st.q==="scrivi" && (a.ok || a.v) ? st.word : "";
+  const i = w && wordOf(w); return i ? [st.q==="scrivi" ? [i, wrote, false] : [i, a===st.ok, true]] : [];
+}
+/* every answered question of a lesson goes to the shared memory, once */
 function slotCheck(){
   const st = STEPS[S.step];
-  if(!st || !st.slot || !window.LLGrammar || !quizDone(st, S.qa[S.step])) return;
+  if(!st || st.type!=="quiz" || !quizDone(st, S.qa[S.step])) return;
   S.gdone = S.gdone || {};
   if(S.gdone[S.step]) return;
   S.gdone[S.step] = 1; save();
+  if(!st.slot){ askedWords(st, S.qa[S.step]).forEach(x=>LLKnow.answer(x[0], x[1], x[2])); return; }
   /* the answer was shown, not given: like a skipped question, the same step comes back at the next grammar spot */
   if(S.qa[S.step] && S.qa[S.step].shown) return;
   const r = slotScore(st, S.qa[S.step]); LLGrammar.complete(st.slot, r[0], r[1]);
@@ -1326,7 +1321,8 @@ function openNote(){
 }
 function next(){
   ac();
-  { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; } }
+  { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; }
+    if(cur && cur.type==="warmup") WARM.forEach(w=>LLKnow.met(LLKnow.id(w.it, w.en), Object.assign({ it:w.it, en:w.en }, warmExtra(w)))); }   /* the four words are met: they come back in Practise by themselves */
   { const act = stepAct(); if(act){ if(!act.wait) act.go(); return; } }
   if(S.step >= STEPS.length-1) return;
   S.step++; S.total = STEPS.length; save(); logDay();
@@ -1405,14 +1401,14 @@ function wire(root){
     c.dataset.seen = 1;
     if(nextCard) nextCard.classList.add("wiggle");
   });
-  /* the learner chooses which of the four words go into My Words */
+  /* the four words come back in Practise by themselves. Saving one also puts it in the list "Recently saved" */
   root.querySelectorAll(".vadd").forEach(b=>b.onclick=e=>{
     e.stopPropagation();
     if(b.classList.contains("done")) return;
     const w = WARM[+b.dataset.v];
-    addToMyWords(w.it, w.en, { kind:"word" });
-    b.classList.add("done"); b.disabled = true; b.innerHTML = `${ICON.check||"✓"} In My Words`; b.removeAttribute("aria-label");
-    SFX.pick(); toast("Added to My Words");
+    addToMyWords(w.it, w.en, warmExtra(w));
+    b.classList.add("done"); b.disabled = true; b.innerHTML = `${ICON.check||"✓"} Saved`; b.removeAttribute("aria-label");
+    SFX.pick(); toast("Saved");
   });
   root.querySelectorAll(".dotbtn").forEach(d=>d.onclick=e=>{
     e.stopPropagation();
@@ -1422,13 +1418,13 @@ function wire(root){
     d.classList.add("seen");
     const lab = document.createElement("div"); lab.className = "spotlabel"; lab.dataset.s = i;
     lab.style.left = sp.x + "%"; lab.style.top = sp.y + "%"; lab.style.setProperty("--t", SIDE[sp.side||"t"]);
-    const have = inMyWords(sp.it);
+    const have = inMyWords(sp.it, sp.en);
     lab.innerHTML = `<span class="slt"><b>${esc(sp.it)}</b><i>${esc(sp.en)}</i></span>` + (have
-      ? `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`
-      : `<button type="button" class="sadd" aria-label="Add ${esc(sp.it)} to My Words">+</button>`);
+      ? `<span class="sadd done" role="img" aria-label="Saved">✓</span>`
+      : `<button type="button" class="sadd" aria-label="Save ${esc(sp.it)}">+</button>`);
     box.appendChild(lab);
     const sb = lab.querySelector("button.sadd");
-    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { kind:"word" }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`; SFX.pick(); toast("Added to My Words"); };
+    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { c:APP_ID }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="Saved">✓</span>`; SFX.pick(); toast("Saved"); };
     box.querySelectorAll(".dotbtn.seen").length === SPOTS.length ? SFX.pick() : SFX.tap();
   });
   root.querySelectorAll(".bubble").forEach(b=>b.onclick=e=>{
@@ -1486,6 +1482,7 @@ function wire(root){
   root.querySelectorAll("[data-orshow]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.orshow, st = STEPS[i]; S.qa[i] = { o:st.target.slice(), shown:true }; save(); SFX.tap(); say(st.say); rerenderQ(i); });
   root.querySelectorAll("input[data-st]").forEach(r=>r.oninput=()=>stimaMove(+r.dataset.st, +r.value, r));
   root.querySelectorAll(".cb").forEach(b=>b.onclick=e=>{ if(e.target.closest(".w")) return; b.classList.toggle("on"); say(b.dataset.say); });   /* a word: its meaning; the bubble: the English line */
+  root.querySelectorAll(".js-notlisten").forEach(b=>b.onclick=()=>abText(+b.closest(".step").dataset.i));
   root.querySelectorAll(".js-skip").forEach(b=>b.onclick=()=>answer(+b.dataset.q, "skip"));
   root.querySelectorAll(".js-play").forEach(b=>b.onclick=()=>{
     if(!canSpeak) return;
@@ -1494,91 +1491,6 @@ function wire(root){
     speechSynthesis.speak(u);
   });
 }
-/* word sheet: meaning, listen, all tenses, add to My Words */
-let popEl = null;
-function closePop(){ if(popEl){ popEl.remove(); popEl=null; } document.querySelectorAll(".w.hl").forEach(w=>w.classList.remove("hl")); }
-function appData(){ try{ return JSON.parse(localStorage.getItem("linguaviva:v1")) || {}; }catch(e){ return {}; } }
-function inMyWords(word){ const d = appData(); return !!(d.cards && d.cards[word] && !d.cards[word].core); }
-function addToMyWords(word, en, extra){
-  try{
-    const d = appData(); d.cards = d.cards || {};
-    if(!d.cards[word]) d.cards[word] = Object.assign({ word, en, due:new Date().toISOString(), intervalDays:0, ease:2.5, reps:0, courseId:"animali-glaciali", kind:"word" }, extra);
-    else if(d.cards[word].core){ d.cards[word] = Object.assign({}, d.cards[word], { core:false, courseId:"animali-glaciali" }, extra); } /* a core word saved in a lesson becomes yours */
-    localStorage.setItem("linguaviva:v1", JSON.stringify(d));
-    return true;
-  }catch(e){ return false; }
-}
-function openSheet(html){
-  closePop();
-  popEl = document.createElement("div");
-  popEl.innerHTML = `<div class="sheet-back"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
-  document.body.appendChild(popEl);
-  popEl.querySelector(".sheet-back").onclick = closePop;
-  return popEl.querySelector(".sheet");
-}
-/* My Words keeps the sentence the word is in, not the whole paragraph */
-const SENT = t => t.match(/[^.!?]+[.!?]+[»"”)]*\s*|[^.!?]+$/g) || [t];
-function oneSentence(w, el, it, en){
-  const I = SENT(it), E = SENT(en); if(!el || I.length < 2) return [it, en];
-  const same = [...el.querySelectorAll(".w")].filter(x=>x.textContent===w.textContent), nth = Math.max(0, same.indexOf(w));
-  let at = -1; for(let k=0;k<=nth;k++){ const p = it.indexOf(w.textContent, at + 1); if(p < 0) break; at = p; }
-  let end = 0; const n = I.findIndex(x=>(end += x.length) > at);
-  return at < 0 || n < 0 ? [it, en] : [I[n].trim(), E.length===I.length ? E[n].trim() : en];
-}
-function wordSheet(w){
-  const key = w.dataset.w, form = w.textContent, en = GLOSS[key] || "—";
-  const lemma = LEMMA[key], verb = lemma && VERBS[lemma];
-  const sayEl = w.closest("[data-say]");
-  const whole = (sayEl && sayEl.dataset.say) || "";
-  const enEl = (sayEl && sayEl.classList.contains("cb") && sayEl.querySelector(".en")) || (w.closest(".para") && w.closest(".para").querySelector(".en")) || (sayEl && sayEl.nextElementSibling && sayEl.nextElementSibling.classList.contains("en") ? sayEl.nextElementSibling : null);
-  const [sentence, sentEn] = oneSentence(w, sayEl, whole, (enEl && enEl.textContent) || "");
-  const canAdd = !FUNC.has(key);
-  const saved = canAdd && inMyWords(key);
-  const sh = openSheet(`
-    <div class="sw"><b>${esc(form)}</b>${canSpeak?`<button class="round js-sw" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
-    <div class="sen">${esc(en)}</div>
-    ${verb?`<div class="slem">Verbo: <b>${esc(lemma)}</b> · ${esc(verb.en)}</div>`:""}
-    <div class="sbtns">
-      ${verb?`<button class="sbtn js-tenses">Verb forms</button>`:""}
-      ${canAdd?`<button class="sbtn primary js-add" ${saved?"disabled":""}>${saved?"In My Words ✓":"+ Add to My Words"}</button>`:""}
-    </div>`);
-  const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(form);
-  const add = sh.querySelector(".js-add");
-  if(add) add.onclick = ()=>{ if(addToMyWords(key, en, Object.assign({ lemma: lemma || key, example: sentence, sentenceEn: sentEn }, CTX.has(key) && sentence ? { ctx:true } : {}))){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
-  const tb = sh.querySelector(".js-tenses"); if(tb) tb.onclick = ()=>tenseSheet(lemma, key.replace(/^c'/,""));
-}
-/* verb forms: only the three tenses an A2 learner needs (14 Dec 2026) */
-const TENSE3 = [ { k:0, it:"Presente", en:"now" }, { k:1, it:"Passato", en:"what happened" }, { k:2, it:"Imperfetto", en:"how it was, what used to happen" } ];
-function tenseSheet(lemma, form){
-  const v = VERBS[lemma];
-  const has = f => (" " + f.replace(/\//g," ") + " ").includes(" " + form + " ");
-  let k = Math.max(0, TENSE3.findIndex(t=>v.t[t.k].some(has)));
-  const sh = openSheet(`
-    <div class="sw"><b class="vlemma">${esc(lemma)}</b>${canSpeak?`<button class="round js-sw" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
-    <div class="slem">${esc(v.en)}</div>
-    <div class="tseg" role="tablist">${TENSE3.map((t,i)=>`<button role="tab" data-k="${i}">${t.it}</button>`).join("")}</div>
-    <p class="tense-en"></p>
-    <div class="vlist"></div>`);
-  const draw = ()=>{
-    const t = TENSE3[k];
-    sh.querySelectorAll(".tseg button").forEach(c=>{ const on = +c.dataset.k===k; c.classList.toggle("on", on); c.setAttribute("aria-selected", on); });
-    sh.querySelector(".tense-en").textContent = t.en.charAt(0).toUpperCase() + t.en.slice(1);
-    sh.querySelector(".vlist").innerHTML = v.t[t.k].slice(0,6).map((f,i)=> f==="—" ? "" :
-      `<button class="vrow ${has(f)?"hit":""}" data-say="${esc(f)}"><span class="vr-it"><small>${PERS[i].replace(", ","/")}</small><b>${esc(f)}</b></span><span class="vr-en">${esc(verbEn(lemma, t.k, i))}</span></button>`).join("");
-    sh.querySelectorAll(".vrow").forEach(c=>c.onclick=()=>say(c.dataset.say));
-  };
-  sh.querySelectorAll(".tseg button").forEach(c=>c.onclick=()=>{ k = +c.dataset.k; draw(); SFX.tap(); });
-  sh.querySelector(".js-sw") && (sh.querySelector(".js-sw").onclick = ()=>say(lemma));
-  draw();
-}
-document.addEventListener("click", e=>{
-  const w = e.target.closest(".w");
-  if(!w) return;
-  w.classList.add("hl"); SFX.tap(); say(w.textContent);
-  wordSheet(w);
-});
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePop(); });
-
 /* ============================================================
    SNOW (hero only)
    ============================================================ */
@@ -1679,14 +1591,38 @@ function course(){
    TOP BAR BUTTONS
    ============================================================ */
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
-function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.mix = newMix(); seenStep = -1; save(); if(window.LLGrammar){ LLGrammar.forget(LESSON.id); resolveSlots(); } }
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.wslot = null; S.mix = newMix(); seenStep = -1; save(); LLGrammar.forget(LESSON.id); resolveSlots(); }
+/* The word spot: a word this learner met before and that waits to come back, in a sentence of the story they have just read, so the story never stops for it.
+   No such word in this lesson? Then the question that the lesson wrote for this place. The choice stays the same for one time through the lesson (S.wslot) */
+function wordSpot(slot, at){
+  if(S.step===0 || !S.wslot) S.wslot = pickWord(at) || {};
+  const w = S.wslot, x = w.id && LLKnow.get(w.id); if(!x || !w.toks || w.at!==at) return slot.fallback;
+  const word = tidy(w.toks[w.k]), en = GLOSS[LLKnow.bare(word)] || x.en, all = w.toks.join(" ");
+  if(!w.write) return { type:"quiz", q:"tocca", cta:slot.cta, pre:"word", wid:w.id, toks:w.toks, ok:w.k, en:w.en, ask:`Tocca la parola che vuol dire «${plain(en)}».`, good:"Giusto!", bad:`Quasi! È «${word}».` };
+  const cut = w.toks[w.k].indexOf(word);
+  return { type:"quiz", q:"scrivi", cta:slot.cta, pre:"word", wid:w.id, word, before:(w.toks.slice(0, w.k).join(" ") + " " + w.toks[w.k].slice(0, cut)).trim(), after:w.toks[w.k].slice(cut + word.length) + (w.k < w.toks.length-1 ? " " + w.toks.slice(w.k+1).join(" ") : ""), en:w.en, say:all, sayEn:w.en };
+}
+const tidy = t => t.replace(/^[«"“(]+|[.,!?:;»"”)…]+$/g, ""), plain = en => String(en).split(/[;(]/)[0].trim();
+function pickWord(at){
+  /* not the four of today, and not what another question of this lesson asks */
+  const not = new Set(WARM.map(w=>LLKnow.id(w.it, w.en)).concat(RAW_STEPS.flatMap(s=>s.type==="quiz" ? askedWords(s.q==="slot" ? s.fallback : s, s.q==="scrivi" ? { ok:1 } : { x:[] }).map(a=>a[0]) : []))), by = {};
+  RAW_STEPS.forEach(s=>{ const f = s.q==="slot" ? s.fallback : s; if(f && f.opts && typeof f.ok==="number" && typeof f.opts[f.ok]==="string"){ const i = wordOf(f.opts[f.ok]); if(i) not.add(i); } if(f && f.q==="tocca" && f.toks[f.ok]){ const i = wordOf(f.toks[f.ok]); if(i) not.add(i); } });
+  storyLines(RAW_STEPS).filter(l=>l.at < at).forEach(l=>{
+    const toks = l.it.split(/\s+/), B = toks.map(t=>LLKnow.bare(tidy(t))); if(toks.length < 5 || toks.length > 11) return;
+    toks.forEach((t, k)=>{ const en = GLOSS[B[k]], i = en && !/['’]/.test(tidy(t)) && B[k].length > 2 && LLKnow.bare(plain(en))!==B[k] ? wordOf(t) : ""; if(!i || not.has(i) || B.filter((b, j)=>b===B[k] || GLOSS[b] && sameMeaning(GLOSS[b], en)).length > 1) return;
+      const x = { id:i, at, toks, k, en:l.en }; if(!by[i] || toks.length < by[i].toks.length) by[i] = x; }); });
+  /* the two times that a word is new it is enough to know it; after that you write it */
+  const due = LLKnow.due("w", { among:Object.keys(by) }); if(!due.length) return null;
+  const w = by[due[0].id]; w.write = LLKnow.stage(w.id) >= 2 && tidy(w.toks[w.k]).length > 3; return w;
+}
 function resolveSlots(){
   if(!RAW_STEPS) return;   /* a restart while the lesson is still starting: startCourse() does it */
   const paras = RAW_STEPS.filter(s=>s.type==="story").flatMap(s=>s.blocks.filter(b=>b.k==="p" && b.it));
   /* about 7 in 10 lessons get grammar; when this one doesn't, the slot's ordinary question is asked instead */
   STEPS = RAW_STEPS.map((s,i)=>{
     if(!(s.type==="quiz" && s.q==="slot")) return s;
-    const g = window.LLGrammar ? LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras }) : null;
+    if(s.of==="word") return wordSpot(s, i);
+    const g = LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras });
     return g || s.fallback || null;
   }).filter(Boolean);
 }

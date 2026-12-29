@@ -1,7 +1,6 @@
 /* LinguaLecta, the main app: Home, Library, Discoveries, Italian, and the reader for the classics. */
 (function(LLAPP){
 var {E,F,Gr,He,Mb,Rb,WC,fi,pt,uu,we}=LLAPP.react;
-var {$n,B_,Di,G_,H_,Ks,Ku,Ni,V_,Ys,fo}=LLAPP.grammar;
 var {Dd,LLA2,LLBUST,LLCAL3,LLE2,LLE3,LLGCITY,LLGUIDE3,LLHF3,LLLB2,LLLOOK,LLMADE3,LLMIART,LLMU3,LLPAART,LLPAN3,LLSCAPE,LLSPACE0,LLSPACE1,LLSVG,LLWAY3,LLWILD3,LLWO3,rs}=LLAPP.pictures;
 var LLR=E(we());
 var qx={};
@@ -21,18 +20,14 @@ window.addEventListener("pagehide",llKeepScroll);
 if(history.state&&history.state.y)llScrollBack(history.state.y);
 function Jc(){return(0,Dx.useSyncExternalStore)(e=>(_v.add(e),()=>_v.delete(e)),()=>xv,()=>xv)}
 var Dx,xv,_v,Yc,Xc=Mb(()=>{Dx=E(we()),xv=llPath(),_v=new Set;Yc=class extends Error{}});
-LvPatFix();
-function Tt(e,a){var d;let i=e.grammar[a];if(!i)return 0;let t=(d=i.answers)!=null?d:[];if(!t.length)return 0;let o=0,n=0;t.forEach((c,p)=>{let u=1+p/t.length;o+=u,c.ok&&(n+=u)});let r=Math.min(1,t.length/6),s=Math.round(100*n*r/o),l=t.some(c=>c.p)?s:Math.min(s,99);return i.status==="mastered"?Math.max(l,fo):l}
-function vo(e,a){let i=Ys[a];return!i||i.comingSoon?"locked":Tt(e,a)>=fo?"mastered":"learning"}
-function Ki(e){var t,o,n,r;let a=(o=(t=Ni.find(s=>vo(e,s.id)!=="mastered"))==null?void 0:t.level)!=null?o:"B1",i=(r=(n=e.profile)==null?void 0:n.startLevel)!=null?r:"A1";return pt.indexOf(i)>pt.indexOf(a)?i:a}
-function Js(e,a,i={}){return{word:e,en:a,due:new Date().toISOString(),intervalDays:0,ease:2.5,reps:0,...i}}
-function kv(e,a){let{intervalDays:i,ease:t,reps:o}=e;a===0?(o=0,i=0,t=Math.max(1.3,t-.2)):(o+=1,o===1?i=a===3?3:1:o===2?i=a===1?3:6:i=Math.round(i*(a===1?1.2:a===3?t*1.3:t)),t=Math.max(1.3,t+(a===3?.15:a===1?-.15:0)));let n=new Date(Date.now()+(i===0?10*6e4:i*864e5)).toISOString();return{...e,intervalDays:i,ease:t,reps:o,due:n}}
-var Rx=E(F()),Du="linguaviva:v1";
-function Lx(){try{let e=localStorage.getItem(Du);if(e)return{...Gr(),...JSON.parse(e)}}catch{}return Gr()}
-function kT(e){try{localStorage.setItem(Du,JSON.stringify(e))}catch{}}
-var zx=()=>typeof crypto!="undefined"&&"randomUUID"in crypto?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
-var Ex=(0,fi.createContext)(null);
-function Mx({children:e}){let[a,i]=(0,fi.useState)(Gr),[t,o]=(0,fi.useState)(!1),c=(0,fi.useCallback)(()=>{i(Lx()),o(!0)},[]);(0,fi.useEffect)(()=>{c()},[c]);let p=(0,fi.useRef)(a);p.current=a;let u=(0,fi.useCallback)(g=>{let b=g(p.current);p.current=b,i(b),kT(b)},[]),v={state:a,ready:t,setProfile(g,m){let b=new Date().toISOString();u(f=>{var h,y;return{...f,profile:{displayName:g,startLevel:m,createdAt:(y=(h=f.profile)==null?void 0:h.createdAt)!=null?y:b}}})},addMistake(g){let m={...g,id:zx(),createdAt:new Date().toISOString()};u(b=>({...b,mistakes:[m,...b.mistakes].slice(0,500)}))},removeMistake(g){u(m=>({...m,mistakes:m.mistakes.filter(b=>b.id!==g)}))},addCard(g,m,b={}){if(a.cards[g])return!1;let f=Js(g,m,b);return u(h=>h.cards[g]?h:{...h,cards:{...h.cards,[g]:f}}),!0},reviewCard(g,m){let b=a.cards[g];if(!b)return;let f=kv(b,m);u(h=>({...h,cards:{...h.cards,[g]:f}}))},advanceWord(g,m,b,f){var _,x;let h=(_=a.cards[g])!=null?_:f?Js(g,f.en,{...f,stage:0}):void 0;if(!h)return;let y=(x=h.stage)!=null?x:0,k={...kv(h,b?2:0),stage:b&&y===m?Math.min(4,y+1):y};u(N=>({...N,cards:{...N.cards,[g]:k}}))},removeCard(g){u(m=>{let b={...m.cards};return delete b[g],{...m,cards:b}})},resetGuest(){try{localStorage.removeItem(Du)}catch{}i(Gr())}};return(0,Rx.jsx)(Ex.Provider,{value:v,children:e})}
+/* The learner: a name and a starting level ("lingualecta:me"). What they know is in LLKnow (lessons/shared/ll-know.js); which lessons they did is kept by the lessons.
+   touch() draws everything again, after something changed in that memory */
+var LLME="lingualecta:me",Ex=(0,fi.createContext)(null);
+/* A2 when somebody starts there, or when half of the grammar path is mastered */
+function llLevel(e){return e&&e.profile&&e.profile.startLevel==="A2"||LLKnow.counts("g").mastered>=LLGrammar.STEPS.length/2?"A2":"A1"}
+function Mx({children}){let[p,setP]=(0,fi.useState)(()=>{try{return JSON.parse(localStorage.getItem(LLME))}catch{return null}}),[n,setN]=(0,fi.useState)(0),state=(0,fi.useMemo)(()=>({profile:p,n}),[p,n]);
+ let value={state,ready:!0,touch:()=>setN(x=>x+1),setProfile(displayName,startLevel){let x={displayName,startLevel};try{localStorage.setItem(LLME,JSON.stringify(x))}catch{}setP(x)}};
+ return(0,LLR.createElement)(Ex.Provider,{value},children)}
 function oe(){let e=(0,fi.useContext)(Ex);if(!e)throw new Error("useLearner outside provider");return e}
 Xc();
 var jx=E(F());
@@ -40,7 +35,6 @@ function ae({href:e,children:a,onClick:i,...t}){return(0,jx.jsx)("a",{href:llAdd
 Xc();
 function Ox(){return Jc()}
 function Xs(){throw new Yc}
-function Wx(){return{push:e=>Kc(e),replace:e=>Kc(e,!0)}}
 var Ie=E(F());
 function Pe({className:e,size:a,expression:i="neutral"}){var D="#482101",J=Ie.jsx,X=Ie.jsxs,P=function(d,x){return J("path",Object.assign({d:d},x||{}))},C=function(cx,cy,r,f){return J("circle",{cx:cx,cy:cy,r:r,fill:f})},
 st=function(w){return{fill:"none",stroke:D,strokeWidth:w,strokeLinecap:"round",strokeLinejoin:"round"}},
@@ -101,31 +95,12 @@ function nP(e){if(Dv[e])return{key:e,irr:Dv[e],prefix:""};let a=null;for(let[i,t
 function Qu(e,a,i){if(i==="are"&&/^[ei]/.test(a)){if(/[cg]$/.test(e))return e+"h"+a;if(/[cg]i$/.test(e))return a.startsWith("e")?e.slice(0,-1)+a:e+a.slice(1);if(/i$/.test(e)&&a.startsWith("i"))return e+a.slice(1)}return e+a}
 var si=e=>e.split(",").map(a=>a.trim());
 function ao(e){var xi,Ot,X;let a=e.toLowerCase().replace(/\s*\+.*$/,"").trim();a==="andarsene"&&(a="andare");let i=!1,t=a,o=a.match(/^(.*)(ar|er|ir|rr)si$/);if(o&&(i=!0,t=o[1]+o[2]+"e"),!/(are|ere|ire|rre)$/.test(t))return null;let n=nP(t),r=(xi=n==null?void 0:n.irr)!=null?xi:{},s=(Ot=n==null?void 0:n.prefix)!=null?Ot:"",l=J=>n&&!r.exact?s+J:J,d=r.base?l(r.base):t,c=d.endsWith("are")?"are":d.endsWith("ire")?"ire":"ere",p=d.slice(0,-3),u=c==="ire"&&(tP.has(t)||!!r.isc),v=c==="are"?"a":c==="ere"?"e":"i",g;r.pres?(g=si(r.pres).map(l),t==="riuscire"&&(g=si("riesco,riesci,riesce,riusciamo,riuscite,riescono"))):c==="are"?g=["o","i","a","iamo","ate","ano"].map(J=>Qu(p,J,c)):u?g=[p+"isco",p+"isci",p+"isce",p+"iamo",p+"ite",p+"iscono"]:g=["o","i","e","iamo",c==="ere"?"ete":"ite","ono"].map(J=>J==="iamo"&&p.endsWith("i")?p+"amo":p+J),r.base==="ducere"&&!r.pres&&(g=["o","i","e","iamo","ete","ono"].map(J=>p+J));let m=r.impf?si(r.impf):["vo","vi","va","vamo","vate","vano"].map(J=>p+v+J),b;r.fut?b=l(r.fut):c==="are"?b=Qu(p,"er","are"):b=d.slice(0,-1),t==="morire"&&(b="morir");let f=["\xF2","ai","\xE0","emo","ete","anno"].map(J=>b+J),h=["ei","esti","ebbe","emmo","este","ebbero"].map(J=>b+J),y=c==="are"?["ai","asti","\xF2","ammo","aste","arono"].map(J=>p+J):c==="ere"?["ei","esti","\xE9","emmo","este","erono"].map(J=>p+J):["ii","isti","\xEC","immo","iste","irono"].map(J=>p+J),k=y;if(c==="ere"&&!r.pr&&!/t$/.test(p)&&(k=[y[0]+` (${p}etti)`,y[1],y[2]+` (${p}ette)`,y[3],y[4],y[5]+` (${p}ettero)`]),r.pr)if(r.pr.includes(","))k=si(r.pr).map(l);else{let J=l(r.pr);k=[J+"i",y[1],J+"e",y[3],y[4],J+"ero"]}c==="ere"&&!r.pr&&/t$/.test(p);let _;r.pp?_=l(r.pp):_=p+(c==="are"?"ato":c==="ere"?"uto":"ito"),/scere$/.test(d)&&!r.pp&&(_=p+"iuto"),/cere$/.test(d)&&!/scere$/.test(d)&&!r.pp&&(_=p+"iuto"),d.endsWith("ducere")&&(_=l("dotto")),t.endsWith("vincere")&&(_=l("vinto"));let x=r.ger?l(r.ger):t==="essere"?"essendo":p+(c==="are"?"ando":"endo"),N;if(r.cong)N=si(r.cong).map(l);else if(c==="are"&&t!=="andare")N=["i","i","i","iamo","iate","ino"].map(J=>Qu(p,J,c));else{let J=g[0].replace(/o$/,""),Sa=g[3];N=[J+"a",J+"a",J+"a",Sa,Sa.replace(/iamo$/,"iate"),J+"ano"]}let R=r.congimpf?si(r.congimpf):["ssi","ssi","sse","ssimo","ste","ssero"].map(J=>p+v+J),P=i||oP.has(t)||!!r.ess,z=P?"essere":"avere",H=["mi","ti","si","ci","vi","si"],V=J=>i?J.map((Sa,tt)=>`${H[tt]} ${Sa}`):J,q=_.slice(0,-1),S=J=>P?J<3?`${q}o/a`:`${q}i/e`:_,C={pres:si(z==="essere"?"sono,sei,\xE8,siamo,siete,sono":"ho,hai,ha,abbiamo,avete,hanno"),impf:si(z==="essere"?"ero,eri,era,eravamo,eravate,erano":"avevo,avevi,aveva,avevamo,avevate,avevano"),cond:si(z==="essere"?"sarei,saresti,sarebbe,saremmo,sareste,sarebbero":"avrei,avresti,avrebbe,avremmo,avreste,avrebbero"),cong:si(z==="essere"?"sia,sia,sia,siamo,siate,siano":"abbia,abbia,abbia,abbiamo,abbiate,abbiano"),congimpf:si(z==="essere"?"fossi,fossi,fosse,fossimo,foste,fossero":"avessi,avessi,avesse,avessimo,aveste,avessero"),fut:si(z==="essere"?"sar\xF2,sarai,sar\xE0,saremo,sarete,saranno":"avr\xF2,avrai,avr\xE0,avremo,avrete,avranno")},O=J=>V(J.map((Sa,tt)=>`${Sa} ${S(tt)}`)),K=[{mood:"Indicativo",name:"Presente",en:"present",forms:V(g)},{mood:"Indicativo",name:"Passato prossimo",en:"present perfect",forms:O(C.pres)},{mood:"Indicativo",name:"Imperfetto",en:"imperfect",forms:V(m)},{mood:"Indicativo",name:"Trapassato prossimo",en:"pluperfect",forms:O(C.impf)},{mood:"Indicativo",name:"Passato remoto",en:"historic past",forms:V(k)},{mood:"Indicativo",name:"Futuro semplice",en:"future",forms:V(f)},{mood:"Indicativo",name:"Futuro anteriore",en:"future perfect",forms:O(C.fut)},{mood:"Condizionale",name:"Presente",en:"conditional",forms:V(h)},{mood:"Condizionale",name:"Passato",en:"past conditional",forms:O(C.cond)},{mood:"Congiuntivo",name:"Presente",en:"present subjunctive",forms:V(N)},{mood:"Congiuntivo",name:"Passato",en:"past subjunctive",forms:O(C.cong)},{mood:"Congiuntivo",name:"Imperfetto",en:"imperfect subjunctive",forms:V(R)},{mood:"Congiuntivo",name:"Trapassato",en:"pluperfect subjunctive",forms:O(C.congimpf)}],me=r.imp?r.imp:c==="are"?Qu(p,"a",c):g[1];r.imp&&!r.exact&&(me=l(r.imp));let Ee=(X=r.impVoi)!=null?X:g[4],pa=g[3],Pa=N[2];i&&(me=me+"ti",pa=pa+"ci",Ee=Ee+"vi",Pa="si "+Pa);let ui=[{person:"tu",form:me},{person:"Lei",form:Pa},{person:"noi",form:pa},{person:"voi",form:Ee}],bt=i?t.slice(0,-1)+"si":t,yt=!!r.impersonal;return{infinitive:bt,reflexive:i,aux:z,gerund:i?x+"si":x,pastParticiple:_,impersonal:yt,tenses:K,imperative:ui}}
-var D_=120,rP=new Set("sono sei \xE8 siamo siete ho hai ha abbiamo avete hanno posso puoi pu\xF2 possiamo potete possono devo devi deve dobbiamo dovete devono voglio vuoi vuole vogliamo volete vogliono faccio fai fa facciamo fate fanno chiamo chiami chiama sto stai sta stiamo state stanno vado vai va andiamo andate vanno".split(" ")),sP=/(?:^|[^\p{L}'’])(?:io|tu|lui|lei|noi|voi|loro|(?:il|lo|la|l['’]|i|gli|le|un|uno|una|un['’])\s*(?:\p{L}+\s+){0,2}\p{L}+|(?<=[\p{L},]\s)\p{Lu}\p{L}+)\s*$/u,R_=e=>sP.test(e),q_=/(?:^|[^\p{L}'’])(?:l['’])?(sono|sei|è|siamo|siete|ho|hai|ha|abbiamo|avete|hanno)\s+$/iu,j_=/(?:^|[^\p{L}'’])(il|lo|la|l['’]|i|gli|le|un|uno|una|un['’]|del|dello|della|dei|degli|delle|nel|nella|al|alla|sua|suo|mia|mio|tua|tuo|questa|questo|quella|quello|ogni)\s*$/iu;
-var jv=(e,a)=>/^\p{Lu}/u.test(a)?e.charAt(0).toUpperCase()+e.slice(1):e;
-var Ov=e=>e.includes("/")?[e.replace(/([oi])\/([ae])$/,"$1"),e.replace(/(\p{L})([oi])\/([ae])$/u,"$1$3")]:[e];
-function Wv(e){return e.bank.trim().split(`
-`).filter(a=>a.trim()).map((a,i)=>{let[t="",o="",n="",r="",s=""]=a.split("|").map(c=>c.trim()),l=o.split(" / ").map(c=>c.trim()),d=n?n.split(";").map(c=>c.trim()):[];return{id:`p:${e.id}:${i}`,type:d.length?"choice":"fill",source:"grammar",prompt:t,en:r||void 0,options:d.length?[l[0],...d]:void 0,answer:l[0],alt:l.slice(1),explain:s||void 0,stepId:e.id}})}
-function hP(e,a){return a.trim().split(`
-`).filter(i=>i.trim()).map((i,t)=>{let[o,n,r,s,l]=i.split(" | ").map(p=>(p!=null?p:"").trim()),d=n.split(" / ").map(p=>p.trim()),c=r?r.split(";").map(p=>p.trim()):[];return{id:`b:${e}:${t}`,type:c.length?"choice":"fill",source:"grammar",prompt:o,en:s||void 0,options:c.length?[d[0],...c]:void 0,answer:d[0],alt:d.slice(1),explain:l||void 0,stepId:e}})}
-var rd=[{label:"Io",person:0,g:"m"},{label:"Tu",person:1,g:"f"},{label:"Marco",person:2,g:"m"},{label:"Anna",person:2,g:"f"},{label:"Noi",person:3,g:"m",pl:!0},{label:"Voi",person:4,g:"m",pl:!0},{label:"I ragazzi",person:5,g:"m",pl:!0},{label:"Le ragazze",person:5,g:"f",pl:!0}];
-var $v=(e,a)=>e.replace(/(\w+?)([oi])\/([ae])\b/g,(i,t,o,n)=>t+(a==="m"?o:n)),gP=e=>e.includes("/")?[$v(e,"m"),$v(e,"f")]:[e];
-function fP(e,a,i){var o,n;let t=ao(e);return(n=(o=t==null?void 0:t.tenses.find(r=>r.mood===a&&r.name===i))==null?void 0:o.forms)!=null?n:null}
-function vP(e){var i;return(i={fare:"facendo",dire:"dicendo",bere:"bevendo"}[e])!=null?i:e.replace(/are$/,"ando").replace(/[ei]re$/,"endo")}
-function Mt(e,a,i,t,o,n){let r=[];return o.forEach(([s,l],d)=>{let c=fP(s,a,i);if(c)for(let p of[d%rd.length,(d+3)%rd.length]){let u=rd[p],v=c[u.person],g=$v(v,u.g),m=u.person!==2&&u.person!==5?gP(v):[g];r.push({id:`v:${e}:${s}:${d}:${p}`,type:"fill",source:"grammar",prompt:`${t?`${t} ${/^(Marco|Anna)$/.test(u.label)?u.label:u.label.toLowerCase()}`:u.label} ___ ${l}. (${s})`,answer:g,alt:m.filter(b=>b!==g),explain:`${n}: ${u.label.toLowerCase()} \u2192 ${m.join(" / ")}.`,stepId:e})}}),r}
-function bP(e,a){let i=["sto","stai","sta","stiamo","state","stanno"];return a.flatMap(([t,o],n)=>{let r=rd[n%rd.length],s=`${i[r.person]} ${vP(t)}`;return[{id:`v:${e}:${t}:${n}`,type:"fill",source:"grammar",prompt:`In questo momento ${/^(Marco|Anna)$/.test(r.label)?r.label:r.label.toLowerCase()} ___ ${o}. (stare + ${t})`,answer:s,explain:`Stare + gerund: ${s}.`,stepId:e}]})}
-var yP={g02:[...Mt("g02","Indicativo","Presente","",[["essere","a casa"],["essere","stanchi oggi"],["essere","in ritardo"]],"Essere, present"),...Mt("g02","Indicativo","Presente","",[["avere","fame"],["avere","un cane"],["avere","molti amici"]],"Avere, present")],g03:Mt("g03","Indicativo","Presente","",[["parlare","italiano"],["mangiare","la pasta"],["abitare","a Napoli"],["cucinare","la cena"],["studiare","la storia"],["ascoltare","la musica"],["comprare","il pane"],["lavorare","in un ristorante"],["cercare","le chiavi"],["pagare","il conto"],["guardare","la televisione"],["aspettare","l'autobus"],["giocare","a calcio"]],"Present of -are verbs"),g04:Mt("g04","Indicativo","Presente","",[["leggere","il men\xF9"],["prendere","un caff\xE8"],["scrivere","una lettera"],["vedere","il mare"],["dormire","fino alle nove"],["partire","domani"],["aprire","la finestra"],["capire","l'italiano"],["finire","il lavoro"],["preferire","la pizza"],["chiudere","la porta"],["sentire","la musica"],["spedire","un pacco"]],"Present of -ere and -ire verbs"),g10:Mt("g10","Indicativo","Presente","",[["andare","al mercato"],["fare","la spesa"],["venire","a cena"],["stare","bene"],["dire","la verit\xE0"],["uscire","stasera"],["bere","un caff\xE8"],["dare","una mano"],["sapere","la risposta"],["rimanere","a casa"],["tenere","il resto"]],"Irregular present"),g44:Mt("g44","Indicativo","Presente","",[["potere","venire domani"],["volere","mangiare una pizza"],["dovere","partire presto"],["potere","pagare con la carta"],["volere","imparare l'italiano"],["dovere","studiare di pi\xF9"],["potere","entrare"]],"Modal verb, present"),g13:Mt("g13","Indicativo","Presente","",[["alzarsi","presto"],["svegliarsi","alle sette"],["lavarsi","le mani"],["vestirsi","in fretta"],["divertirsi","molto"],["riposarsi","dopo pranzo"],["chiamarsi","come il nonno"],["sedersi","vicino alla finestra"]],"Reflexive verb, present"),g46:bP("g46",[["cucinare","la pasta"],["leggere","il giornale"],["dormire","sul divano"],["mangiare","una pizza"],["fare","la spesa"],["scrivere","un messaggio"],["bere","un caff\xE8"],["guardare","un film"],["studiare","la grammatica"],["dire","la verit\xE0"],["aspettare","il treno"],["scrivere","una mail"],["pulire","la cucina"],["giocare","a carte"],["ascoltare","la radio"],["dormire","ancora"],["preparare","la cena"],["leggere","un libro"],["bere","un t\xE8"],["lavorare","da casa"]]),g11:Mt("g11","Indicativo","Passato prossimo","Ieri",[["mangiare","una pizza"],["comprare","il pane"],["vedere","il film"],["fare","la spesa"],["leggere","il libro"],["scrivere","un messaggio"],["prendere","il treno"],["bere","un caff\xE8"],["capire","la lezione"],["aprire","la porta"]],"Passato prossimo with avere"),g12:Mt("g12","Indicativo","Passato prossimo","Ieri",[["andare","al mare"],["tornare","a casa tardi"],["partire","presto"],["arrivare","in ritardo"],["uscire","con gli amici"],["restare","a casa"],["venire","alla festa"],["alzarsi","alle sette"]],"Passato prossimo with essere"),g14:Mt("g14","Indicativo","Imperfetto","Ogni estate",[["abitare","al mare"],["giocare","in strada"],["mangiare","dalla nonna"],["andare","in Puglia"],["fare","colazione al bar"],["essere","felici"],["avere","molto tempo libero"],["leggere","molti fumetti"]],"Imperfetto"),g18:Mt("g18","Indicativo","Futuro semplice","Domani",[["andare","a Roma"],["fare","una torta"],["essere","a casa"],["avere","tempo"],["mangiare","fuori"],["venire","da noi"],["vedere","gli amici"],["partire","presto"]],"Simple future"),g23:Mt("g23","Condizionale","Presente","",[["volere","un caff\xE8, per favore"],["potere","aiutare"],["andare","volentieri in Sicilia"],["prendere","la pasta al pomodoro"],["fare","un viaggio in Italia"],["dovere","studiare di pi\xF9"],["preferire","un tavolo fuori"],["mangiare","volentieri un gelato"],["venire","volentieri con voi"],["avere","bisogno di aiuto"]],"Present conditional")},Ju={...G_,...B_},U_;
-for(let[e,a]of[...Object.entries(H_),...Object.entries(V_)])Ju[e]=`${(U_=Ju[e])!=null?U_:""}
-${a}`;
+/* shuffle */
 function li(e){let a=[...e];for(let i=a.length-1;i>0;i--){let t=Math.floor(Math.random()*(i+1));[a[i],a[t]]=[a[t],a[i]]}return a}
-var wP=(e,a,i)=>({id:`g:${a}:${i}`,type:e.kind,source:"grammar",prompt:e.prompt,en:e.en,options:e.options?li(e.options):void 0,answer:e.answer,alt:e.alt,explain:e.explain,stepId:a});
-var RSN={};
-var Rt=e=>{var a;return((a=e.stage)!=null?a:0)>=4};
-function _P(e,a=5){let i=e.filter(o=>!Rt(o)),t=i.length?i:e;return[...li(t)].sort((o,n)=>{var r,s;return((r=n.stage)!=null?r:0)-((s=o.stage)!=null?s:0)}).slice(0,a)}
 var Br="Creative Commons, source not recorded yet",tm=[{id:"luoghi",title:"Places & Travel",titleIt:"Luoghi e viaggi",blurb:"Cities, coasts and journeys, and the Italian you need on the road.",motif:"road",hue:"lapis",photo:{src:"images/3b520a86cea9.avif",alt:"The colourful houses of Positano climbing a green cliff above the blue sea",position:"center 50%",credit:"Bernard Gagnon, CC BY 4.0, via Wikimedia Commons",source:"https://commons.wikimedia.org/wiki/File:Positano_(Italy)_03.jpg"},soon:[]},{id:"storia",title:"History",titleIt:"Storia",blurb:"Emperors, artists and ordinary people, from Pompeii to the Renaissance.",motif:"column",hue:"terracotta",photo:{src:"images/475ece5c3673.avif",alt:"The Parthenon on the Acropolis of Athens against a deep blue sky",position:"center 40%",credit:Br},soon:[]},{id:"scienza",title:"Science & Technology",titleIt:"Scienza e tecnologia",blurb:"The discoveries and inventions that are changing how we live.",motif:"flask",hue:"olive",photo:{src:"images/73aef65e5eec.avif",alt:"Two young scientists in lab coats and safety glasses working with a pipette at a laboratory bench",position:"center 40%",credit:Br},soon:[]},{id:"business",title:"Business",titleIt:"Economia e impresa",blurb:"Brands, founders and the stories behind famous products.",motif:"bag",hue:"gold",photo:{src:"images/075d0ac2018a.avif",alt:"A stack of coins on colourful banknotes",position:"center 55%",credit:Br},soon:[]},{id:"cultura",title:"Culture & Cuisine",titleIt:"Cultura e cucina",blurb:"Food, fashion and traditions, and why Italians care so much about them.",motif:"cup",hue:"lapis",photo:{src:"images/c856ce7107e0.avif",alt:"A pizza with tomatoes, olives, basil and cured ham",position:"center 50%",credit:Br},soon:[]},{id:"natura",title:"Nature",titleIt:"Natura",blurb:"Volcanoes, islands, animals and the deep history of our planet.",motif:"leaf",hue:"olive",photo:{src:"images/8831729f0520.avif",alt:"A Tyrannosaurus rex in a forest of ferns and conifers, with mountains behind",position:"center 35%",credit:"AI-generated illustration"},soon:[]},{id:"filosofia",title:"Philosophy & Psychology",titleIt:"Filosofia e psicologia",blurb:"Big questions, from the thinkers of ancient Athens to the science of the mind.",motif:"column",hue:"gold",photo:{src:"images/2c742f916d27.avif",alt:"Raphael's fresco The School of Athens: philosophers talking under a great arched hall",position:"center 40%",credit:"Raphael, The School of Athens, public domain, via Wikimedia Commons",source:"https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg"},soon:[]},{id:"miti",title:"Myths & Legends",titleIt:"Miti e leggende",blurb:"Gods, heroes and monsters, from Rome's she-wolf to the legends of every town.",motif:"mask",hue:"terracotta",photo:{src:"images/2014e010c233.avif",alt:"The bronze Capitoline She-wolf feeding the twins Romulus and Remus",position:"center 45%",credit:"Daderot, public domain, via Wikimedia Commons",source:"https://commons.wikimedia.org/wiki/File:Capitoline_she-wolf_-_Musei_Capitolini_-_Rome,_Italy_-_DSC05797.jpg"},soon:[]},{id:"arte",title:"Art & Literature",titleIt:"Arte e letteratura",blurb:"Painters and poets, from Dante and Botticelli to Elena Ferrante: the works that shaped Italy and the world.",motif:"book",hue:"gold",soon:[],photo:{src:"images/sv-hayez.avif",alt:"A painting: a man in a brown cloak and hat kisses a woman in a pale blue silk dress",position:"center 35%",credit:"Francesco Hayez, «Il bacio», 1859, Wikimedia Commons",license:"Public domain",source:"https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg"},classics:["pinocchio"]},{id:"pop",title:"Film, Music & Pop Culture",titleIt:"Cinema, musica e cultura pop",blurb:"Films, songs, series and the dragons, vampires and robots we all know: the stories behind the stories we love.",motif:"star",hue:"lapis",photo:{src:"images/topic-pop.jpg",alt:"A singer in a long golden dress on a rock on a concert stage, with red sparks of light all around her",position:"center 40%",credit:"Wojciech Pędzich, Wikimedia Commons",license:"CC BY 4.0",source:"https://commons.wikimedia.org/wiki/File:Alyona_alyona_and_Jerry_Heil,_final,,_Eurovision_2024_08.jpg"},soon:[]},{id:"sport",title:"Sports",titleIt:"Sport",blurb:"Football, cycling, Formula 1 and the passions that stop a whole country.",motif:"road",hue:"olive",soon:[],photo:{src:"images/1a91890e368b.avif",alt:"A tennis player in a blue shirt tossing the ball up to serve on a red clay court",position:"center 30%",credit:Br}},{id:"attualita",title:"Current Affairs",titleIt:"Attualità",blurb:"Politics, power and the news behind the headlines, in Italy and around the world.",motif:"compass",hue:"terracotta",soon:[],photo:{src:"images/47c2a4d8ff2d.avif",alt:"A politician speaking at a lectern, in front of a glowing red market chart",position:"center 30%",credit:Br},comingSoon:!0}],tr=e=>tm.find(a=>a.id===e),om=e=>[...da.filter(a=>a.topicId===e),...da.filter(a=>{var i;return(i=a.alsoIn)==null?void 0:i.includes(e)})];
 var Vv=E(F()),AP={wolf:"M10 40 L14 12 L22 22 L30 22 L38 12 L42 40 L26 46 Z M20 30 h3 M29 30 h3 M24 38 L26 40 L28 38",column:"M12 8 H40 M14 12 H38 M16 12 V40 M22 12 V40 M30 12 V40 M36 12 V40 M12 40 H40 M10 44 H42",laurel:"M26 44 C14 38 10 26 14 12 M26 44 C38 38 42 26 38 12 M14 18 C9 17 8 13 9 11 C12 12 14 14 14 18 M13 26 C8 26 6 22 6 20 C10 20 12 22 13 26 M17 34 C12 35 10 32 9 30 C13 29 15 31 17 34 M38 18 C43 17 44 13 43 11 C40 12 38 14 38 18 M39 26 C44 26 46 22 46 20 C42 20 40 22 39 26 M35 34 C40 35 42 32 43 30 C39 29 37 31 35 34",arch:"M8 44 V22 A18 18 0 0 1 44 22 V44 M16 44 V24 A10 10 0 0 1 36 24 V44 M6 44 H46",coin:"M26 6 A20 20 0 1 0 26.01 6 Z M26 11 A15 15 0 1 0 26.01 11 Z M22 18 C26 16 30 18 30 22 C30 26 27 27 27 30 L30 34 H21 C23 31 22 28 21 26 C19 23 19 20 22 18 Z",amphora:"M20 6 H32 M22 6 V12 C14 16 12 26 16 34 C18 38 22 42 26 46 C30 42 34 38 36 34 C40 26 38 16 30 12 V6 M22 12 C16 12 14 18 18 20 M30 12 C36 12 38 18 34 20 M16 26 H36",helmet:"M10 34 C10 20 18 12 26 12 C34 12 42 20 42 34 H34 V42 H18 V34 Z M18 34 V26 H34 V34 M26 12 C26 8 30 4 38 4 C34 6 32 10 32 14",aqueduct:"M4 14 H48 M4 20 H48 M4 20 V44 M48 20 V44 M8 44 V30 A6 6 0 0 1 20 30 V44 M20 44 V30 A6 6 0 0 1 32 30 V44 M32 44 V30 A6 6 0 0 1 44 30 V44 M2 44 H50",colosseum:"M6 18 C6 12 46 12 46 18 V40 C46 46 6 46 6 40 Z M6 26 C6 32 46 32 46 26 M6 34 C6 40 46 40 46 34 M12 20 V24 M20 21 V25 M28 21 V25 M36 21 V25 M42 20 V24",scroll:"M12 10 H40 C44 10 44 18 40 18 H12 M12 10 C8 10 8 18 12 18 V40 C12 44 20 44 20 40 V38 H44 V40 C44 44 40 44 40 44 H16 M18 24 H36 M18 30 H34",volcano:"M4 44 L20 20 H32 L48 44 Z M20 20 C22 24 30 24 32 20 M24 16 C22 10 26 8 24 4 M30 14 C30 10 34 8 34 4 M18 12 C16 8 18 6 16 2",road:"M20 4 L6 46 M32 4 L46 46 M26 8 V12 M26 18 V24 M26 30 V38 M26 42 V46",dome:"M8 42 H44 M10 42 V36 H42 V42 M12 36 C12 20 20 12 26 12 C32 12 40 20 40 36 M26 12 V6 M23 6 H29 M19 36 C19 24 22 16 26 12 M33 36 C33 24 30 16 26 12",palette:"M26 6 C12 6 4 16 6 28 C8 40 20 46 30 44 C34 43 34 38 30 36 C27 34 29 30 33 30 H40 C46 30 48 24 46 18 C42 10 34 6 26 6 Z M16 18 A3 3 0 1 0 16.01 18 M26 13 A3 3 0 1 0 26.01 13 M36 17 A3 3 0 1 0 36.01 17 M14 30 A3 3 0 1 0 14.01 30",lily:"M26 6 C20 14 20 24 26 30 C32 24 32 14 26 6 Z M26 30 C20 24 10 22 8 30 C12 28 18 30 22 34 M26 30 C32 24 42 22 44 30 C40 28 34 30 30 34 M18 34 H34 M26 34 V46 M20 46 H32",compass:"M26 4 V10 M26 10 A4 4 0 1 0 26.01 10 M24 14 L12 46 M28 14 L40 46 M17 32 Q26 38 35 32",book:"M26 12 C20 8 12 8 6 10 V42 C12 40 20 40 26 44 C32 40 40 40 46 42 V10 C40 8 32 8 26 12 Z M26 12 V44 M11 18 H21 M11 24 H21 M31 18 H41 M31 24 H41",star:"M26 4 L30 20 L46 24 L30 28 L26 46 L22 28 L6 24 L22 20 Z",mask:"M8 10 C18 14 34 14 44 10 C46 26 40 42 26 44 C12 42 6 26 8 10 Z M16 22 C18 20 22 20 24 22 M28 22 C30 20 34 20 36 22 M18 34 Q26 40 34 34",ship:"M6 34 H46 L40 44 H12 Z M26 34 V6 M26 8 L40 28 H26 M26 12 L14 28 H26",dna:"M16 4 C16 18 36 20 36 26 C36 32 16 34 16 48 M36 4 C36 18 16 20 16 26 M16 26 C16 32 36 34 36 48 M19 10 H33 M21 16 H31 M21 36 H31 M19 42 H33",flask:"M20 6 H32 M22 6 V20 L10 42 C9 45 11 46 14 46 H38 C41 46 43 45 42 42 L30 20 V6 M15 34 H37 M20 40 A1.5 1.5 0 1 0 20.01 40 M30 38 A1.5 1.5 0 1 0 30.01 38",leaf:"M10 42 C10 22 22 8 44 8 C44 30 32 42 12 42 Z M10 42 L34 18 M20 32 H28 M26 26 V18",bag:"M10 18 H42 L40 46 H12 Z M18 18 V14 C18 6 34 6 34 14 V18 M18 24 V26 M34 24 V26",snow:"M26 4 V48 M7 15 L45 37 M7 37 L45 15 M22 8 L26 12 L30 8 M22 44 L26 40 L30 44 M8 21 L13 18 L12 13 M44 31 L39 34 L40 39 M8 31 L13 34 L12 39 M44 21 L39 18 L40 13",cup:"M10 18 H38 V30 C38 38 32 42 24 42 C16 42 10 38 10 30 Z M38 22 H42 C46 22 46 30 42 30 H38 M6 46 H42 M18 12 C18 9 21 8 20 4 M26 12 C26 9 29 8 28 4",glasses:"M6 26 H46 M8 26 C8 34 12 38 17 38 C22 38 24 34 24 28 M28 28 C28 34 30 38 35 38 C40 38 44 34 44 26 M24 28 C25 26 27 26 28 28 M6 26 L4 20 M46 26 L48 20",gear:"M26 16 A10 10 0 1 0 26.01 16 M26 22 A4 4 0 1 0 26.01 22 M26 4 V10 M26 42 V48 M4 26 H10 M42 26 H48 M10 10 L14 14 M38 38 L42 42 M42 10 L38 14 M14 38 L10 42",crown:"M6 38 L10 14 L19 26 L26 10 L33 26 L42 14 L46 38 Z M6 44 H46 M26 30 A2 2 0 1 0 26.01 30"};
 function on({name:e,className:a}){return(0,Vv.jsx)("svg",{className:a,viewBox:"0 0 52 52",fill:"none",stroke:"currentColor",strokeWidth:"1.8",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:(0,Vv.jsx)("path",{d:AP[e]})})}
-function nm(e,a){let i=e.modules.filter(s=>!s.comingSoon);let t=s=>Object.keys(a.results).some(l=>l.startsWith(`${e.id}/${s}@`)),o=i.filter(s=>t(s.id)).length,n=o>0||i.some(s=>il(s).some(l=>{var d,c,p;return((p=(c=(d=a.journeys)==null?void 0:d[l.id])==null?void 0:c.stage)!=null?p:0)>0}));return{done:o,total:i.length,started:n}}
+function nm(e){let i=e.modules.filter(s=>!s.comingSoon),s=llSum(e.id);return{done:s?s.n:0,total:i.length,started:!!s&&s.any}}
 var rm=E(we());
 var TP=new Set("a an and are as at be by for from how i in is it me my of on or the to what who why with about do does we you your can any some course courses learn learning italian il lo la i gli le un una di da del della e che per con su".split(" ")),LP=[["food","cook","cooking","cuisine","recipe","eat","eating","dish","kitchen","cucina","ricetta","mangiare","cibo","pasta","pizza"],["war","battle","army","soldier","military","guerra","battaglia","esercito"],["space","star","planet","astronomy","universe","cosmo","stelle","spazio","telescope"],["money","finance","economy","business","company","brand","soldi","denaro","azienda"],["god","gods","myth","mythology","legend","religion","mito","miti","leggenda"],["rome","roman","romans","roma","romani","empire","impero","caesar","cesare","gladiator","gladiators","gladiatore","gladiatori","colosseum","colosseo"],["greece","greek","greeks","grecia","greci","athens"],["egypt","egyptian","egitto","pharaoh","faraone","pyramid","piramide"],["mind","psychology","brain","psicologia","mente","cervello","behaviour","behavior"],["crime","mafia","criminal","crimine","murder","spy","spionaggio"],["love","sex","romance","amore","sesso","seduction"],["art","painting","painter","arte","pittura","artist","renaissance","rinascimento"],["science","scienza","physics","biology","chemistry","experiment"],["technology","tech","computer","robot","ai","tecnologia","machine","invention","inventions"],["animal","animals","animale","animali","nature","natura","wildlife"],["dinosaur","dinosaurs","dinosauro","dinosauri","fossil"],["volcano","volcanoes","vulcano","vulcani","eruption","vesuvius","vesuvio"],["sport","sports","football","calcio","racing","formula"],["fashion","moda","clothes","style","design"],["philosophy","filosofia","ethics","morality","moral","philosopher"],["death","dead","afterlife","underworld","morte","morti","oltretomba"],["dragon","dragons","drago","draghi"],["cheese","formaggio","formaggi"],["ice cream","gelato"],["history","storia","ancient","historical"],["travel","journey","adventure","explore","exploration","viaggio","avventura","expedition"],["survive","survival","sopravvivere","sopravvivi","island","isola"],["vampire","vampires","vampiro","vampiri"],["witch","witches","strega","streghe","magic","magia"],["health","body","medicine","salute","corpo","organ","organs","organi"],["cold","ice","freddo","ghiaccio","antarctica","antartide","polar"]],zP=e=>e.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 function Yv(e){if(e.length<=3)return e;for(let a of["ations","ation","ing","ies","es","ed","s"])if(e.length-a.length>=4&&e.endsWith(a))return a==="ies"?e.slice(0,-3)+"y":e.slice(0,-a.length);return e.length>=5&&/[aeio]$/.test(e)?e.slice(0,-1):e}
@@ -173,7 +148,7 @@ var Oe=E(F()),hE=["Indicativo","Condizionale","Congiuntivo","Imperativo"],n2="ch
 var ENI={be:["was","were"],have:["had"],do:["did"],go:["went"],make:["made"],say:["said"],see:["saw"],come:["came"],give:["gave"],take:["took"],eat:["ate"],drink:["drank"],sleep:["slept"],write:["wrote"],read:["read"],buy:["bought"],leave:["left"],find:["found"],know:["knew"],think:["thought"],begin:["began"],run:["ran"],sit:["sat"],stand:["stood"],speak:["spoke"],tell:["told"],bring:["brought"],pay:["paid"],lose:["lost"],meet:["met"],send:["sent"],sell:["sold"],feel:["felt"],keep:["kept"],hear:["heard"],wake:["woke"],get:["got"],win:["won"],understand:["understood"],wear:["wore"],choose:["chose"],forget:["forgot"],drive:["drove"],fall:["fell"],put:["put"],cut:["cut"],hold:["held"],teach:["taught"],catch:["caught"],fight:["fought"],build:["built"],sing:["sang"],swim:["swam"],break:["broke"],become:["became"],want:["wanted"],can:["could"],must:["had to"]};
 function enConj(e){if(!e)return null;let a=e.split(/[,;(\/]/)[0].replace(/^to\s+/i,"").trim().toLowerCase();if(!a||/\s{3,}/.test(a))return null;let i=a.split(" "),t=i[0],o=i.slice(1).join(" "),j=(c,l)=>[c,l].filter(Boolean).join(" ").trim(),n=t==="have"?"has":t==="be"?"is":t==="do"?"does":t==="go"?"goes":/(s|sh|ch|x|z|o)$/.test(t)?t+"es":/[^aeiou]y$/.test(t)?t.slice(0,-1)+"ies":t+"s",r=ENI[t]?ENI[t][0]:/e$/.test(t)?t+"d":/[^aeiou]y$/.test(t)?t.slice(0,-1)+"ied":t+"ed",s=ENI[t]&&ENI[t][1]?ENI[t][1]:r,P=t==="be"?["I am","you are","he/she is","we are","you all are","they are"]:["I "+j(t,o),"you "+j(t,o),"he/she "+j(n,o),"we "+j(t,o),"you all "+j(t,o),"they "+j(t,o)],A=t==="be"?["I was","you were","he/she was","we were","you all were","they were"]:["I","you","he/she","we","you all","they"].map(c=>c+" "+j(r,o)),w=["I","you","he/she","we","you all","they"];return{Present:P,Past:A,"Used to":w.map(c=>c+" used to "+j(t,o)),Future:w.map(c=>c+" will "+j(t,o)),Would:w.map(c=>c+" would "+j(t,o)),inf:"to "+j(t,o)}}
 var VT5=[["Present","Indicativo","Presente"],["Past","Indicativo","Passato prossimo"],["Used to","Indicativo","Imperfetto"],["Future","Indicativo","Futuro semplice"],["Would","Condizionale","Presente"]];
-function Km({lemma:e,form:a,onClose:i}){let{state:kmS}=oe(),kmL=(()=>{try{return Ki(kmS)}catch{return"B1"}})(),t=(0,es.useMemo)(()=>ao(e),[e]),o=je(),n=(a!=null?a:"").toLowerCase(),r=(0,es.useMemo)(()=>{if(!t||!n)return"Indicativo";for(let c of t.tenses)if(c.forms.some(p=>Ym(p,n)))return c.mood;return t.imperative.some(c=>Ym(c.form,n))?"Imperativo":"Indicativo"},[t,n]),[s,l]=(0,es.useState)(r),vt5=t?VT5.slice(0,{A1:2,A2:3}[kmL]||5).map(([c,m,q])=>({k:c,tn:t.tenses.find(z=>z.mood===m&&z.name===q)})).filter(c=>c.tn):[],vi0=Math.max(0,vt5.findIndex(c=>n&&c.tn.forms.some(p=>Ym(p,n)))),[vk,setVk]=(0,es.useState)(vi0),vFound=vt5.some(c=>n&&c.tn.forms.some(p=>Ym(p,n))),[more,setMore]=(0,es.useState)(!!n&&!vFound&&!!t&&(t.tenses.some(c=>c.forms.some(p=>Ym(p,n)))||t.imperative.some(c=>Ym(c.form,n)))),vAo=t?Ao(t.infinitive):null,vEn=vAo?enConj(vAo.en):null;if((0,es.useEffect)(()=>{let c=p=>p.key==="Escape"&&i();return window.addEventListener("keydown",c),()=>window.removeEventListener("keydown",c)},[i]),!t)return null;let d=t.impersonal?[2]:[0,1,2,3,4,5];return(0,Oe.jsx)("div",{className:"modal-back verbs-back",onClick:i,children:(0,Oe.jsxs)("div",{className:"card modal verbs",role:"dialog","aria-label":`All tenses of ${t.infinitive}`,onClick:c=>c.stopPropagation(),children:[(0,Oe.jsxs)("div",{className:"row verbs-head",children:[(0,Oe.jsxs)("div",{children:[(0,Oe.jsx)("div",{className:"eyebrow",children:more?"All tenses":"Verb forms"}),(0,Oe.jsxs)("h3",{className:"serif",children:[t.infinitive,o&&(0,Oe.jsx)("button",{className:"icon-btn","aria-label":"Pronounce",onClick:()=>xe(t.infinitive,.8),children:(0,Oe.jsx)(Ne,{})})]}),vEn&&(0,Oe.jsx)("p",{className:"muted",style:{margin:"2px 0 0"},children:vEn.inf})]}),(0,Oe.jsx)("span",{className:"spacer"}),(0,Oe.jsx)("button",{className:"icon-btn","aria-label":"Close",onClick:i,children:"\u2715"})]}),!more&&vt5.length>0?(0,Oe.jsxs)(Oe.Fragment,{children:[(0,Oe.jsx)("div",{className:"row chips",role:"tablist",children:vt5.map((c,q)=>(0,Oe.jsx)("button",{role:"tab","aria-selected":vk===q,className:`chip ${vk===q?"on":""}`,onClick:()=>setVk(q),children:c.k},c.k))}),(0,Oe.jsx)("div",{className:"vrows",children:d.map(p=>{let c=(vt5[vk]||vt5[0]);return(0,Oe.jsxs)("div",{className:`vrow ${Ym(c.tn.forms[p],n)?"hit":""}`,children:[(0,Oe.jsx)("span",{className:"vp",children:t.impersonal?"":qv[p]}),(0,Oe.jsx)("span",{className:"vf serif",children:c.tn.forms[p]}),vEn&&(0,Oe.jsx)("span",{className:"ve",children:t.impersonal?vEn[c.k][2]:vEn[c.k][p]})]},p)})}),null]}):(0,Oe.jsxs)(Oe.Fragment,{children:[vt5.length>0&&(0,Oe.jsx)("button",{className:"link-btn small",style:{marginBottom:8},onClick:()=>setMore(!1),children:"\u2190 Back to the main forms"}),(0,Oe.jsx)("div",{className:"row chips",role:"tablist",children:hE.map(c=>(0,Oe.jsx)("button",{role:"tab","aria-selected":s===c,className:`chip ${s===c?"on":""}`,onClick:()=>l(c),children:c},c))}),s==="Imperativo"?(0,Oe.jsx)("div",{className:"tense-grid",children:(0,Oe.jsxs)("div",{className:"tense",children:[(0,Oe.jsx)("h4",{children:"Imperativo"}),(0,Oe.jsx)("table",{children:(0,Oe.jsx)("tbody",{children:t.imperative.map(c=>(0,Oe.jsxs)("tr",{className:Ym(c.form,n)?"hit":"",children:[(0,Oe.jsx)("td",{className:"muted",children:c.person}),(0,Oe.jsx)("td",{children:c.form})]},c.person))})}),(0,Oe.jsxs)("p",{className:"small muted",children:["Negative tu form: non + infinitive (non ",t.reflexive?t.infinitive.replace(/si$/,"ti"):t.infinitive,")."]})]})}):(0,Oe.jsx)("div",{className:"tense-grid",children:t.tenses.filter(c=>c.mood===s&&(["Indicativo/Presente","Indicativo/Passato prossimo","Indicativo/Imperfetto","Indicativo/Futuro semplice","Condizionale/Presente","Congiuntivo/Presente","Congiuntivo/Imperfetto"].includes(c.mood+"/"+c.name)||c.forms.some(p=>Ym(p,n)))).map(c=>(0,Oe.jsxs)("div",{className:"tense",children:[(0,Oe.jsxs)("h4",{children:[c.name," ",(0,Oe.jsx)("span",{className:"muted small",children:c.en}),o&&(0,Oe.jsx)("button",{className:"say","aria-label":`Listen to the ${c.en}`,onClick:()=>xe(d.map(p=>gE(c.mood,p,c.forms[p])).join(", "),.85),children:(0,Oe.jsx)(Ne,{size:15})})]}),(0,Oe.jsx)("table",{children:(0,Oe.jsx)("tbody",{children:d.map(p=>(0,Oe.jsxs)("tr",{className:Ym(c.forms[p],n)?"hit":"",children:[(0,Oe.jsxs)("td",{className:"muted",children:[c.mood==="Congiuntivo"&&n2,t.impersonal?"":qv[p]]}),(0,Oe.jsx)("td",{children:c.forms[p]})]},p))})})]},c.name))})]}),n&&(0,Oe.jsxs)("p",{className:"small muted",children:["The form from the text, \xAB",a,"\xBB, is highlighted."]})]})})}
+function Km({lemma:e,form:a,onClose:i}){let{state:kmS}=oe(),kmL=(()=>{try{return llLevel(kmS)}catch{return"B1"}})(),t=(0,es.useMemo)(()=>ao(e),[e]),o=je(),n=(a!=null?a:"").toLowerCase(),r=(0,es.useMemo)(()=>{if(!t||!n)return"Indicativo";for(let c of t.tenses)if(c.forms.some(p=>Ym(p,n)))return c.mood;return t.imperative.some(c=>Ym(c.form,n))?"Imperativo":"Indicativo"},[t,n]),[s,l]=(0,es.useState)(r),vt5=t?VT5.slice(0,{A1:2,A2:3}[kmL]||5).map(([c,m,q])=>({k:c,tn:t.tenses.find(z=>z.mood===m&&z.name===q)})).filter(c=>c.tn):[],vi0=Math.max(0,vt5.findIndex(c=>n&&c.tn.forms.some(p=>Ym(p,n)))),[vk,setVk]=(0,es.useState)(vi0),vFound=vt5.some(c=>n&&c.tn.forms.some(p=>Ym(p,n))),[more,setMore]=(0,es.useState)(!!n&&!vFound&&!!t&&(t.tenses.some(c=>c.forms.some(p=>Ym(p,n)))||t.imperative.some(c=>Ym(c.form,n)))),vAo=t?Ao(t.infinitive):null,vEn=vAo?enConj(vAo.en):null;if((0,es.useEffect)(()=>{let c=p=>p.key==="Escape"&&i();return window.addEventListener("keydown",c),()=>window.removeEventListener("keydown",c)},[i]),!t)return null;let d=t.impersonal?[2]:[0,1,2,3,4,5];return(0,Oe.jsx)("div",{className:"modal-back verbs-back",onClick:i,children:(0,Oe.jsxs)("div",{className:"card modal verbs",role:"dialog","aria-label":`All tenses of ${t.infinitive}`,onClick:c=>c.stopPropagation(),children:[(0,Oe.jsxs)("div",{className:"row verbs-head",children:[(0,Oe.jsxs)("div",{children:[(0,Oe.jsx)("div",{className:"eyebrow",children:more?"All tenses":"Verb forms"}),(0,Oe.jsxs)("h3",{className:"serif",children:[t.infinitive,o&&(0,Oe.jsx)("button",{className:"icon-btn","aria-label":"Pronounce",onClick:()=>xe(t.infinitive,.8),children:(0,Oe.jsx)(Ne,{})})]}),vEn&&(0,Oe.jsx)("p",{className:"muted",style:{margin:"2px 0 0"},children:vEn.inf})]}),(0,Oe.jsx)("span",{className:"spacer"}),(0,Oe.jsx)("button",{className:"icon-btn","aria-label":"Close",onClick:i,children:"\u2715"})]}),!more&&vt5.length>0?(0,Oe.jsxs)(Oe.Fragment,{children:[(0,Oe.jsx)("div",{className:"row chips",role:"tablist",children:vt5.map((c,q)=>(0,Oe.jsx)("button",{role:"tab","aria-selected":vk===q,className:`chip ${vk===q?"on":""}`,onClick:()=>setVk(q),children:c.k},c.k))}),(0,Oe.jsx)("div",{className:"vrows",children:d.map(p=>{let c=(vt5[vk]||vt5[0]);return(0,Oe.jsxs)("div",{className:`vrow ${Ym(c.tn.forms[p],n)?"hit":""}`,children:[(0,Oe.jsx)("span",{className:"vp",children:t.impersonal?"":qv[p]}),(0,Oe.jsx)("span",{className:"vf serif",children:c.tn.forms[p]}),vEn&&(0,Oe.jsx)("span",{className:"ve",children:t.impersonal?vEn[c.k][2]:vEn[c.k][p]})]},p)})}),null]}):(0,Oe.jsxs)(Oe.Fragment,{children:[vt5.length>0&&(0,Oe.jsx)("button",{className:"link-btn small",style:{marginBottom:8},onClick:()=>setMore(!1),children:"\u2190 Back to the main forms"}),(0,Oe.jsx)("div",{className:"row chips",role:"tablist",children:hE.map(c=>(0,Oe.jsx)("button",{role:"tab","aria-selected":s===c,className:`chip ${s===c?"on":""}`,onClick:()=>l(c),children:c},c))}),s==="Imperativo"?(0,Oe.jsx)("div",{className:"tense-grid",children:(0,Oe.jsxs)("div",{className:"tense",children:[(0,Oe.jsx)("h4",{children:"Imperativo"}),(0,Oe.jsx)("table",{children:(0,Oe.jsx)("tbody",{children:t.imperative.map(c=>(0,Oe.jsxs)("tr",{className:Ym(c.form,n)?"hit":"",children:[(0,Oe.jsx)("td",{className:"muted",children:c.person}),(0,Oe.jsx)("td",{children:c.form})]},c.person))})}),(0,Oe.jsxs)("p",{className:"small muted",children:["Negative tu form: non + infinitive (non ",t.reflexive?t.infinitive.replace(/si$/,"ti"):t.infinitive,")."]})]})}):(0,Oe.jsx)("div",{className:"tense-grid",children:t.tenses.filter(c=>c.mood===s&&(["Indicativo/Presente","Indicativo/Passato prossimo","Indicativo/Imperfetto","Indicativo/Futuro semplice","Condizionale/Presente","Congiuntivo/Presente","Congiuntivo/Imperfetto"].includes(c.mood+"/"+c.name)||c.forms.some(p=>Ym(p,n)))).map(c=>(0,Oe.jsxs)("div",{className:"tense",children:[(0,Oe.jsxs)("h4",{children:[c.name," ",(0,Oe.jsx)("span",{className:"muted small",children:c.en}),o&&(0,Oe.jsx)("button",{className:"say","aria-label":`Listen to the ${c.en}`,onClick:()=>xe(d.map(p=>gE(c.mood,p,c.forms[p])).join(", "),.85),children:(0,Oe.jsx)(Ne,{size:15})})]}),(0,Oe.jsx)("table",{children:(0,Oe.jsx)("tbody",{children:d.map(p=>(0,Oe.jsxs)("tr",{className:Ym(c.forms[p],n)?"hit":"",children:[(0,Oe.jsxs)("td",{className:"muted",children:[c.mood==="Congiuntivo"&&n2,t.impersonal?"":qv[p]]}),(0,Oe.jsx)("td",{children:c.forms[p]})]},p))})})]},c.name))})]}),n&&(0,Oe.jsxs)("p",{className:"small muted",children:["The form from the text, \xAB",a,"\xBB, is highlighted."]})]})})}
 function gE(e,a,i){let t=qv[a].replace("lui/lei","lui");return(e==="Congiuntivo"?n2:"")+t+" "+i.replace(/ \(.*\)/,"").replace(/o\/a/,"o").replace(/i\/e/,"i")}
 function Ym(e,a){return a?e.toLowerCase().replace(/[()]/g,"").split(/[\s]+/).some(i=>i===a||i.split("/")[0]===a||fE(i).includes(a)):!1}
 function fE(e){let a=e.match(/^(.*)([oi])\/([ae])$/);return a?[a[1]+a[2],a[1]+a[3]]:[e]}
@@ -181,1641 +156,7 @@ var db=E(we());
 var Ma=E(F());
 function Jm(e,a,i){let[t,o]=a<=i?[a,i]:[i,a];return e.slice(t,o+1).map(n=>n.text).join("").replace(/\s+/g," ").replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g,"").trim()}
 function Xm({onCancel:e}){return(0,Ma.jsxs)("div",{className:"phrase-banner",role:"status",children:[(0,Ma.jsxs)("span",{children:[(0,Ma.jsx)("b",{children:"Saving a phrase:"})," now tap the last word of the phrase in the same sentence."]}),(0,Ma.jsx)("button",{className:"link-btn",onClick:e,children:"Cancel"})]})}
-function Zm({phrase:e,sentence:a,sentenceEn:i,courseId:t,onClose:o}){let{addCard:n,state:r}=oe(),s=je(),l=e.toLowerCase(),[d,c]=(0,db.useState)(""),[p,u]=(0,db.useState)(!!r.cards[l]);return(0,Ma.jsx)("div",{className:"modal-back",onClick:o,children:(0,Ma.jsxs)("div",{className:"card modal phrase-saver",role:"dialog","aria-label":`Save the phrase \xAB${e}\xBB`,onClick:v=>v.stopPropagation(),children:[(0,Ma.jsx)("p",{className:"eyebrow",children:"Save a phrase"}),(0,Ma.jsxs)("p",{className:"phrase-it serif",children:[e," ",s&&(0,Ma.jsx)("button",{className:"icon-btn sm","aria-label":"Pronounce the phrase",onClick:()=>xe(e,.8),children:(0,Ma.jsx)(Ne,{size:15})})]}),(0,Ma.jsx)("p",{className:"small muted",style:{margin:"0 0 4px"},children:"In the story:"}),(0,Ma.jsx)("p",{className:"serif",style:{margin:0},children:a}),(0,Ma.jsx)("p",{className:"small muted",children:i}),(0,Ma.jsx)("label",{className:"small",htmlFor:"phrase-meaning",children:"What does it mean here?"}),(0,Ma.jsx)("input",{id:"phrase-meaning",className:"input",value:d,placeholder:"e.g. to need",onChange:v=>c(v.target.value),disabled:p}),null,(0,Ma.jsxs)("div",{className:"row",children:[(0,Ma.jsx)("button",{className:"btn ghost sm",onClick:o,children:p?"Close":"Cancel"}),(0,Ma.jsx)("span",{className:"spacer"}),(0,Ma.jsx)("button",{className:"btn accent sm",disabled:p||!d.trim(),onClick:()=>{n(l,d.trim(),{kind:"phrase",example:a,sentenceEn:i,courseId:t}),u(!0)},children:p?"In My Words \u2713":"Save to My Words"})]})]})})}
-var d2=`
-io|I
-tu|you
-lui|he
-lei|she
-noi|we
-voi|you (plural)
-loro|they
-mi|me, myself
-ti|you, yourself
-si|himself, herself, oneself
-ci|us; there
-vi|you (plural)
-mio|my
-tuo|your
-suo|his, her
-nostro|our
-vostro|your (plural)
-questo|this
-quello|that
-tutto|all, everything
-niente|nothing
-qualcosa|something
-qualcuno|someone
-chi|who
-che|that, what
-cosa|what; thing
-quale|which
-quanto|how much
-dove|where
-quando|when
-come|how; like
-perch\xE9|why; because
-il|the
-lo|the; it, him
-la|the; it, her
-i|the (plural)
-gli|the (plural); to him
-le|the (plural); to her
-un|a, an
-uno|a, an; one
-una|a, an; one
-e|and
-o|or
-ma|but
-per\xF2|however
-anche|also, too
-non|not
-s\xEC|yes
-no|no
-di|of
-a|to, at
-da|from
-in|in
-con|with
-su|on
-per|for
-tra|between
-fra|between; in (time)
-essere|to be
-avere|to have
-fare|to do, to make
-andare|to go
-venire|to come
-stare|to stay; to be
-dare|to give
-dire|to say
-sapere|to know
-potere|can, to be able to
-volere|to want
-dovere|must, to have to
-parlare|to speak
-ascoltare|to listen
-sentire|to hear, to feel
-vedere|to see
-guardare|to look, to watch
-leggere|to read
-scrivere|to write
-capire|to understand
-conoscere|to know, to meet
-pensare|to think
-credere|to believe
-chiedere|to ask
-rispondere|to answer
-trovare|to find
-cercare|to look for
-prendere|to take
-mettere|to put
-lasciare|to leave
-mangiare|to eat
-bere|to drink
-cucinare|to cook
-comprare|to buy
-pagare|to pay
-costare|to cost
-vendere|to sell
-usare|to use
-aprire|to open
-chiudere|to close
-vivere|to live
-abitare|to live (somewhere)
-lavorare|to work
-studiare|to study
-imparare|to learn
-insegnare|to teach
-giocare|to play
-camminare|to walk
-correre|to run
-nuotare|to swim
-dormire|to sleep
-svegliarsi|to wake up
-alzarsi|to get up
-lavarsi|to wash
-vestirsi|to get dressed
-chiamarsi|to be called
-piacere|to like, to please
-amare|to love
-preferire|to prefer
-aspettare|to wait
-arrivare|to arrive
-partire|to leave
-tornare|to come back
-entrare|to go in
-uscire|to go out
-salire|to go up, to get on
-scendere|to go down, to get off
-viaggiare|to travel
-visitare|to visit
-restare|to stay
-iniziare|to start
-cominciare|to begin
-finire|to finish
-continuare|to continue
-aiutare|to help
-portare|to bring, to carry
-perdere|to lose
-ricordare|to remember
-dimenticare|to forget
-incontrare|to meet
-ordinare|to order
-preparare|to prepare
-pulire|to clean
-cambiare|to change
-scegliere|to choose
-provare|to try
-telefonare|to phone
-chiamare|to call
-mandare|to send
-nascere|to be born
-morire|to die
-diventare|to become
-succedere|to happen
-sembrare|to seem
-servire|to be needed, to serve
-bastare|to be enough
-mancare|to be missing, to miss
-passare|to pass, to spend (time)
-fermarsi|to stop
-persona|person
-uomo|man
-donna|woman
-bambino|child, little boy
-bambina|little girl
-ragazzo|boy
-ragazza|girl
-amico|friend
-amica|friend (female)
-famiglia|family
-madre|mother
-padre|father
-mamma|mum
-pap\xE0|dad
-genitore|parent
-figlio|son
-figlia|daughter
-fratello|brother
-sorella|sister
-nonno|grandfather
-nonna|grandmother
-marito|husband
-moglie|wife
-partner|partner
-nome|name
-cognome|surname
-et\xE0|age
-compleanno|birthday
-vita|life
-gente|people
-vicino|neighbour; near
-casa|house, home
-appartamento|flat, apartment
-stanza|room
-camera|bedroom
-cucina|kitchen
-bagno|bathroom
-letto|bed
-tavolo|table
-sedia|chair
-porta|door
-finestra|window
-muro|wall
-pavimento|floor
-chiave|key
-luce|light
-telefono|phone
-computer|computer
-televisione|television
-divano|sofa
-armadio|wardrobe
-libro|book
-quaderno|notebook
-penna|pen
-carta|paper
-foto|photo
-fotografia|photograph
-immagine|picture
-parola|word
-frase|sentence
-domanda|question
-risposta|answer
-lingua|language; tongue
-italiano|Italian
-inglese|English
-numero|number
-lettera|letter
-pagina|page
-storia|story; history
-esempio|example
-significato|meaning
-scuola|school
-universit\xE0|university
-insegnante|teacher
-studente|student
-lezione|lesson
-corso|course
-esercizio|exercise
-lavoro|work, job
-ufficio|office
-collega|colleague
-citt\xE0|city, town
-paese|country; village
-villaggio|village
-strada|road, street
-piazza|square
-centro|centre
-quartiere|neighbourhood
-negozio|shop
-mercato|market
-supermercato|supermarket
-ristorante|restaurant
-bar|caf\xE9, bar
-caff\xE8|coffee
-albergo|hotel
-hotel|hotel
-stazione|station
-aeroporto|airport
-ospedale|hospital
-farmacia|chemist's, pharmacy
-banca|bank
-museo|museum
-chiesa|church
-biblioteca|library
-parco|park
-giardino|garden
-spiaggia|beach
-mare|sea
-montagna|mountain
-fiume|river
-lago|lake
-treno|train
-autobus|bus
-macchina|car
-automobile|car
-bicicletta|bicycle
-taxi|taxi
-aereo|plane
-nave|ship
-biglietto|ticket
-viaggio|journey, trip
-fermata|stop
-posto|place, seat
-indirizzo|address
-mappa|map
-destra|right
-sinistra|left
-nord|north
-sud|south
-ingresso|entrance
-uscita|exit
-cibo|food
-pane|bread
-pasta|pasta
-riso|rice
-pizza|pizza
-carne|meat
-pesce|fish
-pollo|chicken
-uovo|egg
-formaggio|cheese
-latte|milk
-burro|butter
-yogurt|yoghurt
-frutta|fruit
-verdura|vegetables
-mela|apple
-banana|banana
-arancia|orange
-pomodoro|tomato
-patata|potato
-insalata|salad
-carota|carrot
-cipolla|onion
-aglio|garlic
-olio|oil
-sale|salt
-pepe|pepper
-zucchero|sugar
-farina|flour
-dolce|sweet; dessert
-colazione|breakfast
-pranzo|lunch
-cena|dinner
-piatto|plate, dish
-bicchiere|glass
-tazza|cup
-bottiglia|bottle
-forchetta|fork
-coltello|knife
-cucchiaio|spoon
-acqua|water
-vino|wine
-birra|beer
-t\xE8|tea
-succo|juice
-bevanda|drink
-fame|hunger
-sete|thirst
-gusto|taste, flavour
-gelato|ice cream
-giorno|day
-notte|night
-mattina|morning
-pomeriggio|afternoon
-sera|evening
-oggi|today
-domani|tomorrow
-ieri|yesterday
-adesso|now
-ora|now; hour
-tempo|time; weather
-minuto|minute
-secondo|second
-settimana|week
-mese|month
-anno|year
-weekend|weekend
-stagione|season
-momento|moment
-volta|time (once, twice)
-luned\xEC|Monday
-marted\xEC|Tuesday
-mercoled\xEC|Wednesday
-gioved\xEC|Thursday
-venerd\xEC|Friday
-sabato|Saturday
-domenica|Sunday
-gennaio|January
-febbraio|February
-marzo|March
-aprile|April
-maggio|May
-giugno|June
-luglio|July
-agosto|August
-settembre|September
-ottobre|October
-novembre|November
-dicembre|December
-primavera|spring
-estate|summer
-autunno|autumn
-inverno|winter
-due|two
-tre|three
-quattro|four
-cinque|five
-sei|six
-sette|seven
-otto|eight
-nove|nine
-dieci|ten
-undici|eleven
-dodici|twelve
-tredici|thirteen
-quattordici|fourteen
-quindici|fifteen
-sedici|sixteen
-diciassette|seventeen
-diciotto|eighteen
-diciannove|nineteen
-venti|twenty
-trenta|thirty
-quaranta|forty
-cinquanta|fifty
-sessanta|sixty
-settanta|seventy
-ottanta|eighty
-novanta|ninety
-cento|a hundred
-mille|a thousand
-primo|first
-terzo|third
-ultimo|last
-prossimo|next
-grande|big
-piccolo|small
-alto|tall, high
-basso|short, low
-lungo|long
-corto|short
-nuovo|new
-vecchio|old
-giovane|young
-bello|beautiful
-brutto|ugly
-buono|good
-cattivo|bad, nasty
-facile|easy
-difficile|difficult
-semplice|simple
-importante|important
-interessante|interesting
-famoso|famous
-speciale|special
-felice|happy
-triste|sad
-contento|glad
-stanco|tired
-malato|ill
-sano|healthy
-caldo|hot, warm
-freddo|cold
-fresco|fresh, cool
-pulito|clean
-sporco|dirty
-pieno|full
-vuoto|empty
-aperto|open
-chiuso|closed
-libero|free
-occupato|busy, taken
-pronto|ready
-caro|dear, expensive
-economico|cheap
-rosso|red
-blu|blue
-verde|green
-giallo|yellow
-nero|black
-bianco|white
-grigio|grey
-rosa|pink; rose
-arancione|orange (colour)
-marrone|brown
-molto|very, a lot
-poco|little, not much
-troppo|too much
-abbastanza|enough
-pi\xF9|more
-meno|less
-bene|well
-male|badly
-meglio|better
-peggio|worse
-sempre|always
-mai|never
-spesso|often
-qualche volta|sometimes
-normalmente|usually
-gi\xE0|already
-ancora|still, again
-subito|at once
-presto|early, soon
-tardi|late
-qui|here
-qua|here
-l\xEC|there
-l\xE0|there
-dentro|inside
-fuori|outside
-sopra|on top, above
-sotto|under
-davanti|in front
-dietro|behind
-lontano|far
-insieme|together
-solo|only; alone
-prima|before
-dopo|after
-durante|during
-circa|about
-forse|maybe
-davvero|really
-corpo|body
-testa|head
-viso|face
-faccia|face
-occhio|eye
-orecchio|ear
-naso|nose
-bocca|mouth
-dente|tooth
-capelli|hair
-mano|hand
-braccio|arm
-gamba|leg
-piede|foot
-cuore|heart
-stomaco|stomach
-schiena|back
-dito|finger
-collo|neck
-sangue|blood
-medico|doctor
-dottore|doctor
-medicina|medicine
-dolore|pain
-problema|problem
-salute|health
-aiuto|help
-emergenza|emergency
-paura|fear
-bisogno|need
-sole|sun
-luna|moon
-stella|star
-cielo|sky
-nuvola|cloud
-pioggia|rain
-neve|snow
-vento|wind
-aria|air
-fuoco|fire
-terra|earth, ground
-albero|tree
-fiore|flower
-erba|grass
-bosco|wood
-foresta|forest
-animale|animal
-cane|dog
-gatto|cat
-uccello|bird
-vestito|dress; clothes
-maglietta|T-shirt
-camicia|shirt
-pantaloni|trousers
-gonna|skirt
-scarpa|shoe
-giacca|jacket
-cappotto|coat
-cappello|hat
-borsa|bag
-soldi|money
-denaro|money
-euro|euro
-prezzo|price
-regalo|present, gift
-festa|party
-musica|music
-canzone|song
-film|film
-gioco|game
-sport|sport
-calcio|football
-tennis|tennis
-piscina|swimming pool
-vacanza|holiday
-turista|tourist
-visita|visit
-colore|colour
-forma|shape
-dimensione|size
-parte|part
-met\xE0|half
-tipo|type, kind
-modo|way
-oggetto|object
-luogo|place
-amaro|bitter
-salato|salty
-piccante|spicy
-forte|strong
-leggero|light
-diverso|different
-uguale|the same
-`;
-var p2=`
-accettare|to accept
-rifiutare|to refuse
-decidere|to decide
-riuscire|to manage, to succeed
-fallire|to fail
-migliorare|to improve
-peggiorare|to get worse
-spiegare|to explain
-descrivere|to describe
-raccontare|to tell
-discutere|to discuss
-esprimere|to express
-suggerire|to suggest
-consigliare|to advise
-promettere|to promise
-permettere|to allow
-vietare|to forbid
-organizzare|to organise
-pianificare|to plan
-prenotare|to book
-confermare|to confirm
-cancellare|to cancel, to delete
-controllare|to check
-verificare|to verify
-completare|to complete
-ripetere|to repeat
-aggiungere|to add
-togliere|to take off, to remove
-eliminare|to remove
-spostare|to move
-sistemare|to tidy, to sort out
-riparare|to repair
-asciugare|to dry
-tagliare|to cut
-costruire|to build
-creare|to create
-inventare|to invent
-scoprire|to discover
-sviluppare|to develop
-produrre|to produce
-crescere|to grow
-aumentare|to increase
-diminuire|to decrease
-accadere|to happen
-capitare|to happen
-apparire|to appear
-esistere|to exist
-dipendere|to depend
-ottenere|to get, to obtain
-ricevere|to receive
-offrire|to offer
-prestare|to lend
-restituire|to give back
-condividere|to share
-dividere|to divide, to split
-raccogliere|to pick, to collect
-conservare|to keep
-proteggere|to protect
-seguire|to follow
-guidare|to drive, to guide
-attraversare|to cross
-raggiungere|to reach
-superare|to pass, to overcome
-girare|to turn
-muoversi|to move
-cadere|to fall
-saltare|to jump
-ballare|to dance
-cantare|to sing
-ridere|to laugh
-sorridere|to smile
-piangere|to cry
-gridare|to shout
-scherzare|to joke
-litigare|to argue
-scusarsi|to apologise
-ringraziare|to thank
-salutare|to greet
-presentare|to introduce, to present
-invitare|to invite
-partecipare|to take part
-festeggiare|to celebrate
-celebrare|to celebrate
-sposarsi|to get married
-invecchiare|to grow old
-guarire|to heal, to recover
-ammalarsi|to fall ill
-soffrire|to suffer
-curare|to treat, to look after
-riposarsi|to rest
-rilassarsi|to relax
-divertirsi|to have fun
-preoccuparsi|to worry
-arrabbiarsi|to get angry
-annoiarsi|to get bored
-innamorarsi|to fall in love
-fidarsi|to trust
-sperare|to hope
-desiderare|to wish
-sognare|to dream
-immaginare|to imagine
-notare|to notice
-osservare|to observe
-riconoscere|to recognise
-distinguere|to tell apart
-confrontare|to compare
-considerare|to consider
-giudicare|to judge
-valutare|to assess
-dimostrare|to show, to prove
-includere|to include
-escludere|to exclude
-contenere|to contain
-appartenere|to belong
-possedere|to own
-rappresentare|to represent
-significare|to mean
-tradurre|to translate
-pronunciare|to pronounce
-correggere|to correct
-necessario|necessary
-utile|useful
-inutile|useless
-possibile|possible
-impossibile|impossible
-probabile|likely
-improbabile|unlikely
-normale|normal
-strano|strange
-particolare|particular
-comune|common
-raro|rare
-simile|similar
-contrario|opposite
-intero|whole
-completo|complete
-principale|main
-generale|general
-personale|personal
-privato|private
-pubblico|public
-sociale|social
-culturale|cultural
-storico|historical
-moderno|modern
-antico|ancient
-tradizionale|traditional
-originale|original
-naturale|natural
-artificiale|artificial
-reale|real
-falso|false
-vero|true
-sicuro|safe, sure
-pericoloso|dangerous
-tranquillo|quiet, calm
-rumoroso|noisy
-silenzioso|silent
-pesante|heavy
-debole|weak
-morbido|soft
-duro|hard
-sottile|thin
-spesso|thick
-stretto|narrow, tight
-largo|wide
-profondo|deep
-superficiale|shallow
-luminoso|bright
-scuro|dark
-chiaro|clear, light
-brillante|bright, shiny
-colorato|colourful
-elegante|elegant
-comodo|comfortable
-scomodo|uncomfortable
-gentile|kind
-educato|polite
-maleducato|rude
-simpatico|nice
-antipatico|unpleasant
-generoso|generous
-egoista|selfish
-onesto|honest
-sincero|sincere
-bugiardo|liar; lying
-intelligente|clever
-stupido|stupid
-curioso|curious
-creativo|creative
-coraggioso|brave
-timido|shy
-paziente|patient
-impaziente|impatient
-serio|serious
-divertente|funny, fun
-calmo|calm
-nervoso|nervous
-preoccupato|worried
-arrabbiato|angry
-deluso|disappointed
-sorpreso|surprised
-soddisfatto|satisfied
-orgoglioso|proud
-geloso|jealous
-emozionato|excited
-fortunato|lucky
-sfortunato|unlucky
-responsabile|responsible
-indipendente|independent
-disponibile|available, helpful
-impegnato|busy
-capace|able
-incapace|unable
-esperto|expert
-inesperto|inexperienced
-esperienza|experience
-occasione|chance, occasion
-opportunit\xE0|opportunity
-possibilit\xE0|possibility
-scelta|choice
-decisione|decision
-consiglio|advice
-suggerimento|suggestion
-opinione|opinion
-idea|idea
-motivo|reason
-ragione|reason
-causa|cause
-conseguenza|consequence
-risultato|result
-effetto|effect
-soluzione|solution
-errore|mistake
-successo|success
-fallimento|failure
-differenza|difference
-somiglianza|likeness
-relazione|relationship
-rapporto|relationship
-legame|bond, link
-collegamento|connection
-confronto|comparison
-cambiamento|change
-sviluppo|development
-progresso|progress
-obiettivo|goal
-scopo|purpose
-progetto|project
-piano|plan
-programma|programme
-attivit\xE0|activity
-compito|task; homework
-responsabilit\xE0|responsibility
-impegno|commitment
-tentativo|attempt
-conoscenza|knowledge
-capacit\xE0|ability
-abilit\xE0|skill
-talento|talent
-competenza|skill, competence
-qualit\xE0|quality
-caratteristica|feature
-comportamento|behaviour
-abitudine|habit
-carattere|character
-personalit\xE0|personality
-atteggiamento|attitude
-sentimento|feeling
-emozione|emotion
-pensiero|thought
-memoria|memory
-ricordo|memory (of something)
-sogno|dream
-desiderio|wish
-felicit\xE0|happiness
-tristezza|sadness
-gioia|joy
-rabbia|anger
-sorpresa|surprise
-vergogna|shame
-amore|love
-odio|hate
-speranza|hope
-fiducia|trust
-rispetto|respect
-pazienza|patience
-coraggio|courage
-libert\xE0|freedom
-pace|peace
-guerra|war
-giustizia|justice
-verit\xE0|truth
-bugia|lie
-societ\xE0|society
-comunit\xE0|community
-popolazione|population
-cittadino|citizen
-cittadina|citizen (female)
-straniero|foreigner
-straniera|foreigner (female)
-residente|resident
-abitante|inhabitant
-governo|government
-stato|state
-nazione|nation
-regione|region
-provincia|province
-capitale|capital
-confine|border
-territorio|territory
-continente|continent
-legge|law
-regola|rule
-diritto|right
-obbligo|obligation
-permesso|permission
-divieto|ban
-documento|document
-passaporto|passport
-firma|signature
-cultura|culture
-tradizione|tradition
-costume|custom; costume
-usanza|custom
-cerimonia|ceremony
-religione|religion
-arte|art
-letteratura|literature
-scienza|science
-pittura|painting
-scultura|sculpture
-architettura|architecture
-teatro|theatre
-cinema|cinema
-danza|dance
-opera|opera; work
-spettacolo|show
-artista|artist
-pittore|painter
-scrittore|writer
-autore|author
-poeta|poet
-attore|actor
-attrice|actress
-cantante|singer
-musicista|musician
-regista|director (film)
-ricercatore|researcher
-scienziato|scientist
-inventore|inventor
-ingegnere|engineer
-architetto|architect
-avvocato|lawyer
-giudice|judge
-giornalista|journalist
-imprenditore|entrepreneur
-direttore|director, manager
-professione|profession
-carriera|career
-mestiere|trade, craft
-contratto|contract
-stipendio|salary
-salario|wage
-guadagno|earnings
-spesa|shopping; expense
-risparmio|saving
-investimento|investment
-azienda|company
-impresa|business
-dipendente|employee
-datore|employer (datore di lavoro)
-cliente|customer
-capo|boss
-dirigente|manager
-squadra|team
-riunione|meeting
-appuntamento|appointment
-colloquio|interview
-presentazione|presentation
-messaggio|message
-email|email
-chiamata|call
-comunicazione|communication
-sito|website, site
-rete|network; net
-internet|internet
-applicazione|app
-schermo|screen
-tastiera|keyboard
-password|password
-file|file
-cartella|folder
-notizia|news
-articolo|article
-giornale|newspaper
-rivista|magazine
-pubblicit\xE0|advert
-informazione|information
-fonte|source
-ricerca|research, search
-intervista|interview
-evento|event
-avvenimento|event
-situazione|situation
-circostanza|circumstance
-condizione|condition
-periodo|period
-epoca|era
-secolo|century
-passato|past
-futuro|future
-inizio|beginning
-fine|end
-durata|length (of time)
-scadenza|deadline
-ritardo|delay
-anticipo|advance (in anticipo: early)
-pausa|break
-intervallo|interval
-attesa|wait
-servizio|service
-assistenza|assistance
-prenotazione|booking
-conferma|confirmation
-cancellazione|cancellation
-disponibilit\xE0|availability
-richiesta|request
-offerta|offer
-acquisto|purchase
-vendita|sale
-prodotto|product
-materiale|material
-strumento|tool; instrument
-attrezzo|tool
-dispositivo|device
-apparecchio|appliance
-tecnologia|technology
-invenzione|invention
-fabbrica|factory
-laboratorio|laboratory
-edificio|building
-palazzo|building, palace
-castello|castle
-torre|tower
-ponte|bridge
-monumento|monument
-statua|statue
-fontana|fountain
-entrata|entrance
-corridoio|corridor
-scala|stairs; ladder
-ascensore|lift
-soffitto|ceiling
-tetto|roof
-balcone|balcony
-cortile|courtyard
-terrazza|terrace
-soggiorno|living room; stay
-salotto|living room
-poltrona|armchair
-scaffale|shelf
-cassetto|drawer
-specchio|mirror
-frigorifero|fridge
-forno|oven
-fornello|hob, stove
-lavandino|sink
-lavatrice|washing machine
-lavastoviglie|dishwasher
-riscaldamento|heating
-ventilatore|fan
-lampada|lamp
-presa|socket; grip
-cuscino|pillow, cushion
-coperta|blanket
-lenzuolo|sheet
-asciugamano|towel
-sapone|soap
-shampoo|shampoo
-spazzolino|toothbrush
-dentifricio|toothpaste
-pettine|comb
-rasoio|razor
-tessuto|fabric
-cotone|cotton
-lana|wool
-pelle|skin; leather
-seta|silk
-taglia|size (clothes)
-misura|size, measure
-modello|model
-marca|brand
-campagna|countryside
-collina|hill
-valle|valley
-pianura|plain
-costa|coast
-isola|island
-deserto|desert
-oceano|ocean
-vulcano|volcano
-roccia|rock
-pietra|stone
-sabbia|sand
-fango|mud
-polvere|dust
-ghiaccio|ice
-temperatura|temperature
-clima|climate
-ambiente|environment
-natura|nature
-pianta|plant
-radice|root
-foglia|leaf
-ramo|branch
-seme|seed
-frutto|fruit
-raccolto|harvest
-campo|field
-fattoria|farm
-contadino|farmer
-cavallo|horse
-mucca|cow
-pecora|sheep
-capra|goat
-maiale|pig
-coniglio|rabbit
-topo|mouse
-insetto|insect
-farfalla|butterfly
-ape|bee
-orso|bear
-lupo|wolf
-volpe|fox
-cervo|deer
-leone|lion
-tigre|tiger
-elefante|elephant
-scimmia|monkey
-serpente|snake
-tartaruga|tortoise, turtle
-alimentazione|diet, nutrition
-dieta|diet
-ingrediente|ingredient
-ricetta|recipe
-porzione|portion
-quantit\xE0|quantity
-sapore|flavour
-profumo|scent
-odore|smell
-consistenza|texture
-antipasto|starter
-contorno|side dish
-dessert|dessert
-spuntino|snack
-merenda|afternoon snack
-aperitivo|aperitif
-specialit\xE0|speciality
-bollire|to boil
-friggere|to fry
-arrostire|to roast
-mescolare|to mix, to stir
-versare|to pour
-assaggiare|to taste
-riscaldare|to heat up
-congelare|to freeze
-acido|sour
-crudo|raw
-cotto|cooked
-maturo|ripe
-scaduto|out of date
-malattia|illness
-sintomo|symptom
-febbre|fever
-raffreddore|cold
-influenza|flu
-tosse|cough
-ferita|wound
-incidente|accident
-cura|cure, care
-trattamento|treatment
-terapia|therapy
-farmaco|medicine, drug
-prescrizione|prescription
-compressa|tablet
-allergia|allergy
-infezione|infection
-guarigione|recovery
-prevenzione|prevention
-energia|energy
-forza|strength
-movimento|movement
-allenamento|training
-gara|race, competition
-partita|match
-vittoria|victory
-sconfitta|defeat
-campione|champion
-atleta|athlete
-allenatore|coach
-competizione|competition
-premio|prize
-medaglia|medal
-record|record
-sfida|challenge
-rischio|risk
-traffico|traffic
-trasporto|transport
-autostrada|motorway
-incrocio|crossroads
-semaforo|traffic lights
-marciapiede|pavement
-parcheggio|car park
-benzina|petrol
-motore|engine
-ruota|wheel
-bagaglio|luggage
-valigia|suitcase
-zaino|backpack
-partenza|departure
-arrivo|arrival
-destinazione|destination
-percorso|route
-itinerario|itinerary
-coincidenza|connection; coincidence
-vantaggio|advantage
-svantaggio|disadvantage
-beneficio|benefit
-danno|damage
-valore|value
-costo|cost
-sconto|discount
-tassa|tax
-conto|bill
-certamente|certainly
-probabilmente|probably
-sicuramente|surely
-soprattutto|above all
-specialmente|especially
-finalmente|finally, at last
-recentemente|recently
-immediatamente|immediately
-improvvisamente|suddenly
-lentamente|slowly
-rapidamente|quickly
-facilmente|easily
-difficilmente|hardly
-chiaramente|clearly
-esattamente|exactly
-direttamente|directly
-completamente|completely
-generalmente|generally
-personalmente|personally
-inoltre|moreover
-quindi|so
-dunque|so, therefore
-infatti|in fact
-comunque|anyway
-invece|instead
-altrimenti|otherwise
-oppure|or
-almeno|at least
-quasi|almost
-mentre|while
-siccome|since
-appena|as soon as; just
-finch\xE9|until
-ovunque|everywhere
-parecchio|quite a lot
-soltanto|only
-nemmeno|not even
-neanche|not even
-`;
-var u2=`
-Ciao!|Hi! / Bye!
-Buongiorno!|Good morning!
-Buonasera!|Good evening!
-Buonanotte!|Good night!
-Arrivederci!|Goodbye!
-A presto!|See you soon!
-A domani!|See you tomorrow!
-Ci vediamo!|See you!
-Per favore.|Please.
-Grazie mille!|Thanks a lot!
-Prego.|You're welcome.
-Scusa.|Sorry. / Excuse me.
-Scusi.|Excuse me. (formal)
-Mi dispiace.|I'm sorry.
-Non c'\xE8 problema.|No problem.
-Va bene.|OK.
-D'accordo.|Agreed.
-Certo!|Of course!
-Non lo so.|I don't know.
-Mi chiamo...|My name is...
-Come ti chiami?|What's your name?
-Piacere!|Nice to meet you!
-Piacere di conoscerti.|Pleased to meet you.
-Come stai?|How are you?
-Sto bene, grazie.|I'm fine, thanks.
-E tu?|And you?
-Come va?|How's it going?
-Tutto bene?|All good?
-Cos\xEC cos\xEC.|So-so.
-Di dove sei?|Where are you from?
-Sono di...|I'm from...
-Dove abiti?|Where do you live?
-Abito a...|I live in...
-Quanti anni hai?|How old are you?
-Ho ... anni.|I'm ... years old.
-Che lavoro fai?|What do you do?
-Lavoro come...|I work as...
-Studio...|I study...
-Parlo un po' italiano.|I speak a little Italian.
-Sto imparando l'italiano.|I'm learning Italian.
-Non capisco.|I don't understand.
-Non ho capito.|I didn't understand.
-Puoi ripetere?|Can you repeat that?
-Puoi parlare pi\xF9 lentamente?|Can you speak more slowly?
-Come si dice ... in italiano?|How do you say ... in Italian?
-Che cosa significa?|What does it mean?
-Come si scrive?|How do you spell it?
-Ho una domanda.|I have a question.
-Non ricordo.|I don't remember.
-Non importa.|It doesn't matter.
-Che cos'\xE8?|What is it?
-Chi \xE8?|Who is it?
-Dove siamo?|Where are we?
-Dove si trova...?|Where is...?
-Dov'\xE8 il bagno?|Where's the toilet?
-Come arrivo a...?|How do I get to...?
-\xC8 lontano?|Is it far?
-\xC8 vicino?|Is it near?
-A destra.|On the right.
-A sinistra.|On the left.
-Sempre dritto.|Straight on.
-Sono qui.|I'm here.
-Andiamo!|Let's go!
-Vieni con me!|Come with me!
-Aspetta un momento!|Wait a moment!
-Un momento, per favore.|One moment, please.
-Ho fame.|I'm hungry.
-Ho sete.|I'm thirsty.
-Ho sonno.|I'm sleepy.
-Ho freddo.|I'm cold.
-Ho caldo.|I'm hot.
-Ho paura.|I'm scared.
-Ho bisogno di aiuto.|I need help.
-Mi piace.|I like it.
-Non mi piace.|I don't like it.
-Mi piace molto.|I like it a lot.
-Mi piacciono...|I like... (plural)
-Preferisco...|I prefer...
-Vorrei...|I'd like...
-Voglio...|I want...
-Posso...?|Can I...?
-Puoi aiutarmi?|Can you help me?
-Devo andare.|I have to go.
-Non posso.|I can't.
-Non voglio.|I don't want to.
-Non c'\xE8.|It's not here.
-C'\xE8...|There is...
-Ci sono...|There are...
-Quanto costa?|How much is it?
-Quanto viene?|How much does it come to?
-\xC8 troppo caro.|It's too expensive.
-Posso pagare con la carta?|Can I pay by card?
-Il conto, per favore.|The bill, please.
-Un tavolo per due, per favore.|A table for two, please.
-Vorrei ordinare.|I'd like to order.
-Prendo questo.|I'll have this.
-Per me...|For me...
-Buon appetito!|Enjoy your meal!
-\xC8 buonissimo!|It's delicious!
-Ancora un po', per favore.|A little more, please.
-Basta cos\xEC, grazie.|That's enough, thanks.
-Che ore sono?|What time is it?
-A che ora?|At what time?
-Che giorno \xE8 oggi?|What day is it today?
-Oggi \xE8...|Today is...
-Domani mattina.|Tomorrow morning.
-Ieri sera.|Last night.
-Questa settimana.|This week.
-Il prossimo mese.|Next month.
-Ogni giorno.|Every day.
-Una volta.|Once.
-Due volte.|Twice.
-Per quanto tempo?|For how long?
-Da quanto tempo?|Since when? / For how long?
-Non ho tempo.|I don't have time.
-Sono in ritardo.|I'm late.
-\xC8 tardi.|It's late.
-\xC8 presto.|It's early.
-Sono pronto.|I'm ready.
-Sei pronto?|Are you ready?
-Che bello!|How lovely!
-Che interessante!|How interesting!
-Che peccato!|What a pity!
-Che sorpresa!|What a surprise!
-Buona fortuna!|Good luck!
-Buon viaggio!|Have a good trip!
-Buon compleanno!|Happy birthday!
-Tanti auguri!|Best wishes!
-Buona giornata!|Have a nice day!
-Buona serata!|Have a nice evening!
-Mi fa piacere.|I'm glad.
-Hai ragione.|You're right.
-Non \xE8 vero.|It's not true.
-Secondo me...|In my opinion...
-Penso di s\xEC.|I think so.
-Penso di no.|I don't think so.
-Non sono sicuro.|I'm not sure.
-\xC8 possibile.|It's possible.
-Dipende.|It depends.
-Perch\xE9 no?|Why not?
-`;
-var m2=`
-A mio parere...|In my view...
-Penso che...|I think that...
-Credo che...|I believe that...
-Mi sembra che...|It seems to me that...
-Sono d'accordo.|I agree.
-Non sono d'accordo.|I disagree.
-Hai perfettamente ragione.|You're absolutely right.
-Non credo proprio.|I really don't think so.
-Dipende dalla situazione.|It depends on the situation.
-Da una parte...|On the one hand...
-Dall'altra parte...|On the other hand...
-Per esempio...|For example...
-In generale...|In general...
-In particolare...|In particular...
-Prima di tutto...|First of all...
-Prima di...|Before...
-Dopo aver...|After having...
-Alla fine...|In the end...
-In conclusione...|In conclusion...
-In altre parole...|In other words...
-Per questo motivo...|For this reason...
-Di conseguenza...|As a result...
-Grazie a...|Thanks to...
-A causa di...|Because of...
-Invece di...|Instead of...
-A differenza di...|Unlike...
-Rispetto a...|Compared to...
-Per quanto riguarda...|As far as ... is concerned...
-A proposito di...|Speaking of...
-In base a...|Based on...
-In questo caso...|In this case...
-In ogni caso...|In any case...
-In ogni modo...|Anyway...
-In realt\xE0...|Actually...
-A dire il vero...|To tell the truth...
-Per essere sincero...|To be honest...
-A quanto pare...|Apparently...
-Per fortuna!|Luckily!
-Purtroppo...|Unfortunately...
-Che sfortuna!|What bad luck!
-Meno male!|Thank goodness!
-Non vedo l'ora!|I can't wait!
-Ho cambiato idea.|I've changed my mind.
-Mi sono reso conto che...|I realised that...
-Mi sono resa conto che...|I realised that... (female)
-Ho deciso di...|I've decided to...
-Sto pensando di...|I'm thinking of...
-Ho intenzione di...|I intend to...
-Ho voglia di...|I feel like...
-Sono felice di...|I'm happy to...
-Sono stanco di...|I'm tired of...
-Sono abituato a...|I'm used to...
-Sono abituata a...|I'm used to... (female)
-Mi interessa...|I'm interested in...
-Mi preoccupa...|It worries me...
-Mi sorprende...|It surprises me...
-Mi d\xE0 fastidio...|It bothers me...
-Mi fa ridere.|It makes me laugh.
-Mi fa paura.|It scares me.
-Non ne ho idea.|I have no idea.
-Ne vale la pena.|It's worth it.
-Non c'entra niente.|It has nothing to do with it.
-Fa lo stesso.|It makes no difference.
-Non \xE8 necessario.|It's not necessary.
-\xC8 necessario...|It's necessary...
-\xC8 importante...|It's important...
-\xC8 meglio...|It's better...
-\xC8 difficile...|It's hard...
-\xC8 facile...|It's easy...
-Sarebbe bello...|It would be nice...
-Sarebbe meglio...|It would be better...
-Mi piacerebbe...|I'd love to...
-Preferirei...|I'd rather...
-Vorrei sapere...|I'd like to know...
-Potresti spiegarmi...?|Could you explain...?
-Potresti aiutarmi?|Could you help me?
-Ti dispiace se...?|Do you mind if...?
-Le dispiace se...?|Do you mind if...? (formal)
-Posso chiederti una cosa?|Can I ask you something?
-Posso farti una domanda?|Can I ask you a question?
-Che ne pensi?|What do you think?
-Che cosa ne dici?|What do you say?
-Sei sicuro?|Are you sure?
-Sei sicura?|Are you sure? (to a woman)
-Come mai?|How come?
-In che senso?|In what sense?
-Cosa intendi?|What do you mean?
-Puoi fare un esempio?|Can you give an example?
-Non ho capito bene.|I didn't quite understand.
-Se ho capito bene...|If I understood correctly...
-Fammi capire.|Let me get this straight.
-Lasciami pensare.|Let me think.
-Aspetta un attimo.|Wait a second.
-Un attimo solo.|Just a second.
-Non ti preoccupare.|Don't worry.
-Non si preoccupi.|Don't worry. (formal)
-Stai tranquillo.|Relax.
-Stai tranquilla.|Relax. (to a woman)
-Non fa niente.|Never mind.
-Mi dispiace molto.|I'm very sorry.
-Ti chiedo scusa.|I apologise.
-Non l'ho fatto apposta.|I didn't do it on purpose.
-\xC8 colpa mia.|It's my fault.
-Non \xE8 colpa tua.|It's not your fault.
-Che cosa \xE8 successo?|What happened?
-Come \xE8 andata?|How did it go?
-\xC8 andato tutto bene.|Everything went well.
-Non \xE8 andata bene.|It didn't go well.
-\xC8 successo qualcosa.|Something happened.
-Non \xE8 successo niente.|Nothing happened.
-C'\xE8 stato un problema.|There was a problem.
-C'\xE8 stato un errore.|There was a mistake.
-Ho avuto un problema.|I had a problem.
-Ho perso...|I've lost...
-Ho dimenticato...|I've forgotten...
-Mi sono dimenticato di...|I forgot to...
-Mi sono dimenticata di...|I forgot to... (female)
-Mi sono accorto che...|I noticed that...
-Mi sono accorta che...|I noticed that... (female)
-Per la prima volta.|For the first time.
-Per l'ultima volta.|For the last time.
-La maggior parte...|Most...
-Una parte di...|Part of...
-Un sacco di...|Loads of...
-Un po' di...|A bit of...
-Pi\xF9 o meno.|More or less.
-Il prima possibile.|As soon as possible.
-Il pi\xF9 presto possibile.|As early as possible.
-Prima o poi.|Sooner or later.
-Di tanto in tanto.|From time to time.
-Ogni tanto.|Every now and then.
-Da quando...|Since...
-Da allora...|Since then...
-Fino a quando...?|Until when...?
-Da quanto tempo...?|How long...?
-Da poco.|Recently.
-Poco fa.|A little while ago.
-Qualche giorno fa.|A few days ago.
-La settimana scorsa.|Last week.
-Il mese scorso.|Last month.
-L'anno scorso.|Last year.
-Tra qualche giorno.|In a few days.
-Fra poco.|Soon.
-In questo momento.|Right now.
-Allo stesso tempo.|At the same time.
-Nel frattempo.|Meanwhile.
-In quel momento.|At that moment.
-A quel tempo.|At that time.
-Una volta...|Once...
-C'era una volta...|Once upon a time...
-Da bambino...|As a child...
-Da bambina...|As a child... (girl)
-Quando ero piccolo...|When I was little...
-Quando ero piccola...|When I was little... (girl)
-Quando avevo ... anni...|When I was ... years old...
-Se possibile...|If possible...
-Se vuoi...|If you like...
-Se hai tempo...|If you have time...
-Al posto tuo...|If I were you...
-In caso di...|In case of...
-Senza dubbio.|Without a doubt.
-Non necessariamente.|Not necessarily.
-Non proprio.|Not really.
-Non ancora.|Not yet.
-Non pi\xF9.|Not any more.
-Non sempre.|Not always.
-Non del tutto.|Not entirely.
-Per niente.|Not at all.
-Assolutamente s\xEC.|Absolutely.
-Assolutamente no.|Absolutely not.
-\xC8 proprio cos\xEC.|That's exactly it.
-Non \xE8 cos\xEC semplice.|It's not that simple.
-Chi lo sa?|Who knows?
-Vedremo!|We'll see!
-Speriamo bene!|Let's hope so!
-Magari!|If only!
-Figurati!|Don't mention it!
-Ci mancherebbe!|Of course! / Not at all!
-Lascia perdere.|Forget it.
-Dai un'occhiata.|Have a look.
-Fammi sapere.|Let me know.
-Ci penso io.|I'll take care of it.
-Ci penso su.|I'll think about it.
-Ce la faccio.|I can do it.
-Non ce la faccio.|I can't manage.
-Ho finito di...|I've finished...
-Ho appena finito di...|I've just finished...
-Sto per...|I'm about to...
-Continuo a...|I keep...
-Comincio a...|I start to...
-Provo a...|I try to...
-Riesco a...|I manage to...
-Non riesco a...|I can't manage to...
-Ho smesso di...|I've stopped...
-Mi sono messo a...|I started to...
-Mi sono messa a...|I started to... (female)
-Ci vuole tempo.|It takes time.
-Ci vuole pazienza.|It takes patience.
-Ci vogliono...|It takes... (plural)
-Mi serve...|I need...
-Mi servono...|I need... (plural)
-Mi manca...|I miss... / I'm missing...
-Mi mancano...|I miss... (plural)
-Mi \xE8 piaciuto.|I liked it.
-Mi \xE8 piaciuta.|I liked it. (feminine thing)
-Mi sono divertito.|I had fun.
-Mi sono divertita.|I had fun. (female)
-\xC8 stata una bella esperienza.|It was a great experience.
-\xC8 stato interessante.|It was interesting.
-Non me l'aspettavo.|I didn't expect that.
-In poche parole...|In a few words...
-Tutto sommato...|All in all...
-`;
-function th(e,a,i){return e.trim().split(`
-`).map(t=>t.split("|")).filter(t=>t.length>=2).map(([t,o])=>({it:t.trim(),en:o.trim(),level:a,kind:i}))}
-var h2=new Set,yE=e=>!h2.has(e.it.toLowerCase())&&!!h2.add(e.it.toLowerCase()),cr=[...th(d2,"A1","word"),...th(u2,"A1","phrase"),...th(p2,"A2","word"),...th(m2,"A2","phrase")].filter(yE),zd=Object.fromEntries(cr.map(e=>[e.it,e])),wE=cr.findIndex(e=>e.it==="essere"),pb=new Set(cr.slice(0,wE).map(e=>e.it));
-pb.add("tra");
-pb.add("fra");
-var yi=E(we());
+function Zm({phrase:e,sentence:a,sentenceEn:i,courseId:t,onClose:o}){let{touch}=oe(),s=je(),l="p:"+e,[d,c]=(0,db.useState)(""),[p,u]=(0,db.useState)(()=>LLKnow.has(l));return(0,Ma.jsx)("div",{className:"modal-back",onClick:o,children:(0,Ma.jsxs)("div",{className:"card modal phrase-saver",role:"dialog","aria-label":`Save the phrase \xAB${e}\xBB`,onClick:v=>v.stopPropagation(),children:[(0,Ma.jsx)("p",{className:"eyebrow",children:"Save a phrase"}),(0,Ma.jsxs)("p",{className:"phrase-it serif",children:[e," ",s&&(0,Ma.jsx)("button",{className:"icon-btn sm","aria-label":"Pronounce the phrase",onClick:()=>xe(e,.8),children:(0,Ma.jsx)(Ne,{size:15})})]}),(0,Ma.jsx)("p",{className:"small muted",style:{margin:"0 0 4px"},children:"In the story:"}),(0,Ma.jsx)("p",{className:"serif",style:{margin:0},children:a}),(0,Ma.jsx)("p",{className:"small muted",children:i}),(0,Ma.jsx)("label",{className:"small",htmlFor:"phrase-meaning",children:"What does it mean here?"}),(0,Ma.jsx)("input",{id:"phrase-meaning",className:"input",value:d,placeholder:"e.g. to need",onChange:v=>c(v.target.value),disabled:p}),null,(0,Ma.jsxs)("div",{className:"row",children:[(0,Ma.jsx)("button",{className:"btn ghost sm",onClick:o,children:p?"Close":"Cancel"}),(0,Ma.jsx)("span",{className:"spacer"}),(0,Ma.jsx)("button",{className:"btn accent sm",disabled:p||!d.trim(),onClick:()=>{LLKnow.save(l,{it:e,en:d.trim()}),u(!0),touch()},children:p?"Saved \u2713":"Save"})]})]})})}
 var sa=E(F());
 var Li=E(we());
 var B=E(F()),w2="0,-31 12,-25 12,-11 0,-5 -12,-11 -12,-25";
@@ -1829,7 +170,6 @@ function PE({art:e}){switch(e){case"body":return(0,W.jsxs)("svg",{viewBox:"0 0 2
 function A2({block:e}){let{result:a,done:i}=ge(),[t,o]=(0,Li.useState)(i.has(e.id)?e.levels.length-1:0),n=e.levels.length,r=c=>{let p=Math.max(0,Math.min(n-1,c));o(p),p===n-1&&!i.has(e.id)&&a(e.id,!0)},s=e.levels[t],[l,d]=(0,Li.useState)(!1);return(0,W.jsxs)("section",{className:"ix ix-zoom","aria-labelledby":`${e.id}-t`,children:[(0,W.jsx)("p",{className:"ix-kicker",children:"Esplora \xB7 zoom"}),(0,W.jsx)("h3",{id:`${e.id}-t`,className:"ix-q",children:e.title.it}),(0,W.jsxs)("div",{className:"zoom-stage",children:[(0,W.jsxs)("div",{className:"zoom-pic",children:[(0,W.jsx)(PE,{art:s.art}),(0,W.jsxs)("span",{className:"zoom-scale",children:[t+1,"/",n]})]},t),(0,W.jsxs)("div",{className:"zoom-text","aria-live":"polite",children:[(0,W.jsx)("p",{className:"zoom-label",children:(0,W.jsx)("b",{className:"serif",children:s.label})}),(0,W.jsxs)("p",{className:"serif zoom-it",children:[s.it," ",(0,W.jsx)(ma,{text:s.it})," ",(0,W.jsx)("button",{className:"en-toggle","aria-pressed":l,"aria-label":"Show the English",onClick:()=>d(!l),children:"EN"})]}),l&&(0,W.jsx)("p",{className:"small muted",children:s.en})]})]}),(0,W.jsxs)("div",{className:"zoom-controls",children:[(0,W.jsx)("button",{className:"btn sm ghost",onClick:()=>r(t-1),disabled:t===0,"aria-label":"Zoom out",children:"\u2212 Zoom out"}),(0,W.jsx)("input",{type:"range",min:0,max:n-1,value:t,onChange:c=>r(Number(c.target.value)),"aria-label":"Zoom level","aria-valuetext":s.label}),(0,W.jsx)("button",{className:"btn sm",onClick:()=>r(t+1),disabled:t===n-1,"aria-label":"Zoom in",children:"Zoom in +"})]})]})}
 function LvGap({gap:g}){var H=ro.createElement,{result:a,done:d}=ge(),id=g.id,was=d.has(id),[v,setV]=ro.useState(was?g.answer:""),[bad,setBad]=ro.useState(0),miss=ro.useRef(0),fresh=ro.useRef(!was);if(v===g.answer){var P=[];if(fresh.current){for(var k=0;k<10;k++){var an=k/10*6.283+.3,r=20+(k%3)*9;P.push(H("i",{key:k,style:{"--dx":Math.round(Math.cos(an)*r)+"px","--dy":Math.round(Math.sin(an)*r-6)+"px","--c":["#d9822b","#5aa469","#e4b94a","#b8532a"][k%4],animationDelay:(k%3)*30+"ms"}}))}}return H("span",{className:"gap-ok"+(fresh.current?" pop":""),lang:"it"},g.answer,fresh.current&&H("span",{className:"gap-burst","aria-hidden":"true"},P))}var sel=H("select",{className:"gap-sel"+(bad?" bad "+(bad%2?"sa":"sb"):""),"aria-label":"Choose the right word",value:v,onChange:function(ev){var x=ev.target.value;if(!x)return;setV(x);if(x===g.answer){setBad(0);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}if(!d.has(id))a(id,miss.current===0,{prompt:g.prompt||"",given:x,correct:g.answer})}else{miss.current++;setBad(function(n){return n+1});try{navigator.vibrate&&navigator.vibrate([25,40,25])}catch(e){}}}},H("option",{value:""},"\u2026"),g.options.map(function(o){return H("option",{key:o,value:o},o)}));return H(ro.Fragment,null,sel,bad>0&&H("span",{className:"gap-x "+(bad%2?"sa":"sb"),"aria-hidden":"true"},"\u2715"))}
 function LvGapSwap(u,v,m){try{if(!u.gap)return m;var k=-1;for(var i=0;i<v.length;i++){if(v[i].kind==="word"&&v[i].text.toLowerCase()===u.gap.answer.toLowerCase()){k=i;break}}if(k<0)return m;var o=m.slice();o[k]=ro.createElement(LvGap,{key:"gap"+k,gap:Object.assign({},u.gap,{prompt:u.en})});return o}catch(x){return m}}
-function LvPatFix(){var P={"rows": {"p01": {"mi {chiamo} Anna": "my name is Anna", "{sono} di Roma": "I'm from Rome", "{sto} bene": "I'm fine", "come ti {chiami}?": "what's your name?", "di dove {sei}?": "where are you from?", "come {stai}?": "how are you?"}, "p06": {"{Chi} è?": "Who is it?", "È Marco.": "It's Marco.", "{Che cos'}è?": "What is it?", "È un libro.": "It's a book."}, "p08": {"mi {piace} la pizza": "I like pizza", "mi {piace} leggere": "I like reading", "mi {piacciono} i gatti": "I like cats"}, "p10": {"il libro ross{o}": "the red book", "la casa ross{a}": "the red house", "i libri ross{i}": "the red books", "le case ross{e}": "the red houses", "il libro grand{e}": "the big book", "la casa grand{e}": "the big house", "le case grand{i}": "the big houses"}, "p11": {"libr{o} → libr{i}": "book → books", "cas{a} → cas{e}": "house → houses", "fior{e} → fior{i}": "flower → flowers", "città → città": "city → cities"}, "p13": {"{c'è} un castello": "there is a castle", "{ci sono} tre torri": "there are three towers"}, "p17": {"{vorrei} un caffè": "I'd like a coffee", "{vorrei} pagare": "I'd like to pay"}, "p21": {"come {stai}?": "how are you?", "{scusa}": "excuse me / sorry", "come ti {chiami}?": "what's your name?", "come {sta}?": "how are you? (formal)", "{scusi}": "excuse me (formal)", "come si {chiama}?": "what's your name? (formal)"}, "p22": {"vivo {a} Roma": "I live in Rome", "vado {a} Napoli": "I'm going to Naples", "vivo {in} Italia": "I live in Italy", "vado {in} Toscana": "I'm going to Tuscany"}, "p24": {"il libro {di} Marco": "Marco's book", "un bicchiere {d'}acqua": "a glass of water", "vengo {da} Roma": "I come from Rome", "{da} dove vieni?": "where are you from?", "vado {con} Anna": "I go with Anna", "un caffè {con} latte": "a coffee with milk", "un libro {su} Roma": "a book about Rome", "un film {su} Napoli": "a film about Naples", "un regalo {per} te": "a present for you", "studio {per} l'esame": "I study for the exam"}, "p71": {"sul": "on the (m. sing.)", "sulla": "on the (f. sing.)", "sui": "on the (m. pl.)", "sulle": "on the (f. pl.)", "dal": "from the (m. sing.)", "dalla": "from the (f. sing.)", "dai": "from the (m. pl.)", "dalle": "from the (f. pl.)"}, "p26": {"{del} pane": "some bread", "{della} pasta": "some pasta", "{dei} biscotti": "some biscuits", "{delle} mele": "some apples", "{un po' di} acqua": "a little water", "{un po' di} tempo": "a little time"}, "p27": {"il {mio} libro": "my book", "il {tuo} libro": "your book", "il {suo} libro": "his / her book", "il {nostro} libro": "our book", "la {mia} casa": "my house", "la {tua} casa": "your house", "la {sua} casa": "his / her house", "la {nostra} casa": "our house"}, "p28": {"{questo} libro": "this book", "{questa} casa": "this house", "{questi} libri": "these books", "{queste} case": "these houses", "{quel} libro": "that book", "{quella} casa": "that house", "{quei} libri": "those books", "{quelle} case": "those houses"}, "p29": {"{sempre}": "always", "{spesso}": "often", "{a volte}": "sometimes", "non… {mai}": "never", "{alle} due": "at two", "{all'}una": "at one", "{a} mezzogiorno": "at noon"}, "p30": {"vedo": "I see", "fa": "he / she does", "nasce": "is born", "c'è": "there is", "{ho visto}": "I saw", "{ha fatto}": "he / she did", "{è nato}": "was born", "{c'era}": "there was"}, "p31": {"mangi{ato}": "eaten", "vend{uto}": "sold", "dorm{ito}": "slept", "{ieri}": "yesterday", "due giorni {fa}": "two days ago", "la settimana {scorsa}": "last week"}, "p32": {"sono andat{o} / andat{a}": "I went (m. / f.)", "siamo arrivat{i} / arrivat{e}": "we arrived (m. / f.)", "andare, venire": "to go, to come", "partire, arrivare": "to leave, to arrive", "tornare, uscire": "to return, to go out", "nascere, restare": "to be born, to stay"}, "p34": {"mi è {piaciuto} il film": "I liked the film", "mi è {piaciuta} la pizza": "I liked the pizza", "mi sono {piaciuti} i musei": "I liked the museums", "mi sono {piaciute} le foto": "I liked the photos"}, "p39": {"{c'era} un castello": "there was a castle", "{c'erano} molte persone": "there were many people"}, "p40": {"{era} tardi": "it was late", "{dormivo}": "I was sleeping", "ogni giorno {andavo}": "every day I used to go", "{è arrivato}": "he arrived", "{ho sentito} un rumore": "I heard a noise", "ieri {sono andato}": "yesterday I went"}, "p41": {"{mentre}": "while", "{di solito}": "usually", "{ogni tanto}": "every now and then", "{ogni} giorno": "every day"}, "p42": {"Marco? {Lo} vedo.": "Marco? I see him.", "Il libro? {Lo} leggo.": "The book? I'm reading it.", "Anna? {La} conosco.": "Anna? I know her.", "La pizza? {La} mangio.": "The pizza? I'm eating it."}, "p43": {"I biscotti? {Li} compro io.": "The biscuits? I'll buy them.", "Le lettere? {Le} leggo stasera.": "The letters? I'll read them tonight."}, "p44": {"l'ho vist{o}": "I saw it (m.)", "l'ho comprat{a}": "I bought it (f.)", "li ho vist{i}": "I saw them (m.)", "le ho comprat{e}": "I bought them (f.)"}, "p49": {"il {più} bello": "the most beautiful", "la {più} alta": "the tallest", "il {migliore}": "the best", "il {peggiore}": "the worst", "bell{issimo}": "very beautiful", "buon{issimo}": "very good"}, "p50": {"parl{ando}": "speaking", "legg{endo}": "reading", "dorm{endo}": "sleeping"}, "p51": {"{sto per} partire": "I'm about to leave", "ho {appena} finito": "I've just finished"}, "p52": {"andare → {andrò}": "to go → I will go", "fare → {farò}": "to do → I will do", "essere → {sarò}": "to be → I will be", "avere → {avrò}": "to have → I will have"}, "p54": {"{vorrei}": "I would like", "{potresti}?": "could you?", "{potrebbe}?": "could you? (formal)", "mi {piacerebbe}": "I would love to", "{sarebbe} bello": "it would be nice"}, "p55": {"guard{a}!": "look!", "prend{i}!": "take!", "sent{i}!": "listen!", "vieni!": "come!", "va'!": "go!"}, "p57": {"il libro {che} leggo": "the book that I read", "la città {dove} abito": "the city where I live", "il giorno {quando}… / in cui…": "the day when…"}, "p58": {"{qualcuno}": "someone", "non… {nessuno}": "no one", "{qualcosa}": "something", "non… {niente}": "nothing", "{troppo}": "too much", "{abbastanza}": "enough"}, "p59": {"{secondo me}": "in my opinion", "{penso che}…": "I think that…", "{credo che}…": "I believe that…", "{penso di sì}": "I think so", "{credo di no}": "I don't think so"}, "p60": {"{prima}": "first", "{poi}": "then", "{dopo}": "after", "{alla fine}": "in the end"}}, "rw": {"p62": {"en": "Numbers 0 to 20: uno, una and the teens", "expl": "Only uno changes: it works like a / an (un libro, una casa). All the other numbers stay the same. From 11 to 16 the numbers end in -dici; from 17 to 19 the ten comes first: dici + sette = diciassette.", "table": [["with nouns", "|un libro|one book", "|una casa|one house", "|due libri|two books", "|tre case|three houses"], ["11 to 16: -dici", "|undici|11", "|dodici, tredici|12, 13", "|quattordici|14", "|quindici, sedici|15, 16"], ["17 to 20", "|diciassette|17 (ten + seven)", "|diciotto|18 (ten + eight)", "|diciannove|19 (ten + nine)", "|venti|20"]]}, "p61": {"en": "Colours and how they change", "expl": "Colours are adjectives, so they agree with the noun: rosso, rossa, rossi, rosse. Colours ending in -e (verde, marrone) have only two forms. A few never change: blu, rosa, viola. Colours come after the noun.", "table": [["four forms: -o, -a, -i, -e", "|il libro rosso|the red book", "|la casa rossa|the red house", "|i libri rossi|the red books", "|le case rosse|the red houses"], ["two forms: -e, -i", "|il libro verde|the green book", "|la casa verde|the green house", "|i libri verdi|the green books", "|le case verdi|the green houses"], ["no change", "|il libro blu|the blue book", "|le case blu|the blue houses", "|la borsa rosa|the pink bag", "|le borse viola|the purple bags"]]}, "p74": {"it": "Mia madre, i miei fratelli", "en": "Family and possessives", "expl": "With one family member in the singular, Italian drops the article: mia madre, tuo fratello. With plurals, with loro, and with affectionate words like mamma, the article comes back: i miei fratelli, il loro padre, la mia mamma. Family words often pair -o / -a: il figlio, la figlia.", "table": [["no article (singular)", "|mia madre|my mother", "|tuo fratello|your brother", "|nostra zia|our aunt", "|suo nonno|his / her grandfather"], ["article (plural, loro)", "|i miei fratelli|my brothers", "|le tue sorelle|your sisters", "|il loro padre|their father", "|la mia mamma|my mum"], ["masculine / feminine", "|il figlio / la figlia|son / daughter", "|il nonno / la nonna|grandfather / grandmother", "|lo zio / la zia|uncle / aunt", "|il cugino / la cugina|cousin"]]}, "p63": {"en": "Numbers 21 to 100: joining tens and units", "expl": "Tens and units are written as one word: venti + due = ventidue. With uno and otto the tens lose their last vowel: ventuno, ventotto, trentotto. A final tre takes an accent: ventitré, trentatré.", "table": [["the tens", "|venti, trenta|20, 30", "|quaranta, cinquanta|40, 50", "|sessanta, settanta|60, 70", "|ottanta, novanta, cento|80, 90, 100"], ["joined", "|venti + due = ventidue|22", "|trenta + cinque = trentacinque|35", "|novanta + nove = novantanove|99"], ["vowel drops", "|venti + uno = ventuno|21", "|venti + otto = ventotto|28", "|trenta + otto = trentotto|38"], ["accent on -tré", "|venti + tre = ventitré|23", "|trenta + tre = trentatré|33"]]}, "p65": {"en": "Days of the week: Monday vs every Monday", "expl": "The days are written in lowercase and are masculine, except la domenica: lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica. Say the day alone for one particular day (lunedì ho un esame). Add il or la for \"every\" (il lunedì, la domenica).", "table": [["one day (no article)", "|Sabato vado al mare.|On Saturday I go to the beach.", "|Lunedì ho un esame.|On Monday I have an exam.", "|Domenica sono a casa.|On Sunday I'm at home."], ["every week (il / la)", "|Il sabato vado al mare.|On Saturdays I go to the beach.", "|Il lunedì lavoro.|On Mondays I work.", "|La domenica non lavoro.|On Sundays I don't work."], ["asking", "|Che giorno è oggi?|What day is it today?", "|Oggi è lunedì.|Today is Monday."]]}, "p66": {"en": "Months: saying when", "expl": "The months are lowercase and masculine: gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre. To say \"in\" a month, use a or in: a maggio, in maggio. Before a vowel, a often becomes ad: ad aprile, ad agosto.", "table": [["when?", "|a marzo / in marzo|in March", "|ad aprile / in aprile|in April", "|ad agosto / in agosto|in August", "|a dicembre|in December"], ["questions", "|Che mese è?|What month is it?", "|Quando è il tuo compleanno?|When is your birthday?", "|Il mio compleanno è a maggio.|My birthday is in May.", "|Sono nato in giugno.|I was born in June."]]}, "p67": {"en": "Seasons: saying when", "expl": "Two seasons are feminine (la primavera, l'estate) and two are masculine (l'autunno, l'inverno). To say \"in\" a season, use in: in primavera, in autunno. For summer and winter you can also say d'estate and d'inverno.", "table": [["the season", "|La primavera è bella.|Spring is beautiful.", "|L'estate è calda.|Summer is hot.", "|L'autunno è fresco.|Autumn is cool.", "|L'inverno è freddo.|Winter is cold."], ["when?", "|in primavera|in spring", "|d'estate / in estate|in summer", "|in autunno|in autumn", "|d'inverno / in inverno|in winter"]]}, "p76": {"en": "Where is it? Places and directions", "expl": "Ask with Dov'è + a singular noun and Dove sono + a plural. Place words like vicino a, accanto a, di fronte a and lontano da join with the article: a + il = al, a + la = alla, a + l' = all'. For directions: a destra, a sinistra, sempre dritto.", "table": [["asking where", "|Dov'è la stazione?|Where is the station?", "|Dove sono i bagni?|Where are the toilets?", "|Dov'è il museo?|Where is the museum?"], ["near, far, next to", "|vicino al mercato|near the market", "|accanto alla banca|next to the bank", "|di fronte all'ospedale|opposite the hospital", "|lontano dalla piazza|far from the square"], ["directions", "|a destra|to the right", "|a sinistra|to the left", "|sempre dritto|straight on"]]}, "p77": {"en": "Body and health: mi fa male, mi fanno male", "expl": "To say something hurts, use mi fa male + a singular noun and mi fanno male + a plural. You can also use ho mal di + a noun: ho mal di testa, ho mal di gola.", "table": [["one part", "|Mi fa male la testa.|My head hurts.", "|Mi fa male la schiena.|My back hurts.", "|Mi fa male lo stomaco.|My stomach hurts."], ["several parts", "|Mi fanno male i piedi.|My feet hurt.", "|Mi fanno male le gambe.|My legs hurt.", "|Mi fanno male le mani.|My hands hurt."], ["mal di, febbre, sto", "|Ho mal di testa.|I have a headache.", "|Ho mal di gola.|I have a sore throat.", "|Ho la febbre.|I have a fever.", "|Sto male.|I feel unwell."]]}, "p78": {"en": "Shopping: how much, I'll take it", "expl": "Ask the price with Quanto costa? for one thing and Quanto costano? for several. To say you'll buy something, use lo, la, li or le: lo prendo, la prendo, li prendo, le prendo.", "table": [["how much?", "|Quanto costa questa giacca?|How much is this jacket?", "|Quanto costano le scarpe?|How much are the shoes?"], ["I'll take it", "|Lo prendo.|I'll take it (m.).", "|La prendo.|I'll take it (f.).", "|Li prendo.|I'll take them (m.).", "|Le prendo.|I'll take them (f.)."], ["in the shop", "|Cerco una giacca.|I'm looking for a jacket.", "|Che taglia è?|What size is it?", "|Posso provarlo?|Can I try it on?"]]}, "p80": {"en": "Jobs and nationalities", "expl": "To say your job, use sono + the job, with no article: sono medico, sono insegnante. With fare you need the article: faccio il fornaio. Nationalities agree with the person: italiano / italiana. Words ending in -e (francese, inglese) stay the same.", "table": [["sono + job (no article)", "|Sono medico.|I'm a doctor.", "|Sono insegnante.|I'm a teacher.", "|Mia madre è ingegnere.|My mother is an engineer."], ["fare + article", "|Faccio il fornaio.|I'm a baker.", "|Faccio l'insegnante.|I'm a teacher.", "|Che lavoro fai?|What do you do?"], ["nationality", "|Marco è italiano.|Marco is Italian.", "|Anna è italiana.|Anna is Italian.", "|Pierre è francese.|Pierre is French.", "|Sophie è francese.|Sophie is French."]]}, "p64": {"en": "Numbers: hundreds, thousands, years and prices", "expl": "Hundreds are written as one word: duecento, trecento. One thousand is mille, but from two thousand on it becomes -mila: duemila, diecimila. Years are said as one long number. For prices, say the euros, then e, then the cents.", "table": [["hundreds", "|duecento|200 (due + cento)", "|cinquecento|500", "|centoventi|120 (cento + venti)"], ["thousands", "|mille|1,000", "|duemila|2,000 (due + mila)", "|diecimila|10,000", "|un milione|1,000,000"], ["years and prices", "|millenovecentocinquantotto|1958", "|duemilaventi|2020", "|un euro e venti|€1.20", "|due euro e cinquanta|€2.50"]]}, "p09": {"en": "Saying how old you are", "expl": "In Italian you \"have\" your age: ho + number + anni. Venti, trenta, quaranta lose their last vowel before anni: vent'anni, trent'anni. Ask with Quanti anni hai?", "table": [["ho + number + anni", "|Ho dieci anni.|I'm ten.", "|Ho venticinque anni.|I'm twenty-five.", "|Ho vent'anni.|I'm twenty.", "|Ha trent'anni.|He / she is thirty."], ["asking and answering", "|Quanti anni hai?|How old are you?", "|Quanti anni ha tua sorella?|How old is your sister?", "|Ho un anno.|I'm one year old."]]}}, "ex": {"p68": "To say the date, use il + number + month: il cinque maggio. The first of the month is the only ordinal: il primo gennaio. There is no word for \"of\".", "p69": "Use è l'una for one o'clock and sono le + number for the other hours: sono le tre. Add e un quarto, e mezza or meno un quarto. For \"at\", use alle + number, and all'una: alle otto, all'una.", "p75": "To order, name what you want and add per favore: un caffè, per favore. Vorrei + noun is more polite: vorrei un cornetto.", "p79": "Weather uses fa + caldo, freddo, bel tempo or brutto tempo. Some weather has its own verb: piove, nevica. Other weather uses c'è: c'è il sole, c'è la nebbia."}};for(var i=0;i<$n.length;i++){var p=$n[i],r=P.rw[p.id];if(r){if(r.it)p.it=r.it;if(r.en)p.en=r.en;p.table=r.table.map(function(c){return c.slice()});p.expl=r.expl}else{if(P.ex[p.id])p.expl=P.ex[p.id];var m=P.rows[p.id];if(m&&p.table)p.table=p.table.map(function(col){var o=[col[0]];for(var j=1;j<col.length;j++){var s=col[j];o.push(s.indexOf("|")<0&&m[s]!=null?"|"+s+"|"+m[s]:s)}return o})}if(p.table)p.table=p.table.map(function(col){var h=col[0];if(h.indexOf("|")<0&&col.length>1&&col.slice(1).every(function(s){return s.indexOf("|")===0&&s.indexOf("|",1)>0}))return[h+"|English"].concat(col.slice(1));return col})}}
 function Po({id:e}){let{journey:a}=ge(),i=a.sources.find(t=>t.id===e);return!1?(0,W.jsxs)("p",{className:"tiny",children:["Source:"," ",(0,W.jsx)("a",{href:i.url,target:"_blank",rel:"noreferrer",children:i.label})]}):null}
 function ch({block:e}){let{result:a,done:i,journey:t}=ge(),o=(0,Li.useMemo)(()=>bi(e.pairs.map((m,b)=>b),Wi(e.id)),[e]),[n,r]=(0,Li.useState)(i.has(e.id)?e.pairs.map((m,b)=>b):[]),[s,l]=(0,Li.useState)(null),[d,c]=(0,Li.useState)(null),[p,u]=(0,Li.useState)(0),v=n.length===e.pairs.length,g=m=>{if(!(s===null||n.includes(m)))if(m===s){let b=[...n,m];r(b),l(null),c(null),b.length===e.pairs.length&&a(e.id,p===0)}else u(b=>b+1),c(m)};return(0,W.jsxs)("section",{className:"ix ix-match","aria-labelledby":`${e.id}-q`,children:[(0,W.jsxs)("p",{className:"ix-kicker",children:["Abbina",e.title?` \xB7 ${e.title.it}`:""]}),(0,W.jsx)(ze,{id:`${e.id}-q`,it:e.prompt,en:e.en}),(0,W.jsxs)("div",{className:"match-cols",children:[(0,W.jsx)("div",{className:"match-col",role:"group","aria-label":"Left column: pick one",children:e.pairs.map((m,b)=>(0,W.jsxs)("button",{className:`match-item ${s===b?"sel":""} ${n.includes(b)?"ok":""}`,"aria-pressed":s===b,disabled:n.includes(b),onClick:()=>{l(b),c(null)},children:[m.pic&&(0,W.jsx)("span",{className:"match-pic","aria-hidden":!0,children:m.pic}),(0,W.jsx)("span",{lang:"it",children:m.a})]},b))}),(0,W.jsx)("div",{className:"match-col",role:"group","aria-label":"Right column: pick its partner",children:(v?e.pairs.map((m,b)=>b):o).map(m=>(0,W.jsxs)("button",{className:`match-item right ${n.includes(m)?"ok":""} ${d===m?"miss":""}`,disabled:n.includes(m)||s===null,onClick:()=>g(m),children:[(0,W.jsx)("span",{children:e.pairs[m].b}),e.pairs[m].bEn&&n.includes(m)&&(0,W.jsxs)("span",{className:"tiny muted",children:[" \xB7 ",e.pairs[m].bEn]})]},m))})]}),!v&&!t.plainKickers&&(0,W.jsx)("p",{className:"small muted","aria-live":"polite",children:d!==null?"Not that one: try another.":s===null?"Tap a word on the left first.":"Now tap its partner on the right."}),!v&&(0,W.jsx)("div",{className:"row",children:(0,W.jsx)(na,{onShow:()=>{r(e.pairs.map((m,b)=>b)),a(e.id,!1)}})}),v&&e.done&&(0,W.jsxs)("div",{className:"reveal-card",role:"status",children:[(0,W.jsx)(ze,{as:"p",className:"serif reveal-it",it:e.done.it,en:e.done.en}),(0,W.jsx)(Po,{id:e.done.sourceId})]})]})}
 var A=E(F());
@@ -1842,7 +182,7 @@ function RxGlue(m,tools){try{if(!tools||!Array.isArray(m)||!m.length)return[m,to
 function RxName(tk,k){try{var t=tk[k];if(!t||t.kind!=="word")return!1;var c=t.text.charAt(0);if(c===c.toLowerCase())return!1;var first=-1;for(var i=0;i<tk.length;i++){if(tk[i].kind==="word"){first=i;break}}if(k===first)return!1;var nx0=null;for(var j0=k+1;j0<tk.length;j0++){if(tk[j0].kind==="word"){nx0=tk[j0];break}else if(tk[j0].text&&/[.!?\u00bb"]/.test(tk[j0].text))break}if(nx0){var nc0=nx0.text.charAt(0);if(nc0!==nc0.toLowerCase())return!0}var b=Ao(t.key);if(b&&/particle/i.test(an(b.tag))){var nx=null;for(var j=k+1;j<tk.length;j++){if(tk[j].kind==="word"){nx=tk[j];break}}var nc=nx?nx.text.charAt(0):"";return!!nx&&nc!==nc.toLowerCase()}return!b||/proper/i.test(an(b.tag))}catch(e){return!1}}
 function Al({sentences:e,mode:a}){let[i,t]=(0,wi.useState)(null),[o,n]=(0,wi.useState)({}),[r,s]=(0,wi.useState)(null),[l,d]=(0,wi.useState)(null),{journey:c}=ge(),p=je();return(0,fe.jsxs)("div",{className:`story-p ${a.highlight?"hl":""} ${a.pick?"picking":""}`,children:[e.map(u=>{var f,h;if(u.bridge)return(0,fe.jsxs)("span",{className:"sent bridge",lang:"en",children:[u.it," "]},u.id);let v=ir(u.it),g=a.showEn||o[u.id],m=LvGapSwap(u,v,v.map((y,k)=>y.kind==="word"&&!a.pick&&!RxName(v,k)?(0,fe.jsx)("button",{className:`w ${y.target?"target":""} ${(i==null?void 0:i.sentence.id)===u.id&&i.index===k?"sel":""} ${(r==null?void 0:r.sid)===u.id&&r.index===k?"phrase-start":""}`,onClick:_=>{if(r&&r.sid===u.id){d({text:Jm(v,r.index,k),sentence:r.sentence,sentenceEn:r.sentenceEn}),s(null);return}s(null),t({sentence:u,tokens:v,index:k,anchor:_.currentTarget})},children:y.text},k):(0,fe.jsx)("span",{className:y.target?"target":void 0,children:y.text},k))),_nw=(m=RxNW(v,m)),b=(h=(f=a.pick)==null?void 0:f.marked)==null?void 0:h[u.id];return(0,fe.jsxs)("span",{className:`sent ${a.playing===u.id?"speaking":""}`,"data-sid":u.id,children:[a.pick?(0,fe.jsx)("button",{className:`sent-pick ${b!=null?b:""}`,onClick:()=>a.pick.onPick(u.id),"aria-label":`Choose: ${Ye(u.it)}`,children:m}):RxGlue(m,!a.pick&&(0,fe.jsxs)("span",{className:"sent-tools",children:[p&&(0,fe.jsx)("button",{className:"say","aria-label":"Listen to this sentence",onClick:()=>xe(Ye(u.it),a.rate),children:(0,fe.jsx)(Ne,{size:15})}),!a.showEn&&(0,fe.jsx)("button",{className:"en-toggle","aria-pressed":!!o[u.id],"aria-label":"Show the English translation of this sentence",onClick:()=>n(y=>({...y,[u.id]:!y[u.id]})),children:"EN"})]})),g&&(0,fe.jsx)("span",{className:"tr",children:u.en})," "]},u.id)}),i&&(0,fe.jsx)(V2,{sel:i,rate:a.rate,onClose:()=>t(null),onPhraseStart:()=>{s({sid:i.sentence.id,index:i.index,tokens:i.tokens,sentence:Ye(i.sentence.it),sentenceEn:i.sentence.en}),t(null)}}),r&&(0,fe.jsx)(Xm,{onCancel:()=>s(null)}),l&&(0,fe.jsx)(Zm,{phrase:l.text,sentence:l.sentence,sentenceEn:l.sentenceEn,courseId:c.lessonKey.split("/")[0],onClose:()=>d(null)})]})}
 function ph({text:e,id:a,className:i}){let[t,o]=(0,wi.useState)(null),n=ir(e),mg=irm(e),r={id:a,it:e,en:""};return(0,fe.jsxs)("span",{className:`tap-text ${i!=null?i:""}`,lang:"it",children:[n.map((s,l)=>s.kind==="word"&&!RxName(n,l)&&!(/pron/.test(i||"")&&!Ao(s.key))?(0,fe.jsx)("button",{className:`w ${s.target?"ending":""} ${(t==null?void 0:t.index)===mg.map[l]?"sel":""}`,onClick:d=>o({sentence:r,tokens:mg.tokens,index:mg.map[l],anchor:d.currentTarget}),children:s.text},l):(0,fe.jsx)("span",{className:s.target?"ending":void 0,children:s.text},l)),t&&(0,fe.jsx)(V2,{sel:t,rate:.85,onClose:()=>o(null)})]})}
-function V2({sel:e,onClose:a,rate:i}){var P,z,H;let t=(z=(P=(0,wi.useContext)(pn))==null?void 0:P.journey)!=null?z:{annotations:{},phrases:[],lessonKey:""},{addCard:o,state:n}=oe(),r=je(),s=(0,wi.useRef)(null),[l,d]=(0,wi.useState)({top:-999,left:0,below:!0}),[c,p]=(0,wi.useState)(null),[u,v]=(0,wi.useState)([]),g=e.tokens[e.index],m=(H=t.annotations[`${g.key}@${e.sentence.id}`])!=null?H:t.annotations[g.key],b=m?void 0:Ao(g.key),f=m!=null?m:b?{en:b.en,lemma:b.lemma,pos:an(b.tag),infl:void 0,role:void 0}:void 0,h=DE(t.phrases,e.tokens,e.index);(0,wi.useLayoutEffect)(()=>{let V=()=>{var K,me;let q=e.anchor.getBoundingClientRect(),S=Math.min(330,window.innerWidth-24),C=(me=(K=s.current)==null?void 0:K.offsetHeight)!=null?me:220,O=q.bottom+C+12<window.innerHeight||q.top<C+12;d({top:O?q.bottom+8:q.top-C-8,left:Math.max(12,Math.min(q.left+q.width/2-S/2,window.innerWidth-S-12)),below:O})};return V(),window.addEventListener("scroll",V,!0),window.addEventListener("resize",V),()=>{window.removeEventListener("scroll",V,!0),window.removeEventListener("resize",V)}},[e]),(0,wi.useEffect)(()=>{var S;(S=s.current)==null||S.focus({preventScroll:!0});let V=C=>{C.key==="Escape"&&(a(),e.anchor.focus({preventScroll:!0}))},q=C=>{s.current&&!s.current.contains(C.target)&&C.target!==e.anchor&&!c&&a()};return window.addEventListener("keydown",V),window.addEventListener("mousedown",q),()=>{window.removeEventListener("keydown",V),window.removeEventListener("mousedown",q)}},[e,a,c]);let y=f&&/verb/i.test(f.pos)&&!/particip|gerund/i.test(f.pos),k=f==null?void 0:f.lemma.replace(/\s*\+.*$/,"").replace(/si$/,"e").replace(/rsi$/,"re"),_=y&&k&&ao(k)?k:null,x=g.text.toLowerCase(),N=!!f,R=V=>!!n.cards[V]||u.includes(V);return(0,H2.createPortal)((0,fe.jsxs)(fe.Fragment,{children:[(0,fe.jsxs)("span",{ref:s,className:`wpop ${l.below?"below":"above"} ${e.anchor.closest(".journey.motion")?"anim":""}`,role:"dialog","aria-label":`About \xAB${g.text}\xBB`,tabIndex:-1,style:{top:l.top,left:l.left},children:[(0,fe.jsxs)("span",{className:"wpop-head",children:[(0,fe.jsx)("span",{className:"wpop-word",children:g.text}),r&&(0,fe.jsx)("button",{className:"icon-btn sm","aria-label":"Pronounce the word",onClick:()=>xe(g.text,i*.9),children:(0,fe.jsx)(Ne,{size:14})}),(0,fe.jsx)("span",{className:"spacer"}),(0,fe.jsx)("button",{className:"icon-btn sm","aria-label":"Close",onClick:a,children:"\u2715"})]}),f?(0,fe.jsxs)(fe.Fragment,{children:[(0,fe.jsx)("span",{className:"wpop-en",children:f.en}),f.lemma&&f.lemma.toLowerCase()!==g.text.toLowerCase()&&(0,fe.jsxs)("span",{className:"small muted",children:["from ",(0,fe.jsx)("b",{className:"serif",children:f.lemma})]})]}):(0,fe.jsx)("span",{className:"muted small",children:"No note for this word yet."}),h&&(0,fe.jsxs)("span",{className:"wpop-phrase",children:["Part of ",(0,fe.jsxs)("b",{children:["\xAB",h.it,"\xBB"]}),": ",h.en,h.note?` (${h.note})`:""]}),(0,fe.jsxs)("span",{className:"wpop-actions",children:[N&&(0,fe.jsx)("button",{className:"btn sm ghost",disabled:R(x),onClick:()=>{o(x,f.en,{lemma:f.lemma,pos:f.pos,example:Ye(e.sentence.it),sentenceEn:e.sentence.en,courseId:t.lessonKey.split("/")[0]||void 0}),v(V=>[...V,x])},children:R(x)?"Saved \u2713":"Save"}),h&&(0,fe.jsx)("button",{className:"btn sm ghost",disabled:R(h.it),onClick:()=>{o(h.it,h.en,{kind:"phrase",example:Ye(e.sentence.it),sentenceEn:e.sentence.en,courseId:t.lessonKey.split("/")[0]||void 0}),v(V=>[...V,h.it])},children:R(h.it)?"Expression saved \u2713":"Save the expression"}),_&&(0,fe.jsx)("button",{className:"btn sm ghost",onClick:()=>p(_),children:"All tenses"})]})]}),c&&(0,fe.jsx)(Km,{lemma:c,form:g.text,onClose:()=>p(null)})]}),document.body)}
+function V2({sel:e,onClose:a,rate:i}){var P,z,H;let t=(z=(P=(0,wi.useContext)(pn))==null?void 0:P.journey)!=null?z:{annotations:{},phrases:[],lessonKey:""},{touch}=oe(),r=je(),s=(0,wi.useRef)(null),[l,d]=(0,wi.useState)({top:-999,left:0,below:!0}),[c,p]=(0,wi.useState)(null),[u,v]=(0,wi.useState)([]),g=e.tokens[e.index],m=(H=t.annotations[`${g.key}@${e.sentence.id}`])!=null?H:t.annotations[g.key],b=m?void 0:Ao(g.key),f=m!=null?m:b?{en:b.en,lemma:b.lemma,pos:an(b.tag),infl:void 0,role:void 0}:void 0,h=DE(t.phrases,e.tokens,e.index);(0,wi.useLayoutEffect)(()=>{let V=()=>{var K,me;let q=e.anchor.getBoundingClientRect(),S=Math.min(330,window.innerWidth-24),C=(me=(K=s.current)==null?void 0:K.offsetHeight)!=null?me:220,O=q.bottom+C+12<window.innerHeight||q.top<C+12;d({top:O?q.bottom+8:q.top-C-8,left:Math.max(12,Math.min(q.left+q.width/2-S/2,window.innerWidth-S-12)),below:O})};return V(),window.addEventListener("scroll",V,!0),window.addEventListener("resize",V),()=>{window.removeEventListener("scroll",V,!0),window.removeEventListener("resize",V)}},[e]),(0,wi.useEffect)(()=>{var S;(S=s.current)==null||S.focus({preventScroll:!0});let V=C=>{C.key==="Escape"&&(a(),e.anchor.focus({preventScroll:!0}))},q=C=>{s.current&&!s.current.contains(C.target)&&C.target!==e.anchor&&!c&&a()};return window.addEventListener("keydown",V),window.addEventListener("mousedown",q),()=>{window.removeEventListener("keydown",V),window.removeEventListener("mousedown",q)}},[e,a,c]);let y=f&&/verb/i.test(f.pos)&&!/particip|gerund/i.test(f.pos),k=f==null?void 0:f.lemma.replace(/\s*\+.*$/,"").replace(/si$/,"e").replace(/rsi$/,"re"),_=y&&k&&ao(k)?k:null,x=g.text.toLowerCase(),N=!!f,W=N?(f.lemma&&!/[\s+(]/.test(f.lemma)?f.lemma:g.text).toLowerCase():"",wid=LLKnow.id(W,N?f.en:""),has=N&&(u.includes(wid)||LLKnow.has(wid)&&!u.includes("-"+wid)),save=()=>{if(has){LLKnow.drop(wid);v(["-"+wid])}else{let ex=e.sentence.en&&Ye(e.sentence.it).split(/\s+/).length<13;LLKnow.save(wid,{it:W,en:f.en,...(ex?{ex:Ye(e.sentence.it),exEn:e.sentence.en,form:g.text}:{})});v([wid])}touch()};return(0,H2.createPortal)((0,fe.jsxs)(fe.Fragment,{children:[(0,fe.jsxs)("span",{ref:s,className:`wpop ${l.below?"below":"above"} ${e.anchor.closest(".journey.motion")?"anim":""}`,role:"dialog","aria-label":`About \xAB${g.text}\xBB`,tabIndex:-1,style:{top:l.top,left:l.left},children:[(0,fe.jsxs)("span",{className:"wpop-head",children:[(0,fe.jsx)("span",{className:"wpop-word",children:g.text}),r&&(0,fe.jsx)("button",{className:"icon-btn sm","aria-label":"Pronounce the word",onClick:()=>xe(g.text,i*.9),children:(0,fe.jsx)(Ne,{size:14})}),(0,fe.jsx)("span",{className:"spacer"}),(0,fe.jsx)("button",{className:"icon-btn sm","aria-label":"Close",onClick:a,children:"\u2715"})]}),f?(0,fe.jsxs)(fe.Fragment,{children:[(0,fe.jsx)("span",{className:"wpop-en",children:f.en}),f.lemma&&f.lemma.toLowerCase()!==g.text.toLowerCase()&&(0,fe.jsxs)("span",{className:"small muted",children:["from ",(0,fe.jsx)("b",{className:"serif",children:f.lemma})]})]}):(0,fe.jsx)("span",{className:"muted small",children:"No note for this word yet."}),h&&(0,fe.jsxs)("span",{className:"wpop-phrase",children:["Part of ",(0,fe.jsxs)("b",{children:["\xAB",h.it,"\xBB"]}),": ",h.en,h.note?` (${h.note})`:""]}),(0,fe.jsxs)("span",{className:"wpop-actions",children:[N&&(0,fe.jsx)("button",{className:"btn sm ghost","aria-pressed":has,onClick:save,children:has?"Saved \u2713":"Save"}),_&&(0,fe.jsx)("button",{className:"btn sm ghost",onClick:()=>p(_),children:"All tenses"})]})]}),c&&(0,fe.jsx)(Km,{lemma:c,form:g.text,onClose:()=>p(null)})]}),document.body)}
 function DE(e,a,i){let t=a.map((n,r)=>({t:n,i:r})).filter(n=>n.t.kind==="word"),o=t.findIndex(n=>n.i===i);for(let n of e){let r=ir(n.it).filter(s=>s.kind==="word").map(s=>s.key);for(let s=Math.max(0,o-r.length+1);s<=o;s++)if(r.every((l,d)=>{var c;return((c=t[s+d])==null?void 0:c.t.key)===l}))return n}return null}
 var G=E(F());
 function irm(e){let t=ir(e),p=[];for(let o of e.matchAll(Z3))(o[1]||o[2])&&p.push([o.index,o.index+o[0].length]);let r=[],m=[],w=-1,pv=-1;for(let q=0;q<t.length;q++){let x=t[q];if(x.kind!=="word"){m.push(r.length),r.push(x);continue}w++;let c=r[r.length-1];if(c&&c.kind==="word"&&pv>=0&&/^[{}]+$/.test(e.slice(p[pv][1],p[w][0]))&&!/['\u2019]$/.test(c.text)){c.text+=x.text,c.key=c.key.replace(/~.*$/,"")+x.key,c.target=c.target||x.target,m.push(r.length-1)}else m.push(r.length),r.push({...x});pv=w}return{tokens:r,map:m}}
@@ -1935,129 +275,59 @@ var it=E(we());
 var L=E(F());
 var j=E(F());
 var ss=E(we());
-/* ===== LinguaLecta: practice & review with the new question formats (14 Dec 2026) =====
-   Replaces the old practice formats (typed answers, letter tiles, picture picks, tables, old chats).
-   Formats, from the board "Question formats for LinguaLecta lessons":
-   4 Abbina · 6 Ascolta e scegli · 3 Completa la frase · 7 Tocca la parola · 9 Scrivi la parola
-   5/N Metti in ordine · 8 Trova l'errore · 1 Scegli · V Al bar con la volpe (phrases).
-   A word climbs four steps: Abbina → Ascolta → Completa / Tocca (in its sentence) → Scrivi. */
-var PQ_BASIC=[["la casa","the house"],["mangiare","to eat"],["bello","beautiful"],["oggi","today"],["la strada","the street"],["dormire","to sleep"]];
-var PQ_SMALL=["come","per","con","che","ma","di","a","in","e","su","tra","non","così","più","già","poi","solo","ogni","sempre","molto","ancora","anche","quando","dove","o","nella","nel","al","del","della","dai","dalla","si","secondo"];
-var pqEsc=t=>String(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-var pqNorm=t=>String(t||"").toLowerCase().replace(/[’`]/g,"'").replace(/[.!?,;:«»"()]/g,"").replace(/\s+/g," ").trim();
-var pqFlat=t=>pqNorm(t).normalize("NFD").replace(/[̀-ͯ]/g,"");
-var pqSay=(t,r)=>{try{xe(t,r||.85)}catch(x){}};
-var pqBare=w=>String(w||"").replace(/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l|un)['’]\s*)/i,"").trim();
-/* an article needs a space after it: «lavorare» is not «la vorare» */
-function pqFind(sent,w){let re=new RegExp(`(^|[^\\p{L}'])(${pqEsc(w)})(?![\\p{L}])`,"iu"),m=re.exec(sent||"");return m?{i:m.index+m[1].length,len:m[2].length,text:m[2]}:null}
-function pqSplit(sent,w){let f=pqFind(sent,w);return f?{before:sent.slice(0,f.i).trim(),after:sent.slice(f.i+f.len).trim(),hit:f.text}:null}
+/* ===== Practise: a round of 10 questions =====
+   Which questions: app/round.js. What the learner knows: lessons/shared/ll-know.js. The last page: lessons/shared/ll-progress.js.
+   Here is only how the questions look and work. The formats:
+   abbina {pairs:[[it,en,id]],order} · scegli {term, tk | line, lineEn | ask, options, answer, say, note:[it,en]} · ascolta {line,before,after,answer,options,en} · completa {before,after,answer,options,cue,say,en}
+   tocca {toks,ok,ask,say,en} · scrivi {before,after,answer,alt,cue,ask,say,en,showEn} · ordina {tiles,target,head,say} · errore {toks,ok,fix,en} · chat {turns:[{fox:{it,en},opts:[{it,en,ok}]}],end} */
+var pqNorm=LLRound.norm,pqFlat=t=>pqNorm(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+var pqSay=(t,r)=>{try{xe(t,r||.85)}catch{}};
 /* Italian you can tap: every word opens its little card (a word without a meaning is plain text). Never before the answer when the meaning would give it away */
 var pqTap=(t,k)=>t?(0,pi.jsx)(ph,{text:String(t),id:"pq",className:"pron"},k):null;
-/* how long a sentence may be: listening is harder than reading */
-var PQ_HEAR=8,PQ_READ=12,pqLen=t=>String(t||"").trim().split(/\s+/).length;
-/* ---------- items from your words ---------- */
-function pqWordItems(cards,all){
- let pick=[],budget=0;for(let c of _P(cards,cards.length)){if(pick.length>=10)break;let cost=Rt(c)?1:Math.min(2,4-Math.min(c.stage||0,3));if(budget+cost>14)continue;pick.push(c);budget+=cost}
- let words=[...new Set(all.map(c=>c.word))],ens=[...new Set(all.map(c=>c.en).filter(Boolean))];
- let otherIt=c=>li([...words.filter(w=>w!==c.word),...PQ_BASIC.map(b=>b[0]).filter(w=>w!==c.word&&!words.includes(w))]),otherEn=c=>li([...ens.filter(x=>x!==c.en),...PQ_BASIC.map(b=>b[1]).filter(x=>x!==c.en&&!ens.includes(x))]);
- let ref=(c,st)=>({word:c.word,wordStage:st,en:c.en||""});
- let out=[],group=[];
- for(let c of pick){
-  let mastered=Rt(c),start=mastered?3:Math.min(c.stage||0,3),bare=pqBare(c.word),small=c.ctx||PQ_SMALL.includes(bare.toLowerCase()),ex=c.example&&pqLen(c.example)<=PQ_READ&&pqFind(c.example,bare)?c.example:null;
-  for(let st=start;st<=Math.min(3,start+1);st++){
-   let r=mastered?{word:c.word,en:c.en||""}:ref(c,st),id=`w${st}:${c.word}`;
-   if(small&&!ex)continue; /* small words are practised only inside their sentence */
-   if(st===0&&!small){group.push({c,r});continue}
-   if(st===0||(st===1&&small)){let toks=ex.split(/\s+/),k=toks.findIndex(t=>pqNorm(t)===pqNorm(bare));if(k>=0){out.push({id,fmt:"tocca",source:"word",...r,ref:r,toks,ok:k,ask:`Quale parola vuol dire «${c.en}»?`,say:bare,en:c.sentenceEn});continue}}
-   if(st===1){let sp=ex&&c.kind!=="phrase"&&pqLen(ex)<=PQ_HEAR?pqSplit(ex,bare):null;out.push(sp?{id,fmt:"ascolta",source:"word",ref:r,...r,line:ex,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),en:c.sentenceEn}
-     :(out.length%2?{id,fmt:"scegli",source:"word",ref:r,...r,ask:`Cosa vuol dire «${c.word}»?`,term:c.word,options:li([c.en,...otherEn(c).slice(0,2)]),answer:c.en,say:c.word}:{id,fmt:"ascolta",source:"word",ref:r,...r,line:c.word,answer:c.word,options:li([c.word,...otherIt(c).slice(0,2)]),en:c.en}));continue}
-   if(st===2){let sp=ex?pqSplit(ex,bare):null;
-     if(sp){out.push({id,fmt:"completa",source:"word",ref:r,...r,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),say:ex,en:c.sentenceEn,explain:`«${c.word}» = ${c.en}`});continue}
-     out.push({id,fmt:"scegli",source:"word",ref:r,...r,ask:`Come si dice «${c.en}»?`,options:li([c.word,...otherIt(c).slice(0,2)]),answer:c.word,say:c.word});continue}
-   /* step 4: write it */
-   let sp=ex?pqSplit(ex,bare):null;
-   out.push(sp?{id,fmt:"scrivi",source:"word",ref:r,...r,before:sp.before,after:sp.after,answer:sp.hit,alt:[c.word],cue:c.en,en:c.sentenceEn,say:ex}
-     :{id,fmt:"scrivi",source:"word",ref:r,...r,before:"",after:"",answer:c.word,alt:[bare],cue:c.en,say:c.word});
-  }
- }
- /* step 1 for several words at once: Abbina (4 pairs; extra pairs from your other words if needed) */
- let groups=[];for(let k=0;k<group.length;k+=4)groups.push(group.slice(k,k+4));
- let gi=groups.map((g,n)=>{let pairs=g.map(({c,r})=>[c.word,c.en||"",r]),fill=li(all.filter(c=>!g.some(x=>x.c.word===c.word)&&c.en)).map(c=>[c.word,c.en,null]).concat(PQ_BASIC.map(b=>[b[0],b[1],null]));
-   for(let f of fill){if(pairs.length>=4)break;if(!pairs.some(p=>p[0]===f[0]||p[1]===f[1]))pairs.push(f)}
-   return{id:`wg:${n}:${g.map(x=>x.c.word).join("|")}`,fmt:"abbina",source:"word",pairs,order:li(pairs.map((_,i)=>i))}});
- return pqSpread([...gi,...out.filter(i=>i.fmt!=="scrivi"),...out.filter(i=>i.fmt==="scrivi")]);
-}
-/* never the same format twice in a row (keeps a word's steps in order) */
-function pqSpread(a){let out=[],rest=[...a];while(rest.length){let last=out[out.length-1],k=rest.findIndex(x=>!last||x.fmt!==last.fmt);if(k<0)k=0;let it=rest[k];let w=it.word,earlier=rest.findIndex(x=>x.word&&x.word===w&&x.wordStage<it.wordStage);if(earlier>=0&&earlier!==k){it=rest[earlier];k=earlier}out.push(it);rest.splice(k,1)}return out}
-/* ---------- items from grammar patterns (any old item is converted here) ---------- */
-function pqSentence(it){let p=it.prompt||it.sentence||"";if(p.split("___").length!==2||!it.answer)return null;p=p.replace(/^(Complete the sentence:|Which word is missing\?|Type the missing word:)\s*/,"").replace(/\s*\([^)]*\)\s*$/,"");let s=p.replace("___",it.answer).trim(),w=s.split(/\s+/);return w.length<3||w.length>11||/[{}]/.test(s)?null:s}
-function pqConvert(it,n){
- if(!it||it.fmt)return it;
- let base={id:it.id,source:it.source||"grammar",stepId:it.stepId,mistakeId:it.mistakeId,prompt:it.prompt||it.sentence||"",answer:it.answer,en:it.en,explain:it.explain,word:it.word,wordStage:it.wordStage,seed:it.seed};
- if(it.word)base.ref={word:it.word,wordStage:it.wordStage,en:(it.seed&&it.seed.en)||""};
- if((it.type==="build"||it.kind==="build")&&it.tiles){let t=it.tiles.join(" ");return{...base,fmt:"ordina",tiles:li([...it.tiles,...(it.extra||[]),...((it.extra||[]).length<2?pqTraps(it.tiles,2-(it.extra||[]).length,it.extra):[])]),target:t,head:it.en||"Metti in ordine.",answer:t}}
- let P=(base.prompt||"").replace(/^(Complete the sentence:|Which word is missing\?|Type the missing word:)\s*/,""),cue=(P.match(/\(([^)]*)\)\s*$/)||[])[1],bl=P.replace(/\s*\([^)]*\)\s*$/,"").split("___"),s=pqSentence(it),opts=(it.options||[]).filter(Boolean);
- if(bl.length===2&&opts.length){let wrong=opts.filter(o=>o!==it.answer&&!/\s/.test(o)),r=(n||0)%3;
-  if(s&&r===1&&wrong.length)return{...base,fmt:"ordina",tiles:li([...s.split(/\s+/),wrong[0],...pqTraps(s.split(/\s+/),1,[wrong[0]])]),target:s,head:it.en||"Metti in ordine.",answer:s};
-  if(s&&r===2&&wrong.length&&!/\s/.test(it.answer)){let bad=bl[0].trim().split(/\s+/).filter(Boolean),toks=[...bad,li(wrong)[0],...bl[1].trim().split(/\s+/).filter(Boolean)];toks=toks.filter(Boolean);let k=bad.length;return{...base,fmt:"errore",toks,ok:k,fix:s}}
-  return{...base,fmt:"completa",before:bl[0].trim(),after:bl[1].trim(),cue,options:li(opts.slice(0,3).includes(it.answer)?opts.slice(0,3):[it.answer,...opts.filter(o=>o!==it.answer).slice(0,2)]),say:s||void 0}}
- if(bl.length===2)return{...base,fmt:"scrivi",before:bl[0].trim(),after:bl[1].trim(),cue,alt:it.alt||[],say:s||void 0};
- if(opts.length)return{...base,fmt:"scegli",ask:P,options:li(opts),say:void 0};
- return{...base,fmt:"scrivi",before:"",after:"",ask:P,alt:it.alt||[]};
-}
-/* ---------- phrases: the fox chat (V) + Metti in ordine + Ascolta ---------- */
-var PQCUE={"In bocca al lupo!":["Domani ho un esame importante…","Tomorrow I have an important exam…"],"Non vedo l'ora!":["Sabato andiamo al mare!","On Saturday we're going to the seaside!"],"Che bello!":["Guarda: nevica!","Look: it's snowing!"],"Piano piano.":["L'italiano è difficile…","Italian is hard…"],"Meno male!":["Ho trovato le chiavi!","I found the keys!"],"Magari!":["Forse vinci la lotteria!","Maybe you'll win the lottery!"],"Ci vediamo dopo!":["Adesso vado al lavoro.","I'm off to work now."],"Acqua in bocca!":["Ti dico un segreto…","I'll tell you a secret…"],"Che peccato!":["Il museo oggi è chiuso.","The museum is closed today."],"Buon appetito!":["Ecco la pizza!","Here's the pizza!"],"Non c'è problema.":["Scusa, sono in ritardo!","Sorry, I'm late!"],"Tutto a posto?":["Ahi! Sono caduta…","Ouch! I fell…"],"Un attimo!":["Sei pronto? Andiamo!","Are you ready? Let's go!"],"Che caldo!":["Oggi ci sono trentotto gradi!","It's thirty-eight degrees today!"],"Fa freddo.":["Perché hai la sciarpa?","Why are you wearing a scarf?"],"Come va?":["Ciao! Che piacere vederti!","Hi! How nice to see you!"],"A presto!":["Ciao, devo andare!","Bye, I have to go!"],"Non lo so.":["Dov'è la stazione?","Where's the station?"],"Mi piace molto.":["Ti piace la pizza?","Do you like pizza?"],"Sono stanco morto.":["Hai camminato venti chilometri?","You walked twenty kilometres?"],"Costa un occhio della testa.":["Quanto costa questa borsa?","How much is this bag?"],"Ho una fame da lupo!":["Hai fame?","Are you hungry?"],"Chi dorme non piglia pesci.":["Uffa, mi sono svegliato alle undici…","Ugh, I woke up at eleven…"],"Dai, andiamo!":["Il film comincia tra cinque minuti!","The film starts in five minutes!"]};
-/* ---------- your progress: words, phrases and grammar, on the last page of a round ----------
-   Every word, phrase and grammar step has a part between 0 and 1 (1 = learned): so one right answer already moves the line.
-   The line runs to the next goal, not to the end of everything: 300 words is far away, 10 is not. */
-var PQ_GOALS={words:[5,10,25,50,100,150,200,300],phrases:[3,6,12,24,48,72],grammar:[3,6,10,15,22]};
-function llProg(e){let w={},ph={},g={},pr=llPhProg();Object.values(e.cards||{}).forEach(c=>{w[c.word]=Rt(c)?1:Math.min(c.stage||0,3)/4});LLPH.forEach(p=>{let r=pr[p.it];r&&r.ok&&(ph[p.it]=Math.min(r.ok,3)/3)});llGOver().forEach(x=>{(x.met||x.started)&&(g[x.step.id]=x.learned?1:Math.min(x.score||0,95)/100)});return{words:w,phrases:ph,grammar:g}}
-function PQProg({was,now}){let[on,setOn]=(0,vn.useState)(!1);(0,vn.useEffect)(()=>{let k=setTimeout(()=>setOn(!0),350);return()=>clearTimeout(k)},[]);
- let sum=o=>Object.values(o).reduce((a,b)=>a+b,0),full=o=>Object.values(o).filter(v=>v>=1).length;
- let rows=[["words","Words","word","words"],["phrases","Phrases","phrase","phrases"],["grammar","Grammar","step","steps"]].map(([k,t,one,many])=>{let a=was[k],b=now[k],n=full(b),goal=PQ_GOALS[k].find(x=>x>n)||Math.max(n,1),up=Object.keys(b).filter(x=>b[x]>(a[x]||0)).length,pc=o=>Math.min(100,Math.max(0,100*sum(o)/goal));
-  return LLh("div",{key:k,className:"pqp-row pqp-"+k},LLh("span",{className:"pqp-ic"},LLic(k,20)),LLh("div",{className:"pqp-t"},LLh("b",null,t),up>0&&LLh("span",{className:"pqp-up","aria-label":`${up} ${up===1?one:many} stronger`},"+"+up)),LLh("span",{className:"pqp-goal"},LLh("b",null,n)," learned, goal ",goal),
-   LLh("span",{className:"pqp-bar",role:"img","aria-label":`${n} ${many} learned, next goal ${goal}`},LLh("i",{className:"new",style:{width:(on?pc(b):pc(a))+"%"}}),LLh("i",{style:{width:Math.min(pc(a),pc(b))+"%"}})))});
- return LLh("section",{className:"pqp"},LLh("h3",null,"Your Italian"),rows)}
-/* ---------- the runner (same props as before: items, title, onRestart, onClose, onFinish, endNote) ---------- */
 var PQ_LABEL={abbina:"Abbina le coppie",ascolta:"Ascolta e scegli",completa:"Completa la frase",tocca:"Tocca la parola",scrivi:"Scrivi la parola",ordina:"Metti in ordine",errore:"Trova l'errore",scegli:"Scegli la risposta",chat:"Parla con la volpe"};
-function Fd({items:e,title:a,onRestart:i,onClose:t,onFinish:o,endNote:n}){
- let[r]=(0,vn.useState)(()=>(e||[]).map((x,k)=>pqConvert(x,k)).filter(Boolean)),{addMistake:am,removeMistake:rm,reviewCard:rc,advanceWord:aw,state:p}=oe(),[v,setV]=(0,vn.useState)(0),[res,setRes]=(0,vn.useState)({}),[en,setEn]=(0,vn.useState)(!1),[was]=(0,vn.useState)(()=>llProg(p));
- if(!r.length)return LLh("div",{className:"pq pq-empty"},LLh("p",null,"Nothing to practise here yet."));
- if(v>=r.length){let got=r.filter(x=>res[x.id]&&res[x.id].ok).length,pct=Math.round(100*got/r.length);
-  return LLh("div",{className:"pq pq-end"},LLh("div",{className:"pq-k"},a),LLh("h2",null,got," of ",r.length," right"),n,
-   LLh("div",{className:"pq-endfox"},(0,pi.jsx)(Pe,{size:64,expression:pct>=60?"wink":"thinking"}),LLh("p",null,pct===100?"Perfetto! Everything right.":pct>=60?"Benissimo! The ones you missed will come back in your next round.":"A few slipped past. I've noted them: they'll come back until they stick.")),
-   (0,pi.jsx)(PQProg,{was,now:llProg(p)}),
-   LLh("div",{className:"pq-endbtns"},i&&LLh("button",{type:"button",className:"pq-cta",onClick:i},"Another round"),t&&LLh("button",{type:"button",className:"pq-ghost",onClick:t},"Close")))}
+function PQRound({items:r,title,onRestart,onClose}){
+ let[v,setV]=(0,vn.useState)(0),[res,setRes]=(0,vn.useState)({}),[en,setEn]=(0,vn.useState)(!1),[was]=(0,vn.useState)(()=>LLKnow.snap());
+ if(v>=r.length)return(0,pi.jsx)(PQEnd,{r,res,was,title,onRestart,onClose});
  let it=r[v],x=res[it.id];
- let upd=(ref,ok)=>{if(!ref||!ref.word)return;let w=ref.word,seed=it.seed||ref.seed||(LLCOREM[w]&&!p.cards[w]?{en:LLCOREM[w][1],kind:"word",core:!0}:null)||(zd[w]?{en:zd[w].en||ref.en||"",kind:zd[w].kind}:null);if(!(p.cards[w]||seed))return;ref.wordStage!==void 0?aw(w,ref.wordStage,ok,seed):rc(w,ok?2:0)};
- let done=(ok,detail,skipped)=>{if(x)return;setRes({...res,[it.id]:{ok:!!ok,skipped:!!skipped}});if(skipped)return;
-  if(it.fmt==="abbina")it.pairs.forEach((q,k)=>q[2]&&upd(q[2],!!(detail&&detail[k])));else upd(it.ref||(it.word?{word:it.word,wordStage:it.wordStage}:null),!!ok);
-  it.source==="phrase"&&llPhResult(it,!!ok);it.gstep&&window.LLGrammar&&LLGrammar.practice(it.gstep,!!ok);it.mistakeId&&ok&&rm(it.mistakeId);!ok&&!it.mistakeId&&it.source==="grammar"&&!it.noMistake&&am({lessonKey:"quiz",stepId:it.stepId||"",prompt:it.prompt||"",given:"",correct:it.answer||""})};
- let next=()=>{let nv=v+1;if(nv>=r.length&&o)o(r.map(q=>q.id===it.id?!!(x&&x.ok):!!(res[q.id]&&res[q.id].ok)));setV(nv)};
- let C={abbina:PQMatch,ascolta:PQChoice,completa:PQChoice,scegli:PQChoice,tocca:PQTocca,scrivi:PQWrite,ordina:PQOrder,errore:PQError,chat:PQChat}[it.fmt]||PQChoice;
- let sayAll=it.say||it.line||(it.fmt==="completa"&&it.answer?[it.before,it.answer,it.after].join(" "):null);
+ /* skipped ("I can't listen right now") counts for nothing */
+ let done=(ok,detail,skipped)=>{if(x)return;setRes({...res,[it.id]:{ok:!!ok,skipped:!!skipped}});if(!skipped)LLRound.answer(r,it,!!ok,detail)};
+ let next=()=>{if(v+1===r.length){LLKnow.round(1);LLKnow.today()}setV(v+1)};
+ let C={abbina:PQMatch,tocca:PQTocca,scrivi:PQWrite,ordina:PQOrder,errore:PQError,chat:PQChat}[it.fmt]||PQChoice,sayAll=it.say||(x?it.line:"");
  return LLh("div",{className:"pq"+(en?" en":"")},
-  LLh("div",{className:"pq-top"},LLh("span",{className:"pq-k"},a," · ",PQ_LABEL[it.fmt]||""),LLh("span",{className:"pq-n"},v+1," / ",r.length)),
+  LLh("div",{className:"pq-top"},LLh("span",{className:"pq-k"},title," · ",PQ_LABEL[it.fmt]),LLh("span",{className:"pq-n"},v+1," / ",r.length)),
   LLh("div",{className:"pq-bar","aria-hidden":"true"},LLh("i",{style:{width:`${100*(v+(x?1:0))/r.length}%`}})),
-  LLh("div",{className:"pq-tools"},sayAll&&it.fmt!=="ascolta"&&LLh("button",{type:"button",className:"pq-chip icon","aria-label":"Listen",onClick:()=>pqSay(sayAll)},LLic("sound",16,2)),LLh("button",{type:"button",className:"pq-chip"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN")),
+  LLh("div",{className:"pq-tools"},sayAll&&(x||pqHearable(it))&&LLh("button",{type:"button",className:"pq-chip icon","aria-label":"Listen",onClick:()=>pqSay(sayAll)},LLic("sound",16,2)),LLh("button",{type:"button",className:"pq-chip"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN")),
   (0,pi.jsx)(C,{it,x,done,en},it.id),
-  x&&LLh("button",{type:"button",className:"pq-cta",onClick:next,autoFocus:!0},v+1<r.length?"Continua":"See my score"))}
-function PQFb({x,it,good,bad,line,lineEn}){if(!x)return null;let ok=x.ok,sk=x.skipped;return LLh("div",{className:"pq-fb "+(sk?"skip":ok?"good":"bad")},LLh("b",null,sk?"Nessun problema!":ok?(good||"Giusto!"):(bad||"Quasi!")),line&&LLh("p",{lang:"it"},pqTap(line)),(lineEn||it.explain)&&LLh("p",{className:"pq-en2"},lineEn||it.explain))}
+  x&&LLh("button",{type:"button",className:"pq-cta",onClick:next,autoFocus:!0},v+1<r.length?"Continua":"See how it went"))}
+/* the sound button before the answer: only when the sound does not give the answer away */
+function pqHearable(it){return it.fmt==="tocca"||it.fmt==="scegli"&&!!it.term&&it.tk!=="Come si dice"}
+/* the last page: the fox, three bars and what was mastered. After three rounds on one day it is enough, but nothing stops you */
+function PQEnd({r,res,was,title,onRestart,onClose}){let box=(0,vn.useRef)(null);
+ (0,vn.useEffect)(()=>{let n=r.filter(x=>!res[x.id].skipped).length,got=r.filter(x=>res[x.id].ok).length,full=LLKnow.round()>=3,again=["Another round",onRestart],stop=[full?"Done":"Close",onClose];
+  let page=LLProgress.page({was,kind:title,base:"images/",say:(n?`${got} of ${n} right!`:"See you next time!")+(full?"<small>Enough for today. See you tomorrow!</small>":got<n?"<small>The others come back soon.</small>":""),main:full?stop:again,other:full?again:stop,speak:pqSay});
+  box.current.replaceChildren(page)},[]);
+ return LLh("div",{ref:box,className:"pq-last"})}
+function PQFb({x,it,good,bad,line,lineEn}){if(!x)return null;return LLh("div",{className:"pq-fb "+(x.skipped?"skip":x.ok?"good":"bad")},LLh("b",null,x.skipped?"Nessun problema!":x.ok?(good||"Giusto!"):(bad||"Quasi!")),line&&LLh("p",{lang:"it"},pqTap(line)),lineEn&&LLh("p",{className:"pq-en2"},lineEn))}
 function PQSent({before,after,fill,state,cue}){return LLh("p",{className:"pq-sent",lang:"it"},pqTap(before),before?" ":"",LLh("span",{className:"pq-blank "+(state||"")},fill?pqTap(fill):" "),after?(/^[.,!?;:]/.test(after)?"":" "):"",pqTap(after),cue&&LLh("span",{className:"pq-cue"}," (",cue,")"))}
-/* 3 · 6 · 1: pick one (Completa, Ascolta e scegli, Scegli) */
-function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt==="ascolta";
- (0,vn.useEffect)(()=>{if(lis){let k=setTimeout(()=>pqSay(it.line,.85),350);return()=>clearTimeout(k)}},[it.id]);
- let pick=o=>{if(x)return;setPk(o);let ok=pqNorm(o)===pqNorm(it.answer);done(ok);pqSay(it.say||it.line||(it.before!==void 0&&it.fmt!=="scegli"?[it.before,it.answer,it.after].join(" "):o))};
- let st=o=>!x?"":pqNorm(o)===pqNorm(it.answer)?"right":o===pk?"wrong":"dim",full=it.before!==void 0&&(it.before||it.after),itOpts=!(it.term&&!it.tk)&&!/^Cosa vuol dire/.test(it.ask||"");
+/* somebody says something: the same bubble as in the talks with the fox */
+function PQBubble({it,en,show}){let[open,setOpen]=(0,vn.useState)(!1);return LLh("div",{className:"pq-cfox"},(0,pi.jsx)(Pe,{size:40,expression:"sly"}),LLh("div",{className:"pq-cb fox",lang:"it",onClick:ev=>{let w=ev.target.closest(".w");setOpen(w?!0:!open);w||pqSay(it)}},pqTap(it),(open||show)&&LLh("span",{className:"pq-cen"},en)))}
+/* pick one: Completa, Ascolta e scegli, Scegli */
+/* the card with what to translate, find or say (ll-ask.css, the same in lessons and scenes) */
+function PQAsk({it,label,icon,lang,children}){return LLh("div",{className:"askc","data-k":it.type},LLh("span",{className:"askl "+(icon||"")},label||"Translate"),LLh("b",{lang:lang||"en"},children))}
+function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt==="ascolta",sc=it.fmt==="scegli",talk=sc&&it.line,first=sc&&it.first;
+ (0,vn.useEffect)(()=>{let t=lis||talk?it.line:first?it.term:"";if(t){let k=setTimeout(()=>pqSay(t,.85),350);return()=>clearTimeout(k)}},[it.id]);
+ let pick=o=>{if(x)return;setPk(o);done(o===it.answer);pqSay(it.say||it.line)};
+ let st=o=>!x?"":o===it.answer?"right":o===pk?"wrong":"dim",full=it.before!==void 0,itOpts=!it.term||!!it.tk;
  return LLh("div",{className:"pq-body"},
   lis&&LLh("div",{className:"pq-play"},LLh("button",{type:"button",className:"pq-playbig","aria-label":"Play",onClick:()=>pqSay(it.line,.85)},LLic("sound",40,2)),LLh("button",{type:"button",className:"pq-playslow",onClick:()=>pqSay(it.line,.55)},"slow")),
-  it.term?LLh("h3",{className:"pq-term",lang:"it"},LLh("span",{className:"pq-tk"},it.tk||"Cosa vuol dire"),LLh("span",{className:"pq-tw"},x&&!it.tk?pqTap(it.term):it.term)):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
+  talk&&(0,pi.jsx)(PQBubble,{it:it.line,en:it.lineEn,show:en}),
+  it.term?(0,pi.jsx)(PQAsk,{it,label:it.tk==="when"?"When do you say this?":"",icon:it.tk==="when"?"when":"",lang:it.tk==="en"?"en":"it",children:x&&it.tk!=="en"?pqTap(it.term):it.term}):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
   full&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
-  LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh(x?"div":"button",{key:o+k,type:x?void 0:"button",className:"pq-opt "+st(o),onClick:x?void 0:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term?"":"ABC"[k]),x&&itOpts?pqTap(o):o))),
+  LLh("div",{className:"pq-opts"+(sc?" col":"")},it.options.map((o,k)=>LLh(x?"div":"button",{key:o+k,type:x?void 0:"button",className:"pq-opt "+st(o),onClick:x?void 0:()=>pick(o)},sc&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term&&!it.tk?"":"ABC"[k]),x&&itOpts?pqTap(o):o))),
   lis&&!x&&LLh("button",{type:"button",className:"showans",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
-  (0,pi.jsx)(PQFb,{x,it}))}
-/* 4: Abbina le coppie */
+  (0,pi.jsx)(PQFb,{x,it,line:it.note&&it.note[0],lineEn:it.note&&it.note[1]}))}
+/* Abbina le coppie */
 function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(0,vn.useState)([]),[bad,setBad]=(0,vn.useState)(null),[miss,setMiss]=(0,vn.useState)({});
  let tap=(side,k)=>{if(x||ok.includes(k))return;setBad(null);if(!sel||sel.side===side){setSel({side,k});side==="it"&&pqSay(it.pairs[k][0]);return}
   if(sel.k===k){let n=[...ok,k];setOk(n);setSel(null);pqSay(it.pairs[k][0]);if(n.length===it.pairs.length)done(Object.keys(miss).length===0,it.pairs.map((_,j)=>!miss[j]))}
@@ -2068,62 +338,75 @@ function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(
   LLh("div",{className:"pq-match"},LLh("div",null,it.pairs.map((q,k)=>LLh("button",{key:k,type:"button",className:cls("it",k),lang:"it",disabled:ok.includes(k),onClick:()=>tap("it",k)},q[0]))),
    LLh("div",null,it.order.map(k=>LLh("button",{key:k,type:"button",className:cls("en",k),disabled:ok.includes(k),onClick:()=>tap("en",k)},it.pairs[k][1])))),
   x&&LLh("div",{className:"pq-fb "+(x.ok?"good":"bad")},LLh("b",null,x.ok?"Perfetto! Tutte le coppie giuste.":"Fatto! Le coppie sbagliate tornano presto.")))}
-/* 7: Tocca la parola */
+/* Tocca la parola */
 function PQTocca({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
- return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.ask),
-  LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>x?LLh("span",{key:k,className:"pq-tw "+(k===it.ok?"ok":k===pk?"no":"")},pqTap(t)):LLh("button",{key:k,type:"button",className:"pq-tw",onClick:()=>{setPk(k);done(k===it.ok);pqSay(it.say||it.toks[it.ok])}},t))),
+ return LLh("div",{className:"pq-body"},(0,pi.jsx)(PQAsk,{it,label:"Tap the word",icon:"find",children:it.ask}),
+  LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>x?LLh("span",{key:k,className:"pq-tw "+(k===it.ok?"ok":k===pk?"no":"")},pqTap(t)):LLh("button",{key:k,type:"button",className:"pq-tw",onClick:()=>{setPk(k);done(k===it.ok);pqSay(it.say)}},t))),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   (0,pi.jsx)(PQFb,{x,it,bad:"Quasi! È «"+it.toks[it.ok].replace(/[.,!?;:]/g,"")+"»."}))}
-/* 9: Scrivi la parola (accents optional) */
-function PQWrite({it,x,done,en}){let[val,setVal]=(0,vn.useState)(""),[acc,setAcc]=(0,vn.useState)(!1),ans=[it.answer,...(it.alt||[])].filter(Boolean);
- let check=()=>{if(x||!val.trim())return;let g=val.trim(),ok=ans.some(a=>pqNorm(a)===pqNorm(g)),near=!ok&&ans.some(a=>pqFlat(a)===pqFlat(g));setAcc(near);done(ok||near);it.say&&pqSay(it.say)};
+/* Scrivi la parola (accents optional) */
+function PQWrite({it,x,done,en}){let[val,setVal]=(0,vn.useState)(""),[acc,setAcc]=(0,vn.useState)(!1),[shown,setShown]=(0,vn.useState)(!1),ans=[it.answer,...(it.alt||[])].filter(Boolean),gap=it.before||it.after;
+ let end=ok=>{done(ok);it.say&&pqSay(it.say)};
+ let check=()=>{if(x||!val.trim())return;let g=val.trim(),ok=ans.some(a=>pqNorm(a)===pqNorm(g)),near=!ok&&ans.some(a=>pqFlat(a)===pqFlat(g));setAcc(near);end(ok||near)};
  return LLh("div",{className:"pq-body"},
-  LLh("h3",{className:"pq-h"},it.ask||(it.cue&&!it.before&&!it.after?`Come si dice «${it.cue}»?`:"Scrivi la parola che manca.")),
-  (it.before||it.after)&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue&&(it.before||it.after)?it.cue:null}),
-  (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
+  it.ask||!gap?(0,pi.jsx)(PQAsk,{it,children:it.ask||it.cue}):LLh("h3",{className:"pq-h"},"Scrivi la parola che manca."),
+  gap&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
+  (en||x||it.showEn)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   LLh("form",{className:"pq-write",onSubmit:k=>{k.preventDefault();check()}},LLh("input",{className:"pq-input"+(x?x.ok?" ok":" no":""),lang:"it",value:val,disabled:!!x,autoComplete:"off",autoCapitalize:"off",spellCheck:!1,"aria-label":"Your answer",placeholder:"Scrivi qui…",onChange:k=>setVal(k.target.value)}),!x&&LLh("button",{className:"pq-cta small",disabled:!val.trim()},"Controlla")),
-  (0,pi.jsx)(PQFb,{x,it,good:acc?"Giusto! Attento all'accento:":"Giusto!",bad:"Quasi! La risposta è:",line:x&&(!x.ok||acc)?it.answer:null}))}
-/* 5 / N: Metti in ordine (with a trap tile) */
+  !x&&LLh("button",{type:"button",className:"showans",onClick:()=>{setShown(!0);end(!1)}},"Show the answer"),
+  (0,pi.jsx)(PQFb,{x,it,good:acc?"Giusto! Attento all'accento:":"Giusto!",bad:shown?"Ecco la risposta:":"Quasi! La risposta è:",line:x&&(!x.ok||acc)?it.answer:null}))}
+/* Metti in ordine (with wrong tiles) */
 function PQOrder({it,x,done}){let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>({t,k})),[it.id]),[o,setO]=(0,vn.useState)([]),[shown,setShown]=(0,vn.useState)(!1),need=it.target.split(/\s+/).length;
- /* stuck? show the sentence in the right order (counts as not right) */
- let show=()=>{if(x)return;let used=[],n=it.target.split(/\s+/).map(w=>{let k=tiles.findIndex(q=>!used.includes(q.k)&&pqNorm(q.t)===pqNorm(w));if(k<0)k=tiles.findIndex(q=>!used.includes(q.k));used.push(k);return k});setO(n);setShown(!0);done(!1,null,!0);pqSay(it.say||it.target)};
- let add=k=>{if(x||o.includes(k))return;let n=[...o,k];setO(n);pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say||it.target)},350)}};
- return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.head),
+ /* stuck? show the sentence in the right order: it comes back soon */
+ let show=()=>{if(x)return;let used=[],n=it.target.split(/\s+/).map(w=>{let k=tiles.findIndex(q=>!used.includes(q.k)&&q.t===w);used.push(k);return k});setO(n);setShown(!0);done(!1);pqSay(it.say)};
+ let add=k=>{if(x||o.includes(k)||o.length>=need)return;let n=[...o,k];setO(n);pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say)},350)}};
+ return LLh("div",{className:"pq-body"},(0,pi.jsx)(PQAsk,{it,children:it.head}),
   LLh("div",{className:"pq-line"},o.length?o.map(k=>x?LLh("span",{key:k,className:"pq-tile "+(x.ok?"ok":shown?"":"no")},pqTap(tiles[k].t)):LLh("button",{key:k,type:"button",className:"pq-tile",onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):null),
   LLh("div",{className:"pq-bank"},tiles.map(({t,k})=>LLh("button",{key:k,type:"button",className:"pq-tile"+(o.includes(k)?" ghost":""),disabled:!!x||o.includes(k),onClick:()=>add(k)},t))),
   !x&&LLh("button",{type:"button",className:"showans",onClick:show},"Show the answer"),
   (0,pi.jsx)(PQFb,{x,it,bad:shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:",line:x?it.target:null}))}
-/* 8: Trova l'errore */
+/* Trova l'errore */
 function PQError({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},"Trova l'errore"),LLh("p",{className:"pq-en2 show"},"One word is wrong. Tap it."),
   LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>x?LLh("span",{key:k,className:"pq-tw "+(k===it.ok?"no":k===pk?"miss":"")},k===it.ok?t:pqTap(t)):LLh("button",{key:k,type:"button",className:"pq-tw",onClick:()=>{setPk(k);done(k===it.ok);pqSay(it.fix)}},t))),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   (0,pi.jsx)(PQFb,{x,it,good:"Trovato! La frase giusta è:",bad:"Quasi! La frase giusta è:",line:x?it.fix:null}))}
-/* V: Al bar con la volpe (fox chat: the fox speaks first, you answer twice, 3 replies) */
-function PQChat({it,x,done,en}){let[t,setT]=(0,vn.useState)(0),[w,setW]=(0,vn.useState)({}),[open,setOpen]=(0,vn.useState)({}),[err,setErr]=(0,vn.useState)(0),[ok,setOk]=(0,vn.useState)(null),[typing,setTyping]=(0,vn.useState)(!1),tm=(0,vn.useRef)([]);
+/* Parla con la volpe: the fox speaks first, you answer; three answers every time */
+function PQChat({it,x,done,en}){let[t,setT]=(0,vn.useState)(0),[w,setW]=(0,vn.useState)({}),[open,setOpen]=(0,vn.useState)({}),[ok,setOk]=(0,vn.useState)(null),[typing,setTyping]=(0,vn.useState)(!1),tm=(0,vn.useRef)([]);
  (0,vn.useEffect)(()=>{let k=setTimeout(()=>pqSay(it.turns[0].fox.it),500);return()=>{clearTimeout(k);tm.current.forEach(clearTimeout)}},[it.id]);
  let msgs=[];for(let q=0;q<=Math.min(t,it.turns.length-1);q++){msgs.push({fox:1,...it.turns[q].fox});if(q<t){let r=it.turns[q].opts.find(z=>z.ok);msgs.push(r)}}if(t>=it.turns.length)msgs.push({fox:1,...it.end});
  if(typing)msgs.pop();
- let cur=t<it.turns.length&&!typing?it.turns[t]:null;
+ let cur=t<it.turns.length&&!typing?it.turns[t]:null,right=()=>it.turns.map((_,q)=>!Object.keys(w).some(k=>k.startsWith(q+"-")));
  let pick=(o,k)=>{if(ok!==null)return;if(o.ok){let n=t+1;setOk(k);pqSay(o.it);
    tm.current.push(setTimeout(()=>{setOk(null);setT(n);setTyping(!0);
-     tm.current.push(setTimeout(()=>{setTyping(!1);pqSay(n<it.turns.length?it.turns[n].fox.it:it.end.it);if(n>=it.turns.length)done(err===0)},950))},600))}
-  else{setW({...w,[t+"-"+k]:1});setErr(err+1);pqSay(o.it)}};
+     tm.current.push(setTimeout(()=>{setTyping(!1);pqSay(n<it.turns.length?it.turns[n].fox.it:it.end.it);if(n>=it.turns.length){let d=right();done(d.every(Boolean),d)}},950))},600))}
+  else{setW({...w,[t+"-"+k]:1});pqSay(o.it)}};
  return LLh("div",{className:"pq-body pq-chat"},msgs.map((m,k)=>LLh("div",{key:k,className:m.fox?"pq-cfox":"pq-cme"},m.fox&&(0,pi.jsx)(Pe,{size:40,expression:"sly"}),
    LLh("div",{className:"pq-cb "+(m.fox?"fox":"me"),lang:"it",onClick:ev=>{let w=ev.target.closest(".w");setOpen({...open,[k]:w?!0:!open[k]});w||pqSay(m.it)}},pqTap(m.it),(open[k]||en)&&LLh("span",{className:"pq-cen"},m.en)))),
   typing&&LLh("div",{key:"typing",className:"pq-cfox"},(0,pi.jsx)(Pe,{size:40,expression:"sly"}),LLh("div",{className:"pq-cb fox pq-typing","aria-label":"…"},LLh("i"),LLh("i"),LLh("i"))),
   cur&&LLh("div",{className:"pq-copts"},cur.opts.map((o,k)=>{let bad=w[t+"-"+k],good=ok===k;return LLh("button",{key:t+"-"+k,type:"button",className:"pq-copt"+(bad?" no":"")+(good?" ok":""),lang:"it",disabled:!!bad||ok!==null,onClick:()=>pick(o,k)},o.it,bad&&LLh("span",{className:"pq-cen"},o.en))})))}
 var ce=E(F());
 function Sheet({onClose:e,children:a}){(0,ss.useEffect)(()=>{let i=t=>{t.key==="Escape"&&!document.querySelector(".wpop")&&e()};return window.addEventListener("keydown",i),()=>window.removeEventListener("keydown",i)},[]);return(0,ce.jsx)("div",{className:"sheet-dim",onClick:e,children:(0,ce.jsxs)("div",{className:"sheet",role:"dialog","aria-modal":"true",onClick:i=>i.stopPropagation(),children:[(0,ce.jsx)("div",{className:"sheet-grab"}),(0,ce.jsx)("button",{className:"sheet-x","aria-label":"Close",onClick:e,children:"\xD7"}),a]})})}
-var MC=E(we());
-var RC=E(F());
-function Nb(){let e=Wx();return(0,MC.useEffect)(()=>e.replace("/words"),[e]),(0,RC.jsx)("div",{className:"narrow section muted",children:"Opening My Words\u2026"})}
 var ur=E(we());
 var Lb=E(we());
-var Fi=E(F()),FM=[{level:"A1",hint:"I'm just starting."},{level:"A2",hint:"I can handle the present tense and simple conversations."},{level:"B1",hint:"I know the main past tenses and can read simple articles."},{level:"B2",hint:"I read comfortably and know the subjunctive."}];
-function DC({onDone:e,compact:a}){var l,d,c,p;let{state:i,setProfile:t}=oe(),[o,n]=(0,Lb.useState)((d=(l=i.profile)==null?void 0:l.displayName)!=null?d:""),[r,s]=(0,Lb.useState)((p=(c=i.profile)==null?void 0:c.startLevel)!=null?p:"A2");return(0,Fi.jsxs)("div",{children:[!a&&(0,Fi.jsx)("h3",{children:"Tell us where you're starting"}),(0,Fi.jsx)("p",{className:"muted small",children:"Your level decides which version of each lesson you see. Your grammar track keeps every step open, so you can still practise the earlier ones. You can change this later."}),(0,Fi.jsxs)("div",{className:"field",children:[(0,Fi.jsx)("label",{htmlFor:"dn",children:"What should we call you? (optional)"}),(0,Fi.jsx)("input",{id:"dn",value:o,onChange:u=>n(u.target.value),placeholder:"Your first name"})]}),(0,Fi.jsx)("div",{className:"level-opts",children:FM.map(u=>(0,Fi.jsxs)("button",{type:"button",className:`level-opt ${r===u.level?"on":""}`,onClick:()=>s(u.level),children:[(0,Fi.jsx)("b",{children:u.level}),(0,Fi.jsx)("span",{className:"small",children:Ks[u.level]}),(0,Fi.jsx)("div",{className:"small muted",children:u.hint})]},u.level))}),(0,Fi.jsx)("div",{className:"row",style:{marginTop:18},children:(0,Fi.jsx)("button",{className:"btn accent",onClick:()=>{t(o.trim(),r),e==null||e()},children:"Save my level"})})]})}
+/* your name and where you start */
+var FM=[{level:"A1",name:"Beginner",hint:"I'm just starting."},{level:"A2",name:"Elementary",hint:"I can handle the present tense and simple conversations."}];
+function DC({onDone}){let{state:i,setProfile}=oe(),P=i.profile||{},[name,setName]=(0,Lb.useState)(P.displayName||""),[lv,setLv]=(0,Lb.useState)(P.startLevel||"A1");
+ return LLh("div",null,LLh("p",{className:"muted small"},"Practise starts with words of your level. You can change this later."),
+  LLh("div",{className:"field"},LLh("label",{htmlFor:"dn"},"What should we call you? (optional)"),LLh("input",{id:"dn",value:name,onChange:u=>setName(u.target.value),placeholder:"Your first name"})),
+  LLh("div",{className:"level-opts"},FM.map(u=>LLh("button",{key:u.level,type:"button",className:`level-opt ${lv===u.level?"on":""}`,"aria-pressed":lv===u.level,onClick:()=>setLv(u.level)},LLh("b",null,u.level),LLh("span",{className:"small"},u.name),LLh("div",{className:"small muted"},u.hint)))),
+  LLh("div",{className:"row",style:{marginTop:18}},LLh("button",{className:"btn accent",onClick:()=>{setProfile(name.trim(),lv);onDone&&onDone()}},"Save my level")))}
 var be=E(F());
-function zb(){let{state:e,ready:a,resetGuest:n}=oe(),[r,s]=(0,ur.useState)(!1),[h,y]=(0,ur.useState)(!1);return a?(0,be.jsxs)("div",{className:"narrow section stack",children:[(0,be.jsxs)("div",{children:[(0,be.jsx)("p",{className:"eyebrow",children:"Your account"}),(0,be.jsx)("h1",{children:"Sign in"})]}),(0,be.jsx)("div",{className:"notice",children:"Accounts aren't switched on for this copy of LinguaLecta yet, so you're learning as a guest and your progress is saved in this browser."}),(0,be.jsxs)("div",{className:"card",children:[(0,be.jsxs)("div",{className:"row",children:[(0,be.jsx)("h3",{style:{margin:0},children:"Your level"}),(0,be.jsx)("span",{className:"spacer"}),e.profile&&!h&&(0,be.jsx)("button",{className:"btn ghost sm",onClick:()=>y(!0),children:"Change"})]}),e.profile&&!h?(0,be.jsxs)("p",{style:{marginTop:10,marginBottom:0},children:[e.profile.displayName&&(0,be.jsxs)(be.Fragment,{children:["Name: ",(0,be.jsx)("b",{children:e.profile.displayName})," \xB7 "]}),"Starting level ",(0,be.jsx)("b",{children:e.profile.startLevel})," \xB7 current level ",(0,be.jsx)("b",{children:Ki(e)})]}):(0,be.jsx)("div",{style:{marginTop:10},children:(0,be.jsx)(DC,{compact:!0,onDone:()=>y(!1)})})]}),(0,be.jsxs)("div",{className:"card",children:[(0,be.jsx)("h3",{children:"Your progress"}),(0,be.jsxs)("p",{className:"muted",style:{margin:0},children:[Object.entries(e.grammar).filter(([_,x])=>/^p\d\d$/.test(_)&&x.status==="mastered").length," patterns Mastered \xB7"," ",Object.keys(e.results).length," lessons completed \xB7 ",Object.keys(e.cards).length," words in your deck \xB7"," ",e.notes.length," notes \xB7 ",e.mistakes.length," saved mistakes"]}),null]}),(0,be.jsxs)("div",{className:"card ll-reset",children:[(0,be.jsx)("h3",{children:"Total reset"}),(0,be.jsx)("p",{className:"muted",style:{marginTop:4},children:"Start completely fresh on this device: your level, lessons, courses, words, notes, collections, the fox's look and settings are all wiped. You'll start again as a brand-new learner."}),(0,be.jsx)("div",{className:"row",style:{marginTop:12,flexWrap:"wrap",gap:8},children:r?(0,be.jsxs)(be.Fragment,{children:[(0,be.jsx)("span",{className:"small",style:{flexBasis:"100%"},children:"Are you sure? This can't be undone."}),(0,be.jsx)("button",{className:"btn sm ll-reset-yes",onClick:()=>{try{n()}catch(_){}try{Object.keys(localStorage).filter(k=>/^(linguaviva|lingualecta)[:]/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(_){}try{sessionStorage.clear()}catch(_){}location.replace(location.pathname)},children:"Yes, reset everything"}),(0,be.jsx)("button",{className:"btn ghost sm",onClick:()=>s(!1),children:"Cancel"})]}):(0,be.jsx)("button",{className:"btn ghost sm ll-reset-go",onClick:()=>s(!0),children:"Reset everything"})})]})]}):(0,be.jsx)("div",{className:"narrow section muted",children:"Loading\u2026"})}
+function zb(){let{state:e}=oe(),[sure,setSure]=(0,ur.useState)(!1),[edit,setEdit]=(0,ur.useState)(!1),n=["w","p","g"].map(t=>LLKnow.counts(t).mastered),lessons=window.LLCourses.reduce((a,k)=>a+llSum(k.id).n,0),P=e.profile;
+ return LLh("div",{className:"narrow section stack"},LLh("div",null,LLh("p",{className:"eyebrow"},"Your account"),LLh("h1",null,"You")),
+  LLh("div",{className:"notice"},"There are no accounts yet. Your progress is saved in this browser."),
+  LLh("div",{className:"card"},LLh("div",{className:"row"},LLh("h3",{style:{margin:0}},"Your level"),LLh("span",{className:"spacer"}),P&&!edit&&LLh("button",{className:"btn ghost sm",onClick:()=>setEdit(!0)},"Change")),
+   P&&!edit?LLh("p",{style:{marginTop:10,marginBottom:0}},P.displayName&&LLh(pi.Fragment,null,"Name: ",LLh("b",null,P.displayName)," \xB7 "),"Started at ",LLh("b",null,P.startLevel)," \xB7 now ",LLh("b",null,llLevel(e))):LLh("div",{style:{marginTop:10}},(0,pi.jsx)(DC,{onDone:()=>setEdit(!1)}))),
+  LLh("div",{className:"card"},LLh("h3",null,"Your progress"),LLh("p",{className:"muted",style:{margin:0}},`${n[0]} words, ${n[1]} phrases and ${n[2]} grammar steps mastered \xB7 ${lessons} ${lessons===1?"lesson":"lessons"} done`)),
+  LLh("div",{className:"card ll-reset"},LLh("h3",null,"Total reset"),LLh("p",{className:"muted",style:{marginTop:4}},"Start completely fresh on this device: your level, lessons, words, phrases, grammar, discoveries, the fox's look and settings are all wiped."),
+   LLh("div",{className:"row",style:{marginTop:12,flexWrap:"wrap",gap:8}},sure?[LLh("span",{key:"a",className:"small",style:{flexBasis:"100%"}},"Are you sure? This can't be undone."),
+    LLh("button",{key:"b",className:"btn sm ll-reset-yes",onClick:()=>{try{Object.keys(localStorage).filter(k=>/^(linguaviva|lingualecta)[:]/.test(k)).forEach(k=>localStorage.removeItem(k));sessionStorage.clear()}catch{}location.replace(location.pathname)}},"Yes, reset everything"),
+    LLh("button",{key:"c",className:"btn ghost sm",onClick:()=>setSure(!1)},"Cancel")]:LLh("button",{className:"btn ghost sm ll-reset-go",onClick:()=>setSure(!0)},"Reset everything"))))}
 var vn=E(we());
 var ye=E(F());
 function Pb(){let{state:e,ready:a}=oe();return a?(0,ye.jsxs)("div",{className:"atlas-page",children:[(0,ye.jsx)("div",{className:"wrap atlas-head"}),(0,ye.jsx)(LDisc,{state:e}),(0,ye.jsx)("div",{className:"wrap section",style:{paddingTop:8}})]}):(0,ye.jsx)("div",{className:"wrap section muted",children:"Loading\u2026"})}
@@ -2135,8 +418,8 @@ window.__nav=Kc;
 /* ===== LinguaLecta: Home, collections, streak (hand-written additions) ===== */
 var LLh=(t,p,...c)=>(0,pi.jsx)(t,{...(p||{}),children:c.length===0?void 0:c.length===1?c[0]:c});
 var llDayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function llDays(e){let S=new Set;try{JSON.parse(localStorage.getItem("lingualecta:days")||"[]").forEach(k=>S.add(k))}catch{}Object.values(e.results||{}).forEach(r=>{r&&r.completedAt&&S.add(llDayKey(new Date(r.completedAt)))});return S}
-function llStreakInfo(e){let S=llDays(e),t=new Date;t.setHours(12,0,0,0);let a=[...S].sort(),o={n:0,best:0,fr:0,frozen:new Set,S,today:!1};if(!a.length)return o;
+function llDays(){let S=new Set;try{JSON.parse(localStorage.getItem("lingualecta:days")||"[]").forEach(k=>S.add(k))}catch{}return S}
+function llStreakInfo(e){let S=llDays(),t=new Date;t.setHours(12,0,0,0);let a=[...S].sort(),o={n:0,best:0,fr:0,frozen:new Set,S,today:!1};if(!a.length)return o;
  let d=new Date(a[0]+"T12:00:00"),end=new Date(t),run=0,best=0,fr=0,ex=0,won=LLScenes.state().freezes,frozen=new Set;end.setDate(end.getDate()-1);
  let hit=()=>{run++;best=Math.max(best,run);run%7===0&&(fr=Math.min(2,fr+1))};
  for(let i=0;d<=end&&i<4000;i++){let k=llDayKey(d);ex+=won.filter(x=>x===k).length;S.has(k)?hit():run>0&&fr+ex>0?(fr>0?fr--:ex--,frozen.add(k)):(run=0);d.setDate(d.getDate()+1)}
@@ -2176,103 +459,13 @@ function LHome(){let{state:e,ready:a,user:u}=oe();if(!a)return LLh("div",{classN
    (0,pi.jsx)(LLink,{c:k.c,href:k.href,className:"ll-cont",children:[(0,pi.jsx)(LCover,{c:k.c,src:k.src,className:"ll-cont-img"},"i"),LLh("span",{key:"g",className:"ll-cont-shade"}),k.mid&&LLh("span",{key:"c",className:"ll-cont-tag"},LLh("svg",{viewBox:"0 0 24 24",width:13,height:13,"aria-hidden":"true"},LLh("path",{d:"M12 4a8 8 0 1 0 8 8",fill:"none",stroke:"currentColor",strokeWidth:2.6,strokeLinecap:"round"}),LLh("path",{d:"M10.5 8.6v6.8l5.4-3.4z",fill:"currentColor"})),"Continue"),LLh("span",{key:"t",className:"ll-cont-text"},k.where&&LLh("span",{className:"ll-cont-where"},k.where),LLh("span",{className:"ll-cont-title"},k.title),LLh("span",{className:"ll-cont-en"},k.en),k.size&&LLh("span",{className:"ll-cont-where"},k.size),!k.forYou&&LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*k.p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]})),
   LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-h-row"},LLh("h2",{className:"ll-h"},"Trending"),(0,pi.jsx)(ae,{href:"/library",className:"ll-more",children:"All"})),
    LLh("div",{className:"ll-rail"},T.map(c=>(0,pi.jsx)(LLink,{c,className:"ll-tcard",children:[(0,pi.jsx)(LCover,{c,small:!0,className:"ll-tcard-img"},"i"),LLh("span",{key:"g",className:"ll-tcard-shade"}),LLh("span",{key:"n",className:"ll-tcard-text"},LLh("span",{className:"ll-tcard-title"},c.titleIt),LLh("span",{className:"ll-tcard-en"},c.title),LLh("span",{className:"ll-tcard-n"},llLessonN(c),llLessonN(c)===1?" lesson":" lessons"))]},c.id)))),
-  LLh("section",{className:"ll-sec"},LLh("h2",{className:"ll-h"},"Practise Italian"),(0,pi.jsx)(LAction,{}),(0,pi.jsx)(LPractise,{e,mode:"home"})))}
+  LLh("section",{className:"ll-sec"},LLh("h2",{className:"ll-h"},"Practise Italian"),(0,pi.jsx)(LAction,{}),(0,pi.jsx)(LPractise,{})))}
 /* Discoveries as collections */
 function LLib(){return LLh("div",{className:"lb-grid"},tm.map(t=>{let inner=[LLh("span",{key:"i",className:t.photo?"lb-img":`lb-img ll-drawn hue-${t.hue}`},t.photo?LLh("img",{src:llSmall(t.photo.src),onError:llFull(t.photo.src),alt:"",loading:"lazy",style:{objectPosition:t.photo.position}}):(0,pi.jsx)(on,{name:t.motif,className:"ll-motif"})),LLh("span",{key:"b",className:"lb-bar"},LLh("span",{className:"lb-it"},t.titleIt),LLh("span",{className:"lb-en"},t.title))];return t.comingSoon?LLh("div",{key:t.id,className:"lb-tile soon","aria-label":`${t.title}: coming soon`},inner,LLh("span",{key:"s",className:"ll-cont-tag lb-soon"},"Coming soon")):(0,pi.jsx)(ae,{href:`/topics/${t.id}`,className:"lb-tile",children:inner},t.id)}))}
 /* ===== LinguaLecta: Home F, Italian page, Phrases, Discoveries G (hand-written additions, 13 Dec 2026) ===== */
-var LLPH=[
- {it:"In bocca al lupo!",en:"Good luck!",w:[["In","in"],["bocca","mouth"],["al","to the"],["lupo!","wolf"]]},
- {it:"Non vedo l'ora!",en:"I can't wait!",w:[["Non","not"],["vedo","I see"],["l'ora!","the hour"]]},
- {it:"Che bello!",en:"How lovely!",w:[["Che","how, what"],["bello!","beautiful"]]},
- {it:"Piano piano.",en:"Little by little.",w:[["Piano","slowly"],["piano.","slowly"]]},
- {it:"Meno male!",en:"Thank goodness!",w:[["Meno","less"],["male!","bad"]]},
- {it:"Magari!",en:"I wish! If only!",w:[["Magari!","if only, maybe"]]},
- {it:"Ci vediamo dopo!",en:"See you later!",w:[["Ci","each other"],["vediamo","we see"],["dopo!","later"]]},
- {it:"Acqua in bocca!",en:"Keep it secret!",w:[["Acqua","water"],["in","in"],["bocca!","mouth"]]},
- {it:"Che peccato!",en:"What a pity!",w:[["Che","what"],["peccato!","sin, pity"]]},
- {it:"Buon appetito!",en:"Enjoy your meal!",w:[["Buon","good"],["appetito!","appetite"]]},
- {it:"Non c'è problema.",en:"No problem.",w:[["Non","not"],["c'è","there is"],["problema.","problem"]]},
- {it:"Tutto a posto?",en:"All good?",w:[["Tutto","everything"],["a","in"],["posto?","place"]]},
- {it:"Un attimo!",en:"Just a moment!",w:[["Un","a"],["attimo!","moment"]]},
- {it:"Che caldo!",en:"It's so hot!",w:[["Che","what"],["caldo!","heat, hot"]]},
- {it:"Fa freddo.",en:"It's cold.",w:[["Fa","it makes"],["freddo.","cold"]]},
- {it:"Come va?",en:"How's it going?",w:[["Come","how"],["va?","it goes"]]},
- {it:"A presto!",en:"See you soon!",w:[["A","to, until"],["presto!","soon"]]},
- {it:"Non lo so.",en:"I don't know.",w:[["Non","not"],["lo","it"],["so.","I know"]]},
- {it:"Mi piace molto.",en:"I like it a lot.",w:[["Mi","to me"],["piace","it pleases"],["molto.","a lot"]]},
- {it:"Sono stanco morto.",en:"I'm dead tired.",w:[["Sono","I am"],["stanco","tired"],["morto.","dead"]]},
- {it:"Costa un occhio della testa.",en:"It costs an arm and a leg.",w:[["Costa","it costs"],["un","an"],["occhio","eye"],["della","of the"],["testa.","head"]]},
- {it:"Ho una fame da lupo!",en:"I'm starving!",w:[["Ho","I have"],["una","a"],["fame","hunger"],["da","like a"],["lupo!","wolf"]]},
- {it:"Chi dorme non piglia pesci.",en:"The early bird catches the worm.",w:[["Chi","who"],["dorme","sleeps"],["non","not"],["piglia","catches"],["pesci.","fish"]]},
- {it:"Dai, andiamo!",en:"Come on, let's go!",w:[["Dai,","come on"],["andiamo!","let's go"]]}
-];
 var llBare=t=>t.replace(/[!?.,;:]+$/,"");
-/* ===== LinguaLecta: Phrases = your phrases + everyday phrases in situations (20 Dec 2026) =====
-   6 everyday situations x 8 phrases, each practised as a fox scene; the 24 expressions above are the 7th group.
-   Progress per phrase in localStorage "lingualecta:phprog" {it:{ok,no}}; learned at 3 right answers. Scenes played: "lingualecta:scenes". */
-var LLSIT=[{"id": "saluti", "it": "Saluti", "en": "Hello and goodbye", "who": "a neighbour", "end": {"it": "Ciao, a presto!", "en": "Bye, see you soon!"}, "ph": [{"it": "Ciao!", "en": "Hi!", "w": [["Ciao!", "hi, bye"]], "cue": ["Ehi, ciao!", "Hey, hi!"]}, {"it": "Buongiorno!", "en": "Good morning!", "w": [["Buongiorno!", "good morning"]], "cue": ["Sono le otto di mattina…", "It's eight in the morning…"]}, {"it": "Buonasera!", "en": "Good evening!", "w": [["Buonasera!", "good evening"]], "cue": ["Sono le sette di sera…", "It's seven in the evening…"]}, {"it": "Come stai?", "en": "How are you?", "w": [["Come", "how"], ["stai?", "you are"]], "cue": ["Ciao! Che piacere vederti!", "Hi! So nice to see you!"]}, {"it": "Sto bene, grazie.", "en": "I'm fine, thanks.", "w": [["Sto", "I am"], ["bene,", "well"], ["grazie.", "thanks"]], "cue": ["Come stai?", "How are you?"]}, {"it": "Arrivederci!", "en": "Goodbye!", "w": [["Arrivederci!", "goodbye"]], "cue": ["Allora, io vado.", "Right, I'm off."]}, {"it": "A domani!", "en": "See you tomorrow!", "w": [["A", "until"], ["domani!", "tomorrow"]], "cue": ["Ci vediamo domani?", "See you tomorrow?"]}, {"it": "Buona giornata!", "en": "Have a nice day!", "w": [["Buona", "good"], ["giornata!", "day"]], "cue": ["Grazie di tutto, ciao!", "Thanks for everything, bye!"]}]}, {"id": "conoscersi", "it": "Conoscersi", "en": "Meeting someone", "who": "someone at a party", "end": {"it": "Piacere di conoscerti!", "en": "Nice to meet you!"}, "ph": [{"it": "Come ti chiami?", "en": "What's your name?", "w": [["Come", "how"], ["ti", "yourself"], ["chiami?", "you call"]], "cue": ["Ciao! Sono nuova qui.", "Hi! I'm new here."]}, {"it": "Mi chiamo Anna.", "en": "My name is Anna.", "w": [["Mi", "myself"], ["chiamo", "I call"], ["Anna.", "Anna"]], "cue": ["Come ti chiami?", "What's your name?"]}, {"it": "Piacere!", "en": "Nice to meet you!", "w": [["Piacere!", "pleasure"]], "cue": ["Io mi chiamo Volpe.", "My name is Fox."]}, {"it": "Di dove sei?", "en": "Where are you from?", "w": [["Di", "from"], ["dove", "where"], ["sei?", "you are"]], "cue": ["Non sei italiana, vero?", "You're not Italian, are you?"]}, {"it": "Sono di Londra.", "en": "I'm from London.", "w": [["Sono", "I am"], ["di", "from"], ["Londra.", "London"]], "cue": ["Di dove sei?", "Where are you from?"]}, {"it": "Abito a Milano.", "en": "I live in Milan.", "w": [["Abito", "I live"], ["a", "in"], ["Milano.", "Milan"]], "cue": ["E dove abiti adesso?", "And where do you live now?"]}, {"it": "Che lavoro fai?", "en": "What do you do?", "w": [["Che", "what"], ["lavoro", "work"], ["fai?", "you do"]], "cue": ["Io lavoro in una libreria.", "I work in a bookshop."]}, {"it": "Sto imparando l'italiano.", "en": "I'm learning Italian.", "w": [["Sto", "I am"], ["imparando", "learning"], ["l'italiano.", "Italian"]], "cue": ["Parli molto bene!", "You speak very well!"]}]}, {"id": "bar", "it": "Al bar e al ristorante", "en": "Eating and drinking", "who": "the waiter", "end": {"it": "Ecco a te! Buon appetito.", "en": "Here you are! Enjoy."}, "ph": [{"it": "Un tavolo per due, per favore.", "en": "A table for two, please.", "w": [["Un", "a"], ["tavolo", "table"], ["per", "for"], ["due,", "two"], ["per", "for"], ["favore.", "favour"]], "cue": ["Buonasera! Quante persone?", "Good evening! How many people?"]}, {"it": "Vorrei un caffè.", "en": "I'd like a coffee.", "w": [["Vorrei", "I would like"], ["un", "a"], ["caffè.", "coffee"]], "cue": ["Cosa prendi?", "What will you have?"]}, {"it": "Per me un'acqua.", "en": "A water for me.", "w": [["Per", "for"], ["me", "me"], ["un'acqua.", "a water"]], "cue": ["E da bere?", "And to drink?"]}, {"it": "Prendo la pizza.", "en": "I'll have the pizza.", "w": [["Prendo", "I take"], ["la", "the"], ["pizza.", "pizza"]], "cue": ["Avete deciso?", "Have you decided?"]}, {"it": "Senza zucchero, grazie.", "en": "No sugar, thanks.", "w": [["Senza", "without"], ["zucchero,", "sugar"], ["grazie.", "thanks"]], "cue": ["Zucchero?", "Sugar?"]}, {"it": "È buonissimo!", "en": "It's delicious!", "w": [["È", "it is"], ["buonissimo!", "very good"]], "cue": ["Ti piace il tiramisù?", "Do you like the tiramisu?"]}, {"it": "Il conto, per favore.", "en": "The bill, please.", "w": [["Il", "the"], ["conto,", "bill"], ["per", "for"], ["favore.", "favour"]], "cue": ["Desideri altro?", "Would you like anything else?"]}, {"it": "Posso pagare con la carta?", "en": "Can I pay by card?", "w": [["Posso", "can I"], ["pagare", "to pay"], ["con", "with"], ["la", "the"], ["carta?", "card"]], "cue": ["Sono venti euro.", "That's twenty euros."]}]}, {"id": "negozio", "it": "In negozio", "en": "Shopping", "who": "the shop owner", "end": {"it": "Grazie a te, torna presto!", "en": "Thank you, come back soon!"}, "ph": [{"it": "Quanto costa?", "en": "How much is it?", "w": [["Quanto", "how much"], ["costa?", "it costs"]], "cue": ["Ti piace questa borsa?", "Do you like this bag?"]}, {"it": "È troppo caro.", "en": "It's too expensive.", "w": [["È", "it is"], ["troppo", "too"], ["caro.", "expensive"]], "cue": ["Costa trecento euro.", "It costs three hundred euros."]}, {"it": "Mi piace.", "en": "I like it.", "w": [["Mi", "to me"], ["piace.", "it pleases"]], "cue": ["Che ne dici di questo cappello?", "What do you think of this hat?"]}, {"it": "Non mi piace.", "en": "I don't like it.", "w": [["Non", "not"], ["mi", "to me"], ["piace.", "it pleases"]], "cue": ["E questo, giallo e verde?", "And this one, yellow and green?"]}, {"it": "Preferisco questo.", "en": "I prefer this one.", "w": [["Preferisco", "I prefer"], ["questo.", "this one"]], "cue": ["Il rosso o il blu?", "The red one or the blue one?"]}, {"it": "Posso provarlo?", "en": "Can I try it on?", "w": [["Posso", "can I"], ["provarlo?", "try it on"]], "cue": ["È la tua taglia.", "It's your size."]}, {"it": "Basta così, grazie.", "en": "That's all, thanks.", "w": [["Basta", "enough"], ["così,", "like this"], ["grazie.", "thanks"]], "cue": ["Altro?", "Anything else?"]}, {"it": "Grazie mille!", "en": "Thanks a lot!", "w": [["Grazie", "thanks"], ["mille!", "a thousand"]], "cue": ["Ecco il tuo resto.", "Here's your change."]}]}, {"id": "giro", "it": "In giro", "en": "Finding your way", "who": "a stranger in the street", "end": {"it": "Prego! Buona passeggiata.", "en": "You're welcome! Enjoy your walk."}, "ph": [{"it": "Scusi, dov'è la stazione?", "en": "Excuse me, where's the station?", "w": [["Scusi,", "excuse me"], ["dov'è", "where is"], ["la", "the"], ["stazione?", "station"]], "cue": ["Posso aiutarti?", "Can I help you?"]}, {"it": "Dov'è il bagno?", "en": "Where's the toilet?", "w": [["Dov'è", "where is"], ["il", "the"], ["bagno?", "bathroom"]], "cue": ["Hai bisogno di qualcosa?", "Do you need anything?"]}, {"it": "Come arrivo al museo?", "en": "How do I get to the museum?", "w": [["Come", "how"], ["arrivo", "I get"], ["al", "to the"], ["museo?", "museum"]], "cue": ["Cerchi qualcosa?", "Are you looking for something?"]}, {"it": "È lontano?", "en": "Is it far?", "w": [["È", "it is"], ["lontano?", "far"]], "cue": ["La stazione è dopo il ponte.", "The station is after the bridge."]}, {"it": "A destra.", "en": "On the right.", "w": [["A", "on"], ["destra.", "right"]], "cue": ["Dov'è l'uscita?", "Where's the exit?"]}, {"it": "A sinistra.", "en": "On the left.", "w": [["A", "on"], ["sinistra.", "left"]], "cue": ["E la biglietteria?", "And the ticket office?"]}, {"it": "Sempre dritto.", "en": "Straight on.", "w": [["Sempre", "always"], ["dritto.", "straight"]], "cue": ["Devo girare?", "Do I have to turn?"]}, {"it": "Andiamo!", "en": "Let's go!", "w": [["Andiamo!", "let's go"]], "cue": ["Il treno parte tra cinque minuti!", "The train leaves in five minutes!"]}]}, {"id": "capire", "it": "Quando non capisci", "en": "When you don't understand", "who": "someone who talks very fast", "end": {"it": "Va bene, adesso parlo piano!", "en": "All right, I'll speak slowly now!"}, "ph": [{"it": "Non capisco.", "en": "I don't understand.", "w": [["Non", "not"], ["capisco.", "I understand"]], "cue": ["Domani-alle-otto-davanti-al-duomo-va-bene?", "Tomorrow at eight in front of the cathedral, OK?"]}, {"it": "Puoi ripetere?", "en": "Can you say that again?", "w": [["Puoi", "can you"], ["ripetere?", "repeat"]], "cue": ["Il-treno-parte-dal-binario-sette!", "The train leaves from platform seven!"]}, {"it": "Più lentamente, per favore.", "en": "More slowly, please.", "w": [["Più", "more"], ["lentamente,", "slowly"], ["per", "for"], ["favore.", "favour"]], "cue": ["Ecco-il-caffè-un-euro-e-venti-grazie!", "Here's the coffee, one euro twenty, thanks!"]}, {"it": "Come si dice in italiano?", "en": "How do you say it in Italian?", "w": [["Come", "how"], ["si", "one"], ["dice", "says"], ["in", "in"], ["italiano?", "Italian"]], "cue": ["Cerchi una parola?", "Looking for a word?"]}, {"it": "Che cosa significa?", "en": "What does it mean?", "w": [["Che", "what"], ["cosa", "thing"], ["significa?", "it means"]], "cue": ["Ho tanto sonno: sbadiglio!", "I'm so sleepy: I'm yawning!"]}, {"it": "Scusi.", "en": "Sorry.", "w": [["Scusi.", "excuse me, sorry"]], "cue": ["Ahi! Il mio piede!", "Ouch! My foot!"]}, {"it": "Non ho capito bene.", "en": "I didn't quite understand.", "w": [["Non", "not"], ["ho", "I have"], ["capito", "understood"], ["bene.", "well"]], "cue": ["Hai capito tutto?", "Did you understand everything?"]}, {"it": "Puoi aiutarmi?", "en": "Can you help me?", "w": [["Puoi", "can you"], ["aiutarmi?", "help me"]], "cue": ["Sembri un po' perso.", "You look a bit lost."]}]}];
-LLSIT.forEach(S=>S.ph.forEach(p=>{p.sit=S.id;PQCUE[p.it]=p.cue}));
-var LLEXPR=LLPH.slice();
-LLSIT.push({id:"espressioni",it:"Modi di dire",en:"Everyday expressions",who:"a friend",end:{it:"Perfetto! Parli come un italiano.",en:"Perfect! You talk like an Italian."},ph:LLEXPR.filter(p=>PQCUE[p.it]).map(p=>(p.sit="espressioni",p))});
-LLPH.unshift(...LLSIT.slice(0,6).flatMap(S=>S.ph));
-/* phrases from Italian in Action: once saved, they are on the Phrases page and in its practice */
-Object.keys(LLScenes.PHRASES).forEach(it=>{LLPH.some(p=>p.it===it)||LLPH.push({it,en:LLScenes.PHRASES[it],w:it.split(" ").map((t,i)=>[t,LLScenes.GLOSSES[it][i]]),sit:"scene"})});
-var LLPHSRC={mix:{t:"Mix",s:"Half your phrases, half everyday phrases"},mine:{t:"Your phrases",s:"Only the phrases you saved"},every:{t:"Everyday phrases",s:"Real situations, played with the fox"}};
-function llPhProg(){try{let a=JSON.parse(localStorage.getItem("lingualecta:phprog")||"{}");return a&&typeof a==="object"?a:{}}catch{return{}}}
-function llPhLearned(it,g){let r=(g||llPhProg())[it];return!!r&&r.ok>=3}
-function llScenes(){try{let a=JSON.parse(localStorage.getItem("lingualecta:scenes")||"[]");return Array.isArray(a)?a:[]}catch{return[]}}
-function llPhResult(it,ok){try{let g=llPhProg(),ps=it.fmt==="chat"?(it.phrases||[]):[it.phrase].filter(Boolean);ps.forEach(p=>{let r=g[p]||{ok:0,no:0};ok?r.ok++:r.no++;g[p]=r});localStorage.setItem("lingualecta:phprog",JSON.stringify(g));let d=llScenes(),add=ok?[it.scene,...ps.map(p=>(llSitOf(p)||{}).id)].filter(Boolean):[];add.forEach(x=>d.includes(x)||d.push(x));add.length&&localStorage.setItem("lingualecta:scenes",JSON.stringify(d))}catch{}}
-function llNextSit(){let d=llScenes();return LLSIT.find(S=>!d.includes(S.id))||LLSIT[0]}
-function llSitOf(it){return LLSIT.find(S=>S.ph.some(p=>p.it===it))}
-/* phrases not learned yet first, then the rest, each part shuffled */
-function llPhOrder(a){let g=llPhProg();return[...li(a.filter(p=>!llPhLearned(p.it,g))),...li(a.filter(p=>llPhLearned(p.it,g)))]}
-function llPhPools(){let sv=llPhrasesSaved(),mine=LLPH.filter(p=>sv.includes(p.it)),d=llScenes(),every=LLSIT.filter(S=>d.includes(S.id)).flatMap(S=>S.ph),nx=llNextSit();if(every.length<6)every=[...every,...nx.ph.filter(p=>!every.includes(p))];every=every.filter(p=>!sv.includes(p.it));return{mine:llPhOrder(mine),every:llPhOrder(every),nx}}
-/* a fox scene: 3 turns from one situation, wrong answers come from other situations */
-function llScene(S,ps){let g=llPhProg(),pick=(ps&&ps.length>=2?ps:llPhOrder(S.ph)).filter(p=>PQCUE[p.it]).slice(0,3),others=LLPH.filter(q=>q.sit!==S.id&&PQCUE[q.it]);
- return{id:"ph:scene:"+S.id+":"+pick.map(p=>p.it).join("|"),fmt:"chat",source:"phrase",scene:S.id,phrases:pick.map(p=>p.it),turns:pick.map(p=>({fox:{it:PQCUE[p.it][0],en:PQCUE[p.it][1]},opts:li([{it:p.it,en:p.en,ok:!0},...li(others).slice(0,2).map(q=>({it:q.it,en:q.en}))])})),end:S.end}}
-/* Metti in ordine: wrong tiles that look right (another form of a word in the sentence), so order questions aren't too easy. Keeps the word's capital and its . ! ? so the first and last tiles don't give the answer away. */
-var LLTRAP={il:["la","lo"],la:["il","le"],lo:["il","la"],i:["le","gli"],le:["i","la"],gli:["i","le"],un:["una","uno"],una:["un","uno"],uno:["un","una"],al:["alla","allo"],alla:["al","alle"],del:["della","dei"],della:["del","delle"],nel:["nella","nei"],nella:["nel","nelle"],sul:["sulla"],in:["nel","a"],a:["al","in"],di:["da","del"],da:["di","dal"],per:["di","da"],con:["col","come"],non:["no","né"],no:["non"],"è":["e","sono"],e:["è","ed"],"c'è":["ci","c'era"],ci:["mi","ti"],mi:["me","ti"],ti:["te","mi"],me:["mi"],lo:["la","li"],che:["chi","cosa"],chi:["che"],come:["con","cosa"],sono:["è","siamo"],ho:["ha","hai"],ha:["ho","hanno"],hai:["ha","ho"],va:["vai","vado"],fa:["fai","faccio"],sei:["è","siete"],siamo:["sono","siete"],molto:["molta","molti"],tutto:["tutti","tutta"],buon:["buono","buona"],buono:["buona","buon"],bello:["bella","bel"],grazie:["grazia"],prego:["prega"],quanto:["quanta","quanti"],questo:["questa","questi"],quello:["quella","quel"]};
-function llTrapOf(w){let m=w.match(/^(.*?)([.!?,;:»]*)$/),core=m[1],tail=m[2],cap=/^[A-ZÀ-Ý]/.test(core),lw=core.toLowerCase(),out=[];
- if(LLTRAP[lw])out.push(...LLTRAP[lw]);
- else if(lw.length>2&&/^[a-zà-ù']+$/.test(lw)){
-  if(/iamo$/.test(lw))out.push(...li([lw.replace(/iamo$/,"ate"),lw.replace(/iamo$/,"ete")]));
-  else if(/[aeiou]i$/.test(lw)||/[àèéìòù]$/.test(lw)){}
-  else if(/o$/.test(lw))out.push(lw.slice(0,-1)+"a",lw.slice(0,-1)+"i");
-  else if(/a$/.test(lw))out.push(lw.slice(0,-1)+"e",lw.slice(0,-1)+"o");
-  else if(/e$/.test(lw))out.push(lw.slice(0,-1)+"i",lw.slice(0,-1)+"a");
-  else if(/i$/.test(lw))out.push(lw.slice(0,-1)+"e",lw.slice(0,-1)+"o")}
- return out.map(t=>(cap?t.charAt(0).toUpperCase()+t.slice(1):t)+tail)}
-function pqTraps(words,n,have){let seen=new Set([...words,...(have||[])].map(pqNorm)),out=[],cand=[];
- words.forEach((w,i)=>llTrapOf(w).forEach((t,j)=>cand.push({t,i,j})));
- /* one per word first, starting with the first and last word (they carry the capital and the !), then the rest */
- let order=li(cand).sort((a,b)=>a.j-b.j||(+(b.i===0||b.i===words.length-1))-(+(a.i===0||a.i===words.length-1))),used=new Set;
- for(let pass=0;pass<2&&out.length<n;pass++)for(let c of order){if(out.length>=n)break;if(pass===0&&used.has(c.i))continue;let k=pqNorm(c.t);if(!k||seen.has(k))continue;seen.add(k);used.add(c.i);out.push(c.t)}
- return out}
-function llPhOne(p,f){let pool=LLPH.filter(q=>q.sit!==p.sit||q===p);
- if(f==="scegli"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.it);return{id:"ph:s:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Come si dice «${p.en}»?`,term:p.en,tk:"Come si dice",options:li([p.it,...o]),answer:p.it,say:p.it}}
- if(f==="ordina"){let t=p.it.split(/\s+/);if(t.length<2)f="significa";else return{id:"ph:o:"+p.it,fmt:"ordina",source:"phrase",phrase:p.it,tiles:li([...t,...pqTraps(t,t.length>=4?3:2)]),target:p.it,head:p.en,answer:p.it,say:p.it}}
- if(f==="significa"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.en);return{id:"ph:m:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Cosa vuol dire «${p.it}»?`,term:p.it,options:li([p.en,...o]),answer:p.en,say:p.it}}
- let cand=p.w.map(([t])=>llBare(t)).filter(t=>t.length>2),ans=cand.sort((a,b)=>b.length-a.length)[0]||llBare(p.w[0][0]),sp=pqSplit(p.it,ans)||{before:"",after:"",hit:ans};
- let others=li(LLPH.flatMap(q=>q.w.map(([t])=>llBare(t))).filter(x=>x.length>2&&x.toLowerCase()!==ans.toLowerCase())).filter((x,q,a)=>a.indexOf(x)===q).slice(0,2);
- return{id:"ph:a:"+p.it,fmt:"ascolta",source:"phrase",phrase:p.it,line:p.it,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...others]),en:p.en}}
-/* a practice session: src mix | mine | every; at most one fox chat; one=Everything (a single phrase item, yours first) */
-function pqPhraseItems(n,one,src){src=src||"mix";let{mine,every,nx}=llPhPools();if(src==="mine"&&!mine.length)src="every";if(src==="mix"&&!mine.length)src="every";
- let order=src==="mine"?mine:src==="every"?every:(()=>{let o=[],a=mine.slice(),b=every.slice();while(a.length||b.length){b.length&&o.push(b.shift());a.length&&o.push(a.shift())}return o})();
- if(one){let p=(mine[0]&&Math.random()<.6)?mine[0]:order[0];return p?[llPhOne(p,li(["ordina","ascolta","scegli","significa"])[0])]:[]}
- let kinds=["ordina","ascolta",Math.random()<.5?"chat":"scegli","significa","ascolta","ordina","scegli","significa","ascolta","ordina"].slice(0,n),out=[],k=0,used=new Set;
- for(let f of kinds){if(f==="chat"){let ch=src==="mine"?(mine.length>=2?llScene(llSitOf(mine[0].it)||nx,mine.slice(0,3)):null):llScene(src==="every"||!mine.length?nx:llSitOf((every[0]||nx.ph[0]).it)||nx);if(ch){ch.phrases.forEach(x=>used.add(x));out.push(ch);continue}f="scegli"}
-  let p=null;for(let t=0;t<order.length&&!p;t++){let q=order[(k+t)%order.length];if(!used.has(q.it))p=q}k++;if(!p)p=order[k%Math.max(1,order.length)];if(!p)break;used.add(p.it);out.push(llPhOne(p,f))}
- return out}
-/* a scene session from the Phrases page: the scene, then 3 short questions on its phrases */
-function llSceneItems(id){let S=LLSIT.find(x=>x.id===id)||LLSIT[0],ord=llPhOrder(S.ph),kinds=["ascolta","ordina","significa","scegli","ordina","ascolta","significa","scegli"],out=ord.slice(0,8).map((p,i)=>llPhOne(p,kinds[i]));if(Math.random()<.35&&ord.length>=3){let ch=llScene(S,ord.slice(0,2));ch.turns.length>=2&&out.splice(3,0,ch)}return pqVary(out)}
-function LPhPick({onPick,onClose}){let mine=llPhrasesSaved().length;return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
- LLh("div",{className:"lps-fox"},(0,pi.jsx)(Pe,{size:46,expression:"curious"}),LLh("span",{className:"lps-bubble"},"Which phrases?")),
- ["mix","mine","every"].map(k=>{let K=LLPHSRC[k],off=k!=="every"&&!mine;return LLh("button",{key:k,type:"button",className:"lps-opt lw-opt"+(k==="mix"?" first":""),disabled:off,onClick:()=>onPick(k)},LLh("span",{className:"lps-ic lw-ic-"+(k==="mix"?"mix":k==="mine"?"mine":"ph")},k==="mix"?LLh("span",{className:"lw-half ph","aria-hidden":"true"}):LLic(k==="mine"?"phrases":"check",20)),LLh("span",{className:"lps-t"},LLh("b",null,K.t),LLh("span",null,off?"Save a phrase first":K.s)),LLh("span",{className:"lps-chev"},LLic("chev",18,2.2)))}))})}
-function llPhraseToday(){let d=new Date,k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5),S=llNextSit(),g=llPhProg(),a=S.ph.filter(p=>!llPhLearned(p.it,g));a.length||(a=LLPH);return a[(k+d.getFullYear())%a.length]}
-function llPhrasesSaved(){try{let a=JSON.parse(localStorage.getItem("lingualecta:phrases")||"[]");return Array.isArray(a)?a:[]}catch{return[]}}
-function llSavePhrase(it){let a=llPhrasesSaved();if(!a.includes(it)){a.unshift(it);try{localStorage.setItem("lingualecta:phrases",JSON.stringify(a))}catch{}}return a}
-function LPhrase({p,className}){let[w,setW]=(0,vn.useState)(null);(0,vn.useEffect)(()=>{if(w===null)return;let f=()=>setW(null);let t=setTimeout(()=>document.addEventListener("click",f),0);return()=>{clearTimeout(t);document.removeEventListener("click",f)}},[w]);
- return LLh("span",{className:"lp-phrase "+(className||""),lang:"it"},p.w.map(([t,g],i)=>LLh("span",{key:i,className:"lp-wrap"},LLh("button",{type:"button",className:"lp-w"+(w===i?" on":""),onClick:ev=>{ev.preventDefault();ev.stopPropagation();setW(w===i?null:i);xe(llBare(t),.85)}},t,w===i&&LLh("span",{className:"lp-tip",role:"tooltip"},llBare(t).toLowerCase()," · ",g)),i<p.w.length-1?" ":"")))}
+/* the phrase of the day: one of the first situation that still has phrases you do not master */
+function llPhraseToday(){let d=new Date,k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5),left=s=>s.ph.filter(p=>LLKnow.stage(p.id)<3),S=LLCore.SITS.find(s=>left(s).length)||LLCore.SITS[0],a=left(S).length?left(S):S.ph;return a[(k+d.getFullYear())%a.length]}
 var LLI={
  words:'<rect x="5" y="4" width="12" height="15" rx="2"></rect><path d="M8 4V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2"></path><path d="M8 9h6M8 12h4"></path>',
  grammar:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"></path><path d="M8 8h6M8 11h4"></path>',
@@ -2283,133 +476,35 @@ var LLI={
  plus:'<path d="M12 5v14M5 12h14"></path>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"></path>',chev:'<path d="M9 5l7 7-7 7"></path>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path>'};
 var LLic=(k,s=22,sw=1.9)=>LLh("svg",{width:s,height:s,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:sw,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",dangerouslySetInnerHTML:{__html:LLI[k]}});
 var LLsvg=(html,cls)=>LLh("span",{className:cls,"aria-hidden":"true",dangerouslySetInnerHTML:{__html:html}});
-function llWordItems(e,n,src){src=src||"mix";let mine=llMine(e),core=llCoreCards(e,6),pool=[...mine,...core,...LLCORE.slice(0,40).map(c=>Js(c[0],c[1],{kind:"word"}))];
- let A=src==="core"?[]:pqWordItems(mine,pool),B=src==="mine"?[]:pqWordItems(core,pool).map(llCoreSeed);
- if(src==="mine")return A.slice(0,n);if(src==="core")return B.slice(0,n);
- let half=Math.ceil(n/2),a=A.slice(0,Math.max(half,n-B.length)),b=B.slice(0,n-a.length);a=A.slice(0,n-b.length);
- let out=[],i=0,j=0;while(out.length<a.length+b.length){if(i<a.length&&(j>=b.length||out.length%2===0))out.push(a[i++]);else out.push(b[j++])}
- let w=out.filter(x=>x.fmt!=="scrivi"),wr=out.filter(x=>x.fmt==="scrivi");return pqSpread([...w,...wr])}
-function llPhraseItems(n,src){return pqPhraseItems(n,!1,src)}
-function llMistakeItems(e,n){let ids=[...new Set((e.mistakes||[]).map(m=>m.stepId).filter(Boolean))].slice(0,3),out=[];ids.forEach(x=>{try{out.push(...K_(x,e.mistakes,4).filter(i=>i.mistakeId))}catch{}});return out.slice(0,n)}
-/* "Everything" (the board's practice mix): mistakes first, then words climbing their steps, 2 grammar, 1 fox chat, and a Scrivi at the end */
-function llMix(e){let m=llMistakeItems(e,2),w=llWordItems(e,10,"mix"),g=llGPractice().slice(0,2),p=pqPhraseItems(1,!0),wr=w.filter(i=>i.fmt==="scrivi"),wo=w.filter(i=>i.fmt!=="scrivi"),body=pqSpread([...wo.slice(0,4),...g,...p]),out=[...m,...body,...wr.slice(0,1)],seen=new Set;return out.filter(i=>!seen.has(i.id)&&seen.add(i.id)).slice(0,10)}
-var LLKIND={all:{t:"Everything",s:"A bit of everything",ic:"review",bg:"#fdeee0",fg:"#c4561f",build:e=>llMix(e)},words:{t:"Words",s:"Your words, core words or a mix",ic:"words",bg:"#fdeee0",fg:"#c4561f",build:e=>llWordItems(e,10,"mix")},grammar:{t:"Grammar",s:"The grammar you've met",ic:"grammar",bg:"#f0e9fa",fg:"#7a5cae",build:e=>llGPractice()},phrases:{t:"Phrases",s:"Yours, everyday or a mix",ic:"phrases",bg:"#e7f4ea",fg:"#2f7a4a",build:()=>llPhraseItems(10,"mix")},mistakes:{t:"Your mistakes",s:"Things you got wrong",ic:"mistakes",bg:"#fbe7e4",fg:"#b0302a",build:e=>llMistakeItems(e,10)}};
-function llCounts(e){let all=Object.values(e.cards||{}),cards=all.filter(c=>!c.core),learn=cards.filter(c=>!Rt(c)).length,g=llGMet().length,ph=llPhrasesSaved().length,mi=(e.mistakes||[]).length;return{words:cards.length,learned:all.filter(Rt).length,wordsDue:Math.min(learn||5,10),grammar:g,phrases:ph,mistakes:mi}}
-/* every practice round has 10 exercises: the chosen kind first, built again with new picks if short, then topped up from the general mix */
-/* the wrong words of the last questions "Trova l'errore": the next one is always another word */
-var LLWRONG=[],pqWrong=it=>pqNorm(it.toks[it.ok]);
-function llTen(build,e,n){n=n||10;let out=[],seen=new Set,cnt={},cap=f=>f==="chat"?1:f==="abbina"?2:3;
- let take=a=>{for(let it of a||[]){if(out.length>=n)break;let x=pqConvert(it,out.length);if(!x||seen.has(x.id))continue;let f=x.fmt;if((cnt[f]||0)>=cap(f))continue;if(f==="errore"){let w=pqWrong(x);if(LLWRONG.includes(w))continue;LLWRONG=[w,...LLWRONG].slice(0,6)}seen.add(x.id);cnt[f]=(cnt[f]||0)+1;out.push(x)}};
- for(let t=0;t<6&&out.length<n;t++){try{take(pqVary(build()))}catch{}}
- for(let t=0;t<4&&out.length<n;t++){try{take(pqVary(llMix(e)))}catch{}}
- let w=out.filter(i=>i.fmt!=="scrivi"),wr=out.filter(i=>i.fmt==="scrivi");return[...pqSpread(w),...wr]}
-/* a practice round needs the example sentences */
-function LSession(p){return(0,pi.jsx)(LLWait,{need:["practice","dictionary","words"],view:()=>(0,pi.jsx)(LRound,p)})}
-function LRound({e,kind,onClose}){let[round,setRound]=(0,vn.useState)(1),items=(0,vn.useMemo)(()=>{try{let[k,src]=String(kind).split(":");return llTen(()=>k==="gstep"?llGPractice(src):k==="scene"?llSceneItems(src):k==="words"?llWordItems(e,10,src||"mix"):k==="phrases"?llPhraseItems(10,src||"mix"):LLKIND[k].build(e),e)}catch(x){return[]}},[kind,round]),[k0,s0]=String(kind).split(":"),tt=k0==="words"&&s0?LLWSRC[s0].t:k0==="phrases"&&s0?LLPHSRC[s0].t:k0==="scene"?((LLSIT.find(x=>x.id===s0)||{}).it||"Scena"):k0==="gstep"?(((window.LLGrammar&&LLGrammar.STEPS.find(x=>x.id===s0))||{}).name||"Grammar"):k0==="grammar"?"Grammar":"Practise";return(0,pi.jsx)(Sheet,{onClose,children:(0,pi.jsx)(Fd,{title:tt,items,onRestart:()=>setRound(r=>r+1),onClose},kind+round)})}
-function LPractiseSheet({e,onPick,onClose}){let n=llCounts(e);return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
+/* ===== Practise: what to practise ===== */
+var LLKIND={all:{t:"Everything",s:"A bit of everything",ic:"review",bg:"#fdeee0",fg:"#c4561f"},words:{t:"Words",s:"The words you're learning, and new ones",ic:"words",bg:"#fdeee0",fg:"#c4561f"},grammar:{t:"Grammar",s:"The rules you've met",ic:"grammar",bg:"#f0e9fa",fg:"#7a5cae"},phrases:{t:"Phrases",s:"For real conversations",ic:"phrases",bg:"#e7f4ea",fg:"#2f7a4a"},mistakes:{t:"Your mistakes",s:"Things you got wrong",ic:"mistakes",bg:"#fbe7e4",fg:"#b0302a"}};
+var llMistakes=()=>["w","p","g"].some(t=>LLKnow.list(t).some(x=>x.x));
+/* a round needs the meanings of the words. Grammar before the first lesson: the first rule comes with its card */
+function LSession({kind,onClose}){let{touch}=oe(),close=()=>{onClose();touch()},first=kind==="grammar"&&!LLKnow.list("g").length;
+ if(first)return(0,pi.jsx)(LStepSheet,{id:LLGrammar.STEPS[0].id,onClose:close});
+ return(0,pi.jsx)(Sheet,{onClose:close,children:(0,pi.jsx)(LLWait,{need:["dictionary","words"],view:()=>(0,pi.jsx)(LRound,{kind,onClose:close})})})}
+function LRound({kind,onClose}){let{state:e}=oe(),[n,setN]=(0,vn.useState)(1),items=(0,vn.useMemo)(()=>LLRound.build(kind,{hard:!!e.profile&&e.profile.startLevel==="A2"}),[kind,n]),title=kind.startsWith("gstep:")?LLGrammar.BY[kind.slice(6)].name:kind==="all"?"Practise":LLKIND[kind].t;
+ return(0,pi.jsx)(PQRound,{title,items,onRestart:()=>setN(x=>x+1),onClose},kind+n)}
+function LPractiseSheet({onPick,onClose}){let bad=llMistakes();return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
  LLh("div",{className:"lps-fox"},(0,pi.jsx)(Pe,{size:46,expression:"curious"}),LLh("span",{className:"lps-bubble"},"What shall we practise?")),
- ["all","words","grammar","phrases","mistakes"].map(k=>{let K=LLKIND[k],c=k==="all"?10:k==="words"?n.wordsDue:k==="grammar"?n.grammar:k==="phrases"?(n.phrases||LLPH.length):n.mistakes,off=k==="mistakes"&&!n.mistakes;return LLh("button",{key:k,type:"button",className:"lps-opt"+(k==="all"?" first":""),disabled:off,onClick:()=>onPick(k)},LLh("span",{className:"lps-ic",style:{background:K.bg,color:K.fg}},LLic(K.ic,20)),LLh("span",{className:"lps-t"},LLh("b",null,K.t),LLh("span",null,K.s)),LLh("b",{className:"lps-n"},c),LLh("span",{className:"lps-chev"},LLic("chev",18,2.2)))}))})}
+ Object.keys(LLKIND).map(k=>{let K=LLKIND[k];return LLh("button",{key:k,type:"button",className:"lps-opt"+(k==="all"?" first":""),disabled:k==="mistakes"&&!bad,onClick:()=>onPick(k)},LLh("span",{className:"lps-ic",style:{background:K.bg,color:K.fg}},LLic(K.ic,20)),LLh("span",{className:"lps-t"},LLh("b",null,K.t),LLh("span",null,k==="mistakes"&&!bad?"Nothing here now":K.s)),LLh("span",{className:"lps-chev"},LLic("chev",18,2.2)))}))})}
+/* the big button. With a kind (words, phrases, grammar) the round starts at once, in the colour of that kind; without one it asks what to practise */
+function LPractise({kind}){let[open,setOpen]=(0,vn.useState)(null);return LLh("div",{className:"lpr"},
+ LLh("button",{type:"button",className:"lpr-big"+(kind==="grammar"?" gr-big":kind==="phrases"?" ph-big":""),onClick:()=>setOpen(kind||"pick")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,kind?"Practise "+kind:"Practise"),LLh("span",null,"10 quick questions")),LLh("span",{className:"lpr-play"},LLACTPLAY)),
+ open==="pick"&&(0,pi.jsx)(LPractiseSheet,{onPick:setOpen,onClose:()=>setOpen(null)}),
+ open&&open!=="pick"&&(0,pi.jsx)(LSession,{kind:open,onClose:()=>setOpen(null)}))}
 /* Italian in Action (scenes/): the blue button on Home, and the card on the Italian page */
 var LLACTPLAY=LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"}));
 function llNextScene(){return LLScenes.recommended()[0]||LLScenes.BIG.find(s=>!LLScenes.played(s))||LLScenes.BIG[0]}
 function LAction(){let p=llNextScene().c.photo.src;return LLh("a",{className:"lpr-big lact",href:"scenes/"},LLh("img",{className:"lpr-bic",src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lpr-bt"},LLh("b",null,"Italian in Action"),LLh("span",null,"Play your next scene")),LLh("span",{className:"lpr-play"},LLACTPLAY))}
 function LActionCard(){let s=llNextScene(),p=s.img||s.c.photo.src;return LLh("section",{className:"lacts"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Italian in Action"),LLh("a",{href:"scenes/",className:"ll-more"},"See all")),
  LLh("a",{className:"lactc",href:`scenes/?s=${s.k}&from=italian`},LLh("img",{src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lactt"},LLh("b",{lang:"it"},s.it),LLh("span",null,LLScenes.recommended()[0]===s?"Recommended for you":`${s.en} \xB7 ${s.min} min`)),LLh("span",{className:"lactg"},"Azione!")))}
-function LPractise({e}){let[open,setOpen]=(0,vn.useState)(null),n=llCounts(e);return LLh("div",{className:"lpr"},
- LLh("button",{type:"button",className:"lpr-big",onClick:()=>setOpen("pick")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise"),LLh("span",null,"10 quick questions")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
- open==="pick"&&(0,pi.jsx)(LPractiseSheet,{e,onPick:k=>setOpen(k==="words"?"wpick":k==="phrases"?"ppick":k),onClose:()=>setOpen(null)}),
- open==="ppick"&&(0,pi.jsx)(LPhPick,{onPick:k=>setOpen("phrases:"+k),onClose:()=>setOpen(null)}),
- open==="wpick"&&(0,pi.jsx)(LWordPick,{e,onPick:k=>setOpen("words:"+k),onClose:()=>setOpen(null)}),
- open&&open!=="pick"&&open!=="wpick"&&open!=="ppick"&&(0,pi.jsx)(LSession,{e,kind:open,onClose:()=>setOpen(null)}))}
-/* ===== LinguaLecta: Words = your words + core words (14 Dec 2026) =====
-   200 core words (10 groups of 20) from the app's own A1/A2 lists. Practise words: your words, core words or a mix (half and half).
-   A core word practised for the first time is stored as a card with core:true; saving it in a lesson makes it yours (core:false). */
-var LLCOREG=[["Everyday verbs", "A1"], ["More verbs", "A1"], ["People and places", "A1"], ["Time", "A1"], ["Describing", "A1"], ["Story verbs", "A2"], ["Ideas", "A2"], ["History and society", "A2"], ["Nature", "A2"], ["Linking and judging", "A2"], ["Food and drink", "A1"], ["At home", "A1"], ["Body and health", "A1"], ["Around town", "A1"], ["Everyday words", "A1"]];
-var LLCORE=[["essere", "to be", 0, "A1"], ["avere", "to have", 0, "A1"], ["fare", "to do", 0, "A1"], ["andare", "to go", 0, "A1"], ["venire", "to come", 0, "A1"], ["stare", "to stay; to be", 0, "A1"], ["dire", "to say", 0, "A1"], ["sapere", "to know", 0, "A1"], ["potere", "can", 0, "A1"], ["volere", "to want", 0, "A1"], ["dovere", "must", 0, "A1"], ["vedere", "to see", 0, "A1"], ["parlare", "to speak", 0, "A1"], ["capire", "to understand", 0, "A1"], ["mangiare", "to eat", 0, "A1"], ["bere", "to drink", 0, "A1"], ["vivere", "to live", 0, "A1"], ["trovare", "to find", 0, "A1"], ["prendere", "to take", 0, "A1"], ["arrivare", "to arrive", 0, "A1"], ["conoscere", "to know", 1, "A1"], ["pensare", "to think", 1, "A1"], ["credere", "to believe", 1, "A1"], ["cercare", "to look for", 1, "A1"], ["mettere", "to put", 1, "A1"], ["lasciare", "to leave", 1, "A1"], ["aprire", "to open", 1, "A1"], ["chiudere", "to close", 1, "A1"], ["lavorare", "to work", 1, "A1"], ["imparare", "to learn", 1, "A1"], ["dormire", "to sleep", 1, "A1"], ["aspettare", "to wait", 1, "A1"], ["tornare", "to come back", 1, "A1"], ["uscire", "to go out", 1, "A1"], ["iniziare", "to start", 1, "A1"], ["finire", "to finish", 1, "A1"], ["aiutare", "to help", 1, "A1"], ["portare", "to bring", 1, "A1"], ["ricordare", "to remember", 1, "A1"], ["diventare", "to become", 1, "A1"], ["persona", "person", 2, "A1"], ["uomo", "man", 2, "A1"], ["donna", "woman", 2, "A1"], ["bambino", "child", 2, "A1"], ["amico", "friend", 2, "A1"], ["famiglia", "family", 2, "A1"], ["madre", "mother", 2, "A1"], ["padre", "father", 2, "A1"], ["figlio", "son", 2, "A1"], ["gente", "people", 2, "A1"], ["casa", "house", 2, "A1"], ["città", "city", 2, "A1"], ["paese", "country; village", 2, "A1"], ["strada", "road", 2, "A1"], ["piazza", "square", 2, "A1"], ["mare", "sea", 2, "A1"], ["montagna", "mountain", 2, "A1"], ["fiume", "river", 2, "A1"], ["scuola", "school", 2, "A1"], ["lavoro", "work", 2, "A1"], ["giorno", "day", 3, "A1"], ["notte", "night", 3, "A1"], ["mattina", "morning", 3, "A1"], ["sera", "evening", 3, "A1"], ["oggi", "today", 3, "A1"], ["domani", "tomorrow", 3, "A1"], ["ieri", "yesterday", 3, "A1"], ["adesso", "now", 3, "A1"], ["tempo", "time; weather", 3, "A1"], ["settimana", "week", 3, "A1"], ["mese", "month", 3, "A1"], ["anno", "year", 3, "A1"], ["volta", "time (once", 3, "A1"], ["sempre", "always", 3, "A1"], ["mai", "never", 3, "A1"], ["spesso", "often", 3, "A1"], ["già", "already", 3, "A1"], ["ancora", "still", 3, "A1"], ["prima", "before", 3, "A1"], ["dopo", "after", 3, "A1"], ["grande", "big", 4, "A1"], ["piccolo", "small", 4, "A1"], ["alto", "tall", 4, "A1"], ["basso", "short", 4, "A1"], ["lungo", "long", 4, "A1"], ["nuovo", "new", 4, "A1"], ["vecchio", "old", 4, "A1"], ["giovane", "young", 4, "A1"], ["bello", "beautiful", 4, "A1"], ["buono", "good", 4, "A1"], ["facile", "easy", 4, "A1"], ["difficile", "difficult", 4, "A1"], ["importante", "important", 4, "A1"], ["famoso", "famous", 4, "A1"], ["caldo", "hot", 4, "A1"], ["freddo", "cold", 4, "A1"], ["forte", "strong", 4, "A1"], ["diverso", "different", 4, "A1"], ["primo", "first", 4, "A1"], ["ultimo", "last", 4, "A1"], ["decidere", "to decide", 5, "A2"], ["riuscire", "to manage", 5, "A2"], ["spiegare", "to explain", 5, "A2"], ["raccontare", "to tell", 5, "A2"], ["scoprire", "to discover", 5, "A2"], ["costruire", "to build", 5, "A2"], ["creare", "to create", 5, "A2"], ["crescere", "to grow", 5, "A2"], ["cadere", "to fall", 5, "A2"], ["ricevere", "to receive", 5, "A2"], ["seguire", "to follow", 5, "A2"], ["raggiungere", "to reach", 5, "A2"], ["proteggere", "to protect", 5, "A2"], ["esistere", "to exist", 5, "A2"], ["accadere", "to happen", 5, "A2"], ["apparire", "to appear", 5, "A2"], ["sviluppare", "to develop", 5, "A2"], ["ottenere", "to get", 5, "A2"], ["immaginare", "to imagine", 5, "A2"], ["riconoscere", "to recognise", 5, "A2"], ["idea", "idea", 6, "A2"], ["motivo", "reason", 6, "A2"], ["causa", "cause", 6, "A2"], ["risultato", "result", 6, "A2"], ["errore", "mistake", 6, "A2"], ["successo", "success", 6, "A2"], ["scelta", "choice", 6, "A2"], ["esperienza", "experience", 6, "A2"], ["conoscenza", "knowledge", 6, "A2"], ["ricordo", "memory (of something)", 6, "A2"], ["sogno", "dream", 6, "A2"], ["speranza", "hope", 6, "A2"], ["verità", "truth", 6, "A2"], ["libertà", "freedom", 6, "A2"], ["guerra", "war", 6, "A2"], ["pace", "peace", 6, "A2"], ["cambiamento", "change", 6, "A2"], ["scopo", "purpose", 6, "A2"], ["progetto", "project", 6, "A2"], ["differenza", "difference", 6, "A2"], ["secolo", "century", 7, "A2"], ["epoca", "era", 7, "A2"], ["passato", "past", 7, "A2"], ["futuro", "future", 7, "A2"], ["inizio", "beginning", 7, "A2"], ["fine", "end", 7, "A2"], ["cultura", "culture", 7, "A2"], ["tradizione", "tradition", 7, "A2"], ["arte", "art", 7, "A2"], ["scienza", "science", 7, "A2"], ["società", "society", 7, "A2"], ["governo", "government", 7, "A2"], ["legge", "law", 7, "A2"], ["popolazione", "population", 7, "A2"], ["cittadino", "citizen", 7, "A2"], ["straniero", "foreigner", 7, "A2"], ["regione", "region", 7, "A2"], ["confine", "border", 7, "A2"], ["edificio", "building", 7, "A2"], ["ponte", "bridge", 7, "A2"], ["natura", "nature", 8, "A2"], ["pianta", "plant", 8, "A2"], ["foglia", "leaf", 8, "A2"], ["seme", "seed", 8, "A2"], ["campo", "field", 8, "A2"], ["isola", "island", 8, "A2"], ["costa", "coast", 8, "A2"], ["valle", "valley", 8, "A2"], ["roccia", "rock", 8, "A2"], ["pietra", "stone", 8, "A2"], ["ghiaccio", "ice", 8, "A2"], ["clima", "climate", 8, "A2"], ["temperatura", "temperature", 8, "A2"], ["ambiente", "environment", 8, "A2"], ["deserto", "desert", 8, "A2"], ["oceano", "ocean", 8, "A2"], ["vulcano", "volcano", 8, "A2"], ["insetto", "insect", 8, "A2"], ["lupo", "wolf", 8, "A2"], ["orso", "bear", 8, "A2"], ["vero", "true", 9, "A2"], ["falso", "false", 9, "A2"], ["antico", "ancient", 9, "A2"], ["moderno", "modern", 9, "A2"], ["possibile", "possible", 9, "A2"], ["necessario", "necessary", 9, "A2"], ["utile", "useful", 9, "A2"], ["strano", "strange", 9, "A2"], ["pericoloso", "dangerous", 9, "A2"], ["sicuro", "safe", 9, "A2"], ["pesante", "heavy", 9, "A2"], ["profondo", "deep", 9, "A2"], ["scuro", "dark", 9, "A2"], ["raro", "rare", 9, "A2"], ["quindi", "so", 9, "A2"], ["infatti", "in fact", 9, "A2"], ["invece", "instead", 9, "A2"], ["comunque", "anyway", 9, "A2"], ["quasi", "almost", 9, "A2"], ["almeno", "at least", 9, "A2"], ["pane", "bread", 10, "A1"], ["acqua", "water", 10, "A1"], ["caffè", "coffee", 10, "A1"], ["latte", "milk", 10, "A1"], ["vino", "wine", 10, "A1"], ["birra", "beer", 10, "A1"], ["carne", "meat", 10, "A1"], ["pesce", "fish", 10, "A1"], ["frutta", "fruit", 10, "A1"], ["verdura", "vegetables", 10, "A1"], ["formaggio", "cheese", 10, "A1"], ["uovo", "egg", 10, "A1"], ["pasta", "pasta", 10, "A1"], ["riso", "rice", 10, "A1"], ["zucchero", "sugar", 10, "A1"], ["sale", "salt", 10, "A1"], ["colazione", "breakfast", 10, "A1"], ["pranzo", "lunch", 10, "A1"], ["cena", "dinner", 10, "A1"], ["bicchiere", "glass", 10, "A1"], ["camera", "bedroom", 11, "A1"], ["cucina", "kitchen", 11, "A1"], ["letto", "bed", 11, "A1"], ["tavolo", "table", 11, "A1"], ["sedia", "chair", 11, "A1"], ["porta", "door", 11, "A1"], ["finestra", "window", 11, "A1"], ["bagno", "bathroom", 11, "A1"], ["chiave", "key", 11, "A1"], ["telefono", "phone", 11, "A1"], ["libro", "book", 11, "A1"], ["macchina", "car", 11, "A1"], ["bicicletta", "bicycle", 11, "A1"], ["borsa", "bag", 11, "A1"], ["vestito", "dress", 11, "A1"], ["scarpa", "shoe", 11, "A1"], ["soldi", "money", 11, "A1"], ["regalo", "present", 11, "A1"], ["lettera", "letter", 11, "A1"], ["foto", "photo", 11, "A1"], ["testa", "head", 12, "A1"], ["occhio", "eye", 12, "A1"], ["mano", "hand", 12, "A1"], ["piede", "foot", 12, "A1"], ["braccio", "arm", 12, "A1"], ["gamba", "leg", 12, "A1"], ["cuore", "heart", 12, "A1"], ["dente", "tooth", 12, "A1"], ["orecchio", "ear", 12, "A1"], ["naso", "nose", 12, "A1"], ["capelli", "hair", 12, "A1"], ["faccia", "face", 12, "A1"], ["schiena", "back", 12, "A1"], ["malato", "ill", 12, "A1"], ["medico", "doctor", 12, "A1"], ["ospedale", "hospital", 12, "A1"], ["dolore", "pain", 12, "A1"], ["febbre", "fever", 12, "A1"], ["stanco", "tired", 12, "A1"], ["salute", "health", 12, "A1"], ["negozio", "shop", 13, "A1"], ["mercato", "market", 13, "A1"], ["stazione", "station", 13, "A1"], ["treno", "train", 13, "A1"], ["autobus", "bus", 13, "A1"], ["aereo", "plane", 13, "A1"], ["biglietto", "ticket", 13, "A1"], ["albergo", "hotel", 13, "A1"], ["chiesa", "church", 13, "A1"], ["museo", "museum", 13, "A1"], ["banca", "bank", 13, "A1"], ["farmacia", "chemist's", 13, "A1"], ["ufficio", "office", 13, "A1"], ["parco", "park", 13, "A1"], ["centro", "centre", 13, "A1"], ["supermercato", "supermarket", 13, "A1"], ["giardino", "garden", 13, "A1"], ["spiaggia", "beach", 13, "A1"], ["aeroporto", "airport", 13, "A1"], ["cinema", "cinema", 13, "A1"], ["rosso", "red", 14, "A1"], ["bianco", "white", 14, "A1"], ["nero", "black", 14, "A1"], ["verde", "green", 14, "A1"], ["blu", "blue", 14, "A1"], ["giallo", "yellow", 14, "A1"], ["presto", "early", 14, "A1"], ["tardi", "late", 14, "A1"], ["subito", "at once", 14, "A1"], ["insieme", "together", 14, "A1"], ["forse", "maybe", 14, "A1"], ["molto", "very", 14, "A1"], ["poco", "little", 14, "A1"], ["troppo", "too much", 14, "A1"], ["tutto", "all", 14, "A1"], ["niente", "nothing", 14, "A1"], ["qualcosa", "something", 14, "A1"], ["qualcuno", "someone", 14, "A1"], ["perché", "why", 14, "A1"], ["quando", "when", 14, "A1"]];
-var LLCOREM=Object.fromEntries(LLCORE.map(c=>[c[0],c]));
-var LLWSRC={mix:{t:"Mix",s:"Half your words, half core words",ic:"review"},mine:{t:"Your words",s:"Only the words you saved",ic:"words"},core:{t:"Core words",s:"The words everyone needs",ic:"grammar"}};
-function llMine(e){return Object.values(e.cards||{}).filter(c=>!c.core)}
-function llCoreOrder(e){let L=Ki(e)==="A1"?"A1":"A2";return[...LLCORE.filter(c=>c[3]===L),...LLCORE.filter(c=>c[3]!==L)]}
-function llCoreCards(e,n){let cards=e.cards||{},ord=llCoreOrder(e),going=ord.filter(c=>cards[c[0]]&&cards[c[0]].core&&!Rt(cards[c[0]])).map(c=>cards[c[0]]),fresh=ord.filter(c=>!cards[c[0]]).slice(0,5).map(c=>Js(c[0],c[1],{kind:"word",core:!0,stage:0}));let out=[...going.slice(0,n-Math.min(2,fresh.length)),...fresh].slice(0,n);if(!out.length)out=li(ord.map(c=>cards[c[0]]).filter(c=>c&&c.core)).slice(0,n);return out}
-function llCoreSeed(it){let s=w=>w&&LLCOREM[w]?{en:LLCOREM[w][1],kind:"word",core:!0}:null;if(it.fmt==="abbina")return{...it,pairs:it.pairs.map(q=>q[2]&&s(q[0])?[q[0],q[1],{...q[2],seed:s(q[0])}]:q)};let sd=s(it.word);return sd?{...it,seed:sd,ref:it.ref?{...it.ref,seed:sd}:it.ref}:it}
-function llCoreStat(e,w){let c=(e.cards||{})[w];return!c?"new":Rt(c)?"learned":"learning"}
-/* variety: no format more than about a third of a session, at most one fox chat; a word's later steps go if its earlier step was dropped */
-function pqVary(items){let a=(items||[]).map((x,k)=>pqConvert(x,k)).filter(Boolean),n=a.length,cap=Math.max(2,Math.ceil(n*.3)),cnt={},drop=new Set,out=[];
- for(let it of a){let f=it.fmt,lim=f==="chat"?1:f==="abbina"?2:cap;if(it.word&&drop.has(it.word))continue;if((cnt[f]||0)>=lim){if(it.word)drop.add(it.word);if(f==="abbina")it.pairs.forEach(q=>q[2]&&drop.add(q[0]));continue}cnt[f]=(cnt[f]||0)+1;out.push(it)}
- return pqSpread(out)}
-function LWordPick({e,onPick,onClose}){let mine=llMine(e).length;return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
- LLh("div",{className:"lps-fox"},(0,pi.jsx)(Pe,{size:46,expression:"curious"}),LLh("span",{className:"lps-bubble"},"Which words?")),
- ["mix","mine","core"].map(k=>{let K=LLWSRC[k],off=k==="mine"&&!mine;return LLh("button",{key:k,type:"button",className:"lps-opt lw-opt"+(k==="mix"?" first":""),disabled:off,onClick:()=>onPick(k)},LLh("span",{className:"lps-ic lw-ic-"+k},k==="mix"?LLh("span",{className:"lw-half","aria-hidden":"true"}):LLic(k==="mine"?"words":"check",20)),LLh("span",{className:"lps-t"},LLh("b",null,K.t),LLh("span",null,off?"Save words in a story first":K.s)),LLh("span",{className:"lps-chev"},LLic("chev",18,2.2)))}))})}
-function LWords(){let{state:e,ready:a,removeCard:rmv}=oe(),[open,setOpen]=(0,vn.useState)(null),[all,setAll]=(0,vn.useState)(!1),[grp,setGrp]=(0,vn.useState)(null),[det,setDet]=(0,vn.useState)(null);
- if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");
- let mine=llMine(e).sort((x,y)=>x.word.localeCompare(y.word,"it")),mineL=mine.filter(Rt).length,cl=LLCORE.filter(c=>llCoreStat(e,c[0])==="learned").length,lvl=Ki(e)==="A1"?"A1":"A2";
- let row=c=>LLh("button",{key:c.word,type:"button",className:"lw-row",onClick:()=>setDet({word:c.word,en:c.en,mine:!0})},LLh("b",null,c.word),LLh("span",null,c.en),Rt(c)&&LLh("i",{className:"lw-ok","aria-label":"Learned"},LLic("check",14,2.6)));
- let order=[...LLCOREG.map((g,i)=>i)].sort((x,y)=>(LLCOREG[x][1]===lvl?0:1)-(LLCOREG[y][1]===lvl?0:1)||x-y);
- return LLh("div",{className:"wrap it2 lw"},
-  LLh("div",{className:"it2-head"},LLh("h1",null,"Words")),
-  LLh("button",{type:"button",className:"lpr-big",onClick:()=>setOpen("wpick")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise words"),LLh("span",null,"Yours, core words or a mix")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
-  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your words"),LLh("span",null,mine.length?`${mine.length} saved · ${mineL} learned`:"")),
-   mine.length?[...mine.slice(0,5).map(row),mine.length>5&&LLh("button",{key:"more",type:"button",className:"lw-more",onClick:()=>setAll(!0)},`See all ${mine.length}`,LLic("chev",16,2.2))]
-   :LLh("div",{className:"lw-empty"},(0,pi.jsx)(Pe,{size:52,expression:"curious"}),LLh("p",null,"Tap any word in a story to save it here."))),
-  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Core words"),LLh("span",null,`${cl} of ${LLCORE.length} learned`)),
-   LLh("p",{className:"lw-sub"},"The words everyone needs."),
-   order.map(gi=>{let g=LLCOREG[gi],ws=LLCORE.filter(c=>c[2]===gi),d=ws.filter(c=>llCoreStat(e,c[0])==="learned").length,st=ws.filter(c=>llCoreStat(e,c[0])!=="new").length;return LLh("button",{key:gi,type:"button",className:"lw-grp",onClick:()=>setGrp(gi)},LLh("span",{className:"lw-gt"},LLh("b",null,g[0])),LLh("span",{className:"lw-gn"},d,"/",ws.length),LLh("span",{className:"lw-bar","aria-hidden":"true"},LLh("i",{style:{width:`${100*st/ws.length}%`},className:"st"}),LLh("i",{style:{width:`${100*d/ws.length}%`}})))})),
-  open==="wpick"&&(0,pi.jsx)(LWordPick,{e,onPick:k=>setOpen("words:"+k),onClose:()=>setOpen(null)}),
-  open&&open.startsWith("words:")&&(0,pi.jsx)(LSession,{e,kind:open,onClose:()=>setOpen(null)}),
-  all&&(0,pi.jsx)(Sheet,{onClose:()=>setAll(!1),children:LLh("div",{className:"lw-sheet"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your words"),LLh("span",null,mine.length)),mine.map(row))}),
-  grp!==null&&(0,pi.jsx)(Sheet,{onClose:()=>setGrp(null),children:LLh("div",{className:"lw-sheet"},LLh("div",{className:"lw-h"},LLh("h2",null,LLCOREG[grp][0])),
-   LLCORE.filter(c=>c[2]===grp).map(c=>{let st=llCoreStat(e,c[0]);return LLh("button",{key:c[0],type:"button",className:"lw-row",onClick:()=>setDet({word:c[0],en:c[1]})},LLh("b",null,c[0]),LLh("span",null,c[1]),st==="learned"?LLh("i",{className:"lw-ok","aria-label":"Learned"},LLic("check",14,2.6)):st==="learning"?LLh("i",{className:"lw-dot","aria-label":"Learning"}):null)}))}),
-  det&&(()=>{let S=(e.cards||{})[det.word];return(0,pi.jsx)(Sheet,{onClose:()=>setDet(null),children:LLh("div",{className:"lw-det"},
-   LLh("div",{className:"lw-det-h"},LLh("h2",null,det.word),LLh("button",{type:"button",className:"icon-btn sm","aria-label":`Pronounce ${det.word}`,onClick:()=>xe(det.word,.8)},LLic("sound",16,2))),
-   LLh("p",{className:"lw-det-en"},(S&&S.en)||det.en),
-   LLh("p",{className:"lw-det-st"},!S?"Not practised yet":Rt(S)?"Learned":"Still learning"),
-   S&&S.example&&S.example!==S.word&&LLh("div",{className:"lw-det-ex"},LLh("p",{lang:"it"},S.example),S.sentenceEn&&LLh("p",null,S.sentenceEn)),
-   det.mine&&S&&LLh("button",{type:"button",className:"link-btn small lw-rm",onClick:()=>{rmv(S.word),setDet(null)}},"Remove from your words"))})})())}
-/* ===== LinguaLecta: Grammar page + grammar practice from the grammar path (20 Dec 2026) =====
-   Steps come from lessons/shared/ll-grammar.js (window.LLGrammar), the same file the lessons use to fill their grammar slots.
-   Your grammar = steps met in lessons; Next on your path; tap a step = its Spotlight + Practise this. Practice answers move the step's score. */
-function llGOver(){try{return window.LLGrammar?LLGrammar.overview():[]}catch{return[]}}
-function llGMet(){return llGOver().filter(x=>x.met||x.started)}
-function llGItems(S){let out=[],ch=S.choices||[];
- (S.rows||[]).forEach((r,k)=>{let say=[r.a,r.ok,r.b].join(" ").replace(/\s+/g," ").replace(/\s+([.,!?])/g,"$1").trim(),bad=ch.filter(c=>c!==r.ok);
-  out.push({id:`g:${S.id}:c${k}`,fmt:"completa",source:"grammar",noMistake:!0,gstep:S.id,before:r.a,after:r.b,answer:r.ok,options:li(ch.slice()),en:r.en,say});
-  if(bad.length){let A=r.a.split(/\s+/).filter(Boolean),B=r.b.split(/\s+/).filter(Boolean),w=bad[k%bad.length],toks=[...A,A.length?w:w.charAt(0).toUpperCase()+w.slice(1),...B];out.push({id:`g:${S.id}:e${k}`,fmt:"errore",source:"grammar",noMistake:!0,gstep:S.id,toks,ok:A.length,fix:say,en:r.en})}});
- /* more mistakes for this step, each with another wrong word in another place */
- (S.wrong||[]).forEach((w,k)=>out.push({id:`g:${S.id}:w${k}`,fmt:"errore",source:"grammar",noMistake:!0,gstep:S.id,toks:w.toks,ok:w.ok,fix:w.fix,en:w.en}));
- if(S.order){let o=S.order,t=o.words.join(" ");out.push({id:`g:${S.id}:o`,fmt:"ordina",source:"grammar",noMistake:!0,gstep:S.id,tiles:li([...o.words,o.trap,...pqTraps(o.words,1,[o.trap])]),target:t,head:o.head,answer:t,say:t})}
- if(S.chat)out.push({id:`g:${S.id}:chat`,fmt:"chat",source:"grammar",noMistake:!0,gstep:S.id,turns:S.chat,end:{it:"Perfetto! Te lo ricordi bene.",en:"Perfect! You remember it well."}});
- return out}
-/* weakest met steps first (a brand-new learner practises the first step of the path) */
-function llGPractice(only){let all=llGOver(),met=all.filter(x=>x.met||x.started).sort((a,b)=>(a.score==null?-1:a.score)-(b.score==null?-1:b.score));if(!met.length&&all.length)met=[all[0]];
- let first=only?all.filter(x=>x.step.id===only):[],rest=met.filter(x=>x.step.id!==only).slice(0,4);
- return[...li(first.flatMap(x=>llGItems(x.step))),...li(rest.flatMap(x=>llGItems(x.step)))]}
-function llGWords(S){return(S.hl||[]).join(" · ")}
+/* ---- the Grammar Spotlight card ---- */
 function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),[more,setMore]=(0,vn.useState)(!1),hl=t=>llGmHl(t,S.hl);
  return LLh("div",{className:"gs-card"+(en?" en":"")},LLh("span",{className:"gs-pill"},"Grammar Spotlight"),LLh("div",{className:"gs-t"},S.title),
   LLh("p",{className:"gs-rule"},hl(S.ruleEn||S.rule)),
   LLh("div",{className:"gs-pairs"},(S.pairs||[]).map((p,k)=>LLh("div",{key:k,className:"gs-pair"},LLh("b",null,p.w),LLh("span",{className:"gs-m"},p.m),LLh("span",{className:"gs-ex",lang:"it"},hl(p.ex)),LLh("span",{className:"gs-en"},p.exEn)))),
   LLh("div",{className:"gs-tools"},LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe((S.pairs||[]).map(p=>p.ex).join(" "),.85)},LLic("sound",16,2)),LLh("button",{type:"button",className:"gs-enb"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN"),S.more?LLh("button",{type:"button",className:"gs-more",onClick:t=>{t.stopPropagation();setMore(!0)}},"More about this rule ›"):null),more?LLh(LGMore,{S,onClose:()=>setMore(!1)}):null)}
-function LGrammar(){let{state:e,ready:a}=oe(),[open,setOpen]=(0,vn.useState)(null),[sheet,setSheet]=(0,vn.useState)(null),[path,setPath]=(0,vn.useState)(!1),[,tick]=(0,vn.useState)(0);
- if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");
- let all=llGOver(),met=all.filter(x=>x.met||x.started),nx=all.find(x=>!x.met&&!x.started)||null,learned=met.filter(x=>x.learned).length;
- let close=()=>{setOpen(null);tick(t=>t+1)};
- let right=x=>x.learned?LLh("i",{className:"lw-ok","aria-label":"Learned"},LLic("check",14,2.6)):x.started&&x.score==null?LLh("span",{className:"gr-new"},"New"):LLh("span",{className:"lw-gn"},`${x.score==null?0:x.score}%`);
- let row=x=>LLh("button",{key:x.step.id,type:"button",className:"gr-row",onClick:()=>setSheet(x.step.id)},LLh("span",{className:"gr-t"},LLh("b",null,x.step.name),LLh("span",{lang:"it"},llGWords(x.step))),right(x),!x.learned&&!(x.started&&x.score==null)&&LLh("span",{className:"lw-bar gr","aria-hidden":"true"},LLh("i",{style:{width:`${Math.max(4,x.score||0)}%`}})));
- let S=sheet&&all.find(x=>x.step.id===sheet);
- return LLh("div",{className:"wrap it2 lw gr"},LLh("div",{className:"it2-head"},LLh("h1",null,"Grammar")),
-  LLh("button",{type:"button",className:"lpr-big gr-big",onClick:()=>setOpen("grammar")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise grammar"),LLh("span",null,"10 quick questions")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
-  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your grammar"),LLh("span",null,met.length?`${learned} of ${met.length} learned`:"")),
-   met.length?met.map(row):LLh("div",{className:"lw-empty"},(0,pi.jsx)(Pe,{size:52,expression:"curious"}),LLh("p",null,"The grammar you meet in stories shows up here."))),
-  nx&&LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Next on your path")),
-   LLh("button",{type:"button",className:"gr-row next",onClick:()=>setSheet(nx.step.id)},LLh("span",{className:"gr-t"},LLh("b",null,nx.step.name),LLh("span",{lang:"it"},llGWords(nx.step))),LLh("span",{className:"gr-soon"},"In your next stories")),
-   LLh("button",{type:"button",className:"lw-more",onClick:()=>setPath(!0)},`See the whole path`,LLic("chev",16,2.2))),
-  open&&(0,pi.jsx)(LSession,{e,kind:open,onClose:close}),
-  path&&!open&&(0,pi.jsx)(Sheet,{onClose:()=>setPath(!1),children:LLh("div",{className:"lw-sheet gr"},LLh("div",{className:"lw-h"},LLh("h2",null,"The grammar path")),
-   all.map(x=>LLh("button",{key:x.step.id,type:"button",className:"gr-row path"+(x.met||x.started?"":" later"),onClick:()=>{setPath(!1);setSheet(x.step.id)}},LLh("span",{className:"gr-n"},x.n),LLh("span",{className:"gr-t"},LLh("b",null,x.step.name),LLh("span",{lang:"it"},llGWords(x.step))),x.met||x.started?right(x):x===nx?LLh("span",{className:"gr-soon"},"Next"):null)))}),
-  S&&!open&&(0,pi.jsx)(Sheet,{onClose:()=>setSheet(null),children:LLh("div",{className:"lw-sheet gr"},
-   LLh("div",{className:"ph-sh"},LLh("h2",null,S.step.name),LLh("span",null,S.learned?"Learned":S.met||S.started?`${S.score==null?0:S.score}% · still learning`:S===nx?"Next on your path":"Later on your path")),
-   (0,pi.jsx)(LGSpot,{S:S.step}),
-   S.met||S.started?LLh("button",{type:"button",className:"btn accent gr-go",onClick:()=>setOpen("gstep:"+S.step.id)},"Practise this"):LLh("p",{className:"lw-sub gr-later"},"It comes up in your stories when you get there."))}))}
 /* ---- Grammar Spotlight "More about this rule" pop-up (24 Dec 2026) ---- */
 function llGmText(t){return String(t||"").split(/\*([^*]+)\*/).map((x,i)=>i%2?LLh("b",{key:i,className:"gm-it"},x):x)}
 function llGmHl(t,H){H=(H||[]).filter(Boolean).slice().sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));if(!H.length)return String(t);return String(t).split(new RegExp("(?<![A-Za-zÀ-ÿ'])("+H.join("|")+")(?![A-Za-zÀ-ÿ])","i"+"g")).map((w,k)=>k%2?LLh("b",{key:k},w):w)}
@@ -2431,64 +526,100 @@ function LHomeHead(){let{state:e,user:i,ready:t}=oe(),p=llPhraseToday(),I=t?llSt
  LLh("span",{className:"hhf-spacer"}),
  LLh("span",{className:"hhf-right"},LLh("button",{type:"button",className:"hhf-streak k-"+fk+(pulse?" pulse":""),"aria-label":`${n} days in a row. Open your streak`,onClick:()=>setSp(!0)},LLsvg(llFlameSvg(fk,22),"hhf-fl"),LLh("b",null,n),LLh("svg",{className:"hhf-chev",viewBox:"0 0 24 24",width:14,height:14,"aria-hidden":"true"},LLh("path",{d:"M9 5l7 7-7 7",fill:"none",stroke:"currentColor",strokeWidth:2.6,strokeLinecap:"round",strokeLinejoin:"round"}))),
   (0,pi.jsx)(ae,{href:"/account",className:"profile-btn"+(I.best>=365?" laurel":""),"aria-label":(t&&i?"Your profile":"Sign in")+(I.best>=365?" · 365-day streak":""),children:LLh("svg",{viewBox:"0 0 24 24",width:22,height:22,"aria-hidden":"true"},LLh("circle",{cx:12,cy:8.2,r:4,fill:"currentColor"}),LLh("path",{d:"M4.5 20.5c.6-4.1 3.7-6.6 7.5-6.6s6.9 2.5 7.5 6.6",fill:"currentColor"}))}))))}
-/* ---- Italian page ---- */
-function LItalian(){let{state:e,ready:a}=oe(),p=llPhraseToday(),[saved,setSaved]=(0,vn.useState)(()=>llPhrasesSaved().includes(p.it));if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let lvl=Ki(e),cards=llMine(e),recent=cards.slice(-3).reverse();
+/* ===== The Italian page, and its pages Words, Phrases and Grammar =====
+   All numbers and stages come from LLKnow, the bars from LLProgress.sum. Three rows per group, then "More" */
+var LLTYPE={w:{t:"Words",ic:"words",kind:"words",href:"/mywords"},p:{t:"Phrases",ic:"phrases",kind:"phrases",href:"/phrases"},g:{t:"Grammar",ic:"grammar",kind:"grammar",href:"/grammar"}};
+var LLSTAGE=["New","Started","Learning","Mastered"];
+/* dark = mastered, light = started */
+function LBar({t,S}){return LLh("span",{className:"kb",style:{"--c":LLProgress.COLOR[t]},"aria-hidden":"true"},LLh("i",{style:{width:S.a+"%"}}),LLh("i",{className:"s",style:{width:S.b+"%"}}))}
+function LDots({t,n}){return LLh("span",{className:"kd",style:{"--c":LLProgress.COLOR[t]},role:"img","aria-label":LLSTAGE[n]},[1,2,3].map(i=>LLh("i",{key:i,className:i<=n?"on":""})))}
+function LBars(){return LLh("section",{className:"kbars","aria-label":"What you know"},["w","p","g"].map(t=>{let S=LLProgress.sum(t),T=LLTYPE[t];return(0,pi.jsx)(ae,{href:T.href,className:"kbar",style:{"--c":LLProgress.COLOR[t]},children:[LLh("span",{key:"i",className:"kbar-ic"},LLic(T.ic,20)),LLh("span",{key:"t",className:"kbar-t"},LLh("b",null,T.t),LLh("small",null,S.mastered>0&&LLh("strong",null,S.mastered),S.mastered>0&&" mastered",S.mastered>0&&S.started>0&&" · ",S.started>0&&S.started+" started",!S.mastered&&!S.started&&`${S.all} ${S.unit} to learn`)),(0,pi.jsx)(LBar,{t,S},"b")]},t)}))}
+function llSavedAll(){return[...LLKnow.saved("w"),...LLKnow.saved("p")].sort((a,b)=>b.s-a.s)}
+function LItalian(){let{state:e,touch}=oe(),p=llPhraseToday(),[open,setOpen]=(0,vn.useState)(null),saved=llSavedAll(),row=x=>LLh("button",{key:x.id,type:"button",className:"it2-row",onClick:()=>setOpen(x.id)},LLh("b",{lang:"it"},x.it),LLh("span",null,x.en));
  return LLh("div",{className:"wrap it2"},
-  LLh("div",{className:"it2-head"},LLh("h1",null,"Italian"),LLh("span",{className:"it2-lvl"},lvl)),
+  LLh("div",{className:"it2-head"},LLh("h1",null,"Italian"),LLh("span",{className:"it2-lvl"},llLevel(e))),
   LLh("section",{className:"it2-fox","aria-label":"Phrase of the day"},(0,pi.jsx)(LFoxAlive,{size:64,full:!0}),(0,pi.jsx)(LPhraseDay,{p})),
-  (0,pi.jsx)(LPractise,{e}),
-  (0,pi.jsx)(LPTilesBig,{e}),
+  (0,pi.jsx)(LPractise,{}),
+  (0,pi.jsx)(LBars,{}),
   (0,pi.jsx)(LActionCard,{}),
-  recent.length>0&&LLh("section",{className:"it2-recent"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Recently saved"),(0,pi.jsx)(ae,{href:"/mywords",className:"ll-more",children:"All"})),recent.map(c=>LLh("div",{key:c.word,className:"it2-row"},LLh("b",null,c.word),LLh("span",null,c.en)))))}
-/* the three tiles: your own numbers; a tile that is still at zero says how much there is to learn */
-function LPTilesBig({e}){let n=llCounts(e);let T=(h,k,num,label,sub)=>(0,pi.jsx)(ae,{href:h,className:"lpt big lpt-"+k,children:[LLh("span",{key:"i",className:"lpt-ic"},LLic(k,20)),LLh("b",{key:"n",className:"lpt-n"},num),LLh("span",{key:"l",className:"lpt-l"},label),LLh("span",{key:"s",className:"lpt-s"},sub)]},k);let sit=LLSIT.slice(0,6).reduce((a,S)=>a+S.ph.length,0),steps=window.LLGrammar.STEPS.length;return LLh("div",{className:"lpt-row"},n.words||n.learned?T("/mywords","words",n.words,"Words",`${n.learned} mastered`):T("/mywords","words",LLCORE.length,"Words","to learn"),T("/grammar","grammar",n.grammar||steps,"Grammar",n.grammar===1?"step":"steps"),n.phrases?T("/phrases","phrases",n.phrases,"Phrases","saved"):T("/phrases","phrases",sit,"Phrases","to learn"))}
-/* ---- Phrases page ---- */
-function LPhrases(){let{state:e}=oe(),[sv,setSv]=(0,vn.useState)(llPhrasesSaved()),[open,setOpen]=(0,vn.useState)(null),[sit,setSit]=(0,vn.useState)(null),[all,setAll]=(0,vn.useState)(!1),[,tick]=(0,vn.useState)(0),g=llPhProg(),d=llScenes(),mine=LLPH.filter(p=>sv.includes(p.it)),nx=llNextSit();
- let close=()=>{setOpen(null);tick(t=>t+1)};
- let row=p=>LLh("div",{key:p.it,className:"ph-row"},LLh("div",{className:"ph-t"},(0,pi.jsx)(LPhrase,{p}),LLh("span",{className:"ph-en"},p.en)),llPhLearned(p.it,g)&&LLh("i",{className:"lw-ok","aria-label":"Learned"},LLic("check",14,2.6)),LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe(p.it,.85)},LLic("sound",16,2)),sv.includes(p.it)?LLh("span",{className:"ph-ok","aria-label":"Saved"},LLic("check",16,2.4)):LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Save",onClick:()=>setSv([...llSavePhrase(p.it)])},LLic("plus",16,2.2)));
- let S=sit&&LLSIT.find(x=>x.id===sit);
- return LLh("div",{className:"wrap it2 ph lw"},LLh("div",{className:"it2-head"},LLh("h1",null,"Phrases")),
-  LLh("button",{type:"button",className:"lpr-big ph-big",onClick:()=>setOpen("ppick")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise phrases"),LLh("span",null,"Yours, everyday or a mix")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
-  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your phrases"),LLh("span",null,mine.length?`${mine.length} saved`:"")),
-   mine.length?[...mine.slice(0,5).map(row),mine.length>5&&LLh("button",{key:"more",type:"button",className:"lw-more",onClick:()=>setAll(!0)},`See all ${mine.length}`,LLic("chev",16,2.2))]
-   :LLh("div",{className:"lw-empty"},(0,pi.jsx)(Pe,{size:52,expression:"curious"}),LLh("p",null,"Tap + on any phrase to save it here."))),
-  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Everyday phrases")),
-   LLSIT.map(S=>{let n=S.ph.filter(p=>llPhLearned(p.it,g)).length,done=d.includes(S.id),next=S===nx&&!done;return LLh("button",{key:S.id,type:"button",className:"lw-grp ph-sit",onClick:()=>setSit(S.id)},LLh("span",{className:"lw-gt"},LLh("b",null,S.it),done?LLh("i",{className:"lw-ok","aria-label":"Practised"},LLic("check",12,2.8)):next?LLh("span",{className:"ph-next"},"Next"):null),LLh("span",{className:"lw-gn"},n,"/",S.ph.length),LLh("span",{className:"ph-sen"},S.en),LLh("span",{className:"lw-bar ph","aria-hidden":"true"},LLh("i",{style:{width:`${100*n/S.ph.length}%`}})))})),
-  open==="ppick"&&(0,pi.jsx)(LPhPick,{onPick:k=>setOpen("phrases:"+k),onClose:()=>setOpen(null)}),
-  open&&open!=="ppick"&&(0,pi.jsx)(LSession,{e,kind:open,onClose:close}),
-  all&&(0,pi.jsx)(Sheet,{onClose:()=>setAll(!1),children:LLh("div",{className:"lw-sheet ph"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your phrases"),LLh("span",null,mine.length)),mine.map(row))}),
-  S&&!open&&(0,pi.jsx)(Sheet,{onClose:()=>setSit(null),children:LLh("div",{className:"lw-sheet ph"},
-   LLh("div",{className:"ph-sh"},LLh("h2",null,S.it),LLh("span",null,S.en)),
-   LLh("button",{type:"button",className:"btn accent sm ph-go",onClick:()=>setOpen("scene:"+S.id)},"Practise"),
-   S.ph.map(row))}))}
+  saved.length>0&&LLh("section",{className:"it2-recent"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Recently saved"),saved.length>3&&LLh("button",{type:"button",className:"ll-more",onClick:()=>setOpen("all")},"All")),saved.slice(0,3).map(row)),
+  open==="all"&&(0,pi.jsx)(Sheet,{onClose:()=>setOpen(null),children:LLh("div",{className:"ks"},LLh("h2",null,"Saved"),LLh("div",{className:"it2-recent"},saved.map(row)))}),
+  open&&open!=="all"&&(0,pi.jsx)(LThing,{id:open,onClose:()=>{setOpen(null);touch()}}))}
+/* one word or phrase: hear it, what it means, how far you are, save it or take it away */
+function LThing({id,onClose}){let x=LLKnow.get(id)||{},t=id[0],n=LLKnow.stage(id),[has,setHas]=(0,vn.useState)(()=>LLKnow.has(id)),[data]=(0,vn.useState)(x),ex=t==="w"&&data.ex;
+ return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"ks"},
+  LLh("div",{className:"ks-h"},LLh("h2",{lang:"it"},data.it),LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe(data.it,.8)},LLic("sound",16,2))),
+  LLh("p",{className:"ks-en"},data.en),
+  n>=0&&LLh("p",{className:"ks-st"},(0,pi.jsx)(LDots,{t,n}),LLSTAGE[n]),
+  ex&&LLh("button",{type:"button",className:"ks-ex",onClick:()=>xe(ex,.85)},LLh("b",{lang:"it"},ex),LLh("span",null,data.exEn)),
+  t==="p"&&data.w&&data.w.length>1&&LLh("div",{className:"ks-w"},data.w.map(([a,b],i)=>LLh("button",{key:i,type:"button",onClick:()=>xe(llBare(a),.85)},LLh("b",{lang:"it"},llBare(a)),LLh("span",null,b)))),
+  LLh("button",{type:"button",className:"ks-save"+(has?" on":""),"aria-pressed":has,onClick:()=>{has?LLKnow.drop(id):LLKnow.save(id,x.common||t==="p"?null:{it:data.it,en:data.en,ex:data.ex,exEn:data.exEn,form:data.form});setHas(!has)}},LLic(has?"check":"plus",17,2.2),has?"Saved":"Save"))})}
+/* three rows, then "More" */
+function LMore({rows}){let[all,setAll]=(0,vn.useState)(!1);return LLh("div",{className:"kl"},all?rows:rows.slice(0,3),rows.length>3&&LLh("button",{type:"button",className:"kl-more",onClick:()=>setAll(!all)},all?"Less":"More"))}
+function LGroup({title,n,rows,children}){return rows&&!rows.length?null:LLh("section",{className:"kg"},LLh("h2",null,title,n&&LLh("span",null,n)),rows?(0,pi.jsx)(LMore,{rows}):children)}
+/* the top of the three pages */
+function LTop({t}){let S=LLProgress.sum(t),T=LLTYPE[t];return LLh(pi.Fragment,null,
+ (0,pi.jsx)(ae,{href:"/words",className:"kback",children:[LLh("svg",{key:"i",viewBox:"0 0 24 24",width:18,height:18,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true"},LLh("path",{d:"m15 6-6 6 6 6"})),"Italian"]}),
+ LLh("h1",null,T.t),
+ LLh("div",{className:"kbig",style:{"--c":LLProgress.COLOR[t]}},LLh("span",{className:"kbig-l"},(0,pi.jsx)(LBar,{t,S}),LLh("span",{className:"kgoal",role:"img","aria-label":"Next goal: "+S.goal},LLh("svg",{viewBox:"0 0 24 24",width:13,height:13,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",dangerouslySetInnerHTML:{__html:LLProgress.ICON.flag}}),S.goal)),
+  LLh("span",{className:"kleg"},S.mastered>0&&LLh("span",null,LLh("i"),S.mastered," mastered"),S.started>0&&LLh("span",null,LLh("i",{className:"s"}),S.started," started"),!S.mastered&&!S.started&&LLh("span",null,S.all," ",S.unit," to learn"))),
+ (0,pi.jsx)(LPractise,{kind:T.kind}))}
+var llChev=()=>LLic("chev",18,2.2);
+/* Words and Phrases are the same page. Still to come: words per group, phrases per situation. Words you met in a story and never answered yet come first */
+function LKnown({t}){let{state:e,touch}=oe(),[open,setOpen]=(0,vn.useState)(null),[grp,setGrp]=(0,vn.useState)(null),L=LLKnow.list(t).filter(x=>x.it);
+ let of=n=>L.filter(x=>x.n===n).sort((a,b)=>(b.d||"")<(a.d||"")?-1:1);
+ let row=x=>{let n=LLKnow.stage(x.id);return LLh("button",{key:x.id,type:"button",onClick:()=>setOpen(x.id)},LLh("span",null,LLh("b",{lang:"it"},x.it),LLh("small",null,x.en)),n>0&&(0,pi.jsx)(LDots,{t,n}))};
+ let left=x=>LLKnow.stage(x.id)<1,hard=llLevel(e)==="A2",fresh=t==="w"?of(0).filter(x=>!x.common):[];
+ let G=(t==="w"?LLCore.GROUPS.slice().sort((a,b)=>hard?(b.level==="A2")-(a.level==="A2"):0).map(g=>({k:"g"+g.n,name:g.name,list:g.words.filter(left)})):LLCore.SITS.map(s=>({k:s.id,name:s.en,list:s.ph.filter(left)}))).filter(g=>g.list.length);
+ if(fresh.length)G.unshift({k:"new",name:"From your stories",list:fresh});
+ let one=t==="w"?"word":"phrase",S=G.find(g=>g.k===grp);
+ return LLh("div",{className:"wrap kp"},(0,pi.jsx)(LTop,{t}),
+  [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,n:of(n).length,rows:of(n).map(row)},n)),
+  (0,pi.jsx)(LGroup,{title:"Still to come",rows:G.map(g=>LLh("button",{key:g.k,type:"button",onClick:()=>setGrp(g.k)},LLh("span",null,LLh("b",null,g.name),LLh("small",null,g.list.length," ",one,g.list.length>1&&"s")),LLh("span",{className:"kl-c"},llChev())))}),
+  S&&(0,pi.jsx)(Sheet,{onClose:()=>setGrp(null),children:LLh("div",{className:"ks"},LLh("h2",null,S.name),LLh("p",{className:"ks-sub"},"They come to Practise by themselves."),LLh("div",{className:"kl"},S.list.map(row)))}),
+  open&&(0,pi.jsx)(LThing,{id:open,onClose:()=>{setOpen(null);touch()}}))}
+/* ---- Grammar: the steps come from lessons/shared/ll-grammar.js ---- */
+function llGWords(S){return(S.hl||[]).join(" · ")}
+function LGrammar(){let[step,setStep]=(0,vn.useState)(null),[path,setPath]=(0,vn.useState)(!1),O=LLGrammar.overview(),next=O.find(x=>!x.met);
+ let row=x=>LLh("button",{key:x.step.id,type:"button",onClick:()=>setStep(x.step.id)},LLh("span",null,LLh("b",null,x.step.name),LLh("small",{lang:"it"},llGWords(x.step))),x.stage>0?(0,pi.jsx)(LDots,{t:"g",n:x.stage}):LLh("span",{className:"kl-c"},llChev()));
+ let soon=O.filter(x=>x.stage===0||x===next);
+ return LLh("div",{className:"wrap kp"},(0,pi.jsx)(LTop,{t:"g"}),
+  [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,n:O.filter(x=>x.stage===n).length,rows:O.filter(x=>x.stage===n).map(row)},n)),
+  (0,pi.jsx)(LGroup,{title:soon.length?"Next":"The whole path",children:LLh("div",{className:"kl"},soon.map(row),LLh("button",{type:"button",className:"kl-more",onClick:()=>setPath(!0)},"See the whole path"))}),
+  path&&(0,pi.jsx)(Sheet,{onClose:()=>setPath(!1),children:LLh("div",{className:"ks"},LLh("h2",null,"The whole path"),LLh("p",{className:"ks-sub"},`All ${O.length} steps, in the order you meet them.`),
+   LLh("ol",{className:"kpath"},O.map(x=>LLh("li",{key:x.step.id,className:x.stage===3?"m":x.stage>0?"s":""},LLh("button",{type:"button",onClick:()=>{setPath(!1);setStep(x.step.id)}},LLh("i",null,x.stage===3?LLic("check",15,2.4):x.n),LLh("span",null,LLh("b",null,x.step.name),LLh("small",{lang:"it"},llGWords(x.step))),x.stage>0?(0,pi.jsx)(LDots,{t:"g",n:x.stage}):x===next?LLh("em",null,"Next"):null)))))}),
+  step&&(0,pi.jsx)(LStepSheet,{id:step,onClose:()=>setStep(null)}))}
+/* one step: its card and a round about it. A step you have not met yet can be practised when it is the next one */
+function LStepSheet({id,onClose}){let[go,setGo]=(0,vn.useState)(!1),O=LLGrammar.overview(),x=O.find(y=>y.step.id===id),next=O.find(y=>!y.met);
+ if(go)return(0,pi.jsx)(LSession,{kind:"gstep:"+id,onClose});
+ return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"ks"},LLh("h2",null,x.step.name),
+  LLh("p",{className:"ks-st"},x.stage>0&&(0,pi.jsx)(LDots,{t:"g",n:x.stage}),x.stage>0?LLSTAGE[x.stage]:x.met||x===next?"Next":"Later on your path"),
+  (0,pi.jsx)(LGSpot,{S:x.step}),
+  x.met||x===next?LLh("button",{type:"button",className:"lpr-big gr-big",onClick:()=>setGo(!0)},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise this"),LLh("span",null,"10 quick questions")),LLh("span",{className:"lpr-play"},LLACTPLAY)):LLh("p",{className:"ks-sub"},"It comes up in your stories when you get there."))})}
 /* ---- Discoveries G ---- */
 var LLLOOKS=["Adventurer","Scholar","Ice Explorer","Chef","Pizzaiolo","Scientist","Virus Hunter","Doctor","Racer","Jungle Explorer","Ranger","Pilot","Captain","Pirate","Wizard","Knight","Astronaut","Poet","Royal","Centurion"];
 function llLookOpen(e,n){llStateNow=e||llStateNow;if(n==="Adventurer"||n==="Scholar")return!0;if(n==="Centurion")return!!llStateNow&&llStreakInfo(llStateNow).best>=100;return LLFinds.lookOpen(n)}
 /* ===== LinguaLecta: animals (14 Dec 2026). Another animal can replace the fox. Locked = grey silhouette + "?".
-   Unlock: Fox from the start · Arctic Fox at 20 words · then each milestone gives 1 pick from its group of 3 (courses: 4):
-   50/100/150 words · 10/20/30 grammar patterns · 25/50/75 phrases · 10/15/20/25 courses · legendary creatures 25/35/45 courses.
+   Unlock: Fox from the start · Arctic Fox at 20 words · then each milestone gives 1 pick from its group:
+   10/15 days in a row · every 5 full scenes of Italian in Action (list and number: ll-scenes.js) · legendary creatures 30/60/90 days in a row.
    Storage: lingualecta:animals (picked keys), lingualecta:animal (main animal). ===== */
 var LLANIM={"fox": "<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Fox\"><g transform=\"translate(14 13) scale(0.0857142857)\"><g transform=\"translate(-509 25)\">\n    <path fill=\"#ef760d\" d=\"M856 205 C791 107 699 22 652 16 C641 12 634 18 628 31 C583 113 580 238 620 346 L545 438 Q541 443 546 445 Q570 449 588 459 Q558 474 547 494 Q542 499 549 500 C578 506 591 519 612 547 C684 643 799 721 903 753 Q927 761 946 755 C1059 721 1172 642 1244 548 C1264 519 1282 506 1308 500 Q1315 498 1310 492 Q1297 474 1270 459 Q1290 449 1312 445 Q1317 444 1312 437 L1239 346 C1275 238 1279 110 1233 31 C1226 18 1217 12 1207 17 C1157 24 1070 108 1009 205 Q932 192 856 205 Z\"/>\n    <path fill=\"#552702\" d=\"M658 69 Q723 104 787 215 Q718 235 651 285 C630 214 632 134 658 69 Z M1201 69 Q1228 134 1222 202 Q1220 248 1208 285 Q1143 235 1078 215 Q1136 107 1201 69 Z\"/>\n    <path fill=\"#fdf1e2\" d=\"M645 494 C695 505 744 519 789 521 C845 524 895 561 928 583 C961 561 1011 524 1067 521 C1112 519 1164 505 1208 494 C1212 511 1176 573 1131 621 C1069 687 990 743 944 754 Q928 758 913 754 C849 736 774 684 722 626 C681 581 654 532 645 494 Z\"/>\n    <g fill=\"#482101\">\n      <path d=\"M728 301 C754 277 799 271 837 289 C848 294 861 303 863 311 C865 318 857 324 850 319 C811 293 772 295 733 311 C726 314 724 308 728 301 Z\"/>\n      <path d=\"M982 307 C988 303 994 308 1002 307 C1032 297 1068 266 1094 268 C1108 269 1122 278 1128 289 Q1130 296 1123 293 C1111 286 1101 281 1087 285 C1052 296 1022 321 997 328 C986 332 980 323 979 316 Q979 310 982 307 Z\"/>\n      <rect x=\"645\" y=\"394\" width=\"60\" height=\"30\" rx=\"8\"/>\n      <rect x=\"1151\" y=\"394\" width=\"57\" height=\"30\" rx=\"8\"/>\n      <path d=\"M882 404 Q928 374 975 404 L969 426 Q928 399 887 426 Z\"/>\n      <path d=\"M928 531 C955 531 982 539 984 553 C986 570 956 592 935 598 Q928 601 921 598 C899 592 871 572 870 555 C869 539 899 531 928 531 Z\"/>\n      <circle cx=\"809\" cy=\"419\" r=\"34\"/>\n      <circle cx=\"1056\" cy=\"419\" r=\"34\"/>\n    </g>\n    <g fill=\"none\" stroke=\"#482101\" stroke-width=\"20\">\n      <circle cx=\"791\" cy=\"422\" r=\"91\"/>\n      <circle cx=\"1065\" cy=\"422\" r=\"91\"/>\n    </g>\n    <g fill=\"#fffaf4\">\n      <circle cx=\"823\" cy=\"405\" r=\"8.5\"/>\n      <circle cx=\"1070\" cy=\"406\" r=\"8.5\"/>\n    </g>\n    <g fill=\"none\" stroke=\"#482101\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      <path d=\"M928 595 V645\" stroke-width=\"13\"/>\n      <path d=\"M848 619 C864 641 895 650 924 645 C978 649 1020 610 1047 575\" stroke-width=\"14\"/>\n      <path d=\"M1034 569 Q1048 567 1057 582\" stroke-width=\"9\"/>\n    </g>\n  </g></g></svg>", "arctic_fox": "<img src=\"images/animals/arctic_fox.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "pug": "<img src=\"images/animals/pug.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "wolf": "<img src=\"images/animals/wolf.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "rhino": "<img src=\"images/animals/rhino.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "elephant": "<img src=\"images/animals/elephant.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "tiger": "<img src=\"images/animals/tiger.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "jaguar": "<img src=\"images/animals/jaguar.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "dragon": "<img src=\"images/animals/dragon.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "kraken": "<img src=\"images/animals/kraken.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "griffin": "<img src=\"images/animals/griffin.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">"};
-var LLANIMALS=[["fox", "Fox", "La volpe", "start"], ["arctic_fox", "Arctic Fox", "La volpe artica", "first"], ["wolf", "Wolf", "Il lupo", "streak"], ["pug", "Pug", "Il carlino", "streak"], ["rhino", "Rhino", "Il rinoceronte", "courses"], ["elephant", "Elephant", "L'elefante", "courses"], ["tiger", "Tiger", "La tigre", "courses"], ["jaguar", "Jaguar", "Il giaguaro", "courses"], ["dragon", "Dragon", "Il drago", "fantasy"], ["kraken", "Kraken", "Il kraken", "fantasy"], ["griffin", "Griffin", "Il grifone", "fantasy"]];
+var LLANIMALS=[["fox", "Fox", "La volpe", "start"], ["arctic_fox", "Arctic Fox", "La volpe artica", "first"], ["wolf", "Wolf", "Il lupo", "streak"], ["pug", "Pug", "Il carlino", "streak"], ...LLScenes.ANIMALS.map(a=>[...a,"scenes"]), ["dragon", "Dragon", "Il drago", "fantasy"], ["kraken", "Kraken", "Il kraken", "fantasy"], ["griffin", "Griffin", "Il grifone", "fantasy"]];
 var LLAGRP={first:{need:[20],what:"words mastered",how:"Master your first 20 words and the Arctic Fox joins you.",go:"/mywords",btn:"Practise words"},
- words:{need:[50,100,150],what:"words mastered",how:"Master 50 words, then choose 1 of these 3.",go:"/mywords",btn:"Practise words"},
- grammar:{need:[20,40,60],what:"grammar patterns mastered",how:"Master 20 grammar patterns, then choose 1 of these 3.",go:"/grammar",btn:"Practise grammar"},
  streak:{need:[10,15],what:"days in a row",how:"Keep a 10-day streak, then choose 1 of these 2.",go:"/",btn:"Today's lesson"},
- courses:{need:[10,20,30,40],what:"courses",how:"Finish 10 full courses, then choose 1 of these 4.",go:"/library",btn:"Find a course"},
+ scenes:{need:LLScenes.ANIMALS.map((a,i)=>(i+1)*LLScenes.EVERY),what:"full scenes",page:"scenes/",btn:"Italian in Action"},
  fantasy:{need:[30,60,90],what:"days in a row",how:"Keep a 30-day streak, then choose your first legendary creature.",go:"/",btn:"Today's lesson"}};
-function llCoursesDone(e){let r=Object.keys(e.results||{}),n=0;for(let c of da){if(c.externalHref){llSum(c.id).all&&n++;continue}let pl=(c.modules||[]).filter(m=>!m.comingSoon);if(pl.length&&pl.every(m=>r.some(k=>k.startsWith(`${c.id}/${m.id}@`))))n++}return n}
-function llGramMastered(e){let n=0;try{Ni.forEach(x=>{try{vo(e,x.id)==="mastered"&&n++}catch{}})}catch{}return n}
-function llAniHave(e,g){let c=llCounts(e);return g==="first"||g==="words"?c.learned:g==="grammar"?llGramMastered(e):g==="streak"||g==="fantasy"?llStreakInfo(e).best:g==="courses"?llCoursesDone(e):0}
+function llAniHave(e,g){return g==="first"?LLKnow.counts("w").mastered:g==="streak"||g==="fantasy"?llStreakInfo(e).best:g==="scenes"?LLScenes.count():0}
 function llAniPicked(){try{let a=JSON.parse(localStorage.getItem("lingualecta:animals")||"[]");return Array.isArray(a)?a:[]}catch{return[]}}
-/* the animals of a group that were chosen there; animals won with scenes do not use up a choice */
-function llAniOwn(g){let s=LLScenes.state().animals;return llAniPicked().filter(k=>!s.includes(k)&&(LLANIMALS.find(x=>x[0]===k)||[])[3]===g).length}
+/* the animals of a group that the learner already has */
+function llAniOwn(g){return llAniPicked().filter(k=>(LLANIMALS.find(x=>x[0]===k)||[])[3]===g).length}
 function llAniPick(k){try{let a=llAniPicked();a.includes(k)||a.push(k);localStorage.setItem("lingualecta:animals",JSON.stringify(a))}catch{}}
 function llAniMain(){try{return localStorage.getItem("lingualecta:animal")||"fox"}catch{return"fox"}}
 function llAniSetMain(k){try{k==="fox"?localStorage.removeItem("lingualecta:animal"):localStorage.setItem("lingualecta:animal",k)}catch{}}
 function llAniOpen(e,k){let a=LLANIMALS.find(x=>x[0]===k);if(!a)return!1;if(a[3]==="start")return!0;if(a[3]==="first")return llAniHave(e,"first")>=20;return llAniPicked().includes(k)}
 function llAniPicks(e,g){let G=LLAGRP[g];if(!G||g==="first")return 0;let have=llAniHave(e,g),reached=G.need.filter(n=>have>=n).length,used=llAniOwn(g);return Math.max(0,reached-used)}
 function llAniNext(e,g){let G=LLAGRP[g],have=llAniHave(e,g);return G.need.find(n=>have<n)||G.need[G.need.length-1]}
-function llAniHow(e,g,need){let n=llAniOwn(g);return g==="first"?"Master 20 words to unlock this animal.":g==="words"?`Master ${need} words to be able to choose this animal.`:g==="grammar"?`Master ${need} grammar patterns to be able to choose this animal.`:g==="streak"?`Keep a ${need}-day streak to be able to choose this animal.`:g==="courses"?`Finish ${need} full courses to be able to choose this animal.`:n?`Keep a ${need}-day streak to be able to choose this creature.`:"Keep a 30-day streak to be able to choose your first legendary creature."}
+function llAniHow(e,g,need){let n=llAniOwn(g);return g==="first"?"Master 20 words to unlock this animal.":g==="streak"?`Keep a ${need}-day streak to be able to choose this animal.`:g==="scenes"?`Play ${need} full scenes in Italian in Action to be able to choose this animal.`+(LLScenes.count()?` You played ${LLScenes.count()}.`:""):n?`Keep a ${need}-day streak to be able to choose this creature.`:"Keep a 30-day streak to be able to choose your first legendary creature."}
 function LAnimalDetail({e,k,main,onMain,onPick,onClose}){let[buy,setBuy]=(0,vn.useState)(!1),a=LLANIMALS.find(x=>x[0]===k),g=a[3],G=LLAGRP[g],on=llAniOpen(e,k),pk=!on&&llAniPicks(e,g)>0,have=G?llAniHave(e,g):0,need=G?llAniNext(e,g):0,grp=LLANIMALS.filter(x=>x[3]===g);
  let row=grp.length>1&&LLh("div",{className:"ds2-anirow"},grp.map(x=>{let o=llAniOpen(e,x[0]);return LLh("span",{key:x[0],className:"ds2-animini"+(o?"":" locked")+(x[0]===k?" me":"")},LLsvg(LLANIM[x[0]],"ds2-anisvg"),LLh("b",null,x[1]))}));
  return LLh("div",{className:"modal-back",onClick:onClose},LLh("div",{className:"card modal ds2-detail ds2-anidet",role:"dialog","aria-label":a[1],onClick:x=>x.stopPropagation()},
@@ -2497,13 +628,12 @@ function LAnimalDetail({e,k,main,onMain,onPick,onClose}){let[buy,setBuy]=(0,vn.u
   LLh("h2",null,a[1]),LLh("p",{className:"muted ds2-anit"},a[2]),
   on?LLh("div",{className:"ds2-wear"},main===k?LLh("span",{className:"ds2-wearing"},"Your animal"):LLh("button",{type:"button",className:"ds2-wbtn",onClick:()=>onMain(k)},"Make it my animal"))
   :pk?LLh("div",{className:"ds2-anipk"},LLh("p",null,"You reached ",have," ",G.what,"! Choose 1 of these:"),row,LLh("button",{type:"button",className:"ds2-wbtn",onClick:()=>onPick(k)},"Choose the ",a[1]))
-  :LLh("div",{className:"ds2-anihow"},LLh("p",null,llAniHow(e,g,need)),(0,pi.jsx)(ae,{href:G.go,className:"btn sm",children:G.btn}),LLh("button",{type:"button",className:"ds2-buy",onClick:()=>setBuy(!0)},"Get it now · $1.50"),buy&&LLh("p",{className:"small muted"},"Payments are coming soon."))))}
+  :LLh("div",{className:"ds2-anihow"},LLh("p",null,llAniHow(e,g,need)),G.page?LLh("a",{href:G.page,className:"btn sm"},G.btn):(0,pi.jsx)(ae,{href:G.go,className:"btn sm",children:G.btn}),LLh("button",{type:"button",className:"ds2-buy",onClick:()=>setBuy(!0)},"Get it now · $1.50"),buy&&LLh("p",{className:"small muted"},"Payments are coming soon."))))}
 function llEsc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function llCStarted(id){let s=llSum(id);if(s)return s.any;let e=llStateRef();return Object.keys(e&&e.results||{}).some(k=>k.startsWith(id+"/"))}
+function llCStarted(id){let s=llSum(id);return!!s&&s.any}
 var llStateNow=null;
-function llStateRef(){return llStateNow||{}}
 function llIceDone(k){let s=llSum("animali-glaciali");return!!(s.L[k]&&s.L[k].done)}
-function llTopicsLiked(){let e=llStateRef(),t=new Set;Object.keys(e.results||{}).forEach(k=>{let c=et(k.split("/")[0]);c&&t.add(c.topicId||c.topic)});llSum("animali-glaciali").any&&t.add("natura");t.size||t.add("natura");return t}
+function llTopicsLiked(){let t=new Set;window.LLCourses.forEach(k=>{let c=et(k.id);c&&llCStarted(k.id)&&t.add(c.topicId||c.topic)});t.size||t.add("natura");return t}
 function llPerTe(cid){let c=LLFinds.COURSES[cid]&&et(cid);return!!c&&llTopicsLiked().has(c.topicId||c.topic)}
 function llSortPT(items){let lk=items.filter(x=>!x.on),pt=lk.filter(x=>llPerTe(x.course)),rest=lk.filter(x=>!llPerTe(x.course));pt.forEach(x=>x.pt=!0);return items.filter(x=>x.on).concat(pt,rest)}
 var LLSEAL='<span class="cl2-seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#f2c45c" stroke-width="2.6" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6" fill="#f2c45c"/><circle cx="12" cy="15.4" r="1.7" fill="#2b2420"/></svg></span>';
@@ -2748,7 +878,7 @@ function LDisc({state:e}){llStateNow=e;let[look,setLook]=(0,vn.useState)(null),[
   look&&!llLookOpen(e,look)&&(0,pi.jsx)(LLockSheet,{kicker:"MYSTERY LOOK",title:"Who could this be?",sub:look==="Centurion"?"Centurion · keep a 100-day streak to unlock it.":LLFinds.SETS[look]?look+" · finish all these courses to unlock it.":look+" · unlocked by:",streak:look==="Centurion",more:LLFinds.SETS[look]&&LLFinds.SETS[look].courses,cid:LLFinds.SETS[look]&&LLFinds.SETS[look].courses.find(id=>!LLFinds.full(id)),art:LLh("span",{className:"ds2-fox cl2-silfox"},(0,pi.jsx)(LFoxLook,{look,size:54})),onClose:()=>setLook(null)}),
   look&&llLookOpen(e,look)&&LLh("div",{className:"modal-back",onClick:()=>setLook(null)},LLh("div",{className:"card modal ds2-detail",role:"dialog","aria-label":look,onClick:x=>x.stopPropagation()},LLh("button",{className:"icon-btn sm cb-close","aria-label":"Close",onClick:()=>setLook(null)},"✕"),LLh("span",{className:"ds2-big ds2-bigfox"},(0,pi.jsx)(LFoxLook,{look,size:140})),LLh("h2",null,look),wornL===look?LLh("div",{className:"ds2-wear"},LLh("span",{className:"ds2-wearing"},"Wearing"),LLh("button",{type:"button",className:"ds2-wbtn off",onClick:()=>{llSetLook("");setWornL("")}},"Take off")):LLh("div",{className:"ds2-wear"},LLh("span",{className:"ds2-wearing",style:{visibility:"hidden"}},"Wearing"),LLh("button",{type:"button",className:"ds2-wbtn",onClick:()=>{llSetLook(look);setWornL(look)}},"Wear")))))}
 /* ===== LinguaLecta: topic page (hand-written, 13 Dec 2026) ===== */
-function llPct(e,c){let s=llSum(c.id);if(s)return s.p;let pl=(c.modules||[]).filter(m=>!m.comingSoon);if(!pl.length)return 0;let R=Object.keys(e.results||{}),d=pl.filter(m=>R.some(k=>k.startsWith(`${c.id}/${m.id}@`))).length;return d/pl.length}
+function llPct(e,c){let s=llSum(c.id);return s?s.p:0}
 function LTopic({params:P}){let{state:e}=oe(),a=tr(P.topicId);if(!a)return(0,pi.jsx)(Eb,{});let all=om(a.id),play=l=>!!l.externalHref,fresh=all.filter(play),soon=all.filter(l=>!play(l));
  let n=fresh.length,sub=a.title+(n?` · ${n} ${n===1?"course":"courses"}`:"");
  let big=c=>{let p=llPct(e,c),L=c.lessonCount||(c.modules||[]).length;return(0,pi.jsx)(LLink,{c,className:"tp-card",children:[(0,pi.jsx)(LCover,{c,className:"tp-card-img"},"i"),LLh("span",{key:"g",className:"tp-shade"}),L>0&&LLh("span",{key:"m",className:"tp-chip"},L," ",L===1?"lesson":"lessons"),LLh("span",{key:"t",className:"tp-text"},LLh("span",{className:"tp-title"},c.titleIt),LLh("span",{className:"tp-en"},c.title),p>0&&LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]},c.id)};
@@ -2775,20 +905,20 @@ function llAniHeadEl(ani,size,expression){let h=Pe({size,expression});return h}
 function LAniHead({ani,size,expression}){ani=ani||llAniCur();if(ani==="fox")return llAniHeadEl(ani,size,expression||"sly");return LLh("span",{style:{display:"inline-block",width:size,height:size}},LLsvg(LLANIM[ani],"ll-anisvg"))}
 function LFoxLook({look,expression,size,hat,ani}){ani=ani||llAniCur();let L=LLLOOK[look],head=llAniHeadEl("fox",72,expression||"sly");if(!L)return ani==="fox"?head:(0,pi.jsx)(LAniHead,{ani,size});let D=hat?0:7,lab={role:"img","aria-label":"The fox as "+look},defs=LLh("defs",{dangerouslySetInnerHTML:{__html:L.d}}),H=LLh("g",{transform:"translate(0 "+D+")"},ani==="fox"?LLh("g",{transform:"translate(14 6) scale(0.0857142857) translate(-509 25)"},head.props.children):LLh("image",{href:"images/animals/"+ani+".svg",x:(LLAFIT[ani+"/"+look]||LLAFIT[ani]||[13])[0],y:(LLAFIT[ani+"/"+look]||LLAFIT[ani]||[0,11])[1],width:(LLAFIT[ani+"/"+look]||LLAFIT[ani]||[0,0,74])[2],height:(LLAFIT[ani+"/"+look]||LLAFIT[ani]||[0,0,72])[2]||72,preserveAspectRatio:"xMidYMid meet"}),LLh("g",{dangerouslySetInnerHTML:{__html:L.h}}));return hat?LLh("svg",{...lab,width:Math.round(size*88/72),height:Math.round(size*88/72),viewBox:"6 -6 88 88",overflow:"visible"},defs,H):LLh("svg",{...lab,"aria-label":llAniName(ani)+" as "+look,width:size,height:Math.round(size*1.12),viewBox:"0 0 100 112"},defs,LLh("g",{transform:"translate(0 "+D+")",dangerouslySetInnerHTML:{__html:L.b}}),LLh("g",{dangerouslySetInnerHTML:{__html:L.c}}),H)}
 /* ===== LinguaLecta: phrase of the day, tap to translate (13 Dec 2026) ===== */
-function LPhraseDay({p}){let[open,setOpen]=(0,vn.useState)(!1),[play,setPlay]=(0,vn.useState)(!1),[saved,setSaved]=(0,vn.useState)(()=>llPhrasesSaved().includes(p.it)),tm=(0,vn.useRef)(0);(0,vn.useEffect)(()=>()=>clearTimeout(tm.current),[]);
+function LPhraseDay({p}){let{touch}=oe(),[open,setOpen]=(0,vn.useState)(!1),[play,setPlay]=(0,vn.useState)(!1),[saved,setSaved]=(0,vn.useState)(()=>LLKnow.has(p.id)),tm=(0,vn.useRef)(0);(0,vn.useEffect)(()=>()=>clearTimeout(tm.current),[]);
  let tap=()=>{if(open){setOpen(!1);setPlay(!1);clearTimeout(tm.current);return}setOpen(!0);setPlay(!0);xe(p.it,.85);clearTimeout(tm.current);tm.current=setTimeout(()=>setPlay(!1),900+p.it.length*75)};
  return LLh("div",{className:"it2-card pd"+(open?" open":"")},LLh("i",{className:"pd-tail","aria-hidden":"true"}),
   LLh("span",{className:"pd-top"},LLh("span",{className:"it2-k"},"Phrase of the day"),play&&LLh("span",{className:"pd-wave","aria-hidden":"true"},LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null))),
   LLh("button",{type:"button",className:"pd-ph",lang:"it",onClick:tap,"aria-expanded":open},open?p.w.map(([t,g],i)=>LLh("span",{key:i,className:"pd-w"},LLh("b",null,t),LLh("span",{lang:"en"},g))):p.it),
   open&&LLh("p",{className:"pd-en"},p.en),
-  LLh("span",{className:"pd-foot"},open?null:LLh("span",{className:"pd-hint"},"Tap to translate"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),onClick:()=>{llSavePhrase(p.it);setSaved(!0)}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))}
+  LLh("span",{className:"pd-foot"},open?null:LLh("span",{className:"pd-hint"},"Tap to translate"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),"aria-pressed":saved,onClick:()=>{saved?LLKnow.drop(p.id):LLKnow.save(p.id);setSaved(!saved);touch()}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))}
 /* ===== LinguaLecta: a milestone opens a new animal → confetti + choose 1 of 2-3 (14 Dec 2026) ===== */
-var LLCHEER_K={first:"WORDS MASTERED",words:"WORDS MASTERED",grammar:"GRAMMAR PATTERNS MASTERED",streak:"DAYS IN A ROW",courses:"COURSES FINISHED",fantasy:"DAYS IN A ROW"};
+var LLCHEER_K={first:"WORDS MASTERED",streak:"DAYS IN A ROW",scenes:"FULL SCENES",fantasy:"DAYS IN A ROW"};
 function llCheerSeen(){try{return JSON.parse(localStorage.getItem("lingualecta:anicheer")||"{}")||{}}catch{return{}}}
 function llCheerMark(g,n){try{let o=llCheerSeen();o[g]=n;localStorage.setItem("lingualecta:anicheer",JSON.stringify(o))}catch{}}
 function llCheerDue(e){let seen=llCheerSeen();
  if(llAniHave(e,"first")>=20&&!seen.first)return{g:"first",n:1,at:20,opts:["arctic_fox"]};
- for(let g of["streak","courses","fantasy"]){let G=LLAGRP[g],have=llAniHave(e,g),reached=G.need.filter(n=>have>=n).length;if(reached>(seen[g]||0)&&llAniPicks(e,g)>0){let opts=LLANIMALS.filter(x=>x[3]===g&&!llAniPicked().includes(x[0])).map(x=>x[0]).slice(0,3);if(opts.length)return{g,n:reached,at:G.need[reached-1],opts}}}
+ for(let g of["streak","scenes","fantasy"]){let G=LLAGRP[g],have=llAniHave(e,g),reached=G.need.filter(n=>have>=n).length;if(reached>(seen[g]||0)&&llAniPicks(e,g)>0){let opts=LLANIMALS.filter(x=>x[3]===g&&!llAniPicked().includes(x[0])).map(x=>x[0]).slice(0,3);if(opts.length)return{g,n:reached,at:G.need[reached-1],opts}}}
  return null}
 function LConfetti(){let r=(0,vn.useRef)(null);(0,vn.useEffect)(()=>{let cv=r.current;if(!cv)return;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch{}
  let W=cv.width=cv.offsetWidth*2,H=cv.height=cv.offsetHeight*2,x=cv.getContext("2d"),C=["#c4561f","#f2c45c","#2f6b3f","#3f7fa3","#e2352a","#9a6be0","#ffffff"],P=Array.from({length:150},(_,i)=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.38,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.02-H*.006,s:6+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length],t:Math.random()<.3})),raf,t0=performance.now();
@@ -2811,12 +941,12 @@ function LAniCelebrate(){let{state:E,ready:R}=oe(),[due,setDue]=(0,vn.useState)(
   LLh("button",{type:"button",className:"llc-go",disabled:!sel,onClick:()=>sel&&pick(sel)},sel?(first?"Welcome the ":"Choose the ")+llAniName(sel):"Tap an animal"),
   !first&&LLh("button",{type:"button",className:"llc-later",onClick:close},"Choose later in Discoveries")))}
 /* ===== LinguaLecta: streak page (tap the flame on Home), freezes and the "Bentornato" note (14 Dec 2026) ===== */
-var LLSTREAKR=[[3,"Prima scintilla","Your first spark."],[7,"Fiamma d'oro","A gold flame and your first streak freeze."],[10,"Choose an animal","Wolf, Hyena or Forest Hog."],[15,"Second animal","One of the two that are left."],[20,"Third animal","The last one of the group."],[30,"Legendary creature","Dragon, Kraken or Griffin, and a blue flame."],[60,"Second legendary","One of the two that are left."],[90,"Third legendary","The last legendary creature."],[100,"Fiamma viola","A purple flame and the Centurion look."],[365,"Un anno intero","A golden laurel on your profile."]];
+var LLSTREAKR=[[3,"Prima scintilla","Your first spark."],[7,"Fiamma d'oro","A gold flame and your first streak freeze."],[10,"Choose an animal","Wolf or Pug."],[15,"Second animal","The one that is left."],[30,"Legendary creature","Dragon, Kraken or Griffin, and a blue flame."],[60,"Second legendary","One of the two that are left."],[90,"Third legendary","The last legendary creature."],[100,"Fiamma viola","A purple flame and the Centurion look."],[365,"Un anno intero","A golden laurel on your profile."]];
 function LStreakPage({e,onClose}){let I=llStreakInfo(e),n=I.n,best=I.best,fk=llFlameKind(n),t=new Date,mon=new Date(t);mon.setDate(t.getDate()-(t.getDay()+6)%7);
  (0,vn.useEffect)(()=>{let f=x=>x.key==="Escape"&&onClose();window.addEventListener("keydown",f);return()=>window.removeEventListener("keydown",f)},[onClose]);
  let L=["L","M","M","G","V","S","D"],today=llDayKey(t);
  let week=L.map((l,k)=>{let d=new Date(mon);d.setDate(mon.getDate()+k);let key=llDayKey(d),on=I.S.has(key),fr=I.frozen.has(key),isT=key===today;return LLh("li",{key:k,className:"lsp-day"+(on?" on":"")+(fr?" fr":"")+(isT?" today":"")},LLh("span",{className:"lsp-dot"},on?LLsvg(llFlameSvg(fk==="grey"?"orange":fk,18),"lsp-dfl"):fr?LLsvg(LLSNOW,"lsp-dfl"):null),LLh("span",{className:"lsp-l"},l))});
- let nx=LLSTREAKR.find(r=>r[0]>best),togo=nx?Math.max(1,nx[0]-n):0,grp=nx?(nx[0]<=20&&nx[0]>=10?"streak":nx[0]>=30&&nx[0]<=90?"fantasy":""):"",anis=grp?LLANIMALS.filter(x=>x[3]===grp&&!llAniPicked().includes(x[0])).map(x=>x[0]):[];
+ let nx=LLSTREAKR.find(r=>r[0]>best),togo=nx?Math.max(1,nx[0]-n):0,grp=nx?(nx[0]<=15&&nx[0]>=10?"streak":nx[0]>=30&&nx[0]<=90?"fantasy":""):"",anis=grp?LLANIMALS.filter(x=>x[3]===grp&&!llAniPicked().includes(x[0])).map(x=>x[0]):[];
  return LLh("div",{className:"lsp-back",role:"dialog","aria-label":"Your streak"},LLh("div",{className:"lsp"},
   LLh("button",{type:"button",className:"lsp-x","aria-label":"Close",onClick:onClose},"✕"),
   LLh("div",{className:"lsp-hero"},LLsvg(llFlameSvg(fk,70),"lsp-big"),LLh("b",{className:"lsp-n"},n),LLh("span",{className:"lsp-sub"},"giorni di fila · days in a row")),
@@ -2838,10 +968,10 @@ function LTabs(){let e=Ox(),I=d=>(0,pi.jsx)("svg",{viewBox:"0 0 24 24",width:26,
 T=[{h:"/",l:"Home",on:e==="/",i:["M3 10.5 12 3l9 7.5","M5 9.5V21h5v-6h4v6h5V9.5"]},
 {h:"/library",l:"Library",on:e.startsWith("/library")||e.startsWith("/topics")||e.startsWith("/courses")||e.startsWith("/classics"),i:["M4 4.5h5v15H4z","M10 4.5h5v15h-5z","M16 6l4-1 3 14-4 1z"]},
 {h:"/atlas",l:"Discoveries",on:e.startsWith("/atlas"),i:["M7 4h10l4 5.5L12 21 3 9.5z","M3 9.5h18","M10 4 8 9.5 12 21l4-11.5L14 4"]},
-{h:"/words",l:"Italian",on:["/words","/review","/quiz","/grammar","/notebook"].includes(e),flag:!0}];
+{h:"/words",l:"Italian",on:["/words","/mywords","/phrases","/grammar"].includes(e),flag:!0}];
 return(0,pi.jsx)("nav",{className:"tabbar","aria-label":"Main",children:(0,pi.jsx)("div",{className:"tabbar-inner",children:T.map(t=>(0,pi.jsxs)(ae,{href:t.h,className:t.on?"tab active":"tab","aria-current":t.on?"page":void 0,children:[t.flag?(0,pi.jsxs)("svg",{viewBox:"0 0 26 26",width:26,height:26,"aria-hidden":"true",className:"tab-flag",children:[(0,pi.jsx)("rect",{x:3,y:6,width:20,height:14,rx:3.5,fill:"#fff"}),(0,pi.jsx)("path",{d:"M6.5 6h3.2v14H6.5A3.5 3.5 0 0 1 3 16.5v-7A3.5 3.5 0 0 1 6.5 6z",fill:"#009246"}),(0,pi.jsx)("path",{d:"M16.3 6h3.2A3.5 3.5 0 0 1 23 9.5v7a3.5 3.5 0 0 1-3.5 3.5h-3.2z",fill:"#ce2b37"}),(0,pi.jsx)("rect",{x:3,y:6,width:20,height:14,rx:3.5,fill:"none",stroke:"currentColor",strokeOpacity:.35,strokeWidth:1})]}):I(t.i),(0,pi.jsx)("span",{children:t.l})]},t.h))})})}
 /* ===== parts that load when they are needed (27 Dec 2026) =====
-   app/practice.js: example sentences for the practice pages; app/dictionary.js: the dictionary.
+   app/dictionary.js: the dictionary; lessons/shared/ll-words.js: the words of the courses.
    Both are fetched quietly once the first page is up. */
 var LLWAITING={},LLDONE={};
 function llLoad(file){return LLWAITING[file]||(LLWAITING[file]=new Promise((ok,no)=>{let s=document.createElement("script");s.src=file==="words"?"lessons/shared/ll-words.js":"app/"+file+".js";s.onload=()=>{LLDONE[file]=1;ok()};s.onerror=()=>{s.remove();delete LLWAITING[file];no()};document.head.appendChild(s)}))}
@@ -2849,8 +979,8 @@ function LLWait({need,view}){let[,again]=(0,LLR.useState)(0),[bad,setBad]=(0,LLR
 (0,LLR.useEffect)(()=>{if(ok||bad)return;let on=!0;Promise.all(miss.map(llLoad)).then(()=>on&&again(n=>n+1),()=>on&&setBad(!0));return()=>{on=!1}},[miss.join(),bad]);
 if(ok)return view();
 return(0,pi.jsx)("div",{className:"narrow section muted",children:bad?(0,pi.jsxs)(pi.Fragment,{children:[(0,pi.jsx)("p",{children:"This page couldn't load. Check your connection and try again."}),(0,pi.jsx)("button",{className:"btn",onClick:()=>setBad(!1),children:"Try again"})]}):"Loading\u2026"})}
-addEventListener("load",()=>setTimeout(()=>["dictionary","practice","words"].forEach(f=>llLoad(f).catch(()=>{})),1500));
-function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(e==="/grammar")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LGrammar,{})},e);if(e==="/mywords")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LWords,{})},e);if(e==="/phrases")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LPhrases,{})},e);if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(ClReader,{params:{bookId:a[1]}})},e);if(e==="/words"||e==="/review")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LItalian,{})},e);if(e==="/quiz")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(Nb,{})},e);if(e==="/notebook")return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(LItalian,{})},e);if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}
+addEventListener("load",()=>setTimeout(()=>["dictionary","words"].forEach(f=>llLoad(f).catch(()=>{})),1500));
+function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(e==="/words")return(0,pi.jsx)(LItalian,{},e);if(e==="/mywords")return(0,pi.jsx)(LKnown,{t:"w"},e);if(e==="/phrases")return(0,pi.jsx)(LKnown,{t:"p"},e);if(e==="/grammar")return(0,pi.jsx)(LGrammar,{},e);if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(ClReader,{params:{bookId:a[1]}})},e);if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}
 function YM(){return(0,pi.jsxs)(Mx,{children:[(0,pi.jsx)(Fx,{}),(0,pi.jsx)("main",{children:(0,pi.jsx)(QM,{})}),(0,pi.jsx)(LTabs,{}),(0,pi.jsx)(LAniCelebrate,{}),(0,pi.jsx)(LFreezeNote,{})]})}
 (0,WC.createRoot)(document.getElementById("root")).render((0,pi.jsx)(YM,{}));
 })(window.LLAPP=window.LLAPP||{});

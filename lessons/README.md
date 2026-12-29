@@ -11,8 +11,13 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `<course>/index.html` | The page frame, the title and the course's own SVG symbols (such as the course drawing) |
 | `shared/ll-lesson.js` | How every lesson works: steps, questions, practice, sounds, saving, the course page |
 | `shared/ll-lesson.css` | How every lesson looks |
+| `shared/ll-parts.js`, `shared/ll-parts.css` | What lessons and scenes share, so it looks the same in both: the card of a word, "Ascolta e abbina", the small sounds |
+| `shared/ll-ask.css` | The card "Translate" / "Tap the word", the same in lessons, Practise and scenes |
 | `shared/ll-words.js` | The shared dictionary: meanings, which verb a form belongs to, verb tables |
 | `shared/ll-grammar.js` | The grammar steps and the learner's grammar path (also used by the app) |
+| `shared/ll-know.js` | **The one memory**: every word, phrase and grammar step of the learner. No other file keeps a score |
+| `shared/ll-core.js` | The 300 common words and the everyday phrases |
+| `shared/ll-progress.js`, `shared/ll-progress.css` | The last page of a round of Practise and of a scene |
 | `shared/ll-prereq.js` | The "Before you start" pop-up of the two CRISPR courses |
 | `shared/ll-courses.js` | **The list of courses.** The app and the lessons both read it |
 | `shared/ll-finds.js`, `shared/ll-finds.css` | How the rewards work: locks, finds, the fox looks for sets of courses, the gold card (also used by the app) |
@@ -29,15 +34,11 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 
 ## Adding a course
 
-1. Copy the folder `pizza/`: it is the model.
-2. In `course.js`, change `COURSE` (with a new `key`), `INTRO`, `LESSONS` (each `meta.key` new), `PHOTOS`, `FIG`, `PRACTICE` and `RECS`. Keep `startCourse();` as the last step.
-3. In `index.html`, change the title, the descriptions and the symbols. `COURSE.icon` must be the id of a symbol there.
-4. `course.css`: only the styles of the new drawings. The orange comes from `shared/ll-lesson.css`, the same for every course.
-5. Add the course to `shared/ll-courses.js`: one entry with its texts, photo, lessons and find. The top of that file explains every field. The course then shows up by itself in the topic page, search, Home and Discoveries.
-6. Save the drawing of the find as `images/find-<id>.svg`, 400 × 400, without a background.
-7. Run `python3 tools/check.py <folder>`. It plays every lesson and says what is missing.
-
-8. Write its scenes for Italian in Action (skill `new-scene`). Until they are in `shared/ll-scenes.js`, the course shows the old practice from `PRACTICE`; after that, a scene follows every lesson and the big scene is on the course page.
+1. `python3 tools/new.py <folder> "Titolo" "English title" <topic> <lesson1> <lesson2> …` makes everything with empty places, marked `___`: the folder, the scenes and the lines in `shared/ll-courses.js` and `shared/ll-scenes.js`. The model is `pizza/`.
+2. Write what is marked. Every lesson has 2 questions of its own, a grammar spot and a word spot. The app fills the spots with what this learner has to see again; the `fallback` is for everybody else.
+3. In `index.html`: the descriptions and the drawing of the course. `course.css`: only the styles of the new drawings. The orange comes from `shared/ll-lesson.css`, the same for every course.
+4. Save the drawing of the find as `images/find-<id>.svg`, 400 × 400, without a background.
+5. Run `python3 tools/check.py <folder>`. It plays every lesson and scene and says what is missing.
 
 How to write a good course is in `skills/new-course/`.
 

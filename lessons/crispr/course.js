@@ -161,8 +161,8 @@ const LESSONS = {
       { k:"fox", it:"Un pezzo del nemico nel DNA? Come una foto segnaletica!", en:"A piece of the enemy in their DNA? Like a mugshot!" }
   ]},
   /* question 4 · format 9 "Scrivi la parola" */
-  { type:"quiz", q:"scrivi", cta:"Continua", before:"Lo yogurt è fatto con il latte e con i", after:".", word:"batteri",
-    en:"Yogurt is made with milk and with bacteria.", say:"Lo yogurt è fatto con il latte e con i batteri.", sayEn:"Yogurt is made with milk and with bacteria." },
+  { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scrivi", cta:"Continua", before:"Lo yogurt è fatto con il latte e con i", after:".", word:"batteri",
+    en:"Yogurt is made with milk and with bacteria.", say:"Lo yogurt è fatto con il latte e con i batteri.", sayEn:"Yogurt is made with milk and with bacteria." } },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Una memoria?" },
       { k:"p", it:"I batteri si ricordano dei virus? Sembra impossibile.", en:"Do bacteria remember viruses? It seems impossible." },
@@ -200,8 +200,8 @@ saline: {
       { k:"p", it:"E i fenicotteri? Diventano rosa perché mangiano i piccoli animali di quest'acqua.", en:"And the flamingos? They turn pink because they eat the little animals in this water." }
     ]},
     /* question 1 · format 2 "Vero o falso" */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"L'acqua delle saline è rosa per colpa dei fenicotteri.", en:"The water in the salt pans is pink because of the flamingos.", ok:"f",
-      good:"Giusto! È falso.", bad:"No, è falso!", fact:"È il contrario: i piccoli esseri viventi colorano l'acqua, e i fenicotteri diventano rosa mangiando.", factEn:"It's the other way round: the tiny living things colour the water, and the flamingos turn pink by eating." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"L'acqua delle saline è rosa per colpa dei fenicotteri.", en:"The water in the salt pans is pink because of the flamingos.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"È il contrario: i piccoli esseri viventi colorano l'acqua, e i fenicotteri diventano rosa mangiando.", factEn:"It's the other way round: the tiny living things colour the water, and the flamingos turn pink by eating." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lettere che si ripetono" },
       { k:"fig", f:"ripetizioni" },
@@ -308,10 +308,10 @@ memoria: {
       { k:"p", it:"E i suoi figli? Quando il batterio si divide, copia anche l'album. Anche i figli hanno la memoria!", en:"And its children? When the bacterium divides, it copies the album too. The children have the memory as well!" }, { k:"fox", it:"I batteri ricordano tutto. Io non trovo mai i miei occhiali!", en:"Bacteria remember everything. I can never find my glasses!" }
     ]},
     /* question 4 · format 6 "Ascolta e scegli" (listening) */
-    { type:"quiz", q:"ascolta", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
       line:"Cas taglia il DNA del virus.", before:"Cas", after:"il DNA del virus.", en:"Cas cuts the virus's DNA.",
       opts:["taglia","mangia","copia"], ok:0,
-      good:"Giusto! Hai sentito bene.", bad:"No: Cas taglia il DNA.", skipped:"Nessun problema! Era: Cas taglia il DNA del virus." },
+      good:"Giusto! Hai sentito bene.", bad:"No: Cas taglia il DNA.", skipped:"Nessun problema! Era: Cas taglia il DNA del virus." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Un'idea pazzesca" },
       { k:"p", it:"Un poliziotto che trova un pezzo di DNA e lo taglia… E se diamo noi la foto a Cas?", en:"A police officer that finds a piece of DNA and cuts it… What if we give Cas the photo ourselves?" },
@@ -421,8 +421,8 @@ taglio: {
       { k:"p", it:"Così la ricetta non funziona più, e il gene si spegne. A volte è proprio quello che vogliamo!", en:"So the recipe doesn't work any more, and the gene switches off. Sometimes that's exactly what we want!" }
   ]},
   /* question 1 · format 2 "Vero o falso" */
-  { type:"quiz", q:"vf", cta:"Continua", stmt:"A volte un errore della cellula è utile.", en:"Sometimes a mistake by the cell is useful.", ok:"v",
-    good:"Giusto! È vero.", bad:"E invece è vero!", fact:"La cellula sbaglia qualche lettera e il gene si spegne. Se quel gene fa male, è una buona notizia!", factEn:"The cell gets a few letters wrong and the gene switches off. If that gene does harm, that's good news!" },
+  { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"A volte un errore della cellula è utile.", en:"Sometimes a mistake by the cell is useful.", ok:"v",
+    good:"Giusto! È vero.", bad:"E invece è vero!", fact:"La cellula sbaglia qualche lettera e il gene si spegne. Se quel gene fa male, è una buona notizia!", factEn:"The cell gets a few letters wrong and the gene switches off. If that gene does harm, that's good news!" } },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Con un modello" },
       { k:"p", it:"Ma se diamo alla cellula un pezzo di DNA giusto, un modello, a volte lei copia il modello.", en:"But if we give the cell a piece of correct DNA, a template, sometimes it copies the template." },
@@ -517,8 +517,8 @@ victoria: {
       { k:"p", it:"Ma per tante persone è una speranza nuova.", en:"But for many people it's a new hope." }
     ]},
     /* question 4 · format 9 "Scrivi la parola" */
-    { type:"quiz", q:"scrivi", cta:"Continua", before:"Dopo la cura, Victoria non ha più crisi di", after:".", word:"dolore",
-      en:"After the treatment, Victoria has no more pain crises.", say:"Dopo la cura, Victoria non ha più crisi di dolore.", sayEn:"After the treatment, Victoria has no more pain crises." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scrivi", cta:"Continua", before:"Dopo la cura, Victoria non ha più crisi di", after:".", word:"dolore",
+      en:"After the treatment, Victoria has no more pain crises.", say:"Dopo la cura, Victoria non ha più crisi di dolore.", sayEn:"After the treatment, Victoria has no more pain crises." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Una cura per tutti?" },
       { k:"p", it:"La cura di Victoria funziona per molte persone con la stessa malattia.", en:"Victoria's treatment works for many people with the same disease." },
@@ -677,10 +677,8 @@ piatto: {
    All meanings are in the shared dictionary (lessons/shared/ll-words.js). Does a word mean something else here? Object.assign(GLOSS, { "word":"meaning" })
    ============================================================ */
 const PHRASES = ["c'è", "c'era", "che cosa", "a volte", "a occhio nudo", "di solito", "per esempio", "alla volta", "più o meno", "un po'", "in fila", "premio nobel", "raggi x", "doppia elica", "scala a chiocciola", "globuli rossi", "globuli bianchi", "globulo rosso", "anemia falciforme", "vasi del sangue", "esseri umani", "essere vivente", "sala di controllo", "gomitolo di lana", "che schifo", "lo sa", "non lo sa", "torni indietro"];
-/* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
+/* words that nobody saves: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "friedrich", "miescher", "tubinga", "germania", "rosalind", "franklin", "londra", "cambridge", "james", "watson", "francis", "crick", "maurice", "wilkins", "africa", "india", "mediterraneo", "atg", "gag", "gtg", "a", "t", "c", "g", "dna", "crispr", "sole"]);
-/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
-const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", "nei", "a", "al", "di", "con", "del", "della", "dell'", "dei", "dai", "dalla", "dall'", "da", "su", "sul", "sulla", "per", "che", "non", "così", "si", "c'", "all'", "tra", "come", "più", "sua", "suo", "o", "ogni", "solo", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "lì", "li", "lo", "la", "ne", "invece", "prima", "intanto", "ecco", "allora", "forse", "tanto", "tanta", "tante", "tanti", "mentre", "però", "sopra", "alla", "dalla", "d'", "vicino", "quasi", "subito"]);
 
 /* ============================================================
    PHOTOS

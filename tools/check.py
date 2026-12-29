@@ -4,6 +4,8 @@
   python3 tools/check.py                 everything (about half a minute)
   python3 tools/check.py pompei          one course (folder in lessons/)
   python3 tools/check.py --quick         without replaying the lessons
+  python3 tools/check.py pompei --plan   also the word plan of an older course, line by line
+  python3 tools/check.py pompei --words  also every question the word spot can ask
 
 ERROR = must be fixed. note = breaks a rule for good lessons; fix it in a new course, leave old ones unless asked.
 """
@@ -124,6 +126,36 @@ def wording(c, d):
     if len(place) > 1 and len(set(place)) == 1: note(c, 'numero: the right number is always the ' + ('smallest', 'middle', 'largest')[min(place[0], 2)])
     for k, z in d['svgtext']:
         if z < 14.5: note(c, f'drawing {k}: text of {z} is too small to read on a phone (14.5 at least in a drawing 400 wide)')
+# made before the word plan existed (29 Dec 2026): what is missing there is one note per course. Every newer course gets an error. Take a course off this list when it is repaired
+OLD = {'animali-era-glaciale', 'crispr', 'crispr-chi', 'dna', 'marchi', 'pasta', 'pizza', 'pompei'}
+def wordplan(c, d):
+    """the words of a lesson come back: often enough in the lesson, in its questions, in a later lesson and in the scenes"""
+    W, ids, bad = d['words'], list(d['words']), []; name = lambda i: i[2:].split('#')[0]
+    for n, i in enumerate(ids):
+        w, later = W[i], ids[n + 1:]; use = {x: w['told'].get(x, 0) + w['quiz'].get(x, 0) for x in w['warm']}
+        for x, k in use.items():
+            if k < 3: bad.append((i, f'«{name(x)}» is used {k} times besides its card (3 at least)'))
+            if x not in w['short']: bad.append((i, f'«{name(x)}» has no sentence of at most 10 words in the story: Practise needs one'))
+        if len(set(w['warm']) & set(w['asked'])) < 2: bad.append((i, 'the questions ask fewer than 2 of the 4 words'))
+        if not set(w['warm']) & set(d['core']): bad.append((i, 'no everyday word among the 4 (python3 tools/needs.py shows which are wanted)'))
+        back = {x for x in w['warm'] if any(x in W[j]['told'] or x in W[j]['quiz'] for j in later)}
+        if later and len(back) < 2: bad.append((i, f'{len(back)} of the 4 words come back in a later lesson (2 at least)'))
+        S = d['scenewords']; after = [k for k in S if k == 'big' or k in later]
+        if S: bad += [(i, f'«{name(x)}» never comes back: not in a later lesson, not in a later miniscene, not in the big scene') for x in w['warm'] if x not in back and not any(x in S[k] for k in after)]
+    if c in OLD and '--plan' not in sys.argv:
+        if bad: note(c, f'{len(bad)} gaps in the word plan (an older course; to see them: python3 tools/check.py {c} --quick --plan)')
+    else:
+        for i, m in bad: (note if c in OLD else err)(f'{c}/{i}', m)
+    if c not in OLD:
+        kb = sum(os.path.getsize(f) for p in d['photos'].values() for f in [f"{R}/{(p.get('src') or '').replace('../../', '')}"] if os.path.isfile(f)) / 1e6
+        if kb > 10: note(c, f'the photos are {kb:.0f} MB together (10 at most)')
+
+def blanks(c):
+    """what is still open (___) in a course that was made with tools/new.py"""
+    for f in (f'lessons/{c}/course.js', f'lessons/{c}/index.html', f'scenes/{c}.js', 'lessons/shared/ll-courses.js', 'lessons/shared/ll-scenes.js'):
+        L = [n + 1 for n, l in enumerate(open(f'{R}/{f}', encoding='utf-8').read().split('\n')) if '___' in l] if os.path.exists(f'{R}/{f}') else []
+        if L: err(f, f'{len(L)} lines are still open (___): line ' + ', '.join(map(str, L[:12])) + (' …' if len(L) > 12 else ''))
+
 def across(info):
     """a cover or a question is used only once in the whole app"""
     cov, ask = collections.defaultdict(list), collections.defaultdict(list)
@@ -134,6 +166,12 @@ def across(info):
             for q in [q for s in l['steps'] if s.get('type') == 'quiz' for q in (s, s.get('fallback') or {})]:
                 a = q.get('ask') or q.get('stmt') or q.get('line')
                 if a: ask[re.sub(r'\W+', ' ', a.lower()).strip()].append(f'{c}/{i}')
+    word = collections.defaultdict(dict); two = {k for d in info.values() for k in d['two']}
+    for c, d in info.items():
+        for l in d['lessons'].values():
+            for w in l.get('words') or []: word[re.sub(r"^(il|lo|la|i|gli|le|l'|un|una|uno|un')\s*", '', w['it'].lower())].setdefault(re.sub(r'^(the|to|an|a) ', '', w['en'].lower()), c)
+    for k, v in word.items():
+        if len(v) > 1 and k not in two: note('words', f"«{k}» has two meanings: " + ', '.join(f'{e} ({c})' for e, c in v.items()) + '. The same thing? Use the same English. Something else? Add it to TWO in ll-know.js')
     for k, v in cov.items():
         if len(v) > 1: note(v[0], f'the same cover photo as {", ".join(v[1:])}: {k}')
     for k, v in ask.items():
@@ -168,29 +206,34 @@ def content(c, d):
         if s and not os.path.exists(f'{R}/{s}'): err(c, f'photo missing: {s}')
         if s and not p.get('alt'): note(c, f'photo {k} has no alt text')
         if s and not s.endswith('.svg') and not p.get('credit'): note(c, f'photo {k} has no credit')
-    if set(d['practice']) != set(d['lessons']): note(c, f"PRACTICE is missing for: {sorted(set(d['lessons']) - set(d['practice']))}")
-    used, keys, prev = collections.Counter(), [], []
+    if not d['scenewords'] and set(d['practice']) != set(d['lessons']): note(c, f"PRACTICE is missing for: {sorted(set(d['lessons']) - set(d['practice']))}")
+    used, keys, prev, bare = collections.Counter(), [], [], []
     for i, l in d['lessons'].items():
         w = f'{c}/{i}'; T = [s['type'] for s in l['steps']]; keys.append(l['meta'].get('key'))
         if T[:2] != ['hero', 'warmup'] or T[-1] != 'end': err(w, 'must start with hero, warmup and finish with end')
         if l['warm'] != 4: note(w, f"{l['warm']} warm-up words (4 is the rule)")
-        qs = [s for s in l['steps'] if s['type'] == 'quiz']; Q = [q['q'] for q in qs]; mix = [q for q in Q if q != 'slot']
-        if len(Q) != 4 or Q.count('slot') != 1: note(w, f'{len(mix)} questions and {Q.count("slot")} grammar slot (the rule: 3 and 1)')
+        qs = [s for s in l['steps'] if s['type'] == 'quiz']; G = [q for q in qs if q['q'] == 'slot' and q.get('of') != 'word']; W = [q for q in qs if q['q'] == 'slot' and q.get('of') == 'word']
+        # the word spot counts as the question that is written in it: most learners see that one, and the rules for formats hold for it too
+        mix = [(q.get('fallback') or {}).get('q', '?') if q in W else q['q'] for q in qs if q not in G]
+        if not W and len(qs) == 4: bare.append(i)
+        elif (len(qs), len(G), len(W)) != (4, 1, 1): note(w, f'{len(qs) - len(G) - len(W)} questions, {len(G)} grammar spot and {len(W)} word spot (the rule: 2, 1 and 1)')
+        if len(G) != 1: note(w, f'{len(G)} grammar spots (1 is the rule)')
         if any(x == y == 'quiz' for x, y in zip(T, T[1:])): note(w, 'two questions in a row')
         for q in {q for q in mix if mix.count(q) > 1}: note(w, f'format {q} is used twice')
         if len(LISTEN & set(mix)) > 1: note(w, 'more than one listening or speaking question')
         for q in qs:
             if q['q'] == 'slot':
                 fb = q.get('fallback')
-                if not fb: err(w, 'the grammar slot has no fallback question')
-                elif fb['q'] in mix: note(w, f"the fallback is also {fb['q']}")
+                if not fb: err(w, 'a spot without a question of its own (fallback)')
+                elif q in G and fb['q'] in mix: note(w, f"the fallback is also {fb['q']}")
             if isinstance(q.get('opts'), list) and isinstance(q.get('ok'), int) and not 0 <= q['ok'] < len(q['opts']): err(w, f"{q['q']}: ok={q['ok']} is not one of the answers")
             for p in ([q['p']] if isinstance(q.get('p'), str) else []) + (q.get('photos') or []):
                 if isinstance(p, str) and p not in d['photos']: err(w, f"{q['q']}: photo {p} is not in PHOTOS")
         same = [q for k, q in enumerate(mix) if k < len(prev) and prev[k] == q]
         if same: note(w, f'same format in the same place as the lesson before: {same}')
         prev = mix; used.update(mix)
-    tf = [s['ok'] for l in d['lessons'].values() for s in l['steps'] if s.get('q') == 'vf']
+    if bare: (note if c in OLD else err)(c, f"no word spot in: {', '.join(bare)} (every new lesson needs one)")
+    tf = [f['ok'] for l in d['lessons'].values() for s in l['steps'] for f in [s['fallback'] if s.get('of') == 'word' else s] if f.get('q') == 'vf']
     if len(tf) > 1 and len(set(tf)) == 1: note(c, f"all {len(tf)} vero/falso questions have the same answer ({'vero' if tf[0] == 'v' else 'falso'})")
     if len(set(keys)) != len(keys) or None in keys: err(c, 'every lesson needs its own meta.key')
     for q, n in used.items():
@@ -205,6 +248,15 @@ def sets(d):
         for c in set(s['courses']) - ids: err('ll-finds.js', f'look {n} asks for an unknown course: {c}')
     for n in d['looks']: err('ll-look.js', f'no drawing for the look {n}')
 
+def wordspot(c, d):
+    """the open spot for a word: a robot asks every question that it can give"""
+    a = js_json(c, 'wordspot.js')
+    if not a: return
+    for i, x in a.items():
+        for b in list(dict.fromkeys(x['bad']))[:4]: err(f'{c}/{i}', 'the word spot: ' + b)
+        if any(s.get('of') == 'word' for s in d['lessons'][i]['steps']) and x['n'] < 6: note(f'{c}/{i}', f"only {x['n']} words can come back in the word spot: put it further on, or write more sentences of 5 to 11 words")
+    if '--words' in sys.argv: print('\n'.join(f'  {c}/{i}: ' + '\n      '.join(dict.fromkeys(x['ask'])) for i, x in a.items()))
+
 def reward(c, d):
     """a new learner who did everything except one lesson finishes it: the chest must open and give the find; one lesson earlier it must not"""
     ids = list(d['lessons']); key = d['key']
@@ -218,13 +270,23 @@ def reward(c, d):
         a = js_json(c, 'reward.js', '?l=' + ids[0], store([]))
         if a and (a['open'] != 1 or a['card'] or a['got']): err(c, f'the first lesson should open exactly one lock: {a}')
 
-def grammar():
-    """the grammar path: every step is complete, and a new learner gets new, repeat, older in the order of PATH"""
-    p = subprocess.run([JSC, '-e', 'var window=this,_s={},localStorage={getItem:function(k){return k in _s?_s[k]:null},setItem:function(k,v){_s[k]=String(v)}};', R + '/lessons/shared/ll-grammar.js', LIB + 'grammar.js'], capture_output=True, text=True, timeout=60)
+def shared(files, test):
+    """runs a test in tools/lib with only these files of lessons/shared/ and an empty memory"""
+    p = subprocess.run([JSC, '-e', 'var window=this,_s={},localStorage={getItem:function(k){return k in _s?_s[k]:null},setItem:function(k,v){_s[k]=String(v)},removeItem:function(k){delete _s[k]}};', *(f'{R}/{f}.js' for f in files), LIB + test], cwd=R, capture_output=True, text=True, timeout=300)
     m = re.search(r'^JSON(.*)$', p.stdout, re.M)
-    if not m: return err('ll-grammar.js', 'stopped: ' + (p.stdout + p.stderr).strip()[:300])
-    d = json.loads(m.group(1)); print(f"Grammar path: {d['steps']} steps.")
-    for w, x in d['bad']: err(f'll-grammar.js {w}', x)
+    if not m: err(test, 'stopped: ' + (p.stdout + p.stderr).strip()[:300]); return {'bad': []}
+    d = json.loads(m.group(1))
+    for w, x in d['bad']: err(f'{test[:-3]} {w}', x)
+    return d
+S = 'lessons/shared/ll-'
+def memory():
+    """the shared memory (ll-know.js) with a made-up calendar, the lists of common words and phrases, and the grammar path"""
+    d = shared([S + 'core', S + 'know'], 'know.js'); print(f"Memory: {d.get('words')} common words, {d.get('phrases')} phrases.")
+    print(f"Grammar path: {shared([S + 'core', S + 'know', S + 'grammar'], 'grammar.js').get('steps')} steps.")
+    shared([S + 'core', S + 'know', S + 'grammar', 'app/round'], 'round.js'); print('Rounds of Practise: played.')
+    for d in ('app', 'lessons/shared', 'scenes'):
+        for f in os.listdir(f'{R}/{d}'):
+            if f.endswith('.js') and f != 'll-know.js' and 'lingualecta:know' in open(f'{R}/{d}/{f}', encoding='utf-8').read(): err(f'{d}/{f}', 'touches the memory itself: only ll-know.js may do that')
 
 def card_photos():
     """names of the photos on the small cards: one per course, one per topic and one per scene"""
@@ -243,7 +305,7 @@ def small():
 
 def scenes(only):
     """Italian in Action: every scene in ll-scenes.js is right, and a robot plays it to the end (tools/lib/scenes.js)"""
-    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:s.big?!!s.topic:s.n>0,last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
+    code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","core","know","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:s.big?!!s.topic:s.n>0,last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
     if not m: return err('ll-scenes.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
     L = json.loads(m.group(1))
@@ -256,16 +318,54 @@ def scenes(only):
         mine = [s for s in L if s['id'] == i]
         if len(mine) != mine[0]['n']: err(i, f"{len(mine)} scenes in ll-scenes.js, but a course with {mine[0]['n']} lessons needs {mine[0]['n'] - 1} miniscenes and the big scene")
     def robot(j):
-        k, seed, done = j; store = json.dumps({'lingualecta:action': json.dumps(done)}) if done else ''
-        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), store])};', LIB + 'dom.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
-        if not re.search(r'^JSON', out, re.M): err('scene ' + k, 'stopped: ' + out.strip()[:300])
+        k, seed, done = j
+        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), json.dumps(done) if done else ""])};', LIB + 'dom.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
+        m = re.search(r'^JSON(.*)$', out, re.M)
+        if not m: err('scene ' + k, 'stopped: ' + out.strip()[:300]); return
         for x in out.splitlines():
             if x.startswith('!!'): err('scene ' + k, x[3:260])
+        d = json.loads(m.group(1)); after = json.loads(d['store'].get('lingualecta:know', '{}')).get('v', {})
+        for i, r in (json.loads(done['lingualecta:know'])['v'] if done else {}).items():
+            if after.get(i, {}).get('k') is None and after.get(i, {}).get('w') is None: err('scene ' + k, f'{i} was due, but was not asked')
+        return d
     K = [s for s in L if not only or s['dir'] in only]
-    # the last one: a learner with a mistake from an earlier scene, which comes back as one extra exercise
-    jobs = [(s['k'], n, None) for s in K for n in (3, 7, 23, 41)] + [(s['k'], 5, {'mem': {f"x:{o['k']}#0": {'d': '2025-01-01', 'g': 0}}}) for s in K for o in [next(x for x in L if x is not s and not x['k'].endswith('/big'))]]
-    with ThreadPoolExecutor(os.cpu_count() or 4) as ex: list(ex.map(robot, jobs))
-    print(f'Played {len(K)} scenes, {len(jobs)} times.')
+    know = lambda v: {'lingualecta:know': json.dumps({'v': v, 'r': {}})}
+    with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        first = dict(zip([s['k'] for s in K], ex.map(robot, [(s['k'], 3, None) for s in K])))
+        # every phrase that fits, for a learner on the first, the second and the third day; and every grammar step
+        fill = [(k, 5 + n, know({'p:' + p: {'n': n, 'm': '2025-01-01', 't': '2025-01-02'}})) for k, d in first.items() if d for p in d['fills'] for n in (0, 1, 2)]
+        jobs = [(s['k'], n, None) for s in K for n in (7, 23, 41)] + fill + [(s['k'], 11, know({'g:' + g: {'n': 1, 'm': '2025-01-01', 't': '2025-01-02'}})) for s in K for g in ('g01.1', 'g41.1', 'g41.2', 'g08.1', 'g43.1', 'g05.1', 'g03.2', 'g43.2')]
+        list(ex.map(robot, jobs))
+    print(f'Played {len(K)} scenes, {len(K) + len(jobs)} times.')
+    for k, d in first.items():
+        if d and only: print(f"  {k}, the phrase spot: " + ' · '.join(d['fills']))
+    places()
+
+def places():
+    """the collection of places (scenes/places.js): every kind of place is complete, and its lines fit every story"""
+    code = f"""globalThis.window=globalThis;var localStorage={{getItem:()=>null,setItem(){{}}}},O={{}};for(const f of ["core","words"])load("lessons/shared/ll-"+f+".js");
+      var GR=(at,L)=>{{(O[at]=O[at]||{{g:[],p:[]}}).g.push(...L)}},PHR=(at,w,L)=>{{(O[at]=O[at]||{{g:[],p:[]}}).p.push(...L.map(x=>[w,...x]))}};load("scenes/places.js");
+      print("JSON"+JSON.stringify({{O,sit:Object.fromEntries(Object.values(LLCore.P).map(p=>[p.it,p.sit])),gloss:Object.keys(GLOSS)}}))"""
+    p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
+    if not m: return err('places.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
+    d = json.loads(m.group(1)); G = set(d['gloss']); rules = re.findall(r'^  "(g[\d.]+)":', open(R + '/scenes/play.js', encoding='utf-8').read(), re.M)
+    for f in os.listdir(R + '/scenes'):   # the lines of one story never hide under the name of a kind of place
+        if f not in ('play.js', 'places.js', 'page.js', 'pics.js') and f.endswith('.js'):
+            t = open(f'{R}/scenes/{f}', encoding='utf-8').read()
+            for at in set(re.findall(r'\bat: \[([^\]]*)\]', t) + re.findall(r'\b(?:PHR|GR)\((\[[^\]]*\]|"[^"]*")', t)):
+                for n in re.findall(r'"([^"]+)"', at):
+                    if n in d['O']: err(f'scenes/{f}', f'lines of this story for "{n}": that is a kind of place (places.js). Give the scene a name of its own: at:"…", kind:"{n}"')
+    for at, x in d['O'].items():
+        for r in rules:
+            if not any(g[0] == r for g in x['g']): err('places.js ' + at, f'no line for grammar step {r}')
+        S = {d['sit'].get(q[1]) for q in x['p']}
+        if len(x['p']) < 6 or len(S) < 2 or {q[0] for q in x['p']} != {'start', 'middle', 'end'}: err('places.js ' + at, f"{len(x['p'])} phrases from {len(S)} situations: at least 6, from 2 situations, for start, middle and end")
+        for q in x['p']:
+            if q[1] not in d['sit']: err('places.js ' + at, 'unknown phrase: ' + q[1])
+        for it in [t for g in x['g'] for t in (g[1], g[4], g[5], g[6], g[8])] + [t for q in x['p'] for t in (q[3], q[5])]:
+            if re.search(r"\d|\beuro\b|\b(tre|quattro|cinque|sette|otto|nove|dieci|venti|trenta|cento|mezzogiorno|mezzanotte)\b", it, re.I): err('places.js ' + at, f'a price, a time or a number does not fit every story: {it}')
+            for w in re.findall(r"[a-zà-ÿ]+'?", it.lower().replace('’', "'")):
+                if w not in G and w.rstrip("'") not in G and not any(w in k.split() or w in re.split(r"[ ']", k) for k in G if ' ' in k or "'" in k): err('places.js', f'word without a meaning in ll-words.js: {w}')
 
 def app(info):
     """the main app really starts, and every page opens: for a new learner, one halfway, and one who finished everything (tools/lib/app.js)"""
@@ -277,7 +377,7 @@ def app(info):
             if done: o[d['key']] = json.dumps({'lessons': {i: {'done': True, 'step': 12, 'total': 13} for i in done}, 'cur': (ids + ids[-1:])[len(done)], 't': 1000 + n})
         return json.dumps(o) if o else ''
     C = next(iter(info.values()))['courses']
-    pages = ['/library', '/atlas', '/notebook', '/words', '/mywords', '/phrases', '/grammar', '/account', '/review', '/quiz'] + ['/topics/' + t for t in sorted({c['topic'] for c in C if c.get('topic')})]
+    pages = ['/library', '/atlas', '/words', '/mywords', '/phrases', '/grammar', '/account'] + ['/topics/' + t for t in sorted({c['topic'] for c in C if c.get('topic')})]
     def go(part):
         p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([store(part), json.dumps(pages)])};', LIB + 'dom.js', LIB + 'app.js'], cwd=R, capture_output=True, text=True, timeout=300); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
         if not m: return err('app', f'does not start ({part}): ' + (p.stdout + p.stderr).strip()[:300])
@@ -298,14 +398,15 @@ def main():
     all_ = sorted(c for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js'))
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
-    syntax(); grammar(); small(); print('Questions per course:')
-    info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); colours(c); recs(c)
+    syntax(); memory(); small(); print('Questions per course:')
+    for c in a or all_: blanks(c)
+    info = {c: js_json(c, 'inspect.js', c) for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); wordplan(c, d); colours(c); recs(c)
     across(info)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values()))); app(info)
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
-        list(ex.map(lambda x: reward(*x), info.items()))
+        list(ex.map(lambda x: reward(*x), info.items())); list(ex.map(lambda x: wordspot(*x), info.items()))
         if '--quick' not in sys.argv:
             jobs = [(c, l, s) for c, d in info.items() for l in list(d['lessons']) + [''] for s in ((7, 23, 41, 59) if l else (7, 23))]
             list(ex.map(play, jobs)); print(f'Played {len(jobs)} times.')
@@ -313,4 +414,5 @@ def main():
     for n in notes: print('note ', n)
     for e in dict.fromkeys(errors): print('ERROR', e)
     print(f'\n{len(set(errors))} errors, {len(notes)} notes'); sys.exit(bool(errors))
-main()
+if __name__ == '__main__': main()
+

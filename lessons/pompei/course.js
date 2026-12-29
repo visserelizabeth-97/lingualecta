@@ -188,10 +188,10 @@ muri: {
       { k:"p", it:"Grazie al Vesuvio, sono rimaste sui muri per quasi duemila anni.", en:"Thanks to Vesuvius, they stayed on the walls for almost two thousand years." }
     ]},
     /* question 4 · format 6 "Ascolta e scegli" (listening) */
-    { type:"quiz", q:"ascolta", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
       line:"Sui muri ci sono messaggi d'amore.", before:"Sui muri ci sono messaggi d'", after:".", en:"On the walls there are love messages.",
       opts:["amore","acqua","oro"], ok:0,
-      good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore." },
+      good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dai muri all'arena" },
       { k:"p", it:"Alcune scritte parlano anche dei gladiatori. Una dice: «Celado fa sospirare le ragazze!»", en:"Some inscriptions talk about gladiators too. One says: 'Celadus makes the girls sigh!'" },
@@ -315,9 +315,9 @@ vesuvio: {
       { k:"p", it:"La mattina dopo arriva una nuvola di gas caldissimo. Pompei sparisce sotto metri di cenere.", en:"The next morning a cloud of scorching gas arrives. Pompeii disappears under metres of ash." }
     ]},
     /* question 4 · format 1 "Scegli la risposta" */
-    { type:"quiz", q:"scegli", cta:"Continua", ask:"Chi racconta l'eruzione nelle sue lettere?", askEn:"Who describes the eruption in his letters?",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Chi racconta l'eruzione nelle sue lettere?", askEn:"Who describes the eruption in his letters?",
       opts:[ { it:"Plinio il Giovane", en:"Pliny the Younger" }, { it:"Plinio il Vecchio", en:"Pliny the Elder" }, { it:"Un gladiatore", en:"A gladiator" } ], ok:0,
-      good:"Giusto!", bad:"Quasi!", fact:"Plinio il Giovane: le sue lettere sono il primo racconto di un'eruzione.", factEn:"Pliny the Younger: his letters are the first account of an eruption." },
+      good:"Giusto!", bad:"Quasi!", fact:"Plinio il Giovane: le sue lettere sono il primo racconto di un'eruzione.", factEn:"Pliny the Younger: his letters are the first account of an eruption." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Una data misteriosa" },
       { k:"p", it:"Per secoli la data è il 24 agosto. Ma nel 2018 gli archeologi trovano una scritta a carbone: forse l'eruzione è in autunno!", en:"For centuries the date was 24 August. But in 2018 archaeologists found a charcoal inscription: maybe the eruption was in autumn!" },
@@ -367,8 +367,8 @@ calchi: {
       { k:"p", it:"Dentro molti calchi ci sono ancora le ossa.", en:"Inside many casts the bones are still there." }
     ]},
     /* question 3 · format 9 "Scrivi la parola" */
-    { type:"quiz", q:"scrivi", cta:"Continua", before:"Fiorelli trova dei buchi nella", after:".", word:"cenere",
-      en:"Fiorelli finds holes in the ash.", say:"Fiorelli trova dei buchi nella cenere.", sayEn:"Fiorelli finds holes in the ash." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scrivi", cta:"Continua", before:"Fiorelli trova dei buchi nella", after:".", word:"cenere",
+      en:"Fiorelli finds holes in the ash.", say:"Fiorelli trova dei buchi nella cenere.", sayEn:"Fiorelli finds holes in the ash." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La casa del bracciale" },
       { k:"photo", f:"bracelet" },
@@ -454,10 +454,8 @@ scavi: {
    All meanings are in the shared dictionary (lessons/shared/ll-words.js). Does a word mean something else here? Object.assign(GLOSS, { "word":"meaning" })
    ============================================================ */
 const PHRASES = ["plinio il giovane", "plinio il vecchio", "più o meno", "fast food", "in mezzo", "in fondo", "dopo cristo", "avanti cristo", "prima del", "a carbone", "al massimo", "al giorno", "ti aspetta", "gene drive", "lupo grigio", "lupo rosso", "più di", "in meno", "per sempre", "fa paura", "fare male", "da solo", "tocca a te", "alla prossima", "c'è", "c'era", "che cosa", "a volte", "a occhio nudo", "di solito", "per esempio", "alla volta", "più o meno", "un po'", "in fila", "premio nobel", "raggi x", "doppia elica", "scala a chiocciola", "globuli rossi", "globuli bianchi", "globulo rosso", "anemia falciforme", "vasi del sangue", "esseri umani", "essere vivente", "sala di controllo", "gomitolo di lana", "che schifo", "lo sa", "non lo sa", "torni indietro"];
-/* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
+/* words that nobody saves: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "friedrich", "miescher", "tubinga", "germania", "rosalind", "franklin", "londra", "cambridge", "james", "watson", "francis", "crick", "maurice", "wilkins", "africa", "india", "mediterraneo", "atg", "gag", "gtg", "a", "t", "c", "g", "dna", "crispr", "sole", "he", "jiankui", "hong", "kong", "colossal", "khaleesi", "romolo", "remo", "roslin", "institute", "terni", "prrs", "fda", "cd", "ccr", "hiv", "doublesex", "raffaello", "victoria", "miescher", "kj", "aulo", "umbricio", "scauro", "carlo", "borbone", "celado", "fiorelli", "giuseppe", "karl", "brjullov", "miseno", "nocera", "plinio", "pompei", "stabia", "vatia", "colosseo"]);
-/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
-const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", "nei", "a", "al", "di", "con", "del", "della", "dell'", "dei", "dai", "dalla", "dall'", "da", "su", "sul", "sulla", "per", "che", "non", "così", "si", "c'", "all'", "tra", "come", "più", "sua", "suo", "o", "ogni", "solo", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "lì", "li", "lo", "la", "ne", "invece", "prima", "intanto", "ecco", "allora", "forse", "tanto", "tanta", "tante", "tanti", "mentre", "però", "sopra", "alla", "dalla", "d'", "vicino", "quasi", "subito"]);
 
 /* ============================================================
    PHOTOS

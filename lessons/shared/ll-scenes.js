@@ -9,13 +9,13 @@
             photo = a file in images/, or "" when there is no fitting one yet (then the drawing of the topic is shown).
             A course without scenes in this list keeps its old practice ("Practise this lesson", "Ripassa il corso").
    TOPICS   practical topics, each big scene has one. A topic without scenes is not shown.
-   PHRASES  what a learner can save from the scenes: [Italian, English, the meaning of each word]. They also work on the Phrases page */
+   PHRASES  what a learner says in the scenes and takes home (the last page adds them to the phrases by itself): [Italian, English, the meaning of each word]. They also work on the Phrases page */
 (function(){
 var LIST = [
   ["pizza/portafoglio", "In fila per la pizza", "In line for pizza"],
   ["pizza/pomodoro", "Al mercato", "At the market"],
   ["pizza/margherita", "Verde, bianco, rosso", "Green, white, red"],
-  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, notice the waiter's mistake, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
+  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, make it yourself, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
 ];
 var TOPICS = [
   ["eat", "Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "restaurant ristorante bar menu order waiter food eat drink hungry coffee"],
@@ -36,7 +36,8 @@ var PHRASES = {}, GLOSSES = {};
   ["Dov'è il mio portafoglio?", "Where is my wallet?", "where is|the|my|wallet"],
   ["Un tavolo vicino al forno, per favore.", "A table near the oven, please.", "a|table|near|to the|oven|for|favour"],
   ["La volpe non mangia il formaggio.", "The fox doesn't eat cheese.", "the|fox|not|eats|the|cheese"],
-  ["No, una bottiglia d'acqua.", "No, one bottle of water.", "no|one, a|bottle|of water"]
+  ["Scusi, è la mia pizza!", "Excuse me, it's my pizza!", "excuse me|is|the|my|pizza"],
+  ["Una Margherita e una bottiglia d'acqua, per favore.", "A Margherita and a bottle of water, please.", "a|Margherita|and|a|bottle|of water|for|favour"],
 ].forEach(function(p){ PHRASES[p[0]] = p[1]; GLOSSES[p[0]] = p[2].split("|"); });
 
 /* ---------- the scenes ---------- */
@@ -49,14 +50,15 @@ TOPICS.forEach(function(t){ t.list = BIG.filter(function(s){ return s.topic === 
 function of(course){ return ALL.filter(function(s){ return s.c.id === course; }); }
 
 /* ---------- what the learner did ----------
-   lingualecta:action = { played:{ key: day }, won:[10,20…], freezes:[day…], animals:[…], mem:{ … }, topic:"eat" } */
+   lingualecta:action = { played:{ key: day }, freezes:[day…], topic:"eat" } */
 var KEY = "lingualecta:action";
 function read(k){ try{ return JSON.parse(localStorage.getItem(k)) || {}; }catch(e){ return {}; } }
-function state(){ var s = read(KEY); s.played = s.played || {}; s.won = s.won || []; s.freezes = s.freezes || []; s.animals = s.animals || []; s.mem = s.mem || {}; return s; }
+function state(){ var s = read(KEY); s.played = s.played || {}; s.freezes = s.freezes || []; return s; }
 function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
 function day(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function played(s){ return !!state().played[s.k]; }
-function count(){ var p = state().played; return ALL.filter(function(s){ return p[s.k]; }).length; }
+/* full scenes only: they are what the Italian in Action page shows and what earns the animals. The miniscene belongs to its lesson */
+function count(){ var p = state().played; return BIG.filter(function(s){ return p[s.k]; }).length; }
 function did(c){ return window.LLFinds.count(c.id); }
 function full(c){ return window.LLFinds.full(c.id); }
 function known(c){ return did(c) * 3 >= c.lessons.length; }   /* at least one third done */
@@ -66,37 +68,26 @@ function recommended(){
   function r(s){ return full(s.c) ? 0 : 1; }
   return a.map(function(s, i){ return [r(s), i, s]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; }).map(function(x){ return x[2]; });
 }
-/* a scene counts once. Every tenth one gives a reward: in turn a streak freeze (10, 30…) and an animal (20, 40…) */
-function rewardAt(n){ return n % 20 === 10 ? "freeze" : "animal"; }
+/* every fifth full scene gives a reward: one of these animals (the user's own drawings) as long as there are any, after that a streak freeze.
+   These animals are won nowhere else; Discoveries reads this list too: [images/animals/<key>.svg, English, Italian]. A scene counts once */
+var EVERY = 5, ANIMALS = [["rhino", "Rhino", "Il rinoceronte"], ["elephant", "Elephant", "L'elefante"], ["tiger", "Tiger", "La tigre"], ["jaguar", "Jaguar", "Il giaguaro"]];
+function rewardAt(n){ return n <= EVERY * ANIMALS.length ? "animal" : "freeze"; }
 function finish(s){
   var x = state(), first = !x.played[s.k]; x.played[s.k] = day(); save(x);
-  try{ var L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"), t = day(); if(!L.includes(t)){ L.push(t); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){}
-  var n = count(); if(!first || n % 10 || x.won.includes(n)) return null;
-  x.won.push(n); if(rewardAt(n) === "freeze") x.freezes.push(day()); save(x);
+  LLKnow.today();
+  var n = count(); if(!first || !s.big || n % EVERY) return null;
+  if(rewardAt(n) === "freeze"){ x.freezes.push(day()); save(x); }
   return { n:n, kind:rewardAt(n) };
 }
-/* the animals you can win here: the user's own drawings that the learner does not have yet, three at a time */
-var ANIMALS = [["pug", "Pug"], ["wolf", "Wolf"], ["elephant", "Elephant"], ["tiger", "Tiger"], ["jaguar", "Jaguar"], ["rhino", "Rhino"]];
+/* the animals to choose from: those the learner does not have yet, three at a time. Closed without choosing? Then the app asks again */
 function have(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:animals") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function animals(){ var h = have(); return ANIMALS.filter(function(a){ return !h.includes(a[0]); }).slice(0, 3); }
-function takeAnimal(k){ var h = have(), x = state(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); if(!x.animals.includes(k)) x.animals.push(k); save(x); }
+function takeAnimal(k){ var h = have(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); }
 
-/* ---------- what comes back later ----------
-   mem[id] = { d:the day it comes back, g:how often it went well }. ids: "w:<Italian>" a word, "x:<scene>#<nr>" an exercise, "p:<Italian>" a saved phrase */
-var GAPS = [1, 3, 7, 21];
-function later(n){ var d = new Date(); d.setDate(d.getDate() + n); return day(d); }
-function remember(id, ok, extra){
-  var x = state(), m = x.mem[id]; if(!m && ok && id[0] === "x") return;   /* an exercise only comes back when it went wrong */
-  var g = ok ? (m ? m.g + 1 : 1) : 0; if(m && ok && m.d > day()) g = m.g;   /* twice on one day counts once */
-  if(g > GAPS.length) delete x.mem[id]; else x.mem[id] = Object.assign({}, m, extra, { d:m && ok && m.d > day() ? m.d : later(ok ? GAPS[Math.max(0, g - 1)] : 1), g:g });
-  save(x);
-}
-function due(type){ var m = state().mem, t = day(); return Object.keys(m).filter(function(k){ return k[0] === type && m[k].d <= t; }).sort(function(a, b){ return m[a].g - m[b].g || (m[a].d < m[b].d ? -1 : 1); }).map(function(k){ return Object.assign({ id:k, v:k.slice(2) }, m[k]); }); }
-
-/* ---------- saved phrases: the same list as the Phrases page ---------- */
-function phrases(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:phrases") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function togglePhrase(it){ var a = phrases(), on = !a.includes(it), x = state(); a = on ? [it].concat(a) : a.filter(function(p){ return p !== it; });
-  try{ localStorage.setItem("lingualecta:phrases", JSON.stringify(a)); }catch(e){} if(on) x.mem["p:" + it] = { d:later(1), g:0 }; else delete x.mem["p:" + it]; save(x); return on; }
+/* ---------- the phrases of the scenes are in the shared memory (ll-know.js), like every word and grammar step. learned(phrases, what went well): right = "Started" (or one step further on another day), wrong = it comes back in Practise ---------- */
+var K = window.LLKnow;
+Object.keys(PHRASES).forEach(function(it){ var g = GLOSSES[it], i = "p:" + it; if(!window.LLCore.P[i]) window.LLCore.P[i] = { id:i, it:it, en:PHRASES[it], sit:"scene", clash:[], w:it.split(" ").map(function(t, n){ return [t, g[n]]; }) }; });
+function learned(list, said){ list.forEach(function(it){ var ok = said[norm(it)]; if(ok === undefined) console.error("a phrase of the last page that nobody says in the scene: " + it); K.answer("p:" + it, ok === true, true); }); }
 
 /* ---------- search: Italian and English words of the title, the course, what you do, and the topic ---------- */
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -109,6 +100,6 @@ function find(q){
     .filter(Boolean).sort(function(a, b){ return b[0] - a[0]; }).map(function(x){ return x[1]; });
 }
 window.LLScenes = { ALL:ALL, BIG:BIG, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
-  of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
-  remember:remember, due:due, phrases:phrases, togglePhrase:togglePhrase, find:find };
+  of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, EVERY:EVERY, ANIMALS:ANIMALS, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
+  learned:learned, find:find };
 })();

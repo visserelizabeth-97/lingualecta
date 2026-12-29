@@ -7,23 +7,36 @@
 | `app.css` | All styles of the main app | first |
 | `catalog.js` | The planned courses ("coming soon"). The courses in `lessons/` come from `lessons/shared/ll-courses.js` | first |
 | `react.js` | React (not ours, do not edit) | first |
-| `grammar.js` | Grammar steps and exercises | first |
+| `round.js` | Practise: which 10 questions a learner gets, and what counts (`LLRound`). Tested by `tools/lib/round.js` | first |
 | `pictures.js` | Drawings: icons, covers, badges, map scenes | first |
 | `app.js` | All pages: Home, Library, Discoveries, Italian, and the reader for the classics (Pinocchio) | first |
 | `dictionary.js` | The dictionary and the Pinocchio glossary | just after the first page, or when a page needs it |
-| `practice.js` | Example sentences for practice questions | the same |
 
 New courses do not go in here: they have their own page in `lessons/` (see `lessons/README.md`). To list a new course in the app, add it to `lessons/shared/ll-courses.js`.
+
+## What the learner knows
+
+There is **one memory** for words, phrases and grammar: `LLKnow` in `lessons/shared/ll-know.js`. Lessons, Practise and scenes write in it, all pages read from it. No other file may keep a score (`check.py` watches this). The app itself only keeps the name and the starting level (`lingualecta:me`).
+
+| | |
+|---|---|
+| Started | right on one day |
+| Learning | right on two days |
+| Mastered | right on three days, the last time without help |
+
+- The 300 common words, the 48 phrases (and 24 extra) are in `lessons/shared/ll-core.js`, the 22 grammar steps in `ll-grammar.js`.
+- A round of Practise: `LLRound.build(kind)` gives 10 questions, `LLRound.answer(…)` tells the memory. The screens of the question formats are `PQ…` in `app.js`. A round counts for the streak.
+- The last page of a round **and** of a scene is the same: `LLProgress.page` in `lessons/shared/ll-progress.js`.
+- The Italian page is `LItalian`; Words and Phrases are one page, `LKnown`; Grammar is `LGrammar`. All three have the same top, the same groups (Learning, Started, Mastered, Still to come) and three rows before "More".
 
 ## Good to know
 
 - Italian in Action has its own page, `scenes/`. The app only has the blue button on Home (`LAction`), the card on the Italian page (`LActionCard`) and the scenes in the Library search (`mI`). They read `lessons/shared/ll-scenes.js`.
-- A streak freeze won with scenes comes on top of the two of the streak (`llStreakInfo`). An animal won with scenes does not use up a choice in Discoveries (`llAniOwn`).
+- A streak freeze won with scenes comes on top of the two of the streak (`llStreakInfo`). Four animals are won with full scenes only (every 5). Which ones and how many scenes: `ANIMALS` and `EVERY` in `ll-scenes.js`; Discoveries reads that too.
 - The finds and fox looks of the courses in `lessons/` come from `lessons/shared/ll-courses.js` (finds) and `ll-finds.js` (looks).
 - A locked find or look whose course does not exist yet says "placeholder". That word is `LLSOONTXT` in `app.js`. It goes away by itself when the course is added to `ll-courses.js`.
 - The files share their names through one object, `LLAPP`. The first lines of `app.js` say what it takes from each file, and the last line of each file says what it gives.
 - The old courses and the old reader are gone (28 Dec 2026). A course is always a folder in `lessons/`.
 - A page that needs a file that is not there yet is wrapped in `LLWait` in `app.js`. It shows "Loading…", and a "Try again" button if the file cannot be loaded.
-- `practice.js` still has the example sentences of the deleted old courses, because grammar practice uses them.
 - Old notes and the `patch_*.py` / `app_patch.py` scripts in `build/` were written for the old single `index.html`. They do not work on these files.
 - Accounts (Supabase) were never switched on, so that code is gone. Progress is saved in the browser.

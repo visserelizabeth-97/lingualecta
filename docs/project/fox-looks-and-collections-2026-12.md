@@ -4,7 +4,7 @@
 
 ## Unlock rules (user, 14 Dec) — the full list is the "What unlocks what" artboard on the streak board
 - Words and grammar must be MASTERED (word stage ≥ 4; pattern status "mastered"). Always say "mastered", never "learned".
-- Animals (21 Dec: the user's own drawings in images/animals; all other animals deleted): Fox from the start · Arctic Fox at 20 mastered words · Wolf / Pug: 10-day streak (then 15) · Rhino / Elephant / Tiger / Jaguar: 10 full courses (then 20, 30, 40) · Dragon / Kraken / Griffin (legendary): 30-day streak (then 60, 90) · any locked animal: $1.50 (payments later). Words-50 and grammar milestones unlock no animal now. Phrases don't unlock animals.
+- Animals (21 Dec: the user's own drawings in images/animals; all other animals deleted): Fox from the start · Arctic Fox at 20 mastered words · Wolf / Pug: 10-day streak (then 15) · Rhino / Elephant / Tiger / Jaguar: 5 full scenes of Italian in Action (then 10, 15, 20; changed 30 Dec, was full courses) · Dragon / Kraken / Griffin (legendary): 30-day streak (then 60, 90) · any locked animal: $1.50 (payments later). Words-50 and grammar milestones unlock no animal now. Phrases don't unlock animals.
 - Streak rewards use the best streak ever reached, so a broken streak never takes anything away.
 - Looks: Adventurer + Scholar open; every other look = finish its whole course; Centurion = 100-day streak. The chosen animal wears the looks.
 - 365-day streak: golden ring on the profile button.

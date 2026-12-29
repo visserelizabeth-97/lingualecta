@@ -178,10 +178,10 @@ zanzare: {
       { k:"p", it:"E gli uccelli e i pesci che mangiano le zanzare? Per ora le zanzare restano nelle gabbie di Terni.", en:"And what about the birds and fish that eat mosquitoes? For now the mosquitoes stay in the Terni cages." }
     ]},
     /* question 4 · format 6 "Ascolta e scegli" (listening) */
-    { type:"quiz", q:"ascolta", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
       line:"Le zanzare restano nelle gabbie.", before:"Le zanzare restano nelle", after:".", en:"The mosquitoes stay in the cages.",
       opts:["gabbie","case","scuole"], ok:0,
-      good:"Giusto! Hai sentito bene.", bad:"No: nelle gabbie.", skipped:"Nessun problema! Era: le zanzare restano nelle gabbie." },
+      good:"Giusto! Hai sentito bene.", bad:"No: nelle gabbie.", skipped:"Nessun problema! Era: le zanzare restano nelle gabbie." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dall'insetto al lupo" },
       { k:"p", it:"Far sparire un animale fa paura. E far tornare un animale che non c'è più?", en:"Making an animal disappear is frightening. And bringing back an animal that's gone?" },
@@ -241,8 +241,8 @@ lupi: {
       { k:"p", it:"Altri chiedono: «È giusto spendere tanti soldi per un animale che non c'è più?»", en:"Others ask: 'Is it right to spend so much money on an animal that no longer exists?'" }
     ]},
     /* question 4 · format 7 "Tocca la parola" */
-    { type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «pups».", toks:["Colossal","presenta","tre","cuccioli","bianchi."], ok:3,
-      en:"Colossal presents three white pups.", good:"Giusto! Cuccioli = pups.", bad:"No: cuccioli = pups." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «pups».", toks:["Colossal","presenta","tre","cuccioli","bianchi."], ok:3,
+      en:"Colossal presents three white pups.", good:"Giusto! Cuccioli = pups.", bad:"No: cuccioli = pups." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dagli animali alle persone" },
       { k:"p", it:"Maiali, zanzare, lupi. E le persone? Si può cambiare il DNA di un bambino prima che nasca?", en:"Pigs, mosquitoes, wolves. And people? Can you change a baby's DNA before it's born?" },
@@ -300,8 +300,8 @@ gemelle: {
       { k:"p", it:"Esce nell'aprile 2022. Le bambine, dice lui, stanno bene. Ma nessuno può controllare.", en:"He comes out in April 2022. The girls, he says, are fine. But no one can check." }
     ]},
     /* question 4 · format 9 "Scrivi la parola" */
-    { type:"quiz", q:"scrivi", cta:"Continua", before:"He Jiankui va in prigione per tre", after:".", word:"anni",
-      en:"He Jiankui goes to prison for three years.", say:"He Jiankui va in prigione per tre anni.", sayEn:"He Jiankui goes to prison for three years." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scrivi", cta:"Continua", before:"He Jiankui va in prigione per tre", after:".", word:"anni",
+      en:"He Jiankui goes to prison for three years.", say:"He Jiankui va in prigione per tre anni.", sayEn:"He Jiankui goes to prison for three years." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"E adesso, chi decide?" },
       { k:"p", it:"Gli scienziati, i governi o i cittadini? Chi decide che cosa si può fare con CRISPR?", en:"Scientists, governments or citizens? Who decides what can be done with CRISPR?" }, { k:"fox", it:"È una domanda difficile, anche per una volpe.", en:"It's a hard question, even for a fox." },
@@ -353,10 +353,10 @@ decide: {
       { k:"p", it:"Per le piante e gli animali, invece, le regole cambiano da paese a paese. Nel 2026 l'Europa approva nuove regole per le piante.", en:"For plants and animals, on the other hand, the rules vary from country to country. In 2026 Europe approves new rules for plants." }
     ]},
     /* question 3 · format 3 "Completa la frase" */
-    { type:"quiz", q:"completa", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"Molti paesi vietano di cambiare il DNA degli", after:".", en:"Many countries ban changing the DNA of …",
       opts:["embrioni","pomodori","maiali"], ok:0,
-      good:"Giusto! Degli embrioni.", bad:"No: degli embrioni!", say:"Molti paesi vietano di cambiare il DNA degli embrioni.", sayEn:"Many countries ban changing the DNA of embryos." },
+      good:"Giusto! Degli embrioni.", bad:"No: degli embrioni!", say:"Molti paesi vietano di cambiare il DNA degli embrioni.", sayEn:"Many countries ban changing the DNA of embryos." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"E tu?" },
       { k:"p", it:"Un maiale che non si ammala? Zanzare che scompaiono? Un lupo che torna?", en:"A pig that doesn't get ill? Mosquitoes that disappear? A wolf that comes back?" },
@@ -381,10 +381,8 @@ decide: {
    All meanings are in the shared dictionary (lessons/shared/ll-words.js). Does a word mean something else here? Object.assign(GLOSS, { "word":"meaning" })
    ============================================================ */
 const PHRASES = ["gene drive", "lupo grigio", "lupo rosso", "più di", "in meno", "per sempre", "fa paura", "fare male", "da solo", "tocca a te", "alla prossima", "c'è", "c'era", "che cosa", "a volte", "a occhio nudo", "di solito", "per esempio", "alla volta", "più o meno", "un po'", "in fila", "premio nobel", "raggi x", "doppia elica", "scala a chiocciola", "globuli rossi", "globuli bianchi", "globulo rosso", "anemia falciforme", "vasi del sangue", "esseri umani", "essere vivente", "sala di controllo", "gomitolo di lana", "che schifo", "lo sa", "non lo sa", "torni indietro"];
-/* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
+/* words that nobody saves: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "friedrich", "miescher", "tubinga", "germania", "rosalind", "franklin", "londra", "cambridge", "james", "watson", "francis", "crick", "maurice", "wilkins", "africa", "india", "mediterraneo", "atg", "gag", "gtg", "a", "t", "c", "g", "dna", "crispr", "sole", "he", "jiankui", "hong", "kong", "colossal", "khaleesi", "romolo", "remo", "roslin", "institute", "terni", "prrs", "fda", "cd", "ccr", "hiv", "doublesex", "raffaello", "victoria", "miescher", "kj"]);
-/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
-const CTX = new Set(["cos'", "che cosa", "in", "e", "ed", "ma", "nella", "nel", "nei", "a", "al", "di", "con", "del", "della", "dell'", "dei", "dai", "dalla", "dall'", "da", "su", "sul", "sulla", "per", "che", "non", "così", "si", "c'", "all'", "tra", "come", "più", "sua", "suo", "o", "ogni", "solo", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "lì", "li", "lo", "la", "ne", "invece", "prima", "intanto", "ecco", "allora", "forse", "tanto", "tanta", "tante", "tanti", "mentre", "però", "sopra", "alla", "dalla", "d'", "vicino", "quasi", "subito"]);
 
 /* ============================================================
    PHOTOS

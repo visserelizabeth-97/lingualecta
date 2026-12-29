@@ -15,6 +15,9 @@ description: Change how the LinguaLecta app or its lessons look or work - Home, 
 | Italian in Action: page, player, exercises | `scenes/`; the list and the rewards: `lessons/shared/ll-scenes.js`. Read the skill `new-scene` first |
 | Courses / locks, finds and looks / drawings of looks | `lessons/shared/` `ll-courses.js` / `ll-finds.js` / `ll-look.js` |
 | Grammar steps and what a learner gets next | `lessons/shared/ll-grammar.js` |
+| The card of a word and "Ascolta e abbina", the same in lessons and scenes | `lessons/shared/ll-parts.js` and `.css` |
+| What a learner knows (one memory), the common words and phrases, the last page | `lessons/shared/` `ll-know.js` / `ll-core.js` / `ll-progress.js` |
+| Practise: which 10 questions | `app/round.js` |
 | Meanings and verb tables | `lessons/shared/ll-words.js` (all courses), `GLOSS` in a `course.js` (one) |
 | Courses that are planned or old | `app/catalog.js` |
 
@@ -35,7 +38,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Inter everywhere. The serif (Fraunces) is only for the logo, the title on the cover of a lesson or a big scene, the four word cards before a lesson, and the title of a story card. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
-- Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
+- Every chat works the same, in lessons and in scenes: what was said stays, the page scrolls down, the other one answers within a second. Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
 - A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
 - **Interactive cards** (an eruption hour by hour, a map, a zoom, a game): the rules are in the skill `new-course`, "5. A lesson".
 - The four word cards before a lesson have clear room between them: 22px above and below, 14px beside (`.vgrid`).
@@ -57,7 +60,13 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Library: a topic with at least one course, also a planned one, is a normal tile that opens. Only a topic without any course is faded, with the see-through label "Coming soon" (same style as "Continue" on Home).
 - **Italian words are almost always tappable** (user, 28 Dec 2026): a tap shows the meaning, in lessons, Practise and scenes, also in answers, feedback and bubbles. Where that gives the answer away: only after answering. In lessons `words()` and `ans()`, in scenes `wd()`.
 - **No scrolling for just a little bit** (user, 28 Dec 2026): a screen that is just too high makes room by itself (`fitStep` in `ll-lesson.js`, `fit` in `scenes/play.js`). A new block must work with that: look at it at 390 × 664.
-- **Practise** (user, 28 Dec 2026): the button on Home asks what to practise (everything, words, grammar, phrases, mistakes, scenes). After every round the card "Your Italian" shows a bar for words, phrases and grammar: how many learned, the next goal, and in green what got stronger in this round. "Trova l'errore" never has the same wrong word twice in a row.
+- **One memory** (user, 29 Dec 2026): `LLKnow` in `lessons/shared/ll-know.js` knows every word, phrase and grammar step of the learner. Lessons, Practise and scenes write in it, all pages read from it. No other file keeps a score. The words are always the same: **Started** = right on one day, **Learning** = on two days, **Mastered** = on three days, the last time without help. Never "learned", "almost mastered" or a percentage.
+- **Practise** (user, 28 and 29 Dec 2026): the button on Home asks what to practise (everything, words, grammar, phrases). A round has always 10 questions, also for somebody who starts today or has mastered everything: first what went wrong, then what is due today, then the words of the last lesson, then new things (at most 2 words and 2 phrases, and only when fewer than 20 things wait). At most 4 to type. After three rounds in a day the fox says it is enough. The rules are in `app/round.js`.
+- **The last page of a round and of a scene is one page**, `LLProgress.page` in `lessons/shared/ll-progress.js`: the whole fox in its costume with a speech bubble ("8 of 10 right!", "Now you can order a pizza!"), three bars with the next goal, and the list "Today's progress": at most 3 things that went well, each with three dots and the word Started, Learning or Mastered. What went wrong is not in the list; it comes back by itself. Keep it simple. There is no "Save a phrase".
+- **Italian page and its three pages** (user, 29 Dec 2026): sand background with bars; Grammar shows "Next" under the number; "Recently saved" has 3 rows. Words, Phrases and Grammar look the same: Learning, Started, Mastered, Still to come, at most 3 rows and then "More". No "Ready for tomorrow", no "From your scenes".
+- **What to translate or find stands in a card** (user, 30 Dec 2026), the same in Practise, lessons and scenes (`lessons/shared/ll-ask.css`, `PQAsk` in `app.js`): a small coloured label with an icon ("Translate", "Tap the word", "When do you say this?") and below it, big, only the word or sentence. Never "Come si dice «…»?" or "Quale parola vuol dire «…»?" as a title.
+- On the pages Words, Phrases and Grammar the number stands next to the title of each group: "Learning 12".
+- **Saving:** a learner saves a word with "Save" on its card. One word everywhere, not "My Words".
 - A sentence to listen to has at most 8 words.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
 - Nothing blocks a learner: "I can't listen right now", "Maybe later", "Continue anyway".
