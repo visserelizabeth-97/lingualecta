@@ -14,8 +14,8 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 - No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Azione!", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo. The "Azione!" button is blue; above the title a neutral, see-through label "Italian in Action" with the same clapperboard as in the rest of the app, and the same letters and distances as the title card of a lesson: Fraunces, the English title slanted (chosen by the user on 28 December 2026).
 - One normal Italian sentence sets the scene, and the first exercise is right below it, on the screen at once. That exercise is always simple, but not easy. Then you scroll down through exercises, story lines and photos. Under every later photo the exercise also follows at once, without "Continua" (asked by the user: no parts that look empty).
 - It is just you, without the fox or another animal (big scene). The fox is still in the miniscenes.
-- 6 minutes at most: 11 or 12 exercises. Enough repetition, most of all at the end.
-- **All 20 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, white answers on your side as in the fox chat, one wide button "Speak".
+- 6 minutes at most: 9 to 11 exercises. Enough repetition, most of all at the end.
+- **All 22 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, white answers on your side as in the fox chat, one wide button "Speak".
 - **Typing comes in the second half**, with words the learner has already met. `check.py` watches this.
 - A tap on your own green answer shows the English, just like a tap on what the other person says. A miniscene then waits a little longer before it goes on.
 - Every big scene has one little surprising fact from its course, in the card "Lo sapevi?" under a photo.
@@ -37,6 +37,8 @@ This wins from anything older on this page.
 - **"Ascolta e abbina" is the same exercise in lessons and scenes.** "I can't listen right now": in a lesson the English takes the place of the sounds (the right side is Italian), in a scene the Italian does (the right side is English), and you finish it.
 - **At most one list to match in a big scene**, after two other exercises. The pizza evening has none: the waiter's riddles ("What is it?", format 20) test the words inside the story.
 - **More repetition** of the words of the course, and every exercise is the next thing in the story.
+- **The big scene has the rhythm of a lesson** (the user found lessons nicer): chapters with a big title, a bit more story, at most five moments to say or write something, two playful moments (make your pizza, check the bill) and one small surprise (your pizza goes to the wrong table).
+- **Less blue:** text is dark, as in lessons. Blue is for buttons, the progress bar and the soft bubble of the person who speaks.
 
 ## Two kinds
 
@@ -44,13 +46,13 @@ This wins from anything older on this page.
 |---|---|---|
 | When | after each lesson, except the last one of a course | after the last lesson of a course |
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, "Continua ↓", photos |
-| Length | 5 exercises, 1 to 2 min (it was 8; the user: "has to genuinely be 1 to 2 minutes") | 11 or 12 exercises, 6 min at most |
+| Length | 5 exercises, 1 to 2 min (it was 8; the user: "has to genuinely be 1 to 2 minutes") | 9 to 11 exercises in 4 or 5 chapters, 6 min at most |
 | Where | only at the end of its lesson | the Italian in Action page, Home, Italian, course page, search |
 | Story | a very light one | an opening, one sentence that sets the scene, and short lines between the exercises |
 
 The fox asks after a lesson: "Ready to use the Italian you learned in this lesson in action?" (Yes, let's go! / No, thanks). What went wrong comes back once at the end ("Once more"). The progress bar never goes back.
 
-## The 20 formats (all approved by the user)
+## The 22 formats (21 and 22 are new, 29 December 2026; the others are approved by the user)
 
 "Say it without the text" was one too. The user had it deleted everywhere: do not bring it back.
 
@@ -78,6 +80,8 @@ M = miniscene, B = big scene.
 | 18 | How much is it? | write the price you hear | M B | `F.price` |
 | 19 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B | `F.gram` |
 | 20 | What is it? | somebody describes a thing, you say the word | M B | `F.guess` |
+| 21 | Make it yourself | somebody tells you what comes next, you put it on the pizza | B | `F.make` |
+| 22 | Check the bill | find the wrong line on a paper bill | B | `F.bill` |
 
 Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 

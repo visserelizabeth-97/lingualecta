@@ -1,6 +1,6 @@
-# The 20 formats
+# The 22 formats
 
-Nr. 20 is new (29 December 2026, the user asked for harder word exercises that fit the story). The other 19 were approved one by one. They were made with the pizza course: for every new course or kind of topic, first check which ones fit and suggest changed or new ones ("Do the formats fit this topic?" in SKILL.md). There are 20, one set for both kinds of scenes: 18 can be in a miniscene (M), 18 in a big scene (B). **T = the learner types: only in the second half of a scene.** All 20 have the look of a lesson by themselves: do not style an exercise in a course file. `who` is a key of `P` in `scenes/play.js`: cameriere, venditore, nonna, giulia, anna, luca, signora, volpe. A new person is one line there.
+Nr. 20 is new (29 December 2026, the user asked for harder word exercises that fit the story). The other 19 were approved one by one. They were made with the pizza course: for every new course or kind of topic, first check which ones fit and suggest changed or new ones ("Do the formats fit this topic?" in SKILL.md). Nr. 21 and 22 are the playful moments of a big scene (29 December 2026). There are 22, one set for both kinds of scenes: 18 can be in a miniscene (M), 18 in a big scene (B). **T = the learner types: only in the second half of a scene.** All 20 have the look of a lesson by themselves: do not style an exercise in a course file. `who` is a key of `P` in `scenes/play.js`: cameriere, venditore, nonna, giulia, anna, luca, signora, volpe. A new person is one line there.
 
 | Nr | Format | What you do | In | How to write it |
 |---|---|---|---|---|
@@ -24,14 +24,16 @@ Nr. 20 is new (29 December 2026, the user asked for harder word exercises that f
 | 18 | How much is it? | write the price you hear. "Show the answer" gives it, and you go on | M B T | `F.price(it, en, number, who)`; harder: three prices and as last thing the title "How much is it all together?" |
 | 19 | Somebody needs something | the grammar step of this learner. A small conversation: the fox (miniscene) or the waiter (big scene) speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B T | `F.gram("g41.1")`, see "Grammar in a scene" in SKILL.md |
 | 20 | What is it? | a game in the conversation: somebody describes 3 things, you say or write the word. No words to choose from | M B | `F.guess(who, title, [["È piccolo, e dentro ci sono i soldi.", English, ANS("il portafoglio", …), "The wallet!"], …], [last line, English])`. Describe with words of the lessons, only true things, and one answer that is clearly the best |
+| 21 | Make it yourself | playful, cannot go wrong: somebody tells you what comes next, you tap it and see it land on the drawing. A wrong bowl only wiggles and says its name | B | `F.make(who, title, [["Prima, la salsa di pomodoro.", English, "salsa", how many taps], …], [names of `BOWL`], [last line, English])`. The drawing (`DOUGH`, `TOP`, `BOWL` in `play.js`) is a pizza: another topic needs its own |
+| 22 | Check the bill | playful: a bill on paper with one line that is wrong. A right line is only read out | B | `F.bill(who, it, en, { ask, title, lines: [[text, price, how you say it], …], bad, fix: [text, price], total, right, re, then: [a last story line, English] })`. The sums must be right, before and after |
 
 `ANS("the best answer", "(una|la) Margherita" + PF, …)` = the list of all good answers. `(a|b|)` is one of these or nothing, `PF` every way to say please. Capitals, accents, commas and one small typing slip in a long word do not matter.
 
-A big scene has `cover` (the opening photo and one English sentence), `story` (before which exercise comes a photo with a label and one Italian line) and `steps`:
+A big scene has `cover` (the opening photo and one English sentence), `story` (what comes before which exercise: `title` = a new chapter, or a small `label`; a photo `ph`, not needed at a playful moment; one to three Italian sentences) and `steps`:
 
 ```js
 SCENES["pizza/big"] = { at: "dinner", cover: { ph: […], line: "It's evening in Naples. You're hungry." },
-  story: { 0: { ph: […], label: "Napoli, la sera", it: "Arrivi in una piccola pizzeria a Napoli.", en: "You arrive at a small pizzeria in Naples." }, 2: { … }, 4: { … } },
+  story: { 0: { ph: […], title: "Il tavolo", it: "Arrivi in una piccola pizzeria a Napoli.", en: "You arrive at a small pizzeria in Naples." }, 2: { … }, 4: { … } },
   steps: [ F.reply(…), LINE("Il cameriere ripete l'ordine.", "The waiter repeats the order.", F.slip(…)), … ] }
 ```
 

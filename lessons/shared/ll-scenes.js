@@ -15,7 +15,7 @@ var LIST = [
   ["pizza/portafoglio", "In fila per la pizza", "In line for pizza"],
   ["pizza/pomodoro", "Al mercato", "At the market"],
   ["pizza/margherita", "Verde, bianco, rosso", "Green, white, red"],
-  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, notice the waiter's mistake, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
+  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, make it yourself, and check the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
 ];
 var TOPICS = [
   ["eat", "Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "restaurant ristorante bar menu order waiter food eat drink hungry coffee"],
@@ -36,7 +36,8 @@ var PHRASES = {}, GLOSSES = {};
   ["Dov'è il mio portafoglio?", "Where is my wallet?", "where is|the|my|wallet"],
   ["Un tavolo vicino al forno, per favore.", "A table near the oven, please.", "a|table|near|to the|oven|for|favour"],
   ["La volpe non mangia il formaggio.", "The fox doesn't eat cheese.", "the|fox|not|eats|the|cheese"],
-  ["No, una bottiglia d'acqua.", "No, one bottle of water.", "no|one, a|bottle|of water"]
+  ["Scusi, è la mia pizza!", "Excuse me, it's my pizza!", "excuse me|is|the|my|pizza"],
+  ["Una Margherita e una bottiglia d'acqua, per favore.", "A Margherita and a bottle of water, please.", "a|Margherita|and|a|bottle|of water|for|favour"],
 ].forEach(function(p){ PHRASES[p[0]] = p[1]; GLOSSES[p[0]] = p[2].split("|"); });
 
 /* ---------- the scenes ---------- */

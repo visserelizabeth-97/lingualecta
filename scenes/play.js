@@ -1,4 +1,4 @@
-/* LinguaLecta: Italian in Action. The player of a scene, and the 20 exercise formats.
+/* LinguaLecta: Italian in Action. The player of a scene, and the 22 exercise formats.
    The list of scenes: lessons/shared/ll-scenes.js. What happens in the scenes of a course: scenes/<course>.js.
    How to write a scene: skills/new-scene/. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -55,6 +55,8 @@ const P = {
   giornalista: { n: "La giornalista", to: "the journalist", sub: "she", s: "#e9b994", h: "#1f1a18", c: "#c4562a", long: 1, x: '<path d="M58 80V64" stroke="#3a3a3a" stroke-width="4"/><rect x="53.500" y="52" width="9" height="13" rx="4.500" fill="#3a3a3a"/>', v: [1.18, 1.03] },
   meccanico: { n: "Il meccanico", to: "the mechanic", s: "#dca578", h: "#3b2a20", c: "#3a5a7a", x: '<path d="M24 26q1-12 16-12t16 12z" fill="#c8332b"/><path d="M38 26h23q-1-5-9-5z" fill="#a3261f"/><path d="M29 41q3 12 11 12t11-12q-2 6-11 6t-11-6z" fill="#3b2a20" opacity=".35"/>', v: [.7, 1.02] },
   fornaio: { n: "Il fornaio", to: "the baker", s: "#efc7a6", h: "#6a4325", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M34 47q6-3 12 0-3 3-6 1.500-3 1.500-6-1.500z" fill="#6a4325"/>', v: [.78, .97] },
+  pizzaiolo: { n: "Il pizzaiolo", to: "the pizza maker", s: "#dca578", h: "#1f1a18", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#c4412f"/><path d="M32.500 47q7.500-5 15 0-3 3.500-7.500 1.500-4.500 2-7.500-1.500z" fill="#1f1a18"/>', v: [.74, 1.02] },
+  signore: { n: "Un signore", to: "the man", s: "#ecc3a0", h: "#8b8178", c: "#4b6b4a", x: '<path d="M33 63l7 4 7-4v8l-7-4-7 4z" fill="#8a2f2a"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#8b8178"/>', v: [.72, .92] },
   volpe: { n: "La volpe", to: "the fox", fox: 1, v: [1.5, 1.04] },
   tu: { v: [1, .94] }
 };
@@ -299,6 +301,20 @@ const pictures = bare => (who, q, qEn, title, items, re) => async p => { const t
     p.wrong = true; bad.filter(b => b.getAttribute("aria-pressed") === "true").forEach(b => b.classList.add("no")); n.show(); }
   bs.forEach((b, i) => { const d = el(`<div class="pc${items[i][2] ? " ok" : ""}" lang="it"></div>`); d.append(...b.childNodes); $$("span", d).pop().innerHTML = wd(items[i][1]); b.replaceWith(d); }); g.classList.add("said"); n.show(); p.dock.innerHTML = ""; await p.them(who, re[0], re[1]); };
 
+/* ---------- the pizza you make yourself (F.make): the dough, the bowls, and what lands on the pizza ---------- */
+const DOUGH = `<svg viewBox="0 0 240 240" role="img" aria-label="Your pizza"><defs><radialGradient id="pieA" cx=".45" cy=".4" r=".62"><stop offset=".7" stop-color="#f3dcae"/><stop offset="1" stop-color="#d9a862"/></radialGradient></defs><ellipse cx="122" cy="224" rx="92" ry="9" fill="#000" opacity=".07"/><path d="M120 12c34-2 66 14 86 42s26 66 11 98-46 60-84 66-76-8-99-36S6 116 18 81 66 15 120 12z" fill="url(#pieA)"/><path d="M121 34c27-2 52 11 67 33s19 51 7 75-35 45-64 48-58-6-75-28-20-52-10-78 34-48 75-50z" fill="#f8e8c6"/><g fill="#b97a3b" opacity=".45"><ellipse cx="62" cy="38" rx="8" ry="4" transform="rotate(-40 62 38)"/><ellipse cx="212" cy="104" rx="4" ry="8"/><ellipse cx="168" cy="205" rx="8" ry="4" transform="rotate(-22 168 205)"/><ellipse cx="24" cy="138" rx="4" ry="7"/></g><g transform="translate(-19 -18) scale(1.155)"><g class="top0"></g></g></svg>`;
+const LEAF = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><g class="t"><path d="M0-19C13-14 15 6 0 19-15 6-13-14 0-19z" fill="#3f8a3c"/><path d="M0-15V15M0-6l6-4M0-6l-6-4M0 4l6-4M0 4l-6-4" fill="none" stroke="#8cc27c" stroke-width="1.300" stroke-linecap="round"/></g></g>`;
+const TOP = {
+  salsa: ['<path class="t" d="M120 42c25-2 47 10 61 30s17 46 6 68-32 40-58 43-52-6-67-26-18-46-9-70 30-43 67-45z" fill="#cf3f2a"/>', '<path class="t" style="animation-delay:.08s" d="M84 78q34-28 74-6M70 122q46 30 102 2M94 164q30 12 58-6" fill="none" stroke="#e4614a" stroke-width="7" stroke-linecap="round" opacity=".75"/>'],
+  mozzarella: [[92, 80, 17], [146, 72, 14], [172, 112, 16], [120, 116, 18], [74, 124, 14], [100, 160, 16], [150, 156, 15]].map(([x, y, r], i) => `<g class="t" style="animation-delay:${i * 50}ms"><path d="M${x - r} ${y}q-1-${r * .9} ${r}-${r * .8}t${r} ${r * .7}q1 ${r * .8}-${r * .9} ${r * .8}T${x - r} ${y}z" fill="#fffaf0"/><path d="M${x - r * .5} ${y - r * .2}q${r * .5}-${r * .4} ${r} 0" fill="none" stroke="#eadcc2" stroke-width="2" stroke-linecap="round"/></g>`),
+  basilico: [LEAF(112, 92, -35), LEAF(154, 128, 50), LEAF(98, 142, 15)],
+  olio: ['<path class="t" d="M88 100q26-26 52-8t34 22M80 146q30 22 62 8t30-30" fill="none" stroke="#e8c33c" stroke-width="4" stroke-linecap="round" opacity=".85"/>', '<g class="t" style="animation-delay:.12s" fill="#f0d25a" opacity=".9"><circle cx="134" cy="176" r="4"/><circle cx="66" cy="100" r="3.500"/><circle cx="182" cy="90" r="3"/></g>'] };
+const BOWL = {
+  salsa: ["la salsa", '<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M10 26h60q-2 28-30 28T10 26z" fill="#8fb3c9"/><ellipse cx="40" cy="26" rx="30" ry="9" fill="#cf3f2a"/><path d="M26 25q12-5 26 0" stroke="#e4614a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'],
+  mozzarella: ["la mozzarella", '<svg viewBox="0 0 80 60" aria-hidden="true"><ellipse cx="40" cy="52" rx="28" ry="4" fill="#000" opacity=".07"/><path d="M14 36q0-24 26-24t26 24q0 16-26 16T14 36z" fill="#fffdf6" stroke="#dccfb6" stroke-width="1.500"/><path d="M26 26q7-8 17-7" stroke="#e6dac3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'],
+  basilico: ["il basilico", '<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 56q0-14 0-22" stroke="#3f7a35" stroke-width="3" stroke-linecap="round"/><path d="M40 38Q16 40 12 18q24-2 28 20zM40 38q24 2 28-20-24-2-28 20z" fill="#3f8a3c"/><path d="M40 34q-12-14 0-30 12 16 0 30z" fill="#5aa650"/></svg>'],
+  olio: ["l'olio"], patate: ["le patate"], latte: ["il latte"] };   /* no drawing here: the one in ING */
+
 /* ---------- the formats ---------- */
 const F = {
   /* "Ascolta e abbina", exactly the one of the lessons (matchHTML in ll-parts.js): 4 sounds on the left, the meanings on the right. "I can't listen right now": the Italian words take the place of the sounds */
@@ -402,6 +418,24 @@ const F = {
   people: (L, title) => async p => { head(p, title || "Listen and answer."); for (const [w, it, en, A] of L) { const n = await p.them(w, it, en, { hidden: 1 }), t = p.t;
       await p.reply(A.map(a => ({ it: a[0], en: a[1], no: !a[2] })), { who: w }); n.show(); p.chk(t); } },
 
+  /* a playful moment: somebody tells you what goes on the pizza, and you put it on. No points: a wrong bowl only wiggles. L: [[sentence, English, bowl, how many taps], …]; bowls: names of BOWL */
+  make: (who, title, L, bowls, bye) => async p => { const t = p.t; head(p, title);
+    const n = p.add(el(`<div class="th">${av(who)}<div class="bub" role="button" tabindex="0"><span class="nm">${P[who].n}</span><span class="tx"></span></div></div>`)), b = $(".bub", n), x = $(".tx", n); let now = L[0];
+    const tell = l => { now = l; b.dataset.say = l[0]; b.classList.remove("on"); x.innerHTML = `${wd(l[0])}<span class="en">${esc(l[1])}</span>`; move(x, [{ opacity: 0 }, { opacity: 1 }], 260); speak(l[0], who); };
+    b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(now[0], who); };
+    const pie = p.add(el(`<div class="pie">${DOUGH}</div>`)), top = $(".top0", pie), g = p.add(el(`<div class="bowls">${bowls.map(k => `<button class="bowl" data-b="${k}" lang="it">${BOWL[k][1] || ING[k]}<span>${BOWL[k][0]}</span></button>`).join("")}</div>`));
+    for (const l of L) { tell(l); let k = 0; const need = l[3] || 1;
+      await new Promise(res => $$(".bowl", g).forEach(o => o.onclick = () => { if (!p.ok(t)) return; if (o.dataset.b !== l[2]) { o.classList.remove("no"); void o.offsetWidth; o.classList.add("no"); return speak(BOWL[o.dataset.b][0], who); }
+        const T = TOP[l[2]]; top.insertAdjacentHTML("beforeend", need > 1 ? T[k % T.length] : T.join("")); if (++k >= need) { o.classList.add("ok"); $$(".bowl", g).forEach(y => { y.onclick = null; }); res(); } })); await wait(calm() ? 100 : 650); p.chk(t); }
+    drop(g); tell(bye); p.down(); },
+
+  /* a playful moment: the bill on paper, with one line that is wrong. A right line is only read out. o: { title, lines: [[text, price, how you say it]], bad, fix: [text, price], total, right, ask, re, then: [a last line of the story, English] } */
+  bill: (who, q, qEn, o) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); head(p, o.ask);
+    const s = p.add(el(`<div class="bill" lang="it"><h5>${o.title}</h5>${o.lines.map(x => `<button><span>${x[0]}</span><b>${x[1]}</b></button>`).join("")}<div class="tot"><span>Totale</span><b>${o.total}</b></div></div>`)), B = $$("button", s);
+    await new Promise(res => B.forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (i === o.bad) { B.forEach(y => { y.onclick = null; }); return res(); } speak(o.lines[i][2], who); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); }));
+    const b = B[o.bad]; b.classList.add("ok"); b.innerHTML = `<span>${o.fix[0]}</span><b>${o.fix[1]}</b>`; $(".tot b", s).textContent = o.right; move($(".tot b", s), [{ transform: "scale(1.35)" }, { transform: "none" }], 420); await wait(calm() ? 100 : 500); p.chk(t);
+    await p.them(who, o.re[0], o.re[1]); if (o.then) p.html(PARA(o.then[0], o.then[1])); },
+
   /* read a menu or a list and tap the right line. Then a new exercise below it: ask for it. o: { title, lines:[[name, price, small text]], ok, then, en, A: ANS(…), re } */
   menu: (who, q, qEn, ask, o) => Object.assign(async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); head(p, ask); const s = p.add(el(`<div class="slip"><h5>${o.title}</h5>${o.lines.map(x => `<button><span>${x[0]}<small>${x[2]}</small></span>${x[1]}</button>`).join("")}</div>`));
     await p.tap($$("button", s), i => i === o.ok); p.chk(t); await p.part(); p.chk(t); head(p, o.then);
@@ -477,7 +511,7 @@ class Mini extends Phone {
 
 /* ---------- the big scene: one long page, like a lesson ----------
    It opens the way a lesson opens: the photo fills the screen, and "Azione!" scrolls down to the first part. Then story lines, photos and exercises.
-   scene.cover = { ph, line }, with steam: 1 when there is hot food in the photo; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
+   scene.cover = { ph, line }, with steam: 1 when there is hot food in the photo; scene.story = { number of the exercise: { title, label, ph, it, en } }: the story before that exercise. title = a new chapter, with a big title as in a lesson; label = a small line above a photo in the same chapter; without ph the exercise itself is the picture.
    One of them has fact: [it, en], a surprising fact from the course ("Lo sapevi?").
    The first line (0) and the first exercise stand together on the screen. That exercise is simple: F.reply(…, title, 1).
    ph = [address, what you see, [name + licence, address], which part of the photo] */
@@ -498,7 +532,7 @@ class Lesson extends Phone {
   get head() { return $(".top", this.r).offsetHeight; }
   /* a photo and one line of the story, and the exercise right below it, so no part of the page looks empty. hold: the page stays at the photo until the learner touches it */
   tale(s) { this.hold = true; this.r.addEventListener("pointerdown", () => { this.hold = false; }, { once: true });
-    this.html(`<p class="lab" lang="it">${wd(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
+    this.html(`${s.title ? `<h2 class="lh" lang="it">${wd(s.title)}</h2>` : s.label ? `<p class="lab" lang="it">${wd(s.label)}</p>` : ""}${s.ph ? PHO(...s.ph) : ""}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
   /* a little too high for the screen? Then the photo gives up exactly that much, so nobody has to scroll for the last bit. What is really longer still scrolls */
   fit() { const c = this.card, d = c && $(".tl1 .lph div", c); if (!d) return; const now = d.offsetHeight, goal = this.ph && this.ph.d === d ? this.ph.h : now, over = Math.ceil(c.offsetHeight - now + goal - (this.talk.clientHeight - this.head));

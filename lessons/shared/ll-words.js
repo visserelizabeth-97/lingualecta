@@ -397,7 +397,7 @@ const GLOSS = {
   "ventitré":"twenty-three", "vento":"wind", "ventuno":"twenty-one", "vera":"real, true", "verde":"green", "verdi":"green", "verdura":"vegetables", "vere":"real",
   "veri":"real", "vero":"real, true", "versa":"pours", "verso":"around, towards", "vespa":"wasp", "vespe":"wasps, Vespas", "vestiti":"clothes", "vestito":"suit, dress",
   "vesuvio":"Vesuvius", "vetro":"glass", "via":"street", "viaggi":"travel", "viaggia":"travels (viaggiare)", "viaggiano":"travel", "viaggiare":"to travel",
-  "viaggio":"trip, journey", "viaggio a napoli":"trip to Naples", "vicina":"nearby", "vicino":"near, close", "victoria":"Victoria (a name)", "viene":"comes",
+  "viaggio":"trip, journey", "viaggio a napoli":"trip to Naples", "vicina":"nearby", "vicino":"near, close", "victoria":"Victoria (a name)", "vieni":"come, you come", "bellissima":"beautiful", "oh":"oh", "sbagliato":"wrong", "mmm":"mmm", "peccato":"what a pity", "eccola":"here it is, here she is", "preso":"taken (prendere); you had", "ragione":"reason; hai ragione = you are right", "paghi":"you pay", "bevi":"you drink", "signora":"lady, madam", "viene":"comes",
   "vieta":"bans", "vietano":"they ban", "vietare":"to ban", "vietato":"banned", "vigne":"vineyards", "vincono":"win (vincere)", "vino":"wine", "virus":"virus, viruses",
   "visitare":"to visit", "visitati":"visited", "visitatore":"visitor", "visitatori":"visitors", "viso":"face", "vissuto":"lived", "visto":"seen (vedere)", "vita":"life",
   "vive":"lives", "viventi":"living (esseri viventi = living things)", "vivere":"to live", "viveva":"lived", "vivevano":"lived", "vivo":"I live", "vivono":"they live",

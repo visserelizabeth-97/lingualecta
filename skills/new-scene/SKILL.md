@@ -1,6 +1,6 @@
 ---
 name: new-scene
-description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 20 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
+description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 22 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
 ---
 
 # A new scene
@@ -11,9 +11,9 @@ In Italian in Action the learner is the main character and uses the Italian of a
 |---|---|---|
 | When | after every lesson, except the last one of the course | after the last lesson |
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 to 6 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
-| Length | exactly 5 exercises, **1 to 2 minutes, really** | 11 or 12 exercises and a last page, **6 minutes at most** |
+| Length | exactly 5 exercises, **1 to 2 minutes, really** | **9 to 11 exercises in 4 or 5 chapters** and a last page, **6 minutes at most** |
 | Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
-| Look | the same as in a lesson, all 20 formats | the same as in a lesson, all 20 formats |
+| Look | the same as in a lesson, all 22 formats | the same as in a lesson, all 22 formats |
 | Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
@@ -72,7 +72,7 @@ Then the course page and the end of each lesson switch from the old practice to 
 
 ## Do the formats fit this topic?
 
-The 20 formats were made with the pizza course, and some clearly come from a restaurant. So do this for **every new course and every new kind of topic**, never skip it:
+The formats were made with the pizza course, and some clearly come from a restaurant. So do this for **every new course and every new kind of topic**, never skip it:
 
 1. Go through all 20 in [formats.md](formats.md) and put each one in a group: fits as it is, fits with other content, needs a change, does not fit here.
 2. Ask what people really do in this place, and which exercise would feel like that. At a doctor you point to where it hurts; at a station you listen for a platform. If no format does that, think of a new one.
@@ -98,16 +98,23 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 3. **The first exercise is always simple, but not easy:** one clear thing to do, little on the screen, no typing and no speaking, but you have to understand the Italian. Use `F.reply(…, title, 1)` with two short answers that look alike ("Per una pizza." / "Per una persona."). `check.py` watches this.
 4. **First half:** listening, tapping and speaking.
    **Never two exercises in a row at the start where the learner makes a whole sentence without help** (the user: "daunting"). So: first tap an answer, then build a sentence from loose words (`F.order`), and only then say or write one (`F.menu`, `F.say`, `F.answer`).
-5. **Second half, repetition:** words and sentences of this scene and of all lessons come back: `F.msg`, `F.price`, `F.people`, `F.gap`.
+5. **Second half, repetition:** words and sentences of this scene and of all lessons come back, in the story lines and in the exercises.
+   **The rhythm of a lesson** (the user: "lessons ux still nicer"). It must feel like a story, not like a row of exercises:
+   - 4 or 5 chapters, each with a big Italian title (`title` in `story`: *Il tavolo*, *L'ordine*, *La pizza*), then mostly a photo, one to three short sentences, and the exercise.
+   - **At most five moments where the learner says or writes something.** Never more than two in a row.
+   - **Two playful moments that cannot go wrong**, where the exercise itself is the picture: make something (`F.make`), look at a real thing and find what is odd (`F.bill`). They need no photo. Invent one that belongs to the topic (pack a suitcase, put a skeleton together) and ask the user first when it needs a new format.
+   - **One small surprise in the story** (your pizza goes to the wrong table). The learner solves it in Italian.
+   - Something from an early chapter comes back later (the wallet stays on the table, the lady brings it).
 6. **Typing comes here, never earlier:** the learner types words they have already heard, tapped or said in this scene. End with a word they met at least twice (`F.gap`). The same holds for a miniscene. `check.py` gives an error when somebody has to type in the first half.
 7. The photos come at the turns of the story (at the table, after dinner, in the street), not at every exercise. Under every photo comes one story line and **right below it the exercise, never first a "Continua"**: no part of the page may look empty. The page does this by itself. A photo never stays on top while you scroll.
-8. **One little surprising fact from the course**, in the blue card "Lo sapevi?" under one of the photos, where it fits the story (the pizza arrives: it was ready in ninety seconds). Use a sentence that is in a lesson of the course, never a new fact. One per big scene; `check.py` counts it.
+8. **One little surprising fact from the course**, in the white card "Lo sapevi?" under one of the photos, where it fits the story (the pizza arrives: it was ready in ninety seconds). Use a sentence that is in a lesson of the course, never a new fact. One per big scene; `check.py` counts it.
 
 ## The look: the same as a regular lesson
 
-This is in `scenes/play.js` and `scenes/scenes.css`, for all 20 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
+This is in `scenes/play.js` and `scenes/scenes.css`, for all 22 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
 
-- A small blue label, a photo with its credit below it, the story in 20 px, and the raised button "Continua ↓", as in a lesson.
+- **Text is dark ink, never blue.** Blue is only for buttons, the progress bar, the soft bubble of the person who speaks and the line of a box to fill in. Labels and names are grey-brown (the user: "less blueish text").
+- The title of a chapter as in a lesson (serif, 30 px) or a small grey label, a photo with its credit below it, the story in 20 px, and the raised button "Continua ↓", as in a lesson.
 - Calm text: instructions 18 px and half bold (600), answers 16 or 17 px and normal. Nothing in an exercise is bigger or bolder than that.
 - **Speaking:** the instruction ("Say one of them, or tap it.") stands above the answers, the answers are white bubbles on your side, as in the fox chat, then one wide button "Speak", then "I can't speak right now".
 - **Never hurry the learner:** no "quickly", no clock, and a question does not repeat itself.
