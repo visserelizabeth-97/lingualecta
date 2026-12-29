@@ -31,18 +31,13 @@ Search `docs/` for the subject first: many choices were made by the user already
 ## Design
 
 - Made for the phone first: 375 px wide, one column, thumbs. Buttons at least 44 px high.
-- Paper `#f7f2e8`, card `#fffcf6`, ink `#1f1a15`, muted `#7a6d60`, line `#e2d7c4`. Terracotta for the main button. Lessons have their own course colour.
-- Inter everywhere in the app; only the logo has a serif. Titles 700. English lines are not in italics.
+- Paper `#f7f2e8`, card `#fffcf6`, ink `#1f1a15`, muted `#7a6d60`, line `#e2d7c4`. Terracotta for the main button. Lessons too: every course has the same orange, set once at the top of `ll-lesson.css`.
+- Inter everywhere. The serif (Fraunces) is only for the logo, the title on the cover of a lesson or a big scene, the four word cards before a lesson, and the title of a story card. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
 - Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
 - A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
-- **Interactive cards** (an eruption hour by hour, a map, a zoom, a game):
-  - One big button at the bottom of the page, in the place of Continua. Green, in English, and it says what happens: "Next", "Zoom in", "Next town", "Check". It becomes Continua (in the colour of the course) when the card is finished. A small button beside it goes back.
-  - No text that explains a button ("Tocca «Avanti»", "Tap the map"). Not on the card, not in the story.
-  - The card stands alone in its story step, with at most a label or a title above it. The story text comes in the next step, so after the card.
-  - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
-  - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
+- **Interactive cards** (an eruption hour by hour, a map, a zoom, a game): the rules are in the skill `new-course`, "5. A lesson".
 - The four word cards before a lesson have clear room between them: 22px above and below, 14px beside (`.vgrid`).
 - The chest sits right under the fox, without a gap. Room for the find appears only when the chest opens (last lesson).
 - The chest text ("1 di 4 lucchetti aperti. Ne mancano 3.") is only in Italian.
@@ -60,6 +55,10 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Library and Discoveries stay as they are (user, 28 Dec 2026, after seeing alternatives).
 - Small photo cards (Trending, Library, topic pages) show the light copy in `images/small/`, never the full photo: `LCover` with `small`. After a new course or topic photo: `bash tools/small.sh`.
 - Library: a topic with at least one course, also a planned one, is a normal tile that opens. Only a topic without any course is faded, with the see-through label "Coming soon" (same style as "Continue" on Home).
+- **Italian words are almost always tappable** (user, 28 Dec 2026): a tap shows the meaning, in lessons, Practise and scenes, also in answers, feedback and bubbles. Where that gives the answer away: only after answering. In lessons `words()` and `ans()`, in scenes `wd()`.
+- **No scrolling for just a little bit** (user, 28 Dec 2026): a screen that is just too high makes room by itself (`fitStep` in `ll-lesson.js`, `fit` in `scenes/play.js`). A new block must work with that: look at it at 390 × 664.
+- **Practise** (user, 28 Dec 2026): the button on Home asks what to practise (everything, words, grammar, phrases, mistakes, scenes). After every round the card "Your Italian" shows a bar for words, phrases and grammar: how many learned, the next goal, and in green what got stronger in this round. "Trova l'errore" never has the same wrong word twice in a row.
+- A sentence to listen to has at most 8 words.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.
 - Nothing blocks a learner: "I can't listen right now", "Maybe later", "Continue anyway".
 - Rewards may be festive; everything else moves shortly and only to explain. Respect `prefers-reduced-motion`.

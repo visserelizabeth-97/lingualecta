@@ -5,7 +5,7 @@ description: Write scenes for Italian in Action in LinguaLecta - the miniscene a
 
 # A new scene
 
-In Italian in Action the learner is the main character and uses the Italian of a lesson. It replaces "Practise this lesson" and "Ripassa il corso". More listening, speaking and typing than in a lesson. **Finished example: `scenes/pizza.js`.** Read it first.
+In Italian in Action the learner is the main character and uses the Italian of a lesson. More listening, speaking and typing than in a lesson. **Finished example: `scenes/pizza.js`.** Read it first.
 
 | | Miniscene | Big scene |
 |---|---|---|
@@ -17,6 +17,16 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
+
+## The five rules for every new scene
+
+1. **It opens like a lesson.** Then a new photo, one normal Italian sentence, and a simple first exercise right below it.
+2. **One long page that you scroll down**, with photos in between.
+3. **First half:** listen, tap and speak. **Second half:** repeat, and type words you have already met.
+4. **Speaking:** the instruction stands above the answers, with one clear button "Speak".
+5. **No hurry, anywhere.**
+
+Rules 1 and 2 are for a big scene; a miniscene has one exercise per screen. Rules 3, 4 and 5 are for both. The user chose these rules: keep them, also when a course asks for something new.
 
 ## Files
 
@@ -30,7 +40,7 @@ A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at 
 
 ## Steps
 
-1. Read the lessons of the course (`course.js`: stories, `WARM`, `PRACTICE`). List per lesson the 5 to 8 words that matter and the sentences the learner has read.
+1. Read the lessons of the course (`course.js`: stories and `WARM`). List per lesson the 5 to 8 words that matter and the sentences the learner has read.
 2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
 3. **Look critically at the formats for this topic** (see "Do the formats fit this topic?"). Tell the user what you suggest, before you write the scenes.
 4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the phrases in `PHRASES` with the meaning of every word.
@@ -107,12 +117,17 @@ The same sentence in the same format is not repetition, it is the same exercise.
 - Wrong: first a hint, then the answer, and the learner writes it. No points taken away, no red screens. What went wrong comes back once at the end ("Once more"), and on another day in a later miniscene.
 - A miniscene has 5 different formats: `F.match`, then one meeting with a person, something to say, and the grammar step (`F.gram`, always in it), and one more. Only the last two may ask to type. At least 1 to listen, 1 to speak and 1 to type. Count 15 to 25 seconds for each. No long messages (`F.msg`) in a miniscene. The five together are one small story, and the ending fits what happened in it. Two scenes after each other do not have the same order.
 - Usually one of the 5 uses a word from an earlier lesson of the course (`"From lesson 1"`).
+- **A sentence to listen to has at most 8 words** (`F.choose`). `check.py` tells.
+- **Every Italian word on the screen can be tapped for its meaning**, in a small card right above it: story lines, bubbles, your own answers, the sentence around a gap. Not on an answer that still has to be chosen; those open after the right one. The player does this (`wd` in `play.js`), so a new format uses `wd()` for its Italian too. Every word needs a meaning in `lessons/shared/ll-words.js`; `check.py` lists the missing ones.
+- **`F.fix`: always another wrong word**, at another place in the sentence and of another kind (a number, a thing, a verb, an article). `check.py` looks at all scenes of the course.
+- **No tiny scrolls.** The first "Continua" of a big scene is on the screen without scrolling: a photo, one line and a short exercise. A low phone makes the photo a little lower by itself (`fit()`). Look at it at 390 × 664.
 - Answers that do not fit are a small joke, and the person answers to it: "Sono un portafoglio." "Un portafoglio? Piacere!"
 - Never say how many exercises there are.
 
 ## Italian and tone
 
 - A1 to A2: the words of the lesson, plus what you need in such a place (vorrei, quanto costa, dov'è). Present tense. Lines of at most 12 words.
+- **Tu or Lei:** the learner says "Scusi" and "Lei" to a stranger at work (a doctor, a policeman, somebody at a desk) and tu to friends, family and the fox. A waiter or a seller at the market may say tu. One conversation never mixes them.
 - Natural spoken Italian. The learner has no known gender: never "bravo" or "sei stanca" to the learner ("Perfetto!" works). The fox is female: "sono stanca".
 - Every line has English, shown only after a tap.
 - `alts` holds other good answers. Think of what a learner would really say.

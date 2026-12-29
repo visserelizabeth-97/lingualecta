@@ -12,7 +12,7 @@
 
 In the app page, __go("/atlas") in the browser opens a page. Delete the _preview files afterwards: rm _preview_*
 """
-import base64, glob, json, os, re, subprocess, sys, tempfile
+import base64, json, os, re, subprocess, sys, tempfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 MT = {'svg': 'image/svg+xml', 'avif': 'image/avif', 'jpg': 'image/jpeg', 'png': 'image/png', 'webp': 'image/webp'}
@@ -58,14 +58,15 @@ def js(u):
     t = t.replace('return (base || "") + "images/find-" + FINDS[id].id + ".svg";', 'return window.__FI[FINDS[id].id];').replace('dir+"48a74b311806.svg"', json.dumps(uri('48a74b311806.svg')))
     t = re.sub(r'(?:\.\./\.\./)?images/([\w/-]+\.(?:svg|avif|jpg|png|webp))', lambda m: uri(m.group(1)), t)
     if u.endswith('app/app.js'):   # files that load later, page changes, and moves to a lesson page
-        a = 'let s=document.createElement("script");s.src="app/"+file+".js";'; assert a in t
+        a = 'let s=document.createElement("script");s.src='; assert a in t
         t = t.replace(a, 'if(window.__C[file]){try{(0,eval)(window.__C[file]);LLDONE[file]=1;return ok()}catch(e){console.error("LOAD "+file+" "+e);return no()}}' + a)
         t = t.replace('var da=LLAPP.catalog', 'window.__go=Kc;var da=LLAPP.catalog', 1).replace('location.replace(to)', '(window.__to=to)')
     if u == 'page.js':                 # the scenes of all courses are in the page already, and links stay here
         t = re.sub(r'const load = dir => .*', 'const load = async dir => {};', t).replace('location.href = to', '(window.__to = to)').replace('history.replaceState(null, "", location.pathname);', '')
         t = '\n'.join('</script><script>' + rd(f) for f in sorted(os.listdir(root + '/scenes')) if f.endswith('.js') and f not in ('play.js', 'page.js')) + '</script><script>' + t; return t
     return t.replace('</script', '<\\/script')
-later = {os.path.relpath(f, root + '/app')[:-3]: js(os.path.relpath(f, root)) for f in glob.glob(root + '/app/courses/*.js')[:0 if not small else 1] + [root + '/app/dictionary.js', root + '/app/practice.js']} if what == 'app' else {}
+later = {os.path.relpath(f, root + '/app')[:-3]: js(os.path.relpath(f, root)) for f in [root + '/app/dictionary.js', root + '/app/practice.js']} if what == 'app' else {}
+if later: later['words'] = js('lessons/shared/ll-words.js').replace('const GLOSS', 'var GLOSS', 1).replace('const LEMMA', 'var LEMMA', 1)   # eval keeps a const to itself
 h = rd(os.path.basename(page)); defer = []
 h = re.sub(r'<link[^>]*(?:googleapis|icon)[^>]*>', '', h)
 h = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>' + re.sub(r'url\((?!["\']?data)[^)]*\)', 'none', rd(m.group(1))) + '</style>', h)

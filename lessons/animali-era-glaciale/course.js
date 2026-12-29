@@ -205,8 +205,7 @@ smilodonte: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of Smilodon is talking.",
       clues:[ "Sono corta.", "Il leone e la tigre mi hanno lunga.", "Sono dietro, alla fine del corpo." ],
       cluesEn:[ "I'm short.", "The lion and the tiger have me long.", "I'm at the back, at the end of the body." ],
-      opts:["la zampa","la coda","la bocca"], ok:1, tag:"Bravissimo!",
-      solved:"Sono la coda! Lo smilodonte aveva la coda corta, non lunga come il leone.", solvedEn:"I'm the tail! Smilodon had a short tail, not a long one like the lion." },
+      opts:["la zampa","la coda","la bocca"], ok:1, solved:"Sono la coda! Lo smilodonte aveva la coda corta, non lunga come il leone.", solvedEn:"I'm the tail! Smilodon had a short tail, not a long one like the lion." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Gli ultimi smilodonti" },
       { k:"amap", f:"smilo" },
@@ -279,8 +278,7 @@ bradipo: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of the giant sloth is talking.",
       clues:[ "Sono lungo e curvo.", "Sono sulle zampe del bradipo gigante.", "Jefferson mi ha visto e ha pensato: «Un leone!»" ],
       cluesEn:[ "I'm long and curved.", "I'm on the giant sloth's paws.", "Jefferson saw me and thought: “A lion!”" ],
-      opts:["la coda","l'artiglio","il dente"], ok:1, tag:"Bravissimo!",
-      solved:"Sono l'artiglio! Megalonyx vuol dire «grande artiglio».", solvedEn:"I'm the claw! Megalonyx means “great claw”." },
+      opts:["la coda","l'artiglio","il dente"], ok:1, solved:"Sono l'artiglio! Megalonyx vuol dire «grande artiglio».", solvedEn:"I'm the claw! Megalonyx means “great claw”." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Con il mammut" },
       { k:"p", it:"Il bradipo gigante viveva nello stesso tempo del mammut.", en:"The giant sloth lived at the same time as the mammoth." },
@@ -390,58 +388,15 @@ metalupo: {
    Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
    ============================================================ */
 Object.assign(GLOSS, {
-  "ogni":"every", "grandi":"big, grown-up", "questo":"this (one)", "camminava":"walked", "cercava":"looked for, was looking for", "scopri":"discover!",
-  "sopravviveva":"survived, used to survive", "entrava":"got in", "nascoste":"hidden", "coperta":"blanket", "strati":"layers", "morbido":"soft", "spessa":"thick",
-  "uno":"one", "corto":"short", "lungo":"long", "in":"in", "siberia":"Siberia", "fa":"ago / it makes (fa freddo = it's cold)", "molto":"very", "freddo":"cold",
-  "tutto":"everything", "si":"(itself)", "muove":"moves", "si muove":"is moving", "lanoso":"woolly", "grande":"big", "come":"like, as / how", "alto":"tall, high",
-  "pesava":"weighed", "fino":"up (to)", "a":"to, at", "sei":"six / you are", "tonnellate":"tonnes", "automobili":"cars", "stava":"was, stayed", "al":"in the, at the",
-  "caldo":"warm, heat", "cappotto":"coat", "curve":"curved", "spostava":"moved, pushed aside", "trovava":"found", "mangiava":"ate", "nel":"in (the)",
-  "pastore":"herder, shepherd", "renne":"reindeer", "trova":"finds", "terreno":"ground", "ghiacciato":"frozen", "vicino":"near", "fiume":"river",
-  "cucciolo":"baby animal, cub", "ha":"has", "intatto":"intact", "chiama":"is called", "si chiama":"is called", "una":"a", "femmina":"female", "solo":"only",
-  "sua":"her", "ancora":"still", "ghiaccio":"ice", "gigante":"giant", "pelo":"fur, hair", "piccole":"small", "così":"so, this way", "perdeva":"lost", "poco":"little",
-  "pelle":"skin", "è morto":"died", "morto":"dead, died", "te":"you", "secondo te":"in your opinion", "un'":"a", "isola":"island",
-  "wrangel":"Wrangel (an island in the Arctic Ocean)", "egitto":"Egypt", "piramidi":"pyramids", "c'erano":"there were", "età":"age", "glaciale":"glacial, ice",
-  "animali":"animals", "coltelli":"knives", "dai":"with the", "sciabola":"sabre", "per":"for", "che":"than / that", "c'è più":"no longer exists", "più":"more, anymore",
-  "dell":"of the", "sono":"I am / they are", "morti":"died", "asia":"Asia", "nord":"north", "dalla":"from (the)", "spagna":"Spain", "all'":"to (the)", "alaska":"Alaska",
-  "steppa":"steppe (a vast grassy plain)", "pianura":"plain", "secca":"dry", "tanta":"lots of, much", "tra":"between", "sono morti":"died (they)",
-  "lo sai":"did you know?", "lo":"it", "sai":"(you) know", "cambiava":"changed", "volte":"times", "trovato":"found", "cos'":"what", "poteva":"could", "essere":"to be",
-  "tanto":"a lot", "ponte":"bridge", "terra":"ground, land", "beringia":"Beringia (the old land bridge between Asia and America)", "los":"Los (Los Angeles)",
-  "angeles":"Angeles (Los Angeles)", "case":"houses", "strade":"roads, streets", "entra":"goes in, enters", "non può più":"can't any more", "può":"can",
-  "lo guarda":"is watching it", "guarda":"look! / watches", "attenzione":"careful!", "da":"from", "tutti":"all", "piatti":"flat", "avevano":"had (they)", "bordo":"edge",
-  "seghettato":"serrated", "bistecca":"steak", "coltello da bistecca":"steak knife", "usarli":"to use them", "apriva":"opened", "tantissimo":"a lot, really wide",
-  "doppio":"double", "il doppio":"twice as much", "trappola":"trap", "catrame":"tar", "entravano":"went in", "restavano":"stayed, remained", "bloccati":"stuck",
-  "restavano bloccati":"got stuck", "vedeva":"saw", "pranzo":"lunch", "restava":"stayed", "bloccato":"stuck", "restava bloccato":"got stuck", "lui":"he, it",
-  "fossile":"fossil", "ufficiale":"official", "california":"California", "lontani":"distant", "dei":"some", "tuo":"your", "però":"but, however", "loro":"them, their",
-  "davanti":"front", "dov'":"where", "dov'è":"where is", "ha vissuto":"lived", "vissuto":"lived", "sono spariti":"disappeared", "spariti":"disappeared", "zampa":"paw",
-  "siberiana":"Siberian", "bradipo":"sloth", "bradipi":"sloths", "del sud":"South (America del Sud)", "sugli":"on the", "megaterio":"Megatherium, a giant sloth",
-  "troppo":"too", "stava in piedi":"stood up", "in piedi":"standing", "di dietro":"back (legs)", "in alto":"up high", "servivano":"were for, were used for",
-  "prendere":"to take, to grab", "rami":"branches", "artigli":"claws", "artiglio":"claw", "ganci":"hooks", "prendeva":"took, grabbed", "tirava":"pulled", "giù":"down",
-  "tirava giù":"pulled down", "modo":"way", "strano":"strange, funny", "in modo strano":"in a funny way", "giganti":"giants, giant", "presidente":"president",
-  "stati":"states", "uniti":"united", "stati uniti":"United States", "studia":"studies", "delle":"some, of the", "enorme":"huge", "jefferson":"Jefferson",
-  "thomas":"Thomas", "megalonyx":"Megalonyx (Greek: “great claw”)", "jeffersonii":"jeffersonii (named after Jefferson)", "curvo":"curved", "ha visto":"saw",
-  "visto":"seen", "ha pensato":"thought", "pensato":"thought", "vuol":"wants", "dire":"to say", "nello stesso tempo":"at the same time",
-  "smilodonti":"sabre-toothed cats", "sid":"Sid", "manny":"Manny", "amico":"friend", "suo":"his, its", "di terra":"ground (sloth)", "dinosauro":"dinosaur",
-  "piccoli":"small, little", "torniamo":"let's go back", "arriva":"arrives", "più pesante":"heavier", "più grande":"bigger", "crani":"skulls", "vengono":"come",
-  "hanno trovato":"have found, found", "più comune":"most common", "arrivavano":"came, arrived", "volevano":"wanted", "più forte":"stronger", "tanti":"many",
-  "erano tanti":"there were many of them", "in branco":"in packs", "hanno studiato":"studied", "studiato":"studied", "sorpresa":"surprise", "lontano":"distant",
-  "famiglie":"families", "si sono separate":"split up", "separate":"separated", "serie":"series", "tv":"TV", "trono":"throne", "il trono di spade":"Game of Thrones",
-  "fine":"end", "storia":"story", "preda":"prey", "in tanti":"many of them", "di oggi":"of today, today's", "the":"“the” (English)", "cambia":"changes",
-  "scrigno":"chest, treasure chest", "nell'":"in the", "curvi":"curved", "cosa":"thing", "confrontare":"to compare", "ascolta":"listen!", "giusto":"right",
-  "bravissimo":"very well done!", "cane":"dog", "tutta":"all (the whole)", "dall'":"from (the)", "argentina":"Argentina", "soprattutto":"mostly, above all",
-  "mezzo":"half"
+  "grandi":"big, grown-up", "questo":"this (one)", "scopri":"discover!", "fa":"ago / it makes (fa freddo = it's cold)", "si":"(itself)", "come":"like, as / how",
+  "alto":"tall, high", "fino":"up (to)", "sei":"six / you are", "al":"in the, at the", "caldo":"warm, heat", "nel":"in (the)", "cucciolo":"baby animal, cub",
+  "chiama":"is called", "così":"so, this way", "glaciale":"glacial, ice", "dai":"with the", "che":"than / that", "più":"more, anymore", "sono":"I am / they are",
+  "dalla":"from (the)", "all'":"to (the)", "tanta":"lots of, much", "sai":"(you) know", "terra":"ground, land", "strade":"roads, streets", "entra":"goes in, enters",
+  "guarda":"look! / watches", "piatti":"flat", "lui":"he, it", "dei":"some", "loro":"them, their", "strano":"strange, funny", "delle":"some, of the", "enorme":"huge",
+  "suo":"his, its", "piccoli":"small, little", "lontano":"distant", "scrigno":"chest, treasure chest", "tutta":"all (the whole)", "dall'":"from (the)",
+  "soprattutto":"mostly, above all"
 });
 /* verbs: which verb each word form belongs to */
-Object.assign(LEMMA, {
-  "camminava":"camminare", "cercava":"cercare", "sopravviveva":"sopravvivere", "entrava":"entrare", "erano":"essere", "c'erano":"essere", "c'è più":"essere",
-  "si muove":"muoversi", "muove":"muoversi", "pesava":"pesare", "stava":"stare", "aveva":"avere", "perdeva":"perdere", "spostava":"spostare", "trovava":"trovare",
-  "si chiama":"chiamarsi", "vivevano":"vivere", "viveva":"vivere", "è morto":"morire", "morto":"morire", "morti":"morire", "sai":"sapere", "cambiava":"cambiare",
-  "ho trovato":"trovare", "poteva":"potere", "essere":"essere", "entra":"entrare", "non può più":"potere", "uscire":"uscire", "lo guarda":"guardare", "avevano":"avere",
-  "usarli":"usare", "apriva":"aprire", "entravano":"entrare", "restavano":"restare", "restavano bloccati":"restare", "vedeva":"vedere", "restava":"restare",
-  "restava bloccato":"restare", "ha vissuto":"vivere", "vissuto":"vivere", "sono spariti":"sparire", "spariti":"sparire", "vive":"vivere", "dorme":"dormire",
-  "stava in piedi":"stare", "servivano":"servire", "prendere":"prendere", "prendeva":"prendere", "tirava":"tirare", "tirava giù":"tirare", "ha visto":"vedere",
-  "visto":"vedere", "ha pensato":"pensare", "pensato":"pensare", "vuol dire":"volere dire", "torniamo":"tornare", "vengono":"venire", "hanno trovato":"trovare",
-  "arrivavano":"arrivare", "volevano":"volere", "hanno studiato":"studiare", "studiato":"studiare", "si sono separate":"separarsi"
-});
 Object.assign(VERBS, {
   fare:{ en:"to do, to make (fa freddo = it's cold)", t:[L("faccio,fai,fa,facciamo,fate,fanno"),L("ho fatto,hai fatto,ha fatto,abbiamo fatto,avete fatto,hanno fatto"),L("facevo,facevi,faceva,facevamo,facevate,facevano"),L("farò,farai,farà,faremo,farete,faranno"),L("farei,faresti,farebbe,faremmo,fareste,farebbero"),L("faccia,faccia,faccia,facciamo,facciate,facciano")] },
   stare:{ en:"to stay, to be (stare al caldo = to keep warm)", t:[L("sto,stai,sta,stiamo,state,stanno"),L("sono stato/a,sei stato/a,è stato/a,siamo stati/e,siete stati/e,sono stati/e"),L("stavo,stavi,stava,stavamo,stavate,stavano"),L("starò,starai,starà,staremo,starete,staranno"),L("starei,staresti,starebbe,staremmo,stareste,starebbero"),L("stia,stia,stia,stiamo,stiate,stiano")] },
@@ -666,7 +621,7 @@ const FIG = {
       <g transform="translate(142 70) scale(.5)" style="--tusk:transparent;--tuskhl:transparent"><use href="#mammoth" width="240" height="170" color="#7b4f36"/></g>
       <path d="M110 60 l30 22 l-8 18 M280 54 l-22 30 l12 20 M300 150 l-30 -12" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
       <rect x="90" y="40" width="220" height="140" rx="18" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
-      <text x="200" y="200" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#f3e9db">Lyuba · 85 cm</text>
+      <text x="200" y="200" text-anchor="middle" font-size="16" font-weight="600" fill="#f3e9db">Lyuba · 85 cm</text>
     </svg></div>`,
   /* how wide the mouth opened: lion about 65°, Smilodon about 120° */
   jaw: ()=>{

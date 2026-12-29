@@ -42,8 +42,12 @@ var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no s
   if (!LS.BY[KEY_].big && sc.steps.length !== 5) say(sc.steps.length + " exercises (a miniscene has 5: 1 to 2 minutes)");
   sc.steps.forEach(f => { if (f.words && f.words !== 4) say("F.match has " + f.words + " words, it must be 4"); });
   if (LS.BY[KEY_].big) { if (sc.steps.length > 12) say(sc.steps.length + " exercises (a big scene has 11 or 12: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
+  sc.steps.forEach(f => { if (f.hear && f.hear.split(" ").length > 8) say("F.choose: " + f.hear.split(" ").length + " words is too long to hear at once (8 at most): " + f.hear); });
+  var fx = Object.values(SCENES).flatMap(x => x.steps).filter(f => f.bad).map(f => f.bad); fx.forEach((b, i) => { if (fx.findIndex(x => x[0] === b[0] || x[2] === b[2]) !== i) say("F.fix: «" + b[0] + "» is wrong in two scenes of this course, take another word"); }); if (fx.length > 2 && new Set(fx.map(b => b[1])).size === 1) say("F.fix: the wrong word is always word " + (fx[0][1] + 1) + " of the sentence");
   var ty = sc.steps.findIndex(f => f.types); if (ty >= 0 && ty < sc.steps.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");
   Object.keys(RULE).forEach(r => { if (!LLGrammar.STEPS.some(x => x.id === r)) say("RULE: unknown grammar step " + r); if (!GRAM.some(g => g.id === r && g.at.includes(sc.at))) say("no fox line for grammar step " + r + " at " + sc.at); }); }
+if (typeof GRAM !== "undefined") GRAM.filter(g => sc && g.at.includes(sc.at)).forEach(g => [g.f[0], ...g.gap, g.re[0]].forEach(x => wd(x || "")));
+if (typeof NOMEAN !== "undefined") NOMEAN.forEach(w => say("word without a meaning in ll-words.js: " + w));
 [...new Set(bad)].forEach(x => __print("!! " + x));
 __print("JSON" + JSON.stringify({ heads, reward: !!q(".rwd"), store: __store }));
 })();

@@ -11,7 +11,10 @@ Open this only when you choose or write the questions of a lesson. The picture v
 5. Start with the formats that the last course used least (`python3 tools/check.py <last course>` counts them).
 6. Take the format that fits the content: a photo, a surprising number, a common mistake. Not the other way round.
 
-`python3 tools/check.py <course>` checks rules 1 to 4.
+7. The fallbacks of the grammar slot differ too: not the same format in every lesson.
+8. No question that another course already asks (`check.py` tells).
+
+`python3 tools/check.py <course>` checks rules 1 to 4 and 8.
 
 Make a table first (lesson × place) and fill it in before writing questions. A good example, Pompei:
 
@@ -28,6 +31,8 @@ Make a table first (lesson × place) and fill it in before writing questions. A 
 
 - `ask`, `line`, `stmt` in Italian of the lesson's level; `en` / `askEn` in English.
 - `fact` + `factEn`: one or two sentences that add something new. That is the reward for answering, also after a wrong answer.
+- **The app mixes the answers** every time, so `ok` in the file may be in any place. Numbers are the exception: they stand from small to large. So in one course, let the right number be the smallest once, the middle once and the largest once.
+- **Italian words can be tapped** after answering, also in the wrong answers. The page does it.
 - `good` and `bad` are short: "Giusto!", "Quasi!", or "No: novanta secondi!". No pills or tags elsewhere.
 - Everything in a question must be answerable from the story or by a good guess.
 - **A guess always looks the same.** If the story has not given the answer yet, the question is in the gold card with the label "Take a guess". Only that label: no "Indovina!", no extra explanation.
@@ -41,7 +46,7 @@ Make a table first (lesson × place) and fill it in before writing questions. A 
 
 - Good for: One question about the story just read, 2–3 answers.
 - Needs: Nothing special. `ok` is the number of the right answer, counted from 0.
-- Avoid: A wrong answer that anyone could rule out without reading. Vary the place of the right answer.
+- Avoid: A wrong answer that anyone could rule out without reading, or a right answer that is the only long one.
 
 From `lessons/pompei/`, lesson `vesuvio`:
 ```js
@@ -110,7 +115,7 @@ From `lessons/pompei/`, lesson `calchi`:
 ### 6 · Ascolta e scegli (`ascolta`)
 
 - Good for: Hearing one word in a sentence.
-- Needs: A sentence that has not been read on screen word for word just before.
+- Needs: A sentence of **at most 8 words** that has not been read on screen word for word just before.
 - Avoid: Three words that sound nothing alike. The "I can't listen right now" button is automatic; `skipped` is its answer.
 
 From `lessons/pompei/`, lesson `muri`:
@@ -149,7 +154,7 @@ From `lessons/pompei/`, lesson `scavi`:
 
 - Good for: A number that surprises, 3 choices.
 - Needs: One checked number. Make the choices differ about ten times.
-- Avoid: Years. Choices that are close together.
+- Avoid: Years (nobody can picture them). Choices that are close together.
 
 From `lessons/pompei/`, lesson `mattina`:
 ```js
@@ -170,7 +175,7 @@ From `lessons/pompei/`, lesson `vesuvio`:
 ### C · Chi sono? (`riddle`)
 
 - Good for: A thing from the story talks about itself.
-- Needs: 3 clues from vague to clear, 3 answers.
+- Needs: 3 clues from vague to clear, 3 answers. `tag` is one word without a gender: "Perfetto!".
 - Avoid: Giving the word away in the clues. The fox says "Solve the riddle." by itself.
 
 From `lessons/pizza/`, lesson `pomodoro`:
@@ -295,6 +300,8 @@ In `lessons/shared/ll-grammar.js`, for all courses at once:
 ## Only for practice, not in lessons
 
 "Al bar con la volpe" (V), "Trova l'errore" (8), "Era o aveva" (F), "Il, la o le?" (K), "Uno o tanti?" (L), "Cosa senti alla fine?" (M).
+
+**"Trova l'errore" never has the same wrong word twice in a row.** The sentences are in `ll-grammar.js` (`WRONG`). A new one: another wrong word than the ones that are there, in another place in the sentence, and only one word that can be repaired.
 
 ## A new format
 

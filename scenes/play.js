@@ -8,6 +8,27 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const root = document.documentElement, FOX = "../images/48a74b311806.svg", LS = window.LLScenes;
 
+/* ---------- every Italian word can be tapped for its meaning ----------
+   wd("Un tavolo vicino al forno") wraps the words that have a meaning in ll-words.js. Fixed expressions stay together.
+   Not used on an answer that still has to be chosen: there a meaning would give it away. NOMEAN collects words without a meaning, for tools/check.py */
+const NOMEAN = new Set(), EXPR = Object.keys(GLOSS).filter(k => /[ ']./.test(k)).sort((a, b) => b.length - a.length);
+const wd = t => { t = String(t); const re = /[A-Za-zÀ-ÿ]+['’]?/g, low = t.toLowerCase().replace(/’/g, "'"); let out = "", i = 0, m;
+  while ((m = re.exec(t))) { let k = low.slice(m.index, re.lastIndex), end = re.lastIndex; const x = EXPR.find(e => low.startsWith(e, m.index) && !/[a-zà-ÿ]/.test(low[m.index + e.length] || " ")); if (x) { k = x; end = m.index + x.length; }
+    if (!Object.prototype.hasOwnProperty.call(GLOSS, k)) { if (k.endsWith("'") && GLOSS[k.slice(0, -1)]) k = k.slice(0, -1); else { NOMEAN.add(k); continue; } }
+    out += esc(t.slice(i, m.index)) + `<span class="gl" data-g="${esc(k)}">${esc(t.slice(m.index, end))}</span>`; i = re.lastIndex = end; }
+  return out + esc(t.slice(i)); };
+/* the small card with the meaning. In a bubble the English of the whole line opens too */
+const cardAt = () => { const c = $(".gcard"), g = $(".gl.on"); if (!c || !g) return; const r = g.getClientRects()[0] || g.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight, y = r.top > h + 70 ? r.top - h - 8 : r.bottom + 8;
+  if (r.bottom < 40 || r.top > innerHeight - 20) return card0(); c.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px"; c.style.top = y + "px"; };
+const card0 = () => { $$(".gcard").forEach(x => x.remove()); $$(".gl.on").forEach(x => x.classList.remove("on")); };
+document.addEventListener("click", e => { const g = e.target.closest(".gl"), was = g && g.classList.contains("on"); if (!g && e.target.closest(".gcard")) return; card0(); if (!g || g.closest("button")) return;
+  e.stopPropagation(); e.preventDefault(); const b = g.closest(".bub,.mine,.lp"); if (was) return;
+  if (b && !b.classList.contains("on") && $(".en", b)) { b.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
+  if (ACTIVE) ACTIVE.reads(true); g.classList.add("on"); speak(g.textContent);
+  const c = el(`<div class="gcard" role="status"><b lang="it">${esc(g.textContent)}</b><span>${esc(GLOSS[g.dataset.g])}</span></div>`); document.body.append(c); cardAt(); }, true);
+document.addEventListener("scroll", cardAt, { capture: true, passive: true });
+document.addEventListener("keydown", e => { if (e.key === "Escape") card0(); if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches('div[role="button"]')) { e.preventDefault(); e.target.click(); } });
+
 /* ---------- icons ---------- */
 const ic = (d, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I = {
@@ -20,11 +41,26 @@ const PLAY = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"
 const P = {
   cameriere: { n: "Il cameriere", to: "the waiter", s: "#e8b88f", h: "#2c211b", c: "#fff", x: '<path d="M33 63l7 4 7-4v9l-7-4-7 4z" fill="#2c211b"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#2c211b"/>', v: [.82, .96] },
   venditore: { n: "Il venditore", to: "the seller", s: "#dca578", h: "#3b2a20", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M29 60q11 9 22 0l-3 8q-8 4-16 0z" fill="#c4412f"/>', v: [.72, 1.02] },
-  nonna: { n: "La nonna", to: "your grandmother", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
-  giulia: { n: "Giulia", s: "#e9b994", h: "#5a3220", c: "#2f8060", long: 1, v: [1.2, .98] },
-  anna: { n: "Anna", s: "#c98f66", h: "#241a17", c: "#d98a2b", long: 1, v: [1.28, .98] },
+  nonna: { n: "La nonna", to: "your grandmother", sub: "she", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
+  giulia: { n: "Giulia", sub: "she", s: "#e9b994", h: "#5a3220", c: "#2f8060", long: 1, v: [1.2, .98] },
+  anna: { n: "Anna", sub: "she", s: "#c98f66", h: "#241a17", c: "#d98a2b", long: 1, v: [1.28, .98] },
   luca: { n: "Luca", s: "#e3ae83", h: "#6a4325", c: "#3a6ea8", v: [.86, 1] },
-  signora: { n: "Una signora", to: "the lady", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
+  signora: { n: "Una signora", to: "the lady", sub: "she", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
+  nonno: { n: "Il nonno", to: "your grandfather", s: "#ecc3a0", h: "#d6d2cd", c: "#7a5a3a", x: '<path d="M33.500 46q6.500-4 13 0-3 3.500-6.500 1.800-3.500 1.700-6.500-1.800z" fill="#e2deda"/>', v: [.7, .86] },
+  leo: { n: "Leo", s: "#e9b994", h: "#c98a3a", c: "#3f8a6a", x: '<g fill="#d08f66"><circle cx="30.500" cy="43" r=".9"/><circle cx="33" cy="44.500" r=".9"/><circle cx="47" cy="44.500" r=".9"/><circle cx="49.500" cy="43" r=".9"/></g>', v: [1.55, 1] },
+  guida: { n: "La guida", to: "the guide", sub: "she", s: "#d9a27a", h: "#33241c", c: "#4f7a5a", long: 1, x: '<path d="M22 27q18-16 36 0l3 2H19z" fill="#d8b160"/><path d="M27 25q0-13 13-13t13 13z" fill="#e6c67d"/>', v: [1.12, .97] },
+  commessa: { n: "La commessa", to: "the shop assistant", sub: "she", s: "#eabf9b", h: "#7a3f22", c: "#2f6a8f", long: 1, x: '<rect x="46" y="67" width="14" height="6" rx="1.500" fill="#fff"/>', v: [1.22, 1] },
+  cassiera: { n: "La cassiera", to: "the woman at the desk", sub: "she", s: "#e3b48d", h: "#2c211b", c: "#7a4a6b", x: '<g fill="none" stroke="#2b2622" stroke-width="1.700"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [1.1, .98] },
+  dottoressa: { n: "La dottoressa", to: "the doctor", sub: "she", s: "#c98f66", h: "#241a17", c: "#fff", long: 1, x: '<path d="M31 61q0 13 9 13t9-13" fill="none" stroke="#3a6ea8" stroke-width="2.500"/><circle cx="40" cy="75" r="3" fill="#8a9299"/>', v: [1.06, .94] },
+  infermiere: { n: "L'infermiere", to: "the nurse", s: "#e3ae83", h: "#4a2c1d", c: "#7fb3c4", x: '<path d="M52 66v8M48 70h8" stroke="#fff" stroke-width="2.600"/>', v: [.92, 1] },
+  farmacista: { n: "Il farmacista", to: "the pharmacist", s: "#efc7a6", h: "#8b8178", c: "#fff", x: '<path d="M52 65v9M47.500 69.500h9" stroke="#2f8060" stroke-width="3"/><g fill="none" stroke="#6b4a2a" stroke-width="1.500"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [.8, .94] },
+  bibliotecaria: { n: "La bibliotecaria", to: "the librarian", sub: "she", s: "#e9b994", h: "#a5522d", c: "#6b7a4a", long: 1, x: '<g fill="none" stroke="#5a2f1e" stroke-width="1.700"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [1.14, .9] },
+  poliziotto: { n: "Il poliziotto", to: "the policeman", s: "#dca578", h: "#2c211b", c: "#2c4468", x: '<path d="M23 25q1-12 17-12t17 12z" fill="#2c4468"/><path d="M22 26q18-6 36 0l-2 4q-16-5-32 0z" fill="#1b2c46"/><circle cx="40" cy="19" r="2.600" fill="#f2c14e"/>', v: [.76, .98] },
+  sarto: { n: "Il sarto", to: "the tailor", s: "#ecc3a0", h: "#8b8178", c: "#4a3a30", x: '<path d="M30 61q-3 9 0 18M50 61q3 9 0 18" fill="none" stroke="#f2c14e" stroke-width="3"/>', v: [.84, .92] },
+  portiere: { n: "Il portiere", to: "the night porter", s: "#c98f66", h: "#1d1612", c: "#7a2433", x: '<path d="M33 63l7 4 7-4v8l-7-4-7 4z" fill="#f2c14e"/>', v: [.74, .92] },
+  giornalista: { n: "La giornalista", to: "the journalist", sub: "she", s: "#e9b994", h: "#1f1a18", c: "#c4562a", long: 1, x: '<path d="M58 80V64" stroke="#3a3a3a" stroke-width="4"/><rect x="53.500" y="52" width="9" height="13" rx="4.500" fill="#3a3a3a"/>', v: [1.18, 1.03] },
+  meccanico: { n: "Il meccanico", to: "the mechanic", s: "#dca578", h: "#3b2a20", c: "#3a5a7a", x: '<path d="M24 26q1-12 16-12t16 12z" fill="#c8332b"/><path d="M38 26h23q-1-5-9-5z" fill="#a3261f"/><path d="M29 41q3 12 11 12t11-12q-2 6-11 6t-11-6z" fill="#3b2a20" opacity=".35"/>', v: [.7, 1.02] },
+  fornaio: { n: "Il fornaio", to: "the baker", s: "#efc7a6", h: "#6a4325", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M34 47q6-3 12 0-3 3-6 1.500-3 1.500-6-1.500z" fill="#6a4325"/>', v: [.78, .97] },
   volpe: { n: "La volpe", to: "the fox", fox: 1, v: [1.5, 1.04] },
   tu: { v: [1, .94] }
 };
@@ -116,8 +152,8 @@ class Phone {
   /* somebody speaks. hidden = only sound, the words can be shown */
   async them(who, it, en, o = {}) {
     const t = this.t, p = P[who], foxy = p.fox ? " fox" : "";
-    const n = el(`<div class="th">${av(who)}<button class="bub${foxy}" aria-label="Hear it again"><span class="nm">${p.n}</span><span class="tx"></span></button></div>`), b = $(".bub", n), x = $(".tx", n);
-    const wavy = `<span class="wave">${"<i></i>".repeat(18)}</span>`, full = `${esc(it)}<span class="en">${esc(en || "")}</span>`;
+    const n = el(`<div class="th">${av(who)}<div class="bub${foxy}" role="button" tabindex="0"><span class="nm">${p.n}</span><span class="tx"></span></div></div>`), b = $(".bub", n), x = $(".tx", n);
+    const wavy = `<span class="wave">${"<i></i>".repeat(18)}</span>`, full = `${p.en ? esc(it) : wd(it)}<span class="en">${esc(en || "")}</span>`;
     /* after your answer they think for a moment */
     if (this.live && $$(".me", this.box).length && !o.now) { x.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; this.add(n); await wait(620); this.chk(t); move(b, [{ transform: "scale(.94)" }, { transform: "none" }], 260); move(x, [{ opacity: 0 }, { opacity: 1 }], 260); }
     x.innerHTML = o.hidden ? wavy : full; n.isConnected ? this.down() : this.add(n);
@@ -129,11 +165,11 @@ class Phone {
   }
   /* what you said. A tap shows the English */
   me(it, en) {
-    const n = el(`<div class="me"><button class="mine" aria-expanded="false">${esc(it)}<span class="en">${esc(en)}</span></button>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mine", n);
+    const n = el(`<div class="me"><div class="mine" role="button" tabindex="0" aria-expanded="false">${wd(it)}<span class="en">${esc(en)}</span></div>${LS.PHRASES[it] ? psv(it, 1) : ""}</div>`), b = $(".mine", n);
     b.onclick = () => { const on = b.classList.toggle("on"); b.setAttribute("aria-expanded", on); this.reads(on); if (n.parentNode === this.box) this.down(); }; return this.add(n);
   }
   /* somebody reads the English: a miniscene then waits a little longer before the next exercise */
-  reads(on) { this.till = on ? Date.now() + 3500 : 0; }
+  reads(on) { this.till = on ? Date.now() + 4000 : 0; }
   async rest() { await wait(800); while (Date.now() < (this.till || 0)) await wait(100); }
   /* your turn: say one of the answers, or tap it. re = what the other person says back; no:true = that answer does not fit */
   async reply(opts, o = {}) {
@@ -201,7 +237,7 @@ const holes = (v, A) => { const r = A.map(it => hits(v, it)).sort((p, q) => q.h.
 /* ---------- the parts every format is made of ---------- */
 const head = (p, t, old) => p.add(el(`<div class="xh"><b>${t}</b>${p.again ? "<span>Once more</span>" : old ? `<span>${old}</span>` : ""}</div>`));
 const cue = (p, en) => p.add(el(`<p class="cue">${esc(en)}</p>`));
-const good2 = async (p, it, en, who) => { const t = p.t; p.add(el(`<div class="gd"><b lang="it">${esc(it)}</b><span>${esc(en)}</span></div>`)); await speak(it, who); p.chk(t); };
+const good2 = async (p, it, en, who) => { const t = p.t; p.add(el(`<div class="gd"><b lang="it">${wd(it)}</b><span>${esc(en)}</span></div>`)); await speak(it, who); p.chk(t); };
 /* the big sound button */
 const sound = (p, it, who, slow) => { const n = p.add(el(`<div class="sndr"><button class="snd" aria-label="Listen">${ic(I.sound, 34)}</button>${slow ? '<button class="slw">Slower</button>' : ""}</div>`)), b = $(".snd", n);
   n.play = async s => { b.classList.add("speaking"); await speak(it, who, s); b.classList.remove("speaking"); }; b.onclick = () => n.play(); if (slow) $(".slw", n).onclick = () => n.play(1); if (p.live) n.play(); return n; };
@@ -215,7 +251,7 @@ function typed(p, o) {
   const fb = f.appendChild(el('<div class="fb" role="status"></div>')), ck = f.appendChild(el(`<button class="next chk" type="submit">${o.label || "Check"}</button>`)), sh = f.appendChild(el('<button class="sbtn" type="button">Show the answer</button>'));
   if (o.form) { [ck, sh].forEach(x => move(x, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], 380)); p.down(); } else o.into ? o.into.append(f) : p.add(f); if (p.live) setTimeout(() => inp.focus({ preventScroll: true }), 80);
   if (o.area) inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } };
-  const ans = `Write: <b lang="it">${esc(o.answer)}</b>`;
+  const ans = `Write: <b lang="it">${wd(o.answer)}</b>`;
   return new Promise(res => { let first = true, n = 0;
     f.onsubmit = e => { e.preventDefault(); if (!p.ok(t) || !inp.value.trim()) return;
       if (o.check(inp.value)) { inp.disabled = true; inp.classList.remove("no"); inp.classList.add("ok"); fb.remove(); ck.remove(); sh.remove(); res(first); return; }
@@ -227,14 +263,14 @@ function sayOrType(p, o) {
   const t = p.t, d = p.add(el('<div class="sot"></div>')), type = r => { d.innerHTML = ""; return o.seen ? wait(300).then(() => r) : typed(p, { into: d, area: 1, check: o.wrote, hint: o.hint, answer: o.answer }).then(x => x && r); };
   return new Promise(res => { let first = true, n = 0; if (p.mute || root.classList.contains("nomic")) return type(true).then(res);
     const two = d.appendChild(el(`<div class="two">${o.seen ? "" : '<button class="give">Show me what to say</button>'}<button class="mic">${ic(I.mic, 24)}<span class="go1">Speak</span><span class="go2">Listening…</span></button></div>`)), mic = $(".mic", two), gv = $(".give", two), lab = d.appendChild(el('<p class="mn" role="status"></p>')), row = d.appendChild(el('<div class="lks"><button class="sbtn">I can\'t speak right now</button></div>')), ty = $("button", row);
-    const show = () => { if (gv) gv.remove(); lab.innerHTML = `Say: <b lang="it">${esc(o.answer)}</b>`; };
+    const show = () => { if (gv) gv.remove(); lab.innerHTML = `Say: <b lang="it">${wd(o.answer)}</b>`; };
     ty.onclick = () => { p.mute = true; type(first).then(res); }; if (gv) gv.onclick = () => { first = false; show(); mic.focus({ preventScroll: true }); };
     mic.onclick = async () => { if (!p.ok(t) || mic.classList.contains("rec")) return; mic.classList.add("rec"); lab.textContent = ""; const g = await hear(() => {}); mic.classList.remove("rec"); if (!p.ok(t) || !d.contains(mic)) return;
       if (g === null) return type(first).then(res); if (!g) { lab.textContent = "I heard nothing. Tap and try again."; return; }
       if (o.heard(g)) { d.innerHTML = ""; return res(first); }
       if (++n > 1) { first = false; show(); } else lab.textContent = "I didn't catch that. Say it once more."; }; });
 }
-const GAP = (a, b, w = 7) => el(`<p class="gap" lang="it">${a ? esc(a) + " " : ""}<input type="text" size="${w}" ${FIELD} aria-label="The missing word">${b ? (/^[.,!?]/.test(b) ? "" : " ") + esc(b) : ""}</p>`);
+const GAP = (a, b, w = 7) => el(`<p class="gap" lang="it">${a ? wd(a) + " " : ""}<input type="text" size="${w}" ${FIELD} aria-label="The missing word">${b ? (/^[.,!?]/.test(b) ? "" : " ") + wd(b) : ""}</p>`);
 
 /* hear somebody and tap the right pictures, one or more. bare: no words below the pictures until the answer is right */
 const pictures = bare => (who, q, qEn, title, items, re) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, title);
@@ -242,7 +278,7 @@ const pictures = bare => (who, q, qEn, title, items, re) => async p => { const t
   bs.forEach(b => b.onclick = () => { b.classList.remove("no"); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
   for (;;) { await new Promise(r => p.btn("Check", r, "chk")); p.chk(t); const bad = bs.filter((b, i) => (b.getAttribute("aria-pressed") === "true") !== !!items[i][2]); if (!bad.length) break;
     p.wrong = true; bad.filter(b => b.getAttribute("aria-pressed") === "true").forEach(b => b.classList.add("no")); $(".bub", n).click(); }
-  bs.forEach((b, i) => { b.onclick = null; if (items[i][2]) b.classList.add("ok"); }); g.classList.add("said"); n.show(); p.dock.innerHTML = ""; await p.them(who, re[0], re[1]); };
+  bs.forEach((b, i) => { const d = el(`<div class="pc${items[i][2] ? " ok" : ""}" lang="it"></div>`); d.append(...b.childNodes); $$("span", d).pop().innerHTML = wd(items[i][1]); b.replaceWith(d); }); g.classList.add("said"); n.show(); p.dock.innerHTML = ""; await p.them(who, re[0], re[1]); };
 
 /* ---------- the formats ---------- */
 const F = {
@@ -265,7 +301,7 @@ const F = {
     await new Promise(res => { const draw = () => { L.innerHTML = ""; o.forEach(k => { const b = el(`<button lang="it">${esc(all[k])}</button>`); b.onclick = () => { if (busy) return; o = o.filter(x => x !== k); draw(); }; L.append(b); }); $$("button", C).forEach(c => { const u = o.includes(+c.dataset.k); c.disabled = u; c.classList.toggle("used", u); }); };
       $$("button", C).forEach(c => c.onclick = () => { if (busy || !p.ok(t)) return; o.push(+c.dataset.k); speak(all[+c.dataset.k]); draw(); if (o.length < W.length) return;
         const k = o.findIndex((x, i) => all[x] !== W[i]); if (k < 0) return res();
-        busy = true; first = false; n++; $$("button", L).slice(k).forEach(b => b.classList.add("no")); setTimeout(() => { busy = false; o = o.slice(0, k); draw(); h.innerHTML = n > 1 ? `Build: <b lang="it">${esc(it)}</b>` : "The start is right. Look again at the rest."; if (!k && n < 2) h.textContent = "Not yet. How does it start?"; }, 850); }); });
+        busy = true; first = false; n++; $$("button", L).slice(k).forEach(b => b.classList.add("no")); setTimeout(() => { busy = false; o = o.slice(0, k); draw(); h.innerHTML = n > 1 ? `Build: <b lang="it">${wd(it)}</b>` : "The start is right. Look again at the rest."; if (!k && n < 2) h.textContent = "Not yet. How does it start?"; }, 850); }); });
     C.remove(); h.remove(); L.remove(); if (!re) await good2(p, it, en); else { p.me(it, en); await speak(it); p.chk(t); await p.them(re[0], re[1], re[2]); } return first; },
 
   gap: (a, w, b, en, o = {}) => async p => { head(p, "Write the missing word.", o.old); const s = [a, w].filter(Boolean).join(" ") + (b ? (/^[.,!?]/.test(b) ? "" : " ") + b : "");
@@ -273,10 +309,10 @@ const F = {
     const r = await typed(p, { lead: box, answer: w, check: v => W.some(x => near(nw(v).join(""), nw(x).join(""))), hint: () => `Not yet. It starts with <b class="in" lang="it">${esc(w.slice(0, 2))}</b>` }); await speak(s, o.who); return r; },
 
   choose: (it, en, opts, who) => async p => { const t = p.t; head(p, "Which sentence do you hear?"); const s = sound(p, it, who), g = p.add(el(`<div class="chs">${opts.map(x => `<button lang="it">${esc(x)}</button>`).join("")}</div>`)); let first = true;
-    await new Promise(res => $$("button", g).forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (opts[i] === it) { $$("button", g).forEach(x => x.onclick = null); b.classList.add("ok"); res(); } else { first = false; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 900); s.play(1); } })); s.remove(); await good2(p, it, en, who); return first; },
+    await new Promise(res => $$("button", g).forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (opts[i] === it) { b.classList.add("ok"); $$("button", g).forEach(x => x.replaceWith(el(`<div class="rd ${x.className}" lang="it"><span>${wd(x.textContent)}</span></div>`))); res(); } else { first = false; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 900); s.play(1); } })); s.remove(); await good2(p, it, en, who); return first; },
 
   /* the sentence stays where it is: only the wrong word changes, slowly, into a box to type in */
-  fix: (it, bad, right, en) => async p => { const t = p.t, T = it.split(" "), end = (T[bad].match(/[.,!?]+$/) || [""])[0], hd = head(p, "One word is wrong. Tap it."); let first = true;
+  fix: (it, bad, right, en) => async p => { const t = p.t, T = it.split(" "), end = (T[bad].match(/[.,!?]+$/) || [""])[0], hd = head(p, "One word is wrong. Tap it."); let first = true, fixed = () => {};
     const f = p.add(el(`<form class="tf"><p class="gap toks" lang="it">${T.map(w => `<button type="button">${esc(w)}</button>`).join(" ")}</p><p class="cue">${esc(en)}</p></form>`)), g = $(".toks", f), W = $$("button", g);
     await new Promise(res => W.forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (i !== bad) { first = false; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 800); return; }
       const w = b.offsetWidth, rest = [...W.filter(x => x !== b), $(".cue", f)], spot = x => { const r = x.getBoundingClientRect(); return [r.left, r.top]; }, was = calm() ? [] : rest.map(spot);
@@ -286,9 +322,9 @@ const F = {
       /* the box grows, and the other words slide to their new place at the same speed, also when one goes to the next line */
       was.forEach((o, i) => { const q = spot(rest[i]), x = o[0] - q[0], y = o[1] - q[1]; if (x || y) move(rest[i], [{ transform: `translate(${x}px,${y}px)` }, { transform: "none" }], 420); });
       move(inp, [{ width: w + "px", background: "#fff", borderColor: "#e2d7c4" }, { width: wide }], 420);
-      move(old, [{ opacity: 1 }, { opacity: 1, offset: .25 }, { opacity: 0 }], 520); setTimeout(() => old.remove(), calm() ? 0 : 510);
+      move(old, [{ opacity: 1 }, { opacity: 1, offset: .25 }, { opacity: 0 }], 520); setTimeout(() => old.remove(), calm() ? 0 : 510); fixed = () => W.forEach((x, i) => { if (i !== bad) x.replaceWith(el(`<span class="tk">${wd(T[i])}</span>`)); });
       $("b", hd).textContent = "Now write it right."; move(hd, [{ opacity: 0 }, { opacity: 1 }], 320); inp.focus({ preventScroll: true }); res(); }));
-    const r = await typed(p, { form: f, lead: g, answer: right, check: v => nw(v).join("") === nw(right).join("") }); await speak([...T.slice(0, bad), right + end, ...T.slice(bad + 1)].join(" ")); return r && first; },
+    const r = await typed(p, { form: f, lead: g, answer: right, check: v => nw(v).join("") === nw(right).join("") }); fixed(); await speak([...T.slice(0, bad), right + end, ...T.slice(bad + 1)].join(" ")); return r && first; },
 
   dict: (it, en, who, old) => async p => { head(p, "Write what you hear.", old); const s = sound(p, it, who, 1);
     const r = await typed(p, { area: 1, answer: it, check: v => fits(v, [it]), hint: v => holes(v, [it]) }); s.remove(); $(".tf", p.box).remove(); await good2(p, it, en, who); return r; },
@@ -329,7 +365,7 @@ const F = {
   /* somebody repeats your order with a mistake: hear it, tap it, say it right. o: { title, lines, bad, ask, it, en, test, help, re } */
   slip: (who, q, qEn, o) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last, h = head(p, `What did ${P[who].sub || "he"} get wrong? Tap it.`);
     const s = p.add(el(`<div class="slip"><h5>${o.title}</h5>${o.lines.map(x => `<button>${x}</button>`).join("")}</div>`));
-    await p.tap($$("button", s), i => i === o.bad); p.chk(t); n.show(); $$("button", s).forEach((x, i) => { if (i !== o.bad) x.remove(); }); $("b", h).textContent = o.ask || "Tell him.";
+    await p.tap($$("button", s), i => i === o.bad); p.chk(t); n.show(); $$("button", s).forEach((x, i) => { if (i !== o.bad) x.remove(); }); $("b", h).textContent = o.ask || (P[who].sub ? "Tell her." : "Tell him.");
     const w = v => o.test(norm(v)), r = await sayOrType(p, { answer: o.it, heard: w, wrote: w, hint: () => o.help }); $$(".sot", p.box).forEach(x => x.remove()); if (!r) p.wrong = true;
     p.me(o.it, o.en); await speak(o.it); p.chk(t); await p.them(who, o.re[0], o.re[1]); },
 
@@ -368,8 +404,10 @@ const F = {
 
 /* the formats in which you type. They come in the second half of a scene, with words that you met before. tools/check.py reads this mark */
 ["gap", "fix", "dict", "price", "msg", "gram"].forEach(k => { const f = F[k]; F[k] = (...a) => Object.assign(f(...a), { types: 1 }); });
+/* for tools/check.py: the sentence to hear, and which word is wrong */
+{ const c = F.choose, x = F.fix; F.choose = (...a) => Object.assign(c(...a), { hear: a[0] }); F.fix = (it, bad, right, en) => Object.assign(x(it, bad, right, en), { bad: [nw(it)[bad], bad, nw(right)[0]] }); }
 /* one short line of the story above an exercise (big scene) */
-const LINE = (it, en, f) => Object.assign(async p => { p.html(PARA(it, en)); return f(p); }, { types: f.types });
+const LINE = (it, en, f) => Object.assign(async p => { p.html(PARA(it, en)); return f(p); }, f);
 
 /* ---------- the grammar step of the learner ----------
    RULE = the short reminder after a mistake, per step of the grammar path (ll-grammar.js). A step without a rule here is never asked.
@@ -385,11 +423,15 @@ const RULE = {
   "g43.2": "Chi asks who, for a person. Dove asks where, for a place."
 };
 const GRAM = [];
+/* a short way to write those lines: GR("place" or ["place", "place"], [[step, first line, English, who, before, word, after, English, answer, English, other good words], …]) */
+const GR = (at, L) => L.forEach(([id, f, fEn, who, a, w, b, en, r, rEn, alts]) => GRAM.push({ id, at: [].concat(at), f: [f, fEn], who, gap: [a, w, b], en, re: [r, rEn], alts }));
 /* the weakest step that the learner has met and does not know well yet. Nothing met? Then the step that the scene asks for */
 const gramStep = (want, p) => { const here = GRAM.filter(g => g.at.includes(p.sc.at)), all = LLGrammar.overview();
   const met = all.filter(x => x.met && !x.learned && !(p.usedG || []).includes(x.step.id) && here.some(g => g.id === x.step.id)).sort((a, b) => (a.score || 0) - (b.score || 0))[0];
   p.gs = p.gs || {}; const id = p.again ? p.gs[want] : met ? met.step.id : want; p.gs[want] = id; p.usedG = [...(p.usedG || []), id];
-  return { ...here.find(g => g.id === id), r: RULE[id], met: all.some(x => x.met && x.step.id === id) }; };
+  /* more than one line for this step here? Then each scene of the course gets another one */
+  const L = here.filter(g => g.id === id);
+  return { ...L[(p.sc.n || 0) % L.length], r: RULE[id], met: all.some(x => x.met && x.step.id === id) }; };
 /* the scenes of the courses: each scenes/<course>.js adds its own. { at, steps, end } */
 const SCENES = {};
 
@@ -414,11 +456,11 @@ class Mini extends Phone {
 
 /* ---------- the big scene: one long page, like a lesson ----------
    It opens the way a lesson opens: the photo fills the screen, and "Azione!" scrolls down to the first part. Then story lines, photos and exercises.
-   scene.cover = { ph, line }; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
+   scene.cover = { ph, line }, with steam: 1 when there is hot food in the photo; scene.story = { number of the exercise: { ph, label, it, en } }: a photo and one line, before that exercise.
    One of them has fact: [it, en], a surprising fact from the course ("Lo sapevi?").
    The first line (0) and the first exercise stand together on the screen. That exercise is simple: F.reply(…, title, 1).
    ph = [address, what you see, [name + licence, address], which part of the photo] */
-const PARA = (it, en) => `<button class="lp">${esc(it)}<span class="en">${esc(en)}</span></button>`;
+const PARA = (it, en) => `<div class="lp" role="button" tabindex="0" data-it="${esc(it)}">${wd(it)}<span class="en">${esc(en)}</span></div>`;
 /* a photo always has its credit: [name, address] */
 const CRED = c => `<a class="cred" href="${c[1]}" target="_blank" rel="noopener">Photo: ${esc(c[0])}</a>`;
 const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ""}></div>${CRED(c)}</figure>`;
@@ -426,8 +468,8 @@ const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" al
 class Lesson extends Phone {
   start() { this.t = ++this.tok; this.big = true; this.card = null; this.r.classList.add("les"); this.bar(0); this.sc.cover ? this.hero(this.sc.cover) : this.loop(); }
   /* the same opening as a lesson */
-  hero({ ph: [src, alt, c, pos], line }) {
-    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>${CRED(c)}<div class="herotext"><p class="kicker">${ic(LS.CIAK, 17)}Italian in Action</p><h1 lang="it">${esc(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Azione!</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
+  hero({ ph: [src, alt, c, pos], line, steam }) {
+    const T = this.talk, h = el(`<div class="hero"><img class="himg" src="${src}" alt="${esc(alt)}" style="object-position:${pos || "50% 50%"}">${steam ? '<div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>' : ""}${CRED(c)}<div class="herotext"><p class="kicker">${ic(LS.CIAK, 17)}Italian in Action</p><h1 lang="it">${wd(this.sc.title)}</h1><p class="titleen">${esc(this.sc.titleEn)}</p><p class="hlede">${esc(line)}</p></div><button class="next ice" lang="it">Azione!</button></div>`), R = this.r.classList; T.append(h); R.add("onhero", "dark");
     const see = () => R.toggle("dark", h.offsetHeight - T.scrollTop > this.head); T.addEventListener("scroll", see, { passive: true });
     $(".next", h).onclick = e => { this.take(); h.style.height = h.offsetHeight + "px"; e.currentTarget.remove(); R.remove("onhero"); this.loop(); };
   }
@@ -435,16 +477,19 @@ class Lesson extends Phone {
   get head() { return $(".top", this.r).offsetHeight; }
   /* a photo and one line of the story, and the exercise right below it, so no part of the page looks empty. hold: the page stays at the photo until the learner touches it */
   tale(s) { this.hold = true; this.r.addEventListener("pointerdown", () => { this.hold = false; }, { once: true });
-    this.html(`<p class="lab" lang="it">${esc(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
+    this.html(`<p class="lab" lang="it">${wd(s.label)}</p>${PHO(...s.ph)}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
   place() { const d = el('<div class="dock inl"></div>'); this.card.append(d); return d; }
-  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
+  /* a little too high for the screen? Then the photo gives up exactly that much, so nobody has to scroll for the last bit. What is really longer still scrolls */
+  fit() { const c = this.card, d = c && $(".tl1 .lph div", c); if (!d) return; const now = d.offsetHeight, goal = this.ph && this.ph.d === d ? this.ph.h : now, over = Math.ceil(c.offsetHeight - now + goal - (this.talk.clientHeight - this.head));
+    if (over > 0 && goal - over >= 84) { this.ph = { d, h: goal - over }; d.style.height = goal - over + "px"; } }
+  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { this.fit(); const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = c.offsetTop - h; this.glide(Math.min(end, Math.max(T.scrollTop, !this.hold && c.offsetHeight > T.clientHeight - h ? end : top))); }); }
   /* the button takes room at the bottom: keep the last line in sight */
-  btn(...a) { const b = super.btn(...a); this.down(); return b; }
+  btn(...a) { const b = super.btn(...a); this.hold = false; this.down(); return b; }
   async loop() {
     const t = this.t, L = this.sc.steps;
     try { for (let i = 0; i < L.length; i++) { this.bar((i + .3) / L.length); this.card = el('<div class="lcard"></div>'); this.talk.append(this.card); const s = (this.sc.story || {})[i]; if (s) this.tale(s); this.wrong = false; const ok = await L[i](this) !== false && !this.wrong; this.chk(t); if (i < L.length - 1) this.sc.result(i, ok); this.bar((i + 1) / L.length); $$(".dock.inl", this.card).forEach(x => x.remove()); if (i < L.length - 1) await this.go("Continua ↓"); }
       this.over = true; ACTIVE = null; this.btn("Done", this.sc.won); } catch (e) { if (e !== "stop") throw e; }
   }
-  html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.firstChild.textContent; b.onclick = () => { b.classList.toggle("on"); speak(it); if (w.parentNode === this.box) this.down(); }; }); return w; }
+  html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.dataset.it; b.onclick = () => { b.classList.toggle("on"); speak(it); if (w.parentNode === this.box) this.down(); }; }); return w; }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };

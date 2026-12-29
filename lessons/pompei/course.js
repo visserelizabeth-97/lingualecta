@@ -88,9 +88,8 @@ const LESSONS = {
   { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Pompei, anno 79" },
       { k:"photo", f:"breadfresco" },
-      { k:"p", it:"Benvenuto nel corso su Pompei! In sei lezioni scopri una città romana, la sua vita di ogni giorno e il giorno terribile del Vesuvio.", en:"Welcome to the Pompeii course! In six lessons you'll discover a Roman town, its everyday life and the terrible day of Vesuvius." },
-      { k:"p", it:"Siamo a Pompei, una città romana vicino a Napoli. Qui vivono tra diecimila e ventimila persone.", en:"We're in Pompeii, a Roman town near Naples. Between ten and twenty thousand people live here." },
-      { k:"p", it:"È mattina presto e il sole non c'è ancora. Ma i fornai lavorano già.", en:"It's early morning and the sun isn't up yet. But the bakers are already at work." }
+      { k:"p", it:"È mattina presto e il sole non c'è ancora. Ma i fornai lavorano già.", en:"It's early morning and the sun isn't up yet. But the bakers are already at work." },
+      { k:"p", it:"Siamo a Pompei, una città romana vicino a Napoli. Qui vivono tra diecimila e ventimila persone.", en:"We're in Pompeii, a Roman town near Naples. Between ten and twenty thousand people live here." }
   ]},
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Le pietre nella strada" },
@@ -127,7 +126,7 @@ const LESSONS = {
       { k:"h", t:"Il garum" },
       { k:"photo", f:"garum" },
       { k:"p", it:"I romani amano il garum, una salsa fatta con pesce e sale, lasciata al sole per settimane. Ha un odore fortissimo!", en:"The Romans love garum, a sauce made from fish and salt, left in the sun for weeks. It has a very strong smell!" },
-      { k:"p", it:"A Pompei un uomo diventa ricco con il garum: Aulo Umbricio Scauro. Sul pavimento di casa sua ci sono i suoi vasi, in un mosaico.", en:"In Pompeii one man gets rich with garum: Aulus Umbricius Scaurus. On the floor of his house there are his jars, in a mosaic." }
+      { k:"p", it:"A Pompei un uomo diventa ricco con il garum: Aulo Umbricio Scauro. Sul pavimento di casa sua ci sono i suoi vasi, in un mosaico.", en:"In Pompeii one man gets rich with garum: Aulus Umbricius Scaurus. On the floor of his house there are his jars, in a mosaic." }, { k:"fox", it:"Pesce al sole per settimane? Io prendo solo il pane, grazie!", en:"Fish in the sun for weeks? I'll just have the bread, thanks!" }
   ]},
   /* question 4 · format 4 "Abbina" */
   { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
@@ -159,7 +158,7 @@ muri: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Via dell'Abbondanza" },
       { k:"photo", f:"electoral" },
-      { k:"p", it:"Nella prima lezione abbiamo visto il pane, le strade e il cibo. Oggi guardiamo i muri: a Pompei parlano!", en:"In the first lesson we saw the bread, the streets and the food. Today we look at the walls: in Pompeii they talk!" },
+      { k:"p", it:"Cammini per Pompei e guardi i muri. I muri parlano!", en:"You walk through Pompeii and look at the walls. The walls talk!" },
       { k:"p", it:"Sui muri della città ci sono migliaia di scritte.", en:"On the town's walls there are thousands of inscriptions." },
       { k:"p", it:"Alcune sono dipinte in rosso, con lettere grandi e belle. Sono manifesti per le elezioni!", en:"Some are painted in red, with big, beautiful letters. They're election posters!" }
     ]},
@@ -173,15 +172,12 @@ muri: {
       { k:"p", it:"Un manifesto dice, più o meno: «Tutti quelli che bevono fino a tardi votano per Vatia». Forse lo hanno scritto i suoi nemici!", en:"One notice says, more or less: 'All the late-night drinkers vote for Vatia.' Maybe his enemies wrote it!" }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"Prima del voto, i muri si riempiono di", after:".", en:"Before the vote, the walls fill up with …",
-        opts:["nomi","fiori","finestre"], ok:0,
-        good:"Giusto! Di nomi.", bad:"No: di nomi!", say:"Prima del voto, i muri si riempiono di nomi.", sayEn:"Before the vote, the walls fill up with names." } },
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa c'è sui muri prima del voto?", askEn:"What is on the walls before the vote?", opts:[{ it:"Tanti nomi", en:"Lots of names" }, { it:"Tanti fiori", en:"Lots of flowers" }, { it:"Tante finestre", en:"Lots of windows" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"I nomi delle persone che vogliono diventare magistrati.", factEn:"The names of the people who want to become magistrates." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Messaggi per tutti" },
       { k:"photo", f:"redletters" },
       { k:"p", it:"Ma non ci sono solo le elezioni. Sui muri le persone scrivono messaggi d'amore, saluti, conti e anche insulti.", en:"But it's not just elections. On the walls people write love messages, greetings, sums and even insults." },
-      { k:"p", it:"Qualcuno scrive: «Muro, ti ammiro: porti tante scritte noiose e non cadi!»", en:"Someone writes: 'Wall, I admire you: you carry so much boring writing and you don't fall down!'" }
+      { k:"fox", it:"Lo sai? Una scritta dice: «Muro, ti ammiro: porti tante scritte noiose e non cadi!»", en:"Did you know? One inscription says: 'Wall, I admire you: you carry so many boring messages and you don't fall down!'" }
     ]},
     /* question 3 · format 7 "Tocca la parola" */
     { type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «walls».", toks:["Sui","muri","ci","sono","tante","scritte."], ok:1,
@@ -222,9 +218,9 @@ anfiteatro: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"L'anfiteatro" },
       { k:"fig", f:"arena" },
-      { k:"p", it:"Sui muri abbiamo letto i nomi dei gladiatori. Oggi andiamo a vederli!", en:"On the walls we read the names of gladiators. Today we go and watch them!" },
+      { k:"p", it:"Senti la gente che grida? Oggi ci sono i gladiatori. Andiamo a vederli!", en:"Can you hear the people shouting? Today there are gladiators. Let's go and see them!" },
       { k:"p", it:"In fondo alla città c'è l'anfiteatro. È costruito nel 70 avanti Cristo: è il più antico anfiteatro romano in pietra che conosciamo.", en:"At the edge of town is the amphitheatre. It was built in 70 BC: it's the oldest stone Roman amphitheatre we know." },
-      { k:"p", it:"È più vecchio del Colosseo di più di cento anni!", en:"It's more than a hundred years older than the Colosseum!" }
+      { k:"fox", it:"Lo sai? È più vecchio del Colosseo di più di cento anni!", en:"Did you know? It's more than a hundred years older than the Colosseum!" }
     ]},
     /* question 1 · format H "Scopri la foto" */
     { type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore","Una pentola","Una lanterna"], ok:0,
@@ -236,10 +232,7 @@ anfiteatro: {
       { k:"p", it:"Spesso i gladiatori sono schiavi. Ma i più bravi diventano famosi, come i calciatori di oggi.", en:"Gladiators are often slaves. But the best ones become famous, like today's footballers." }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"I gladiatori combattono davanti al", after:".", en:"The gladiators fight in front of the …",
-        opts:["pubblico","forno","mare"], ok:0,
-        good:"Giusto! Davanti al pubblico.", bad:"No: davanti al pubblico!", say:"I gladiatori combattono davanti al pubblico.", sayEn:"The gladiators fight in front of the crowd." } },
+      fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"Alcuni gladiatori diventano famosi.", en:"Some gladiators become famous.", ok:"v", good:"Giusto! È vero.", bad:"No, è vero!", fact:"È vero! I più bravi sono famosi come i calciatori di oggi.", factEn:"It's true! The best ones are as famous as today's footballers." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La rissa del 59" },
       { k:"photo", f:"riot" },
@@ -259,8 +252,7 @@ anfiteatro: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A town is talking.",
       clues:[ "Sono una città vicina a Pompei.", "Nel 59 i miei tifosi vanno all'anfiteatro.", "Dopo la rissa, Pompei è punita." ],
       cluesEn:[ "I'm a town near Pompeii.", "In 59 my fans go to the amphitheatre.", "After the riot, Pompeii is punished." ],
-      opts:["Nocera","Roma","Napoli"], ok:0, tag:"Bravissimo!",
-      solved:"Sono Nocera: una vecchia rivale di Pompei!", solvedEn:"I'm Nuceria: an old rival of Pompeii!" },
+      opts:["Nocera","Roma","Napoli"], ok:0, solved:"Sono Nocera: una vecchia rivale di Pompei!", solvedEn:"I'm Nuceria: an old rival of Pompeii!" },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La montagna tranquilla" },
       { k:"p", it:"Nel 62 la terra trema. Ma nessuno pensa alla montagna sopra la città: il Vesuvio.", en:"In 62 the ground shakes. But no one thinks about the mountain above the town: Vesuvius." },
@@ -287,7 +279,7 @@ vesuvio: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Anno 79 dopo Cristo" },
       { k:"photo", f:"crater" },
-      { k:"p", it:"Fino ad ora abbiamo visto la vita di Pompei. Oggi arriva il giorno che cambia tutto.", en:"So far we've seen life in Pompeii. Today comes the day that changes everything." },
+      { k:"p", it:"Sembra un giorno come gli altri. Ma oggi cambia tutto.", en:"It looks like a day like any other. But today everything changes." },
       { k:"p", it:"Per i romani il Vesuvio è una montagna verde, con vigne e boschi. Nessuno sa che è un vulcano.", en:"For the Romans, Vesuvius is a green mountain with vineyards and woods. No one knows it's a volcano." },
       { k:"p", it:"Ma nel 79 dopo Cristo, verso mezzogiorno, la montagna esplode.", en:"But in AD 79, around midday, the mountain explodes." }
     ]},
@@ -299,13 +291,10 @@ vesuvio: {
       { k:"h", t:"Una nuvola come un pino" },
       { k:"photo", f:"pliny" },
       { k:"p", it:"Dall'altra parte del golfo, a Miseno, un ragazzo di diciassette anni guarda il cielo. Si chiama Plinio il Giovane.", en:"On the other side of the bay, at Misenum, a seventeen-year-old boy looks at the sky. His name is Pliny the Younger." },
-      { k:"p", it:"Vede una nuvola enorme, alta e larga in cima, come un pino. Più tardi racconta tutto in due lettere.", en:"He sees an enormous cloud, tall and wide at the top, like a pine tree. Later he tells it all in two letters." }
+      { k:"p", it:"Vede una nuvola enorme, alta e larga in cima, come un pino.", en:"He sees a huge cloud, tall and wide at the top, like a pine tree." }, { k:"fox", it:"Lo sai? Plinio racconta tutto in due lettere, e noi le leggiamo ancora oggi!", en:"Did you know? Pliny tells the whole story in two letters, and we still read them today!" }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"Plinio vede una nuvola alta e larga, come un", after:".", en:"Pliny sees a tall, wide cloud, like a …",
-        opts:["pino","gatto","pane"], ok:0,
-        good:"Giusto! Come un pino.", bad:"No: come un pino!", say:"Plinio vede una nuvola alta e larga, come un pino.", sayEn:"Pliny sees a tall, wide cloud, like a pine tree." } },
+      fallback:{ type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «cloud».", toks:["Plinio", "vede", "una", "nuvola", "alta", "e", "larga."], ok:3, en:"Pliny sees a tall, wide cloud.", good:"Giusto! Nuvola = cloud.", bad:"No: nuvola = cloud." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lo zio Plinio" },
       { k:"photo", f:"miseno" },
@@ -355,17 +344,12 @@ calchi: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Pompei, 1863" },
       { k:"photo", f:"fiorelli" },
-      { k:"p", it:"Nell'ultima lezione la città scompare sotto la cenere. Oggi scopriamo che cosa resta.", en:"In the last lesson the town disappeared under the ash. Today we find out what is left." },
+      { k:"p", it:"Pompei è sotto la cenere da tanti secoli. Che cosa resta?", en:"Pompeii has been under the ash for many centuries. What is left?" },
       { k:"p", it:"Nel 1863 l'archeologo napoletano Giuseppe Fiorelli dirige gli scavi di Pompei.", en:"In 1863 the Neapolitan archaeologist Giuseppe Fiorelli is in charge of the Pompeii excavations." },
       { k:"p", it:"Nella cenere dura trova dei buchi strani. Hanno la forma di una persona.", en:"In the hard ash he finds strange holes. They have the shape of a person." }
     ]},
     /* question 1 · format E "La volpe chiede" (fox chat) */
-    { type:"quiz", q:"chat", cta:"Continua",
-      turns:[ { fox:{ it:"Fiorelli, che cosa c'è in questi buchi?", en:"Fiorelli, what's in these holes?" },
-                opts:[ { it:"Il corpo non c'è più: è rimasta solo la forma.", en:"The body is gone: only the shape is left.", ok:true }, { it:"Ci sono monete d'oro.", en:"There are gold coins." } ] },
-              { fox:{ it:"E come fai a vedere la forma?", en:"And how can you see the shape?" },
-                opts:[ { it:"Verso il gesso liquido nel buco.", en:"I pour liquid plaster into the hole.", ok:true }, { it:"Guardo con una lente.", en:"I look with a magnifying glass." } ] } ],
-      end:{ it:"Che idea! Il gesso diventa duro e mostra la forma.", en:"What an idea! The plaster hardens and shows the shape." } },
+    { type:"quiz", q:"chat", cta:"Continua", turns:[{ fox:{ it:"Guarda questi buchi nella cenere! Che forma hanno?", en:"Look at these holes in the ash! What shape are they?" }, opts:[{ it:"La forma di una persona.", en:"The shape of a person.", ok:true }, { it:"La forma di una casa.", en:"The shape of a house." }, { it:"La forma di un pane.", en:"The shape of a loaf of bread." }] }, { fox:{ it:"Ma sono vuoti! Come possiamo vedere bene la forma?", en:"But they're empty! How can we see the shape properly?" }, opts:[{ it:"Ci mettiamo qualcosa che diventa duro.", en:"We put in something that goes hard.", ok:true }, { it:"Ci mettiamo altra cenere.", en:"We put in more ash." }, { it:"Chiudiamo gli occhi.", en:"We close our eyes." }] }], end:{ it:"Che idea! Anche Fiorelli pensa proprio questo.", en:"What an idea! That's exactly what Fiorelli thinks too." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il gesso" },
       { k:"photo", f:"casts" },
@@ -379,7 +363,7 @@ calchi: {
         good:"Giusto! Nei buchi.", bad:"No: nei buchi!", say:"Fiorelli versa il gesso liquido nei buchi.", sayEn:"Fiorelli pours liquid plaster into the holes." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Più di cento calchi" },
-      { k:"p", it:"Oggi ci sono più di cento calchi di persone, e anche di animali, porte e mobili.", en:"Today there are more than a hundred casts of people, and of animals, doors and furniture too." },
+      { k:"p", it:"Oggi ci sono più di cento calchi di persone.", en:"Today there are more than a hundred casts of people." }, { k:"fox", it:"Lo sai? Ci sono anche calchi di animali, porte e mobili!", en:"Did you know? There are also casts of animals, doors and furniture!" },
       { k:"p", it:"Dentro molti calchi ci sono ancora le ossa.", en:"Inside many casts the bones are still there." }
     ]},
     /* question 3 · format 9 "Scrivi la parola" */
@@ -397,7 +381,7 @@ calchi: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Le storie nella cenere" },
       { k:"p", it:"I calchi ci ricordano che a Pompei vivevano persone vere, come noi.", en:"The casts remind us that real people, like us, lived in Pompeii." },
-      { k:"p", it:"Nell'ultima lezione: come ritroviamo Pompei, e che cosa troviamo ancora oggi.", en:"In the last lesson: how we found Pompeii again, and what we're still finding today." }
+      { k:"p", it:"Ma come ritroviamo Pompei? E che cosa troviamo ancora oggi?", en:"But how do we find Pompeii again? And what do we still find today?" }
     ]},
     { type:"end" }
   ],
@@ -420,7 +404,7 @@ scavi: {
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Napoli, 1748" },
       { k:"photo", f:"crossroads" },
-      { k:"p", it:"Ultima lezione! Pompei resta sotto la cenere per quasi diciassette secoli. Poi qualcuno comincia a scavare.", en:"Last lesson! Pompeii stays under the ash for almost seventeen centuries. Then someone starts to dig." },
+      { k:"p", it:"Pompei resta sotto la cenere per quasi diciassette secoli. Poi qualcuno comincia a scavare.", en:"Pompeii stays under the ash for almost seventeen centuries. Then someone starts to dig." },
       { k:"p", it:"Nel 1748 il re di Napoli, Carlo di Borbone, fa cominciare gli scavi. Cerca statue e tesori per il suo palazzo.", en:"In 1748 the king of Naples, Charles of Bourbon, has the excavations begun. He's looking for statues and treasures for his palace." },
       { k:"p", it:"Nel 1763 gli operai trovano una scritta con il nome della città: è proprio Pompei!", en:"In 1763 the workers find an inscription with the town's name: it really is Pompeii!" }
     ]},
@@ -433,10 +417,7 @@ scavi: {
       { k:"p", it:"E apre Pompei ai visitatori di tutto il mondo, con il primo biglietto d'ingresso.", en:"And he opens Pompeii to visitors from all over the world, with the first entrance ticket." }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"completa", cta:"Continua",
-        before:"Fiorelli divide la città in nove", after:".", en:"Fiorelli divides the town into nine …",
-        opts:["regioni","forni","navi"], ok:0,
-        good:"Giusto! Nove regioni.", bad:"No: nove regioni!", say:"Fiorelli divide la città in nove regioni.", sayEn:"Fiorelli divides the town into nine regions." } },
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Come divide la città Fiorelli?", askEn:"How does Fiorelli divide the town?", opts:[{ it:"In nove regioni", en:"Into nine regions" }, { it:"In nove forni", en:"Into nine ovens" }, { it:"In due parti", en:"Into two parts" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Nove regioni, e un numero per ogni casa: così nessuno si perde.", factEn:"Nine regions, and a number for every house: so nobody gets lost." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Milioni di visitatori" },
       { k:"p", it:"Oggi Pompei è uno dei luoghi più visitati d'Italia. Ogni anno arrivano milioni di persone.", en:"Today Pompeii is one of the most visited places in Italy. Millions of people come every year." },
@@ -450,7 +431,7 @@ scavi: {
       { k:"h", t:"Una sorpresa nel 2023" },
       { k:"photo", f:"natura" },
       { k:"p", it:"Gli scavi continuano ancora oggi. Nel 2023 gli archeologi trovano un dipinto con un piatto d'argento.", en:"The excavations are still going on today. In 2023 archaeologists find a painting of a silver plate." },
-      { k:"p", it:"Sul piatto c'è un pane rotondo con la frutta. Sembra una pizza! Ma non può esserlo: mancano il pomodoro e la mozzarella.", en:"On the plate there's a round flatbread with fruit. It looks like a pizza! But it can't be: the tomato and mozzarella are missing." }
+      { k:"p", it:"Sul piatto c'è un pane rotondo con la frutta.", en:"On the plate there's a round loaf with fruit." }, { k:"fox", it:"Sembra una pizza! Ma non può esserlo: mancano il pomodoro e la mozzarella.", en:"It looks like a pizza! But it can't be: the tomato and the mozzarella are missing." }
     ]},
     /* question 4 · format 4 "Abbina" */
     { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
@@ -470,65 +451,8 @@ scavi: {
 
 /* ============================================================
    WORDS OF THIS COURSE
-   Added to the shared dictionary (lessons/shared/ll-words.js); here a word can also get another meaning.
+   All meanings are in the shared dictionary (lessons/shared/ll-words.js). Does a word mean something else here? Object.assign(GLOSS, { "word":"meaning" })
    ============================================================ */
-Object.assign(GLOSS, {
-  "altissima":"very tall, very high", "scuro":"dark", "peso":"weight", "cadere":"to fall", "scende":"comes down",
-  "casa":"home, house", "dopo":"after, later", "ventiquattro":"twenty-four", "marco":"Marco (a name)", "libro":"book", "pasta":"pasta", "italia":"Italy", "nata":"born",
-  "spaghetti":"spaghetti", "scrive":"writes (scrivere)", "paese":"town, village; country", "mangiano":"they eat",
-  "hanno":"they have (quanti anni hanno? = how old are they?)", "città":"city, town", "napoli":"Naples", "verdi":"green", "ad":"to (before a vowel)", "ora":"now",
-  "mani":"hands", "dieci":"ten", "re":"king", "dita":"fingers", "va":"goes (va bene = it's fine, goes well)", "diventa":"becomes (diventare)", "mare":"sea",
-  "foto":"photo", "stelle":"stars", "anno":"year", "mano":"hand", "farina":"flour", "d'":"of (before a vowel)", "tu":"you", "io":"I", "roma":"Rome",
-  "cinquanta":"fifty (gli anni Cinquanta = the 1950s)", "uova":"eggs", "sale":"salt", "olio":"oil", "minuti":"minutes", "pronta":"ready", "sa":"knows", "viene":"comes",
-  "uomini":"men", "sulla":"on the", "bene":"well", "bravo":"well done!", "caffè":"coffee", "calda":"hot, warm", "dice":"says (dire = to say)", "falso":"false",
-  "hai":"you have (avere)", "nessun":"no (nessun problema = no problem)", "pane":"bread", "pizza":"pizza", "problema":"problem", "sentito":"heard (sentire)",
-  "sera":"evening", "tocca":"tap! touch! (toccare)", "abitanti":"inhabitants", "agosto":"August", "alle":"at (the)", "antartide":"Antarctica", "aprile":"April",
-  "are":"(-are verbs)", "arrivati":"arrived", "baffi":"whiskers", "bambini":"children", "bosco":"wood, forest", "caccia":"hunts", "cacciano":"they hunt",
-  "calcio":"football", "cammina":"walks", "camminano":"they walk", "campo":"field", "capodanno":"New Year's Day", "cento":"a hundred", "chiuso":"closed",
-  "classe":"class", "com'":"how (com'è = how is)", "criniera":"mane", "curiosi":"curious", "data":"date", "denta":"(wrong form: denti)", "dente":"tooth",
-  "dicembre":"December", "diciannove":"nineteen", "diciassette":"seventeen", "diciotto":"eighteen", "dodici":"twelve", "domani":"tomorrow", "domenica":"Sunday",
-  "dormire":"to sleep", "dormono":"they sleep", "duemila":"two thousand", "elefanti":"elephants", "euro":"euros", "faccia":"face", "febbraio":"February",
-  "femminile":"feminine", "gennaio":"January", "giocatori":"players", "giorni":"days", "giovedì":"Thursday", "giugno":"June", "grotte":"caves", "has":"(English: ha)",
-  "have":"(English: hanno)", "ieri":"yesterday", "intelligenti":"clever", "is":"(English: è)", "letto":"bed", "luglio":"July", "luna":"moon", "lunedì":"Monday",
-  "lupi":"wolves", "maggio":"May", "mangiare":"to eat", "mangiavano":"they ate, used to eat", "mangio":"I eat", "martedì":"Tuesday", "marzo":"March",
-  "maschile":"masculine", "mattina":"morning", "meno":"less, minus", "mercoledì":"Wednesday", "mesi":"months", "metro":"metre", "mezza":"half (e mezza = half past)",
-  "mezzogiorno":"midday", "mia":"my", "mille":"a thousand", "millennio":"millennium", "mucca":"cow", "muso":"muzzle, snout", "natale":"Christmas", "nelle":"in the",
-  "nevica":"it snows", "nonna":"grandmother", "novanta":"ninety", "nove":"nine", "novembre":"November", "numero":"number", "ore":"hours", "orsi":"bears", "orso":"bear",
-  "ottanta":"eighty", "ottobre":"October", "parte":"part; leaves", "pecore":"sheep (many)", "pesce":"fish", "piccolo":"small", "pipistrelli":"bats", "plurale":"plural",
-  "pranziamo":"we have lunch", "primo":"first", "proboscide":"trunk", "quand'":"when (quand'è = when is)", "quante":"how many", "quaranta":"forty",
-  "quattordici":"fourteen", "quattromila":"four thousand", "quattromille":"(not a word: quattromila)", "quindici":"fifteen", "ragno":"spider", "rotta":"broken",
-  "sabato":"Saturday", "scusa":"sorry, excuse me", "sedici":"sixteen", "sessanta":"sixty", "settanta":"seventy", "settembre":"September", "settimana":"week",
-  "squadra":"team", "stata":"been (è stata trovata = was found)", "studenti":"students", "tomba":"tomb", "trecento":"three hundred", "tredici":"thirteen",
-  "tremila":"three thousand", "treno":"train", "trenta":"thirty", "trentotto":"thirty-eight", "trovata":"found", "uccello":"bird", "undici":"eleven",
-  "vacanza":"holiday", "vado":"I go", "vanno":"they go", "vedi":"you see (vedere)", "venerdì":"Friday", "venti":"twenty", "venticinque":"twenty-five",
-  "ventuno":"twenty-one", "vivo":"I live", "vivono":"they live", "zanni":"(wrong form: zanne)", "pizze":"pizzas", "forno":"oven", "porta":"carries; door",
-  "pomodoro":"tomato", "loro":"them, they", "pomodori":"tomatoes", "gialli":"yellow", "cuoco":"cook", "uomo":"man", "san":"Saint (San Marzano: a town near Naples)",
-  "margherita":"Margherita (a name; also a daisy)", "prepara":"makes, prepares (preparare)", "alla":"to the", "mozzarella":"mozzarella", "grazie":"thank you",
-  "noi":"we, us", "mette":"puts (mettere = to put)", "gradi":"degrees", "cuoce":"cooks, bakes (cuocere)", "zucchero":"sugar", "case":"houses", "nera":"black",
-  "riso":"rice", "me":"me", "nell'":"in the", "abbiamo":"we have", "aggiunta":"added", "aggiunto":"added", "c":"C (a DNA letter)", "completa":"complete! (completare)",
-  "corpo":"body", "essere":"to be; being", "g":"G (a DNA letter)", "girano":"turn, twist (girare)", "legge":"law; reads (leggere)", "leggere":"to read",
-  "lei":"her, she", "lungo":"long", "mila":"thousand (in duemila, ventimila)", "mio":"my", "ne":"of them (ne ha ventisei = it has twenty-six of them)", "occhi":"eyes",
-  "pagine":"pages", "parlano":"talk, speak (parlare)", "piccolissimo":"tiny", "serve":"is for, is needed (a che cosa serve? = what is it for?)", "spirale":"spiral",
-  "t":"T (a DNA letter)", "te":"you (secondo te = in your opinion)", "tuo":"your", "amano":"love (amare)", "amico":"friend", "animali":"animals",
-  "capisce":"understands (capire)", "collega":"colleague", "diversi":"different", "idea":"idea", "spagna":"Spain", "teste":"heads", "vediamo":"we see",
-  "vengono":"come (venire)", "inventato":"invented", "mangiamo":"we eat", "ago":"needle", "avere":"to have", "base":"base", "chilo":"kilo", "lui":"him, he",
-  "notti":"nights", "prendono":"take (prendere)", "preparano":"prepare (preparare)", "ricordi":"you remember (ti ricordi?)",
-  "spegne":"switches off (si spegne = goes off)", "tornano":"go back, come back (tornare)", "victoria":"Victoria (a name)", "visto":"seen (vedere)", "andiamo":"we go",
-  "cane":"dog", "contrario":"opposite", "controllare":"to check", "cucinare":"to cook", "diecimila":"ten thousand", "entra":"gets in, enters", "far":"to make",
-  "leggono":"they read", "parliamo":"we talk", "pesci":"fish", "simili":"similar", "lion":"lion", "sull'":"on the", "aria":"air", "scale":"scales", "apre":"opens",
-  "autunno":"autumn", "chilometri":"kilometres", "colosseo":"Colosseum", "elmo":"helmet", "fatte":"made", "fiume":"river", "montagna":"mountain", "pietre":"stones",
-  "rotondo":"round", "scoperte":"discoveries", "scrivono":"write", "trovano":"find"
-});
-/* verbs: which verb each word form belongs to */
-Object.assign(LEMMA, {
-  "nata":"nascere", "ho":"avere", "hanno":"avere", "va":"andare", "scrive":"scrivere", "mangiano":"mangiare", "diventa":"diventare", "usiamo":"usare", "sa":"sapere",
-  "viene":"venire", "dice":"dire", "dire":"dire", "hai":"avere", "sentito":"sentire", "vuol":"volere", "sei":"essere", "tocca":"toccare", "mangiavano":"mangiare",
-  "mangio":"mangiare", "mangiare":"mangiare", "vado":"andare", "vanno":"andare", "vedi":"vedere", "vivo":"vivere", "vivono":"vivere", "dormono":"dormire",
-  "cammina":"camminare", "camminano":"camminare", "caccia":"cacciare", "cacciano":"cacciare", "nevica":"nevicare", "mette":"mettere", "prepara":"preparare",
-  "cuoce":"cuocere", "porta":"portare", "parlano":"parlare", "cambia":"cambiare", "legge":"leggere", "leggere":"leggere", "girano":"girare", "serve":"servire",
-  "vengono":"venire", "capisce":"capire", "amano":"amare", "prendono":"prendere", "preparano":"preparare", "spegne":"spegnere", "tornano":"tornare", "entra":"entrare",
-  "leggono":"leggere", "parliamo":"parlare", "andiamo":"andare", "apre":"aprire", "combattono":"combattere", "scrivono":"scrivere", "trovano":"trovare"
-});
 const PHRASES = ["plinio il giovane", "plinio il vecchio", "più o meno", "fast food", "in mezzo", "in fondo", "dopo cristo", "avanti cristo", "prima del", "a carbone", "al massimo", "al giorno", "ti aspetta", "gene drive", "lupo grigio", "lupo rosso", "più di", "in meno", "per sempre", "fa paura", "fare male", "da solo", "tocca a te", "alla prossima", "c'è", "c'era", "che cosa", "a volte", "a occhio nudo", "di solito", "per esempio", "alla volta", "più o meno", "un po'", "in fila", "premio nobel", "raggi x", "doppia elica", "scala a chiocciola", "globuli rossi", "globuli bianchi", "globulo rosso", "anemia falciforme", "vasi del sangue", "esseri umani", "essere vivente", "sala di controllo", "gomitolo di lana", "che schifo", "lo sa", "non lo sa", "torni indietro"];
 /* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "friedrich", "miescher", "tubinga", "germania", "rosalind", "franklin", "londra", "cambridge", "james", "watson", "francis", "crick", "maurice", "wilkins", "africa", "india", "mediterraneo", "atg", "gag", "gtg", "a", "t", "c", "g", "dna", "crispr", "sole", "he", "jiankui", "hong", "kong", "colossal", "khaleesi", "romolo", "remo", "roslin", "institute", "terni", "prrs", "fda", "cd", "ccr", "hiv", "doublesex", "raffaello", "victoria", "miescher", "kj", "aulo", "umbricio", "scauro", "carlo", "borbone", "celado", "fiorelli", "giuseppe", "karl", "brjullov", "miseno", "nocera", "plinio", "pompei", "stabia", "vatia", "colosseo"]);
@@ -619,9 +543,9 @@ function eruScene(h){
     ${house(330,180,28,"#f3dfb8",3)}${house(360,172,34,"#d98f68",2)}
     <path d="M0 ${214-ash*44} Q60 ${206-ash*46} 130 ${213-ash*44} T270 ${212-ash*46} T400 ${210-ash*44} V240 H0Z" fill="#b3a99d" style="transition:all .8s ease"/><path d="M0 ${220-ash*40} Q90 ${213-ash*38} 200 ${221-ash*40} T400 ${218-ash*40} V240 H0Z" fill="#978d82" style="transition:all .8s ease"/>
     ${surge?`<g class="eru-surge"><path d="M112 122 Q150 176 230 186 T400 192 V240 H40 Q92 190 112 122Z" fill="#9c9186"/>${Array.from({length:20},(_,k)=>{ const t=k/19, x=116+t*290, y=124+62*Math.pow(t,.45)+((k*7)%5)*2, r=13+t*12+(k%3)*3; return puff(x,y+6,r,P[1+k%2])+puff(x-r*.25,y+2,r*.66,P[2+(k%3===0?1:0)]); }).join("")}<path d="M60 216 Q160 204 400 214 V240 H40Z" fill="#8a7f76" opacity=".8"/></g>`:""}
-    <rect x="10" y="10" width="122" height="46" rx="10" fill="#fffaf0" opacity=".92"/>
+    <rect x="10" y="10" width="140" height="50" rx="10" fill="#fffaf0" opacity=".92"/>
     <text x="20" y="31" font-size="20" font-weight="800" fill="#2b2620">${eruClock(h)}</text>
-    <text x="20" y="48" font-size="11.5" font-weight="600" fill="#4a4038">${h<12?"24 ottobre? · 79":"il giorno dopo"}</text>`;
+    <text x="20" y="50" font-size="16" font-weight="600" fill="#4a4038">${h<12?"24 ottobre? · 79":"il giorno dopo"}</text>`;
 }
 function eruHTML(){
   const [_, it, en] = eruTxt(ERU.h);

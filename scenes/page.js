@@ -81,7 +81,7 @@ async function play(s, live) {
   const S = SCENES[s.k], from = fromLine(s), ids = S.steps.map((_, i) => `x:${s.k}#${i}`), steps = [...S.steps];
   if (!s.big) { const b = await before(s); if (b) { steps.splice(4, 0, b.f); ids.splice(4, 0, b.id); } }
   const phr = `<div class="pbox"><small>Save a phrase</small>${S.end.p.map(pline).join("")}</div>${S.end.back ? `<div class="card2"><small>${S.end.back[0]}</small>${S.end.back[1]}</div>` : ""}`;
-  const sc = { at: S.at, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps, result: (i, ok) => { if (!s.big) LS.remember(ids[i], ok); },
+  const sc = { at: S.at, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps, result: (i, ok) => { if (!s.big) LS.remember(ids[i], ok); },
     end: p => { confetti(p); p.add(el(`<div class="mend"><img src="${FOX}" alt=""><h2 lang="it">Ben fatto!</h2><p>${S.end.t}</p>${phr}</div>`)); },
     won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (!goBack(s)) grow(); } } };
   if (s.big) sc.steps = [...S.steps, async p => { p.html(S.last()); confetti(p); p.add(el(`<div class="mend"><h2 lang="it">Ce l'hai fatta!</h2>${phr}</div>`)); await wait(300); }];

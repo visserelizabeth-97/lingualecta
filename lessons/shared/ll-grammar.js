@@ -768,6 +768,38 @@ var RULE_EN = {
 };
 STEPS.forEach(function(s){ if(MORE[s.id]) s.more = MORE[s.id]; if(RULE_EN[s.id]) s.ruleEn = RULE_EN[s.id]; });
 
+/* ---------- "Trova l'errore" ----------
+   Sentences with one mistake: * stands before the wrong word, then the right word, then the English. A word with _ is two words that belong together.
+   The wrong word is another one every time, and it stands in another place in the sentence: so you have to read, not look for one word.
+   Only one word can be wrong: there may be no second way to repair the sentence. */
+var WRONG = {
+ "g01.1":[ ["Due *gatto dormono sul letto.","gatti","Two cats are sleeping on the bed."], ["Compro tre mele e una *banane.","banana","I'm buying three apples and a banana."], ["Nel parco ci sono molti *albero.","alberi","There are many trees in the park."], ["La casa ha quattro *finestra.","finestre","The house has four windows."] ],
+ "g41.1":[ ["La nonna mette *il pasta nel piatto.","la","Grandma puts the pasta on the plate."], ["Il gatto guarda la luna e *la pesce.","il","The cat is looking at the moon and the fish."], ["*La treno per Roma è in ritardo.","Il","The train to Rome is late."], ["Il cane e *il bambina giocano nel parco.","la","The dog and the little girl are playing in the park."] ],
+ "g41.2":[ ["*Le bambini mangiano il gelato.","I","The children are eating ice cream."], ["Le ragazze aprono *i finestre.","le","The girls are opening the windows."], ["Dove sono *i scarpe di Luca?","le","Where are Luca's shoes?"], ["Il ragazzo compra i pomodori e *i mele.","le","The boy is buying the tomatoes and the apples."] ],
+ "g02.1":[ ["Luca *è due gatti.","ha","Luca has two cats."], ["La pizza *ha calda.","è","The pizza is hot."], ["Anna ha un cane e il cane *ha bianco.","è","Anna has a dog, and the dog is white."], ["Il museo è vecchio e *è cento finestre.","ha","The museum is old and has a hundred windows."] ],
+ "g02.2":[ ["I bambini *sono fame.","hanno","The children are hungry."], ["Le pizze *hanno pronte.","sono","The pizzas are ready."], ["Gli occhiali *hanno sul tavolo.","sono","The glasses are on the table."], ["Anna e Luca sono simpatici e *sono una casa al mare.","hanno","Anna and Luca are nice and have a house by the sea."] ],
+ "g42.1":[ ["Una settimana ha *otto giorni.","sette","A week has seven days."], ["Una mano ha *sei dita.","cinque","A hand has five fingers."], ["Due più due fa *cinque.","quattro","Two plus two is four."], ["Un ragno ha *nove zampe.","otto","A spider has eight legs."] ],
+ "g03.1":[ ["I bambini *gioca nel parco.","giocano","The children are playing in the park."], ["Mia sorella *lavorano in banca.","lavora","My sister works in a bank."], ["Anna e Luca *parla italiano.","parlano","Anna and Luca speak Italian."], ["Il treno per Napoli *arrivano alle nove.","arriva","The train to Naples arrives at nine."] ],
+ "g42.2":[ ["Dieci più uno fa *dodici.","undici","Ten plus one is eleven."], ["Un anno ha *undici mesi.","dodici","A year has twelve months."], ["Dieci più dieci fa *tredici.","venti","Ten plus ten is twenty."], ["Dieci più cinque fa *sedici.","quindici","Ten plus five is fifteen."] ],
+ "g04.1":[ ["I turisti *prende il treno.","prendono","The tourists take the train."], ["La nonna *leggono il giornale.","legge","Grandma reads the newspaper."], ["Alle nove Paolo *aprono la finestra.","apre","At nine Paolo opens the window."], ["Oggi le ragazze *corre nel parco.","corrono","Today the girls are running in the park."] ],
+ "g42.5":[ ["Dopo lunedì viene *giovedì.","martedì","After Monday comes Tuesday."], ["Prima di domenica c'è *venerdì.","sabato","Before Sunday there is Saturday."], ["Dopo mercoledì viene *martedì.","giovedì","After Wednesday comes Thursday."], ["Il weekend è sabato e *lunedì.","domenica","The weekend is Saturday and Sunday."] ],
+ "g42.3":[ ["Venti più dieci fa *quaranta.","trenta","Twenty plus ten is thirty."], ["Un'ora ha *cinquanta minuti.","sessanta","An hour has sixty minutes."], ["Cinquanta più cinquanta fa *novanta.","cento","Fifty plus fifty is a hundred."], ["Quaranta più trenta fa *ottanta.","settanta","Forty plus thirty is seventy."] ],
+ "g42.6":[ ["Natale è a *novembre.","dicembre","Christmas is in December."], ["Dopo marzo viene *maggio.","aprile","After March comes April."], ["Prima di luglio c'è *agosto.","giugno","Before July there is June."], ["L'anno comincia a *febbraio.","gennaio","The year begins in January."] ],
+ "g42.4":[ ["Cinquecento più cinquecento fa *cento.","mille","Five hundred plus five hundred is a thousand."], ["Mille più mille fa *tremila.","duemila","A thousand plus a thousand is two thousand."], ["La montagna è alta *tremille metri.","tremila","The mountain is three thousand metres high."], ["Il computer costa *duemille euro.","duemila","The computer costs two thousand euros."] ],
+ "g42.7":[ ["Il mio compleanno è *nel tre maggio.","il","My birthday is on the third of May."], ["Il bar è nato *il 1922.","nel","The bar started in 1922."], ["Oggi è il *uno aprile.","primo","Today is the first of April."], ["La festa è *nel dieci giugno.","il","The party is on the tenth of June."] ],
+ "g42.8":[ ["*È le tre.","Sono","It's three o'clock."], ["*Sono l'una.","È","It's one o'clock."], ["Che bello, *sono mezzogiorno!","è","How nice, it's noon!"], ["Adesso *è le nove e dieci.","sono","Now it's ten past nine."] ],
+ "g08.1":[ ["Nel frigo *c'è tre uova.","ci_sono","There are three eggs in the fridge."], ["*Ci_sono un gatto sul tetto.","C'è","There is a cat on the roof."], ["C'è un *gatti nel giardino.","gatto","There is a cat in the garden."], ["In piazza ci sono due *chiesa.","chiese","There are two churches on the square."] ],
+ "g43.1":[ ["Anna *no mangia la carne.","non","Anna doesn't eat meat."], ["Oggi io *no lavoro.","non","Today I'm not working."], ["Un caffè? *Non, grazie!","No","A coffee? No, thanks!"], ["Il museo è grande, ma *no è caro.","non","The museum is big, but it isn't expensive."] ],
+ "g05.1":[ ["La macchina di Luca è *rosso.","rossa","Luca's car is red."], ["Oggi il mare è *calda.","caldo","Today the sea is warm."], ["Abbiamo una *piccolo casa al mare.","piccola","We have a small house by the sea."], ["Il vino *bianca è buono.","bianco","The white wine is good."] ],
+ "g05.2":[ ["Le scarpe *nuovi sono belle.","nuove","The new shoes are beautiful."], ["I pomodori sono *rosse.","rossi","The tomatoes are red."], ["Le strade di Napoli sono *stretti.","strette","The streets of Naples are narrow."], ["I ragazzi sono *stanche.","stanchi","The boys are tired."] ],
+ "g03.2":[ ["Io *abiti a Roma.","abito","I live in Rome."], ["Tu *parlo bene l'italiano!","parli","You speak Italian well!"], ["Io prendo un caffè, e tu che cosa *prendo?","prendi","I'm having a coffee, and what are you having?"], ["Oggi io *lavori a casa.","lavoro","Today I'm working at home."] ],
+ "g06.1":[ ["Luca abita *in Roma.","a","Luca lives in Rome."], ["D'estate andiamo *a Spagna.","in","In summer we go to Spain."], ["Anna lavora a Milano, *a Italia.","in","Anna works in Milan, in Italy."], ["Vado in Italia, *in Firenze.","a","I'm going to Italy, to Florence."] ],
+ "g43.2":[ ["*Chi sono i bicchieri?","Dove","Where are the glasses?"], ["E tu, *chi vai domani?","dove","And you, where are you going tomorrow?"], ["*Dove vuole un gelato? Io!","Chi","Who wants an ice cream? I do!"], ["Luca, *dove è quel ragazzo? Mio fratello!","chi","Luca, who is that boy? My brother!"] ]
+};
+STEPS.forEach(function(s){ s.wrong = (WRONG[s.id] || []).map(function(w){
+  var toks = w[0].split(" "), k = toks.findIndex(function(x){ return x[0]==="*"; }), end = (toks[k].match(/[.,!?]+$/) || [""])[0], sp = function(x){ return x.replace(/_/g," "); };
+  toks[k] = toks[k].slice(1); return { toks:toks.map(sp), ok:k, fix:sp(toks.map(function(x, n){ return n===k ? w[1] + end : x; }).join(" ")), en:w[2] }; }); });
+
 STEPS.sort(function(a,b){ return PATH.indexOf(a.id) - PATH.indexOf(b.id); });
 
 var BY = {}; STEPS.forEach(function(s){ BY[s.id] = s; });
@@ -843,7 +875,7 @@ function fill(slot, ctx){
     out.shuffled = shuffle(tiles.map(function(_,k){ return k; })); out.say = o.words.join(" "); out.hlw = o.hlw; out.noteEn = o.head;
   } else {
     out.q = "chat"; out.pre = "fold"; out.turns = s.chat;
-    out.end = { it:"Bravo! Te lo ricordi bene.", en:"Well done! You remember it well." };
+    out.end = { it:"Perfetto! Te lo ricordi bene.", en:"Well done! You remember it well." };
   }
   return out;
 }

@@ -7,7 +7,7 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | File | What it holds |
 | --- | --- |
 | `<course>/course.js` | Everything the course says: lessons, words, photos, drawings, practice, fact notes |
-| `<course>/course.css` | The course's colours and the styles of its own drawings |
+| `<course>/course.css` | The styles of its own drawings. No colours for buttons and labels: every course has the same orange |
 | `<course>/index.html` | The page frame, the title and the course's own SVG symbols (such as the course drawing) |
 | `shared/ll-lesson.js` | How every lesson works: steps, questions, practice, sounds, saving, the course page |
 | `shared/ll-lesson.css` | How every lesson looks |
@@ -24,15 +24,15 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 ## Changing a lesson
 
 - Text, questions, photos: find the lesson in `LESSONS` in `course.js`.
-- A tapped word shows "—" or the wrong meaning: add it to `Object.assign(GLOSS, { … })` in that `course.js`. Change `ll-words.js` only if the meaning is right for every course.
+- A tapped word shows "—" or the wrong meaning: add it to `GLOSS` in `shared/ll-words.js`, the one word list for all courses and scenes. Only when the word means something else in this course: `Object.assign(GLOSS, { … })` in that `course.js`.
 - `COURSE.key` and each `meta.key` are the names under which progress is saved. Two courses may never share one.
 
 ## Adding a course
 
-1. Copy the folder of a simple course, such as `pizza/`.
+1. Copy the folder `pizza/`: it is the model.
 2. In `course.js`, change `COURSE` (with a new `key`), `INTRO`, `LESSONS` (each `meta.key` new), `PHOTOS`, `FIG`, `PRACTICE` and `RECS`. Keep `startCourse();` as the last step.
 3. In `index.html`, change the title, the descriptions and the symbols. `COURSE.icon` must be the id of a symbol there.
-4. Set the colours in `course.css`.
+4. `course.css`: only the styles of the new drawings. The orange comes from `shared/ll-lesson.css`, the same for every course.
 5. Add the course to `shared/ll-courses.js`: one entry with its texts, photo, lessons and find. The top of that file explains every field. The course then shows up by itself in the topic page, search, Home and Discoveries.
 6. Save the drawing of the find as `images/find-<id>.svg`, 400 × 400, without a background.
 7. Run `python3 tools/check.py <folder>`. It plays every lesson and says what is missing.

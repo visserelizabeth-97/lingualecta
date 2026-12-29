@@ -44,11 +44,15 @@ def sharp(c, d):
         if s and not s.endswith('.svg') and not os.path.exists(R + '/' + s.replace('../../', '')): err(f'{c}/{i}', f'cover missing: {s}')
 
 def syntax():
-    fs = [f'{d}/{f}' for d in ('app', 'app/courses', 'lessons/shared', 'scenes') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
+    fs = [f'{d}/{f}' for d in ('app', 'lessons/shared', 'scenes') for f in os.listdir(f'{R}/{d}') if f.endswith('.js')]
     fs += [f'lessons/{c}/course.js' for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js')]
     code = 'for(const f of %s){try{new Function(readFile(f).replace(/^let |^const /gm,"var "))}catch(e){print(f+": "+e+" line "+e.line)}}' % json.dumps(fs)
     p = subprocess.run([JSC, '-e', code], cwd=R, capture_output=True, text=True)
     for l in (p.stdout + p.stderr).strip().splitlines(): err('code', l)
+
+def colours(c):
+    """every course has the same orange: those colours are set once, in ll-lesson.css"""
+    for k in re.findall(r'(--(?:accent|edge|accent-hi|head1|head2)):', open(f'{R}/lessons/{c}/course.css', encoding='utf-8').read()): err(c, f'course.css sets {k}: every course has the same orange, from ll-lesson.css')
 
 def cards(c, d):
     """an interactive card stands alone, and no text explains the buttons"""
@@ -88,6 +92,44 @@ def told(c, d):
             if s.get('q') in ('numero', 'stima') and s.get('guess') is not False:
                 n = str(s['truth'] if s['q'] == 'stima' else s['opts'][s['ok']])
                 if any(re.search(r'(?<![\d.,])' + re.escape(n) + r'(?![\d]|[.,]\d)', x) for x in before): err(f'{c}/{i}', f'"Take a guess", but the story already says {n}: ask it earlier, or add guess:false')
+
+def texts(o):
+    """all Italian texts in a piece of a lesson"""
+    if isinstance(o, dict): return [x for k, v in o.items() if not re.search(r'(^e|E)n$', k) for x in ([v] if isinstance(v, str) else texts(v))]
+    return [x for v in o for x in ([v] if isinstance(v, str) else texts(v))] if isinstance(o, list) else []
+def wording(c, d):
+    """a learner has no known gender, a course is read on its own and at any time, a line to hear is short, the right number is not always in the same place"""
+    place = []
+    for i, l in d['lessons'].items():
+        w = f'{c}/{i}'
+        for x in dict.fromkeys(texts(l['steps'])):
+            if re.search(r"\bbenvenut[oaei]\b|(?<!più )\bbrav[oa]\b!|\bsei (pronto|pronta|bravo|brava)\b", x, re.I): note(w, f'speaks to a man or a woman, but the learner can be anybody: «{x[:90]}»')
+            if re.search(r"\b(ultima|prima) lezione\b|\baltro corso\b|\bcorso (di|su|sul|sulla)\b", x, re.I): note(w, f'names another lesson or course: «{x[:90]}»')
+            if re.search(r"\b(pochi|qualche|due|tre) (mesi|mese|settimane|settimana) fa\b|\b(l'anno|il mese) scorso\b", x, re.I): note(w, f'will not be true for long, write the year: «{x[:90]}»')
+        for q in [q for s in l['steps'] if s.get('type') == 'quiz' for q in (s, s.get('fallback') or {})]:
+            if q.get('q') in ('ascolta', 'ripeti') and len(q['line'].split()) > 8: note(w, f"{q['q']}: {len(q['line'].split())} words is too long to hear at once (8 at most): «{q['line']}»")
+            if q.get('q') == 'numero':
+                v = [int(re.sub(r'\D', '', str(o)) or 0) for o in q['opts']]; place.append(sorted(v).index(v[q['ok']]))
+                if all(1000 <= x <= 2100 for x in v): note(w, f"numero: asks for a year ({', '.join(map(str, q['opts']))}), ask for something you can picture")
+        n = sum(b['k'] == 'fox' for s in l['steps'] for b in s.get('blocks') or [])
+        if n > 1: note(w, f'the fox speaks {n} times (once is the rule)')
+    if len(place) > 1 and len(set(place)) == 1: note(c, 'numero: the right number is always the ' + ('smallest', 'middle', 'largest')[min(place[0], 2)])
+    for k, z in d['svgtext']:
+        if z < 14.5: note(c, f'drawing {k}: text of {z} is too small to read on a phone (14.5 at least in a drawing 400 wide)')
+def across(info):
+    """a cover or a question is used only once in the whole app"""
+    cov, ask = collections.defaultdict(list), collections.defaultdict(list)
+    for c, d in info.items():
+        for i, l in d['lessons'].items():
+            p = d['photos'].get(l['meta'].get('hero') or '') or {}
+            if p.get('src'): cov[(p.get('cover') or p['src']).split('/')[-1]].append(f'{c}/{i}')
+            for q in [q for s in l['steps'] if s.get('type') == 'quiz' for q in (s, s.get('fallback') or {})]:
+                a = q.get('ask') or q.get('stmt') or q.get('line')
+                if a: ask[re.sub(r'\W+', ' ', a.lower()).strip()].append(f'{c}/{i}')
+    for k, v in cov.items():
+        if len(v) > 1: note(v[0], f'the same cover photo as {", ".join(v[1:])}: {k}')
+    for k, v in ask.items():
+        if len(set(v)) > 1: note(v[0], f'the same question as in {", ".join(sorted(set(v[1:])))}: «{k}»')
 
 LISTEN = {'ascolta', 'ripeti', 'suoni'}; MAX3 = {'completa', 'abbina'}
 def content(c, d):
@@ -217,6 +259,24 @@ def scenes(only):
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex: list(ex.map(robot, jobs))
     print(f'Played {len(K)} scenes, {len(jobs)} times.')
 
+def app(info):
+    """the main app really starts, and every page opens: for a new learner, one halfway, and one who finished everything (tools/lib/app.js)"""
+    def store(part):
+        o = {}
+        for n, (c, d) in enumerate(sorted(info.items())):
+            ids = list(d['lessons']); done = ids if part == 'all' else ids[:n % 3] if part == 'half' else []
+            for i in done: o[d['lessons'][i]['meta']['key']] = json.dumps({'done': True, 'step': 12, 'total': 13, 'found': []})
+            if done: o[d['key']] = json.dumps({'lessons': {i: {'done': True, 'step': 12, 'total': 13} for i in done}, 'cur': (ids + ids[-1:])[len(done)], 't': 1000 + n})
+        return json.dumps(o) if o else ''
+    C = next(iter(info.values()))['courses']
+    pages = ['/library', '/atlas', '/notebook', '/words', '/mywords', '/phrases', '/grammar', '/account', '/review', '/quiz'] + ['/topics/' + t for t in sorted({c['topic'] for c in C if c.get('topic')})]
+    def go(part):
+        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([store(part), json.dumps(pages)])};', LIB + 'dom.js', LIB + 'app.js'], cwd=R, capture_output=True, text=True, timeout=300); m = re.search(r'^JSON(.*)$', p.stdout, re.M)
+        if not m: return err('app', f'does not start ({part}): ' + (p.stdout + p.stderr).strip()[:300])
+        for x in json.loads(m.group(1))['bad'][:3]: err('app', f'{x[:240]} ({part})')
+    with ThreadPoolExecutor(3) as ex: list(ex.map(go, ('new', 'half', 'all')))
+    print(f'Opened {len(pages) + 1} pages of the app as 3 learners.')
+
 def play(j):
     c, l, seed = j; out = js(c, 'play.js', '?l=' + l if l else '', '', '', seed, 'lesson' if l else 'course')
     if 'PLAYED' not in out: err(f'{c}/{l}', 'stopped: ' + out.strip()[-300:])
@@ -232,9 +292,10 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); grammar(); small(); print('Questions per course:')
     info = {c: js_json(c, 'inspect.js') for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d)
+    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); colours(c)
+    across(info)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
-    if info: sets(next(iter(info.values())))
+    if info: sets(next(iter(info.values()))); app(info)
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
         list(ex.map(lambda x: reward(*x), info.items()))
         if '--quick' not in sys.argv:
