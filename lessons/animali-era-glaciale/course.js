@@ -114,10 +114,10 @@ const LESSONS = {
       { k:"p", it:"Si chiama Lyuba. Era una femmina e aveva solo un mese. Nella sua pancia c'è ancora il latte della mamma.", en:"Her name is Lyuba. She was a female and was only one month old. In her tummy there is still her mother's milk." }
   ]},
   /* question 4 · format 6 "Ascolta e scegli" (listening) */
-  { type:"quiz", q:"ascolta", cta:"Continua",
+  { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
     line:"Lyuba aveva solo un mese.", before:"Lyuba aveva solo", after:".", en:"Lyuba was only one month old.",
     opts:["un mare","un paese","un mese"], ok:2,
-    good:"Giusto! Hai sentito bene.", bad:"No: un mese.", skipped:"Nessun problema! Era: un mese." },
+    good:"Giusto! Hai sentito bene.", bad:"No: un mese.", skipped:"Nessun problema! Era: un mese." } },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Gli ultimi mammut" },
       { k:"p", it:"Gli ultimi mammut vivevano su un'isola fredda: l'isola di Wrangel.", en:"The last mammoths lived on a cold island: Wrangel Island." },
@@ -170,9 +170,9 @@ smilodonte: {
       { k:"p", it:"Era un grande gatto, diverso da tutti i gatti di oggi. Pesava fino a 280 chili.", en:"It was a big cat, different from all the cats of today. It weighed up to 280 kilos." }
     ]},
     /* question 1 · format 1 "Scegli la risposta" */
-    { type:"quiz", q:"scegli", cta:"Continua", ask:"Che cos'era lo smilodonte?", askEn:"What was Smilodon?",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cos'era lo smilodonte?", askEn:"What was Smilodon?",
       opts:[ { it:"Una tigre", en:"A tiger" }, { it:"Un grande gatto", en:"A big cat" }, { it:"Un lupo", en:"A wolf" } ], ok:1,
-      good:"Giusto!", bad:"Quasi!", fact:"Era un grande gatto, non una tigre. Pesava come una tigre siberiana.", factEn:"It was a big cat, not a tiger. It weighed as much as a Siberian tiger." },
+      good:"Giusto!", bad:"Quasi!", fact:"Era un grande gatto, non una tigre. Pesava come una tigre siberiana.", factEn:"It was a big cat, not a tiger. It weighed as much as a Siberian tiger." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"I denti" },
       { k:"photobare", f:"skull" },
@@ -286,10 +286,10 @@ bradipo: {
       { k:"fox", it:"Lo sai? Sid, il bradipo del film «L'era glaciale», è un bradipo di terra come questo. E il suo amico Manny è un mammut!", en:"Did you know? Sid, the sloth in the film Ice Age, is a ground sloth like this one. And his friend Manny is a mammoth!" }
     ]},
     /* question 4 · format 3 "Completa la frase" */
-    { type:"quiz", q:"completa", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"Il bradipo gigante viveva con il", after:".", en:"The giant sloth lived with the …",
       opts:["dinosauro","mammut","pinguino"], ok:1,
-      good:"Giusto! Vivevano insieme.", bad:"No: con il mammut!", say:"Il bradipo gigante viveva con il mammut.", sayEn:"The giant sloth lived with the mammoth." },
+      good:"Giusto! Vivevano insieme.", bad:"No: con il mammut!", say:"Il bradipo gigante viveva con il mammut.", sayEn:"The giant sloth lived with the mammoth." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Gli ultimi giganti" },
       { k:"amap", f:"sloth" },
@@ -332,9 +332,9 @@ metalupo: {
       { k:"p", it:"Aveva la testa grande e i denti molto forti: mangiava anche le ossa!", en:"It had a big head and very strong teeth: it even ate bones!" }
     ]},
     /* question 1 · format 7 "Tocca la parola" */
-    { type:"quiz", q:"tocca", cta:"Continua", ask:"Quale parola vuol dire «teeth»?",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"tocca", cta:"Continua", ask:"Quale parola vuol dire «teeth»?",
       toks:["Il","metalupo","aveva","la","testa","grande","e","i","denti","molto","forti."], ok:8,
-      say:"i denti", good:"Giusto!", bad:"Quasi! È «denti».", en:"The dire wolf had a big head and very strong teeth." },
+      say:"i denti", good:"Giusto!", bad:"Quasi! È «denti».", en:"The dire wolf had a big head and very strong teeth." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un muro di teste" },
       { k:"photo", f:"skullwall" },

@@ -169,28 +169,33 @@ def content(c, d):
         if s and not p.get('alt'): note(c, f'photo {k} has no alt text')
         if s and not s.endswith('.svg') and not p.get('credit'): note(c, f'photo {k} has no credit')
     if set(d['practice']) != set(d['lessons']): note(c, f"PRACTICE is missing for: {sorted(set(d['lessons']) - set(d['practice']))}")
-    used, keys, prev = collections.Counter(), [], []
+    used, keys, prev, bare = collections.Counter(), [], [], []
     for i, l in d['lessons'].items():
         w = f'{c}/{i}'; T = [s['type'] for s in l['steps']]; keys.append(l['meta'].get('key'))
         if T[:2] != ['hero', 'warmup'] or T[-1] != 'end': err(w, 'must start with hero, warmup and finish with end')
         if l['warm'] != 4: note(w, f"{l['warm']} warm-up words (4 is the rule)")
-        qs = [s for s in l['steps'] if s['type'] == 'quiz']; Q = [q['q'] for q in qs]; mix = [q for q in Q if q != 'slot']
-        if len(Q) != 4 or Q.count('slot') != 1: note(w, f'{len(mix)} questions and {Q.count("slot")} grammar slot (the rule: 3 and 1)')
+        qs = [s for s in l['steps'] if s['type'] == 'quiz']; G = [q for q in qs if q['q'] == 'slot' and q.get('of') != 'word']; W = [q for q in qs if q['q'] == 'slot' and q.get('of') == 'word']
+        # the word spot counts as the question that is written in it: most learners see that one, and the rules for formats hold for it too
+        mix = [(q.get('fallback') or {}).get('q', '?') if q in W else q['q'] for q in qs if q not in G]
+        if not W and len(qs) == 4: bare.append(i)
+        elif (len(qs), len(G), len(W)) != (4, 1, 1): note(w, f'{len(qs) - len(G) - len(W)} questions, {len(G)} grammar spot and {len(W)} word spot (the rule: 2, 1 and 1)')
+        if len(G) != 1: note(w, f'{len(G)} grammar spots (1 is the rule)')
         if any(x == y == 'quiz' for x, y in zip(T, T[1:])): note(w, 'two questions in a row')
         for q in {q for q in mix if mix.count(q) > 1}: note(w, f'format {q} is used twice')
         if len(LISTEN & set(mix)) > 1: note(w, 'more than one listening or speaking question')
         for q in qs:
             if q['q'] == 'slot':
                 fb = q.get('fallback')
-                if not fb: err(w, 'the grammar slot has no fallback question')
-                elif fb['q'] in mix: note(w, f"the fallback is also {fb['q']}")
+                if not fb: err(w, 'a spot without a question of its own (fallback)')
+                elif q in G and fb['q'] in mix: note(w, f"the fallback is also {fb['q']}")
             if isinstance(q.get('opts'), list) and isinstance(q.get('ok'), int) and not 0 <= q['ok'] < len(q['opts']): err(w, f"{q['q']}: ok={q['ok']} is not one of the answers")
             for p in ([q['p']] if isinstance(q.get('p'), str) else []) + (q.get('photos') or []):
                 if isinstance(p, str) and p not in d['photos']: err(w, f"{q['q']}: photo {p} is not in PHOTOS")
         same = [q for k, q in enumerate(mix) if k < len(prev) and prev[k] == q]
         if same: note(w, f'same format in the same place as the lesson before: {same}')
         prev = mix; used.update(mix)
-    tf = [s['ok'] for l in d['lessons'].values() for s in l['steps'] if s.get('q') == 'vf']
+    if bare: note(c, f"no word spot in: {', '.join(bare)} (every new lesson needs one)")
+    tf = [f['ok'] for l in d['lessons'].values() for s in l['steps'] for f in [s['fallback'] if s.get('of') == 'word' else s] if f.get('q') == 'vf']
     if len(tf) > 1 and len(set(tf)) == 1: note(c, f"all {len(tf)} vero/falso questions have the same answer ({'vero' if tf[0] == 'v' else 'falso'})")
     if len(set(keys)) != len(keys) or None in keys: err(c, 'every lesson needs its own meta.key')
     for q, n in used.items():
@@ -204,6 +209,15 @@ def sets(d):
     for n, s in d['sets'].items():
         for c in set(s['courses']) - ids: err('ll-finds.js', f'look {n} asks for an unknown course: {c}')
     for n in d['looks']: err('ll-look.js', f'no drawing for the look {n}')
+
+def wordspot(c, d):
+    """the open spot for a word: a robot asks every question that it can give"""
+    a = js_json(c, 'wordspot.js')
+    if not a: return
+    for i, x in a.items():
+        for b in list(dict.fromkeys(x['bad']))[:4]: err(f'{c}/{i}', 'the word spot: ' + b)
+        if any(s.get('of') == 'word' for s in d['lessons'][i]['steps']) and x['n'] < 6: note(f'{c}/{i}', f"only {x['n']} words can come back in the word spot: put it further on, or write more sentences of 5 to 11 words")
+    if '--words' in sys.argv: print('\n'.join(f'  {c}/{i}: ' + '\n      '.join(dict.fromkeys(x['ask'])) for i, x in a.items()))
 
 def reward(c, d):
     """a new learner who did everything except one lesson finishes it: the chest must open and give the find; one lesson earlier it must not"""
@@ -353,7 +367,7 @@ def main():
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values()))); app(info)
     with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
-        list(ex.map(lambda x: reward(*x), info.items()))
+        list(ex.map(lambda x: reward(*x), info.items())); list(ex.map(lambda x: wordspot(*x), info.items()))
         if '--quick' not in sys.argv:
             jobs = [(c, l, s) for c, d in info.items() for l in list(d['lessons']) + [''] for s in ((7, 23, 41, 59) if l else (7, 23))]
             list(ex.map(play, jobs)); print(f'Played {len(jobs)} times.')

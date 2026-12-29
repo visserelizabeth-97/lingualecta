@@ -113,10 +113,10 @@ const LESSONS = {
       { k:"p", it:"Nessuno da solo! Tante persone, in tanti posti, hanno fatto la pasta.", en:"No one on their own! Many people, in many places, made pasta." }
   ]},
   /* question 4 · format 6 "Ascolta e scegli" (listening) */
-  { type:"quiz", q:"ascolta", cta:"Continua",
+  { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
     line:"La pasta non ha un solo inventore.", before:"La pasta non ha un solo", after:".", en:"Pasta doesn't have just one inventor.",
     opts:["inventore","ingrediente","ristorante"], ok:0,
-    good:"Giusto! Hai sentito bene.", bad:"No: un solo inventore.", skipped:"Nessun problema! Era: un solo inventore." },
+    good:"Giusto! Hai sentito bene.", bad:"No: un solo inventore.", skipped:"Nessun problema! Era: un solo inventore." } },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La pasta oggi" },
       { k:"photobare", f:"spaghetti" },
@@ -176,10 +176,10 @@ napoli: {
       { k:"p", it:"La pasta secca dura tanto tempo. È perfetta per una città grande e povera.", en:"Dried pasta lasts a long time. It's perfect for a big, poor city." }
     ]},
     /* question 3 · format 3 "Completa la frase" */
-    { type:"quiz", q:"completa", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"La pasta", after:"dura tanto tempo.", en:"… pasta lasts a long time.",
       opts:["calda","secca","fresca"], ok:1,
-      good:"Giusto! La pasta secca.", bad:"No: la pasta secca!", say:"La pasta secca dura tanto tempo.", sayEn:"Dried pasta lasts a long time." },
+      good:"Giusto! La pasta secca.", bad:"No: la pasta secca!", say:"La pasta secca dura tanto tempo.", sayEn:"Dried pasta lasts a long time." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"I mangiamaccheroni" },
       { k:"spots" },

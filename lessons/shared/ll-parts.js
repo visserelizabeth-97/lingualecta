@@ -1,6 +1,6 @@
 /* LinguaLecta: the parts that lessons and scenes (Italian in Action) share, so they look and work exactly the same (lessons/shared/ll-parts.js, look: ll-parts.css)
    - the small sounds of a tap and a right answer (SFX)
-   - the card of a word: its meaning, listen, verb forms, add to My Words. Opens on every <span class="w" data-w="key in GLOSS">
+   - the card of a word: its meaning, listen, verb forms, add to saved words. Opens on every <span class="w" data-w="key in GLOSS">
    - "Ascolta e abbina": sounds on the left, words on the right (matchHTML)
    Loaded after ll-words.js. The page itself gives: esc(text), say(text), canSpeak, and FUNC (words that cannot be saved). */
 
@@ -47,7 +47,7 @@ function matchHTML(pairs, order, right, s, attr, wrap){
 /* ---------- the card of a word ---------- */
 let popEl = null;
 function closePop(){ if(popEl){ popEl.remove(); popEl=null; } document.querySelectorAll(".w.hl").forEach(w=>w.classList.remove("hl")); }
-/* My Words is part of the shared memory (ll-know.js). A verb is saved as its basic form: taglia → tagliare */
+/* Saved words are in the shared memory (ll-know.js). A verb is saved as its basic form: taglia → tagliare */
 const wordId = (word, en) => LLKnow.id(word, en);
 function inMyWords(word, en){ return LLKnow.has(wordId(word, en)); }
 /* x = { ex: the sentence it stands in, exEn, form: the word as it stands there, cue: the English of that form } */
@@ -72,7 +72,7 @@ function openSheet(html){
   popEl.querySelector(".sheet-back").onclick = closePop;
   return popEl.querySelector(".sheet");
 }
-/* My Words keeps the sentence the word is in, not the whole paragraph */
+/* a saved word keeps the sentence the word is in, not the whole paragraph */
 const sentences = t => t.match(/[^.!?]+[.!?]+[»"”)]*\s*|[^.!?]+$/g) || [t];
 function oneSentence(w, el, it, en){
   const I = sentences(it), E = sentences(en); if(!el || I.length < 2) return [it, en];
@@ -98,11 +98,11 @@ function wordSheet(w){
     ${verb?`<div class="slem">Verbo: <b>${esc(lemma)}</b> · ${esc(verb.en)}</div>`:""}
     <div class="sbtns">
       ${verb?`<button class="sbtn js-tenses">Verb forms</button>`:""}
-      ${canAdd?`<button class="sbtn primary js-add" ${saved?"disabled":""}>${saved?"In My Words ✓":"+ Add to My Words"}</button>`:""}
+      ${canAdd?`<button class="sbtn primary js-add" ${saved?"disabled":""}>${saved?"Saved ✓":"+ Save"}</button>`:""}
     </div>`);
   const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(form);
   const add = sh.querySelector(".js-add");
-  if(add) add.onclick = ()=>{ if(addToMyWords(word, mean, short ? { ex:sentence.trim(), exEn:sentEn.trim(), form, cue:en } : {})){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
+  if(add) add.onclick = ()=>{ if(addToMyWords(word, mean, short ? { ex:sentence.trim(), exEn:sentEn.trim(), form, cue:en } : {})){ add.disabled = true; add.textContent = "Saved ✓"; SFX.pick(); } };
   const tb = sh.querySelector(".js-tenses"); if(tb) tb.onclick = ()=>tenseSheet(lemma, key.replace(/^c'/,""));
 }
 /* verb forms: only the three tenses an A2 learner needs (14 Dec 2026) */

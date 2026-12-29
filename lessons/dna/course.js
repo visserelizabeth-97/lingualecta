@@ -194,9 +194,9 @@ lettere: {
       { k:"p", it:"Quando una cellula si divide, copia tutto il libro: tre miliardi di lettere, in poche ore!", en:"When a cell divides, it copies the whole book: three billion letters, in a few hours!" }
     ]},
     /* question 4 · format 7 "Tocca la parola" */
-    { type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «copy».",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"tocca", cta:"Continua", ask:"Tocca la parola che vuol dire «copy».",
       toks:["C'è","una","copia","in","ogni","cellula."], ok:2, en:"There's a copy in every cell.",
-      good:"Giusto! Copia = copy.", bad:"No: copia = copy." },
+      good:"Giusto! Copia = copy.", bad:"No: copia = copy." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Chi ha visto la scala?" },
       { k:"p", it:"Una scala con quattro lettere… Ma come lo sappiamo? Nessuno può vedere il DNA a occhio nudo.", en:"A ladder with four letters… But how do we know? Nobody can see DNA with the naked eye." },
@@ -270,10 +270,10 @@ elica: {
       { k:"p", it:"I due lati si aprono, come una cerniera. Ogni lato è un modello per fare un lato nuovo.", en:"The two sides open, like a zip. Each side is a pattern for making a new side." }, { k:"fox", it:"Una scala a chiocciola che si apre? Mi gira la testa!", en:"A spiral staircase that opens up? My head is spinning!" }
     ]},
     /* question 4 · format 3 "Completa la frase" */
-    { type:"quiz", q:"completa", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"Quando la cellula copia il DNA, i due lati si aprono come una", after:".", en:"When the cell copies DNA, the two sides open like a …",
       opts:["cerniera","finestra","bottiglia"], ok:0,
-      good:"Giusto! Come una cerniera.", bad:"No: come una cerniera!", say:"Quando la cellula copia il DNA, i due lati si aprono come una cerniera.", sayEn:"When the cell copies DNA, the two sides open like a zip." },
+      good:"Giusto! Come una cerniera.", bad:"No: come una cerniera!", say:"Quando la cellula copia il DNA, i due lati si aprono come una cerniera.", sayEn:"When the cell copies DNA, the two sides open like a zip." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Ma a che cosa serve?" },
       { k:"p", it:"Ora conosciamo la forma del DNA. Ma che cosa c'è scritto con quelle quattro lettere?", en:"Now we know DNA's shape. But what is written with those four letters?" },
@@ -310,8 +310,8 @@ ricetta: {
       { k:"p", it:"Nel tuo libro ci sono circa ventimila ricette per le proteine: ventimila geni.", en:"In your book there are about twenty thousand recipes for proteins: twenty thousand genes." }
     ]},
     /* question 1 · format 2 "Vero o falso" */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"Nel tuo DNA ci sono circa due milioni di geni.", en:"There are about two million genes in your DNA.", ok:"f",
-      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Sono circa ventimila. Ma un gene può essere lungo migliaia di lettere.", factEn:"There are about twenty thousand. But one gene can be thousands of letters long." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"Nel tuo DNA ci sono circa due milioni di geni.", en:"There are about two million genes in your DNA.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Sono circa ventimila. Ma un gene può essere lungo migliaia di lettere.", factEn:"There are about twenty thousand. But one gene can be thousands of letters long." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Parole di tre lettere" },
       { k:"p", it:"La cellula legge il gene tre lettere alla volta. Ogni gruppo di tre lettere è come una parola.", en:"The cell reads the gene three letters at a time. Each group of three letters is like a word." },

@@ -572,9 +572,9 @@ function renderStep(i){
         <span class="vin">
           <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
           <span class="vface vback"><span class="vit" style="color:var(--ink)">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></span>
-        </span></button>${inMyWords(w.it, w.en)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words"><span class="vplus" aria-hidden="true">+</span>My Words</button>`}</div>`).join("")}</div>`;
+        </span></button>${inMyWords(w.it, w.en)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} Saved</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Save ${esc(w.it)}"><span class="vplus" aria-hidden="true">+</span>Save</button>`}</div>`).join("")}</div>`;
   }
-  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML(st.note) : st.pre==="fold" ? foldHTML(st.note) : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
+  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML(st.note) : st.pre==="fold" ? foldHTML(st.note) : st.pre==="word" ? RICORDI : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
   else if(st.type==="end"){ el.innerHTML = endHTML(); }
   else if(st.type==="story"){
     const hasText = st.blocks.some(b=>b.k==="p");
@@ -935,8 +935,9 @@ function noteHTML(N){
   </div>`;
 }
 /* a step the learner has met before: the fox asks "Ricordi?", and a tap opens the same card */
+const RICORDI = `<div class="foxrow ricordi"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ricordi?</div></div>`;
 function foldHTML(N){
-  return `<div class="foxrow ricordi"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ricordi?</div></div>
+  return `${RICORDI}
   <details class="note nfold"><summary>${noteTag("Grammar Spotlight: Refresher")}<svg class="nfarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     <h3>${esc(N.title)}</h3>
     <p class="rule">${hlEn(N.ruleEn || N.rule, N.hl)}</p></summary>
@@ -1399,14 +1400,14 @@ function wire(root){
     c.dataset.seen = 1;
     if(nextCard) nextCard.classList.add("wiggle");
   });
-  /* the learner chooses which of the four words go into My Words */
+  /* the four words come back in Practise by themselves. Saving one also puts it in the list "Recently saved" */
   root.querySelectorAll(".vadd").forEach(b=>b.onclick=e=>{
     e.stopPropagation();
     if(b.classList.contains("done")) return;
     const w = WARM[+b.dataset.v];
     addToMyWords(w.it, w.en, warmExtra(w));
-    b.classList.add("done"); b.disabled = true; b.innerHTML = `${ICON.check||"✓"} In My Words`; b.removeAttribute("aria-label");
-    SFX.pick(); toast("Added to My Words");
+    b.classList.add("done"); b.disabled = true; b.innerHTML = `${ICON.check||"✓"} Saved`; b.removeAttribute("aria-label");
+    SFX.pick(); toast("Saved");
   });
   root.querySelectorAll(".dotbtn").forEach(d=>d.onclick=e=>{
     e.stopPropagation();
@@ -1418,11 +1419,11 @@ function wire(root){
     lab.style.left = sp.x + "%"; lab.style.top = sp.y + "%"; lab.style.setProperty("--t", SIDE[sp.side||"t"]);
     const have = inMyWords(sp.it, sp.en);
     lab.innerHTML = `<span class="slt"><b>${esc(sp.it)}</b><i>${esc(sp.en)}</i></span>` + (have
-      ? `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`
-      : `<button type="button" class="sadd" aria-label="Add ${esc(sp.it)} to My Words">+</button>`);
+      ? `<span class="sadd done" role="img" aria-label="Saved">✓</span>`
+      : `<button type="button" class="sadd" aria-label="Save ${esc(sp.it)}">+</button>`);
     box.appendChild(lab);
     const sb = lab.querySelector("button.sadd");
-    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { c:APP_ID }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`; SFX.pick(); toast("Added to My Words"); };
+    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { c:APP_ID }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="Saved">✓</span>`; SFX.pick(); toast("Saved"); };
     box.querySelectorAll(".dotbtn.seen").length === SPOTS.length ? SFX.pick() : SFX.tap();
   });
   root.querySelectorAll(".bubble").forEach(b=>b.onclick=e=>{
@@ -1589,13 +1590,37 @@ function course(){
    TOP BAR BUTTONS
    ============================================================ */
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
-function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.mix = newMix(); seenStep = -1; save(); LLGrammar.forget(LESSON.id); resolveSlots(); }
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; S.wslot = null; S.mix = newMix(); seenStep = -1; save(); LLGrammar.forget(LESSON.id); resolveSlots(); }
+/* The word spot: a word this learner met before and that waits to come back, in a sentence of the story they have just read, so the story never stops for it.
+   No such word in this lesson? Then the question that the lesson wrote for this place. The choice stays the same for one time through the lesson (S.wslot) */
+function wordSpot(slot, at){
+  if(S.step===0 || !S.wslot) S.wslot = pickWord(at) || {};
+  const w = S.wslot, x = w.id && LLKnow.get(w.id); if(!x || !w.toks || w.at!==at) return slot.fallback;
+  const word = tidy(w.toks[w.k]), en = GLOSS[LLKnow.bare(word)] || x.en, all = w.toks.join(" ");
+  if(!w.write) return { type:"quiz", q:"tocca", cta:slot.cta, pre:"word", wid:w.id, toks:w.toks, ok:w.k, en:w.en, ask:`Tocca la parola che vuol dire «${plain(en)}».`, good:"Giusto!", bad:`Quasi! È «${word}».` };
+  const cut = w.toks[w.k].indexOf(word);
+  return { type:"quiz", q:"scrivi", cta:slot.cta, pre:"word", wid:w.id, word, before:(w.toks.slice(0, w.k).join(" ") + " " + w.toks[w.k].slice(0, cut)).trim(), after:w.toks[w.k].slice(cut + word.length) + (w.k < w.toks.length-1 ? " " + w.toks.slice(w.k+1).join(" ") : ""), en:w.en, say:all, sayEn:w.en };
+}
+const tidy = t => t.replace(/^[«"“(]+|[.,!?:;»"”)…]+$/g, ""), plain = en => String(en).split(/[;(]/)[0].trim();
+function pickWord(at){
+  /* not the four of today, and not what another question of this lesson asks */
+  const not = new Set(WARM.map(w=>LLKnow.id(w.it, w.en)).concat(RAW_STEPS.flatMap(s=>s.type==="quiz" ? askedWords(s.q==="slot" ? s.fallback : s, s.q==="scrivi" ? { ok:1 } : { x:[] }).map(a=>a[0]) : []))), by = {};
+  RAW_STEPS.forEach(s=>{ const f = s.q==="slot" ? s.fallback : s; if(f && f.opts && typeof f.ok==="number" && typeof f.opts[f.ok]==="string"){ const i = wordOf(f.opts[f.ok]); if(i) not.add(i); } if(f && f.q==="tocca" && f.toks[f.ok]){ const i = wordOf(f.toks[f.ok]); if(i) not.add(i); } });
+  storyLines(RAW_STEPS).filter(l=>l.at < at).forEach(l=>{
+    const toks = l.it.split(/\s+/), B = toks.map(t=>LLKnow.bare(tidy(t))); if(toks.length < 5 || toks.length > 11) return;
+    toks.forEach((t, k)=>{ const en = GLOSS[B[k]], i = en && !/['’]/.test(tidy(t)) && B[k].length > 2 && LLKnow.bare(plain(en))!==B[k] ? wordOf(t) : ""; if(!i || not.has(i) || B.filter((b, j)=>b===B[k] || GLOSS[b] && sameMeaning(GLOSS[b], en)).length > 1) return;
+      const x = { id:i, at, toks, k, en:l.en }; if(!by[i] || toks.length < by[i].toks.length) by[i] = x; }); });
+  /* the two times that a word is new it is enough to know it; after that you write it */
+  const due = LLKnow.due("w", { among:Object.keys(by) }); if(!due.length) return null;
+  const w = by[due[0].id]; w.write = LLKnow.stage(w.id) >= 2 && tidy(w.toks[w.k]).length > 3; return w;
+}
 function resolveSlots(){
   if(!RAW_STEPS) return;   /* a restart while the lesson is still starting: startCourse() does it */
   const paras = RAW_STEPS.filter(s=>s.type==="story").flatMap(s=>s.blocks.filter(b=>b.k==="p" && b.it));
   /* about 7 in 10 lessons get grammar; when this one doesn't, the slot's ordinary question is asked instead */
   STEPS = RAW_STEPS.map((s,i)=>{
     if(!(s.type==="quiz" && s.q==="slot")) return s;
+    if(s.of==="word") return wordSpot(s, i);
     const g = LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras });
     return g || s.fallback || null;
   }).filter(Boolean);

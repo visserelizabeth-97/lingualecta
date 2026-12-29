@@ -67,9 +67,9 @@ const LESSONS = {
       { k:"p", it:"Le strade sono piene di gente. Molte persone sono povere e mangiano per strada.", en:"The streets are full of people. Many people are poor and eat in the street." }
   ]},
   /* question 1 · format 1 "Scegli la risposta" */
-  { type:"quiz", q:"scegli", cta:"Continua", ask:"Dove mangiano molte persone, a Napoli?", askEn:"Where do many people eat, in Naples?",
+  { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Dove mangiano molte persone, a Napoli?", askEn:"Where do many people eat, in Naples?",
     opts:[ { it:"Al ristorante", en:"At the restaurant" }, { it:"Per strada", en:"In the street" }, { it:"Al castello", en:"At the castle" } ], ok:1,
-    good:"Giusto!", bad:"Quasi!", fact:"Mangiano per strada. E che cosa mangiano? Guarda!", factEn:"They eat in the street. And what do they eat? Look!" },
+    good:"Giusto!", bad:"Quasi!", fact:"Mangiano per strada. E che cosa mangiano? Guarda!", factEn:"They eat in the street. And what do they eat? Look!" } },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il venditore di pizze" },
       { k:"spots" },
@@ -177,9 +177,9 @@ pomodoro: {
       { k:"p", it:"Piano piano, i napoletani mettono il pomodoro su tutto: sulla pasta e sulla pizza!", en:"Little by little, the people of Naples put tomato on everything: on pasta and on pizza!" }
     ]},
     /* question 4 · format 1 "Scegli la risposta" */
-    { type:"quiz", q:"scegli", cta:"Continua", ask:"Dove scrive la sua ricetta Antonio Latini?", askEn:"Where does Antonio Latini write his recipe?",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Dove scrive la sua ricetta Antonio Latini?", askEn:"Where does Antonio Latini write his recipe?",
       opts:[ { it:"A Roma", en:"In Rome" }, { it:"A Napoli", en:"In Naples" }, { it:"In Messico", en:"In Mexico" } ], ok:1,
-      good:"Giusto!", bad:"Quasi!", fact:"A Napoli, nel 1692. È una delle prime ricette con il pomodoro in Europa.", factEn:"In Naples, in 1692. It's one of the first recipes with tomato in Europe." },
+      good:"Giusto!", bad:"Quasi!", fact:"A Napoli, nel 1692. È una delle prime ricette con il pomodoro in Europa.", factEn:"In Naples, in 1692. It's one of the first recipes with tomato in Europe." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La pizza marinara" },
       { k:"p", it:"Una delle prime pizze con il pomodoro è la marinara: pomodoro, aglio, origano e olio.", en:"One of the first pizzas with tomato is the marinara: tomato, garlic, oregano and oil." },
@@ -252,8 +252,8 @@ margherita: {
       { k:"p", it:"E i giornali del 1889? Non dicono niente della pizza.", en:"And the newspapers of 1889? They say nothing about the pizza." }
     ]},
     /* question 3 · format 2 "Vero o falso" */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"I giornali del 1889 raccontano la storia della pizza Margherita.", en:"The newspapers of 1889 tell the story of the Margherita pizza.", ok:"f",
-      good:"Giusto! È falso.", bad:"No, è falso!", fact:"I giornali non dicono niente. Per questo molti storici non credono alla storia.", factEn:"The newspapers say nothing. That's why many historians don't believe the story." },
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"I giornali del 1889 raccontano la storia della pizza Margherita.", en:"The newspapers of 1889 tell the story of the Margherita pizza.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"I giornali non dicono niente. Per questo molti storici non credono alla storia.", factEn:"The newspapers say nothing. That's why many historians don't believe the story." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Prima della regina" },
       { k:"p", it:"In realtà, a Napoli una pizza con pomodoro, mozzarella e basilico c'era già prima del 1889.", en:"In fact, in Naples a pizza with tomato, mozzarella and basil already existed before 1889." },
@@ -343,10 +343,10 @@ forno: {
       { k:"p", it:"Il pizzaiolo la gira con la pala, così cuoce bene da tutte le parti.", en:"The pizza maker turns it with the peel, so it cooks well on every side." }
     ]},
     /* question 4 · format 3 "Completa la frase" */
-    { type:"quiz", q:"completa", cta:"Continua",
+    { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"Nel forno a legna la pizza è pronta in circa novanta", after:".", en:"In the wood-fired oven the pizza is ready in about ninety …",
       opts:["minuti","secondi","ore"], ok:1,
-      good:"Giusto! Novanta secondi.", bad:"No: novanta secondi!", say:"Nel forno a legna la pizza è pronta in circa novanta secondi.", sayEn:"In the wood-fired oven the pizza is ready in about ninety seconds." },
+      good:"Giusto! Novanta secondi.", bad:"No: novanta secondi!", say:"Nel forno a legna la pizza è pronta in circa novanta secondi.", sayEn:"In the wood-fired oven the pizza is ready in about ninety seconds." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Buon appetito!" },
       { k:"photobare", f:"damichele" },
