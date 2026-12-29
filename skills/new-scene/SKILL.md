@@ -34,7 +34,7 @@ The user asked for this after playing the pizza scenes (29 December 2026). It wi
 
 - **Every exercise is the next thing that happens.** The waiter asks "in strada o vicino al forno?", so the next exercise is your answer. Read only the Italian lines from top to bottom: they must be one story.
 - **"Ascolta e abbina" (`F.match`): at most one in a big scene, and only after two other exercises.** Often none is better. In a miniscene it is never the first exercise. Test words inside the story: `F.whose` (the people at the next table), `F.pics`, `F.menu`, `F.people`. `check.py` watches this.
-- **The exact English sentence is always on the screen** when the learner has to make a sentence. Never "Ask for more basil", but "Yes, a little more basil, please." The learner translates that sentence.
+- **The exact English sentence is always on the screen**, in the card with the label "Translate", when the learner has to make a sentence. Never "Ask for more basil", but "Yes, a little more basil, please." The learner translates that sentence.
 - **All good answers are written down before**, with `ANS(…)`: other verbs (vorrei, prendo, posso avere, mi porti, per me), other words (accanto a / vicino a), please in front or at the end, another order of the words. Take five minutes per sentence and think what a real learner and a real Italian would say. The learner's own sentence then stands in the bubble. `check.py` checks that every answer is accepted and has a meaning for every word.
 - **Two exercises are two exercises.** Finding the mistake and telling the waiter stand below each other, with a line and a title of their own (`p.part()`). The first one stays on the screen.
 - **Repetition:** every key word of the course comes back in at least three exercises of the big scene, each time in another way (read, hear, recall, write). Write the list of words with the numbers of the exercises above the scene, as in `pizza.js`.
@@ -224,12 +224,12 @@ Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops a
 - Italian page: its own flat card under Words, Grammar and Phrases. "Practise" belongs to those three.
 - The page: the slim blue card with the number played and one gold line (no round checks: they look like a streak; no fox), then "Recommended scenes" (at most 4, "More"; only the first is light blue and big), then "New scenes" with topic buttons, no search bar. Only big scenes; one that is recommended is not shown again under "New scenes".
 - Recommended: unplayed big scenes of courses that are at least one third done, those of finished courses first.
-- Miniscenes do count for the reward.
+- Miniscenes do not count for the reward: they are not on this page, and belong to their lesson.
 - Movement: nothing jumps. The answer you tap slides to its place, the others fade away, and the other person shows three dots before they answer. One scroll movement at a time (`glide` in `play.js`).
 - The small round picture of the person who speaks stays, and nothing somebody says is written on top of a photo.
 - A scene of a finished course, or of a lesson that is done, starts at once, with the opening of a lesson. Another scene first shows a card with "Do the course first".
 - Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
-- Reward: every 10 scenes, in turn a streak freeze (10, 30, 50) and an animal, 1 of 3 (20, 40, 60). The three animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
+- Reward: every 5 **full** scenes (the big scene of a course) an animal, until the four are won (5, 10, 15, 20: rhino, elephant, tiger, jaguar), after that a streak freeze every 5. These animals are won nowhere else, also not with courses (`EVERY` and `ANIMALS` in `ll-scenes.js`). You choose from three at most. The animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
 - One typeface everywhere: Inter.
 - Dropped formats: On the phone, The interpreter, Is that my number?, Follow the voice, Say it without the text, What is it?, Check the bill.
 

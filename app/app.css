@@ -73,7 +73,7 @@
 .lw .lpr-big{margin:4px 0 6px}
 .pq .pq-h{font-family:Inter,system-ui,sans-serif}
 .pq-opts:not(.col){display:flex;flex-wrap:wrap}
-.pq-opts:not(.col)>.pq-opt{flex:1 1 26%;min-width:fit-content;padding:8px 12px}.pq-term{display:flex;flex-direction:column;gap:4px;margin:14px 0 6px;font-family:Inter,system-ui,sans-serif}.pq-term .pq-tw{text-decoration:none}.pq-tk{font-size:15px;font-weight:600;color:#7a6d60}.pq-tw{font:700 27px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#1f1a15}
+.pq-opts:not(.col)>.pq-opt{flex:1 1 26%;min-width:fit-content;padding:8px 12px}
 .gr-big{background:linear-gradient(110deg,#7a5cae,#9678c9)!important;box-shadow:0 10px 22px rgba(122,92,174,.25)!important}
 .gr-big .lpr-play{color:#7a5cae}
 .ph-big{background:linear-gradient(110deg,#2f7a4a,#4f9f6b)!important;box-shadow:0 10px 22px rgba(47,122,74,.25)!important}
@@ -324,6 +324,7 @@ button.ll-more{border:0;background:none;font:inherit;font-size:14.5px;font-weigh
 .kbig{margin:12px 0 14px;padding:15px 16px;border:1px solid var(--line);border-radius:20px;background:#fff}.kbig-l{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}.kbig .kb{height:13px;background:#efe7d8}
 .kgoal{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;color:#7a6d60}
 .kleg{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:9px;font-size:14px;color:#5c5047}.kleg span{display:inline-flex;align-items:center;gap:6px}.kleg i{width:9px;height:9px;border-radius:50%;background:var(--c)}.kleg .s{opacity:.38}
+.kg h2 span{margin-left:8px;font-weight:600;font-size:17px;color:#7a6d60;letter-spacing:0}
 .kg h2{margin:22px 0 8px;font-size:19px;line-height:1.2;letter-spacing:-.02em}
 .kl{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
 .kl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:58px;padding:9px 14px;border:0;background:none;font:inherit;color:inherit;text-align:left}.kl button+button{border-top:1px solid #efe6d6}

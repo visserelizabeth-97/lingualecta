@@ -18,9 +18,9 @@ const brow = s => `<button class="nrow brow" data-k="${s.k}">${pick(s)}<span><b 
 const SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + [0, 60, 120].map(a => `<path transform="rotate(${a} 12 12)" d="M12 2.6v18.8M9.4 4.6 12 7.2l2.6-2.6M9.4 19.4l2.6-2.6 2.6 2.6"/>`).join("") + "</svg>";
 const PAW = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="11" rx="2" ry="2.6"/><ellipse cx="9.7" cy="6.6" rx="2" ry="2.7"/><ellipse cx="14.3" cy="6.6" rx="2" ry="2.7"/><ellipse cx="18" cy="11" rx="2" ry="2.6"/><path d="M12 11.4c-2.6 0-5.2 3.1-5.2 5.4 0 1.7 1.2 2.6 2.6 2.6 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.4 0 2.6-.9 2.6-2.6 0-2.3-2.6-5.4-5.2-5.4z"/></svg>';
 const isFr = n => LS.rewardAt(n) === "freeze", rwIc = n => `<i class="ri ${isFr(n) ? "fz" : "an"}">${isFr(n) ? SNOW : PAW}</i>`;
-const yours = () => { const n = LS.count(), k = n % 10, to = n - k + 10;
-  return `<button class="ys" data-o="all"><span class="ys1"><b>${n}</b><span class="yst">${n === 1 ? "scene" : "scenes"} played</span>${CHEV}</span>
-    <span class="ysg"><span class="ysb"><i style="width:${Math.max(3, k * 10)}%"></i></span>${rwIc(to)}</span><span class="ysl">${to - n} more for ${isFr(to) ? "a streak freeze" : "a new animal"}</span></button>`; };
+const yours = () => { const n = LS.count(), E = LS.EVERY, k = n % E, to = n - k + E;
+  return `<button class="ys" data-o="all"><span class="ys1"><b>${n}</b><span class="yst">full ${n === 1 ? "scene" : "scenes"} played</span>${CHEV}</span>
+    <span class="ysg"><span class="ysb"><i style="width:${Math.max(3, 100 * k / E)}%"></i></span>${rwIc(to)}</span><span class="ysl">${to - n} more for ${isFr(to) ? "a streak freeze" : "a new animal"}</span></button>`; };
 /* new scenes by topic. The page remembers the topic. Known courses first, played scenes last */
 const fresh = t => { const R = LS.recommended(); return t.list.filter(s => !R.includes(s)); };   /* what is recommended is not shown twice */
 const tops = () => LS.TOPICS.filter(t => fresh(t).length);
@@ -46,8 +46,8 @@ function sheet(h, bye) {
   const key = e => { if (e.key === "Escape") shut(true); }, shut = away = user => { s.remove(); document.body.classList.remove("lock"); document.removeEventListener("keydown", key); away = null; if (was && was.isConnected) was.focus({ preventScroll: true }); if (user === true && bye) bye(); };
   $(".shx", s).onclick = () => shut(true); s.onclick = e => { if (e.target === s) shut(true); }; document.addEventListener("keydown", key); wire(s); $(".shx", s).focus({ preventScroll: true }); return s;
 }
-const allHTML = () => { const n = LS.count(), P = LS.state().played, L = LS.BIG.filter(LS.played).sort((a, b) => P[a.k] < P[b.k] ? 1 : -1), z = Math.floor(n / 40) * 40;
-  return `<h2>Your scenes</h2><p>${n} played${n > L.length ? `, ${L.length ? n - L.length + " of them" : "all of them"} short ones after a lesson` : ""}</p><div class="lad">${[10, 20, 30, 40].map(x => x + z).map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${s.k}"><i>✓</i><span><b lang="it">${s.it}</b><span>${s.c.titleIt}</span></span>${CHEV}</button>`).join("")}`; };
+const allHTML = () => { const n = LS.count(), P = LS.state().played, L = LS.BIG.filter(LS.played).sort((a, b) => P[a.k] < P[b.k] ? 1 : -1), E = LS.EVERY, z = Math.floor(n / (4 * E)) * 4 * E;
+  return `<h2>Your scenes</h2><p>${n} full ${n === 1 ? "scene" : "scenes"} played. The short scenes after a lesson don't count here.</p><div class="lad">${[1, 2, 3, 4].map(x => x * E + z).map(x => `<span class="${n >= x ? "on" : ""}">${rwIc(x)}<b>${x}</b><small>${n >= x ? "✓ Won" : isFr(x) ? "Freeze" : "Animal"}</small></span>`).join("")}</div>${L.map(s => `<button class="nrow noimg" data-k="${s.k}"><i>✓</i><span><b lang="it">${s.it}</b><span>${s.c.titleIt}</span></span>${CHEV}</button>`).join("")}`; };
 
 /* ---------- opening a scene ----------
    A miniscene (after a lesson) and the big scene of a finished course start at once. The others first show which course they belong to */
@@ -78,17 +78,17 @@ async function play(s, live) {
     p.add(LLProgress.page({ was, scene: true, kind: "Italian in Action", base: "../images/", look: "Adventurer", speak, say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}` })); };
   const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps,
     end: last,
-    won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (!goBack(s)) grow(); } } };
+    won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (s.big && !goBack(s)) grow(); } } };
   if (s.big) sc.steps = [...steps, async p => { p.html(S.last()); await wait(300); }, async p => { last(p); await wait(300); }];
   new (s.big ? Lesson : Mini)(o, sc, () => { shut(); leave(s); }, live);
 }
 /* back on the page: the gold line grows a little */
-const grow = () => { const i = $(".ysb i"), w = i.style.width; scrollTo(0, 0); i.style.width = Math.max(3, parseFloat(w) - 10) + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b").classList.add("pop"); };
+const grow = () => { const i = $(".ysb i"), w = i.style.width; scrollTo(0, 0); i.style.width = Math.max(3, parseFloat(w) - 100 / LS.EVERY) + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b").classList.add("pop"); };
 
-/* ---------- every tenth scene ---------- */
+/* ---------- every fifth full scene ---------- */
 function reward(r, done) {
-  const fr = r.kind === "freeze", A = LS.animals(), o = el(`<div class="rwd" role="dialog" aria-modal="true" aria-label="Reward"><small>${r.n} scenes played</small><h2 lang="it">Complimenti!</h2>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : A.length ? `<b>You won a new animal</b><p>Choose one.</p><div class="rch">${A.map(a => `<button data-a="${a[0]}" aria-pressed="false"><img src="../images/animals/${a[0]}.svg" alt=""><span>${a[1]}</span></button>`).join("")}</div>` : "<b>You have all the animals</b><p>New ones are on their way.</p>"}<button class="vb rok"${!fr && A.length ? " disabled" : ""}>${!fr && A.length ? "This one!" : "Great!"}</button></div>`);
-  document.body.append(o); document.body.classList.add("lock"); confetti({ r: o }); let a = ""; const k = $(".rok", o);
+  const fr = r.kind === "freeze", A = LS.animals(), one = A.length === 1, o = el(`<div class="rwd" role="dialog" aria-modal="true" aria-label="Reward"><small>${r.n} full scenes played</small><h2 lang="it">Complimenti!</h2>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>${one ? "Now you have them all." : "Choose one."}</p><div class="rch n${A.length}">${A.map(a => `<button data-a="${a[0]}" aria-pressed="${one}"><img src="../images/animals/${a[0]}.svg" alt=""><span>${a[1]}</span></button>`).join("")}</div>`}<button class="vb rok"${fr || one ? "" : " disabled"}>${fr || one ? "Great!" : "This one!"}</button></div>`);
+  document.body.append(o); document.body.classList.add("lock"); confetti({ r: o }); let a = !fr && one ? A[0][0] : ""; const k = $(".rok", o);
   $$("[data-a]", o).forEach(b => b.onclick = () => { a = b.dataset.a; $$("[data-a]", o).forEach(x => x.setAttribute("aria-pressed", x === b)); k.disabled = false; });
   k.onclick = () => { if (a) LS.takeAnimal(a); o.remove(); document.body.classList.remove("lock"); done(); };
 }

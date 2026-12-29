@@ -346,7 +346,7 @@ The plan above was counted with 8 courses. This is what happens with 40 (about 5
 | Photos | 108 MB | about 540 MB | **Yes** → smaller copies |
 | Testing everything | 23 seconds | about 2 minutes | No. While writing we test one course, 3 seconds |
 | Italian to be checked by a native speaker | a lot | the biggest job | **Yes** → a list per course |
-| Animals for played scenes | 3, enough for 60 scenes | 220 scenes | Later: about 8 more |
+| Animals for full scenes (one every 5) | 4, but 8 scenes give 1 | 40 scenes give 8 | Later: 4 more. Until then a streak freeze every 5 |
 
 ### Any order: tested
 

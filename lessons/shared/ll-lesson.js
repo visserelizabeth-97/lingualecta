@@ -760,7 +760,8 @@ function quizBody(st, i){
   }
   if(st.q==="tocca"){
     const done = a!=null, right = a===st.ok;
-    return pagebar() + `<h3 class="qtitle">${words(st.ask)}</h3>
+    const find = /«(.+)»/.exec(st.ask);   /* "Tocca la parola che vuol dire «flag»." */
+    return pagebar() + (find ? `<div class="askc"><span class="askl find">Tap the word</span><b>${esc(find[1])}</b></div>` : `<h3 class="qtitle">${words(st.ask)}</h3>`) + `
       <p class="tocca${st.toks.every(t=>t.length===1)?" big":""}">${st.toks.map((t,k)=>done ? `<span class="tw ${k===st.ok?"ok":(k===a?"no":"")}">${t.length===1?esc(t):words(t)}</span>` : `<button class="tw" data-q="${i}" data-o="${k}">${esc(t)}</button>`).join(" ")}</p>
       <p class="en">${esc(st.en)}</p>
       ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${words(right?st.good:st.bad)}</b></div>` : ""}`;

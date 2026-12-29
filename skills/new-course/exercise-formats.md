@@ -92,7 +92,7 @@ From `lessons/pompei/`, lesson `mattina`:
 ### 7 · Tocca la parola (`tocca`)
 
 - Good for: Finding one word in a sentence.
-- Needs: A sentence of 5–11 words in `toks`; `ok` counts from 0.
+- Needs: A sentence of 5–11 words in `toks`; `ok` counts from 0. `ask` is always "Tocca la parola che vuol dire «flag».": the page makes the card "Tap the word · flag" of it.
 - Avoid: Words that look like the English word (too easy).
 
 From `lessons/pompei/`, lesson `muri`:

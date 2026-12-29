@@ -71,10 +71,10 @@ function wordItem(x, stage){
   if(stage < 1) return meaning(x);
   if(stage === 3) stage = Math.random() < .5 ? 1 : 2;
   if(stage === 1){
-    if(!s) return item({ fmt:"scegli", term:plain(x.en), tk:"Come si dice", options:mix([x.it].concat(others(x, 2).map(function(y){ return y.it; }))), answer:x.it, say:x.it }, "w", [x.id]);
+    if(!s) return item({ fmt:"scegli", term:plain(x.en), tk:"en", options:mix([x.it].concat(others(x, 2).map(function(y){ return y.it; }))), answer:x.it, say:x.it }, "w", [x.id]);
     var can = ["completa"]; if(s.n === 1 && s.toks.length >= 4) can.push("tocca"); if(s.toks.length <= HEAR) can.push("ascolta");
     var f = mix(can)[0];
-    if(f === "tocca") return item({ fmt:f, toks:s.toks, ok:s.k, ask:"Quale parola vuol dire «" + cue + "»?", say:x.ex, en:x.exEn }, "w", [x.id]);
+    if(f === "tocca") return item({ fmt:f, toks:s.toks, ok:s.k, ask:cue, say:x.ex, en:x.exEn }, "w", [x.id]);
     var cap = /^[A-ZÀ-Ý]/.test(s.word), opts = [s.word].concat(others(x, 2, function(y){ return norm(x.ex).indexOf(norm(y.it)) < 0; }).map(function(y){ var w = y.form && !/\s/.test(y.form) ? y.form.toLowerCase() : K.bare(y.it); return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; }));
     return item(f === "ascolta" ? { fmt:f, line:x.ex, before:s.before, after:s.after, answer:s.word, options:mix(opts), en:x.exEn } : { fmt:f, before:s.before, after:s.after, answer:s.word, options:mix(opts), cue:cue, say:x.ex, en:x.exEn }, "w", [x.id]);
   }
@@ -90,15 +90,15 @@ function wrongs(p, n, ok){ var out = [], met = mix(K.list("p")), all = mix(Objec
   met.concat(all).forEach(function(q){ if(out.length < n && q.it && noClash(p, q) && out.every(function(z){ return z.id !== q.id && z.en !== q.en; }) && (!ok || ok(q))) out.push(q); }); return out; }
 function about(p, part){ return item({ fmt:"scegli", part:part, term:p.it, options:mix([p.en].concat(wrongs(p, 2).map(function(q){ return q.en; }))), answer:p.en, say:p.it }, "p", [p.id]); }
 function reply(p){ return item({ fmt:"scegli", line:p.cue[0], lineEn:p.cue[1], options:mix([p.it].concat(wrongs(p, 2).map(function(q){ return q.it; }))), answer:p.it, say:p.it, en:p.en }, "p", [p.id]); }
-function when(p){ return item({ fmt:"scegli", term:p.it, tk:"Quando si dice", options:mix([p.cue].concat(wrongs(p, 2, function(q){ return !!q.cue; }).map(function(q){ return q.cue; })).map(function(c){ return c[0]; })), answer:p.cue[0], en:p.cue[1], say:p.it }, "p", [p.id]); }
+function when(p){ return item({ fmt:"scegli", term:p.it, tk:"when", options:mix([p.cue].concat(wrongs(p, 2, function(q){ return !!q.cue; }).map(function(q){ return q.cue; })).map(function(c){ return c[0]; })), answer:p.cue[0], en:p.cue[1], say:p.it }, "p", [p.id]); }
 function order(p){ var t = p.it.split(/\s+/); return item({ fmt:"ordina", tiles:mix(t.concat(traps(t, t.length > 3 ? 3 : 2))), target:p.it, head:p.en, answer:p.it, say:p.it }, "p", [p.id]); }
 /* the whole phrase, or in a long one the two words that matter most */
 function write(p){
   var t = p.it.split(/\s+/), k = 0, best = 0;
-  if(t.length <= 4) return item({ fmt:"scrivi", before:"", after:"", ask:"Come si dice «" + stripEnd(p.en) + "»?", answer:stripEnd(p.it), say:p.it }, "p", [p.id]);
+  if(t.length <= 4) return item({ fmt:"scrivi", before:"", after:"", ask:p.en, answer:stripEnd(p.it), say:p.it }, "p", [p.id]);
   for(var i = 0; i + 1 < t.length; i++){ var n = stripEnd(t[i]).length + stripEnd(t[i + 1]).length; if(!/[.,!?]$/.test(t[i]) && n > best){ best = n; k = i; } }
   var last = t[k + 1], tail = last.slice(stripEnd(last).length);
-  return item({ fmt:"scrivi", before:t.slice(0, k).join(" "), answer:stripEnd(t[k] + " " + last), after:(tail + " " + t.slice(k + 2).join(" ")).trim(), ask:"Come si dice «" + stripEnd(p.en) + "»?", say:p.it }, "p", [p.id]);
+  return item({ fmt:"scrivi", before:t.slice(0, k).join(" "), answer:stripEnd(t[k] + " " + last), after:(tail + " " + t.slice(k + 2).join(" ")).trim(), ask:p.en, say:p.it }, "p", [p.id]);
 }
 function chat(ps){ var s = C.SITS.find(function(x){ return x.id === ps[0].sit; });
   return item({ fmt:"chat", turns:ps.map(function(p){ return { fox:{ it:p.cue[0], en:p.cue[1] }, opts:mix([{ it:p.it, en:p.en, ok:true }].concat(wrongs(p, 2).map(function(q){ return { it:q.it, en:q.en }; }))) }; }), end:s.end }, "p", ps.map(function(p){ return p.id; })); }
@@ -119,7 +119,7 @@ function gItems(s){
     choose:s.rows.map(function(r, k){ return item({ fmt:"completa", part:"c" + k, before:r.a, after:r.b, answer:r.ok, options:mix(s.choices), en:r.en, say:join(r.a, r.ok, r.b) }, "g", [i]); }),
     error:err.map(function(w, k){ return item({ fmt:"errore", part:"e" + norm(w.fix), toks:w.toks, ok:w.ok, fix:w.fix, en:w.en }, "g", [i]); }),
     order:[item({ fmt:"ordina", tiles:mix(o.words.concat([o.trap], traps(o.words, 1, [o.trap]))), target:o.words.join(" "), head:o.head, answer:o.words.join(" "), say:o.words.join(" ") }, "g", [i])],
-    write:mix(s.write).map(function(r){ return item({ fmt:"scrivi", part:"w" + norm(r.say), before:r.a, after:r.b, answer:r.ok, cue:r.cue, ask:r.cue ? "" : "Scrivi la parola che manca.", say:r.say, en:r.en, showEn:true }, "g", [i]); }),
+    write:mix(s.write).map(function(r){ return item({ fmt:"scrivi", part:"w" + norm(r.say), before:r.a, after:r.b, answer:r.ok, cue:r.cue, say:r.say, en:r.en, showEn:true }, "g", [i]); }),
     chat:[item({ fmt:"chat", turns:s.chat.map(function(t){ return { fox:t.fox, opts:mix(t.opts) }; }), end:{ it:"Perfetto! Te lo ricordi bene.", en:"Perfect! You remember it well." } }, "g", [i])]
   };
 }

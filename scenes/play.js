@@ -254,7 +254,7 @@ const holes = (v, A) => { const r = A.map(it => hits(v, it)).sort((p, q) => q.h.
 
 /* ---------- the parts every format is made of ---------- */
 const head = (p, t, old) => p.add(el(`<div class="xh"><b>${t}</b>${p.again ? "<span>Once more</span>" : old ? `<span>${old}</span>` : ""}</div>`));
-const cue = (p, en) => p.add(el(`<p class="cue">${esc(en)}</p>`));
+const cue = (p, en) => p.add(el(`<div class="askc cue" data-k="s"><span class="askl">Translate</span><b>${esc(en)}</b></div>`));
 const good2 = (p, it, en, who) => { p.tells(it); p.add(el(`<div class="gd"><b lang="it">${wd(it)}</b><span>${esc(en)}</span></div>`)); speak(it, who); };
 /* "say this in Italian": the exact English sentence, and A = all good answers (ANS). Afterwards your own words stand in your bubble */
 const sayThis = async (p, en, A, help) => { const c = cue(p, en); p.won = ""; p.tells(A[0]); const r = await sayOrType(p, { answer: A[0], heard: g => said(g, A), wrote: v => wrote(v, A), hint: help || (v => holes(v, A)) }); const it = typeof p.won === "string" && p.won || A[0]; drop(...$$(".sot", p.box)); p.me(it, en); speak(it); return [r, c]; };

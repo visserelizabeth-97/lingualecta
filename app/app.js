@@ -312,6 +312,8 @@ function PQSent({before,after,fill,state,cue}){return LLh("p",{className:"pq-sen
 /* somebody says something: the same bubble as in the talks with the fox */
 function PQBubble({it,en,show}){let[open,setOpen]=(0,vn.useState)(!1);return LLh("div",{className:"pq-cfox"},(0,pi.jsx)(Pe,{size:40,expression:"sly"}),LLh("div",{className:"pq-cb fox",lang:"it",onClick:ev=>{let w=ev.target.closest(".w");setOpen(w?!0:!open);w||pqSay(it)}},pqTap(it),(open||show)&&LLh("span",{className:"pq-cen"},en)))}
 /* pick one: Completa, Ascolta e scegli, Scegli */
+/* the card with what to translate, find or say (ll-ask.css, the same in lessons and scenes) */
+function PQAsk({it,label,icon,lang,children}){return LLh("div",{className:"askc","data-k":it.type},LLh("span",{className:"askl "+(icon||"")},label||"Translate"),LLh("b",{lang:lang||"en"},children))}
 function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt==="ascolta",sc=it.fmt==="scegli",talk=sc&&it.line,first=sc&&it.first;
  (0,vn.useEffect)(()=>{let t=lis||talk?it.line:first?it.term:"";if(t){let k=setTimeout(()=>pqSay(t,.85),350);return()=>clearTimeout(k)}},[it.id]);
  let pick=o=>{if(x)return;setPk(o);done(o===it.answer);pqSay(it.say||it.line)};
@@ -319,7 +321,7 @@ function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt
  return LLh("div",{className:"pq-body"},
   lis&&LLh("div",{className:"pq-play"},LLh("button",{type:"button",className:"pq-playbig","aria-label":"Play",onClick:()=>pqSay(it.line,.85)},LLic("sound",40,2)),LLh("button",{type:"button",className:"pq-playslow",onClick:()=>pqSay(it.line,.55)},"slow")),
   talk&&(0,pi.jsx)(PQBubble,{it:it.line,en:it.lineEn,show:en}),
-  it.term?LLh("h3",{className:"pq-term",lang:it.tk==="Come si dice"?"en":"it"},LLh("span",{className:"pq-tk",lang:"it"},it.tk||"Cosa vuol dire"),LLh("span",{className:"pq-tw"},x&&it.tk!=="Come si dice"?pqTap(it.term):it.term)):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
+  it.term?(0,pi.jsx)(PQAsk,{it,label:it.tk==="when"?"When do you say this?":"",icon:it.tk==="when"?"when":"",lang:it.tk==="en"?"en":"it",children:x&&it.tk!=="en"?pqTap(it.term):it.term}):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
   full&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   LLh("div",{className:"pq-opts"+(sc?" col":"")},it.options.map((o,k)=>LLh(x?"div":"button",{key:o+k,type:x?void 0:"button",className:"pq-opt "+st(o),onClick:x?void 0:()=>pick(o)},sc&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term&&!it.tk?"":"ABC"[k]),x&&itOpts?pqTap(o):o))),
@@ -338,7 +340,7 @@ function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(
   x&&LLh("div",{className:"pq-fb "+(x.ok?"good":"bad")},LLh("b",null,x.ok?"Perfetto! Tutte le coppie giuste.":"Fatto! Le coppie sbagliate tornano presto.")))}
 /* Tocca la parola */
 function PQTocca({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
- return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.ask),
+ return LLh("div",{className:"pq-body"},(0,pi.jsx)(PQAsk,{it,label:"Tap the word",icon:"find",children:it.ask}),
   LLh("p",{className:"pq-tocca",lang:"it"},it.toks.map((t,k)=>x?LLh("span",{key:k,className:"pq-tw "+(k===it.ok?"ok":k===pk?"no":"")},pqTap(t)):LLh("button",{key:k,type:"button",className:"pq-tw",onClick:()=>{setPk(k);done(k===it.ok);pqSay(it.say)}},t))),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   (0,pi.jsx)(PQFb,{x,it,bad:"Quasi! È «"+it.toks[it.ok].replace(/[.,!?;:]/g,"")+"»."}))}
@@ -347,7 +349,7 @@ function PQWrite({it,x,done,en}){let[val,setVal]=(0,vn.useState)(""),[acc,setAcc
  let end=ok=>{done(ok);it.say&&pqSay(it.say)};
  let check=()=>{if(x||!val.trim())return;let g=val.trim(),ok=ans.some(a=>pqNorm(a)===pqNorm(g)),near=!ok&&ans.some(a=>pqFlat(a)===pqFlat(g));setAcc(near);end(ok||near)};
  return LLh("div",{className:"pq-body"},
-  LLh("h3",{className:"pq-h"},it.ask||(gap?"Scrivi la parola che manca.":`Come si dice «${it.cue}»?`)),
+  it.ask||!gap?(0,pi.jsx)(PQAsk,{it,children:it.ask||it.cue}):LLh("h3",{className:"pq-h"},"Scrivi la parola che manca."),
   gap&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
   (en||x||it.showEn)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   LLh("form",{className:"pq-write",onSubmit:k=>{k.preventDefault();check()}},LLh("input",{className:"pq-input"+(x?x.ok?" ok":" no":""),lang:"it",value:val,disabled:!!x,autoComplete:"off",autoCapitalize:"off",spellCheck:!1,"aria-label":"Your answer",placeholder:"Scrivi qui…",onChange:k=>setVal(k.target.value)}),!x&&LLh("button",{className:"pq-cta small",disabled:!val.trim()},"Controlla")),
@@ -358,7 +360,7 @@ function PQOrder({it,x,done}){let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>(
  /* stuck? show the sentence in the right order: it comes back soon */
  let show=()=>{if(x)return;let used=[],n=it.target.split(/\s+/).map(w=>{let k=tiles.findIndex(q=>!used.includes(q.k)&&q.t===w);used.push(k);return k});setO(n);setShown(!0);done(!1);pqSay(it.say)};
  let add=k=>{if(x||o.includes(k)||o.length>=need)return;let n=[...o,k];setO(n);pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say)},350)}};
- return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.head),
+ return LLh("div",{className:"pq-body"},(0,pi.jsx)(PQAsk,{it,children:it.head}),
   LLh("div",{className:"pq-line"},o.length?o.map(k=>x?LLh("span",{key:k,className:"pq-tile "+(x.ok?"ok":shown?"":"no")},pqTap(tiles[k].t)):LLh("button",{key:k,type:"button",className:"pq-tile",onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):null),
   LLh("div",{className:"pq-bank"},tiles.map(({t,k})=>LLh("button",{key:k,type:"button",className:"pq-tile"+(o.includes(k)?" ghost":""),disabled:!!x||o.includes(k),onClick:()=>add(k)},t))),
   !x&&LLh("button",{type:"button",className:"showans",onClick:show},"Show the answer"),
@@ -554,7 +556,7 @@ function LThing({id,onClose}){let x=LLKnow.get(id)||{},t=id[0],n=LLKnow.stage(id
   LLh("button",{type:"button",className:"ks-save"+(has?" on":""),"aria-pressed":has,onClick:()=>{has?LLKnow.drop(id):LLKnow.save(id,x.common||t==="p"?null:{it:data.it,en:data.en,ex:data.ex,exEn:data.exEn,form:data.form});setHas(!has)}},LLic(has?"check":"plus",17,2.2),has?"Saved":"Save"))})}
 /* three rows, then "More" */
 function LMore({rows}){let[all,setAll]=(0,vn.useState)(!1);return LLh("div",{className:"kl"},all?rows:rows.slice(0,3),rows.length>3&&LLh("button",{type:"button",className:"kl-more",onClick:()=>setAll(!all)},all?"Less":"More"))}
-function LGroup({title,rows,children}){return rows&&!rows.length?null:LLh("section",{className:"kg"},LLh("h2",null,title),rows?(0,pi.jsx)(LMore,{rows}):children)}
+function LGroup({title,n,rows,children}){return rows&&!rows.length?null:LLh("section",{className:"kg"},LLh("h2",null,title,n&&LLh("span",null,n)),rows?(0,pi.jsx)(LMore,{rows}):children)}
 /* the top of the three pages */
 function LTop({t}){let S=LLProgress.sum(t),T=LLTYPE[t];return LLh(pi.Fragment,null,
  (0,pi.jsx)(ae,{href:"/words",className:"kback",children:[LLh("svg",{key:"i",viewBox:"0 0 24 24",width:18,height:18,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true"},LLh("path",{d:"m15 6-6 6 6 6"})),"Italian"]}),
@@ -572,7 +574,7 @@ function LKnown({t}){let{state:e,touch}=oe(),[open,setOpen]=(0,vn.useState)(null
  if(fresh.length)G.unshift({k:"new",name:"From your stories",list:fresh});
  let one=t==="w"?"word":"phrase",S=G.find(g=>g.k===grp);
  return LLh("div",{className:"wrap kp"},(0,pi.jsx)(LTop,{t}),
-  [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,rows:of(n).map(row)},n)),
+  [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,n:of(n).length,rows:of(n).map(row)},n)),
   (0,pi.jsx)(LGroup,{title:"Still to come",rows:G.map(g=>LLh("button",{key:g.k,type:"button",onClick:()=>setGrp(g.k)},LLh("span",null,LLh("b",null,g.name),LLh("small",null,g.list.length," ",one,g.list.length>1&&"s")),LLh("span",{className:"kl-c"},llChev())))}),
   S&&(0,pi.jsx)(Sheet,{onClose:()=>setGrp(null),children:LLh("div",{className:"ks"},LLh("h2",null,S.name),LLh("p",{className:"ks-sub"},"They come to Practise by themselves."),LLh("div",{className:"kl"},S.list.map(row)))}),
   open&&(0,pi.jsx)(LThing,{id:open,onClose:()=>{setOpen(null);touch()}}))}
@@ -582,7 +584,7 @@ function LGrammar(){let[step,setStep]=(0,vn.useState)(null),[path,setPath]=(0,vn
  let row=x=>LLh("button",{key:x.step.id,type:"button",onClick:()=>setStep(x.step.id)},LLh("span",null,LLh("b",null,x.step.name),LLh("small",{lang:"it"},llGWords(x.step))),x.stage>0?(0,pi.jsx)(LDots,{t:"g",n:x.stage}):LLh("span",{className:"kl-c"},llChev()));
  let soon=O.filter(x=>x.stage===0||x===next);
  return LLh("div",{className:"wrap kp"},(0,pi.jsx)(LTop,{t:"g"}),
-  [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,rows:O.filter(x=>x.stage===n).map(row)},n)),
+  [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,n:O.filter(x=>x.stage===n).length,rows:O.filter(x=>x.stage===n).map(row)},n)),
   (0,pi.jsx)(LGroup,{title:soon.length?"Next":"The whole path",children:LLh("div",{className:"kl"},soon.map(row),LLh("button",{type:"button",className:"kl-more",onClick:()=>setPath(!0)},"See the whole path"))}),
   path&&(0,pi.jsx)(Sheet,{onClose:()=>setPath(!1),children:LLh("div",{className:"ks"},LLh("h2",null,"The whole path"),LLh("p",{className:"ks-sub"},`All ${O.length} steps, in the order you meet them.`),
    LLh("ol",{className:"kpath"},O.map(x=>LLh("li",{key:x.step.id,className:x.stage===3?"m":x.stage>0?"s":""},LLh("button",{type:"button",onClick:()=>{setPath(!1);setStep(x.step.id)}},LLh("i",null,x.stage===3?LLic("check",15,2.4):x.n),LLh("span",null,LLh("b",null,x.step.name),LLh("small",{lang:"it"},llGWords(x.step))),x.stage>0?(0,pi.jsx)(LDots,{t:"g",n:x.stage}):x===next?LLh("em",null,"Next"):null)))))}),
@@ -598,27 +600,26 @@ function LStepSheet({id,onClose}){let[go,setGo]=(0,vn.useState)(!1),O=LLGrammar.
 var LLLOOKS=["Adventurer","Scholar","Ice Explorer","Chef","Pizzaiolo","Scientist","Virus Hunter","Doctor","Racer","Jungle Explorer","Ranger","Pilot","Captain","Pirate","Wizard","Knight","Astronaut","Poet","Royal","Centurion"];
 function llLookOpen(e,n){llStateNow=e||llStateNow;if(n==="Adventurer"||n==="Scholar")return!0;if(n==="Centurion")return!!llStateNow&&llStreakInfo(llStateNow).best>=100;return LLFinds.lookOpen(n)}
 /* ===== LinguaLecta: animals (14 Dec 2026). Another animal can replace the fox. Locked = grey silhouette + "?".
-   Unlock: Fox from the start · Arctic Fox at 20 words · then each milestone gives 1 pick from its group of 3 (courses: 4):
-   10/15 days in a row · 10/20/30/40 courses · legendary creatures 30/60/90 days in a row.
+   Unlock: Fox from the start · Arctic Fox at 20 words · then each milestone gives 1 pick from its group:
+   10/15 days in a row · every 5 full scenes of Italian in Action (list and number: ll-scenes.js) · legendary creatures 30/60/90 days in a row.
    Storage: lingualecta:animals (picked keys), lingualecta:animal (main animal). ===== */
 var LLANIM={"fox": "<svg width=\"100%\" height=\"100%\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"Fox\"><g transform=\"translate(14 13) scale(0.0857142857)\"><g transform=\"translate(-509 25)\">\n    <path fill=\"#ef760d\" d=\"M856 205 C791 107 699 22 652 16 C641 12 634 18 628 31 C583 113 580 238 620 346 L545 438 Q541 443 546 445 Q570 449 588 459 Q558 474 547 494 Q542 499 549 500 C578 506 591 519 612 547 C684 643 799 721 903 753 Q927 761 946 755 C1059 721 1172 642 1244 548 C1264 519 1282 506 1308 500 Q1315 498 1310 492 Q1297 474 1270 459 Q1290 449 1312 445 Q1317 444 1312 437 L1239 346 C1275 238 1279 110 1233 31 C1226 18 1217 12 1207 17 C1157 24 1070 108 1009 205 Q932 192 856 205 Z\"/>\n    <path fill=\"#552702\" d=\"M658 69 Q723 104 787 215 Q718 235 651 285 C630 214 632 134 658 69 Z M1201 69 Q1228 134 1222 202 Q1220 248 1208 285 Q1143 235 1078 215 Q1136 107 1201 69 Z\"/>\n    <path fill=\"#fdf1e2\" d=\"M645 494 C695 505 744 519 789 521 C845 524 895 561 928 583 C961 561 1011 524 1067 521 C1112 519 1164 505 1208 494 C1212 511 1176 573 1131 621 C1069 687 990 743 944 754 Q928 758 913 754 C849 736 774 684 722 626 C681 581 654 532 645 494 Z\"/>\n    <g fill=\"#482101\">\n      <path d=\"M728 301 C754 277 799 271 837 289 C848 294 861 303 863 311 C865 318 857 324 850 319 C811 293 772 295 733 311 C726 314 724 308 728 301 Z\"/>\n      <path d=\"M982 307 C988 303 994 308 1002 307 C1032 297 1068 266 1094 268 C1108 269 1122 278 1128 289 Q1130 296 1123 293 C1111 286 1101 281 1087 285 C1052 296 1022 321 997 328 C986 332 980 323 979 316 Q979 310 982 307 Z\"/>\n      <rect x=\"645\" y=\"394\" width=\"60\" height=\"30\" rx=\"8\"/>\n      <rect x=\"1151\" y=\"394\" width=\"57\" height=\"30\" rx=\"8\"/>\n      <path d=\"M882 404 Q928 374 975 404 L969 426 Q928 399 887 426 Z\"/>\n      <path d=\"M928 531 C955 531 982 539 984 553 C986 570 956 592 935 598 Q928 601 921 598 C899 592 871 572 870 555 C869 539 899 531 928 531 Z\"/>\n      <circle cx=\"809\" cy=\"419\" r=\"34\"/>\n      <circle cx=\"1056\" cy=\"419\" r=\"34\"/>\n    </g>\n    <g fill=\"none\" stroke=\"#482101\" stroke-width=\"20\">\n      <circle cx=\"791\" cy=\"422\" r=\"91\"/>\n      <circle cx=\"1065\" cy=\"422\" r=\"91\"/>\n    </g>\n    <g fill=\"#fffaf4\">\n      <circle cx=\"823\" cy=\"405\" r=\"8.5\"/>\n      <circle cx=\"1070\" cy=\"406\" r=\"8.5\"/>\n    </g>\n    <g fill=\"none\" stroke=\"#482101\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n      <path d=\"M928 595 V645\" stroke-width=\"13\"/>\n      <path d=\"M848 619 C864 641 895 650 924 645 C978 649 1020 610 1047 575\" stroke-width=\"14\"/>\n      <path d=\"M1034 569 Q1048 567 1057 582\" stroke-width=\"9\"/>\n    </g>\n  </g></g></svg>", "arctic_fox": "<img src=\"images/animals/arctic_fox.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "pug": "<img src=\"images/animals/pug.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "wolf": "<img src=\"images/animals/wolf.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "rhino": "<img src=\"images/animals/rhino.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "elephant": "<img src=\"images/animals/elephant.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "tiger": "<img src=\"images/animals/tiger.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "jaguar": "<img src=\"images/animals/jaguar.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "dragon": "<img src=\"images/animals/dragon.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "kraken": "<img src=\"images/animals/kraken.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">", "griffin": "<img src=\"images/animals/griffin.svg\" alt=\"\" draggable=\"false\" loading=\"lazy\">"};
-var LLANIMALS=[["fox", "Fox", "La volpe", "start"], ["arctic_fox", "Arctic Fox", "La volpe artica", "first"], ["wolf", "Wolf", "Il lupo", "streak"], ["pug", "Pug", "Il carlino", "streak"], ["rhino", "Rhino", "Il rinoceronte", "courses"], ["elephant", "Elephant", "L'elefante", "courses"], ["tiger", "Tiger", "La tigre", "courses"], ["jaguar", "Jaguar", "Il giaguaro", "courses"], ["dragon", "Dragon", "Il drago", "fantasy"], ["kraken", "Kraken", "Il kraken", "fantasy"], ["griffin", "Griffin", "Il grifone", "fantasy"]];
+var LLANIMALS=[["fox", "Fox", "La volpe", "start"], ["arctic_fox", "Arctic Fox", "La volpe artica", "first"], ["wolf", "Wolf", "Il lupo", "streak"], ["pug", "Pug", "Il carlino", "streak"], ...LLScenes.ANIMALS.map(a=>[...a,"scenes"]), ["dragon", "Dragon", "Il drago", "fantasy"], ["kraken", "Kraken", "Il kraken", "fantasy"], ["griffin", "Griffin", "Il grifone", "fantasy"]];
 var LLAGRP={first:{need:[20],what:"words mastered",how:"Master your first 20 words and the Arctic Fox joins you.",go:"/mywords",btn:"Practise words"},
  streak:{need:[10,15],what:"days in a row",how:"Keep a 10-day streak, then choose 1 of these 2.",go:"/",btn:"Today's lesson"},
- courses:{need:[10,20,30,40],what:"courses",how:"Finish 10 full courses, then choose 1 of these 4.",go:"/library",btn:"Find a course"},
+ scenes:{need:LLScenes.ANIMALS.map((a,i)=>(i+1)*LLScenes.EVERY),what:"full scenes",page:"scenes/",btn:"Italian in Action"},
  fantasy:{need:[30,60,90],what:"days in a row",how:"Keep a 30-day streak, then choose your first legendary creature.",go:"/",btn:"Today's lesson"}};
-function llCoursesDone(){return window.LLCourses.filter(k=>llSum(k.id).all).length}
-function llAniHave(e,g){return g==="first"?LLKnow.counts("w").mastered:g==="streak"||g==="fantasy"?llStreakInfo(e).best:g==="courses"?llCoursesDone():0}
+function llAniHave(e,g){return g==="first"?LLKnow.counts("w").mastered:g==="streak"||g==="fantasy"?llStreakInfo(e).best:g==="scenes"?LLScenes.count():0}
 function llAniPicked(){try{let a=JSON.parse(localStorage.getItem("lingualecta:animals")||"[]");return Array.isArray(a)?a:[]}catch{return[]}}
-/* the animals of a group that were chosen there; animals won with scenes do not use up a choice */
-function llAniOwn(g){let s=LLScenes.state().animals;return llAniPicked().filter(k=>!s.includes(k)&&(LLANIMALS.find(x=>x[0]===k)||[])[3]===g).length}
+/* the animals of a group that the learner already has */
+function llAniOwn(g){return llAniPicked().filter(k=>(LLANIMALS.find(x=>x[0]===k)||[])[3]===g).length}
 function llAniPick(k){try{let a=llAniPicked();a.includes(k)||a.push(k);localStorage.setItem("lingualecta:animals",JSON.stringify(a))}catch{}}
 function llAniMain(){try{return localStorage.getItem("lingualecta:animal")||"fox"}catch{return"fox"}}
 function llAniSetMain(k){try{k==="fox"?localStorage.removeItem("lingualecta:animal"):localStorage.setItem("lingualecta:animal",k)}catch{}}
 function llAniOpen(e,k){let a=LLANIMALS.find(x=>x[0]===k);if(!a)return!1;if(a[3]==="start")return!0;if(a[3]==="first")return llAniHave(e,"first")>=20;return llAniPicked().includes(k)}
 function llAniPicks(e,g){let G=LLAGRP[g];if(!G||g==="first")return 0;let have=llAniHave(e,g),reached=G.need.filter(n=>have>=n).length,used=llAniOwn(g);return Math.max(0,reached-used)}
 function llAniNext(e,g){let G=LLAGRP[g],have=llAniHave(e,g);return G.need.find(n=>have<n)||G.need[G.need.length-1]}
-function llAniHow(e,g,need){let n=llAniOwn(g);return g==="first"?"Master 20 words to unlock this animal.":g==="streak"?`Keep a ${need}-day streak to be able to choose this animal.`:g==="courses"?`Finish ${need} full courses to be able to choose this animal.`:n?`Keep a ${need}-day streak to be able to choose this creature.`:"Keep a 30-day streak to be able to choose your first legendary creature."}
+function llAniHow(e,g,need){let n=llAniOwn(g);return g==="first"?"Master 20 words to unlock this animal.":g==="streak"?`Keep a ${need}-day streak to be able to choose this animal.`:g==="scenes"?`Play ${need} full scenes in Italian in Action to be able to choose this animal.`+(LLScenes.count()?` You played ${LLScenes.count()}.`:""):n?`Keep a ${need}-day streak to be able to choose this creature.`:"Keep a 30-day streak to be able to choose your first legendary creature."}
 function LAnimalDetail({e,k,main,onMain,onPick,onClose}){let[buy,setBuy]=(0,vn.useState)(!1),a=LLANIMALS.find(x=>x[0]===k),g=a[3],G=LLAGRP[g],on=llAniOpen(e,k),pk=!on&&llAniPicks(e,g)>0,have=G?llAniHave(e,g):0,need=G?llAniNext(e,g):0,grp=LLANIMALS.filter(x=>x[3]===g);
  let row=grp.length>1&&LLh("div",{className:"ds2-anirow"},grp.map(x=>{let o=llAniOpen(e,x[0]);return LLh("span",{key:x[0],className:"ds2-animini"+(o?"":" locked")+(x[0]===k?" me":"")},LLsvg(LLANIM[x[0]],"ds2-anisvg"),LLh("b",null,x[1]))}));
  return LLh("div",{className:"modal-back",onClick:onClose},LLh("div",{className:"card modal ds2-detail ds2-anidet",role:"dialog","aria-label":a[1],onClick:x=>x.stopPropagation()},
@@ -627,7 +628,7 @@ function LAnimalDetail({e,k,main,onMain,onPick,onClose}){let[buy,setBuy]=(0,vn.u
   LLh("h2",null,a[1]),LLh("p",{className:"muted ds2-anit"},a[2]),
   on?LLh("div",{className:"ds2-wear"},main===k?LLh("span",{className:"ds2-wearing"},"Your animal"):LLh("button",{type:"button",className:"ds2-wbtn",onClick:()=>onMain(k)},"Make it my animal"))
   :pk?LLh("div",{className:"ds2-anipk"},LLh("p",null,"You reached ",have," ",G.what,"! Choose 1 of these:"),row,LLh("button",{type:"button",className:"ds2-wbtn",onClick:()=>onPick(k)},"Choose the ",a[1]))
-  :LLh("div",{className:"ds2-anihow"},LLh("p",null,llAniHow(e,g,need)),(0,pi.jsx)(ae,{href:G.go,className:"btn sm",children:G.btn}),LLh("button",{type:"button",className:"ds2-buy",onClick:()=>setBuy(!0)},"Get it now · $1.50"),buy&&LLh("p",{className:"small muted"},"Payments are coming soon."))))}
+  :LLh("div",{className:"ds2-anihow"},LLh("p",null,llAniHow(e,g,need)),G.page?LLh("a",{href:G.page,className:"btn sm"},G.btn):(0,pi.jsx)(ae,{href:G.go,className:"btn sm",children:G.btn}),LLh("button",{type:"button",className:"ds2-buy",onClick:()=>setBuy(!0)},"Get it now · $1.50"),buy&&LLh("p",{className:"small muted"},"Payments are coming soon."))))}
 function llEsc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function llCStarted(id){let s=llSum(id);return!!s&&s.any}
 var llStateNow=null;
@@ -912,12 +913,12 @@ function LPhraseDay({p}){let{touch}=oe(),[open,setOpen]=(0,vn.useState)(!1),[pla
   open&&LLh("p",{className:"pd-en"},p.en),
   LLh("span",{className:"pd-foot"},open?null:LLh("span",{className:"pd-hint"},"Tap to translate"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),"aria-pressed":saved,onClick:()=>{saved?LLKnow.drop(p.id):LLKnow.save(p.id);setSaved(!saved);touch()}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))}
 /* ===== LinguaLecta: a milestone opens a new animal → confetti + choose 1 of 2-3 (14 Dec 2026) ===== */
-var LLCHEER_K={first:"WORDS MASTERED",streak:"DAYS IN A ROW",courses:"COURSES FINISHED",fantasy:"DAYS IN A ROW"};
+var LLCHEER_K={first:"WORDS MASTERED",streak:"DAYS IN A ROW",scenes:"FULL SCENES",fantasy:"DAYS IN A ROW"};
 function llCheerSeen(){try{return JSON.parse(localStorage.getItem("lingualecta:anicheer")||"{}")||{}}catch{return{}}}
 function llCheerMark(g,n){try{let o=llCheerSeen();o[g]=n;localStorage.setItem("lingualecta:anicheer",JSON.stringify(o))}catch{}}
 function llCheerDue(e){let seen=llCheerSeen();
  if(llAniHave(e,"first")>=20&&!seen.first)return{g:"first",n:1,at:20,opts:["arctic_fox"]};
- for(let g of["streak","courses","fantasy"]){let G=LLAGRP[g],have=llAniHave(e,g),reached=G.need.filter(n=>have>=n).length;if(reached>(seen[g]||0)&&llAniPicks(e,g)>0){let opts=LLANIMALS.filter(x=>x[3]===g&&!llAniPicked().includes(x[0])).map(x=>x[0]).slice(0,3);if(opts.length)return{g,n:reached,at:G.need[reached-1],opts}}}
+ for(let g of["streak","scenes","fantasy"]){let G=LLAGRP[g],have=llAniHave(e,g),reached=G.need.filter(n=>have>=n).length;if(reached>(seen[g]||0)&&llAniPicks(e,g)>0){let opts=LLANIMALS.filter(x=>x[3]===g&&!llAniPicked().includes(x[0])).map(x=>x[0]).slice(0,3);if(opts.length)return{g,n:reached,at:G.need[reached-1],opts}}}
  return null}
 function LConfetti(){let r=(0,vn.useRef)(null);(0,vn.useEffect)(()=>{let cv=r.current;if(!cv)return;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch{}
  let W=cv.width=cv.offsetWidth*2,H=cv.height=cv.offsetHeight*2,x=cv.getContext("2d"),C=["#c4561f","#f2c45c","#2f6b3f","#3f7fa3","#e2352a","#9a6be0","#ffffff"],P=Array.from({length:150},(_,i)=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.38,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.02-H*.006,s:6+Math.random()*10,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length],t:Math.random()<.3})),raf,t0=performance.now();
@@ -940,12 +941,12 @@ function LAniCelebrate(){let{state:E,ready:R}=oe(),[due,setDue]=(0,vn.useState)(
   LLh("button",{type:"button",className:"llc-go",disabled:!sel,onClick:()=>sel&&pick(sel)},sel?(first?"Welcome the ":"Choose the ")+llAniName(sel):"Tap an animal"),
   !first&&LLh("button",{type:"button",className:"llc-later",onClick:close},"Choose later in Discoveries")))}
 /* ===== LinguaLecta: streak page (tap the flame on Home), freezes and the "Bentornato" note (14 Dec 2026) ===== */
-var LLSTREAKR=[[3,"Prima scintilla","Your first spark."],[7,"Fiamma d'oro","A gold flame and your first streak freeze."],[10,"Choose an animal","Wolf, Hyena or Forest Hog."],[15,"Second animal","One of the two that are left."],[20,"Third animal","The last one of the group."],[30,"Legendary creature","Dragon, Kraken or Griffin, and a blue flame."],[60,"Second legendary","One of the two that are left."],[90,"Third legendary","The last legendary creature."],[100,"Fiamma viola","A purple flame and the Centurion look."],[365,"Un anno intero","A golden laurel on your profile."]];
+var LLSTREAKR=[[3,"Prima scintilla","Your first spark."],[7,"Fiamma d'oro","A gold flame and your first streak freeze."],[10,"Choose an animal","Wolf or Pug."],[15,"Second animal","The one that is left."],[30,"Legendary creature","Dragon, Kraken or Griffin, and a blue flame."],[60,"Second legendary","One of the two that are left."],[90,"Third legendary","The last legendary creature."],[100,"Fiamma viola","A purple flame and the Centurion look."],[365,"Un anno intero","A golden laurel on your profile."]];
 function LStreakPage({e,onClose}){let I=llStreakInfo(e),n=I.n,best=I.best,fk=llFlameKind(n),t=new Date,mon=new Date(t);mon.setDate(t.getDate()-(t.getDay()+6)%7);
  (0,vn.useEffect)(()=>{let f=x=>x.key==="Escape"&&onClose();window.addEventListener("keydown",f);return()=>window.removeEventListener("keydown",f)},[onClose]);
  let L=["L","M","M","G","V","S","D"],today=llDayKey(t);
  let week=L.map((l,k)=>{let d=new Date(mon);d.setDate(mon.getDate()+k);let key=llDayKey(d),on=I.S.has(key),fr=I.frozen.has(key),isT=key===today;return LLh("li",{key:k,className:"lsp-day"+(on?" on":"")+(fr?" fr":"")+(isT?" today":"")},LLh("span",{className:"lsp-dot"},on?LLsvg(llFlameSvg(fk==="grey"?"orange":fk,18),"lsp-dfl"):fr?LLsvg(LLSNOW,"lsp-dfl"):null),LLh("span",{className:"lsp-l"},l))});
- let nx=LLSTREAKR.find(r=>r[0]>best),togo=nx?Math.max(1,nx[0]-n):0,grp=nx?(nx[0]<=20&&nx[0]>=10?"streak":nx[0]>=30&&nx[0]<=90?"fantasy":""):"",anis=grp?LLANIMALS.filter(x=>x[3]===grp&&!llAniPicked().includes(x[0])).map(x=>x[0]):[];
+ let nx=LLSTREAKR.find(r=>r[0]>best),togo=nx?Math.max(1,nx[0]-n):0,grp=nx?(nx[0]<=15&&nx[0]>=10?"streak":nx[0]>=30&&nx[0]<=90?"fantasy":""):"",anis=grp?LLANIMALS.filter(x=>x[3]===grp&&!llAniPicked().includes(x[0])).map(x=>x[0]):[];
  return LLh("div",{className:"lsp-back",role:"dialog","aria-label":"Your streak"},LLh("div",{className:"lsp"},
   LLh("button",{type:"button",className:"lsp-x","aria-label":"Close",onClick:onClose},"✕"),
   LLh("div",{className:"lsp-hero"},LLsvg(llFlameSvg(fk,70),"lsp-big"),LLh("b",{className:"lsp-n"},n),LLh("span",{className:"lsp-sub"},"giorni di fila · days in a row")),

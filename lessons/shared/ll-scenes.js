@@ -50,14 +50,15 @@ TOPICS.forEach(function(t){ t.list = BIG.filter(function(s){ return s.topic === 
 function of(course){ return ALL.filter(function(s){ return s.c.id === course; }); }
 
 /* ---------- what the learner did ----------
-   lingualecta:action = { played:{ key: day }, won:[10,20…], freezes:[day…], animals:[…], topic:"eat" } */
+   lingualecta:action = { played:{ key: day }, freezes:[day…], topic:"eat" } */
 var KEY = "lingualecta:action";
 function read(k){ try{ return JSON.parse(localStorage.getItem(k)) || {}; }catch(e){ return {}; } }
-function state(){ var s = read(KEY); s.played = s.played || {}; s.won = s.won || []; s.freezes = s.freezes || []; s.animals = s.animals || []; return s; }
+function state(){ var s = read(KEY); s.played = s.played || {}; s.freezes = s.freezes || []; return s; }
 function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
 function day(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function played(s){ return !!state().played[s.k]; }
-function count(){ var p = state().played; return ALL.filter(function(s){ return p[s.k]; }).length; }
+/* full scenes only: they are what the Italian in Action page shows and what earns the animals. The miniscene belongs to its lesson */
+function count(){ var p = state().played; return BIG.filter(function(s){ return p[s.k]; }).length; }
 function did(c){ return window.LLFinds.count(c.id); }
 function full(c){ return window.LLFinds.full(c.id); }
 function known(c){ return did(c) * 3 >= c.lessons.length; }   /* at least one third done */
@@ -67,20 +68,21 @@ function recommended(){
   function r(s){ return full(s.c) ? 0 : 1; }
   return a.map(function(s, i){ return [r(s), i, s]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; }).map(function(x){ return x[2]; });
 }
-/* a scene counts once. Every tenth one gives a reward: in turn a streak freeze (10, 30…) and an animal (20, 40…) */
-function rewardAt(n){ return n % 20 === 10 ? "freeze" : "animal"; }
+/* every fifth full scene gives a reward: one of these animals (the user's own drawings) as long as there are any, after that a streak freeze.
+   These animals are won nowhere else; Discoveries reads this list too: [images/animals/<key>.svg, English, Italian]. A scene counts once */
+var EVERY = 5, ANIMALS = [["rhino", "Rhino", "Il rinoceronte"], ["elephant", "Elephant", "L'elefante"], ["tiger", "Tiger", "La tigre"], ["jaguar", "Jaguar", "Il giaguaro"]];
+function rewardAt(n){ return n <= EVERY * ANIMALS.length ? "animal" : "freeze"; }
 function finish(s){
   var x = state(), first = !x.played[s.k]; x.played[s.k] = day(); save(x);
   LLKnow.today();
-  var n = count(); if(!first || n % 10 || x.won.includes(n)) return null;
-  x.won.push(n); if(rewardAt(n) === "freeze") x.freezes.push(day()); save(x);
+  var n = count(); if(!first || !s.big || n % EVERY) return null;
+  if(rewardAt(n) === "freeze"){ x.freezes.push(day()); save(x); }
   return { n:n, kind:rewardAt(n) };
 }
-/* the animals you can win here: the user's own drawings that the learner does not have yet, three at a time */
-var ANIMALS = [["pug", "Pug"], ["wolf", "Wolf"], ["elephant", "Elephant"], ["tiger", "Tiger"], ["jaguar", "Jaguar"], ["rhino", "Rhino"]];
+/* the animals to choose from: those the learner does not have yet, three at a time. Closed without choosing? Then the app asks again */
 function have(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:animals") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function animals(){ var h = have(); return ANIMALS.filter(function(a){ return !h.includes(a[0]); }).slice(0, 3); }
-function takeAnimal(k){ var h = have(), x = state(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); if(!x.animals.includes(k)) x.animals.push(k); save(x); }
+function takeAnimal(k){ var h = have(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); }
 
 /* ---------- the phrases of the scenes are in the shared memory (ll-know.js), like every word and grammar step. learned(phrases, what went well): right = "Started" (or one step further on another day), wrong = it comes back in Practise ---------- */
 var K = window.LLKnow;
@@ -98,6 +100,6 @@ function find(q){
     .filter(Boolean).sort(function(a, b){ return b[0] - a[0]; }).map(function(x){ return x[1]; });
 }
 window.LLScenes = { ALL:ALL, BIG:BIG, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
-  of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
+  of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, EVERY:EVERY, ANIMALS:ANIMALS, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
   learned:learned, find:find };
 })();
