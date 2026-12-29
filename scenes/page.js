@@ -1,9 +1,9 @@
 /* LinguaLecta: the Italian in Action page, and playing a scene on it.
    scenes/                          the page
    scenes/?s=pizza/margherita       opens that scene (from the Library, Home or the course page)
-   scenes/?s=…&from=lesson          straight from a lesson: starts at once, and goes back to that lesson afterwards
+   scenes/?s=…&from=lesson          from a lesson or the course page (from=course): only the scene, never this page. It starts at once and goes back to that lesson or course afterwards
    from = where the close button and "Done" go back to: lesson, course, library, italian. Without it: this page */
-const page = $("#page"), Q = new URLSearchParams(location.search), FROM = Q.get("from"), IMG = "../";
+const page = $("#page"), Q = new URLSearchParams(location.search), FROM = Q.get("from"), ASKED = LS.BY[Q.get("s")], DIRECT = ASKED && (FROM === "lesson" || FROM === "course"), IMG = "../";
 const CHEV = ic('<path d="m9 6 6 6-6 6"/>', 16);
 /* on the cards: the light copy of a photo (images/small/), or the big one when there is none */
 const thumb = src => `<img src="${IMG + src.replace(/^images\/([\w-]+)\.(avif|jpg)$/, "images/small/$1.avif")}" data-full="${IMG + src}" alt="">`;
@@ -53,8 +53,8 @@ const allHTML = () => { const n = LS.count(), P = LS.state().played, L = LS.BIG.
    A miniscene (after a lesson) and the big scene of a finished course start at once. The others first show which course they belong to */
 const knows = s => !s.big || LS.full(s.c);
 const goBack = s => ({ lesson: `../lessons/${s.c.dir}/?l=${s.big ? s.c.lessons[s.c.lessons.length - 1][0] : s.lesson}&then=1`, course: `../lessons/${s.c.dir}/?course=1`, library: "../?go=library", italian: "../?go=words", home: "../" })[FROM];
-/* leave = after a scene that came from another page */
-const leave = s => { const to = goBack(s); if (to) location.href = to; else { history.replaceState(null, "", location.pathname); draw(); } };
+/* leave = after a scene that came from another page. "replace": the back button of the phone does not open the scene again */
+const leave = s => { const to = goBack(s); if (to) location.replace(to); else { history.replaceState(null, "", location.pathname); draw(); } };
 function open(s, live = true) {
   if (knows(s)) return play(s, live);
   const d = LS.did(s.c), n = s.c.lessons.length;
@@ -76,7 +76,7 @@ async function before(s) {
 async function play(s, live) {
   if (away) away(); $$(".scin").forEach(x => x.remove());
   const o = el('<div class="scin" role="dialog" aria-modal="true"></div>'); if (s.big) o.classList.add("now"); o.setAttribute("aria-label", s.it); document.body.append(o); document.body.classList.add("lock");
-  const shut = () => { o.remove(); document.body.classList.remove("lock"); };
+  const shut = () => { if (DIRECT) return; o.remove(); document.body.classList.remove("lock"); };   /* from a course the scene stays until the course is back, so this page is never seen */
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
   const S = SCENES[s.k], from = fromLine(s), ids = S.steps.map((_, i) => `x:${s.k}#${i}`), steps = [...S.steps];
   if (!s.big) { const b = await before(s); if (b) { steps.splice(4, 0, b.f); ids.splice(4, 0, b.id); } }
@@ -98,5 +98,5 @@ function reward(r, done) {
   k.onclick = () => { if (a) LS.takeAnimal(a); o.remove(); document.body.classList.remove("lock"); done(); };
 }
 
-draw();
-{ const s = LS.BY[Q.get("s")]; if (s) { if (FROM === "lesson") play(s, false); else open(s, false); } }
+if (DIRECT) { $(".tabbar").remove(); play(ASKED, false); }
+else { draw(); if (ASKED) open(ASKED, false); }

@@ -374,9 +374,10 @@ function sceneOffer(s){
   return `<div class="proffer scoffer" id="prOffer">
     <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">${s.big ? FOX_ASK_BIG : FOX_ASK}</div></div>
     <h3 lang="it">${esc(s.it)}</h3>
-    <p class="prsub">About ${s.min} min</p>
+    <p class="prsub">About ${s.min} min${s.big ? " · optional" : ""}</p>
     <a class="go blue" id="scYes" href="${sceneURL(s, "lesson")}">Yes, let's go!</a>
     <button class="go ghost" id="prNo">No, thanks <span class="arr" aria-hidden="true">→</span></button>
+    ${s.big ? `<p class="sclater">You can always find it later in Italian in Action.</p>` : ""}
   </div>`;
 }
 function sceneCard(s){
