@@ -1,0 +1,78 @@
+/* LinguaLecta: the look of the parts that lessons and scenes share (lessons/shared/ll-parts.css, the code: ll-parts.js).
+   Loaded before ll-lesson.css and before scenes/scenes.css. Change it here, and it changes in both, so they stay exactly the same. */
+
+/* ---------- a word you can tap ---------- */
+.w{border-radius:4px;transition:background .15s;cursor:pointer}
+.w:active,.w.hl{background:rgba(127,184,207,.35)}
+
+/* ---------- the card of a word ---------- */
+@keyframes fadein{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sheet-back{position:fixed;inset:0;z-index:70;background:rgba(20,15,10,.28);animation:fadein .15s ease both;opacity:0}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;text-align:left;max-width:480px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(40,25,10,.2);animation:sheetup .18s ease-out both;max-height:82vh;overflow:auto}
+@keyframes sheetup{from{opacity:0;transform:translateY(14px)}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:-6px auto 12px}
+.sheet .sw{display:flex;align-items:center;gap:12px}
+.sheet .sw b{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sheet .sen{font-size:18px;margin:4px 0 2px}
+.sheet .slem{font-size:14px;color:var(--muted)}
+.sheet .sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sheet .sbtn{min-height:0;align-self:auto;color:inherit;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600}
+.sheet .sbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.sheet .sbtn[disabled]{opacity:.65;cursor:default}
+.sheet .round{width:42px;height:42px;border-radius:50%;border:0;background:#f1ebe2;display:grid;place-items:center;flex:none}
+.sheet .round svg{width:20px;height:20px}
+.sheet .tense-en{font-size:14px;color:var(--muted);margin:0 0 10px}
+.sheet .sw b.vlemma{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:28px}
+.sheet .tseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f1ead9;border-radius:14px;padding:4px;margin:16px 0 8px}
+.sheet .tseg button{border:0;background:none;border-radius:11px;padding:10px 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.sheet .tseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.16)}
+/* verb forms: one line per person, Italian on the left, English on the right */
+.sheet .vlist{display:flex;flex-direction:column;margin-top:4px}
+.sheet .vrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:center;min-height:46px;padding:8px 12px;border:0;border-bottom:1px solid #efe6d8;background:none;text-align:left;color:var(--ink)}
+.sheet .vrow:last-child{border-bottom:0}
+.sheet .vr-it{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:baseline}
+.sheet .vrow small{font-size:14px;color:var(--muted)}
+.sheet .vrow b{font-size:17px;font-weight:600;line-height:1.25}
+.sheet .vr-en{font-size:15px;line-height:1.3;color:var(--muted)}
+.sheet .vrow.hit{background:#fbeee6;border-radius:12px;border-bottom-color:transparent}
+.sheet .vrow.hit b{color:var(--accent)}
+
+/* ---------- an answer, and what you read after it ---------- */
+.qopt{min-height:54px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 6px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .15s,background .2s,border-color .2s,opacity .2s}
+.qopt:active{transform:scale(.97)}
+.qopt[disabled]{cursor:default}
+.sndb{border:0;background:none;color:inherit;padding:10px;margin:-10px 0;display:grid;cursor:pointer}
+.qopt.right{background:#e3f0e3;border-color:#2f6b3f;color:#2f6b3f}
+.qopt.wrong{background:#fbe9df;border-color:#9a3412;color:#9a3412}
+.qfb{margin:14px 0 4px;padding:14px 16px;border-radius:16px;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.qfb b{display:block;margin-bottom:2px}
+.qfb.good{background:#e3f0e3;color:#2f6b3f}
+.showans{display:block;width:max-content;min-height:44px;margin:16px auto 0;padding:0 20px;border:1.5px solid #e2d7c4;border-radius:14px;background:#fffcf6;color:#5c5046;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.showans:active{background:#f1e8d8}
+
+/* ---------- Ascolta e abbina: sounds on the left, words on the right. All found: every pair side by side ---------- */
+.abb{font-size:18px;line-height:1.55;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+.abb>div{display:flex;flex-direction:column;gap:12px}
+.qopt.abbt{min-height:60px;font-weight:500}
+.qopt.abbt.right{opacity:.6}
+.qopt.abbt.sel{background:#ebe8e3;border-color:#5f5953;color:#1f1a15}
+.qopt.snd{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--accent)}
+.qopt.snd svg{width:22px;height:22px;flex:none}
+.qopt.snd.sel{color:var(--accent)}
+.qopt.snd.wrong{color:#9a3412}
+.qopt.snd.right{color:#215a2b}
+.abbt.snd.sel .wave i{animation:wave .45s ease-in-out 2 alternate}
+.abrow .qopt.abbt.right{opacity:1}
+.abpairs{font-size:18px;line-height:1.55;display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.abrow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:abin .45s cubic-bezier(.2,.9,.3,1.2) both}
+.abrow .qopt{color:#215a2b;margin:0;width:100%;opacity:1;pointer-events:none;display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box}
+.abrow .qopt.snd{gap:0;padding:8px 6px 8px 0}
+.abrow .abl{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px}
+.abrow .qopt .w,.abrow .sndb{pointer-events:auto}
+.abbt .wave{display:flex;align-items:center;gap:3px;height:24px}
+.abbt .wave i{width:3px;border-radius:2px;background:currentColor}
+.abbt .wave i:nth-child(2n){animation-delay:.12s!important}
+@keyframes wave{to{transform:scaleY(.45)}}
+@keyframes abin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abbt.snd.sel .wave i,.abrow{animation:none}}

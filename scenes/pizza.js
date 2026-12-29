@@ -63,70 +63,92 @@ GRAM.push(
   { id: "g43.2", at: ["dinner"], f: ["Cerchi qualcosa?", "Are you looking for something?"], who: "cameriere", gap: ["Scusi,", "dov'è", "il bagno?"], alts: ["dove è", "dov è"], en: "Excuse me, where is the bathroom?", re: ["In fondo, a sinistra.", "At the back, on the left."] }
 );
 
+/* ---------- all good answers to the English sentences (ANS and PF: see play.js) ---------- */
+const WANT = "(|io prendo |prendo |vorrei |io vorrei |per me |posso avere |mi porti |mi porta |mi dai |mi dà )", ONE = "(una |una pizza |la |la pizza )Margherita", WATER = "una (bottiglia|bottiglietta) (d'acqua|di acqua)";
+const MARGHERITA = ANS("Prendo una Margherita, per favore.", WANT + ONE + PF, "per favore, " + WANT + ONE);
+const ORDER = ANS("Una Margherita e una bottiglia d'acqua, per favore.", WANT + ONE + " e " + WATER + PF, WANT + WATER + " e " + ONE + PF, "per favore, " + WANT + ONE + " e " + WATER);
+const TABLE = ANS("Un tavolo vicino al forno, per favore.", "(|vorrei |io vorrei |prendo |posso avere |mi dai |mi dà )un tavolo (vicino al|accanto al) forno" + PF, "per favore, (|vorrei |posso avere )un tavolo (vicino al|accanto al) forno");
+const BOTTLE = ANS("No, una bottiglia d'acqua.", "no, (|solo |soltanto |prendo |vorrei |ho ordinato )(una|una sola) (bottiglia|bottiglietta) (d'acqua|di acqua)", "no, (una|una sola) (bottiglia|bottiglietta) (d'acqua|di acqua), non due");
+const MORE = "(ancora un po' di basilico|ancora un poco di basilico|ancora basilico|un altro po' di basilico|un po' più di basilico|un po' di basilico in più|più basilico|dell'altro basilico)", MAY = "(|vorrei |posso avere |mi porti |mi porta |mi dai |mi dà )";
+const BASIL = ANS("Ancora un po' di basilico, per favore.", MAY + MORE + PF, "per favore, " + MAY + MORE);
+const YESBASIL = ANS("Sì, ancora un po' di basilico, per favore.", "sì, " + MAY + MORE + PF, "sì(,|) (per favore|grazie), " + MAY + MORE);
+const HOWMUCH = ANS("Quanto costano i pomodori?", "quanto (costano|vengono|sono|fanno) i pomodori", "i pomodori(,|) quanto (costano|vengono|sono|fanno)", "quanto costa un chilo di pomodori");
+
 /* ---------- after lesson 1: you buy a folded pizza in the street ---------- */
 SCENES["pizza/portafoglio"] = { at: "street", steps: [
-  F.match([["il venditore", "the seller"], ["la strada", "the street"], ["il portafoglio", "the wallet"], ["il coltello", "the knife"]]),
   F.reply("venditore", "Ciao! Che cosa prendi?", "Hi! What are you having?", [
     { it: "Una pizza a portafoglio, per favore.", en: "A folded pizza, please.", re: "Subito! È caldissima.", reEn: "Right away! It's very hot." },
     { it: "Sono un portafoglio.", en: "I am a wallet.", no: 1, re: "Un portafoglio? Piacere! Io sono un venditore.", reEn: "A wallet? Nice to meet you! I'm a seller." },
     { it: "Un coltello, per favore.", en: "A knife, please.", no: 1, re: "Il coltello è mio! Vuoi una pizza?", reEn: "The knife is mine! Would you like a pizza?" }], "Order a folded pizza."),
   F.order("Il venditore piega la pizza.", "The seller folds the pizza.", ["mangia", "coltello", "strada"]),
+  F.match([["il venditore", "the seller"], ["la strada", "the street"], ["il portafoglio", "the wallet"], ["il coltello", "the knife"]]),
   F.gram("g41.1"),
   F.gap("Paga tu! Io non ho il", "portafoglio", ".", "You pay! I don't have a wallet.", { who: "volpe" })
 ], end: { t: "You paid. The fox forgot the wallet.", p: ["Una pizza a portafoglio, per favore."] } };
 
 /* ---------- after lesson 2: at the market, for your grandmother's sauce ---------- */
 SCENES["pizza/pomodoro"] = { at: "market", steps: [
-  F.match([["il pomodoro", "the tomato"], ["la pianta", "the plant"], ["la salsa", "the sauce"], ["la patata", "the potato"]]),
   F.list("nonna", "Ciao tesoro! Per la salsa mi servono sei pomodori e una pianta di basilico. L'olio c'è già!", "Hello darling! For the sauce I need six tomatoes and a basil plant. We already have oil!", "What does your grandmother need?",
     [["pomodori", "i pomodori", 1], ["patate", "le patate"], ["olio", "l'olio"], ["pianta", "la pianta di basilico", 1], ["latte", "il latte"], ["uova", "le uova"]], ["Perfetto! A dopo!", "Perfect! See you later!"]),
-  F.say("How much are the tomatoes?", "Quanto costano i pomodori?"),
+  F.match([["il pomodoro", "the tomato"], ["la pianta", "the plant"], ["la salsa", "the sauce"], ["la patata", "the potato"]]),
+  F.say("How much are the tomatoes?", HOWMUCH),
   F.price("Costano tre euro e venti al chilo.", "They're three euros twenty a kilo.", 3.2, "venditore"),
   F.gram("g01.1")
 ], end: { t: "Your grandmother can make her sauce.", p: ["Quanto costano i pomodori?"] } };
 
 /* ---------- after lesson 3: a Margherita with Giulia ---------- */
 SCENES["pizza/margherita"] = { at: "pizzeria", steps: [
+  F.answer("cameriere", "Buonasera! Che pizza prendi?", "Good evening! Which pizza will you have?", "I'll have a Margherita, please.", MARGHERITA, ["Ah, la pizza della regina!", "Ah, the queen's pizza!"]),
+  F.say("A little more basil, please.", BASIL, { who: "cameriere", re: ["Subito!", "Right away!"] }),
   F.match([["la regina", "the queen"], ["la bandiera", "the flag"], ["il basilico", "basil"], ["il pomodoro", "the tomato"]]),
-  F.answer("cameriere", "Buonasera! Che pizza prendi?", "Good evening! Which pizza will you have?", { cue: "You want a Margherita.", it: "Prendo una Margherita, per favore.", en: "I'll have a Margherita, please.", has: [/margherita/], help: "Say the name of the pizza too.", re: ["Ah, la pizza della regina!", "Ah, the queen's pizza!"] }),
-  F.say("A little more basil, please.", "Ancora un po' di basilico, per favore.", { alts: ["Un altro po' di basilico, per favore."], who: "cameriere", re: ["Subito!", "Right away!"] }),
   F.gram("g05.1"),
   F.order("Dov'è il mio portafoglio?", "Where is my wallet?", ["la", "mia", "sono"], "From lesson 1", ["volpe", "Eccolo! È qui da me.", "Here it is! I have it."])
 ], end: { t: "The fox had your wallet all evening.", p: ["Ancora un po' di basilico, per favore.", "Dov'è il mio portafoglio?"], back: ["Back from earlier lessons", "il pomodoro, il portafoglio"] } };
 
-/* ---------- after the last lesson: an evening at the pizzeria. It is just you, without the fox. 12 exercises, 6 minutes ---------- */
+/* ---------- after the last lesson: an evening at the pizzeria. It is just you, without the fox. 12 exercises, 6 minutes.
+   Every exercise is the next thing that happens, and what happens before comes back later: the oven (0, 1, 2, 8), the bottle of water (2, 3, 7, 8), the Margherita (2, 3, 8, 9),
+   basil (2, 4, 6), the queen, the flag, the tomato and the wallet (4) again in 10 and 11. No list of words to match here: the waiter's riddles test the words inside the story ---------- */
 const FORNO = "https://commons.wikimedia.org/wiki/File:Wood-fired_Pizza_Oven_at_Baronessa_Italian_Restaurant.jpg";
 SCENES["pizza/big"] = { at: "dinner", cover: { ph: ["../images/cover-pizza-forno.avif", "A wood-fired pizza oven", ["Zacatillo1, CC BY-SA 4.0", FORNO], "50% 62%"], line: "It's evening in Naples. You're hungry.", steam: 1 }, story: {
   0: { ph: ["../images/pizza-vicolo.avif", "People eat at small tables in an old street in Naples, under coloured lights", ["Dudva, CC0", "https://commons.wikimedia.org/wiki/File:Restaurant_in_Naples.jpg"], "50% 60%"], label: "Napoli, la sera", it: "Arrivi in una piccola pizzeria a Napoli.", en: "You arrive at a small pizzeria in Naples." },
   2: { ph: ["../images/pizza-pizzaiolo.avif", "A pizza maker puts a pizza in the oven", ["Dimitri Neyt, public domain", "https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg"], "50% 38%"], label: "In pizzeria", it: "Entri e ti siedi vicino al forno.", en: "You go in and sit down near the oven." },
-  4: { ph: ["../images/pizza-da-michele.avif", "A Neapolitan pizza with tomato, mozzarella and basil", ["Leandro Neumann Ciuffo, CC BY 2.0", "https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg"]], label: "Al tavolo", it: "Ecco la tua pizza!", en: "Here's your pizza!",
+  5: { ph: ["../images/pizza-da-michele.avif", "A Neapolitan pizza with tomato, mozzarella and basil", ["Leandro Neumann Ciuffo, CC BY 2.0", "https://commons.wikimedia.org/wiki/File:La_vera_pizza_Napolitana_(319020748).jpg"]], label: "Al tavolo", it: "Ecco la tua pizza!", en: "Here's your pizza!",
     fact: ["Nel forno a legna la pizza è pronta in circa novanta secondi!", "In the wood-fired oven the pizza is ready in about ninety seconds!"] },
-  7: { ph: ["../images/pizza-forno.avif", "The oven of the pizzeria, with a fire in it", ["Zacatillo1, CC BY-SA 4.0", FORNO], "50% 55%"], label: "Dopo cena", it: "È tardi, ma il forno è ancora caldo.", en: "It's late, but the oven is still hot." },
+  8: { ph: ["../images/pizza-forno.avif", "The oven of the pizzeria, with a fire in it", ["Zacatillo1, CC BY-SA 4.0", FORNO], "50% 55%"], label: "Dopo cena", it: "È tardi, ma il forno è ancora caldo. Prendi un caffè e chiedi il conto.", en: "It's late, but the oven is still hot. You have a coffee and ask for the bill." },
   10: { ph: ["../images/cover-pizza-portafoglio.avif", "A small Neapolitan pizza", ["Gatorfan252525, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_in_Fort_Lauderdale,_Florida.jpg"]], label: "In strada", it: "Esci in strada. C'è ancora pizza!", en: "You go out into the street. There's still pizza!" }
 }, steps: [
   /* first half: listen, tap and speak */
   F.reply("cameriere", "Buonasera! Un tavolo per quante persone?", "Good evening! A table for how many people?", [
     { it: "Per una pizza.", en: "For one pizza.", no: 1, re: "Il tavolo è per te, non per la pizza!", reEn: "The table is for you, not for the pizza!" },
-    { it: "Per una persona.", en: "For one person.", re: "Perfetto! C'è un tavolo vicino al forno.", reEn: "Perfect! There's a table near the oven." }], "Answer the waiter.", 1),
-  F.match([["il forno", "the oven"], ["il conto", "the bill"], ["la bottiglia", "the bottle"], ["il bicchiere", "the glass"]]),
+    { it: "Per una persona.", en: "For one person.", re: "Perfetto! Un tavolo in strada o vicino al forno?", reEn: "Perfect! A table in the street or near the oven?" }], "Answer the waiter.", 1),
+  F.say("A table near the oven, please.", TABLE, { title: "Tell him in Italian.", who: "cameriere", re: ["Va bene! Il forno è caldissimo stasera.", "All right! The oven is very hot tonight."] }),
   F.menu("cameriere", "Oggi la Diavola e la Marinara sono finite.", "Today the Diavola and the Marinara are sold out.", "You want a pizza with mozzarella. Tap it.", { title: "Le pizze", ok: 0,
     lines: [["Margherita", "6 €", "pomodoro, mozzarella, basilico"], ["Diavola", "7 €", "pomodoro, mozzarella, salame piccante"], ["Marinara", "5 €", "pomodoro, aglio, origano, olio"], ["Ortolana", "8 €", "pomodoro, verdure, olio"]],
-    then: "Now order it.", it: "Una Margherita, per favore.", en: "A Margherita, please.", test: v => /margherita/.test(v), help: "Ask for one Margherita.", re: ["La pizza della regina! Subito.", "The queen's pizza! Right away."] }),
+    then: "Now order from the waiter. Say it in Italian.", en: "A Margherita and a bottle of water, please.", A: ORDER, re: ["La pizza della regina! Subito.", "The queen's pizza! Right away."] }),
   LINE("Il cameriere ripete l'ordine.", "The waiter repeats the order.",
     F.slip("cameriere", "Allora: una Margherita e due bottiglie d'acqua. Giusto?", "So: a Margherita and two bottles of water. Right?", { title: "Your order", lines: ["1 pizza Margherita", "1 bottiglia d'acqua"], bad: 1,
-      it: "No, una bottiglia d'acqua.", en: "No, one bottle of water.", test: v => /\buna\b|\b1\b/.test(v) && /bottiglia/.test(v) && !/\bdue\b/.test(v), help: "Say how many bottles you want.", re: ["Ah, scusa! Una bottiglia. Arrivo subito!", "Oh, sorry! One bottle. I'll be right there!"] })),
-  F.opinion("cameriere", "Allora, com'è la pizza?", "So, how is the pizza?", [["buonissima", "delicious"], ["caldissima", "very hot"], ["piccola", "small"], ["semplice", "simple"], ["perfetta", "perfect"]],
-    (a, b) => `Secondo me è ${a} e ${b}.`, (a, b) => `I think it's ${a} and ${b}.`, v => !v.includes(2) ? ["Grazie! Lo dico al pizzaiolo.", "Thank you! I'll tell the pizza maker."] : ["Davvero? Io la adoro!", "Really? I love it!"]),
-  F.answer("cameriere", "Tutto bene? Ti serve altro?", "Is everything all right? Do you need anything else?", { cue: "Your pizza needs more basil.", it: "Sì, ancora un po' di basilico, per favore.", en: "Yes, a little more basil, please.", has: [/basilico/, /ancora|altro|piu/], help: "Ask for a little more basil.", re: ["Certo! Subito.", "Of course! Right away."] }),
+      ask: "Tell the waiter. Say it in Italian.", en: "No, one bottle of water.", A: BOTTLE, re: ["Ah, scusa! Una bottiglia. Arrivo subito!", "Oh, sorry! One bottle. I'll be right there!"] })),
+  LINE("La pizza è nel forno. Il cameriere fa un gioco con te.", "The pizza is in the oven. The waiter plays a game with you.",
+    F.guess("cameriere", "What is it? Answer in Italian.", [
+      ["È rosso e viene dall'America. Che cos'è?", "It's red and it comes from America. What is it?", ANS("il pomodoro", "(il|un|è il|è un) pomodoro", "pomodoro", "(i |)pomodori"), "The tomato!"],
+      ["È verde, bianca e rossa, ma non è una pizza!", "It's green, white and red, but it isn't a pizza!", ANS("la bandiera", "(la|una|è la|è una) bandiera", "bandiera", "(la |è la |)bandiera (italiana|dell'Italia|d'Italia)"), "The flag!"],
+      ["È piccolo, e dentro ci sono i soldi.", "It's small, and there is money in it.", ANS("il portafoglio", "(il|un|è il|è un) (portafoglio|portafogli)", "(portafoglio|portafogli)"), "The wallet!"]
+    ], ["Perfetto! E adesso, la pizza!", "Perfect! And now, the pizza!"])),
+  F.opinion("cameriere", "Allora, com'è la pizza?", "So, how is the pizza?", [["buonissima", "delicious"], ["caldissimo", "very hot", 1], ["semplice", "simple"], ["piccoli", "small", 1], ["perfetta", "perfect"], ["buono", "good", 1], ["caldissima", "very hot"]],
+    (a, b) => `Secondo me è ${a} e ${b}.`, (a, b) => `I think it's ${a} and ${b}.`, () => ["Grazie! Lo dico al pizzaiolo.", "Thank you! I'll tell the pizza maker."], "That one doesn't go with “la pizza”. Look at the last letter."),
   /* second half: repeat, and type what you have heard and said before */
-  F.match([["il portafoglio", "the wallet"], ["il pomodoro", "the tomato"], ["la regina", "the queen"], ["la bandiera", "the flag"]]),
-  F.order("Il cameriere porta una bottiglia d'acqua.", "The waiter brings a bottle of water.", ["la", "forno", "porto"], ""),
+  F.answer("cameriere", "Tutto bene? Ti serve altro?", "Is everything all right? Do you need anything else?", "Yes, a little more basil, please.", YESBASIL, ["Certo! Subito.", "Of course! Right away."]),
   F.gram("g41.2"),
-  LINE("Prendi un caffè e chiedi il conto.", "You have a coffee and ask for the bill.",
-    F.price("La Margherita sei euro, l'acqua uno e cinquanta, il caffè un euro.", "The Margherita six euros, the water one fifty, the coffee one euro.", 8.5, "cameriere", "", "How much is it all together?")),
+  F.price("La Margherita sei euro, l'acqua uno e cinquanta, il caffè un euro.", "The Margherita six euros, the water one fifty, the coffee one euro.", 8.5, "cameriere", "", "How much is it all together?"),
+  LINE("Giulia ti scrive un messaggio.", "Giulia sends you a message.",
+    F.msg("giulia", "Ciao! Dove sei? Com'è la pizza?", "Hi! Where are you? How is the pizza?", [
+      ["I'm at the pizzeria.", ANS("Sono in pizzeria.", "(io |)(sono|sto) (in|alla) pizzeria", "(sono|sto) in una pizzeria")],
+      ["The pizza is delicious!", ANS("La pizza è buonissima!", "la pizza è (buonissima|molto buona|deliziosa|squisita|ottima|eccellente|davvero buona)", "è (buonissima|molto buona|deliziosa|squisita|ottima|eccellente)")]
+    ], ["Arrivo! Sono in strada, vicino alla pizzeria.", "I'm coming! I'm in the street, near the pizzeria."])),
   F.people([
     ["venditore", "Ciao! Una pizza a portafoglio?", "Hi! A folded pizza?", [["No, grazie. Basta pizza!", "No, thanks. No more pizza!", 1], ["Sì, sono un portafoglio.", "Yes, I am a wallet."], ["Costa tre euro.", "It costs three euros."]]],
-    ["giulia", "Guarda la bandiera! È rossa e blu?", "Look at the flag! Is it red and blue?", [["No, è buonissima.", "No, it's delicious."], ["No, è verde, bianca e rossa.", "No, it's green, white and red.", 1], ["No, è la regina.", "No, it's the queen."]]]]),
+    ["giulia", "Eccomi! Guarda la bandiera. È rossa e blu?", "Here I am! Look at the flag. Is it red and blue?", [["No, è buonissima.", "No, it's delicious."], ["No, è verde, bianca e rossa.", "No, it's green, white and red.", 1], ["No, è la regina.", "No, it's the queen."]]],
+    ["giulia", "Giusto! E chi è la regina della pizza?", "Right! And who is the queen of pizza?", [["La Diavola!", "The Diavola!"], ["La Margherita!", "The Margherita!", 1], ["La bottiglia!", "The bottle!"]]]], "In the street. Listen and answer."),
   async p => { await p.them("signora", "Scusa! È tuo questo?", "Excuse me! Is this yours?"); return F.gap("Sì, è il mio", "portafoglio", "! Grazie!", "Yes, it's my wallet! Thank you!")(p); }
 ], last: () => `${STREET}${PARA("Torni a casa. Buonanotte, Napoli!", "You walk home. Good night, Naples!")}`,
   end: { p: ["Un tavolo vicino al forno, per favore.", "Ancora un po' di basilico, per favore.", "No, una bottiglia d'acqua."] } };

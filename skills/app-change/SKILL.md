@@ -15,6 +15,7 @@ description: Change how the LinguaLecta app or its lessons look or work - Home, 
 | Italian in Action: page, player, exercises | `scenes/`; the list and the rewards: `lessons/shared/ll-scenes.js`. Read the skill `new-scene` first |
 | Courses / locks, finds and looks / drawings of looks | `lessons/shared/` `ll-courses.js` / `ll-finds.js` / `ll-look.js` |
 | Grammar steps and what a learner gets next | `lessons/shared/ll-grammar.js` |
+| The card of a word and "Ascolta e abbina", the same in lessons and scenes | `lessons/shared/ll-parts.js` and `.css` |
 | Meanings and verb tables | `lessons/shared/ll-words.js` (all courses), `GLOSS` in a `course.js` (one) |
 | Courses that are planned or old | `app/catalog.js` |
 
@@ -35,7 +36,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - Inter everywhere. The serif (Fraunces) is only for the logo, the title on the cover of a lesson or a big scene, the four word cards before a lesson, and the title of a story card. Titles 700. English lines are not in italics.
 - Flat and calm: thin borders, no heavy shadows, one main thing per screen. No counters or messages that push.
 - At the top of a lesson: close, progress, headphones (listen) and EN. No second sound button.
-- Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
+- Every chat works the same, in lessons and in scenes: what was said stays, the page scrolls down, the other one answers within a second. Fox chat, the same in every lesson and in practice: the fox speaks in vanilla (`#fff3df`, border `#e9d8bd`), answers still to choose are white, a right answer flashes a stronger green (`#cfe5cc`) and stays soft sage (`#e4eddf`, border `#ccdcc4`), a wrong answer is red (`#fbe9df`, border and text `#9a3412`).
 - A guess (the answer is not in the story yet) always has the same look: the gold card with the label "Take a guess" (`guessCard` in `ll-lesson.js`). Other questions never use gold.
 - **Interactive cards** (an eruption hour by hour, a map, a zoom, a game): the rules are in the skill `new-course`, "5. A lesson".
 - The four word cards before a lesson have clear room between them: 22px above and below, 14px beside (`.vgrid`).
