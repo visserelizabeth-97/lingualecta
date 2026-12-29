@@ -10,7 +10,7 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | | Miniscene | Big scene |
 |---|---|---|
 | When | after every lesson, except the last one of the course | after the last lesson |
-| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 or 5 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
+| Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 to 6 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
 | Length | exactly 5 exercises, **1 to 2 minutes, really** | 11 or 12 exercises and a last page, **6 minutes at most** |
 | Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
 | Look | the same as in a lesson, all 20 formats | the same as in a lesson, all 20 formats |
@@ -97,6 +97,7 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 2. **The first part of the page:** a new photo (not the one of the opening), **one normal, full Italian sentence that sets the scene** ("Arrivi in una piccola pizzeria a Napoli.", so not a list of things), and right below it the first exercise. All of it is on the screen at once.
 3. **The first exercise is always simple, but not easy:** one clear thing to do, little on the screen, no typing and no speaking, but you have to understand the Italian. Use `F.reply(…, title, 1)` with two short answers that look alike ("Per una pizza." / "Per una persona."). `check.py` watches this.
 4. **First half:** listening, tapping and speaking.
+   **Never two exercises in a row at the start where the learner makes a whole sentence without help** (the user: "daunting"). So: first tap an answer, then build a sentence from loose words (`F.order`), and only then say or write one (`F.menu`, `F.say`, `F.answer`).
 5. **Second half, repetition:** words and sentences of this scene and of all lessons come back: `F.msg`, `F.price`, `F.people`, `F.gap`.
 6. **Typing comes here, never earlier:** the learner types words they have already heard, tapped or said in this scene. End with a word they met at least twice (`F.gap`). The same holds for a miniscene. `check.py` gives an error when somebody has to type in the first half.
 7. The photos come at the turns of the story (at the table, after dinner, in the street), not at every exercise. Under every photo comes one story line and **right below it the exercise, never first a "Continua"**: no part of the page may look empty. The page does this by itself. A photo never stays on top while you scroll.

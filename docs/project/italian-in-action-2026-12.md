@@ -31,6 +31,7 @@ This wins from anything older on this page.
 - **A tapped word opens the same card as in a lesson**, and only the word, not the whole sentence.
 - **"Now order it" and "Tell him" are new exercises, clearly below the one before.** "What do you think?" is harder: three words have a wrong ending.
 - **The exact English sentence to translate is always there**, and all good answers are written down before.
+- **An easy way in:** the first sentence of the big scene is made with loose words to put in order. Making a whole sentence without help comes only after that ("a bit daunting to put 2 writing exercises at the start").
 - **"Show the answer" at a price** gives the answer and lets you go on.
 - **All chats feel the same**, also the fox chat in a lesson: what you said stays above, the page scrolls down.
 - **"Ascolta e abbina" is the same exercise in lessons and scenes.** "I can't listen right now": in a lesson the English takes the place of the sounds (the right side is Italian), in a scene the Italian does (the right side is English), and you finish it.

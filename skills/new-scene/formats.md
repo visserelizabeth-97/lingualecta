@@ -5,7 +5,7 @@ Nr. 20 is new (29 December 2026, the user asked for harder word exercises that f
 | Nr | Format | What you do | In | How to write it |
 |---|---|---|---|---|
 | 1 | Ascolta e abbina | hear a word, tap what it means | M B | `F.match([["la strada", "the street"], …])`, always 4 words. The same exercise as in a lesson (`matchHTML` in `ll-parts.js`): sounds on the left, words on the right. "I can't listen right now": the Italian words take the place of the sounds. At most one in a big scene, after two other exercises; never first in a miniscene. A word that was hard before takes the place of the last one |
-| 2 | Put in order | build the sentence | M B | `F.order(it, en, [3 wrong words], "From lesson 1", [who, answer, English])` |
+| 2 | Put in order | build the sentence | M B | `F.order(it, en, [2 or 3 wrong words], "From lesson 1" or "", [who, answer, English], title)` |
 | 3 | Write the missing word | type the word, no choices | M B T | `F.gap(before, word, after, en, { who, alts })` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose(it, en, [3 sentences], who)` |
 | 5 | Find the mistake | tap the wrong word: only that word turns into a box, where you write the right one | M T | `F.fix(sentence with the mistake, number of the word from 0, right word, en)` |
