@@ -16,8 +16,8 @@ var q = (s, r) => (r || document).querySelector(s), qa = (s, r) => [...(r || doc
 var scr = () => { var c = qa(".lcard"); return c.length ? c[c.length - 1] : q(".mx"); };
 var seen = [], cur = null, heads = [], n = 0;
 function type(f) { var i = q("input,textarea", f), b = q(".fb b[lang]", f);
-  if (!b) { if (rnd(3) === 0) { i.value = "xyz"; __fire(f, "submit"); tick(80); } var s = qa(".sbtn", f).find(x => /Show the answer/.test(x.textContent)); if (s) __fire(s, "click"); tick(40); b = q(".fb b[lang]", f); if (!b) return say("no answer shown: " + f.textContent.slice(0, 80)); }
-  i.value = b.textContent; if (i.oninput) i.oninput({}); __fire(f, "submit"); tick(40);
+  if (!b) { if (rnd(3) === 0) { i.value = "xyz"; __fire(f, "submit"); tick(80); } var s = qa(".sbtn", f).find(x => /Show the answer/.test(x.textContent)); if (s) __fire(s, "click"); tick(40); if (!q("button[type=submit]", f)) return;   /* a price: the answer is just given */ b = q(".fb b[lang]", f); if (!b) return say("no answer shown: " + f.textContent.slice(0, 80)); }
+  if (!b) return; i.value = b.textContent; if (i.oninput) i.oninput({}); __fire(f, "submit"); tick(40);
   if (f.isConnected && q("button[type=submit]", f)) say("its own answer is not accepted: " + b.textContent); }
 var last = "", same = 0;
 while (n++ < 900) {
@@ -33,15 +33,18 @@ while (n++ < 900) {
     type(f); continue; }
   var sp = qa(".sbtn", s).find(x => /can't speak/.test(x.textContent)); if (sp && !q(".op", s)) { __fire(sp, "click"); continue; }
   var sg = qa(".shop button", s); if (sg.length && q(".next.chk", o)) { var no = sg.filter(b => b.classList.contains("no")); if (!s.__l) { s.__l = 1; sg.forEach(b => __fire(b, "click")); } else no.forEach(b => __fire(b, "click")); __fire(q(".next.chk", o), "click"); continue; }
-  var C = [...qa(".op", s), ...qa(".mw", s), ...qa(".chs button", s), ...qa(".toks button", s), ...qa(".slip button", s), ...qa(".seg button", s), ...qa(".chips button", s), ...qa(".dock .next", o)].filter(b => vis(b) && !b.classList.contains("ok") && (b.style.pointerEvents !== "none"));
+  var C = [...qa(".op", s), ...qa(".abb .abbt", s), ...qa(".chs button", s), ...qa(".toks button", s), ...qa(".slip button", s), ...qa(".seg button", s), ...qa(".chips button", s), ...qa(".dock .next", o)].filter(b => vis(b) && !b.classList.contains("ok") && (b.style.pointerEvents !== "none"));
   if (C.length) __fire(C[rnd(C.length)], "click");
 }
 if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length - 1]);
 var won = (JSON.parse(__store["lingualecta:action"] || "{}").played || {}); if (!won[KEY_]) say("the scene does not count as played");
 var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_]; if (!sc) say("no scene with this name in the course file"); else { sc.end.p.forEach(p => { if (!LS.PHRASES[p]) say("phrase without English in ll-scenes.js: " + p); });
   if (!LS.BY[KEY_].big && sc.steps.length !== 5) say(sc.steps.length + " exercises (a miniscene has 5: 1 to 2 minutes)");
+  if (LS.BY[KEY_].big) { var mt = sc.steps.map((f, i) => f.words ? i : -1).filter(i => i >= 0); if (mt.length > 1) say(mt.length + " times «Ascolta e abbina»: one at most in a big scene"); if (mt.length && mt[0] < 2) say("«Ascolta e abbina» comes after at least two other exercises"); } else if (sc.steps[0].words) say("a scene does not start with «Ascolta e abbina»: first something happens");
+  /* every good answer is accepted, also without accents, and has a meaning for every word */
+  sc.steps.forEach(f => (f.all || []).forEach(a => { wd(a); if (!fits(a.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), [a])) say("its own answer is not accepted: " + a); }));
   sc.steps.forEach(f => { if (f.words && f.words !== 4) say("F.match has " + f.words + " words, it must be 4"); });
-  if (LS.BY[KEY_].big) { if (sc.steps.length > 12) say(sc.steps.length + " exercises (a big scene has 11 or 12: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
+  if (LS.BY[KEY_].big) { if (sc.steps.length > 11) say(sc.steps.length + " exercises (a big scene has 9 to 11: 6 minutes)"); if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (Object.values(sc.story || {}).filter(x => x.title).length < 4) say("a big scene has 4 or 5 chapters: title in the story parts"); if (!sc.steps[0].simple) say("the first exercise of a big scene is simple: F.reply(who, question, English, two answers, title, 1)"); }
   sc.steps.forEach(f => { if (f.hear && f.hear.split(" ").length > 8) say("F.choose: " + f.hear.split(" ").length + " words is too long to hear at once (8 at most): " + f.hear); });
   var fx = Object.values(SCENES).flatMap(x => x.steps).filter(f => f.bad).map(f => f.bad); fx.forEach((b, i) => { if (fx.findIndex(x => x[0] === b[0] || x[2] === b[2]) !== i) say("F.fix: «" + b[0] + "» is wrong in two scenes of this course, take another word"); }); if (fx.length > 2 && new Set(fx.map(b => b[1])).size === 1) say("F.fix: the wrong word is always word " + (fx[0][1] + 1) + " of the sentence");
   var ty = sc.steps.findIndex(f => f.types); if (ty >= 0 && ty < sc.steps.length / 2) say("exercise " + (ty + 1) + " asks to type; typing comes in the second half, with words the learner has met");

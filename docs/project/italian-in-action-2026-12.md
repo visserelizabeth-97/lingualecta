@@ -14,8 +14,8 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 - No photo that stays on top. It opens exactly like a lesson (photo that zooms out, text that fades in, "Azione!", scroll down). The user did not want the opening photo to shrink into a small one: the page starts with a new photo. The "Azione!" button is blue; above the title a neutral, see-through label "Italian in Action" with the same clapperboard as in the rest of the app, and the same letters and distances as the title card of a lesson: Fraunces, the English title slanted (chosen by the user on 28 December 2026).
 - One normal Italian sentence sets the scene, and the first exercise is right below it, on the screen at once. That exercise is always simple, but not easy. Then you scroll down through exercises, story lines and photos. Under every later photo the exercise also follows at once, without "Continua" (asked by the user: no parts that look empty).
 - It is just you, without the fox or another animal (big scene). The fox is still in the miniscenes.
-- 6 minutes at most: 11 or 12 exercises. Regular exercises (matching words, putting words in order) and enough repetition, most of all at the end.
-- **All 19 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, equally wide answers, one wide button "Speak".
+- 6 minutes at most: 9 to 11 exercises. Enough repetition, most of all at the end.
+- **All 20 formats have the look of a lesson, in big scenes and in miniscenes.** Smaller, calmer instructions. When you speak: the instruction above the answers, white answers on your side as in the fox chat, one wide button "Speak".
 - **Typing comes in the second half**, with words the learner has already met. `check.py` watches this.
 - A tap on your own green answer shows the English, just like a tap on what the other person says. A miniscene then waits a little longer before it goes on.
 - Every big scene has one little surprising fact from its course, in the card "Lo sapevi?" under a photo.
@@ -23,27 +23,45 @@ The user tried five openings and chose **one long page, like a regular lesson**.
 - No hurry: "Answer quickly" became "Listen and answer", and the question does not repeat itself after 8 seconds.
 - What people say is never on top of a photo; their small round picture stays.
 
+## After playing the pizza scenes (29 December 2026, asked by the user)
+
+This wins from anything older on this page.
+
+- **No waiting.** "Continua" and the waiter's answer come at once; the screen no longer waits for the voice.
+- **A tapped word opens the same card as in a lesson**, and only the word, not the whole sentence.
+- **"Now order it" and "Tell him" are new exercises, clearly below the one before.** "What do you think?" is harder: three words have a wrong ending.
+- **The exact English sentence to translate is always there**, and all good answers are written down before.
+- **An easy way in:** the first sentence of the big scene is made with loose words to put in order. Making a whole sentence without help comes only after that ("a bit daunting to put 2 writing exercises at the start").
+- **"Show the answer" at a price** gives the answer and lets you go on.
+- **All chats feel the same**, also the fox chat in a lesson: what you said stays above, the page scrolls down.
+- **"Ascolta e abbina" is the same exercise in lessons and scenes.** "I can't listen right now": in a lesson the English takes the place of the sounds (the right side is Italian), in a scene the Italian does (the right side is English), and you finish it.
+- **At most one list to match in a big scene**, after two other exercises. The pizza evening has none.
+- **More repetition** of the words of the course, and every exercise is the next thing in the story.
+- **The big scene has the rhythm of a lesson** (the user found lessons nicer): chapters with a big title, a bit more story, at most five moments to say or write something, one playful moment (you hear the ingredients, choose them, and see your pizza being made) and one small surprise (your pizza goes to the wrong table).
+- **Every exercise practises Italian from the lessons:** a word, a phrase or a blank with grammar. Only finding a mistake on a bill "doesn't teach me Italian". At the bill you now ask "Quanto costa la mia pizza?" (lesson 2 had "Quanto costano i pomodori?").
+- **Less blue:** text is dark, as in lessons. Blue is for buttons, the progress bar and the soft bubble of the person who speaks.
+
 ## Two kinds
 
 | | Miniscene | Big scene |
 |---|---|---|
 | When | after each lesson, except the last one of a course | after the last lesson of a course |
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, "Continua ↓", photos |
-| Length | 5 exercises, 1 to 2 min (it was 8; the user: "has to genuinely be 1 to 2 minutes") | 11 or 12 exercises, 6 min at most |
+| Length | 5 exercises, 1 to 2 min (it was 8; the user: "has to genuinely be 1 to 2 minutes") | 9 to 11 exercises in 4 or 5 chapters, 6 min at most |
 | Where | only at the end of its lesson | the Italian in Action page, Home, Italian, course page, search |
 | Story | a very light one | an opening, one sentence that sets the scene, and short lines between the exercises |
 
 The fox asks after a lesson: "Ready to use the Italian you learned in this lesson in action?" (Yes, let's go! / No, thanks). What went wrong comes back once at the end ("Once more"). The progress bar never goes back.
 
-## The 19 formats (all approved by the user)
+## The 20 formats (20 is new, 29 December 2026; the others are approved by the user)
 
-"Say it without the text" was one too. The user had it deleted everywhere: do not bring it back.
+"Say it without the text", "What is it?" (riddles) and "Check the bill" (tap the wrong line) were in it too. The user did not want them: do not bring them back.
 
 M = miniscene, B = big scene.
 
 | Nr | Format | What you do | In | Code |
 |---|---|---|---|---|
-| 1 | Match by ear | hear a word, tap what it means | M B | `F.match` |
+| 1 | Ascolta e abbina | hear a word, tap what it means | M B | `F.match` |
 | 2 | Put in order | build the sentence, 3 words too many | M B | `F.order` |
 | 3 | Write the missing word | type the word, no choices | M B | `F.gap` |
 | 4 | Listen and choose | whole sentences that sound alike | M | `F.choose` |
@@ -59,9 +77,10 @@ M = miniscene, B = big scene.
 | 14 | What do you think? | choose your opinion and say it | B | `F.opinion` |
 | 15 | Write what you hear | type the whole sentence | M B | `F.dict` |
 | 16 | Say it in Italian | see English, say it in Italian | M B | `F.say` |
-| 17 | Answer in your own words | no answers to choose from | M B | `F.answer` |
+| 17 | Answer in Italian | somebody asks, you say the English sentence in Italian | M B | `F.answer` |
 | 18 | How much is it? | write the price you hear | M B | `F.price` |
 | 19 | Somebody needs something | the grammar step of this learner, as a small conversation: somebody speaks, you answer in your own bubble with one word missing (white, green when right), they react | M B | `F.gram` |
+| 20 | Make it yourself | hear the ingredients, choose them, then see the pizza being made (first it was one tap per sentence; the user wanted it more interesting) | B | `F.make` |
 
 Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
@@ -72,7 +91,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 - "Show the answer", "I can't listen right now" and "I can't speak right now" are the same small button (`.showans` in the app).
 - **Every speaking exercise has "I can't speak right now".** You then type the answer, or tap it when there are answers to choose from; in "What do you think?" the scene just goes on, without typing (asked by the user). It counts for the rest of that scene.
 - Order on the screen: somebody speaks, then the question, then the thing to tap.
-- Wrong: first a hint, then the answer, and you write it yourself.
+- Wrong: first a hint, then the answer, and you write it yourself (a price is just given).
 - At least one phrase to save per scene, shown at the end.
 
 ## Where it stands
@@ -94,7 +113,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 Built (`remember` and `due` in `ll-scenes.js`): a word, an exercise or a saved phrase comes back after 1 day, 3 days, 1 week and 3 weeks. Wrong: back the next day.
 
-- "Match by ear" has 4 words in 2 columns, loudspeakers on the left and meanings on the right, never the Italian word next to the loudspeaker: after a right answer the word takes its place (chosen by the user). "What do you think?" starts with 2 blanks in the sentence and 5 words that all fit in both places (asked by the user), and the button "Speak" comes when both are filled. A word that is due takes the place of the last one.
+- "Ascolta e abbina" has 4 words and is the exercise of the lessons. A word that is due takes the place of the last one.
 - A miniscene gets one exercise extra that went wrong in another scene ("From an earlier scene"), or else a saved phrase to say.
 - The grammar step is the weakest one that the learner has met.
 

@@ -11,6 +11,7 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `<course>/index.html` | The page frame, the title and the course's own SVG symbols (such as the course drawing) |
 | `shared/ll-lesson.js` | How every lesson works: steps, questions, practice, sounds, saving, the course page |
 | `shared/ll-lesson.css` | How every lesson looks |
+| `shared/ll-parts.js`, `shared/ll-parts.css` | What lessons and scenes share, so it looks the same in both: the card of a word, "Ascolta e abbina", the small sounds |
 | `shared/ll-words.js` | The shared dictionary: meanings, which verb a form belongs to, verb tables |
 | `shared/ll-grammar.js` | The grammar steps and the learner's grammar path (also used by the app) |
 | `shared/ll-prereq.js` | The "Before you start" pop-up of the two CRISPR courses |

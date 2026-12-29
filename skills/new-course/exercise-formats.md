@@ -130,7 +130,7 @@ From `lessons/pompei/`, lesson `muri`:
 - The learner reads no English during the exercise. When all four are matched, each word stands next to its English and can be heard again. Write that English short (1 or 2 words).
 - `order` mixes the right-hand side: no word right beside its own sound.
 - At most once per lesson, instead of `ascolta` or `ripeti`; at most 2 per course, 1 is normal. Best late in the lesson, when the words are known.
-- Avoid: Articles (il, la give it away), words that sound exactly the same (a / ha), four words that sound nothing alike, names and numbers. The title, the feedback and "I can't listen right now" are automatic.
+- Avoid: Articles (il, la give it away), words that sound exactly the same (a / ha), four words that sound nothing alike, names and numbers. The title, the feedback and "I can't listen right now" are automatic: then the English takes the place of the sounds, and the learner matches the words. The same exercise is in the scenes (`lessons/shared/ll-parts.js`).
 
 From `lessons/pompei/`, lesson `calchi`:
 ```js

@@ -47,18 +47,14 @@ img,svg{display:block;max-width:100%}
 .dock:empty{padding:0 0 6px}
 .av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;background:var(--vl)}
 .th{display:flex;gap:9px;align-items:flex-end;max-width:94%;animation:say .38s cubic-bezier(.22,.8,.26,1);transform-origin:0 100%}
-.bub{border:1.5px solid var(--vl);background:var(--vs);border-radius:18px 18px 18px 5px;padding:9px 13px;text-align:left;font-size:17px;line-height:1.35;color:var(--ink);min-height:44px}
+.bub{border:1.5px solid var(--vl);background:var(--vs);border-radius:18px 18px 18px 6px;padding:9px 13px;text-align:left;font-size:17px;line-height:1.4;color:var(--ink);min-height:44px}
 .bub.fox{background:#fff3df;border-color:#e9d8bd}
 .bub[role],.mine,.lp{cursor:pointer}
-/* a word you tap, and the small card with its meaning */
-.gl{cursor:pointer;border-radius:4px;transition:background .15s}.gl:active,.gl.on{background:rgba(127,184,207,.4)}
-.gcard{position:fixed;z-index:80;max-width:min(280px,calc(100vw - 24px));padding:9px 14px 10px;border-radius:14px;background:#fffdf9;border:1px solid var(--line);box-shadow:0 10px 30px rgba(31,26,21,.2);animation:up .18s ease}
-.gcard b{display:block;font-size:17px;font-weight:600;line-height:1.3}.gcard span{display:block;font-size:15px;line-height:1.35;color:var(--ink2)}
 .bub .en,.op .en,.mine .en{display:none;font-size:14px;color:var(--muted);margin-top:3px}
 .show-en .en,.bub.on .en,.mine.on .en{display:block!important}
-.bub .nm{display:block;font-size:12px;font-weight:600;color:var(--v);margin-bottom:1px}
+.bub .nm{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:1px}
 .bub.fox .nm{color:#8a5512}
-.me{align-self:flex-end;max-width:86%;background:var(--sage);border:1.5px solid var(--sageline);border-radius:18px 18px 5px 18px;padding:9px 13px;font-size:17px;line-height:1.35;animation:say .38s cubic-bezier(.22,.8,.26,1);transform-origin:100% 100%}
+.me{align-self:flex-end;max-width:86%;background:var(--sage);border:1.5px solid var(--sageline);border-radius:18px 18px 6px 18px;padding:9px 13px;font-size:17px;line-height:1.4;animation:say .38s cubic-bezier(.22,.8,.26,1);transform-origin:100% 100%}
 .wave{display:inline-flex;align-items:center;gap:3px;height:26px}
 .wave i{width:4px;height:9px;border-radius:3px;background:var(--v)}
 .wave i:nth-child(3n+1){height:18px}
@@ -76,7 +72,7 @@ img,svg{display:block;max-width:100%}
 .mic{align-self:stretch;width:100%;height:54px;border-radius:18px;border:0;background:var(--v);color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:4px;font-size:17px;font-weight:600}
 .two{display:flex;gap:10px;margin-top:4px}
 .two .mic{flex:1;width:auto;margin:0;padding:0 10px}
-.give{flex:1.1;text-wrap:balance;min-height:54px;border:1.5px solid var(--v);border-radius:18px;background:#fff;color:var(--vd);font-size:15.5px;font-weight:600;line-height:1.2;padding:4px 10px}
+.give{flex:1.1;text-wrap:balance;min-height:54px;border:1.5px solid var(--v);border-radius:18px;background:#fff;color:var(--ink);font-size:15.5px;font-weight:600;line-height:1.2;padding:4px 10px}
 .mic .go2,.mic.rec .go1{display:none}.mic.rec .go2{display:inline}
 .mic.rec{animation:pul 1.1s infinite}
 /* what to do: always above the answers */
@@ -95,7 +91,7 @@ img,svg{display:block;max-width:100%}
 .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .shop .pc{text-align:center}.shop button,.shop .pc{border:2px solid var(--line);background:#fff;border-radius:15px;padding:7px 4px 6px;font-size:14px;font-weight:500}
 .shop svg{height:42px;margin:0 auto 2px}
-.shop span{display:block}
+.shop span{display:block}.shop span span{display:inline}
 .bare button{height:92px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .bare svg{height:62px;margin:0;transition:height .35s}
 .bare span{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s .1s}
@@ -116,7 +112,7 @@ img,svg{display:block;max-width:100%}
 .dish b{font-size:15.5px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
 .seg button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:500;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--vs);border-color:var(--v);color:var(--vd)}
+.seg button[aria-pressed=true]{background:var(--vs);border-color:var(--v)}
 .seg button.ok{background:#cfe5cc;border-color:var(--good);color:#215a2b}
 .seg button.no{background:#fbe9df;border-color:var(--bad);color:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
@@ -128,9 +124,9 @@ img,svg{display:block;max-width:100%}
 @keyframes up{from{opacity:0;transform:translateY(8px)}}
 @keyframes wv{to{height:5px}}
 @keyframes pul{0%{box-shadow:0 0 0 0 rgba(47,106,168,.55)}100%{box-shadow:0 0 0 20px rgba(47,106,168,0)}}
-/* one long page. The part you are in fills the screen, so the page never slides back when the answers go away */
+/* one long page that grows like a chat: a new part comes right below the one before, so the screen is never half empty. Only the first part, right after the opening, fills the screen */
 .les .talk{gap:0;padding:var(--top) 22px 0;position:relative;container-type:size}
-.les .lcard:last-child{min-height:100cqh}
+.les .hero+.lcard:last-child{min-height:100cqh}
 .les .talk>:first-child{margin-top:0}
 .lcard{flex:none;display:flex;flex-direction:column;gap:16px;padding:20px 0 26px;animation:up .5s ease}
 .lp{display:block;width:100%;text-align:left;border:0;background:none;padding:2px 0;font-size:20px;line-height:1.6}
@@ -138,7 +134,7 @@ img,svg{display:block;max-width:100%}
 .lp.on .en{display:block}
 .lfig{border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px;background:#fff}
 .lfig svg{width:100%;height:auto}
-.lab{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--v)}
+.lab{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .lph{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin:0 -6px 16px}
 .lph .cred{position:static;display:block;background:none;color:var(--muted);font-size:13px;padding:8px 14px 11px;border-radius:0}
 .lph div{height:210px;overflow:hidden}
@@ -205,20 +201,20 @@ img,svg{display:block;max-width:100%}
 @keyframes inx{from{opacity:0;transform:translateX(24px)}}
 .xh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .xh b{font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
-.xh span{flex:none;font-size:12.5px;font-weight:700;color:var(--vd);background:var(--vs);border-radius:99px;padding:4px 10px}
-.cue{font-size:19px;line-height:1.4;font-weight:500;color:var(--vd);background:var(--vs);border-radius:18px;padding:16px 18px}
+.xh span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink2);background:#efe7d6;border-radius:99px;padding:4px 10px}
+.cue{font-size:19px;line-height:1.4;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 17px}
 .cu2{font-size:15px;color:var(--muted);line-height:1.4;margin-top:6px}
 .gap{font-size:20px;line-height:1.75;font-weight:400}
 .bub .gap{font-size:18px}
 .th.wide{max-width:100%}
-.gap input{font:inherit;font-weight:600;border:0;border-bottom:2.5px solid var(--v);background:var(--vs);border-radius:8px 8px 0 0;padding:1px 8px;color:var(--vd);max-width:100%;text-align:center}
+.gap input{font:inherit;font-weight:600;border:0;border-bottom:2.5px solid var(--v);background:var(--vs);border-radius:8px 8px 0 0;padding:1px 8px;color:var(--ink);max-width:100%;text-align:center}
 .bub .gap input{background:#fff}
 .prc{text-align:center;font-size:28px;font-weight:600}
 .tf{display:flex;flex-direction:column;gap:12px}
 .tf textarea,.tf>input{font:inherit;font-size:18px;line-height:1.4;width:100%;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;color:var(--ink);resize:none}
 .tf textarea:focus,.gap input:focus{outline:3px solid var(--vl)}
 .tf textarea:focus{border-color:var(--v)}
-.tf .no,.lineb .no,.mw.no,.chs .no,.toks .no{animation:shk .35s;border-color:var(--bad)!important;background:#fbe9df!important;color:var(--bad)}
+.tf .no,.lineb .no,.chs .no,.toks .no{animation:shk .35s;border-color:var(--bad)!important;background:#fbe9df!important;color:var(--bad)}
 .tf input.ok,.tf textarea.ok{border-color:var(--good);background:#e3f0e3;color:#215a2b;opacity:1}
 @keyframes shk{25%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
 .fb{font-size:16px;line-height:1.45;color:var(--ink2)}
@@ -235,21 +231,19 @@ img,svg{display:block;max-width:100%}
 .sot .mn{order:-1}
 .sot .mn b{color:var(--ink);font-size:17px;font-weight:600}
 .sndr{display:flex;align-items:center;justify-content:center;gap:14px}
-.snd{width:84px;height:84px;border-radius:50%;border:0;background:var(--v);color:#fff;display:grid;place-items:center}
+/* the big round loudspeaker */
+.sbig{width:84px;height:84px;border-radius:50%;border:0;background:var(--v);color:#fff;display:grid;place-items:center}
 .slw{width:62px;height:62px;border-radius:50%;border:2px solid var(--v);background:#fff;color:var(--v);font-weight:600;font-size:13px;padding:0}
 .gd{background:#e3f0e3;border:1px solid #c4dcc4;border-radius:18px;padding:13px 16px;animation:up .25s ease}
 .gd b{display:block;font-size:18px;font-weight:600;line-height:1.35;color:#215a2b}
-.gd span{font-size:15px;color:#37593d}
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mt>div{display:grid;gap:9px}
-.mt button{width:100%;min-height:58px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 10px;line-height:1.2}
-.ms{color:var(--v)}
-.ms span,.txt .ms svg{display:none}
-.txt .ms span,.ms.ok span{display:block;color:var(--ink)}
-.ms.ok svg{display:none}
-.ms.ok span{color:inherit}
-.ms.on{border-color:var(--v)!important;background:var(--vs)!important}
-.mt .ok{border-color:#c4dcc4;background:#e3f0e3;color:#215a2b;opacity:.75}
+.gd>span{font-size:15px;color:#37593d}
+/* the parts that are exactly the same as in a lesson (ll-parts.css) also have the colours of a lesson */
+.sheet,.abb,.abpairs{--card:#fffdf9;--ink:#231d19;--muted:#7a6e64;--line:#e8dfd2;--accent:#b5532e;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.xab b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.xab+div>:first-child{margin-top:0}
+.mx .showans,.lcard .showans{margin-top:16px}
+/* a new exercise below another one in the same part of the story */
+.prt{width:100%;height:0;border:0;border-top:1.5px solid var(--line);margin:14px 0 6px}
 .chs{display:grid;gap:10px}
 .chs .rd{display:flex;align-items:center;min-height:56px;box-sizing:border-box;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:500;padding:8px 16px}.chs .rd:not(.ok){opacity:.6}
 .chs button{min-height:56px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:500;text-align:left;padding:8px 16px}
@@ -376,7 +370,7 @@ img,svg{display:block;max-width:100%}
 .op{animation:say .36s cubic-bezier(.22,.8,.26,1) both;transform-origin:100% 100%;transition:background .2s,border-color .2s,color .2s}
 .dock.inl>:nth-child(2){animation-delay:.06s}.dock.inl>:nth-child(3){animation-delay:.12s}
 .dots{display:inline-flex;gap:5px;align-items:center;height:26px;padding:0 3px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--v);opacity:.35;animation:dot 1s ease-in-out infinite}
+.dots i{width:7px;height:7px;border-radius:50%;background:#b8a992;opacity:.5;animation:dot 1s ease-in-out infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{30%{opacity:1;transform:translateY(-4px)}60%{opacity:.35;transform:none}}
 .hold{flex:none;margin-top:-18px;pointer-events:none}
@@ -384,16 +378,11 @@ img,svg{display:block;max-width:100%}
 .pp .top{padding-left:18px;padding-right:18px}
 .dock:not(.inl){padding-left:22px;padding-right:22px}
 .dock:not(.inl) .next{animation:say .35s cubic-bezier(.22,.8,.26,1)}
-.bub,.mine,.op{padding:11px 15px}
+.bub,.mine{padding:10px 14px}
 .me{padding:0}
 .mine{display:block;width:100%;min-height:44px;border:0;background:none;color:inherit;font:inherit;text-align:left}
 .me .psv.t{margin:0 15px 12px auto}
-.tf{gap:14px}.chs{gap:12px}.mt>div{gap:11px}
-/* all pairs found: word, small line, meaning */
-.mt.pr{grid-template-columns:1fr;gap:11px}
-.mt.pr>div{grid-template-columns:1fr 26px 1fr;gap:0;align-items:center}
-.mt.pr i{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px;transform-origin:left}
-.mt.pr .ok{opacity:1}
+.tf{gap:14px}.chs{gap:12px}
 #page{padding-left:18px;padding-right:18px}
 .ys{margin-top:16px;padding:15px 18px 16px}
 .ysg{margin-top:8px}.ysl{margin-top:7px}
@@ -401,14 +390,12 @@ img,svg{display:block;max-width:100%}
 .nws{margin-top:28px}.nws>h2{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 /* the sentence you are building stays in sight while you choose the words */
-.sent b{font-weight:600;color:var(--vd)}
-.hole{display:inline-block;min-width:5.2em;min-height:36px;margin:2px 3px;padding:2px 8px;border:0;border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;background:none;font:inherit;font-weight:600;color:var(--vd);vertical-align:middle;position:relative;transition:background .2s,border-color .2s}
+.sent b{font-weight:600}
+.hole{display:inline-block;min-width:5.2em;min-height:36px;margin:2px 3px;padding:2px 8px;border:0;border-bottom:2px solid var(--line);border-radius:8px 8px 0 0;background:none;font:inherit;font-weight:600;color:var(--ink);vertical-align:middle;position:relative;transition:background .2s,border-color .2s}
 .hole::after{content:"";position:absolute;inset:-5px 0}
 .hole.on{border-color:var(--v);background:var(--vs)}
 .tua .sent{position:sticky;top:-6px;z-index:1;background:var(--paper);padding:8px 0 10px}
 .sent{font-size:18px;font-weight:500;text-align:center;line-height:1.35}
-/* after you choose a line of the menu only that line stays, so there is room to say it */
-.les .slip:has(.ok) button:not(.ok){display:none}
 .tua .chips{gap:6px}.tua .chips button{padding:0 9px;font-size:15.5px}
 /* the opening of a big scene: the same as a lesson (.hero in lessons/shared/ll-lesson.css) */
 .scin.now{animation:none}
@@ -440,12 +427,12 @@ img,svg{display:block;max-width:100%}
 .hero .next{position:relative;z-index:2;background:var(--v);color:#fff;box-shadow:0 5px 0 var(--vd),0 10px 24px rgba(0,0,0,.25)}
 /* the first part: photo, one sentence and the first exercise together on the screen */
 .tl1 .lph{margin-bottom:12px}
-.tl1 .lph div{height:clamp(110px,24cqh,190px);transition:height .35s ease}
+.tl1 .lph div{height:clamp(110px,31cqh,250px);transition:height .35s ease}
 /* a tight screen (a small phone, or the bars of the browser): less air, the same letters */
 .les .lcard:has(.tl1){padding-top:14px;padding-bottom:16px;gap:14px}
 @media(max-height:690px){.les .lcard:has(.tl1){padding-top:6px;padding-bottom:8px;gap:10px}.tl1 .lph{margin-bottom:8px}.tl1 .lph .cred{padding:4px 14px 6px}.tl1 .lab{margin-bottom:6px}}
 /* one surprising fact from the course */
-.fact{margin-top:16px;padding:14px 16px;background:var(--vs);border-radius:18px}
+.fact{margin-top:16px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:18px}
 .fact .lab{margin:0 0 4px}
 /* find the mistake: the wrong word turns into a box to type in, in its own place */
 .turn{position:relative;display:inline-block;text-align:left}
@@ -456,3 +443,22 @@ img,svg{display:block;max-width:100%}
 .ask .gap{font-size:17px;line-height:1.7}
 .ask .gap input{background:var(--paper);padding:3px 6px;min-width:44px}
 .ask .cu2{margin-top:3px;font-size:14px;color:var(--muted);text-align:left}
+/* every chat in the app works and looks the same (.copt in lessons/shared/ll-lesson.css): the answers are white bubbles on your side */
+.op{align-self:flex-end;width:auto;max-width:88%;min-height:44px;padding:11px 15px;border-radius:18px 18px 6px 18px;line-height:1.35}
+.op.ok{border-color:#2f6b3f;color:#2f6b3f}
+.op.no .en{display:block;font-size:13px;color:var(--bad);opacity:.85}
+.chips .no{animation:shk .35s;border-color:var(--bad);background:#fbe9df;color:var(--bad)}
+.tua .fb{text-align:center;font-size:15px}
+
+/* a chapter of a big scene: a big title, as in a lesson */
+.lh{font-family:Fraunces,Georgia,"Times New Roman",serif;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:4px 0 12px}
+.lp+.lp{margin-top:10px}
+/* you make the pizza yourself (F.make) */
+.pie{align-self:center;width:min(236px,64cqw)}
+.pie svg{width:100%;height:auto;overflow:visible}
+.pie .t{transform-box:fill-box;transform-origin:50% 50%;animation:plop .38s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes plop{from{opacity:0;transform:translateY(-26px) scale(1.25)}}
+.shop.row{grid-template-columns:repeat(4,1fr);gap:6px}
+.shop.row .pc{font-size:13px;padding:6px 1px 5px}
+.shop.row svg{height:34px}
+@media (prefers-reduced-motion:reduce){.pie .t{animation:none}}
