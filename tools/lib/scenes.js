@@ -33,7 +33,7 @@ while (n++ < 900) {
     type(f); continue; }
   var sp = qa(".sbtn", s).find(x => /can't speak/.test(x.textContent)); if (sp && !q(".op", s)) { __fire(sp, "click"); continue; }
   var sg = qa(".shop button", s); if (sg.length && q(".next.chk", o)) { var no = sg.filter(b => b.classList.contains("no")); if (!s.__l) { s.__l = 1; sg.forEach(b => __fire(b, "click")); } else no.forEach(b => __fire(b, "click")); __fire(q(".next.chk", o), "click"); continue; }
-  var C = [...qa(".op", s), ...qa(".abb .abbt", s), ...qa(".chs button", s), ...qa(".toks button", s), ...qa(".slip button", s), ...qa(".bowl", s), ...qa(".bill button", s), ...qa(".seg button", s), ...qa(".chips button", s), ...qa(".dock .next", o)].filter(b => vis(b) && !b.classList.contains("ok") && (b.style.pointerEvents !== "none"));
+  var C = [...qa(".op", s), ...qa(".abb .abbt", s), ...qa(".chs button", s), ...qa(".toks button", s), ...qa(".slip button", s), ...qa(".seg button", s), ...qa(".chips button", s), ...qa(".dock .next", o)].filter(b => vis(b) && !b.classList.contains("ok") && (b.style.pointerEvents !== "none"));
   if (C.length) __fire(C[rnd(C.length)], "click");
 }
 if (n >= 900) say("not finished after " + n + " steps at " + heads[heads.length - 1]);

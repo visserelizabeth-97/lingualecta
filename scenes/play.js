@@ -1,4 +1,4 @@
-/* LinguaLecta: Italian in Action. The player of a scene, and the 22 exercise formats.
+/* LinguaLecta: Italian in Action. The player of a scene, and the 20 exercise formats.
    The list of scenes: lessons/shared/ll-scenes.js. What happens in the scenes of a course: scenes/<course>.js.
    How to write a scene: skills/new-scene/. */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -293,13 +293,13 @@ function sayOrType(p, o) {
 }
 const GAP = (a, b, w = 7) => el(`<p class="gap" lang="it">${a ? wd(a) + " " : ""}<input type="text" size="${w}" ${FIELD} aria-label="The missing word">${b ? (/^[.,!?]/.test(b) ? "" : " ") + wd(b) : ""}</p>`);
 
-/* hear somebody and tap the right pictures, one or more. bare: no words below the pictures until the answer is right */
-const pictures = bare => (who, q, qEn, title, items, re) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, title);
+/* hear somebody and tap the right pictures, one or more. bare: no words below the pictures until the answer is right. then: what happens on the screen when it is right, before they react */
+const pictures = (bare, then) => (who, q, qEn, title, items, re) => async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, title);
   const g = p.add(el(`<div class="shop${bare ? " bare" : ""}">${items.map(x => `<button aria-pressed="false" lang="it"${bare ? ` aria-label="${esc(x[1])}"` : ""}>${(ING[x[0]] || x[0]).replace("<svg", '<svg aria-hidden="true"')}<span>${x[1]}</span></button>`).join("")}</div>`)), bs = $$("button", g);
   bs.forEach(b => b.onclick = () => { b.classList.remove("no"); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); });
   for (;;) { await new Promise(r => p.btn("Check", r, "chk")); p.chk(t); const bad = bs.filter((b, i) => (b.getAttribute("aria-pressed") === "true") !== !!items[i][2]); if (!bad.length) break;
     p.wrong = true; bad.filter(b => b.getAttribute("aria-pressed") === "true").forEach(b => b.classList.add("no")); n.show(); }
-  bs.forEach((b, i) => { const d = el(`<div class="pc${items[i][2] ? " ok" : ""}" lang="it"></div>`); d.append(...b.childNodes); $$("span", d).pop().innerHTML = wd(items[i][1]); b.replaceWith(d); }); g.classList.add("said"); n.show(); p.dock.innerHTML = ""; await p.them(who, re[0], re[1]); };
+  bs.forEach((b, i) => { const d = el(`<div class="pc${items[i][2] ? " ok" : ""}" lang="it"></div>`); d.append(...b.childNodes); $$("span", d).pop().innerHTML = wd(items[i][1]); b.replaceWith(d); }); g.classList.add("said"); n.show(); p.dock.innerHTML = ""; if (then) { await then(p, g); p.chk(t); } await p.them(who, re[0], re[1]); };
 
 /* ---------- the pizza you make yourself (F.make): the dough, the bowls, and what lands on the pizza ---------- */
 const DOUGH = `<svg viewBox="0 0 240 240" role="img" aria-label="Your pizza"><defs><radialGradient id="pieA" cx=".45" cy=".4" r=".62"><stop offset=".7" stop-color="#f3dcae"/><stop offset="1" stop-color="#d9a862"/></radialGradient></defs><ellipse cx="122" cy="224" rx="92" ry="9" fill="#000" opacity=".07"/><path d="M120 12c34-2 66 14 86 42s26 66 11 98-46 60-84 66-76-8-99-36S6 116 18 81 66 15 120 12z" fill="url(#pieA)"/><path d="M121 34c27-2 52 11 67 33s19 51 7 75-35 45-64 48-58-6-75-28-20-52-10-78 34-48 75-50z" fill="#f8e8c6"/><g fill="#b97a3b" opacity=".45"><ellipse cx="62" cy="38" rx="8" ry="4" transform="rotate(-40 62 38)"/><ellipse cx="212" cy="104" rx="4" ry="8"/><ellipse cx="168" cy="205" rx="8" ry="4" transform="rotate(-22 168 205)"/><ellipse cx="24" cy="138" rx="4" ry="7"/></g><g transform="translate(-19 -18) scale(1.155)"><g class="top0"></g></g></svg>`;
@@ -313,7 +313,11 @@ const BOWL = {
   salsa: ["la salsa", '<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M10 26h60q-2 28-30 28T10 26z" fill="#8fb3c9"/><ellipse cx="40" cy="26" rx="30" ry="9" fill="#cf3f2a"/><path d="M26 25q12-5 26 0" stroke="#e4614a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'],
   mozzarella: ["la mozzarella", '<svg viewBox="0 0 80 60" aria-hidden="true"><ellipse cx="40" cy="52" rx="28" ry="4" fill="#000" opacity=".07"/><path d="M14 36q0-24 26-24t26 24q0 16-26 16T14 36z" fill="#fffdf6" stroke="#dccfb6" stroke-width="1.500"/><path d="M26 26q7-8 17-7" stroke="#e6dac3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'],
   basilico: ["il basilico", '<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 56q0-14 0-22" stroke="#3f7a35" stroke-width="3" stroke-linecap="round"/><path d="M40 38Q16 40 12 18q24-2 28 20zM40 38q24 2 28-20-24-2-28 20z" fill="#3f8a3c"/><path d="M40 34q-12-14 0-30 12 16 0 30z" fill="#5aa650"/></svg>'],
-  olio: ["l'olio"], patate: ["le patate"], latte: ["il latte"] };   /* no drawing here: the one in ING */
+  olio: ["l'olio"], patate: ["le patate"], latte: ["il latte"], uova: ["le uova"], burro: ["il burro"], zucchero: ["lo zucchero"] };   /* no drawing here: the one in ING */
+/* the right things stay in one row, and below them the pizza is made: one thing after the other lands on it */
+const baked = keys => async (p, g) => { drop(...$$(".pc:not(.ok)", g)); g.classList.add("row");
+  const pie = p.add(el(`<div class="pie">${DOUGH}</div>`)), top = $(".top0", pie); move(pie, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], 380); p.down(); await wait(calm() ? 0 : 550);
+  for (const k of keys) { for (const x of TOP[k]) { top.insertAdjacentHTML("beforeend", x); if (!calm()) await wait(k === "basilico" ? 200 : 20); } if (!calm()) await wait(480); } };
 
 /* ---------- the formats ---------- */
 const F = {
@@ -369,13 +373,6 @@ const F = {
   answer: (who, q, qEn, en, A, re) => Object.assign(async p => { const t = p.t; p.them(who, q, qEn, { hidden: 1 }).catch(() => {}); const n = p.last; head(p, "Answer in Italian.");
     const [r] = await sayThis(p, en, A); n.show(); p.chk(t); if (re) await p.them(who, re[0], re[1]); return r; }, { all: A }),
 
-  /* a game in the conversation: somebody describes a thing, and you say what it is. No words to choose from. L: [[the clue, English, ANS(…), English of the answer], …], bye: [last line, English] */
-  guess: (who, title, L, bye) => Object.assign(async p => { const t = p.t; let all = true; head(p, title);
-    for (const [q, qEn, A, en] of L) { await p.them(who, q, qEn); p.chk(t);
-      const r = await sayOrType(p, { answer: A[0], heard: g => said(g, A), wrote: v => wrote(v, A), hint: () => `Not yet. It starts with <b class="in" lang="it">${esc(A[0].split(" ").slice(0, -1).join(" "))} ${esc(A[0].split(" ").pop().slice(0, 2))}…</b>` });
-      if (!r) all = false; drop(...$$(".sot", p.box)); const it = A[0][0].toUpperCase() + A[0].slice(1) + "!"; p.me(it, en); speak(it); p.chk(t); }
-    await p.them(who, bye[0], bye[1]); return all; }, { all: L.flatMap(x => x[2]) }),
-
   price: (it, en, num, who, old, title) => async p => { head(p, title || "Listen. How much is it?", old); const s = sound(p, it, who, 1), box = el(`<div><p class="gap prc"><input type="text" inputmode="decimal" size="6" autocomplete="off" aria-label="The price"> €</p></div>`), show = String(num.toFixed(2)).replace(".", ",");
     const r = await typed(p, { lead: box, give: 1, answer: show, check: v => Math.abs(parseFloat(v.replace(",", ".").replace(/[^0-9.]/g, "")) - num) < .001, hint: () => "Not that one. Listen again, slower." }); drop(s); good2(p, it, en, who); return r; },
 
@@ -411,30 +408,15 @@ const F = {
   /* two people talk: whose is it? talk: [[who, it, en]…], things: [{ pic, label, who:0|1 }], names: the two people */
   whose: (talk, title, names, things) => async p => { const t = p.t, N = []; for (const [w, i, e] of talk) { const n = await p.them(w, i, e, { hidden: 1 }); if (n.sb) n.sb.remove(); N.push(n); await n.voice; p.chk(t); }
     const show = () => N.forEach(x => x.show()), cb = deaf(p, show); head(p, title);
-    const ds = things.map(d => p.add(el(`<div class="dish">${d.pic}<div><b>${d.label}</b><div class="seg">${names.map(x => `<button aria-pressed="false">${x}</button>`).join("")}</div></div></div>`)));
+    const ds = things.map(d => p.add(el(`<div class="dish">${d.pic}<div><b>${d.label}</b><div class="seg">${names.map(x => `<button aria-pressed="false">${x}</button>`).join("")}</div></div></div>`))); if (p.big) { p.hold = false; p.down(); }
     await Promise.all(ds.map((d, i) => p.tap($$("button", d), k => k === things[i].who))); p.chk(t); cb.remove(); show(); if (!p.big) await wait(1500); },
 
   /* a conversation with two to four people, one after the other. No hurry: they wait. Everything you said stays on the screen, as in every chat. L: [[who, it, en, [[answer, English, 1 = right]…]]…] */
   people: (L, title) => async p => { head(p, title || "Listen and answer."); for (const [w, it, en, A] of L) { const n = await p.them(w, it, en, { hidden: 1 }), t = p.t;
       await p.reply(A.map(a => ({ it: a[0], en: a[1], no: !a[2] })), { who: w }); n.show(); p.chk(t); } },
 
-  /* a playful moment: somebody tells you what goes on the pizza, and you put it on. No points: a wrong bowl only wiggles. L: [[sentence, English, bowl, how many taps], …]; bowls: names of BOWL */
-  make: (who, title, L, bowls, bye) => async p => { const t = p.t; head(p, title);
-    const n = p.add(el(`<div class="th">${av(who)}<div class="bub" role="button" tabindex="0"><span class="nm">${P[who].n}</span><span class="tx"></span></div></div>`)), b = $(".bub", n), x = $(".tx", n); let now = L[0];
-    const tell = l => { now = l; b.dataset.say = l[0]; b.classList.remove("on"); x.innerHTML = `${wd(l[0])}<span class="en">${esc(l[1])}</span>`; move(x, [{ opacity: 0 }, { opacity: 1 }], 260); speak(l[0], who); };
-    b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(now[0], who); };
-    const pie = p.add(el(`<div class="pie">${DOUGH}</div>`)), top = $(".top0", pie), g = p.add(el(`<div class="bowls">${bowls.map(k => `<button class="bowl" data-b="${k}" lang="it">${BOWL[k][1] || ING[k]}<span>${BOWL[k][0]}</span></button>`).join("")}</div>`));
-    for (const l of L) { tell(l); let k = 0; const need = l[3] || 1;
-      await new Promise(res => $$(".bowl", g).forEach(o => o.onclick = () => { if (!p.ok(t)) return; if (o.dataset.b !== l[2]) { o.classList.remove("no"); void o.offsetWidth; o.classList.add("no"); return speak(BOWL[o.dataset.b][0], who); }
-        const T = TOP[l[2]]; top.insertAdjacentHTML("beforeend", need > 1 ? T[k % T.length] : T.join("")); if (++k >= need) { o.classList.add("ok"); $$(".bowl", g).forEach(y => { y.onclick = null; }); res(); } })); await wait(calm() ? 100 : 650); p.chk(t); }
-    drop(g); tell(bye); p.down(); },
-
-  /* a playful moment: the bill on paper, with one line that is wrong. A right line is only read out. o: { title, lines: [[text, price, how you say it]], bad, fix: [text, price], total, right, ask, re, then: [a last line of the story, English] } */
-  bill: (who, q, qEn, o) => async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); head(p, o.ask);
-    const s = p.add(el(`<div class="bill" lang="it"><h5>${o.title}</h5>${o.lines.map(x => `<button><span>${x[0]}</span><b>${x[1]}</b></button>`).join("")}<div class="tot"><span>Totale</span><b>${o.total}</b></div></div>`)), B = $$("button", s);
-    await new Promise(res => B.forEach((b, i) => b.onclick = () => { if (!p.ok(t)) return; if (i === o.bad) { B.forEach(y => { y.onclick = null; }); return res(); } speak(o.lines[i][2], who); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); }));
-    const b = B[o.bad]; b.classList.add("ok"); b.innerHTML = `<span>${o.fix[0]}</span><b>${o.fix[1]}</b>`; $(".tot b", s).textContent = o.right; move($(".tot b", s), [{ transform: "scale(1.35)" }, { transform: "none" }], 420); await wait(calm() ? 100 : 500); p.chk(t);
-    await p.them(who, o.re[0], o.re[1]); if (o.then) p.html(PARA(o.then[0], o.then[1])); },
+  /* you make a pizza: somebody says what goes on it, you take the right things (as with the shopping list), and then the pizza is made before your eyes. items: [[name of BOWL, 1 = it goes on the pizza], ...]; made: in which order things land on it */
+  make: (who, q, qEn, title, items, made, re) => pictures(0, baked(made))(who, q, qEn, title, items.map(([k, ok]) => [BOWL[k][1] || k, BOWL[k][0], ok]), re),
 
   /* read a menu or a list and tap the right line. Then a new exercise below it: ask for it. o: { title, lines:[[name, price, small text]], ok, then, en, A: ANS(…), re } */
   menu: (who, q, qEn, ask, o) => Object.assign(async p => { const t = p.t; p.them(who, q, qEn).catch(() => {}); head(p, ask); const s = p.add(el(`<div class="slip"><h5>${o.title}</h5>${o.lines.map(x => `<button><span>${x[0]}<small>${x[2]}</small></span>${x[1]}</button>`).join("")}</div>`));

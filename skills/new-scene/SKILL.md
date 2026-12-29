@@ -1,6 +1,6 @@
 ---
 name: new-scene
-description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 22 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
+description: Write scenes for Italian in Action in LinguaLecta - the miniscene after a lesson and the big scene after the last lesson of a course - with the 20 exercise formats, the grammar step of the learner, topics, phrases to save and rewards. Use when the user wants new scenes or miniscenes, scenes for a new or existing course, a change in the text of a scene, or a new exercise format, topic or grammar line for Italian in Action.
 ---
 
 # A new scene
@@ -13,7 +13,7 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | Form | only exercises, one per screen. No title page, no "Continua", no scrolling: the next one comes by itself | one long page like a lesson, that you scroll down with "Continua ↓": story lines and 4 to 6 photos, evenly spread (one every 2 or 3 exercises), between the exercises |
 | Length | exactly 5 exercises, **1 to 2 minutes, really** | **9 to 11 exercises in 4 or 5 chapters** and a last page, **6 minutes at most** |
 | Where you find it | **only at the end of its lesson** | on the Italian in Action page, Home, the Italian page, the course page and in the Library search |
-| Look | the same as in a lesson, all 22 formats | the same as in a lesson, all 22 formats |
+| Look | the same as in a lesson, all 20 formats | the same as in a lesson, all 20 formats |
 | Story | very light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back |
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
@@ -33,12 +33,12 @@ Rules 1 and 2 are for a big scene; a miniscene has one exercise per screen. Rule
 The user asked for this after playing the pizza scenes (29 December 2026). It wins from anything older here.
 
 - **Every exercise is the next thing that happens.** The waiter asks "in strada o vicino al forno?", so the next exercise is your answer. Read only the Italian lines from top to bottom: they must be one story.
-- **"Ascolta e abbina" (`F.match`): at most one in a big scene, and only after two other exercises.** Often none is better. In a miniscene it is never the first exercise. Test words inside the story: `F.guess` (somebody describes a thing, you say the word), `F.pics`, `F.menu`, `F.people`. `check.py` watches this.
+- **"Ascolta e abbina" (`F.match`): at most one in a big scene, and only after two other exercises.** Often none is better. In a miniscene it is never the first exercise. Test words inside the story: `F.whose` (the people at the next table), `F.pics`, `F.menu`, `F.people`. `check.py` watches this.
 - **The exact English sentence is always on the screen** when the learner has to make a sentence. Never "Ask for more basil", but "Yes, a little more basil, please." The learner translates that sentence.
 - **All good answers are written down before**, with `ANS(…)`: other verbs (vorrei, prendo, posso avere, mi porti, per me), other words (accanto a / vicino a), please in front or at the end, another order of the words. Take five minutes per sentence and think what a real learner and a real Italian would say. The learner's own sentence then stands in the bubble. `check.py` checks that every answer is accepted and has a meaning for every word.
 - **Two exercises are two exercises.** Finding the mistake and telling the waiter stand below each other, with a line and a title of their own (`p.part()`). The first one stays on the screen.
 - **Repetition:** every key word of the course comes back in at least three exercises of the big scene, each time in another way (read, hear, recall, write). Write the list of words with the numbers of the exercises above the scene, as in `pizza.js`.
-- **Make it think:** wrong answers look possible, "What do you think?" has words with a wrong ending, riddles have no words to choose from.
+- **Make it think:** wrong answers look possible, "What do you think?" has words with a wrong ending.
 
 ## Pace
 
@@ -102,7 +102,8 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
    **The rhythm of a lesson** (the user: "lessons ux still nicer"). It must feel like a story, not like a row of exercises:
    - 4 or 5 chapters, each with a big Italian title (`title` in `story`: *Il tavolo*, *L'ordine*, *La pizza*), then mostly a photo, one to three short sentences, and the exercise.
    - **At most five moments where the learner says or writes something.** Never more than two in a row.
-   - **Two playful moments that cannot go wrong**, where the exercise itself is the picture: make something (`F.make`), look at a real thing and find what is odd (`F.bill`). They need no photo. Invent one that belongs to the topic (pack a suitcase, put a skeleton together) and ask the user first when it needs a new format.
+   - **One playful moment**, where the exercise itself is the picture: listen, choose the right things and see them come together (`F.make`; what you made appears as the reward). It needs no photo. Invent one that belongs to the topic (pack a suitcase, put a skeleton together) and ask the user first when it needs a new format.
+   - **Every exercise practises something from the lessons:** a word, a phrase, or a blank with grammar. Looking for a wrong line on a bill is a puzzle, not Italian (the user: "doesn't teach me italian"). A good way: a phrase from a miniscene, changed a little ("Quanto costano i pomodori?" becomes "Quanto costa la mia pizza?", with "costano", "il" and "mio" as wrong words).
    - **One small surprise in the story** (your pizza goes to the wrong table). The learner solves it in Italian.
    - Something from an early chapter comes back later (the wallet stays on the table, the lady brings it).
 6. **Typing comes here, never earlier:** the learner types words they have already heard, tapped or said in this scene. End with a word they met at least twice (`F.gap`). The same holds for a miniscene. `check.py` gives an error when somebody has to type in the first half.
@@ -111,7 +112,7 @@ A format that does not fit is left out, not forced in. Ideas to start from, not 
 
 ## The look: the same as a regular lesson
 
-This is in `scenes/play.js` and `scenes/scenes.css`, for all 22 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
+This is in `scenes/play.js` and `scenes/scenes.css`, for all 20 formats at once. A course file never has its own styles for an exercise. A new format uses the same parts (`head`, `typed`, `sayOrType`, `p.reply`, `p.them`) and then looks right by itself.
 
 - **Text is dark ink, never blue.** Blue is only for buttons, the progress bar, the soft bubble of the person who speaks and the line of a box to fill in. Labels and names are grey-brown (the user: "less blueish text").
 - The title of a chapter as in a lesson (serif, 30 px) or a small grey label, a photo with its credit below it, the story in 20 px, and the raised button "Continua ↓", as in a lesson.

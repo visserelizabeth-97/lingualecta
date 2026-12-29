@@ -15,7 +15,7 @@ var LIST = [
   ["pizza/portafoglio", "In fila per la pizza", "In line for pizza"],
   ["pizza/pomodoro", "Al mercato", "At the market"],
   ["pizza/margherita", "Verde, bianco, rosso", "Green, white, red"],
-  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, make it yourself, and check the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
+  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, make it yourself, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
 ];
 var TOPICS = [
   ["eat", "Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "restaurant ristorante bar menu order waiter food eat drink hungry coffee"],

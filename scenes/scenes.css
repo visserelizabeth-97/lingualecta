@@ -91,7 +91,7 @@ img,svg{display:block;max-width:100%}
 .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .shop .pc{text-align:center}.shop button,.shop .pc{border:2px solid var(--line);background:#fff;border-radius:15px;padding:7px 4px 6px;font-size:14px;font-weight:500}
 .shop svg{height:42px;margin:0 auto 2px}
-.shop span{display:block}
+.shop span{display:block}.shop span span{display:inline}
 .bare button{height:92px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .bare svg{height:62px;margin:0;transition:height .35s}
 .bare span{max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s .1s}
@@ -201,7 +201,7 @@ img,svg{display:block;max-width:100%}
 @keyframes inx{from{opacity:0;transform:translateX(24px)}}
 .xh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .xh b{font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
-.xh span{flex:none;font-size:12.5px;font-weight:700;color:var(--vd);background:var(--vs);border-radius:99px;padding:4px 10px}
+.xh span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink2);background:#efe7d6;border-radius:99px;padding:4px 10px}
 .cue{font-size:19px;line-height:1.4;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 17px}
 .cu2{font-size:15px;color:var(--muted);line-height:1.4;margin-top:6px}
 .gap{font-size:20px;line-height:1.75;font-weight:400}
@@ -458,19 +458,7 @@ img,svg{display:block;max-width:100%}
 .pie svg{width:100%;height:auto;overflow:visible}
 .pie .t{transform-box:fill-box;transform-origin:50% 50%;animation:plop .38s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes plop{from{opacity:0;transform:translateY(-26px) scale(1.25)}}
-.bowls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bowl{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:8px 4px 7px;min-height:82px;font-size:14px;font-weight:500;transition:transform .15s}
-.bowl:active{transform:scale(.95)}
-.bowl svg{height:44px;margin:0 auto 3px}
-.bowl.no{animation:shk .4s}
-.bowl.ok{border-color:var(--good)}
-/* the bill, on paper (F.bill) */
-.bill{align-self:center;width:min(290px,86cqw);background:#fff;padding:20px 16px 26px;filter:drop-shadow(0 3px 9px rgba(60,40,20,.16));transform:rotate(-1.2deg);animation:paper .5s cubic-bezier(.22,.8,.26,1) both;font-variant-numeric:tabular-nums;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px));border:1px solid var(--line)}
-@keyframes paper{from{opacity:0;transform:translateY(-30px) rotate(2deg)}}
-.bill h5{margin:0 0 8px;text-align:center;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600}
-.bill button,.bill .tot{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:46px;padding:6px 8px;border:0;border-top:1px dashed var(--line);background:none;text-align:left;font-size:16px}
-.bill .tot{border-top:2px solid var(--ink);font-weight:700;margin-top:4px}
-.bill button.ok{background:#e3f0e3;border-radius:10px}
-.bill .no{animation:shk .4s}
-@media (prefers-reduced-motion:reduce){.pie .t,.bill,.bowl.no,.bill .no{animation:none}}
+.shop.row{grid-template-columns:repeat(4,1fr);gap:6px}
+.shop.row .pc{font-size:13px;padding:6px 1px 5px}
+.shop.row svg{height:34px}
+@media (prefers-reduced-motion:reduce){.pie .t{animation:none}}
