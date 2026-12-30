@@ -78,7 +78,7 @@ const LESSONS = {
   phrases: [["prendo solo il pane, grazie", "Prendo solo il pane, grazie."], ["è mattina presto", "È presto!"], ["piove", "Piove!"], ["a mezzogiorno", "Ci vediamo a mezzogiorno!"], ["a casa", "Sono a casa."]],
   warm: [
   { it:"il pane", en:"the bread", c:["#c98a3a","#a06a26","#7d521c"] },
-  { it:"il fornaio", en:"the baker", c:["#b5532e","#8c3c1f","#6e2f18"] },
+  { it:"il fornaio", en:"the baker", ex:"Il *fornaio* si alza alle tre.|The baker gets up at three.", c:["#b5532e","#8c3c1f","#6e2f18"] },
   { it:"la strada", en:"the street", c:["#7d7468","#5f584f","#47423b"] },
   { it:"la pietra", en:"the stone", c:["#6b7480","#4f5762","#3b4149"] }
 ],
@@ -121,7 +121,7 @@ const LESSONS = {
   { type:"quiz", q:"slot", cta:"Continua", own:PG,
     fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"A mezzogiorno molti romani mangiano per", after:".", en:"At midday many Romans eat in the …",
-      opts:["strada","mare","letto"], ok:0,
+      opts:["strada", "ore", "terra"], ok:0,
       good:"Giusto! Per strada.", bad:"No: per strada!", say:"A mezzogiorno molti romani mangiano per strada.", sayEn:"At midday many Romans eat in the street." } },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il garum" },
@@ -148,10 +148,10 @@ muri: {
     hero:"coverMuri", nextId:"anfiteatro" },
   phrases: [["più o meno", "Più o meno."], ["fino a tardi", "Fino a tardi!"], ["a volte", "A volte."], ["forse", "Forse."], ["lo sai", "Lo sai?"]],
   warm: [
-    { it:"il muro", en:"the wall", c:["#b5532e","#8c3c1f","#6e2f18"] },
-    { it:"la scritta", en:"the writing, the inscription", c:["#c0392b","#962d22","#73231a"] },
-    { it:"votare", en:"to vote", c:["#3f6fa3","#2a5079","#203e5e"] },
-    { it:"il messaggio", en:"the message", c:["#8a5aa6","#6a4382","#503263"] }
+    { it:"il muro", en:"the wall", ex:"C'è una foto sul *muro*.|There's a photo on the wall.", c:["#b5532e","#8c3c1f","#6e2f18"] },
+    { it:"la scritta", en:"the writing, the inscription", ex:"Non riesco a leggere la *scritta*.|I can't read the writing.", c:["#c0392b","#962d22","#73231a"] },
+    { it:"votare", en:"to vote", ex:"Domenica andiamo a *votare*.|On Sunday we're going to vote.", c:["#3f6fa3","#2a5079","#203e5e"] },
+    { it:"il messaggio", en:"the message", ex:"Ho un *messaggio* per te.|I have a message for you.", c:["#8a5aa6","#6a4382","#503263"] }
   ],
   spots: [],
   steps: [
@@ -192,7 +192,7 @@ muri: {
     /* question 4 · format 6 "Ascolta e scegli" (listening) */
     { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
       line:"Sui muri ci sono messaggi d'amore.", before:"Sui muri ci sono messaggi d'", after:".", en:"On the walls there are love messages.",
-      opts:["amore","acqua","oro"], ok:0,
+      opts:["amore", "affari", "auguri"], ok:0,
       good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Dai muri all'arena" },
@@ -209,10 +209,10 @@ anfiteatro: {
     hero:"amphi", nextId:"vesuvio" },
   phrases: [["andiamo a vederli", "Andiamo a vedere!"], ["in fondo", "In fondo a destra."], ["senti", "Senti!"], ["vicina", "È qui vicino?"], ["prima", "Prima tu!"]],
   warm: [
-    { it:"il gladiatore", en:"the gladiator", c:["#9a6b3a","#7a5229","#5d3e1f"] },
-    { it:"l'anfiteatro", en:"the amphitheatre", c:["#b5532e","#8c3c1f","#6e2f18"] },
-    { it:"combattere", en:"to fight", c:["#c0392b","#962d22","#73231a"] },
-    { it:"la rissa", en:"the brawl, the riot", c:["#5e6873","#47505a","#353c44"] }
+    { it:"il gladiatore", en:"the gladiator", ex:"Nel film c'è un *gladiatore*.|There's a gladiator in the film.", c:["#9a6b3a","#7a5229","#5d3e1f"] },
+    { it:"l'anfiteatro", en:"the amphitheatre", ex:"Questo *anfiteatro* è molto grande.|This amphitheatre is very big.", c:["#b5532e","#8c3c1f","#6e2f18"] },
+    { it:"combattere", en:"to fight", ex:"Due galli vogliono *combattere*.|Two roosters want to fight.", c:["#c0392b","#962d22","#73231a"] },
+    { it:"la rissa", en:"the brawl, the riot", ex:"C'è una *rissa* davanti al bar.|There's a brawl in front of the bar.", c:["#5e6873","#47505a","#353c44"] }
   ],
   spots: [],
   steps: [
@@ -226,7 +226,7 @@ anfiteatro: {
       { k:"fox", it:"Lo sai? È più vecchio del Colosseo di più di cento anni!", en:"Did you know? It's more than a hundred years older than the Colosseum!" }
     ]},
     /* question 1 · format H "Scopri la foto" */
-    { type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore","Una pentola","Una lanterna"], ok:0,
+    { type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore","Una maschera da teatro","Una lanterna da strada"], ok:0,
       fact:"È un elmo da gladiatore, trovato a Pompei. La griglia protegge il viso.", factEn:"It's a gladiator's helmet, found in Pompeii. The grille protects the face." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lo spettacolo" },
@@ -272,9 +272,9 @@ vesuvio: {
   phrases: [["verso mezzogiorno", "Verso mezzogiorno."], ["dall'altra parte", "Dall'altra parte!"], ["forse", "Forse."], ["cambia tutto", "Cambia tutto!"]],
   warm: [
     { it:"il vulcano", en:"the volcano", c:["#c0503a","#94392a","#742d21"] },
-    { it:"la cenere", en:"the ash", c:["#7d7468","#5f584f","#47423b"] },
-    { it:"la nuvola", en:"the cloud", c:["#6b7a86","#505c66","#3c454d"] },
-    { it:"scappare", en:"to run away, to escape", c:["#3f6fa3","#2a5079","#203e5e"] }
+    { it:"la cenere", en:"the ash", ex:"Nel camino c'è la *cenere*.|There's ash in the fireplace.", c:["#7d7468","#5f584f","#47423b"] },
+    { it:"la nuvola", en:"the cloud", ex:"Una *nuvola* grigia copre il sole.|A grey cloud is covering the sun.", c:["#6b7a86","#505c66","#3c454d"] },
+    { it:"scappare", en:"to run away, to escape", ex:"Il gatto vuole *scappare*.|The cat wants to run away.", c:["#3f6fa3","#2a5079","#203e5e"] }
   ],
   spots: [],
   steps: [
@@ -337,10 +337,10 @@ calchi: {
     hero:"coverCalchi", nextId:"scavi" },
   phrases: [["che cosa resta", "Che cosa resta?"], ["strani", "Che strano!"], ["un'altra cosa", "È un'altra cosa."], ["come noi", "Come noi!"]],
   warm: [
-    { it:"il gesso", en:"the plaster", c:["#9aa6b2","#7a8692","#5e6873"] },
-    { it:"il buco", en:"the hole", c:["#5e4128","#47301d","#352315"] },
-    { it:"la forma", en:"the shape", c:["#8a5aa6","#6a4382","#503263"] },
-    { it:"l'archeologo", en:"the archaeologist", c:["#a0724a","#7d5636","#5f4128"] }
+    { it:"il gesso", en:"the plaster", ex:"La statua è di *gesso*.|The statue is made of plaster.", c:["#9aa6b2","#7a8692","#5e6873"] },
+    { it:"il buco", en:"the hole", ex:"Ho un *buco* nel calzino.|I have a hole in my sock.", c:["#5e4128","#47301d","#352315"] },
+    { it:"la forma", en:"the shape", ex:"La torta ha la *forma* di un cuore.|The cake has the shape of a heart.", c:["#8a5aa6","#6a4382","#503263"] },
+    { it:"l'archeologo", en:"the archaeologist", ex:"Un *archeologo* trova una moneta.|An archaeologist finds a coin.", c:["#a0724a","#7d5636","#5f4128"] }
   ],
   spots: [],
   steps: [
@@ -354,7 +354,7 @@ calchi: {
       { k:"p", it:"Nella cenere dura trova dei buchi strani. Hanno la forma di una persona.", en:"In the hard ash he finds strange holes. They have the shape of a person." }
     ]},
     /* question 1 · format E "La volpe chiede" (fox chat) */
-    { type:"quiz", q:"chat", cta:"Continua", turns:[{ fox:{ it:"Guarda questi buchi nella cenere! Che forma hanno?", en:"Look at these holes in the ash! What shape are they?" }, opts:[{ it:"La forma di una persona.", en:"The shape of a person.", ok:true }, { it:"La forma di una casa.", en:"The shape of a house." }, { it:"La forma di un pane.", en:"The shape of a loaf of bread." }] }, { fox:{ it:"Ma sono vuoti! Come possiamo vedere bene la forma?", en:"But they're empty! How can we see the shape properly?" }, opts:[{ it:"Ci mettiamo qualcosa che diventa duro.", en:"We put in something that goes hard.", ok:true }, { it:"Ci mettiamo altra cenere.", en:"We put in more ash." }, { it:"Chiudiamo gli occhi.", en:"We close our eyes." }] }], end:{ it:"Che idea! Anche Fiorelli pensa proprio questo.", en:"What an idea! That's exactly what Fiorelli thinks too." } },
+    { type:"quiz", q:"chat", cta:"Continua", turns:[{ fox:{ it:"Guarda questi buchi nella cenere! Che forma hanno?", en:"Look at these holes in the ash! What shape are they?" }, opts:[{ it:"La forma di una persona.", en:"The shape of a person.", ok:true }, { it:"La forma di una casa.", en:"The shape of a house." }, { it:"La forma di un pane.", en:"The shape of a loaf of bread." }] }, { fox:{ it:"Ma sono vuoti! Come possiamo vedere bene la forma?", en:"But they're empty! How can we see the shape properly?" }, opts:[{ it:"Ci mettiamo qualcosa che diventa duro.", en:"We put in something that goes hard.", ok:true }, { it:"Ci mettiamo altra cenere.", en:"We put in more ash." }, { it:"Ci mettiamo dell'acqua.", en:"We put some water in." }] }], end:{ it:"Che idea! Anche Fiorelli pensa proprio questo.", en:"What an idea! That's exactly what Fiorelli thinks too." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il gesso" },
       { k:"photo", f:"casts" },
@@ -398,10 +398,10 @@ scavi: {
     hero:"via" },
   phrases: [["prendi il treno", "Prendo il treno."], ["più tardi", "Più tardi."], ["la prossima volta", "La prossima volta!"], ["ogni anno", "Ogni anno."], ["ti aspetta", "Ti aspetto!"]],
   warm: [
-    { it:"lo scavo", en:"the excavation, the dig", c:["#a0724a","#7d5636","#5f4128"] },
-    { it:"il re", en:"the king", c:["#c9a03a","#a07d26","#7d611c"] },
+    { it:"lo scavo", en:"the excavation, the dig", ex:"Allo *scavo* lavorano dieci persone.|Ten people are working at the dig.", c:["#a0724a","#7d5636","#5f4128"] },
+    { it:"il re", en:"the king", ex:"Il *re* vive in un castello.|The king lives in a castle.", c:["#c9a03a","#a07d26","#7d611c"] },
     { it:"il biglietto", en:"the ticket", c:["#3f7fbf","#2a5f99","#214a78"] },
-    { it:"il visitatore", en:"the visitor", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"il visitatore", en:"the visitor", ex:"Ogni *visitatore* riceve una mappa.|Every visitor gets a map.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [
@@ -415,7 +415,7 @@ scavi: {
       { k:"p", it:"Nel 1763 gli operai trovano una scritta con il nome della città: è proprio Pompei!", en:"In 1763 the workers find an inscription with the town's name: it really is Pompeii!" }
     ]},
     /* question 1 · format G "Ripeti a voce" (speaking) */
-    { type:"quiz", q:"ripeti", cta:"Continua", line:"Pompei resta sotto la cenere.", en:"Pompeii stays under the ash." },
+    { type:"quiz", q:"ripeti", cta:"Continua", line:"La prossima volta!", en:"Next time!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una città da visitare" },
       { k:"photo", f:"basilica" },
@@ -423,7 +423,7 @@ scavi: {
       { k:"p", it:"E apre Pompei ai visitatori di tutto il mondo, con il primo biglietto d'ingresso.", en:"And he opens Pompeii to visitors from all over the world, with the first entrance ticket." }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Come divide la città Fiorelli?", askEn:"How does Fiorelli divide the town?", opts:[{ it:"In nove regioni", en:"Into nine regions" }, { it:"In nove forni", en:"Into nine ovens" }, { it:"In due parti", en:"Into two parts" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Nove regioni, e un numero per ogni casa: così nessuno si perde.", factEn:"Nine regions, and a number for every house: so nobody gets lost." } },
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Come divide la città Fiorelli?", askEn:"How does Fiorelli divide the town?", opts:[{ it:"In nove regioni", en:"Into nine regions" }, { it:"In cinque regioni", en:"Into five regions" }, { it:"In due parti", en:"Into two parts" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Nove regioni, e un numero per ogni casa: così nessuno si perde.", factEn:"Nine regions, and a number for every house: so nobody gets lost." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Milioni di visitatori" },
       { k:"p", it:"Oggi Pompei è uno dei luoghi più visitati d'Italia. Ogni anno arrivano milioni di persone.", en:"Today Pompeii is one of the most visited places in Italy. Millions of people come every year." },
@@ -584,10 +584,6 @@ const FIG = {
   eruzione: ()=>eruHTML()
 };
 
-/* ============================================================
-   PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
-   ============================================================ */
-const PRACTICE = {"mattina": {"words": [["il pane", "the bread"], ["il fornaio", "the baker"], ["la strada", "the street"], ["la pietra", "the stone"], ["il forno", "the oven"], ["attraversare", "to cross"], ["il bancone", "the counter"], ["la salsa", "the sauce"]], "sents": [{"it": "Il fornaio cuoce il pane.", "en": "The baker bakes the bread.", "gap": "cuoce", "opts": ["cuoce", "legge", "vota"]}, {"it": "I carri passano tra le pietre.", "en": "The carts pass between the stones.", "gap": "passano", "opts": ["passano", "dormono", "cantano"]}], "order": [{"it": "Le strade sono fatte di pietre.", "en": "The streets are made of stones.", "trap": "è"}, {"it": "Molti romani mangiano per strada.", "en": "Many Romans eat in the street.", "trap": "mangia"}], "gram": [{"a": "", "b": "fornaio accende il forno.", "ok": "Il", "choices": ["Il", "La"], "en": "The baker lights the oven.", "why": "Fornaio is masculine: il."}, {"a": "Nella strada ci sono tre", "b": ".", "ok": "pietre", "choices": ["pietra", "pietre"], "en": "In the street there are three stones.", "why": "Many: pietra → pietre."}]}, "muri": {"words": [["il muro", "the wall"], ["la scritta", "the writing"], ["votare", "to vote"], ["il messaggio", "the message"], ["il nome", "the name"], ["le elezioni", "the elections"], ["il nemico", "the enemy"], ["rosso", "red"]], "sents": [{"it": "Sui muri ci sono tante scritte.", "en": "On the walls there's lots of writing.", "gap": "scritte", "opts": ["scritte", "pietre", "navi"]}, {"it": "Prima del voto i muri si riempiono di nomi.", "en": "Before the vote the walls fill with names.", "gap": "nomi", "opts": ["nomi", "pani", "fiumi"]}], "order": [{"it": "Tutti votano per Vatia.", "en": "Everyone votes for Vatia.", "trap": "vota"}, {"it": "Le scritte sono rosse.", "en": "The inscriptions are red."}], "gram": [{"a": "", "b": "scritte rosse sono manifesti.", "ok": "Le", "choices": ["La", "Le"], "en": "The red inscriptions are posters.", "why": "Many, feminine: le."}, {"a": "Sui", "b": "ci sono messaggi d'amore.", "ok": "muri", "choices": ["muro", "muri"], "en": "On the walls there are love messages.", "why": "Many: muro → muri."}]}, "anfiteatro": {"words": [["il gladiatore", "the gladiator"], ["l'anfiteatro", "the amphitheatre"], ["combattere", "to fight"], ["la rissa", "the riot"], ["il pubblico", "the crowd"], ["la spada", "the sword"], ["il tifoso", "the fan"], ["il terremoto", "the earthquake"]], "sents": [{"it": "I gladiatori combattono nell'arena.", "en": "The gladiators fight in the arena.", "gap": "combattono", "opts": ["combattono", "cucinano", "scrivono"]}, {"it": "Nel 62 c'è un forte terremoto.", "en": "In 62 there's a strong earthquake.", "gap": "terremoto", "opts": ["terremoto", "mercato", "biglietto"]}], "order": [{"it": "Il pubblico guarda i gladiatori.", "en": "The crowd watches the gladiators.", "trap": "guardano"}, {"it": "Roma punisce Pompei per dieci anni.", "en": "Rome punishes Pompeii for ten years."}], "gram": [{"a": "", "b": "gladiatori sono famosi.", "ok": "I", "choices": ["I", "Le"], "en": "The gladiators are famous.", "why": "Many, masculine: i."}, {"a": "L'anfiteatro è vecchio di più di cento", "b": ".", "ok": "anni", "choices": ["anno", "anni"], "en": "The amphitheatre is more than a hundred years old.", "why": "Many: anno → anni."}]}, "vesuvio": {"words": [["il vulcano", "the volcano"], ["la cenere", "the ash"], ["la nuvola", "the cloud"], ["scappare", "to run away"], ["la nave", "the ship"], ["lo zio", "the uncle"], ["la lettera", "the letter"], ["il tetto", "the roof"]], "sents": [{"it": "Per ore cade la cenere.", "en": "For hours the ash falls.", "gap": "cenere", "opts": ["cenere", "farina", "pioggia"]}, {"it": "Molte persone scappano.", "en": "Many people run away.", "gap": "scappano", "opts": ["scappano", "votano", "cuociono"]}], "order": [{"it": "La montagna esplode a mezzogiorno.", "en": "The mountain explodes at midday."}, {"it": "Plinio scrive due lettere.", "en": "Pliny writes two letters.", "trap": "scrivono"}], "gram": [{"a": "", "b": "nuvola è alta come un pino.", "ok": "La", "choices": ["Il", "La"], "en": "The cloud is as tall as a pine tree.", "why": "Nuvola is feminine: la."}, {"a": "Lo zio parte con le", "b": ".", "ok": "navi", "choices": ["nave", "navi"], "en": "The uncle sets off with the ships.", "why": "Many: nave → navi."}]}, "calchi": {"words": [["il gesso", "the plaster"], ["il buco", "the hole"], ["la forma", "the shape"], ["l'archeologo", "the archaeologist"], ["versare", "to pour"], ["l'osso", "the bone"], ["il bracciale", "the bracelet"], ["duro", "hard"]], "sents": [{"it": "Fiorelli versa il gesso nei buchi.", "en": "Fiorelli pours plaster into the holes.", "gap": "versa", "opts": ["versa", "vota", "canta"]}, {"it": "Il gesso diventa duro.", "en": "The plaster becomes hard.", "gap": "duro", "opts": ["duro", "rosso", "alto"]}], "order": [{"it": "Appaiono le forme delle persone.", "en": "The shapes of people appear.", "trap": "appare"}, {"it": "L'adulto ha un bracciale d'oro.", "en": "The adult has a gold bracelet."}], "gram": [{"a": "", "b": "calchi sono più di cento.", "ok": "I", "choices": ["I", "Le"], "en": "There are more than a hundred casts.", "why": "Many, masculine: i."}, {"a": "Nella cenere ci sono tanti", "b": ".", "ok": "buchi", "choices": ["buco", "buchi"], "en": "In the ash there are lots of holes.", "why": "Many: buco → buchi."}]}, "scavi": {"words": [["lo scavo", "the dig"], ["il re", "the king"], ["il biglietto", "the ticket"], ["il visitatore", "the visitor"], ["la statua", "the statue"], ["il tesoro", "the treasure"], ["la regione", "the region"], ["il piatto", "the plate"]], "sents": [{"it": "Il re cerca statue e tesori.", "en": "The king looks for statues and treasures.", "gap": "cerca", "opts": ["cerca", "beve", "dorme"]}, {"it": "Ogni anno arrivano milioni di visitatori.", "en": "Millions of visitors come every year.", "gap": "visitatori", "opts": ["visitatori", "gladiatori", "fornai"]}], "order": [{"it": "Gli scavi continuano ancora oggi.", "en": "The digs are still going on today.", "trap": "continua"}, {"it": "Sul piatto c'è un pane rotondo.", "en": "On the plate there's a round flatbread."}], "gram": [{"a": "", "b": "scavi cominciano nel 1748.", "ok": "Gli", "choices": ["Gli", "Le"], "en": "The digs begin in 1748.", "why": "Scavi starts with s + consonant: gli."}, {"a": "Fiorelli divide la città in nove", "b": ".", "ok": "regioni", "choices": ["regione", "regioni"], "en": "Fiorelli divides the town into nine regions.", "why": "Many: regione → regioni."}]}};
 
 /* what to read next, once the course is finished */
 const RECS = [

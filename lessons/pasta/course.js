@@ -49,9 +49,9 @@ const LESSONS = {
   phrases: [["non è vera", "Non è vero!"], ["in realtà", "In realtà…"], ["da tanto tempo", "Da tanto tempo!"], ["torna a casa", "Torno a casa."], ["lo sai", "Lo sai?"]],
   warm: [
   { it:"la pasta", en:"pasta", c:["#e0a93a","#b47d1d","#8f6214"] },
-  { it:"il viaggio", en:"the journey", c:["#3f7fa3","#1d4a6b","#163a55"] },
-  { it:"il mercante", en:"the merchant", c:["#b5532e","#8c3a1d","#6e2d16"] },
-  { it:"la leggenda", en:"the legend", c:["#7a5aa6","#563c7d","#432f61"] }
+  { it:"il viaggio", en:"the journey", ex:"Il *viaggio* dura tre ore.|The journey takes three hours.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+  { it:"il mercante", en:"the merchant", ex:"Il *mercante* vende tappeti.|The merchant sells carpets.", c:["#b5532e","#8c3a1d","#6e2d16"] },
+  { it:"la leggenda", en:"the legend", ex:"È una storia vera o una *leggenda*?|Is it a true story or a legend?", c:["#7a5aa6","#563c7d","#432f61"] }
 ],
   spots: [
   { x:35, y:22, side:"r", it:"il cappello", en:"the cap" },
@@ -75,7 +75,7 @@ const LESSONS = {
   ]},
   /* question 1 · format 1 "Scegli la risposta" */
   { type:"quiz", q:"scegli", cta:"Continua", ask:"Secondo la storia, che cosa ha portato Marco Polo dalla Cina?", askEn:"According to the story, what did Marco Polo bring from China?",
-    opts:[ { it:"La pizza", en:"Pizza" }, { it:"La pasta", en:"Pasta" }, { it:"Il caffè", en:"Coffee" } ], ok:1,
+    opts:[ { it:"Il riso", en:"Rice" }, { it:"La pasta", en:"Pasta" }, { it:"Il tè", en:"Tea" } ], ok:1,
     good:"Giusto!", bad:"Quasi!", fact:"Così dice la storia. Ma è vera?", factEn:"That's what the story says. But is it true?" },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Una leggenda" },
@@ -88,7 +88,7 @@ const LESSONS = {
   { type:"quiz", q:"slot", cta:"Continua", own:PG,
     fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"La storia di Marco Polo e della pasta è una", after:".", en:"The story of Marco Polo and pasta is a …",
-      opts:["ricetta","leggenda","città"], ok:1,
+      opts:["verità", "leggenda", "poesia"], ok:1,
       good:"Giusto! È una leggenda.", bad:"No: è una leggenda!", say:"La storia di Marco Polo e della pasta è una leggenda.", sayEn:"The story of Marco Polo and pasta is a legend." } },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Prima di Marco Polo" },
@@ -137,9 +137,9 @@ napoli: {
   phrases: [["per fortuna", "Per fortuna!"], ["costa poco", "Costa poco."], ["è più facile", "È più facile."], ["è perfetta", "È perfetto!"], ["tanta gente", "C'è tanta gente!"], ["per questo", "Per questo!"]],
   warm: [
     { it:"la foglia", en:"the leaf", c:["#6f9a3e","#4b7128","#3a581f"] },
-    { it:"la macchina", en:"the machine", c:["#5b6f80","#3c4d5c","#2d3a46"] },
+    { it:"la macchina", en:"the machine", ex:"La *macchina* del caffè è rotta.|The coffee machine is broken.", c:["#5b6f80","#3c4d5c","#2d3a46"] },
     { it:"la strada", en:"the street", c:["#c98a4b","#9c5d2a","#7a461f"] },
-    { it:"le mani", en:"the hands", c:["#b5532e","#8c3a1d","#6e2d16"] }
+    { it:"le mani", en:"the hands", ex:"Ho le *mani* fredde.|My hands are cold.", c:["#b5532e","#8c3a1d","#6e2d16"] }
   ],
   spots: [
     { x:56, y:22, side:"r", it:"gli spaghetti", en:"the spaghetti" },
@@ -193,7 +193,7 @@ napoli: {
     { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of the body is talking.",
       clues:[ "Siamo dieci.", "Siamo sulle mani.", "A Napoli prendevamo la pasta, senza forchetta." ],
       cluesEn:[ "There are ten of us.", "We're on your hands.", "In Naples we picked up the pasta, without a fork." ],
-      opts:["i piedi","le dita","le orecchie"], ok:1, solved:"Siamo le dita! A Napoli la gente mangiava la pasta con le dita.", solvedEn:"We're the fingers! In Naples people ate pasta with their fingers." },
+      opts:["i piedi", "le dita", "le unghie"], ok:1, solved:"Siamo le dita! A Napoli la gente mangiava la pasta con le dita.", solvedEn:"We're the fingers! In Naples people ate pasta with their fingers." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Anche il re!" },
       { k:"p", it:"Anche un re di Napoli mangiava i maccheroni con le dita, a teatro, davanti a tutti!", en:"Even a king of Naples ate macaroni with his fingers, at the theatre, in front of everyone!" },
@@ -211,9 +211,9 @@ forme: {
     hero:"fusilli", nextId:"carbonara", spotPhoto:"shapes" },
   phrases: [["che pasta preferisci", "Che pasta preferisci?"], ["a volte", "A volte."], ["a casa", "Sono a casa."], ["va bene", "Va bene!"], ["è perfetta", "È perfetto!"], ["a mano", "È fatto a mano?"]],
   warm: [
-    { it:"la forma", en:"the shape", c:["#e0a93a","#b47d1d","#8f6214"] },
-    { it:"il sugo", en:"the sauce", c:["#c4452f","#9a3423","#7b2a1c"] },
-    { it:"la farfalla", en:"the butterfly", c:["#7a5aa6","#563c7d","#432f61"] },
+    { it:"la forma", en:"the shape", ex:"La torta ha la *forma* di un cuore.|The cake has the shape of a heart.", c:["#e0a93a","#b47d1d","#8f6214"] },
+    { it:"il sugo", en:"the sauce", ex:"Il *sugo* è troppo salato.|The sauce is too salty.", c:["#c4452f","#9a3423","#7b2a1c"] },
+    { it:"la farfalla", en:"the butterfly", ex:"Una *farfalla* gialla vola in giardino.|A yellow butterfly is flying in the garden.", c:["#7a5aa6","#563c7d","#432f61"] },
     { it:"l'orecchio", en:"the ear", c:["#d98a6b","#ad6146","#8a4b36"] }
   ],
   spots: [
@@ -289,8 +289,8 @@ carbonara: {
   warm: [
     { it:"l'uovo", en:"the egg", c:["#e0a93a","#b47d1d","#8f6214"] },
     { it:"il formaggio", en:"the cheese", c:["#d3a656","#a77a2c","#86601f"] },
-    { it:"il pepe", en:"the pepper", c:["#5b5048","#3d342e","#2b2521"] },
-    { it:"la padella", en:"the frying pan", c:["#3f7fa3","#1d4a6b","#163a55"] }
+    { it:"il pepe", en:"the pepper", ex:"Metti un po' di *pepe* sull'uovo.|Put a little pepper on the egg.", c:["#5b5048","#3d342e","#2b2521"] },
+    { it:"la padella", en:"the frying pan", ex:"La *padella* è ancora calda.|The frying pan is still hot.", c:["#3f7fa3","#1d4a6b","#163a55"] }
   ],
   spots: [],
   steps: [
@@ -308,7 +308,7 @@ carbonara: {
       { k:"p", it:"Ma quali? Attenzione: a Roma qualcuno si arrabbia se sbagli!", en:"But which ones? Careful: in Rome someone gets angry if you get it wrong!" }
     ]},
     /* question 1 · story game "Scegli gli ingredienti": 5 right ones out of 8 */
-    { type:"quiz", q:"pick", cta:"Continua", ask:"Quali sono i cinque ingredienti della carbonara?", askEn:"Which are the five ingredients of carbonara? Tap them.",
+    { type:"quiz", q:"pick", guess:true, cta:"Continua", ask:"Quali sono i cinque ingredienti della carbonara?", askEn:"Which are the five ingredients of carbonara? Tap them.",
       items:[ { k:"guanciale", it:"il guanciale", en:"pork cheek", ok:1 }, { k:"panna", it:"la panna", en:"cream", why:"Niente panna! La crema la fanno le uova.", whyEn:"No cream! The eggs make it creamy." },
               { k:"uova", it:"le uova", en:"eggs", ok:1 }, { k:"aglio", it:"l'aglio", en:"garlic", why:"Niente aglio: il sapore viene dal guanciale e dal pepe.", whyEn:"No garlic: the flavour comes from the guanciale and the pepper." },
               { k:"spaghetti", it:"la pasta", en:"pasta", ok:1 }, { k:"cipolla", it:"la cipolla", en:"onion", why:"La cipolla non c'è. A Roma qualcuno si arrabbia!", whyEn:"No onion. Someone in Rome would get angry!" },
@@ -338,13 +338,13 @@ carbonara: {
     { type:"quiz", q:"chat", cta:"Continua",
       turns:[
         { fox:{ it:"Gli spaghetti sono pronti! Che cosa facciamo adesso?", en:"The spaghetti is ready! What do we do now?" },
-          opts:[ { it:"Spegniamo il fuoco e mettiamo la pasta nella padella.", en:"We turn off the heat and put the pasta in the pan.", ok:true },
+          opts:[ { it:"Spegniamo il fuoco.", en:"We turn off the heat.", ok:true },
                  { it:"Aggiungiamo la panna!", en:"We add the cream!" },
-                 { it:"Mettiamo la pasta nel frigo.", en:"We put the pasta in the fridge." } ] },
+                 { it:"Mettiamo le uova nell'acqua.", en:"We put the eggs in the water." } ] },
         { fox:{ it:"Giusto! E perché spegniamo il fuoco?", en:"Right! And why do we turn off the heat?" },
           opts:[ { it:"Perché fa caldo.", en:"Because it's hot." },
                  { it:"Perché le uova non devono cuocere troppo.", en:"Because the eggs mustn't cook too much.", ok:true },
-                 { it:"Perché è tardi.", en:"Because it's late." } ] }
+                 { it:"Perché la pasta è ancora dura.", en:"Because the pasta is still hard." } ] }
       ],
       end:{ it:"Esatto! Altrimenti diventa una frittata!", en:"Exactly! Otherwise it turns into an omelette!" } },
     { type:"story", cta:"Continua", blocks:[
@@ -526,10 +526,6 @@ Object.assign(ING, {
   cipolla:`<svg viewBox="0 0 80 60"><path d="M40 10 C30 20 20 26 20 38 C20 50 30 55 40 55 C50 55 60 50 60 38 C60 26 50 20 40 10Z" fill="#c98a4b" stroke="#9c5d2a" stroke-width="1.4"/><path d="M40 12 Q30 32 34 54 M40 12 Q50 32 46 54" fill="none" stroke="#a8693a" stroke-width="1.3"/><path d="M38 10 q2 -8 4 0" stroke="#6f9a3e" stroke-width="2.4" fill="none"/><path d="M28 30 q-2 8 2 14" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/></svg>`
 });
 
-/* ============================================================
-   PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
-   ============================================================ */
-const PRACTICE = {"marcopolo": {"words": [["la pasta", "pasta"], ["il viaggio", "the journey"], ["il mercante", "the merchant"], ["la leggenda", "the legend"], ["il libro", "the book"], ["la nave", "the ship"], ["il mondo", "the world"], ["il nome", "the name"]], "sents": [{"it": "Questa storia è una leggenda.", "en": "This story is a legend.", "gap": "leggenda", "opts": ["leggenda", "ricetta", "città"]}, {"it": "Un mercante torna a casa dopo un viaggio lunghissimo.", "en": "A merchant comes home after a very long journey.", "gap": "viaggio", "opts": ["viaggio", "libro", "nome"]}, {"it": "La pasta non ha un solo inventore.", "en": "Pasta doesn't have just one inventor.", "gap": "inventore", "opts": ["inventore", "ingrediente", "piatto"]}, {"it": "In Cina le persone mangiano i noodles da tanto tempo.", "en": "In China people have been eating noodles for a long time.", "gap": "tempo", "opts": ["tempo", "mare", "sole"]}], "order": [{"it": "La storia è una leggenda.", "en": "The story is a legend."}, {"it": "Marco Polo torna a Venezia.", "en": "Marco Polo comes back to Venice.", "trap": "tornano"}], "gram": [{"a": "Marco Polo", "b": "partito nel 1271.", "ok": "è", "choices": ["è", "ha"], "en": "Marco Polo left in 1271.", "why": "Partire takes essere: è partito."}, {"a": "Marco Polo", "b": "portato la pasta? No!", "ok": "ha", "choices": ["è", "ha"], "en": "Did Marco Polo bring pasta? No!", "why": "Portare takes avere: ha portato."}, {"a": "", "b": "leggenda è nata nel 1929.", "ok": "La", "choices": ["Il", "La"], "en": "The legend was born in 1929.", "why": "Leggenda is feminine: la."}, {"a": "", "b": "viaggio è lunghissimo.", "ok": "Il", "choices": ["Il", "La"], "en": "The journey is very long.", "why": "Viaggio is masculine: il."}], "photo": {"tessere": [{"p": "polo", "opts": ["un mercante", "un re", "un marinaio"], "ok": 0, "fact": "È Marco Polo, il mercante di Venezia.", "en": "It's Marco Polo, the merchant from Venice."}, {"p": "spaghetti", "opts": ["la pasta", "il pane", "il riso"], "ok": 0, "fact": "È la pasta: tanti spaghetti lunghi e gialli.", "en": "It's pasta: lots of long, yellow spaghetti."}], "quale": [{"ask": "Marco Polo", "photos": ["factory", "polo", "paccheri"], "ok": 1}, {"ask": "gli spaghetti", "photos": ["fusilli", "orecchiette", "spaghetti"], "ok": 2}], "tocca": [{"p": "polo", "ask": "Tocca il libro!", "en": "Tap the book!", "x": [50, 78], "y": [52, 80], "at": [63, 64], "label": "il libro"}, {"p": "polo", "ask": "Tocca il cappello!", "en": "Tap the cap!", "x": [22, 52], "y": [10, 32], "at": [36, 20], "label": "il cappello"}]}}, "napoli": {"words": [["la foglia", "the leaf"], ["la macchina", "the machine"], ["la strada", "the street"], ["le mani", "the hands"], ["la verdura", "vegetables"], ["il re", "the king"], ["le dita", "the fingers"], ["il sole", "the sun"]], "sents": [{"it": "I napoletani mangiano tanta verdura.", "en": "The people of Naples eat lots of vegetables.", "gap": "verdura", "opts": ["verdura", "carne", "pasta"]}, {"it": "La pasta secca dura tanto tempo.", "en": "Dried pasta lasts a long time.", "gap": "secca", "opts": ["secca", "fresca", "calda"]}, {"it": "Mangiano la pasta per strada, con le mani.", "en": "They eat pasta in the street, with their hands.", "gap": "mani", "opts": ["mani", "piedi", "orecchie"]}, {"it": "Il re mangiava i maccheroni con le dita.", "en": "The king ate macaroni with his fingers.", "gap": "dita", "opts": ["dita", "forchette", "mani"]}], "order": [{"it": "La pasta asciuga al sole.", "en": "The pasta dries in the sun."}, {"it": "Il re mangia con le dita.", "en": "The king eats with his fingers.", "trap": "mangiano"}], "gram": [{"a": "I napoletani", "b": "la verdura.", "ok": "mangiano", "choices": ["mangia", "mangiano"], "en": "The people of Naples eat vegetables.", "why": "Many people: mangiano."}, {"a": "Il re", "b": "con le dita.", "ok": "mangia", "choices": ["mangia", "mangiano"], "en": "The king eats with his fingers.", "why": "One person: mangia."}, {"a": "", "b": "strade sono strette.", "ok": "Le", "choices": ["I", "Le"], "en": "The streets are narrow.", "why": "Strade: feminine and many: le."}, {"a": "", "b": "napoletani amano la pasta.", "ok": "I", "choices": ["I", "Le"], "en": "The people of Naples love pasta.", "why": "Napoletani: masculine and many: i."}], "photo": {"tessere": [{"p": "boys", "opts": ["i ragazzi", "i soldati", "i cuochi"], "ok": 0, "fact": "Sono tre ragazzi di Napoli: mangiano gli spaghetti con le mani!", "en": "They're three boys from Naples: they're eating spaghetti with their hands!"}, {"p": "factory", "opts": ["i panni al sole", "la pasta al sole", "le reti al sole"], "ok": 1, "fact": "È la pasta appesa ad asciugare, per le strade di Napoli.", "en": "It's pasta hanging out to dry, in the streets of Naples."}], "quale": [{"ask": "mangiare con le mani", "photos": ["carbonara", "boys", "shapes"], "ok": 1}, {"ask": "la pasta ad asciugare", "photos": ["colosseo", "fusilli", "factory"], "ok": 2}], "tocca": [{"p": "boys", "ask": "Tocca il piatto!", "en": "Tap the plate!", "x": [8, 34], "y": [50, 64], "at": [20, 57], "label": "il piatto"}, {"p": "boys", "ask": "Tocca gli spaghetti!", "en": "Tap the spaghetti!", "x": [44, 70], "y": [18, 46], "at": [56, 30], "label": "gli spaghetti"}]}}, "forme": {"words": [["la forma", "the shape"], ["il sugo", "the sauce"], ["la farfalla", "the butterfly"], ["l'orecchio", "the ear"], ["corto", "short"], ["lungo", "long"], ["piccolo", "small"], ["il brodo", "broth"]], "sents": [{"it": "Ogni forma ha il suo nome.", "en": "Every shape has its own name.", "gap": "nome", "opts": ["nome", "sugo", "mare"]}, {"it": "La pasta corta va bene con un sugo denso.", "en": "Short pasta goes well with a thick sauce.", "gap": "denso", "opts": ["denso", "leggero", "freddo"]}, {"it": "La pasta piccola è perfetta nel brodo.", "en": "Small pasta is perfect in broth.", "gap": "brodo", "opts": ["brodo", "forno", "mare"]}, {"it": "In Italia ci sono più di 300 tipi di pasta.", "en": "In Italy there are more than 300 kinds of pasta.", "gap": "tipi", "opts": ["tipi", "nomi", "piatti"]}], "order": [{"it": "Le stelline sono piccolissime.", "en": "Stelline are tiny."}, {"it": "Io preferisco gli spaghetti.", "en": "I prefer spaghetti.", "trap": "preferisci"}], "gram": [{"a": "La pasta è", "b": ".", "ok": "corta", "choices": ["corto", "corta"], "en": "The pasta is short.", "why": "Pasta is feminine: corta."}, {"a": "Il sugo è", "b": ".", "ok": "denso", "choices": ["denso", "densa"], "en": "The sauce is thick.", "why": "Sugo is masculine: denso."}, {"a": "Le orecchiette sono", "b": ".", "ok": "piccole", "choices": ["piccoli", "piccole"], "en": "Orecchiette are small.", "why": "Feminine and many: piccole."}, {"a": "Gli spaghetti sono", "b": ".", "ok": "lunghi", "choices": ["lunghi", "lunghe"], "en": "Spaghetti is long.", "why": "Masculine and many: lunghi."}], "photo": {"tessere": [{"p": "orecchiette", "opts": ["le orecchiette", "le farfalle", "i fusilli"], "ok": 0, "fact": "Sono le orecchiette, fatte a mano: piccole orecchie di pasta.", "en": "They're orecchiette, made by hand: little ears of pasta."}, {"p": "fusilli", "opts": ["le penne", "i fusilli", "gli spaghetti"], "ok": 1, "fact": "Sono i fusilli: pasta corta, a spirale.", "en": "They're fusilli: short, spiral pasta."}], "quale": [{"ask": "i paccheri", "photos": ["fusilli", "paccheri", "orecchiette"], "ok": 1}, {"ask": "le orecchiette", "photos": ["orecchiette", "spaghetti", "fusilli"], "ok": 0}], "tocca": [{"p": "shapes", "ask": "Tocca i ravioli!", "en": "Tap the ravioli!", "x": [2, 44], "y": [28, 56], "at": [22, 42], "label": "i ravioli"}, {"p": "shapes", "ask": "Tocca la pasta lunga!", "en": "Tap the long pasta!", "x": [40, 96], "y": [24, 70], "at": [54, 42], "label": "la pasta lunga"}]}}, "carbonara": {"words": [["l'uovo", "the egg"], ["il formaggio", "the cheese"], ["il pepe", "the pepper"], ["la padella", "the frying pan"], ["la pentola", "the pot"], ["il sale", "the salt"], ["la ciotola", "the bowl"], ["la panna", "cream"]], "sents": [{"it": "Quando l'acqua bolle, aggiungi il sale.", "en": "When the water boils, add the salt.", "gap": "sale", "opts": ["sale", "sole", "pane"]}, {"it": "In una ciotola sbatti le uova con il pecorino.", "en": "In a bowl, beat the eggs with the pecorino.", "gap": "uova", "opts": ["uova", "mani", "foglie"]}, {"it": "Taglia il guanciale a pezzetti.", "en": "Cut the guanciale into small pieces.", "gap": "guanciale", "opts": ["guanciale", "formaggio", "pane"]}, {"it": "Servi subito: buon appetito!", "en": "Serve straight away: enjoy your meal!", "gap": "subito", "opts": ["subito", "domani", "tardi"]}], "order": [{"it": "Metti la pasta nella padella.", "en": "Put the pasta in the pan.", "trap": "mette"}, {"it": "Niente panna nella carbonara!", "en": "No cream in carbonara!"}], "gram": [{"a": "", "b": "il sale nell'acqua.", "ok": "Metti", "choices": ["Metti", "Mette"], "en": "Put the salt in the water.", "why": "Telling someone (tu) what to do: metti."}, {"a": "", "b": "il fuoco!", "ok": "Spegni", "choices": ["Spegni", "Spegne"], "en": "Turn off the heat!", "why": "Tu: spegni."}, {"a": "", "b": "uova sono nella ciotola.", "ok": "Le", "choices": ["Gli", "Le"], "en": "The eggs are in the bowl.", "why": "Un uovo, ma due uova: le uova."}, {"a": "", "b": "pepe è nero.", "ok": "Il", "choices": ["Il", "La"], "en": "The pepper is black.", "why": "Pepe is masculine: il."}], "photo": {"tessere": [{"p": "carbonara", "opts": ["la carbonara", "la pizza", "il risotto"], "ok": 0, "fact": "È la carbonara: spaghetti, guanciale, uova, pecorino e pepe.", "en": "It's carbonara: spaghetti, guanciale, eggs, pecorino and pepper."}, {"p": "colosseo", "opts": ["la Torre di Pisa", "il Colosseo", "San Marco"], "ok": 1, "fact": "È il Colosseo, a Roma: la città della carbonara.", "en": "It's the Colosseum, in Rome: the city of carbonara."}], "quale": [{"ask": "la carbonara", "photos": ["vongole", "carbonara", "paccheri"], "ok": 1}, {"ask": "Roma", "photos": ["colosseo", "polo", "factory"], "ok": 0}], "tocca": [{"p": "carbonara", "ask": "Tocca il guanciale!", "en": "Tap the guanciale!", "x": [46, 82], "y": [14, 48], "at": [66, 32], "label": "il guanciale"}, {"p": "carbonara", "ask": "Tocca il piatto!", "en": "Tap the plate!", "x": [0, 100], "y": [0, 100], "not": [[38, 92], [6, 96]], "at": [14, 60], "label": "il piatto"}]}}};
 
 /* what to read next, once the course is finished */
 const RECS = [

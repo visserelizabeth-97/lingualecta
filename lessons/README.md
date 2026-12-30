@@ -6,13 +6,16 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 
 | File | What it holds |
 | --- | --- |
-| `<course>/course.js` | Everything the course says: lessons, words, photos, drawings, practice, fact notes |
+| `<course>/course.js` | Everything the course says: lessons, words, photos, drawings, fact notes |
 | `<course>/course.css` | The styles of its own drawings. No colours for buttons and labels: every course has the same orange |
 | `<course>/index.html` | The page frame, the title and the course's own SVG symbols (such as the course drawing) |
-| `shared/ll-lesson.js` | How every lesson works: steps, questions, practice, sounds, saving, the course page |
+| `shared/ll-lesson.js` | How every lesson works: steps, questions about the story, sounds, saving, the course page |
 | `shared/ll-lesson.css` | How every lesson looks |
 | `shared/ll-parts.js`, `shared/ll-parts.css` | What lessons, scenes and Practise share, so it looks the same everywhere: the card of a word (`wordSheet`) and the words you can tap (`wd`), "Ascolta e abbina", the small sounds |
-| `shared/ll-ask.css` | The card "Translate" / "Tap the word", the same in lessons, Practise and scenes |
+| `shared/ll-ex.js`, `shared/ll-ex.css` | **Every exercise**, the same in lessons, scenes and Practise. Rules and list: `docs/exercises.md` |
+| `shared/ll-answers.js` | Is what somebody typed or said right? The only place that decides: a typo is not a mistake, a good answer is never wrong |
+| `shared/ll-pics.js` | All small drawings and people, and which drawing belongs to which word |
+| `shared/ll-make.js`, `ll-mix.js`, `ll-fun.js`, `ll-again.js`, `ll-sentences.js` | Make the questions of Practise and the open steps of the scenes: one thing, several things together, playful ones, mistakes that come back, neutral sentences |
 | `shared/ll-words.js` | The shared dictionary: meanings, which verb a form belongs to, verb tables |
 | `shared/ll-grammar.js` | The grammar steps and the learner's grammar path (also used by the app) |
 | `shared/ll-know.js` | **The one memory**: every word, phrase and grammar step of the learner. No other file keeps a score |
@@ -40,7 +43,7 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 4. Save the drawing of the find as `images/find-<id>.svg`, 400 × 400, without a background.
 5. Run `python3 tools/check.py <folder>`. It plays every lesson and scene and says what is missing.
 
-How to write a good course is in `skills/new-course/`.
+How to write a good course is in `skills/new-course/`, how to choose the exercises in `docs/exercises.md`. A topic is enough: `check.py` says when the mix is off or an answer gives itself away.
 
 ## Rewards
 

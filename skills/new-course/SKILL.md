@@ -11,7 +11,7 @@ The user decides the topic and agrees to the plan. You do the rest, also choosin
 
 - Title in Italian and English, topic page, and one sentence on why it is surprising.
 - 4 to 8 lessons. Per lesson: title, the one question that pulls you in, 2–4 facts, a photo or drawing, one interactive thing.
-- The question table (lesson × 3 places), made with [exercise-formats.md](exercise-formats.md). Read that file now.
+- The question table (lesson × 3 places) and one line per scene (place, what happens, the playful exercise). **You choose and mix the exercises yourself; the user gives only the topic.** Read `docs/exercises.md` (all exercises, how to choose, ideas per topic) and [exercise-formats.md](exercise-formats.md) (how to write the questions of a lesson) now.
 - **The word plan**, a small table: per lesson the 4 words, which of them are everyday words (at least 1, better 2), and in which later lesson or scene each one returns.
 - One situation of everyday phrases that belongs to the topic (`ll-core.js`: 48 phrases in 6 situations, and 24 extra). None fits (health, travel, the phone)? Suggest a new situation with 8 phrases.
 - The find: one great idea, in one line. See the skill `new-reward`.
@@ -86,7 +86,11 @@ The grammar spot fills itself: the app looks up which grammar step the learner i
   - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
 - Never two questions in a row. The grammar spot comes right after the card that shows a clear plural, article or verb.
 - One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
-- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They are the practice of the course, so a course is not finished without them; `PRACTICE` stays empty. First look critically at the stored exercise formats: do they fit this topic? **A new or changed format: ask the user first.**
+- Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They are the practice of the course, so a course is not finished without them. Look at the whole list in `docs/exercises.md`, not only at what the last course used: many exercises wait for a topic that fits them. **A new exercise: ask the user first.**
+- **Not too easy, not obvious** (user, 30 Dec 2026). Cover the story and answer every question: can you guess it? Then the wrong answers are too weak. At least 3 answers, all possible, about the same length, from the same story. The rules: "Never obvious" in `docs/exercises.md`.
+- **English never appears by itself**, also not after an answer or in a reaction: only after a tap on EN.
+- **A good answer is never wrong.** Where the learner writes or says something, give every other good answer in `alt`. Typos are forgiven by the app.
+- **Every word of the 4 that is not one of the 300 common words gets a neutral sentence** for Practise, that everybody understands without this lesson: `ex:"Al museo c'è un *mammut*.|There's a mammoth at the museum."` The word between stars. `check.py` gives an error without it.
 
 ## 6. Photos
 
@@ -115,11 +119,11 @@ The grammar spot fills itself: the app looks up which grammar step the learner i
 5. Fill in its entry in `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
 6. The reward: skill `new-reward`.
 7. Put the new course in `RECS` of one or two related courses.
-8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
+8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, checks the mix of the questions and answers that give themselves away, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
 9. `python3 tools/preview.py <folder>`, and look at every lesson at phone size: photos, drawings, the place of the labels, the longest question.
 10. The scenes: skill `new-scene`.
 11. Read all Italian once more from start to end, only as a reader. Then `python3 tools/italian.py <folder>`: a page with all Italian and its English, for a native speaker.
 
 One chat per course, on a branch of its own. The photos of one course are at most 10 MB together.
 
-Then report: lessons, reward, questions per format, facts you left out or doubt, and what a native speaker should check.
+Then report: lessons, reward, scenes, which exercises you chose and why (two lines), facts you left out or doubt, and what a native speaker should check.

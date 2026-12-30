@@ -50,10 +50,10 @@ const LESSONS = {
     pairs:[ { w:"era", m:"was", ex:"Il mammut era grande.", exEn:"The mammoth was big.", hl:["era"] }, { w:"aveva", m:"had", ex:"Il mammut aveva il pelo lungo.", exEn:"The mammoth had long fur.", hl:["aveva"] } ] } },
   phrases: [["fa molto freddo", "Fa molto freddo!"], ["tutto il giorno", "Tutto il giorno."], ["lo sai", "Lo sai?"], ["c'è ancora il latte", "C'è ancora latte?"], ["ha 42.000 anni", "Quanti anni hai?"]],
   warm: [
-  { it:"il mammut", en:"the mammoth", c:["#3f7fa3","#1d4a6b","#163a55"] },
-  { it:"la neve", en:"the snow", c:["#6cb3cf","#3b84a6","#2b6a88"] },
-  { it:"il pelo", en:"the fur", c:["#c9774a","#9a4e2a","#7b3d20"] },
-  { it:"le zanne", en:"the tusks", c:["#d3a656","#a77a2c","#86601f"] }
+  { it:"il mammut", en:"the mammoth", ex:"Al museo c'è un *mammut*.|There's a mammoth at the museum.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+  { it:"la neve", en:"the snow", ex:"La *neve* è bianca e fredda.|The snow is white and cold.", c:["#6cb3cf","#3b84a6","#2b6a88"] },
+  { it:"il pelo", en:"the fur", ex:"Il mio cane ha il *pelo* lungo.|My dog has long fur.", c:["#c9774a","#9a4e2a","#7b3d20"] },
+  { it:"le zanne", en:"the tusks", ex:"L'elefante ha due *zanne* bianche.|The elephant has two white tusks.", c:["#d3a656","#a77a2c","#86601f"] }
 ],
   spots: [
   { x:24, y:34, side:"t", it:"le zanne", en:"the tusks" },
@@ -78,7 +78,7 @@ const LESSONS = {
   /* question 1 · format 3 "Completa la frase" (words) */
   { type:"quiz", q:"completa", cta:"Continua",
     before:"Il mammut era grande come", after:".", en:"The mammoth was as big as …",
-    opts:["un gatto","un elefante","un cavallo"], ok:1,
+    opts:["un orso", "un elefante", "un cavallo"], ok:1,
     good:"Giusto! Grande come un elefante.", bad:"No: grande come un elefante!", say:"Il mammut era grande come un elefante.", sayEn:"The mammoth was as big as an elephant." },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Dove viveva?" },
@@ -145,10 +145,10 @@ smilodonte: {
       pairs:[ { w:"il", m:"one · masculine", ex:"il gatto", exEn:"the cat" }, { w:"la", m:"one · feminine", ex:"la bocca", exEn:"the mouth" }, { w:"le", m:"many · feminine", ex:"le zampe", exEn:"the paws" } ] } },
   phrases: [["non c'è più", "Non c'è più."], ["attenzione", "Attenzione!"], ["per questo", "Per questo!"], ["era diverso", "È diverso."], ["facile", "È facile!"]],
   warm: [
-    { it:"i denti", en:"the teeth", c:["#c98a4b","#9c5d2a","#7a461f"] },
-    { it:"la bocca", en:"the mouth", c:["#c4612f","#9a4423","#7b361c"] },
-    { it:"il gatto", en:"the cat", c:["#d3a656","#a77a2c","#86601f"] },
-    { it:"il lago", en:"the lake", c:["#3f7fa3","#1d4a6b","#163a55"] }
+    { it:"i denti", en:"the teeth", ex:"Dopo cena mi lavo i *denti*.|After dinner I brush my teeth.", c:["#c98a4b","#9c5d2a","#7a461f"] },
+    { it:"la bocca", en:"the mouth", ex:"Il bambino apre la *bocca*.|The child opens his mouth.", c:["#c4612f","#9a4423","#7b361c"] },
+    { it:"il gatto", en:"the cat", ex:"Il *gatto* dorme sul divano.|The cat is sleeping on the sofa.", c:["#d3a656","#a77a2c","#86601f"] },
+    { it:"il lago", en:"the lake", ex:"Ogni estate nuoto nel *lago*.|Every summer I swim in the lake.", c:["#3f7fa3","#1d4a6b","#163a55"] }
   ],
   spots: [
     { x:35, y:17, side:"r", it:"l'orecchio", en:"the ear" },
@@ -173,7 +173,7 @@ smilodonte: {
     ]},
     /* question 1 · format 1 "Scegli la risposta" */
     { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cos'era lo smilodonte?", askEn:"What was Smilodon?",
-      opts:[ { it:"Una tigre", en:"A tiger" }, { it:"Un grande gatto", en:"A big cat" }, { it:"Un lupo", en:"A wolf" } ], ok:1,
+      opts:[ { it:"Una grande tigre", en:"A big tiger" }, { it:"Un grande gatto", en:"A big cat" }, { it:"Un grande lupo", en:"A big wolf" } ], ok:1,
       good:"Giusto!", bad:"Quasi!", fact:"Era un grande gatto, non una tigre. Pesava come una tigre siberiana.", factEn:"It was a big cat, not a tiger. It weighed as much as a Siberian tiger." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"I denti" },
@@ -229,10 +229,10 @@ bradipo: {
       pairs:[ { w:"c'era", m:"there was", ex:"C'era un albero.", exEn:"There was a tree." }, { w:"c'erano", m:"there were", ex:"C'erano tante foglie.", exEn:"There were lots of leaves." } ] } },
   phrases: [["era troppo grande", "È troppo grande."], ["è molto lento", "È molto lento."], ["ma no", "Ma no!"], ["dorme tanto", "Dormo tanto."], ["strano", "Che strano!"]],
   warm: [
-    { it:"il bradipo", en:"the sloth", c:["#8a6240","#5e4026","#4a321c"] },
-    { it:"l'albero", en:"the tree", c:["#5f8a45","#3f6a2e","#2f5222"] },
-    { it:"le foglie", en:"the leaves", c:["#7aa35a","#557d3b","#41622c"] },
-    { it:"gli artigli", en:"the claws", c:["#c9a46a","#9a7740","#7a5c30"] }
+    { it:"il bradipo", en:"the sloth", ex:"Il *bradipo* è un animale molto lento.|The sloth is a very slow animal.", c:["#8a6240","#5e4026","#4a321c"] },
+    { it:"l'albero", en:"the tree", ex:"Leggo un libro sotto un *albero*.|I'm reading a book under a tree.", c:["#5f8a45","#3f6a2e","#2f5222"] },
+    { it:"le foglie", en:"the leaves", ex:"In autunno le *foglie* cadono.|In autumn the leaves fall.", c:["#7aa35a","#557d3b","#41622c"] },
+    { it:"gli artigli", en:"the claws", ex:"Il gatto ha gli *artigli* piccoli.|The cat has small claws.", c:["#c9a46a","#9a7740","#7a5c30"] }
   ],
   spots: [
     { x:39, y:19, side:"l", it:"la bocca", en:"the mouth" },
@@ -315,9 +315,9 @@ metalupo: {
   phrases: [["sorpresa", "Che sorpresa!"], ["più grande", "Più grande, per favore."], ["è notte", "È notte."], ["lo stesso", "Lo stesso per me!"], ["più forte", "Più forte, per favore."]],
   warm: [
     { it:"il lupo", en:"the wolf", c:["#7d6b5c","#4a3f38","#3a312b"] },
-    { it:"il branco", en:"the pack", c:["#3f7fa3","#1d4a6b","#163a55"] },
+    { it:"il branco", en:"the pack", ex:"I lupi vivono in *branco*.|Wolves live in a pack.", c:["#3f7fa3","#1d4a6b","#163a55"] },
     { it:"la testa", en:"the head", c:["#c9774a","#9a4e2a","#7b3d20"] },
-    { it:"il cranio", en:"the skull", c:["#d3a656","#a77a2c","#86601f"] }
+    { it:"il cranio", en:"the skull", ex:"Il *cranio* protegge il cervello.|The skull protects the brain.", c:["#d3a656","#a77a2c","#86601f"] }
   ],
   spots: [],
   steps: [
@@ -641,10 +641,6 @@ const FIG = {
     </svg></div>`
 };
 
-/* ============================================================
-   PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
-   ============================================================ */
-const PRACTICE = {"mammut": {"words": [["il mammut", "the mammoth"], ["la neve", "the snow"], ["il pelo", "the fur"], ["le zanne", "the tusks"], ["l'erba", "the grass"], ["il cucciolo", "the baby animal"], ["l'isola", "the island"], ["il ghiaccio", "the ice"]], "sents": [{"it": "Il mammut era grande come un elefante.", "en": "The mammoth was as big as an elephant.", "gap": "elefante", "opts": ["elefante", "gatto", "cavallo"]}, {"it": "Mangiava erba tutto il giorno.", "en": "It ate grass all day long.", "gap": "erba", "opts": ["erba", "carne", "pesce"]}, {"it": "Lyuba aveva solo un mese.", "en": "Lyuba was only one month old.", "gap": "mese", "opts": ["mese", "anno", "giorno"]}, {"it": "Gli ultimi mammut vivevano su un'isola fredda.", "en": "The last mammoths lived on a cold island.", "gap": "isola", "opts": ["isola", "montagna", "città"]}], "order": [{"it": "Il mammut aveva il pelo lungo.", "en": "The mammoth had long fur."}, {"it": "È inverno e fa molto freddo.", "en": "It's winter and it's very cold.", "trap": "fredda."}], "gram": [{"a": "Il mammut", "b": "grande.", "ok": "era", "choices": ["era", "aveva"], "en": "The mammoth was big.", "why": "Era = was."}, {"a": "Il mammut", "b": "due zanne.", "ok": "aveva", "choices": ["era", "aveva"], "en": "The mammoth had two tusks.", "why": "Aveva = had."}, {"a": "Lyuba", "b": "una femmina.", "ok": "era", "choices": ["era", "aveva"], "en": "Lyuba was a female.", "why": "Era = was."}, {"a": "Lyuba", "b": "solo un mese.", "ok": "aveva", "choices": ["era", "aveva"], "en": "Lyuba was only one month old.", "why": "Age in Italian: avere (aveva un mese)."}], "photo": {"tessere": [{"p": "lyuba", "opts": ["un cucciolo di mammut", "un elefante", "un orso"], "ok": 0, "fact": "È Lyuba, il cucciolo di mammut trovato nel ghiaccio.", "en": "It's Lyuba, the baby mammoth found in the ice."}, {"p": "zanne", "opts": ["le zanne", "i rami", "le ossa"], "ok": 0, "fact": "Sono le zanne di un mammut: lunghe fino a quattro metri.", "en": "They're a mammoth's tusks: up to four metres long."}], "quale": [{"ask": "il pelo", "photos": ["zanne", "pelo", "wrangel"], "ok": 1}, {"ask": "l'isola di Wrangel", "photos": ["wrangel", "lyuba", "mammut"], "ok": 0}], "tocca": [{"p": "mammut", "ask": "Tocca la proboscide!", "en": "Tap the trunk!", "label": "la proboscide", "x": [36, 60], "y": [50, 74], "at": [48, 62]}, {"p": "mammut", "ask": "Tocca le zanne!", "en": "Tap the tusks!", "label": "le zanne", "x": [12, 36], "y": [22, 46], "at": [24, 34]}]}}, "smilodonte": {"words": [["i denti", "the teeth"], ["la bocca", "the mouth"], ["il gatto", "the cat"], ["il lago", "the lake"], ["la coda", "the tail"], ["la zampa", "the paw"], ["il coltello", "the knife"], ["la tigre", "the tiger"]], "sents": [{"it": "I denti erano lunghi come una matita.", "en": "The teeth were as long as a pencil.", "gap": "matita", "opts": ["matita", "banana", "porta"]}, {"it": "C'è un lago nero.", "en": "There's a black lake.", "gap": "lago", "opts": ["lago", "mare", "fiume"]}, {"it": "Aveva la coda corta.", "en": "It had a short tail.", "gap": "coda", "opts": ["coda", "bocca", "testa"]}, {"it": "Era un grande gatto, non una tigre.", "en": "It was a big cat, not a tiger.", "gap": "gatto", "opts": ["gatto", "lupo", "cane"]}], "order": [{"it": "Lo smilodonte apriva la bocca.", "en": "Smilodon opened its mouth."}, {"it": "Il lago nero era una trappola.", "en": "The black lake was a trap.", "trap": "nera"}], "gram": [{"a": "", "b": "coda era corta.", "ok": "La", "choices": ["Il", "La", "Le"], "en": "The tail was short.", "why": "Coda: one, feminine: la."}, {"a": "", "b": "lago era nero.", "ok": "Il", "choices": ["Il", "La", "Le"], "en": "The lake was black.", "why": "Lago: one, masculine: il."}, {"a": "", "b": "zampe erano forti.", "ok": "Le", "choices": ["Il", "La", "Le"], "en": "The paws were strong.", "why": "Zampe: many, feminine: le."}, {"a": "", "b": "bocca era grande.", "ok": "La", "choices": ["Il", "La", "Le"], "en": "The mouth was big.", "why": "Bocca: one, feminine: la."}], "photo": {"tessere": [{"p": "skull", "opts": ["un cranio", "un sasso", "un elmo"], "ok": 0, "fact": "È il cranio dello smilodonte, con i due denti lunghi.", "en": "It's the skull of Smilodon, with its two long teeth."}, {"p": "labrea", "opts": ["un lago", "un deserto", "un bosco"], "ok": 0, "fact": "È il lago nero di Los Angeles: una trappola di catrame.", "en": "It's the black lake in Los Angeles: a tar trap."}], "quale": [{"ask": "lo smilodonte", "photos": ["lion", "smilo", "tiger"], "ok": 1}, {"ask": "il lago nero", "photos": ["labrea", "wrangel", "lyuba"], "ok": 0}], "tocca": [{"p": "smilo", "ask": "Tocca i denti!", "en": "Tap the teeth!", "label": "i denti", "x": [13, 37], "y": [52, 76], "at": [25, 64]}, {"p": "smilo", "ask": "Tocca la zampa!", "en": "Tap the paw!", "label": "la zampa", "x": [50, 74], "y": [66, 90], "at": [62, 78]}]}}, "bradipo": {"words": [["il bradipo", "the sloth"], ["l'albero", "the tree"], ["le foglie", "the leaves"], ["gli artigli", "the claws"], ["il ramo", "the branch"], ["il piede", "the foot"], ["l'osso", "the bone"], ["il leone", "the lion"]], "sents": [{"it": "Il bradipo di oggi vive sugli alberi.", "en": "Today's sloth lives in the trees.", "gap": "alberi", "opts": ["alberi", "laghi", "case"]}, {"it": "Con gli artigli prendeva i rami.", "en": "With its claws it grabbed the branches.", "gap": "rami", "opts": ["rami", "pesci", "sassi"]}, {"it": "Camminava sul lato dei piedi.", "en": "It walked on the sides of its feet.", "gap": "piedi", "opts": ["piedi", "denti", "occhi"]}, {"it": "Jefferson pensa: è un leone gigante!", "en": "Jefferson thinks: it's a giant lion!", "gap": "leone", "opts": ["leone", "lupo", "gatto"]}], "order": [{"it": "Il bradipo mangia le foglie.", "en": "The sloth eats leaves."}, {"it": "Era lungo sei metri.", "en": "It was six metres long.", "trap": "lunga"}], "gram": [{"a": "In America", "b": "un bradipo gigante.", "ok": "c'era", "choices": ["c'era", "c'erano"], "en": "In America there was a giant sloth.", "why": "One thing: c'era."}, {"a": "Nel lago nero", "b": "tante ossa.", "ok": "c'erano", "choices": ["c'era", "c'erano"], "en": "In the black lake there were lots of bones.", "why": "Many things: c'erano."}, {"a": "Sull'albero", "b": "un bradipo piccolo.", "ok": "c'era", "choices": ["c'era", "c'erano"], "en": "In the tree there was a small sloth.", "why": "One thing: c'era."}, {"a": "In America del Nord", "b": "mammut e smilodonti.", "ok": "c'erano", "choices": ["c'era", "c'erano"], "en": "In North America there were mammoths and sabre-toothed cats.", "why": "Many things: c'erano."}], "photo": {"tessere": [{"p": "slothnow", "opts": ["un bradipo", "una scimmia", "un orso"], "ok": 0, "fact": "È un bradipo di oggi: lento, sugli alberi.", "en": "It's a sloth of today: slow, in the trees."}, {"p": "megalonyx", "opts": ["delle ossa", "delle pietre", "dei rami"], "ok": 0, "fact": "Sono le ossa del bradipo gigante di Jefferson.", "en": "They're the bones of Jefferson's giant sloth."}], "quale": [{"ask": "il bradipo di oggi", "photos": ["megaterio", "slothnow", "direwolf"], "ok": 1}, {"ask": "il bradipo gigante", "photos": ["mammut", "lion", "megaterio"], "ok": 2}], "tocca": [{"p": "megaterio", "ask": "Tocca gli artigli!", "en": "Tap the claws!", "label": "gli artigli", "x": [40, 64], "y": [50, 74], "at": [52, 62]}, {"p": "megaterio", "ask": "Tocca la bocca!", "en": "Tap the mouth!", "label": "la bocca", "x": [27, 51], "y": [7, 31], "at": [39, 19]}]}}, "metalupo": {"words": [["il lupo", "the wolf"], ["il branco", "the pack"], ["la testa", "the head"], ["il cranio", "the skull"], ["la notte", "the night"], ["le ossa", "the bones"], ["il museo", "the museum"], ["il muro", "the wall"]], "sents": [{"it": "Arriva un branco di metalupi.", "en": "A pack of dire wolves arrives.", "gap": "branco", "opts": ["branco", "lago", "muro"]}, {"it": "Aveva la testa grande e i denti forti.", "en": "It had a big head and strong teeth.", "gap": "testa", "opts": ["testa", "coda", "zampa"]}, {"it": "Nel museo c'è un muro di crani.", "en": "In the museum there's a wall of skulls.", "gap": "muro", "opts": ["muro", "lago", "branco"]}, {"it": "Lo smilodonte era più forte.", "en": "The sabre-toothed cat was stronger.", "gap": "forte", "opts": ["forte", "piccolo", "lento"]}], "order": [{"it": "I metalupi vivevano in branco.", "en": "Dire wolves lived in packs."}, {"it": "È notte al lago nero.", "en": "It's night at the black lake.", "trap": "nera"}], "gram": [{"a": "Il metalupo era", "b": "grande del lupo.", "ok": "più", "choices": ["più", "meno"], "en": "The dire wolf was bigger than the wolf.", "why": "Bigger = più grande."}, {"a": "Il lupo era", "b": "pesante del metalupo.", "ok": "meno", "choices": ["più", "meno"], "en": "The wolf was less heavy than the dire wolf.", "why": "Less heavy = meno pesante."}, {"a": "Il metalupo era più grande", "b": "lupo.", "ok": "del", "choices": ["del", "della"], "en": "The dire wolf was bigger than the wolf.", "why": "Di + il lupo = del lupo."}, {"a": "Lo smilodonte era più forte", "b": "metalupi.", "ok": "dei", "choices": ["dei", "delle"], "en": "The sabre-toothed cat was stronger than the dire wolves.", "why": "Di + i metalupi = dei metalupi."}], "photo": {"tessere": [{"p": "skullwall", "opts": ["tanti crani", "tante pietre", "tanti libri"], "ok": 0, "fact": "È il muro con 400 crani di metalupo, a Los Angeles.", "en": "It's the wall of 400 dire wolf skulls, in Los Angeles."}, {"p": "direwolf", "opts": ["un metalupo", "una volpe", "un orso"], "ok": 0, "fact": "È un metalupo: più grande e più pesante di un lupo.", "en": "It's a dire wolf: bigger and heavier than a wolf."}], "quale": [{"ask": "il metalupo", "photos": ["smilo", "direwolf", "mammut"], "ok": 1}, {"ask": "il muro di crani", "photos": ["labrea", "skullwall", "zanne"], "ok": 1}], "tocca": []}}};
 
 /* what to read next, once the course is finished */
 const RECS = [

@@ -75,10 +75,10 @@ const LESSONS = {
   hero:"coverCastello", nextId:"lettere" },
   phrases: [["nessuno lo sa", "Nessuno lo sa."], ["ma dove", "Ma dove?"], ["è vero", "È vero!"], ["guarda", "Guarda!"], ["a volte", "A volte."], ["non lo sa", "Non lo so."]],
   warm: [
-  { it:"il corpo", en:"the body", c:["#3f9a7a","#2a7258","#1f5a45"] },
-  { it:"la cellula", en:"the cell", c:["#4f86c6","#2f5f99","#244a78"] },
-  { it:"il castello", en:"the castle", c:["#8a6a4a","#6b4f34","#523c27"] },
-  { it:"la scoperta", en:"the discovery", c:["#d08a3a","#a8661f","#864f16"] }
+  { it:"il corpo", en:"the body", ex:"Il *corpo* ha bisogno di acqua.|The body needs water.", c:["#3f9a7a","#2a7258","#1f5a45"] },
+  { it:"la cellula", en:"the cell", ex:"La *cellula* è piccolissima.|The cell is tiny.", c:["#4f86c6","#2f5f99","#244a78"] },
+  { it:"il castello", en:"the castle", ex:"Il *castello* è sulla collina.|The castle is on the hill.", c:["#8a6a4a","#6b4f34","#523c27"] },
+  { it:"la scoperta", en:"the discovery", ex:"È una *scoperta* importante.|It's an important discovery.", c:["#d08a3a","#a8661f","#864f16"] }
 ],
   spots: [],
   steps: [
@@ -146,9 +146,9 @@ lettere: {
   phrases: [["facile da ricordare", "Facile da ricordare!"], ["come lo sappiamo", "Come lo sai?"], ["vanno bene", "Va bene!"], ["una scala", "Dove sono le scale?"], ["quasi ogni", "Quasi ogni giorno."]],
   warm: [
     { it:"la lettera", en:"the letter", c:["#3f9a5a","#2a7240","#1f5a32"] },
-    { it:"la coppia", en:"the pair", c:["#d9534f","#a83a36","#86302c"] },
+    { it:"la coppia", en:"the pair", ex:"Compro una *coppia* di candele.|I'm buying a pair of candles.", c:["#d9534f","#a83a36","#86302c"] },
     { it:"il libro", en:"the book", c:["#3f7fbf","#2a5f99","#214a78"] },
-    { it:"il miliardo", en:"the billion", c:["#e0a03a","#b47d1d","#8f6214"] }
+    { it:"il miliardo", en:"the billion", ex:"Un *miliardo* ha nove zeri.|A billion has nine zeros.", c:["#e0a03a","#b47d1d","#8f6214"] }
   ],
   spots: [],
   steps: [
@@ -214,10 +214,10 @@ elica: {
     hero:"coverElica", nextId:"ricetta" },
   phrases: [["è troppo piccolo", "È troppo piccolo."], ["non lo sa", "Non lo so."], ["non si vede", "Non si vede."], ["la chiave", "La chiave, per favore."], ["mi gira la testa", "Mi gira la testa!"]],
   warm: [
-    { it:"la scala", en:"the staircase, the ladder", c:["#8a5aa6","#663f7d","#4f3061"] },
+    { it:"la scala", en:"the staircase, the ladder", ex:"Il gatto dorme sulla *scala*.|The cat is sleeping on the staircase.", c:["#8a5aa6","#663f7d","#4f3061"] },
     { it:"la foto", en:"the photo", c:["#3f7fa3","#1d4a6b","#163a55"] },
-    { it:"la forma", en:"the shape", c:["#3f9a7a","#2a7258","#1f5a45"] },
-    { it:"la scienziata", en:"the scientist (woman)", c:["#d0603a","#a8432a","#86331f"] }
+    { it:"la forma", en:"the shape", ex:"La torta ha la *forma* di un cuore.|The cake has the shape of a heart.", c:["#3f9a7a","#2a7258","#1f5a45"] },
+    { it:"la scienziata", en:"the scientist (woman)", ex:"La *scienziata* beve il terzo caffè.|The scientist is drinking her third coffee.", c:["#d0603a","#a8432a","#86331f"] }
   ],
   spots: [],
   steps: [
@@ -254,7 +254,7 @@ elica: {
     /* grammar slot; without grammar, the choose-the-answer question is asked */
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
       fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Chi ha fatto la Foto 51?", askEn:"Who took Photo 51?",
-        opts:[ { it:"Rosalind Franklin e il suo studente", en:"Rosalind Franklin and her student" }, { it:"James Watson", en:"James Watson" }, { it:"Friedrich Miescher", en:"Friedrich Miescher" } ], ok:0,
+        opts:[ { it:"Rosalind Franklin e il suo studente", en:"Rosalind Franklin and her student" }, { it:"James Watson e Francis Crick", en:"James Watson and Francis Crick" }, { it:"Friedrich Miescher e il suo studente", en:"Friedrich Miescher and his student" } ], ok:0,
         good:"Giusto!", bad:"Quasi!", fact:"Rosalind Franklin, con il suo studente, nel 1952.", factEn:"Rosalind Franklin, with her student, in 1952." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La doppia elica" },
@@ -275,7 +275,7 @@ elica: {
     /* question 4 · format 3 "Completa la frase" */
     { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"Quando la cellula copia il DNA, i due lati si aprono come una", after:".", en:"When the cell copies DNA, the two sides open like a …",
-      opts:["cerniera","finestra","bottiglia"], ok:0,
+      opts:["cerniera", "finestra", "porta"], ok:0,
       good:"Giusto! Come una cerniera.", bad:"No: come una cerniera!", say:"Quando la cellula copia il DNA, i due lati si aprono come una cerniera.", sayEn:"When the cell copies DNA, the two sides open like a zip." } },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Ma a che cosa serve?" },
@@ -292,10 +292,10 @@ ricetta: {
     hero:"coverRicetta", nextId:"errore" },
   phrases: [["per esempio", "Per esempio?"], ["a che cosa servono", "A che cosa serve?"], ["è uguale", "È uguale."], ["alla volta", "Uno alla volta!"], ["vuol dire", "Che vuol dire?"], ["lo sai", "Lo sai?"]],
   warm: [
-    { it:"la ricetta", en:"the recipe", c:["#d9663f","#a8432a","#86331f"] },
-    { it:"il gene", en:"the gene", c:["#3f9a5a","#2a7240","#1f5a32"] },
-    { it:"la proteina", en:"the protein", c:["#4f86c6","#2f5f99","#244a78"] },
-    { it:"simile", en:"similar", c:["#8a5aa6","#663f7d","#4f3061"] }
+    { it:"la ricetta", en:"the recipe", ex:"Mi dai la *ricetta* della torta?|Can you give me the recipe for the cake?", c:["#d9663f","#a8432a","#86331f"] },
+    { it:"il gene", en:"the gene", ex:"Studiamo un *gene* molto raro.|We're studying a very rare gene.", c:["#3f9a5a","#2a7240","#1f5a32"] },
+    { it:"la proteina", en:"the protein", ex:"Questa *proteina* è molto importante.|This protein is very important.", c:["#4f86c6","#2f5f99","#244a78"] },
+    { it:"simile", en:"similar", ex:"Il tuo cappotto è *simile* al mio.|Your coat is similar to mine.", c:["#8a5aa6","#663f7d","#4f3061"] }
   ],
   spots: [],
   steps: [
@@ -346,8 +346,8 @@ ricetta: {
       turns:[
         { fox:{ it:"Secondo te, che cosa decidono i tuoi geni?", en:"What do you think your genes decide?" },
           opts:[ { it:"Il colore dei miei occhi.", en:"The colour of my eyes.", ok:true },
-                 { it:"Il mio nome.", en:"My name." },
-                 { it:"La mia città.", en:"My town." } ] },
+                 { it:"La lingua che parlo.", en:"The language I speak." },
+                 { it:"Il mio lavoro.", en:"My job." } ] },
         { fox:{ it:"Giusto! E il tuo nome? Chi lo decide?", en:"Right! And your name? Who decides it?" },
           opts:[ { it:"I miei genitori!", en:"My parents!", ok:true },
                  { it:"Una proteina.", en:"A protein." },
@@ -370,9 +370,9 @@ errore: {
   phrases: [["che cosa succede", "Che cosa succede?"], ["di solito", "Di solito, sì."], ["fanno male", "Mi fa male!"], ["a volte", "A volte."], ["è vero", "È vero!"], ["è un'altra storia", "È un'altra storia!"]],
   warm: [
     { it:"l'errore", en:"the mistake", c:["#d9534f","#a83a36","#86302c"] },
-    { it:"il sangue", en:"the blood", c:["#b3261e","#86190f","#6b140c"] },
-    { it:"la malattia", en:"the illness", c:["#7a5aa6","#563c7d","#432f61"] },
-    { it:"correggere", en:"to correct", c:["#3f9a7a","#2a7258","#1f5a45"] }
+    { it:"il sangue", en:"the blood", ex:"Il *sangue* è rosso.|Blood is red.", c:["#b3261e","#86190f","#6b140c"] },
+    { it:"la malattia", en:"the illness", ex:"L'influenza è una *malattia* comune.|The flu is a common illness.", c:["#7a5aa6","#563c7d","#432f61"] },
+    { it:"correggere", en:"to correct", ex:"Devo *correggere* questa frase.|I have to correct this sentence.", c:["#3f9a7a","#2a7258","#1f5a45"] }
   ],
   spots: [],
   steps: [
@@ -404,7 +404,7 @@ errore: {
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
       fallback:{ type:"quiz", q:"ascolta", cta:"Continua",
         line:"I globuli rossi portano l'ossigeno.", before:"I globuli rossi portano", after:".", en:"Red blood cells carry oxygen.",
-        opts:["l'ossigeno","il sale","la luce"], ok:0,
+        opts:["l'ossigeno", "l'acqua", "lo zucchero"], ok:0,
         good:"Giusto! Hai sentito bene.", bad:"No: portano l'ossigeno.", skipped:"Nessun problema! Era: portano l'ossigeno." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Perché è un problema?" },
@@ -619,10 +619,6 @@ const FIG = {
   </svg><div class="cap">Una copia quasi perfetta: una lettera è cambiata.</div></div>`; }
 };
 
-/* ============================================================
-   PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
-   ============================================================ */
-const PRACTICE = {"castello": {"words": [["il corpo", "the body"], ["la cellula", "the cell"], ["il castello", "the castle"], ["la scoperta", "the discovery"], ["il nucleo", "the nucleus"], ["il filo", "the thread"], ["l'ospedale", "the hospital"], ["lungo", "long"]], "sents": [{"it": "Il laboratorio è nella cucina di un castello.", "en": "The laboratory is in the kitchen of a castle.", "gap": "castello", "opts": ["castello", "ospedale", "negozio"]}, {"it": "Il DNA è un filo lunghissimo.", "en": "DNA is a very long thread.", "gap": "filo", "opts": ["filo", "libro", "castello"]}, {"it": "Il nucleo è al centro della cellula.", "en": "The nucleus is in the middle of the cell.", "gap": "cellula", "opts": ["cellula", "mano", "cucina"]}, {"it": "Miescher vuole studiare le cellule.", "en": "Miescher wants to study cells.", "gap": "studiare", "opts": ["studiare", "mangiare", "vendere"]}], "order": [{"it": "Il DNA è nel nucleo.", "en": "DNA is in the nucleus."}, {"it": "Miescher trova una sostanza nuova.", "en": "Miescher finds a new substance.", "trap": "trovano"}], "gram": [{"a": "", "b": "cellula è piccolissima.", "ok": "La", "choices": ["Il", "La"], "en": "The cell is tiny.", "why": "Cellula is feminine: la."}, {"a": "", "b": "nucleo è al centro.", "ok": "Il", "choices": ["Il", "La"], "en": "The nucleus is in the middle.", "why": "Nucleo is masculine: il."}, {"a": "Nel corpo ci sono tante", "b": ".", "ok": "cellule", "choices": ["cellula", "cellule"], "en": "There are lots of cells in the body.", "why": "Many: cellula → cellule."}, {"a": "Miescher", "b": "le bende all'ospedale.", "ok": "prende", "choices": ["prende", "prendono"], "en": "Miescher takes the bandages at the hospital.", "why": "One person: prende."}], "photo": {"tessere": [{"p": "miescher", "opts": ["un medico svizzero", "un re", "un pizzaiolo"], "ok": 0, "fact": "È Friedrich Miescher, il medico che ha trovato il DNA.", "en": "It's Friedrich Miescher, the doctor who found DNA."}], "quale": [{"ask": "Friedrich Miescher", "photos": ["franklin", "miescher", "batterio"], "ok": 1}], "tocca": []}}, "lettere": {"words": [["la lettera", "the letter"], ["la coppia", "the pair"], ["il libro", "the book"], ["il miliardo", "the billion"], ["la scala", "the ladder"], ["il gradino", "the rung, the step"], ["la copia", "the copy"], ["leggere", "to read"]], "sents": [{"it": "Il DNA ha solo quattro lettere.", "en": "DNA has only four letters.", "gap": "lettere", "opts": ["lettere", "pagine", "parole"]}, {"it": "La A va sempre con la T.", "en": "A always goes with T.", "gap": "sempre", "opts": ["sempre", "mai", "poco"]}, {"it": "Su ogni gradino ci sono due lettere.", "en": "On each rung there are two letters.", "gap": "gradino", "opts": ["gradino", "libro", "nucleo"]}, {"it": "C'è una copia in ogni cellula.", "en": "There's a copy in every cell.", "gap": "copia", "opts": ["copia", "coppia", "scala"]}], "order": [{"it": "La C va con la G.", "en": "C goes with G."}, {"it": "Il DNA è come una scala.", "en": "DNA is like a ladder.", "trap": "sono"}], "gram": [{"a": "Il DNA ha quattro", "b": ".", "ok": "lettere", "choices": ["lettera", "lettere"], "en": "DNA has four letters.", "why": "Many: lettera → lettere."}, {"a": "", "b": "libro ha un milione di pagine.", "ok": "Il", "choices": ["Il", "La"], "en": "The book has a million pages.", "why": "Libro is masculine: il."}, {"a": "Il tuo DNA ha tre", "b": "di lettere.", "ok": "miliardi", "choices": ["miliardo", "miliardi"], "en": "Your DNA has three billion letters.", "why": "Three: miliardi."}, {"a": "La cellula", "b": "tutto il libro.", "ok": "copia", "choices": ["copia", "copiano"], "en": "The cell copies the whole book.", "why": "One cell: copia."}]}, "elica": {"words": [["la scala", "the staircase"], ["la foto", "the photo"], ["la forma", "the shape"], ["la scienziata", "the scientist (woman)"], ["il disegno", "the drawing"], ["la matita", "the pencil"], ["il modello", "the model"], ["girare", "to turn, to twist"]], "sents": [{"it": "Franklin usa i raggi X per fotografare il DNA.", "en": "Franklin uses X-rays to photograph DNA.", "gap": "fotografare", "opts": ["fotografare", "mangiare", "vendere"]}, {"it": "Crick fa un disegno a matita.", "en": "Crick makes a pencil drawing.", "gap": "matita", "opts": ["matita", "pizza", "bottiglia"]}, {"it": "Il DNA gira come una scala a chiocciola.", "en": "DNA twists like a spiral staircase.", "gap": "scala", "opts": ["scala", "porta", "strada"]}, {"it": "I due lati si aprono come una cerniera.", "en": "The two sides open like a zip.", "gap": "cerniera", "opts": ["cerniera", "finestra", "forchetta"]}], "order": [{"it": "La Foto 51 è famosa.", "en": "Photo 51 is famous."}, {"it": "Il DNA ha due lati.", "en": "DNA has two sides.", "trap": "hanno"}], "gram": [{"a": "", "b": "foto è del 1952.", "ok": "La", "choices": ["Il", "La"], "en": "The photo is from 1952.", "why": "Foto is feminine: la foto."}, {"a": "Watson e Crick", "b": "un modello.", "ok": "costruiscono", "choices": ["costruisce", "costruiscono"], "en": "Watson and Crick build a model.", "why": "Two people: costruiscono."}, {"a": "Il DNA ha due", "b": ".", "ok": "lati", "choices": ["lato", "lati"], "en": "DNA has two sides.", "why": "Two: lato → lati."}, {"a": "Rosalind Franklin", "b": "una scienziata inglese.", "ok": "è", "choices": ["è", "sono"], "en": "Rosalind Franklin is an English scientist.", "why": "One person: è."}], "photo": {"tessere": [{"p": "crick", "opts": ["un disegno a matita", "una mappa", "una ricetta"], "ok": 0, "fact": "È il disegno a matita della doppia elica di Francis Crick.", "en": "It's Francis Crick's pencil drawing of the double helix."}], "quale": [{"ask": "Rosalind Franklin", "photos": ["miescher", "fragola", "franklin"], "ok": 2}], "tocca": []}}, "ricetta": {"words": [["la ricetta", "the recipe"], ["il gene", "the gene"], ["la proteina", "the protein"], ["simile", "similar"], ["il muscolo", "the muscle"], ["i capelli", "hair"], ["gli occhi", "the eyes"], ["uguale", "the same"]], "sents": [{"it": "Ogni ricetta si chiama gene.", "en": "Each recipe is called a gene.", "gap": "gene", "opts": ["gene", "libro", "pezzo"]}, {"it": "Le proteine muovono i muscoli.", "en": "Proteins move the muscles.", "gap": "muscoli", "opts": ["muscoli", "libri", "castelli"]}, {"it": "Il 99,9% del DNA è uguale.", "en": "99.9% of DNA is the same.", "gap": "uguale", "opts": ["uguale", "rosso", "lungo"]}, {"it": "Il DNA c'è anche in una fragola.", "en": "DNA is in a strawberry too.", "gap": "fragola", "opts": ["fragola", "bottiglia", "finestra"]}], "order": [{"it": "Un gene è una ricetta.", "en": "A gene is a recipe."}, {"it": "La cellula legge il gene.", "en": "The cell reads the gene.", "trap": "leggono"}], "gram": [{"a": "Tu hai circa ventimila", "b": ".", "ok": "geni", "choices": ["gene", "geni"], "en": "You have about twenty thousand genes.", "why": "Many: gene → geni."}, {"a": "", "b": "proteine fanno quasi tutto.", "ok": "Le", "choices": ["Le", "I"], "en": "Proteins do almost everything.", "why": "Proteine is feminine plural: le."}, {"a": "Le proteine", "b": "l'ossigeno.", "ok": "portano", "choices": ["porta", "portano"], "en": "Proteins carry oxygen.", "why": "Many: portano."}, {"a": "La cellula", "b": "il gene tre lettere alla volta.", "ok": "legge", "choices": ["legge", "leggono"], "en": "The cell reads the gene three letters at a time.", "why": "One cell: legge."}], "photo": {"tessere": [{"p": "fragola", "opts": ["il DNA di una fragola", "un gelato", "la pasta fresca"], "ok": 0, "fact": "È il DNA di una fragola: un filo rosa e appiccicoso.", "en": "It's a strawberry's DNA: a pink, sticky thread."}], "quale": [], "tocca": []}}, "errore": {"words": [["l'errore", "the mistake"], ["il sangue", "the blood"], ["la malattia", "the illness"], ["correggere", "to correct"], ["l'ossigeno", "oxygen"], ["la falce", "the sickle"], ["le forbici", "the scissors"], ["rotondo", "round"]], "sents": [{"it": "A volte la cellula sbaglia una lettera.", "en": "Sometimes the cell gets a letter wrong.", "gap": "lettera", "opts": ["lettera", "pizza", "scala"]}, {"it": "I globuli rossi portano l'ossigeno.", "en": "Red blood cells carry oxygen.", "gap": "ossigeno", "opts": ["ossigeno", "sale", "pane"]}, {"it": "I globuli rossi diventano come una falce.", "en": "The red blood cells become like a sickle.", "gap": "falce", "opts": ["falce", "pizza", "porta"]}, {"it": "Possiamo correggere l'errore?", "en": "Can we correct the mistake?", "gap": "correggere", "opts": ["correggere", "mangiare", "cantare"]}], "order": [{"it": "Una lettera cambia tutto.", "en": "One letter changes everything."}, {"it": "I globuli rossi sono rotondi.", "en": "Red blood cells are round.", "trap": "è"}], "gram": [{"a": "", "b": "sangue è rosso.", "ok": "Il", "choices": ["Il", "La"], "en": "Blood is red.", "why": "Sangue is masculine: il."}, {"a": "", "b": "malattia si chiama anemia falciforme.", "ok": "La", "choices": ["Il", "La"], "en": "The illness is called sickle cell disease.", "why": "Malattia is feminine: la."}, {"a": "I globuli rossi", "b": "l'ossigeno.", "ok": "portano", "choices": ["porta", "portano"], "en": "Red blood cells carry oxygen.", "why": "Many: portano."}, {"a": "Gli scienziati", "b": "delle forbici speciali.", "ok": "scoprono", "choices": ["scopre", "scoprono"], "en": "Scientists discover some special scissors.", "why": "Many: scoprono."}]}};
 
 /* what to read next, once the course is finished */
 const RECS = [

@@ -109,10 +109,10 @@ const LESSONS = {
   hero:"coverYogurt", nextId:"saline" },
   phrases: [["sembra impossibile", "Sembra impossibile!"], ["nessuno lo sa", "Nessuno lo sa."], ["sono un grande problema", "È un grande problema."], ["strano", "Che strano!"], ["vuol dire", "Che vuol dire?"], ["come fanno", "Come si fa?"]],
   warm: [
-  { it:"il virus", en:"the virus", c:["#7a5aa6","#563c7d","#432f61"] },
-  { it:"il batterio", en:"the bacterium", c:["#4f9a5a","#2f7240","#245a32"] },
+  { it:"il virus", en:"the virus", ex:"Il computer ha un *virus*!|The computer has a virus!", c:["#7a5aa6","#563c7d","#432f61"] },
+  { it:"il batterio", en:"the bacterium", ex:"Un *batterio* è molto piccolo.|A bacterium is very small.", c:["#4f9a5a","#2f7240","#245a32"] },
   { it:"la guerra", en:"the war", c:["#c0503a","#94392a","#742d21"] },
-  { it:"il nemico", en:"the enemy", c:["#3f6fa3","#2a5079","#203e5e"] }
+  { it:"il nemico", en:"the enemy", ex:"Il gatto è il *nemico* del topo.|The cat is the enemy of the mouse.", c:["#3f6fa3","#2a5079","#203e5e"] }
 ],
   spots: [],
   steps: [
@@ -180,9 +180,9 @@ saline: {
   phrases: [["finalmente", "Finalmente!"], ["molto strano", "Che strano!"], ["lontano", "È lontano?"], ["non lo sa", "Non lo so."], ["come funziona", "Come funziona?"]],
   warm: [
     { it:"il sale", en:"salt", c:["#d07a9a","#a8587a","#86455f"] },
-    { it:"ripetere", en:"to repeat", c:["#3f7fbf","#2a5f99","#214a78"] },
+    { it:"ripetere", en:"to repeat", ex:"Puoi *ripetere* la domanda?|Can you repeat the question?", c:["#3f7fbf","#2a5f99","#214a78"] },
     { it:"strano", en:"strange", c:["#7a5aa6","#563c7d","#432f61"] },
-    { it:"rosa", en:"pink", c:["#e07a8a","#b3576a","#8f4454"] }
+    { it:"rosa", en:"pink", ex:"Anna ha un cappello *rosa*.|Anna has a pink hat.", c:["#e07a8a","#b3576a","#8f4454"] }
   ],
   spots: [],
   steps: [
@@ -214,7 +214,7 @@ saline: {
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
       fallback:{ type:"quiz", q:"completa", cta:"Continua",
         before:"Nel DNA del microbo c'è un pezzo di trenta lettere che si", after:".", en:"In the microbe's DNA there's a piece of thirty letters that …",
-        opts:["ripete","rompe","mangia"], ok:0,
+        opts:["ripete", "rompe", "muove"], ok:0,
         good:"Giusto!", bad:"No: si ripete!", say:"Nel DNA del microbo c'è un pezzo di trenta lettere che si ripete.", sayEn:"In the microbe's DNA there's a piece of thirty letters that repeats." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un nome difficile" },
@@ -234,7 +234,7 @@ saline: {
       { k:"fox", it:"Allora i microbi hanno… un album di foto dei nemici!", en:"So microbes have… a photo album of their enemies!" }
     ]},
     /* question 4 · format G "Ripeti a voce" (speaking) */
-    { type:"quiz", q:"ripeti", cta:"Continua", line:"Il microbo ha una memoria.", en:"The microbe has a memory." },
+    { type:"quiz", q:"ripeti", cta:"Continua", line:"Come funziona?", en:"How does it work?" },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Nessuno ci crede" },
       { k:"p", it:"Mojica scrive un articolo. Ma molte riviste dicono di no: l'idea sembra troppo strana.", en:"Mojica writes an article. But many journals say no: the idea seems too strange." },
@@ -250,10 +250,10 @@ memoria: {
     hero:"fagi", nextId:"forbici" },
   phrases: [["come funziona", "Come funziona?"], ["non trovo mai i miei occhiali", "Non trovo i miei occhiali!"], ["è uguale", "È uguale."], ["un po'", "Un po'."], ["per tutti", "Per tutti!"], ["ricordano tutto", "Ricordo tutto!"]],
   warm: [
-    { it:"la memoria", en:"the memory", c:["#3f7fa3","#1d4a6b","#163a55"] },
-    { it:"tagliare", en:"to cut", c:["#c0503a","#94392a","#742d21"] },
+    { it:"la memoria", en:"the memory", ex:"Mio nonno ha una buona *memoria*.|My grandfather has a good memory.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+    { it:"tagliare", en:"to cut", ex:"Puoi *tagliare* il pane?|Can you cut the bread?", c:["#c0503a","#94392a","#742d21"] },
     { it:"riconoscere", en:"to recognise", c:["#4f9a5a","#2f7240","#245a32"] },
-    { it:"la copia", en:"the copy", c:["#d08a3a","#a8661f","#864f16"] }
+    { it:"la copia", en:"the copy", ex:"Faccio una *copia* della chiave.|I'm making a copy of the key.", c:["#d08a3a","#a8661f","#864f16"] }
   ],
   spots: [],
   steps: [
@@ -298,11 +298,11 @@ memoria: {
         { fox:{ it:"Ciao, batterio! Sono un fago. Posso entrare?", en:"Hi, bacterium! I'm a phage. Can I come in?" },
           opts:[ { it:"No! Ho la tua foto nel mio DNA!", en:"No! I've got your photo in my DNA!", ok:true },
                  { it:"Sì, certo, entra pure!", en:"Yes, of course, come on in!" },
-                 { it:"Un momento, cerco le chiavi.", en:"One moment, I'm looking for the keys." } ] },
+                 { it:"Sì, sei un amico dei batteri.", en:"Yes, you're a friend of bacteria." } ] },
         { fox:{ it:"Ma come fai a riconoscermi?", en:"But how can you recognise me?" },
           opts:[ { it:"Cas controlla il tuo DNA.", en:"Cas checks your DNA.", ok:true },
                  { it:"Dal tuo cappello rosso.", en:"From your red hat." },
-                 { it:"Dalla tua voce al telefono.", en:"From your voice on the phone." } ] }
+                 { it:"Dalla forma della tua testa.", en:"By the shape of your head." } ] }
       ],
       end:{ it:"Accidenti! Le forbici di Cas sono troppo veloci. Me ne vado!", en:"Drat! Cas's scissors are too fast. I'm off!" } },
     { type:"story", cta:"Continua", blocks:[
@@ -330,10 +330,10 @@ forbici: {
     hero:"coverForbici", nextId:"taglio" },
   phrases: [["è la prima volta", "È la prima volta."], ["fanno una passeggiata", "Facciamo una passeggiata?"], ["proprio lì", "Proprio lì!"], ["dove vuoi tu", "Dove vuoi tu!"], ["lo sai", "Lo sai?"], ["che cosa succede", "Che cosa succede?"]],
   warm: [
-    { it:"la guida", en:"the guide", c:["#3f9a7a","#2a7258","#1f5a45"] },
-    { it:"il premio", en:"the prize", c:["#d0a03a","#a87d1f","#866214"] },
+    { it:"la guida", en:"the guide", ex:"La *guida* parla italiano e inglese.|The guide speaks Italian and English.", c:["#3f9a7a","#2a7258","#1f5a45"] },
+    { it:"il premio", en:"the prize", ex:"Il primo *premio* è un viaggio.|The first prize is a trip.", c:["#d0a03a","#a87d1f","#866214"] },
     { it:"trovare", en:"to find", c:["#3f7fbf","#2a5f99","#214a78"] },
-    { it:"preciso", en:"precise", c:["#8a5aa6","#663f7d","#4f3061"] }
+    { it:"preciso", en:"precise", ex:"Il mio orologio è *preciso*.|My watch is precise.", c:["#8a5aa6","#663f7d","#4f3061"] }
   ],
   spots: [],
   steps: [
@@ -404,10 +404,10 @@ taglio: {
   hero:"coverTaglio", nextId:"victoria" },
   phrases: [["anche io", "Anche io!"], ["è proprio quello che vogliamo", "È proprio quello che voglio!"], ["non sempre", "Non sempre."], ["è difficile", "È difficile!"], ["di solito", "Di solito, sì."], ["in fretta", "Ho fretta!"]],
   warm: [
-  { it:"riparare", en:"to repair", c:["#1f8073","#16605a","#104a44"] },
-  { it:"la matita", en:"the pencil", c:["#e0a03a","#b47d1d","#8f6214"] },
-  { it:"la gomma", en:"the eraser", c:["#d07a9a","#a8587a","#86455f"] },
-  { it:"lo strumento", en:"the tool", c:["#3f6fa3","#2a5079","#203e5e"] }
+  { it:"riparare", en:"to repair", ex:"Devo *riparare* la bicicletta.|I have to repair the bicycle.", c:["#1f8073","#16605a","#104a44"] },
+  { it:"la matita", en:"the pencil", ex:"Scrivo con la *matita*.|I write with the pencil.", c:["#e0a03a","#b47d1d","#8f6214"] },
+  { it:"la gomma", en:"the eraser", ex:"Hai una *gomma*? Ho sbagliato.|Do you have an eraser? I made a mistake.", c:["#d07a9a","#a8587a","#86455f"] },
+  { it:"lo strumento", en:"the tool", ex:"Il martello è uno *strumento* utile.|The hammer is a useful tool.", c:["#3f6fa3","#2a5079","#203e5e"] }
 ],
   spots: [],
   steps: [
@@ -437,7 +437,7 @@ taglio: {
   { type:"quiz", q:"slot", cta:"Continua", own:PG2,
     fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"La cellula ripara il taglio come un sarto con ago e", after:".", en:"The cell repairs the cut like a tailor with a needle and …",
-      opts:["filo","forchetta","pane"], ok:0,
+      opts:["filo", "forbici", "carta"], ok:0,
       good:"Giusto! Ago e filo.", bad:"No: con ago e filo!", say:"La cellula ripara il taglio come un sarto con ago e filo.", sayEn:"The cell repairs the cut like a tailor with a needle and thread." } },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La matita e la gomma" },
@@ -473,10 +473,10 @@ victoria: {
     hero:"sangue", nextId:"kj" },
   phrases: [["funziona", "Funziona!"], ["vuol dire", "Che vuol dire?"], ["in ospedale", "Dov'è l'ospedale?"], ["difficile", "È difficile!"], ["ecco il trucco", "Ecco il trucco!"]],
   warm: [
-    { it:"la cura", en:"the cure, the treatment", c:["#1f8073","#16605a","#104a44"] },
-    { it:"il paziente", en:"the patient", c:["#3f7fbf","#2a5f99","#214a78"] },
+    { it:"la cura", en:"the cure, the treatment", ex:"C'è una *cura* per il raffreddore?|Is there a cure for the common cold?", c:["#1f8073","#16605a","#104a44"] },
+    { it:"il paziente", en:"the patient", ex:"Il *paziente* aspetta il medico.|The patient is waiting for the doctor.", c:["#3f7fbf","#2a5f99","#214a78"] },
     { it:"il dolore", en:"the pain", c:["#c0503a","#94392a","#742d21"] },
-    { it:"guarire", en:"to get better, to heal", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"guarire", en:"to get better, to heal", ex:"Voglio *guarire* presto.|I want to get better soon.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [
@@ -542,8 +542,8 @@ kj: {
   warm: [
     { it:"il bambino", en:"the child, the baby", c:["#e0a03a","#b47d1d","#8f6214"] },
     { it:"raro", en:"rare", c:["#8a5aa6","#663f7d","#4f3061"] },
-    { it:"il fegato", en:"the liver", c:["#a8432a","#86331f","#6b2818"] },
-    { it:"su misura", en:"made to measure", c:["#1f8073","#16605a","#104a44"] }
+    { it:"il fegato", en:"the liver", ex:"Troppo vino fa male al *fegato*.|Too much wine is bad for the liver.", c:["#a8432a","#86331f","#6b2818"] },
+    { it:"su misura", en:"made to measure", ex:"Luca ha un vestito *su misura*.|Luca has a made-to-measure suit.", c:["#1f8073","#16605a","#104a44"] }
   ],
   spots: [],
   steps: [
@@ -594,7 +594,7 @@ kj: {
       { k:"p", it:"A giugno 2025, dopo mesi in ospedale, KJ torna finalmente a casa con i suoi genitori.", en:"In June 2025, after months in hospital, KJ finally goes home with his parents." }
     ]},
     /* question 4 · format G "Ripeti a voce" (speaking) */
-    { type:"quiz", q:"ripeti", cta:"Continua", line:"KJ torna a casa con i suoi genitori.", en:"KJ goes home with his parents." },
+    { type:"quiz", q:"ripeti", cta:"Continua", line:"Voglio provare!", en:"I want to try it!" },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Una porta aperta" },
       { k:"fox", it:"Lo sai? KJ è il primo bambino curato con una medicina CRISPR fatta solo per lui!", en:"Did you know? KJ is the first child treated with a CRISPR medicine made just for him!" }, { k:"p", it:"I dottori sperano di fare lo stesso per altri bambini.", en:"The doctors hope to do the same for other children." },
@@ -610,10 +610,10 @@ piatto: {
     hero:"pomodori" },
   phrases: [["andiamo piano", "Andiamo piano."], ["secondo te", "Secondo te?"], ["è sicuro", "È sicuro?"], ["sono d'accordo", "Sono d'accordo."], ["chi decide", "Chi decide?"]],
   warm: [
-    { it:"il pomodoro", en:"the tomato", c:["#d0503a","#a8392a","#86301f"] },
+    { it:"il pomodoro", en:"the tomato", ex:"Metto un *pomodoro* nel panino.|I'm putting a tomato in the sandwich.", c:["#d0503a","#a8392a","#86301f"] },
     { it:"il mercato", en:"the market", c:["#d08a3a","#a8661f","#864f16"] },
     { it:"la legge", en:"the law", c:["#3f6fa3","#2a5079","#203e5e"] },
-    { it:"comprare", en:"to buy", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"comprare", en:"to buy", ex:"Devo *comprare* il latte.|I have to buy milk.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [
@@ -638,7 +638,7 @@ piatto: {
     /* grammar slot; without grammar, the choose-the-answer question is asked */
     { type:"quiz", q:"slot", cta:"Continua", own:PG2,
       fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa c'è nel DNA del pomodoro GABA?", askEn:"What is in the GABA tomato's DNA?",
-        opts:[ { it:"Solo il suo DNA, con un piccolo taglio", en:"Only its own DNA, with a small cut" }, { it:"DNA di pesce", en:"Fish DNA" }, { it:"DNA di un virus", en:"A virus's DNA" } ], ok:0,
+        opts:[ { it:"Solo il suo DNA", en:"Only its own DNA" }, { it:"Anche DNA di pesce", en:"Fish DNA too" }, { it:"Anche DNA di un virus", en:"A virus's DNA too" } ], ok:0,
         good:"Giusto!", bad:"Quasi!", fact:"Solo il suo DNA: gli scienziati hanno spento un pezzo di un gene.", factEn:"Only its own DNA: the scientists switched off a part of one gene." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"E in Europa?" },
@@ -651,12 +651,12 @@ piatto: {
       turns:[
         { fox:{ it:"Buongiorno! Vuole un chilo di pomodori GABA?", en:"Good morning! Would you like a kilo of GABA tomatoes?" },
           opts:[ { it:"Che cosa sono i pomodori GABA?", en:"What are GABA tomatoes?", ok:true },
-                 { it:"No, voglio un chilo di DNA.", en:"No, I want a kilo of DNA." },
-                 { it:"Sono un dottore, non un pomodoro.", en:"I'm a doctor, not a tomato." } ] },
+                 { it:"Sì, ma senza DNA, per favore!", en:"Yes, but without DNA, please!" },
+                 { it:"No, hanno il DNA di un pesce!", en:"No, they have the DNA of a fish!" } ] },
         { fox:{ it:"Sono pomodori CRISPR, con più GABA. Li vuole?", en:"They're CRISPR tomatoes, with more GABA. Would you like them?" },
           opts:[ { it:"Sì, grazie. Quanto costano?", en:"Yes, please. How much are they?", ok:true },
-                 { it:"Sì, li metto nel fegato.", en:"Yes, I'll put them in my liver." },
-                 { it:"No, il pomodoro ha paura.", en:"No, the tomato is scared." } ] }
+                 { it:"Sì, grazie. Quanti anni ha?", en:"Yes, thanks. How old are you?" },
+                 { it:"No, grazie. Li prendo tutti!", en:"No, thanks. I'll take them all!" } ] }
       ],
       end:{ it:"Cinque euro al chilo. Ecco a lei, e buon appetito!", en:"Five euros a kilo. Here you are, and enjoy your meal!" } },
     { type:"story", cta:"Continua", blocks:[
@@ -886,10 +886,6 @@ const FIG = {
   cas9: ()=>c9HTML()
 };
 
-/* ============================================================
-   PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
-   ============================================================ */
-const PRACTICE = {"yogurt": {"words": [["il virus", "the virus"], ["il batterio", "the bacterium"], ["la guerra", "the war"], ["il nemico", "the enemy"], ["lo yogurt", "yogurt"], ["il latte", "milk"], ["la fabbrica", "the factory"], ["scoppiare", "to burst"]], "sents": [{"it": "Nello yogurt ci sono miliardi di batteri.", "en": "There are billions of bacteria in yogurt.", "gap": "batteri", "opts": ["batteri", "fagi", "semi"]}, {"it": "I fagi attaccano solo i batteri.", "en": "Phages attack only bacteria.", "gap": "attaccano", "opts": ["attaccano", "mangiano", "dormono"]}, {"it": "Il batterio diventa una fabbrica di virus.", "en": "The bacterium becomes a virus factory.", "gap": "fabbrica", "opts": ["fabbrica", "finestra", "pizza"]}, {"it": "Alcuni batteri sopravvivono all'attacco.", "en": "Some bacteria survive the attack.", "gap": "sopravvivono", "opts": ["sopravvivono", "cantano", "vendono"]}], "order": [{"it": "Il fago attacca il batterio.", "en": "The phage attacks the bacterium."}, {"it": "I batteri hanno un nemico.", "en": "Bacteria have an enemy.", "trap": "ha"}], "gram": [{"a": "Nello yogurt ci sono tanti", "b": ".", "ok": "batteri", "choices": ["batterio", "batteri"], "en": "There are lots of bacteria in yogurt.", "why": "Many: batterio → batteri."}, {"a": "", "b": "guerra è invisibile.", "ok": "La", "choices": ["Il", "La"], "en": "The war is invisible.", "why": "Guerra is feminine: la."}, {"a": "I fagi", "b": "i batteri.", "ok": "attaccano", "choices": ["attacca", "attaccano"], "en": "Phages attack bacteria.", "why": "Many: attaccano."}, {"a": "Il virus", "b": "un nemico dei batteri.", "ok": "è", "choices": ["è", "sono"], "en": "The virus is an enemy of bacteria.", "why": "One: è."}], "photo": {"tessere": [{"p": "fagi", "opts": ["fagi su un batterio", "semi su un panino", "funghi su un albero"], "ok": 0, "fact": "Sono fagi su un batterio, al microscopio.", "en": "They're phages on a bacterium, under the microscope."}], "quale": [{"ask": "lo yogurt", "photos": ["batterio", "yogurt", "fagi"], "ok": 1}], "tocca": []}}, "saline": {"words": [["il sale", "salt"], ["ripetere", "to repeat"], ["strano", "strange"], ["rosa", "pink"], ["il microbo", "the microbe"], ["il fenicottero", "the flamingo"], ["la ripetizione", "the repeat"], ["il pezzo", "the piece"]], "sents": [{"it": "Il microbo ama il sale.", "en": "The microbe loves salt.", "gap": "sale", "opts": ["sale", "latte", "pane"]}, {"it": "In alcune saline l'acqua è rosa.", "en": "In some salt pans the water is pink.", "gap": "rosa", "opts": ["rosa", "verde", "nera"]}, {"it": "Un pezzo di trenta lettere si ripete.", "en": "A piece of thirty letters repeats.", "gap": "ripete", "opts": ["ripete", "rompe", "mangia"]}, {"it": "Molte riviste dicono di no.", "en": "Many journals say no.", "gap": "riviste", "opts": ["riviste", "saline", "forbici"]}], "order": [{"it": "Il microbo ha una memoria.", "en": "The microbe has a memory."}, {"it": "Mojica studia un microbo strano.", "en": "Mojica studies a strange microbe.", "trap": "studiano"}], "gram": [{"a": "", "b": "sale è bianco.", "ok": "Il", "choices": ["Il", "La"], "en": "Salt is white.", "why": "Sale is masculine: il."}, {"a": "I", "b": "sono rosa.", "ok": "fenicotteri", "choices": ["fenicottero", "fenicotteri"], "en": "Flamingos are pink.", "why": "Many: fenicottero → fenicotteri."}, {"a": "Mojica", "b": "il DNA del microbo.", "ok": "legge", "choices": ["legge", "leggono"], "en": "Mojica reads the microbe's DNA.", "why": "One person: legge."}, {"a": "Le saline", "b": "vicino ad Alicante.", "ok": "sono", "choices": ["è", "sono"], "en": "The salt pans are near Alicante.", "why": "Many: sono."}]}, "memoria": {"words": [["la memoria", "the memory"], ["tagliare", "to cut"], ["riconoscere", "to recognise"], ["la copia", "the copy"], ["il poliziotto", "the police officer"], ["la tasca", "the pocket"], ["il vaccino", "the vaccine"], ["controllare", "to check"]], "sents": [{"it": "Il batterio taglia un pezzo del virus.", "en": "The bacterium cuts a piece of the virus.", "gap": "taglia", "opts": ["taglia", "canta", "vende"]}, {"it": "Cas è come un poliziotto con la foto in tasca.", "en": "Cas is like a police officer with the photo in his pocket.", "gap": "tasca", "opts": ["tasca", "bocca", "pizza"]}, {"it": "Cas controlla ogni pezzo di DNA.", "en": "Cas checks every piece of DNA.", "gap": "controlla", "opts": ["controlla", "mangia", "dimentica"]}, {"it": "Dopo il primo incontro, il batterio riconosce il nemico.", "en": "After the first meeting, the bacterium recognises the enemy.", "gap": "riconosce", "opts": ["riconosce", "dimentica", "saluta"]}], "order": [{"it": "Cas taglia il DNA del virus.", "en": "Cas cuts the virus's DNA."}, {"it": "I figli hanno la memoria.", "en": "The children have the memory.", "trap": "ha"}], "gram": [{"a": "", "b": "memoria dei batteri funziona in tre passi.", "ok": "La", "choices": ["Il", "La"], "en": "The bacteria's memory works in three steps.", "why": "Memoria is feminine: la."}, {"a": "Cas", "b": "il DNA del virus.", "ok": "taglia", "choices": ["taglia", "tagliano"], "en": "Cas cuts the virus's DNA.", "why": "One: taglia."}, {"a": "I batteri", "b": "un pezzo del virus.", "ok": "conservano", "choices": ["conserva", "conservano"], "en": "Bacteria keep a piece of the virus.", "why": "Many: conservano."}, {"a": "Il batterio fa una", "b": "della foto.", "ok": "copia", "choices": ["copia", "coppia"], "en": "The bacterium makes a copy of the photo.", "why": "Copia = copy; coppia = pair."}], "photo": {"tessere": [{"p": "fagi", "opts": ["virus su un batterio", "perle su una collana", "api su un fiore"], "ok": 0, "fact": "Sono fagi, i virus dei batteri, al microscopio.", "en": "They're phages, the bacteria's viruses, under the microscope."}], "quale": [], "tocca": []}}, "forbici": {"words": [["la guida", "the guide"], ["il premio", "the prize"], ["trovare", "to find"], ["preciso", "precise"], ["le forbici", "the scissors"], ["l'indirizzo", "the address"], ["lo strumento", "the tool"], ["la chimica", "chemistry"]], "sents": [{"it": "Cas9 trova il DNA grazie a una guida.", "en": "Cas9 finds DNA thanks to a guide.", "gap": "guida", "opts": ["guida", "pizza", "lampada"]}, {"it": "La guida è come un indirizzo nel GPS.", "en": "The guide is like an address in a GPS.", "gap": "indirizzo", "opts": ["indirizzo", "albero", "fiume"]}, {"it": "Con CRISPR cambiare il DNA è facile e veloce.", "en": "With CRISPR, changing DNA is easy and quick.", "gap": "veloce", "opts": ["veloce", "costoso", "lento"]}, {"it": "Nel 2020 vincono il premio Nobel per la chimica.", "en": "In 2020 they win the Nobel Prize in Chemistry.", "gap": "premio", "opts": ["premio", "pranzo", "prezzo"]}], "order": [{"it": "Le forbici sono precise.", "en": "The scissors are precise."}, {"it": "Cas9 va dove vuoi tu.", "en": "Cas9 goes wherever you want.", "trap": "vanno"}], "gram": [{"a": "", "b": "forbici di Cas9 sono precise.", "ok": "Le", "choices": ["Le", "I"], "en": "Cas9's scissors are precise.", "why": "Forbici is feminine plural: le."}, {"a": "Due", "b": "vincono il premio Nobel.", "ok": "scienziate", "choices": ["scienziata", "scienziate"], "en": "Two scientists win the Nobel Prize.", "why": "Two women: scienziate."}, {"a": "Migliaia di laboratori", "b": "queste forbici.", "ok": "usano", "choices": ["usa", "usano"], "en": "Thousands of labs use these scissors.", "why": "Many: usano."}, {"a": "La guida", "b": "circa venti lettere.", "ok": "ha", "choices": ["ha", "hanno"], "en": "The guide has about twenty letters.", "why": "One: ha."}], "photo": {"tessere": [], "quale": [{"ask": "Charpentier e Doudna", "photos": ["fagi", "scienziate", "yogurt"], "ok": 1}], "tocca": [{"p": "scienziate", "ask": "Tocca Emmanuelle Charpentier.", "en": "Tap Emmanuelle Charpentier.", "x": [3, 47], "y": [10, 80], "at": [25, 45], "label": "Emmanuelle Charpentier"}]}}, "taglio": {"words": [["riparare", "to repair"], ["la matita", "the pencil"], ["la gomma", "the eraser"], ["lo strumento", "the tool"], ["il sarto", "the tailor"], ["l'ago", "the needle"], ["spegnere", "to switch off"], ["il modello", "the template"]], "sents": [{"it": "La cellula ripara il taglio.", "en": "The cell repairs the cut.", "gap": "ripara", "opts": ["ripara", "mangia", "canta"]}, {"it": "Spesso la cellula perde qualche lettera.", "en": "The cell often loses a few letters.", "gap": "perde", "opts": ["perde", "vende", "ama"]}, {"it": "Il base editing è come una matita con la gomma.", "en": "Base editing is like a pencil with an eraser.", "gap": "gomma", "opts": ["gomma", "forchetta", "lampada"]}, {"it": "Così il gene si spegne.", "en": "That way the gene switches off.", "gap": "spegne", "opts": ["spegne", "sveglia", "ride"]}], "order": [{"it": "La matita cambia una lettera.", "en": "The pencil changes one letter."}, {"it": "Gli scienziati hanno tre strumenti.", "en": "Scientists have three tools.", "trap": "ha"}], "gram": [{"a": "", "b": "matita cambia una lettera.", "ok": "La", "choices": ["Il", "La"], "en": "The pencil changes one letter.", "why": "Matita is feminine: la."}, {"a": "Gli scienziati hanno tre", "b": ".", "ok": "strumenti", "choices": ["strumento", "strumenti"], "en": "Scientists have three tools.", "why": "Many: strumento → strumenti."}, {"a": "La cellula", "b": "il DNA.", "ok": "ripara", "choices": ["ripara", "riparano"], "en": "The cell repairs the DNA.", "why": "One: ripara."}, {"a": "Le forbici", "b": "il DNA.", "ok": "tagliano", "choices": ["taglia", "tagliano"], "en": "The scissors cut the DNA.", "why": "Many: tagliano."}]}, "victoria": {"words": [["la cura", "the treatment"], ["il paziente", "the patient"], ["il dolore", "the pain"], ["guarire", "to get better"], ["la mamma", "the mum"], ["la nascita", "birth"], ["caro", "expensive"], ["la speranza", "hope"]], "sents": [{"it": "Victoria ha tante crisi di dolore.", "en": "Victoria has many pain crises.", "gap": "dolore", "opts": ["dolore", "fame", "sonno"]}, {"it": "I dottori prendono le sue cellule del sangue.", "en": "The doctors take her blood cells.", "gap": "sangue", "opts": ["sangue", "sale", "latte"]}, {"it": "La cura è molto cara.", "en": "The treatment is very expensive.", "gap": "cara", "opts": ["cara", "dolce", "verde"]}, {"it": "Per tante persone è una speranza nuova.", "en": "For many people it's a new hope.", "gap": "speranza", "opts": ["speranza", "finestra", "pizza"]}], "order": [{"it": "Victoria è una mamma americana.", "en": "Victoria is an American mum."}, {"it": "I dottori cambiano le cellule.", "en": "The doctors change the cells.", "trap": "cambia"}], "gram": [{"a": "", "b": "cura di Victoria funziona.", "ok": "La", "choices": ["Il", "La"], "en": "Victoria's treatment works.", "why": "Cura is feminine: la."}, {"a": "Victoria ha quattro", "b": ".", "ok": "figli", "choices": ["figlio", "figli"], "en": "Victoria has four children.", "why": "Many: figlio → figli."}, {"a": "I dottori", "b": "le cellule in laboratorio.", "ok": "cambiano", "choices": ["cambia", "cambiano"], "en": "The doctors change the cells in the lab.", "why": "Many: cambiano."}, {"a": "Victoria", "b": "la prima paziente americana.", "ok": "è", "choices": ["è", "sono"], "en": "Victoria is the first American patient.", "why": "One person: è."}]}, "kj": {"words": [["il bambino", "the baby"], ["raro", "rare"], ["il fegato", "the liver"], ["su misura", "made to measure"], ["i genitori", "the parents"], ["la dose", "the dose"], ["la bolla", "the bubble"], ["il grasso", "fat"]], "sents": [{"it": "Nel DNA di KJ c'è una lettera sbagliata.", "en": "There's a wrong letter in KJ's DNA.", "gap": "sbagliata", "opts": ["sbagliata", "bellissima", "lunga"]}, {"it": "È una malattia rarissima.", "en": "It's an extremely rare disease.", "gap": "rarissima", "opts": ["rarissima", "famosissima", "velocissima"]}, {"it": "La medicina viaggia dentro bolle di grasso.", "en": "The medicine travels inside bubbles of fat.", "gap": "bolle", "opts": ["bolle", "scatole", "navi"]}, {"it": "KJ torna a casa con i suoi genitori.", "en": "KJ goes home with his parents.", "gap": "genitori", "opts": ["genitori", "dottori", "fagi"]}], "order": [{"it": "La medicina va nel fegato.", "en": "The medicine goes to the liver."}, {"it": "KJ torna a casa.", "en": "KJ goes home.", "trap": "tornano"}], "gram": [{"a": "", "b": "fegato pulisce il sangue.", "ok": "Il", "choices": ["Il", "La"], "en": "The liver cleans the blood.", "why": "Fegato is masculine: il."}, {"a": "KJ riceve tre", "b": ".", "ok": "dosi", "choices": ["dose", "dosi"], "en": "KJ gets three doses.", "why": "-e → -i: dose → dosi."}, {"a": "I dottori", "b": "di provare.", "ok": "decidono", "choices": ["decide", "decidono"], "en": "The doctors decide to try.", "why": "Many: decidono."}, {"a": "La medicina", "b": "nel sangue.", "ok": "viaggia", "choices": ["viaggia", "viaggiano"], "en": "The medicine travels in the blood.", "why": "One: viaggia."}]}, "piatto": {"words": [["il pomodoro", "the tomato"], ["il mercato", "the market"], ["la legge", "the law"], ["comprare", "to buy"], ["il contadino", "the farmer"], ["la pianta", "the plant"], ["sicuro", "safe"], ["le regole", "the rules"]], "sents": [{"it": "Anche i contadini usano CRISPR.", "en": "Farmers use CRISPR too.", "gap": "contadini", "opts": ["contadini", "pirati", "re"]}, {"it": "Nel 2021 in Giappone arriva un pomodoro CRISPR.", "en": "In 2021 a CRISPR tomato arrives in Japan.", "gap": "pomodoro", "opts": ["pomodoro", "gelato", "treno"]}, {"it": "L'Unione Europea approva una nuova legge.", "en": "The European Union approves a new law.", "gap": "legge", "opts": ["legge", "pizza", "strada"]}, {"it": "Compreresti un pomodoro CRISPR?", "en": "Would you buy a CRISPR tomato?", "gap": "pomodoro", "opts": ["pomodoro", "castello", "fago"]}], "order": [{"it": "Il pomodoro ha più GABA.", "en": "The tomato has more GABA."}, {"it": "I contadini usano CRISPR.", "en": "Farmers use CRISPR.", "trap": "usa"}], "gram": [{"a": "", "b": "pomodoro viene dal Giappone.", "ok": "Il", "choices": ["Il", "La"], "en": "The tomato comes from Japan.", "why": "Pomodoro is masculine: il."}, {"a": "", "b": "piante CRISPR hanno nuove regole.", "ok": "Le", "choices": ["Le", "I"], "en": "CRISPR plants have new rules.", "why": "Piante is feminine plural: le."}, {"a": "Non tutti", "b": "d'accordo.", "ok": "sono", "choices": ["è", "sono"], "en": "Not everyone agrees.", "why": "Tutti (many): sono."}, {"a": "Al mercato vendono tanti", "b": ".", "ok": "pomodori", "choices": ["pomodoro", "pomodori"], "en": "They sell lots of tomatoes at the market.", "why": "Many: pomodoro → pomodori."}], "photo": {"tessere": [{"p": "pomodori", "opts": ["pomodori sulla pianta", "peperoncini", "fragole"], "ok": 0, "fact": "Sono pomodori lunghi sulla pianta: alcuni rossi, altri ancora verdi.", "en": "They're long tomatoes on the plant: some red, some still green."}], "quale": [{"ask": "il pomodoro", "photos": ["margherita", "pomodori", "spaghetti"], "ok": 1}], "tocca": []}}};
 
 /* what to read next, once the course is finished */
 const RECS = [

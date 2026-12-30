@@ -13,6 +13,8 @@ Live: https://visserelizabeth-97.github.io/lingualecta/ (GitHub Pages, from `mai
 | `lessons/shared/` | what all courses share. A change here changes every course |
 | `scenes/` | Italian in Action: the page, the player, `places.js` (lines for every kind of place), one file with scenes per course |
 | `lessons/shared/ll-know.js` | **the one memory** of what a learner knows: words, phrases, grammar. No other file keeps a score |
+| `lessons/shared/ll-ex.js` | **every exercise**, for lessons, scenes and Practise. All exercises, how to choose and mix them, and the link to the approved page: **`docs/exercises.md`** |
+| `lessons/shared/ll-answers.js` | is an answer right? The only place that decides |
 | `lessons/shared/ll-core.js` | the 300 common words and the everyday phrases |
 | `lessons/shared/ll-scenes.js` | **the list of scenes**, the one place where a scene is added |
 | `app/` | the main app: Home, Library, Discoveries, Italian |
@@ -28,6 +30,7 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 - Run `python3 tools/check.py` after every change (a minute). Errors must be fixed.
 - Work on a branch. Commit when a piece is done. Push, open or merge a pull request only when the user asks ("make it live").
 - Decide small things yourself; do not give the user lists of options unless they ask.
+- The user gives only a topic. Choose and mix the exercises yourself with `docs/exercises.md`: learning and fun in balance, never obvious, English never by itself, a good answer never wrong.
 - Never invent a fact, source, quote or photo credit.
 
 ## Which model does what
@@ -45,4 +48,4 @@ The user asks for these subagents: starting them this way needs no extra permiss
 
 ## Skills
 
-`new-course` · `new-scene` · `new-reward` · `app-change` · `check-and-publish`. Their sources are in `skills/`; the active copies are in `.claude/skills/`. Change the source, then ask the user to copy it: `mkdir -p .claude/skills && cp -R skills/* .claude/skills/`
+`new-course` · `new-scene` · `new-reward` · `app-change` · `check-and-publish`. Their sources are in `skills/`; the active copies are in `.claude/skills/`. Change the source, then ask the user to copy it: `rsync -a --delete skills/ .claude/skills/`

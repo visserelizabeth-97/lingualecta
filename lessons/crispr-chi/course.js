@@ -75,9 +75,9 @@ const LESSONS = {
   hero:"maiale", nextId:"zanzare" },
   phrases: [["non sono d'accordo", "Non sono d'accordo."], ["e tu, che cosa pensi", "E tu, che cosa pensi?"], ["che idea furba", "Che idea furba!"], ["hanno la febbre", "Ho la febbre."], ["hanno un'idea", "Ho un'idea!"], ["sta bene", "Sto bene."]],
   warm: [
-  { it:"il maiale", en:"the pig", c:["#d9819a","#b8607b","#934a61"] },
-  { it:"la fattoria", en:"the farm", c:["#6f9a4a","#527a35","#3e5e28"] },
-  { it:"ammalarsi", en:"to get ill", c:["#c0503a","#94392a","#742d21"] },
+  { it:"il maiale", en:"the pig", ex:"Il *maiale* mangia tutto.|The pig eats everything.", c:["#d9819a","#b8607b","#934a61"] },
+  { it:"la fattoria", en:"the farm", ex:"Nella *fattoria* ci sono dieci mucche.|There are ten cows on the farm.", c:["#6f9a4a","#527a35","#3e5e28"] },
+  { it:"ammalarsi", en:"to get ill", ex:"Con questo freddo è facile *ammalarsi*.|In this cold it's easy to get ill.", c:["#c0503a","#94392a","#742d21"] },
   { it:"la porta", en:"the door", c:["#a0724a","#7d5636","#5f4128"] }
 ],
   spots: [],
@@ -135,10 +135,10 @@ zanzare: {
     hero:"zanzara", nextId:"lupi" },
   phrases: [["per ora", "Per ora."], ["di solito", "Di solito, sì."], ["attenzione", "Attenzione!"], ["fa paura", "Fa paura!"], ["non c'è più", "Non c'è più."]],
   warm: [
-    { it:"la zanzara", en:"the mosquito", c:["#4a5a6b","#36434f","#28323b"] },
-    { it:"la gabbia", en:"the cage", c:["#8a8278","#6b645c","#504b45"] },
-    { it:"la malattia", en:"the disease", c:["#c0503a","#94392a","#742d21"] },
-    { it:"scomparire", en:"to disappear", c:["#6a52a3","#523e82","#3d2e61"] }
+    { it:"la zanzara", en:"the mosquito", ex:"C'è una *zanzara* in camera!|There's a mosquito in the bedroom!", c:["#4a5a6b","#36434f","#28323b"] },
+    { it:"la gabbia", en:"the cage", ex:"L'uccello non è più nella *gabbia*.|The bird is no longer in the cage.", c:["#8a8278","#6b645c","#504b45"] },
+    { it:"la malattia", en:"the disease", ex:"L'influenza è una *malattia* comune.|The flu is a common illness.", c:["#c0503a","#94392a","#742d21"] },
+    { it:"scomparire", en:"to disappear", ex:"Il mago fa *scomparire* il coniglio.|The magician makes the rabbit disappear.", c:["#6a52a3","#523e82","#3d2e61"] }
   ],
   spots: [],
   steps: [
@@ -200,7 +200,7 @@ lupi: {
   phrases: [["ho un po' paura", "Ho un po' paura."], ["forse", "Forse."], ["è giusto", "Non è giusto!"], ["non c'è più", "Non c'è più."], ["si può", "Si può?"]],
   warm: [
     { it:"il lupo", en:"the wolf", c:["#6b7480","#4f5762","#3b4149"] },
-    { it:"il cucciolo", en:"the pup, the puppy", c:["#c9a06a","#a37e4c","#7f6138"] },
+    { it:"il cucciolo", en:"the pup, the puppy", ex:"Il *cucciolo* gioca con la scarpa.|The puppy is playing with the shoe.", c:["#c9a06a","#a37e4c","#7f6138"] },
     { it:"bianco", en:"white", c:["#9aa6b2","#7a8692","#5e6873"] },
     { it:"tornare", en:"to come back", c:["#3f7fbf","#2a5f99","#214a78"] }
   ],
@@ -261,10 +261,10 @@ gemelle: {
     hero:"embrione", nextId:"decide" },
   phrases: [["stanno bene", "Sto bene."], ["per sempre", "Per sempre!"], ["è sicura", "È sicuro?"], ["è una domanda difficile", "È una domanda difficile."], ["chi decide", "Chi decide?"], ["si può", "Si può?"]],
   warm: [
-    { it:"l'embrione", en:"the embryo", c:["#d07a9a","#a8587a","#86455f"] },
-    { it:"le gemelle", en:"the twin girls", c:["#e0a03a","#b47d1d","#8f6214"] },
-    { it:"la prigione", en:"the prison", c:["#5e6873","#47505a","#353c44"] },
-    { it:"nascere", en:"to be born", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"l'embrione", en:"the embryo", ex:"L'*embrione* cresce ogni giorno.|The embryo grows every day.", c:["#d07a9a","#a8587a","#86455f"] },
+    { it:"le gemelle", en:"the twin girls", ex:"Le *gemelle* hanno lo stesso vestito.|The twin girls have the same dress.", c:["#e0a03a","#b47d1d","#8f6214"] },
+    { it:"la prigione", en:"the prison", ex:"Il ladro è in *prigione*.|The thief is in prison.", c:["#5e6873","#47505a","#353c44"] },
+    { it:"nascere", en:"to be born", ex:"Il bambino sta per *nascere*.|The baby is about to be born.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [
@@ -322,9 +322,9 @@ decide: {
   phrases: [["non ho ancora deciso", "Non ho ancora deciso."], ["alla prossima", "Alla prossima!"], ["chi paga", "Chi paga?"], ["per esempio", "Per esempio?"], ["fare male", "Mi fa male!"], ["è sicuro", "È sicuro?"]],
   warm: [
     { it:"decidere", en:"to decide", c:["#3f6fa3","#2a5079","#203e5e"] },
-    { it:"la regola", en:"the rule", c:["#8a5aa6","#6a4382","#503263"] },
-    { it:"giusto", en:"right, fair", c:["#4f9a5a","#2f7240","#245a32"] },
-    { it:"vietare", en:"to ban", c:["#c0503a","#94392a","#742d21"] }
+    { it:"la regola", en:"the rule", ex:"Questa *regola* è facile.|This rule is easy.", c:["#8a5aa6","#6a4382","#503263"] },
+    { it:"giusto", en:"right, fair", ex:"Il prezzo è *giusto*.|The price is fair.", c:["#4f9a5a","#2f7240","#245a32"] },
+    { it:"vietare", en:"to ban", ex:"Vogliono *vietare* le macchine in centro.|They want to ban cars in the centre.", c:["#c0503a","#94392a","#742d21"] }
   ],
   spots: [],
   steps: [
@@ -340,9 +340,9 @@ decide: {
     /* question 1 · format E "La volpe chiede" (fox chat) */
     { type:"quiz", q:"chat", cta:"Continua",
       turns:[ { fox:{ it:"In Italia si può cambiare il DNA di un embrione per far nascere un bambino?", en:"In Italy, can you change an embryo's DNA to have a baby?" },
-                opts:[ { it:"No, la legge lo vieta.", en:"No, the law bans it.", ok:true }, { it:"Sì, basta pagare.", en:"Yes, you just have to pay." }, { it:"Sì, ma solo la domenica.", en:"Yes, but only on Sundays." } ] },
+                opts:[ { it:"No, la legge lo vieta.", en:"No, the law bans it.", ok:true }, { it:"Sì, basta pagare.", en:"Yes, you just have to pay." }, { it:"Sì, ma solo in ospedale.", en:"Yes, but only in a hospital." } ] },
               { fox:{ it:"E una medicina CRISPR che cambia le cellule del sangue di un malato?", en:"And a CRISPR medicine that changes a patient's blood cells?" },
-                opts:[ { it:"Sì: in Europa è approvata dal 2024.", en:"Yes: in Europe it has been approved since 2024.", ok:true }, { it:"No, CRISPR è sempre vietato.", en:"No, CRISPR is always banned." }, { it:"Sì, ma solo per i lupi.", en:"Yes, but only for wolves." } ] } ],
+                opts:[ { it:"Sì: in Europa è approvata dal 2024.", en:"Yes: in Europe it has been approved since 2024.", ok:true }, { it:"No, CRISPR è sempre vietato.", en:"No, CRISPR is always banned." }, { it:"Sì, ma solo in America.", en:"Yes, but only in America." } ] } ],
       end:{ it:"Esatto! Le regole dipendono da che cosa cambi: le cellule di un malato, o un embrione.", en:"Exactly! The rules depend on what you change: a patient's cells, or an embryo." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Tre domande" },
@@ -350,7 +350,7 @@ decide: {
       { k:"p", it:"Una cura che costa due milioni di dollari, per esempio, è giusta se solo i ricchi possono averla?", en:"A cure that costs two million dollars, for example: is it fair if only rich people can have it?" }
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
-      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa chiedono gli esperti?", askEn:"What do the experts ask?", opts:[{ it:"È sicuro? È giusto? Chi paga?", en:"Is it safe? Is it fair? Who pays?" }, { it:"È grande? È bello? Chi vince?", en:"Is it big? Is it beautiful? Who wins?" }, { it:"È vicino? È nuovo? Chi viene?", en:"Is it near? Is it new? Who's coming?" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Tre domande semplici, ma le risposte sono difficili.", factEn:"Three simple questions, but the answers are hard." } },
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa chiedono gli esperti?", askEn:"What do the experts ask?", opts:[{ it:"È sicuro? È giusto? Chi paga?", en:"Is it safe? Is it fair? Who pays?" }, { it:"È sicuro? È veloce? Chi vince?", en:"Is it safe? Is it fast? Who wins?" }, { it:"È facile? È giusto? Chi compra?", en:"Is it easy? Is it fair? Who buys?" }], ok:0, good:"Giusto!", bad:"Quasi!", fact:"Tre domande semplici, ma le risposte sono difficili.", factEn:"Three simple questions, but the answers are hard." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Le regole nel mondo" },
       { k:"photo", f:"parlamento" },
@@ -368,7 +368,7 @@ decide: {
       { k:"p", it:"Non c'è una risposta per tutti. Ma ora conosci i fatti, e puoi decidere anche tu.", en:"There's no answer for everyone. But now you know the facts, and you can decide too." }, { k:"fox", it:"Io non ho ancora deciso. E tu?", en:"I haven't decided yet. And you?" }
     ]},
     /* question 4 · format G "Ripeti a voce" (speaking) */
-    { type:"quiz", q:"ripeti", cta:"Continua", line:"Ora posso decidere anche io.", en:"Now I can decide too." },
+    { type:"quiz", q:"ripeti", cta:"Continua", line:"Non ho ancora deciso.", en:"I haven't decided yet." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Fine del viaggio" },
       { k:"p", it:"Da una fattoria fino alle domande di oggi: hai fatto un lungo viaggio!", en:"From a farm to today's questions: you've come a long way!" },
@@ -477,10 +477,6 @@ const FIG = {
   driveIx: ()=>gdHTML()
 };
 
-/* ============================================================
-   PRACTICE AFTER A LESSON: words, sentences and photos for the two rounds of questions
-   ============================================================ */
-const PRACTICE = {"maiali": {"words": [["il maiale", "the pig"], ["la fattoria", "the farm"], ["ammalarsi", "to get ill"], ["la porta", "the door"], ["la febbre", "the fever"], ["il maialino", "the piglet"], ["togliere", "to remove"], ["d'accordo", "in agreement"]], "sents": [{"it": "Il virus entra da una porta.", "en": "The virus gets in through a door.", "gap": "entra", "opts": ["entra", "canta", "dorme"]}, {"it": "Il maiale non si ammala.", "en": "The pig doesn't get ill.", "gap": "ammala", "opts": ["ammala", "mangia", "chiude"]}], "order": [{"it": "I maiali hanno la febbre.", "en": "The pigs have a fever.", "trap": "ha"}, {"it": "La porta è chiusa per il virus.", "en": "The door is closed to the virus."}], "gram": [{"a": "", "b": "maiale sta bene.", "ok": "Il", "choices": ["Il", "La"], "en": "The pig is fine.", "why": "Maiale is masculine: il."}, {"a": "In molte", "b": "c'è un virus.", "ok": "fattorie", "choices": ["fattoria", "fattorie"], "en": "On many farms there's a virus.", "why": "Many: fattoria → fattorie."}]}, "zanzare": {"words": [["la zanzara", "the mosquito"], ["la gabbia", "the cage"], ["la malattia", "the disease"], ["scomparire", "to disappear"], ["l'uovo", "the egg"], ["la femmina", "the female"], ["copiare", "to copy"], ["fermare", "to stop"]], "sents": [{"it": "Le zanzare portano la malaria.", "en": "Mosquitoes carry malaria.", "gap": "portano", "opts": ["portano", "leggono", "vendono"]}, {"it": "Il gene si copia da solo.", "en": "The gene copies itself.", "gap": "copia", "opts": ["copia", "beve", "apre"]}], "order": [{"it": "Le zanzare restano nelle gabbie.", "en": "The mosquitoes stay in the cages.", "trap": "resta"}, {"it": "Le femmine non fanno più uova.", "en": "The females don't lay eggs any more."}], "gram": [{"a": "", "b": "zanzare restano nelle gabbie.", "ok": "Le", "choices": ["La", "Le"], "en": "The mosquitoes stay in the cages.", "why": "Many, feminine: le."}, {"a": "A Terni ci sono grandi", "b": ".", "ok": "gabbie", "choices": ["gabbia", "gabbie"], "en": "In Terni there are big cages.", "why": "Many: gabbia → gabbie."}]}, "lupi": {"words": [["il lupo", "the wolf"], ["il cucciolo", "the pup"], ["bianco", "white"], ["tornare", "to come back"], ["il dente", "the tooth"], ["il cranio", "the skull"], ["la modifica", "the change"], ["spendere", "to spend"]], "sents": [{"it": "Colossal presenta tre cuccioli.", "en": "Colossal presents three pups.", "gap": "cuccioli", "opts": ["cuccioli", "pomodori", "maiali"]}, {"it": "Il metalupo torna, forse.", "en": "The dire wolf comes back, maybe.", "gap": "torna", "opts": ["torna", "scrive", "cucina"]}], "order": [{"it": "I cuccioli sono grandi e bianchi.", "en": "The pups are big and white.", "trap": "è"}, {"it": "Romolo e Remo nascono nel 2024.", "en": "Romulus and Remus are born in 2024."}], "gram": [{"a": "I cuccioli sono", "b": ".", "ok": "bianchi", "choices": ["bianco", "bianchi"], "en": "The pups are white.", "why": "Many, masculine: bianchi."}, {"a": "", "b": "lupo grigio è più piccolo.", "ok": "Il", "choices": ["Il", "La"], "en": "The grey wolf is smaller.", "why": "Lupo is masculine: il."}]}, "gemelle": {"words": [["l'embrione", "the embryo"], ["le gemelle", "the twin girls"], ["la prigione", "the prison"], ["nascere", "to be born"], ["l'annuncio", "the announcement"], ["proteggere", "to protect"], ["il tribunale", "the court"], ["sicuro", "safe"]], "sents": [{"it": "Sono nate due gemelle.", "en": "Twin girls have been born.", "gap": "nate", "opts": ["nate", "mangiate", "lette"]}, {"it": "He Jiankui va in prigione.", "en": "He Jiankui goes to prison.", "gap": "prigione", "opts": ["prigione", "cucina", "fattoria"]}], "order": [{"it": "Nessuno sa se è sicura.", "en": "No one knows if it's safe."}, {"it": "Le bambine non erano malate.", "en": "The girls weren't ill.", "trap": "era"}], "gram": [{"a": "", "b": "gemelle stanno bene.", "ok": "Le", "choices": ["La", "Le"], "en": "The twins are fine.", "why": "Many, feminine: le."}, {"a": "Due", "b": "sono nate in Cina.", "ok": "gemelle", "choices": ["gemella", "gemelle"], "en": "Twin girls were born in China.", "why": "Many: gemella → gemelle."}]}, "decide": {"words": [["decidere", "to decide"], ["la regola", "the rule"], ["giusto", "right, fair"], ["vietare", "to ban"], ["il paese", "the country"], ["pagare", "to pay"], ["il coltello", "the knife"], ["la speranza", "the hope"]], "sents": [{"it": "Ogni paese ha le sue regole.", "en": "Every country has its own rules.", "gap": "regole", "opts": ["regole", "zanzare", "uova"]}, {"it": "Anche l'Italia lo vieta.", "en": "Italy bans it too.", "gap": "vieta", "opts": ["vieta", "canta", "porta"]}], "order": [{"it": "Ora posso decidere anche io.", "en": "Now I can decide too.", "trap": "può"}, {"it": "Chi paga la cura?", "en": "Who pays for the treatment?"}], "gram": [{"a": "", "b": "regole cambiano da paese a paese.", "ok": "Le", "choices": ["La", "Le"], "en": "The rules vary from country to country.", "why": "Many, feminine: le."}, {"a": "Molti", "b": "vietano questa modifica.", "ok": "paesi", "choices": ["paese", "paesi"], "en": "Many countries ban this change.", "why": "Many: paese → paesi."}]}};
 
 /* what to read next, once the course is finished */
 const RECS = [
