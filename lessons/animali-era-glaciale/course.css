@@ -5,32 +5,6 @@
 /* the night sky: cold instead of warm */
 .go.ice{box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
 .lookwrap{background:radial-gradient(circle at 50% 45%,rgba(160,215,240,.45),rgba(160,215,240,0) 68%)}
-.map .wipe{transform:scale(0);animation:wipe 2.6s cubic-bezier(.3,.7,.3,1) 1.2s forwards}
-@keyframes wipe{to{transform:scale(1)}}
-.map .rangefill{animation:breathe 3.5s ease-in-out 4s infinite}
-.map .ring{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
-.map .pinlab{font-family:var(--serif);font-weight:600;font-size:26px;fill:#fff;paint-order:stroke;stroke:rgba(15,34,52,.8);stroke-width:3px}
-.wmap{margin:6px -22px 8px;border-radius:0}
-.wrmap .lab{font-size:13px;stroke-width:2.5px}
-.wrmap .lab.small{font-size:13px;text-transform:none;letter-spacing:0;font-weight:400}
-.wrmap .lab.sea{fill:#bcd8e8;stroke:none;font-style:italic;text-transform:none;letter-spacing:.02em;font-weight:400;font-size:13px}
-.wrmap .pinlab.big{font-size:18px;opacity:0;animation:fadein .6s ease forwards}
-.wrmap .zoomin{animation:zoomin 1.8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes zoomin{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
-.wrmap .islglow{transform-box:fill-box;transform-origin:center;opacity:0;animation:fadein .8s ease .9s forwards,glowp 2.4s ease-in-out 1.7s infinite}
-@keyframes glowp{50%{transform:scale(1.25)}}
-.tl3{position:relative;height:156px;margin:6px 0 18px}
-.tl3::before{content:"";position:absolute;left:13%;right:11%;top:78px;height:3px;border-radius:3px;background:#e2d6c1}
-.tli{position:absolute;top:56px;width:112px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
-.tli.up{top:auto;bottom:56px;flex-direction:column-reverse}
-.tld{width:44px;height:44px;margin:0 0 6px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;flex:none}
-.tli.up .tld{margin:6px 0 0}
-.tld svg{width:26px;height:26px}
-.tli.hot .tld{border-color:var(--accent);background:#fff3ec}
-.tli.hot .tld svg{width:32px;height:24px}
-.tlt{font-weight:600;font-size:15px;line-height:1.2}
-.tli.hot .tlt{color:var(--accent)}
-.tls{font-size:14px;color:var(--muted)}
 .aurora{position:absolute;left:-20%;right:-20%;top:4%;height:46%;filter:blur(38px);opacity:.75;mix-blend-mode:screen}
 .aurora span{position:absolute;border-radius:50%}
 .aurora .a1{left:5%;top:10%;width:70%;height:38%;background:#3ad6a4;animation:drift 11s ease-in-out infinite alternate}
@@ -47,7 +21,6 @@
 @keyframes breath{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.8}100%{opacity:0;transform:translate(26px,-22px) scale(2.6)}}
 
 /* ---------- lessons 2–4 (14 Dec 2026) ---------- */
-.amap{margin-top:8px}
 .tlr{margin:10px 0 18px;padding:14px 14px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .tlr-t{font-weight:700;font-size:17px;letter-spacing:-.01em;margin:0 0 8px}
 .tlr-row{margin:0 0 10px}

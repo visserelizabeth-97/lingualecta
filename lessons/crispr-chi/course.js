@@ -223,7 +223,8 @@ lupi: {
       { k:"h", t:"Venti modifiche" },
       { k:"p", it:"Gli scienziati leggono il DNA di due metalupi antichi: un dente e un pezzo di cranio.", en:"The scientists read the DNA of two ancient dire wolves: a tooth and a piece of skull." },
       { k:"p", it:"Poi prendono le cellule di un lupo grigio e con CRISPR fanno venti modifiche in quattordici geni.", en:"Then they take cells from a grey wolf and with CRISPR make twenty changes in fourteen genes." },
-      { k:"p", it:"Tre cagnoline fanno da mamme. Romolo e Remo nascono il primo ottobre 2024.", en:"Three dogs act as mothers. Romulus and Remus are born on 1 October 2024." }
+      { k:"p", it:"Tre cagnoline fanno da mamme. Romolo e Remo nascono il primo ottobre 2024.", en:"Three dogs act as mothers. Romulus and Remus are born on 1 October 2024." },
+      {"k": "more", "p": "coverLupi", "title": "Who were Romulus and Remus?", "paras": [["Romolo e Remo hanno i nomi di due fratelli di una leggenda romana. I due bambini sono gemelli, figli del dio Marte. Un re cattivo ha paura di loro e li fa mettere nel fiume Tevere, in una cesta.", "Romulus and Remus have the names of two brothers in a Roman legend. The two babies are twins, sons of the god Mars. A wicked king is afraid of them and has them put in the river Tiber, in a basket."], ["Ma la cesta si ferma. Arriva una lupa, sente i bambini e dà loro il suo latte. Poi un pastore li trova e li porta a casa.", "But the basket stops. A she-wolf comes, hears the babies and gives them her milk. Then a shepherd finds them and takes them home."], ["Da grandi, i fratelli vogliono fare una città, ma litigano. Romolo uccide Remo e diventa il primo re. La città prende il suo nome: Roma! Ancora oggi la lupa è un simbolo della città.", "When they grow up, the brothers want to make a city, but they quarrel. Romulus kills Remus and becomes the first king. The city takes his name: Rome! Even today the she-wolf is a symbol of the city."]]}
     ]},
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
       fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"Gli scienziati prendono le cellule di un lupo grigio.", en:"The scientists take the cells of a grey wolf.", ok:"v", good:"Giusto! È vero.", bad:"No, è vero!", fact:"È vero! Il DNA antico è solo un modello: le cellule sono di un lupo di oggi.", factEn:"It's true! The ancient DNA is only a model: the cells come from a wolf of today." } },
@@ -494,6 +495,8 @@ const RECS = [
    - Dire wolves: Colossal Biosciences, announced 7–8 Apr 2025; 20 edits in 14 genes of grey wolf cells; Romulus and Remus born 1 Oct 2024, Khaleesi later; dog surrogates; DNA from a 13,000-year-old tooth and a 72,000-year-old skull. Many experts call them modified grey wolves.
    - He Jiankui: announced twin girls with edited CCR5 at the Hong Kong summit, Nov 2018; sentenced 30 Dec 2019 to 3 years; released Apr 2022. The twins' pseudonyms are not used.
    - Italy: Law 40/2004 bans interventions that alter the genetic heritage of embryos. Casgevy: EU conditional approval Feb 2024. EU new genomic techniques rules for plants adopted 2026.
+   Visuals (30 Dec 2026):
+   - Romulus and Remus: a legend with many versions; here the best known one. worldhistory.org/Romulus_and_Remus; Wikipedia.
    ============================================================ */
 
 startCourse();

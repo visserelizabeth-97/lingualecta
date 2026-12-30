@@ -1,16 +1,6 @@
 /* LinguaLecta course: I segreti della pasta. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
 .hero .steam{display:block}
 /* the timeline */
-.ptl{position:relative;margin:14px 0 18px;padding-left:4px}
-.ptl::before{content:"";position:absolute;left:25px;top:20px;bottom:24px;width:3px;border-radius:2px;background:linear-gradient(#e8d6b8,#d9bf94)}
-.pti{position:relative;display:flex;gap:14px;align-items:flex-start;padding:8px 0;animation:ptin .6s cubic-bezier(.2,.9,.3,1.2) both}
-.ptd{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#fffdf9;border:2px solid #e2cfae;display:grid;place-items:center;color:#9a5b2a;position:relative;z-index:1;box-shadow:0 3px 8px rgba(90,60,20,.12)}
-.ptd svg{width:24px;height:24px}
-.pti.hot .ptd{background:#b5532e;border-color:#b5532e;color:#fff;box-shadow:0 0 0 6px rgba(181,83,46,.16)}
-.ptw{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.1;color:var(--ink)}
-.pti.hot .ptw{color:#b5532e}
-.ptt{font-size:17px;margin-top:2px}
-.ptb .en{margin:2px 0 0}
 .shp{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:8px 8px 12px;text-align:center;box-shadow:0 2px 0 var(--line)}
 .shp img{width:100%;height:78px;object-fit:contain;display:block}
 .shp b{display:block;font-size:17px;font-weight:700;margin-top:2px}
@@ -30,5 +20,5 @@
 .fig .bub circle:nth-child(5){animation-delay:1.3s}
 @keyframes bub{0%{transform:translateY(14px);opacity:0}30%{opacity:.9}100%{transform:translateY(-10px);opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  .hero.photo .himg,.hero.photo .steam i,.pti,.ingr,.fig .bub circle{animation:none}
+  .hero.photo .himg,.hero.photo .steam i,.ingr,.fig .bub circle{animation:none}
 }

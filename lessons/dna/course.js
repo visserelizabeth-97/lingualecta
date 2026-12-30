@@ -114,7 +114,8 @@ const LESSONS = {
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La nucleina" },
       { k:"p", it:"Nel 1869 Miescher trova nel nucleo delle cellule una sostanza nuova. La chiama «nucleina».", en:"In 1869 Miescher finds a new substance in the nucleus of the cells. He calls it 'nuclein'." },
-      { k:"p", it:"Oggi la chiamiamo DNA. Ma Miescher non sa a che cosa serve. Nessuno lo sa, per più di settant'anni!", en:"Today we call it DNA. But Miescher doesn't know what it's for. Nobody knows, for more than seventy years!" }
+      { k:"p", it:"Oggi la chiamiamo DNA. Ma Miescher non sa a che cosa serve. Nessuno lo sa, per più di settant'anni!", en:"Today we call it DNA. But Miescher doesn't know what it's for. Nobody knows, for more than seventy years!" },
+      {"k": "more", "p": "miescher", "title": "The scientist who forgot his wedding", "paras": [["Dopo Tubinga Miescher torna a Basilea, in Svizzera. Lì trova un aiuto strano: i salmoni! Nel fiume ce ne sono tanti, e nelle loro cellule c'è molta nucleina.", "After Tübingen Miescher goes back to Basel, in Switzerland. There he finds strange helpers: salmon! There are lots of them in the river, and there is a lot of nuclein in their cells."], ["Miescher lavora al freddo, con le finestre aperte, perché la nucleina deve restare fredda. Lavora tanto e non pensa ad altro.", "Miescher works in the cold, with the windows open, because the nuclein has to stay cold. He works a lot and thinks of nothing else."], ["Un suo studente racconta una storia divertente. È il giorno del matrimonio di Miescher. Tutti aspettano, ma lui non arriva. Dov'è? In laboratorio, naturalmente! Forse la storia è un po' esagerata. Ma una cosa è vera: Miescher ama moltissimo il suo lavoro.", "One of his students tells a funny story. It's Miescher's wedding day. Everybody is waiting, but he doesn't come. Where is he? In the lab, of course! Maybe the story is a little exaggerated. But one thing is true: Miescher loves his work very much."]]}
   ]},
   /* question 3 · format D "Stima" */
   { type:"quiz", q:"stima", cta:"Continua", ask:"Se srotoli il DNA di una sola cellula, quanto è lungo?", askEn:"If you unroll the DNA of just one cell, how long is it?",
@@ -247,7 +248,7 @@ elica: {
       fact:"È il disegno di Crick: due fili che girano uno intorno all'altro, come una scala a chiocciola.", factEn:"It's Crick's drawing: two threads twisting around each other, like a spiral staircase." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"E Rosalind?" },
-      { k:"photo", f:"franklin" },
+      {"k": "quote", "look": "medallion", "p": "franklin", "it": "La scienza e la vita di ogni giorno non possono e non devono essere separate.", "en": "Science and everyday life cannot and should not be separated.", "by": "Rosalind Franklin", "from": "Una lettera a suo padre, 1940"},
       { k:"p", it:"La foto di Franklin è la chiave della scoperta. Ma per molti anni pochi parlano di lei.", en:"Franklin's photo is the key to the discovery. But for many years few people talk about her." },
       { k:"p", it:"Franklin muore nel 1958, a soli 37 anni. Nel 1962 Watson, Crick e Maurice Wilkins vincono il premio Nobel.", en:"Franklin dies in 1958, aged only 37. In 1962 Watson, Crick and Maurice Wilkins win the Nobel Prize." }
     ]},
@@ -646,6 +647,9 @@ const RECS = [
      sickle-shaped, block small vessels, cause pain and carry less oxygen. About 7.7 million people lived with it in 2021 (GBD 2021),
      mostly in sub-Saharan Africa, India and around the Mediterranean.
    - The zoom journey and the base-pair game come from the old CRISPR course (chapter "Il libro della vita"), rebuilt for this page.
+   Visuals (30 Dec 2026):
+   - Franklin: letter to her father Ellis, summer 1940. quoteinvestigator.com/2021/09/12/science-everyday; profiles.nlm.nih.gov.
+   - Miescher in Basel: salmon, cold laboratory; the wedding story comes from his student Suter and has several versions, so told as a story. sciencehistory.org; nationalgeographic.com.
    The Italian should be checked by a native speaker before wider release.
    ============================================================ */
 

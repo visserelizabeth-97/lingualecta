@@ -199,7 +199,8 @@ saline: {
       { k:"h", t:"Acqua rosa" },
       { k:"fig", f:"saline" },
       { k:"p", it:"In alcune saline l'acqua è rosa! Il colore viene da piccolissimi esseri viventi che amano il sale.", en:"In some salt pans the water is pink! The colour comes from tiny living things that love salt." },
-      { k:"p", it:"E i fenicotteri? Diventano rosa perché mangiano i piccoli animali di quest'acqua.", en:"And the flamingos? They turn pink because they eat the little animals in this water." }
+      { k:"p", it:"E i fenicotteri? Diventano rosa perché mangiano i piccoli animali di quest'acqua.", en:"And the flamingos? They turn pink because they eat the little animals in this water." },
+      {"k": "more", "p": "coverSaline", "title": "Grey chicks, pink parents", "paras": [["Quando nasce, un piccolo fenicottero non è rosa: è grigio! Allora da dove viene il colore? Dal cibo.", "When it is born, a little flamingo isn't pink: it's grey! So where does the colour come from? From its food."], ["Nell'acqua salata ci sono alghe e piccoli gamberi con un colore speciale, arancione e rosso. È lo stesso tipo di colore delle carote! I fenicotteri mangiano ogni giorno, e piano piano le penne diventano rosa. Ci vogliono due o tre anni.", "In the salty water there are algae and little shrimps with a special colour, orange and red. It's the same kind of colour as in carrots! The flamingos eat every day, and little by little their feathers turn pink. It takes two or three years."], ["E allo zoo? Con il cibo normale i fenicotteri diventano quasi bianchi. Per questo ricevono un cibo speciale, con il colore dentro. Insomma, un fenicottero è rosa perché mangia bene!", "And at the zoo? With normal food flamingos turn almost white. That's why they get special food, with the colour inside. In short, a flamingo is pink because it eats well!"]]}
     ]},
     /* question 1 · format 2 "Vero o falso" */
     { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"L'acqua delle saline è rosa per colpa dei fenicotteri.", en:"The water in the salt pans is pink because of the flamingos.", ok:"f",
@@ -671,6 +672,7 @@ piatto: {
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La prossima domanda" },
       { k:"p", it:"Abbiamo visto CRISPR in laboratorio, in ospedale e al mercato.", en:"We've seen CRISPR in the lab, in hospital and at the market." },
+      {"k": "time", "items": [{"t": "2012", "it": "Nascono le forbici del DNA.", "en": "The DNA scissors are born.", "art": "tForbici"}, {"t": "2020", "it": "Due scienziate vincono il Nobel.", "en": "Two scientists win the Nobel Prize.", "art": "tNobel"}, {"t": "2023", "it": "Arriva la prima medicina.", "en": "The first medicine arrives.", "art": "tCura"}, {"t": "2025", "it": "Il piccolo KJ torna a casa.", "en": "Little KJ goes home.", "art": "tCasa", "hot": 1}]},
       { k:"p", it:"Ma ci sono domande più difficili: gli animali, gli animali estinti, i bambini prima di nascere. Chi decide?", en:"But there are harder questions: animals, extinct animals, babies before they're born. Who decides?" }
     ]},
     { type:"end" }
@@ -762,6 +764,11 @@ STEPPERS.cas9 = { n:()=>4, get:()=>C9.s, label:"Next", back:"‹", set:k=>c9Go(k
    DRAWINGS
    ============================================================ */
 const FIG = {
+  /* the small pictures of the timeline (lesson 8) */
+  tForbici:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12L58 58M70 12L42 58" stroke="#7b8b94" stroke-width="8" stroke-linecap="round"/><circle cx="33" cy="74" r="13" fill="none" stroke="#b5532e" stroke-width="8"/><circle cx="67" cy="74" r="13" fill="none" stroke="#b5532e" stroke-width="8"/></svg>',
+  tNobel:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 6H48L56 40H44ZM70 6H52L44 40H56Z" fill="#2f567c"/><circle cx="50" cy="64" r="28" fill="#c49a3c"/><circle cx="50" cy="64" r="21" fill="#e8c56a"/><path d="M50 50L54 60L65 61L57 68L59 79L50 73L41 79L43 68L35 61L46 60Z" fill="#c49a3c"/></svg>',
+  tCura:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 8H64V20H36Z" fill="#7b8b94"/><path d="M40 20H60V32L70 42V88Q70 94 64 94H36Q30 94 30 88V42L40 32Z" fill="#dcebf0"/><path d="M30 56H70V88Q70 94 64 94H36Q30 94 30 88Z" fill="#c8361e"/><path d="M50 62V84M39 73H61" stroke="#fff" stroke-width="6"/></svg>',
+  tCasa:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50L50 12L92 50Z" fill="#a3361c"/><path d="M18 48H82V92H18Z" fill="#f0d9b4"/><path d="M42 62H58V92H42Z" fill="#8a5a30"/><path d="M26 58H36V70H26ZM64 58H74V70H64Z" fill="#7fb8dc"/></svg>',
   /* lesson 1: a phage injecting its DNA into a bacterium */
   attacco: ()=>`<div class="fig venice"><svg viewBox="0 0 400 200" role="img" aria-label="Disegno: un fago si attacca a un batterio e ci mette dentro il suo DNA; a destra il batterio scoppia e escono tanti fagi nuovi.">
     <rect width="400" height="200" rx="14" fill="#f2f6ef"/>
@@ -931,6 +938,8 @@ const RECS = [
    - The GABA tomato (Sanatech Seed, Japan) went on sale in 2021, the first CRISPR-edited food sold to the public; a part of one
      gene (GAD3) was removed, no foreign DNA. The EU adopted new rules on plants from new genomic techniques in 2026 (NGT
      category 1 treated like conventional plants; most rules apply from 2028).
+   Visuals (30 Dec 2026):
+   - Flamingos: grey chicks, colour from carotenoids in algae and brine shrimp, special food in zoos. livescience.com/32968; webexhibits.org/causesofcolor/7D.html.
    The Italian should be checked by a native speaker before wider release.
    ============================================================ */
 
