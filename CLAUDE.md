@@ -30,6 +30,19 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 - Decide small things yourself; do not give the user lists of options unless they ask.
 - Never invent a fact, source, quote or photo credit.
 
+## Which model does what
+
+The user asks for these subagents: starting them this way needs no extra permission.
+
+- **Small edit** (one or two files, clear what to do): do it directly, no subagent.
+- **Same text in many files:** one search-and-replace command, no subagent.
+- **Broad search or long test output:** a Haiku subagent (`model: "haiku"`). It changes nothing and reports only what it found, with file and line.
+- **Bigger building work that is already decided:** a Sonnet subagent (`model: "sonnet"`). Give it the files, the rules, the skill to read and what "done" means. It does not commit.
+- **Main chat, never a subagent:** decisions, design, Italian text, stories, facts, comparing exercises, hard bugs.
+- Never two subagents in the same file at the same time.
+- The main chat reads every change a subagent made, tests it and looks at it at 375 px before saying it is done.
+- Read only the parts of a file that you need, but always the part you change.
+
 ## Skills
 
 `new-course` · `new-scene` · `new-reward` · `app-change` · `check-and-publish`. Their sources are in `skills/`; the active copies are in `.claude/skills/`. Change the source, then ask the user to copy it: `mkdir -p .claude/skills && cp -R skills/* .claude/skills/`
