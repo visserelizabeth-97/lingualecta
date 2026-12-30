@@ -151,7 +151,7 @@ Word + form ("la borsa" → two → "le borse"), phrase + own words ("Quanto cos
 | `dillo` | Dillo in italiano, Answer in Italian | ★★★ | L M B P | `ask, …SAID(all good answers)`. Can't speak now? They type it |
 | `libero` | Say what you like | ★★★ | M B P | `before, after` or `who, line, menu`; `example, good:[every normal word], re` (may be a function). `speak:1`. With a menu to look at: `star:2` |
 
-A drawing is a name in `LLPics.ING`; a person a name in `LLPics.PEOPLE`. Missing? Draw it there (one line), so every place can use it.
+A drawing is a name in `LLPics.ING`; a person a name in `LLPics.PEOPLE`. Missing? Draw it there (one line), so every place can use it. How good it has to be: "Drawings" in `docs/visuals.md`.
 
 **Only in lessons**, how to write them is in `skills/new-course/exercise-formats.md`: Scegli la risposta, Vero o falso, Indovina il numero, Chi è più grande?, Chi sono?, Fai una stima, Scopri la foto, Quale foto?, Tocca sulla foto, Choose all that fit, Ripeti a voce.
 

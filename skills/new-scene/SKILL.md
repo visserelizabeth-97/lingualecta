@@ -56,7 +56,7 @@ SCENES["pizza/margherita"] = { at: "pizzeria", kind: "restaurant", steps: [
 - `SAID(LLAnswer.all("the best answer", "(una|la) Margherita" + PF, …))` = all good answers. `(a|b|)` is one of these or nothing, `PF` every way to say please.
 - `word: ["il portafoglio", "the wallet"]` on a sentence about one word: that word comes back when it goes wrong.
 - `made: x => …` = something happens on the screen after the answer (the pizza is made).
-- A big scene also has `cover` (opening photo and one English sentence), `story` (what comes before which step: `title` = a new chapter, or a small `label`; `ph` = [address, what you see, [name + licence, address], which part of the photo]; `it`, `en`; one of them, not 0, has `fact`) and `last` (the last picture, `() => … PARA(it, en)`).
+- A big scene also has `cover` (opening photo and one English sentence), `story` (what comes before which step: `title` = a new chapter, or a small `label`; `ph` = [address, what you see, [name + licence, address], which part of the photo]; `it`, `en`; one of them, not 0, has `fact`) and `last` (the last picture, `() => … PARA(it, en)`; quality and the kit: "Drawings" in `docs/visuals.md`).
 
 ### The open steps
 

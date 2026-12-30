@@ -7,7 +7,7 @@
             the big scene: [key, Italian title, English title, topic, photo, what you do, more words for the search], key = "<course id>/big".
             Only big scenes are on the Italian in Action page, on Home, on the Italian page and in the Library search.
             photo = a file in images/, or "" when there is no fitting one yet (then the drawing of the topic is shown).
-            A course without scenes in this list keeps its old practice ("Practise this lesson", "Ripassa il corso").
+            Every course has its scenes here: tools/check.py wants the complete set.
    TOPICS   practical topics, each big scene has one. A topic without scenes is not shown.
    PHRASES  what a learner says in the scenes and takes home (added by themselves, at the moment they are said: plus() in scenes/play.js): [Italian, English, the meaning of each word]. They also work on the Phrases page */
 (function(){
@@ -50,7 +50,12 @@ var LIST = [
   ["crispr1/taglio", "Un buco nella giacca", "A hole in the jacket"],
   ["crispr1/victoria", "Dalla dottoressa", "At the doctor's"],
   ["crispr1/kj", "Un regalo per il bambino", "A present for the baby"],
-  ["crispr1/big", "Dieci pomodori", "Ten tomatoes", "health", "cover-crispr-forbici.avif", "Tell a doctor what hurts, and find out what made you ill.", "doctor hospital stomach pain medicine chemist pharmacy yogurt tomatoes market dottoressa ospedale pancia dolore medicina farmacia pomodori mercato"]
+  ["crispr1/big", "Dieci pomodori", "Ten tomatoes", "health", "cover-crispr-forbici.avif", "Tell a doctor what hurts, and find out what made you ill.", "doctor hospital stomach pain medicine chemist pharmacy yogurt tomatoes market dottoressa ospedale pancia dolore medicina farmacia pomodori mercato"],
+  ["crispr2/maiali", "Colazione in fattoria", "Breakfast on the farm"],
+  ["crispr2/zanzare", "Una brutta notte", "A bad night"],
+  ["crispr2/lupi", "Il cucciolo bianco", "The white puppy"],
+  ["crispr2/gemelle", "Due gemelle", "Twin girls"],
+  ["crispr2/big", "Un lupo alla radio", "A wolf on the radio", "work", "ph-piglet.avif", "Give your opinion on the radio, and find out who the white wolf is.", "radio interview opinion agree journalist news wolf dog puppy pig mosquito rules decide square giornalista intervista opinione lupo cane cucciolo maiale zanzara regola piazza"]
 ];
 var TOPICS = [
   ["eat", "Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "restaurant ristorante bar menu order waiter food eat drink hungry coffee"],
@@ -65,6 +70,12 @@ var TOPICS = [
 ].map(function(t){ return { id:t[0], it:t[1], en:t[2], d:t[3], kw:t[4] }; });
 var PHRASES = {}, GLOSSES = {};
 [
+  ["A che ora è la colazione?", "What time is breakfast?", "at|what|hour|is|the|breakfast"],
+  ["Posso cambiare camera?", "Can I change rooms?", "I can|to change|room"],
+  ["Come si chiama?", "What's his name? What's her name?", "how|himself, herself|he calls, she calls"],
+  ["Quando sono nate?", "When were they born? (girls)", "when|they are|born"],
+  ["Sono d'accordo con la signora.", "I agree with the lady.", "I am|in agreement|with|the|lady"],
+  ["Come si chiama questo cucciolo?", "What's this puppy called?", "how|himself|he calls|this|puppy"],
   ["Una pizza a portafoglio, per favore.", "A folded pizza, please.", "a|pizza|in the style of|wallet|for|favour"],
   ["Quanto costano i pomodori?", "How much are the tomatoes?", "how much|they cost|the|tomatoes"],
   ["Ancora un po' di basilico, per favore.", "A little more basil, please.", "more, still|a|bit|of|basil|for|favour"],
