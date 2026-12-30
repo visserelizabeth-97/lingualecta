@@ -13,7 +13,7 @@ The second of three food courses (pasta · **pizza** · fresh pasta and table ru
 
 Course prize: the **Pizzaiolo** fox look (white shirt, green apron with flour, white cap with a small tricolore).
 
-Every lesson ends with the practice offer (one or two rounds of mixed formats, incl. photo puzzle, "Quale foto?" and "Tocca la foto"); the course page has "Ripassa il corso".
+Every lesson ends with its miniscene, and the last one with the big scene (Italian in Action).
 
 ## Photos (all Wikimedia Commons)
 

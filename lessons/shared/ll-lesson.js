@@ -337,15 +337,6 @@ function sceneCard(s){
   const all = LLScenes.full(s.c), did = LLScenes.played(s);
   return `<a class="sccard ${all && !did ? "" : "soft"}" href="${sceneURL(s, "course")}"><img src="../../${s.img}" alt=""><span class="sct"><i class="${did ? "dn" : ""}">${did ? "✓ Done" : "Italian in Action"}</i><b lang="it">${esc(s.it)}</b><span>${all || did ? `${esc(s.en)} · ${s.min} min` : `Best after all ${s.c.lessons.length} lessons`}</span></span><span class="scgo">${did ? "Again" : "Azione!"}</span></a>`;
 }
-/* after a lesson: its scene, or (a course without scenes) Practise in the app, where the words of this lesson come back */
-function practiceOffer(){
-  const sc = sceneNow(); if(sc) return sceneOffer(sc);
-  return `<div class="proffer scoffer" id="prOffer">
-    <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Shall we practise? The words of this lesson come back there.</div></div>
-    <a class="go blue" href="../../?go=words">Practise</a>
-    <button class="go ghost" id="prNo">No, thanks <span class="arr" aria-hidden="true">→</span></button>
-  </div>`;
-}
 function showAfterNext(scroll){
   const off = $("#prOffer"); if(off) off.classList.add("gone");
   const nx = $("#afterNext"); if(!nx) return; nx.hidden = false;
@@ -833,7 +824,7 @@ function endHTML(){
     ${prizeHTML(locks, found, all)}
     ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t : `${open} di ${n} lucchetti aperti. ${t}`}</b></div>`}
     <button class="go nudge ${fresh && !all ? "wait" : ""}" id="lockNext" ${all && !found ? "hidden" : ""}>Continua <span aria-hidden="true">↓</span></button>
-    <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" hidden>
+    <div class="after" id="after" hidden>${sceneOffer(sceneNow())}<div id="afterNext" hidden>
       ${PRIZE.finale ? "" : `<div class="nextbig">
         <div class="nxcard">
           <div class="nxpic"><img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">${nextCredit()}</div>

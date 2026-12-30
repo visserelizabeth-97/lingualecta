@@ -409,7 +409,10 @@ def scenes(only):
         if s['last']: err(s['k'], 'the last lesson of a course has no miniscene: the big scene follows it')
         if s['img'] and not os.path.exists(f"{R}/{s['img']}"): err(s['k'], f"photo missing: {s['img']}")
         if not os.path.exists(f"{R}/scenes/{s['dir']}.js"): err(s['k'], f"scenes/{s['dir']}.js is missing")
-    for i in {s['id'] for s in L}:
+    have = {s['id'] for s in L}   # every course has scenes: a lesson always ends with one
+    for i, d in re.findall(r'\{ id:"([\w-]+)", dir:"([\w-]+)"', open(R + '/lessons/shared/ll-courses.js', encoding='utf-8').read()):
+        if i not in have: err(d, 'no scenes in ll-scenes.js: write the miniscenes and the big scene (skills/new-scene/)')
+    for i in have:
         mine = [s for s in L if s['id'] == i]
         if len(mine) != mine[0]['n']: err(i, f"{len(mine)} scenes in ll-scenes.js, but a course with {mine[0]['n']} lessons needs {mine[0]['n'] - 1} miniscenes and the big scene")
     lineups()
