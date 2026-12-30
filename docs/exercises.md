@@ -59,7 +59,7 @@ Looser than it looks: when a story really needs something else, the story wins. 
 
 **Practise** makes its own rounds (`app/round.js`): 12 questions, one grammar step per round, few different things that come back both ways (Italian → English and English → Italian), at most two ★★★ in a row, one or two playful ones, Veloce! about once in three rounds. **Only neutral sentences**: everybody understands them, also without the lesson.
 
-**In all scenes and rounds** the mistakes come back at the end, by themselves: the fox says so, each one in a new question with a new sentence and never fewer stars; after that one more round that you may skip.
+**In all scenes and rounds** the mistakes come back at the end, by themselves. A small fox comes in below what is on the screen (never on an empty screen of its own) and says so in one of 5 lines that all say "before you go". The progress bar stays full and gets a yellow piece, one part per question; it never starts again. Each one comes back in a new question with a new sentence and never fewer stars; after that one more round that you may skip.
 
 ## Never obvious
 

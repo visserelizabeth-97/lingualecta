@@ -55,7 +55,11 @@
 /* after the answer */
 .x-aft,.x-why{padding:14px 16px;border-radius:16px;background:var(--xgb)}.x-aft>b,.x-why>b{display:block;font-weight:600;color:var(--xg)}.x-why{background:#fbedd0}.x-why>b{color:#80520c}.x-aft i,.x-why i{font-style:normal;font-weight:600}.x-aft p,.x-why p{margin-top:4px}
 .x-cont{display:block;width:100%;min-height:56px;margin-top:4px;border:0;border-radius:18px;background:#ad4c20;color:#fff!important;font-size:17px!important;font-weight:600!important}.x-skip{display:block;width:100%;min-height:52px;border:1.5px solid var(--xl);border-radius:18px;background:var(--xc);font-size:17px!important;font-weight:600!important}
-.x-fox{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:min(62vh,440px)}
+/* the mistakes once more (ll-again.js): a small fox below what is there, and a yellow piece at the end of the bar */
+.xx.x-end{margin-top:22px}.x-fox{display:flex;align-items:flex-end;gap:12px}.x-fox>span{flex:none;width:66px;height:74px}.x-fox svg{display:block;width:100%;height:100%;overflow:visible}
+.x-fox p{margin:0 0 14px;padding:11px 15px;border:1px solid var(--xl);border-radius:18px 18px 18px 6px;background:#fff;font-size:17px;font-weight:600;line-height:1.35;text-wrap:balance}.x-fox small{display:block;margin-top:2px;font-size:15px;font-weight:500;color:#5c5047}
+.x-bar{display:flex!important;gap:4px;background:none!important}.x-bar>i{flex:0 1 100%;min-width:0}.x-bar>b{flex:0 0 min(30px,45%/var(--n));height:100%;border-radius:99px;background:#f3dca4;transition:background .4s;animation:xbar .5s ease}.x-bar>b.on{background:#e5ab2c}@keyframes xbar{from{flex-basis:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.x-bar>b{animation:none}}
 .x-pop{animation:xp .28s cubic-bezier(.22,.8,.26,1)}@keyframes xp{from{opacity:0;transform:translateY(8px)}}
 /* Veloce! */
 .x-clk{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600}.x-clk span{display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums}.x-clk svg{width:22px;height:22px}
