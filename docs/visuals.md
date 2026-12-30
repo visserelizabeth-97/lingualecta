@@ -45,3 +45,27 @@ For each lesson, ask these questions of the story:
 - **Meet:** the name, and one text of about 35 words. No list, no icons.
 - **Read more:** 80 to 110 Italian words in 2 or 3 paragraphs; the title in English, one that makes you curious. The photo grows when it opens. The lesson is complete without it, and no question asks about it. Never two visuals that fold open in the same step.
 - Portraits, old prints and photos: free licences only, credit in `PHOTOS`. The credit appears by itself.
+
+## Drawings: the standard
+
+(User, 31 Dec 2026: more detail, higher quality, and replace older drawings that are less good.) For every drawing: lessons, exercises, the last picture of a scene. The learner should want to look at it a second longer.
+
+**Always**
+- **One light, from the top left.** Every material has at least 3 tones: light, normal, dark. Glass, metal and fruit also get a small bright spot.
+- **It stands somewhere.** A soft shadow under everything that stands; nothing floats.
+- **The real shape.** Look at a photo first, and count: legs, wheels, fingers, columns. No bare circles, rectangles or flat ovals for something that has a shape.
+- **Two or three details that belong to this thing**: the holes of a salt shaker, the valve of a moka, the cuts in a loaf. Not decoration.
+- The same soft colours as the rest of the site. Outlines thin and in a darker tone of the thing itself, never black.
+- **Clear at its real size.** Look at it at 375 px. What becomes a grey smudge goes out.
+
+**Small drawing for an exercise** (`ING` in `ll-pics.js`, 80 x 60)
+- You know what it is in one second, and it can only be that one word. It fills most of the frame. No text.
+- It has to look different from the others of its kind (glass and water, bread and cake): put them next to each other.
+
+**Last picture of a big scene** (`last`, 400 x 270)
+- Three layers: far (sky, hills), the place, and close by (you, grass, an object). Light that fits the hour of the story.
+- The place of the story is recognisable, with something in it that happened to you (the tomatoes, the plates, the Vespa).
+- Use the kit in `scenes/play.js`: `SKY`, `CLOUD`, `CYPRESS`, `TREE`, `GRASS`, `SHADOW`, `WALKER`. Each place gets its own light and its own composition.
+- `WALKER` is seen from behind, so the text and the description say that you look back at the place.
+
+Drawings of finds: the skill `new-reward`. The fox and the reward animals are made by the user: never redraw them. Diagrams may stay simple, but neat. You see an old drawing that does not reach this? Redraw it, and delete the old one.
