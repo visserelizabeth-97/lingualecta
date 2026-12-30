@@ -152,8 +152,9 @@ function score(x, res){ const helped = !res.first || x.star < 3, asks = x.asks |
   if(x.missed && !res.ok){ const bad = x.missed(res.given); return asks.filter(id => bad.includes(id)).map(id => ({ id, ok: false, helped: true })); }
   if(!res.ok && x.from && typeof res.given === "number" && x.from[res.given]) K.mixed(asks[0], x.from[res.given]);
   return asks.map(id => ({ id, ok: res.ok, helped })); }
-function session(){ const T = {}; return { answer(x, res){ const wrong = []; if(x.first){ K.met(x.ids[0]); return wrong; }
-  score(x, res).forEach(p => { if(!p.ok && !wrong.includes(p.id)) wrong.push(p.id); if(p.id[0] !== "g") return K.answer(p.id, p.ok, p.helped); const t = T[p.id] = T[p.id] || { y: 0, n: 0 }; if(!p.ok){ t.n++; return K.answer(p.id, false, true); } t.y++; if(t.y > 1 && t.y >= 3 * t.n) K.answer(p.id, true, p.helped); }); return wrong; } }; }
+/* need = right answers before a grammar step counts: 2 in a round of Practise, 1 in a scene */
+function session(need){ need = need || 2; const T = {}; return { answer(x, res){ const wrong = []; if(x.first){ K.met(x.ids[0]); return wrong; }
+  score(x, res).forEach(p => { if(!p.ok && !wrong.includes(p.id)) wrong.push(p.id); if(p.id[0] !== "g") return K.answer(p.id, p.ok, p.helped, x.info && x.info[p.id]); const t = T[p.id] = T[p.id] || { y: 0, n: 0 }; if(!p.ok){ t.n++; return K.answer(p.id, false, true); } t.y++; if(t.y >= need && t.y >= 3 * t.n) K.answer(p.id, true, p.helped); }); return wrong; } }; }
 
 /* ---------- the mistakes once more ---------- */
 function back(wrong, o){ o = Object.assign({ used: new Set() }, o); const out = [], done = {}, seen = {}; wrong.forEach(w => { const s = seen[w.id]; if(!s) seen[w.id] = Object.assign({}, w); else s.star = Math.max(s.star, w.star); });
@@ -164,5 +165,5 @@ function back(wrong, o){ o = Object.assign({ used: new Set() }, o); const out = 
     x = x || about(w.id, Object.assign({ strict: true }, base)) || about(w.id, base) || about(w.id, Object.assign({}, base, { min: 1, want: 3 })); if(x){ done[w.id] = 1; x.back = true; out.push(x); } });
   return out; }
 
-window.LLMake = { about, group, score, session, back, typed, thing, others, sentences, traps, shape, mix, norm, plain, reset(){ BANK = null; } };
+window.LLMake = { wrongs, about, group, score, session, back, typed, thing, others, sentences, traps, shape, mix, norm, plain, reset(){ BANK = null; } };
 })();

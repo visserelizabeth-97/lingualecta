@@ -84,10 +84,8 @@ function have(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:anima
 function animals(){ var h = have(); return ANIMALS.filter(function(a){ return !h.includes(a[0]); }).slice(0, 3); }
 function takeAnimal(k){ var h = have(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); }
 
-/* ---------- the phrases of the scenes are in the shared memory (ll-know.js), like every word and grammar step. learned(phrases, what went well): right = "Started" (or one step further on another day), wrong = it comes back in Practise ---------- */
-var K = window.LLKnow;
+/* ---------- the phrases of the scenes are in the shared memory (ll-know.js), like every word and grammar step.  A scene counts them itself (scenes/play.js) ---------- */
 Object.keys(PHRASES).forEach(function(it){ var g = GLOSSES[it], i = "p:" + it; if(!window.LLCore.P[i]) window.LLCore.P[i] = { id:i, it:it, en:PHRASES[it], sit:"scene", clash:[], w:it.split(" ").map(function(t, n){ return [t, g[n]]; }) }; });
-function learned(list, said){ list.forEach(function(it){ var ok = said[norm(it)]; if(ok === undefined) console.error("a phrase of the last page that nobody says in the scene: " + it); K.answer("p:" + it, ok === true, true); }); }
 
 /* ---------- search: Italian and English words of the title, the course, what you do, and the topic ---------- */
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -101,5 +99,5 @@ function find(q){
 }
 window.LLScenes = { ALL:ALL, BIG:BIG, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
   of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, EVERY:EVERY, ANIMALS:ANIMALS, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
-  learned:learned, find:find };
+  find:find };
 })();

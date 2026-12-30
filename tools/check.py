@@ -337,9 +337,9 @@ def scenes(only):
         if not m: err('scene ' + k, 'stopped: ' + out.strip()[:300]); return
         for x in out.splitlines():
             if x.startswith('!!'): err('scene ' + k, x[3:260])
-        d = json.loads(m.group(1)); after = json.loads(d['store'].get('lingualecta:know', '{}')).get('v', {})
-        for i, r in (json.loads(done['lingualecta:know'])['v'] if done else {}).items():
-            if after.get(i, {}).get('k') is None and after.get(i, {}).get('w') is None: err('scene ' + k, f'{i} was due, but was not asked')
+        d = json.loads(m.group(1))
+        for i in (json.loads(done['lingualecta:know'])['v'] if done else {}):   # what is due comes in one of the open steps
+            if i not in d['asked']: err('scene ' + k, f'{i} was due, but was not asked')
         return d
     K = [s for s in L if not only or s['dir'] in only]
     know = lambda v: {'lingualecta:know': json.dumps({'v': v, 'r': {}})}

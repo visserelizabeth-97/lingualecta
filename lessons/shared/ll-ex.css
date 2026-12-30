@@ -64,3 +64,6 @@
 .x-slowl{border-top:1px solid var(--xl)}.x-slowl li{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--xl)}.x-slowl span{color:#5c5046}
 .novoice .x-need{display:none}
 @media (prefers-reduced-motion:reduce){.x-pop,.on .x-wave i,.x-mic.rec{animation:none}}
+/* the next table, a menu, and what you said in a talk */
+.x-dish{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:6px 12px;padding:10px 12px;border:1px solid var(--xl);border-radius:16px;background:var(--xc)}.x-dish i{display:grid;place-items:center;height:48px}.x-dish i svg{height:48px;width:64px}.x-dish b{font-weight:600}.x-dish>div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.x-dish .x-o{justify-content:center;min-height:46px;padding:6px 8px;text-align:center}
+.x-card small{display:block;font-size:14px;font-weight:400;color:#6f6357}.x-card button{text-align:left}.x-mine.noo{color:#a1221b}

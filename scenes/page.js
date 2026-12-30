@@ -66,21 +66,19 @@ function open(s, live = true) {
 }
 const FILES = {};
 const load = dir => FILES[dir] = FILES[dir] || new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${dir}.js`; s.onload = ok; s.onerror = () => { delete FILES[dir]; s.remove(); no(); }; document.head.append(s); });
-const fromLine = s => `<div class="frm">${cover(s.c)}<span>From <b lang="it">${s.c.titleIt}</b>${s.big ? "" : `, lesson ${s.n}`} · ${s.min} min</span>${LS.full(s.c) ? "<i>✓ Finished</i>" : `<i class="nf">${LS.did(s.c)} of ${s.c.lessons.length} lessons</i>`}</div>`;
 async function play(s, live) {
   if (away) away(); $$(".scin").forEach(x => x.remove());
   const o = el('<div class="scin" role="dialog" aria-modal="true"></div>'); if (s.big) o.classList.add("now"); o.setAttribute("aria-label", s.it); document.body.append(o); document.body.classList.add("lock");
   const shut = () => { if (DIRECT) return; o.remove(); document.body.classList.remove("lock"); };   /* from a course the scene stays until the course is back, so this page is never seen */
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
-  const S = SCENES[s.k], from = fromLine(s), steps = stepsOf(S);
-  /* the last page, the same as after a round of Practise: the fox says what you can do now, the bar of all big scenes, and what got stronger. The phrases of the scene (S.end.p) count when you got them right */
-  const was = LLKnow.snap(), last = p => { p.done = true; confetti(p); LS.learned(S.end.p, p.said || {});
+  const S = SCENES[s.k];
+  /* the last page, the same as after a round of Practise: the fox says what you can do now, the bar of all big scenes, and what got stronger. */
+  const was = LLKnow.snap(), last = p => { confetti(p);
     p.add(LLProgress.page({ was, scene: true, big: s.big && { n: LS.count() + (LS.played(s) ? 0 : 1), first: !LS.played(s) }, kind: "Italian in Action", base: "../images/", look: "Adventurer", speak, say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}` })); };
-  const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps,
+  const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, big: s.big, phrases: S.end.p, cover: S.cover, story: S.story, steps: S.steps, last: S.last,
     end: last,
     won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (s.big && !goBack(s)) grow(); } } };
-  if (s.big) sc.steps = [...steps, async p => { p.html(S.last()); await wait(300); }, async p => { last(p); await wait(300); }];
-  new (s.big ? Lesson : Mini)(o, sc, () => { shut(); leave(s); }, live);
+  new Player(o, sc, () => { shut(); leave(s); }, live);
 }
 /* back on the page: the gold line grows a little */
 const grow = () => { const i = $(".ysb i"), w = i.style.width; scrollTo(0, 0); i.style.width = Math.max(3, parseFloat(w) - 100 / LS.EVERY) + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b").classList.add("pop"); };
