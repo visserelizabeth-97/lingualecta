@@ -75,6 +75,7 @@ const LESSONS = {
   mattina: {
   meta: { id:"mattina", n:1, it:"Una mattina a Pompei", en:"A morning in Pompeii", key:"lingualecta:pompei:mattina:v1",
   hero:"forum", nextId:"muri" },
+  phrases: [["prendo solo il pane, grazie", "Prendo solo il pane, grazie."], ["è mattina presto", "È presto!"], ["piove", "Piove!"], ["a mezzogiorno", "Ci vediamo a mezzogiorno!"], ["a casa", "Sono a casa."]],
   warm: [
   { it:"il pane", en:"the bread", c:["#c98a3a","#a06a26","#7d521c"] },
   { it:"il fornaio", en:"the baker", c:["#b5532e","#8c3c1f","#6e2f18"] },
@@ -145,6 +146,7 @@ const LESSONS = {
 muri: {
   meta: { id:"muri", n:2, it:"I muri parlano", en:"The walls talk", key:"lingualecta:pompei:muri:v1",
     hero:"coverMuri", nextId:"anfiteatro" },
+  phrases: [["più o meno", "Più o meno."], ["fino a tardi", "Fino a tardi!"], ["a volte", "A volte."], ["forse", "Forse."], ["lo sai", "Lo sai?"]],
   warm: [
     { it:"il muro", en:"the wall", c:["#b5532e","#8c3c1f","#6e2f18"] },
     { it:"la scritta", en:"the writing, the inscription", c:["#c0392b","#962d22","#73231a"] },
@@ -205,6 +207,7 @@ muri: {
 anfiteatro: {
   meta: { id:"anfiteatro", n:3, it:"Gladiatori all'anfiteatro", en:"Gladiators at the amphitheatre", key:"lingualecta:pompei:anfiteatro:v1",
     hero:"amphi", nextId:"vesuvio" },
+  phrases: [["andiamo a vederli", "Andiamo a vedere!"], ["in fondo", "In fondo a destra."], ["senti", "Senti!"], ["vicina", "È qui vicino?"], ["prima", "Prima tu!"]],
   warm: [
     { it:"il gladiatore", en:"the gladiator", c:["#9a6b3a","#7a5229","#5d3e1f"] },
     { it:"l'anfiteatro", en:"the amphitheatre", c:["#b5532e","#8c3c1f","#6e2f18"] },
@@ -266,6 +269,7 @@ anfiteatro: {
 vesuvio: {
   meta: { id:"vesuvio", n:4, it:"Il giorno del Vesuvio", en:"The day of Vesuvius", key:"lingualecta:pompei:vesuvio:v1",
     hero:"vesuvius", nextId:"calchi" },
+  phrases: [["verso mezzogiorno", "Verso mezzogiorno."], ["dall'altra parte", "Dall'altra parte!"], ["forse", "Forse."], ["cambia tutto", "Cambia tutto!"]],
   warm: [
     { it:"il vulcano", en:"the volcano", c:["#c0503a","#94392a","#742d21"] },
     { it:"la cenere", en:"the ash", c:["#7d7468","#5f584f","#47423b"] },
@@ -331,6 +335,7 @@ vesuvio: {
 calchi: {
   meta: { id:"calchi", n:5, it:"Le forme nella cenere", en:"The shapes in the ash", key:"lingualecta:pompei:calchi:v1",
     hero:"coverCalchi", nextId:"scavi" },
+  phrases: [["che cosa resta", "Che cosa resta?"], ["strani", "Che strano!"], ["un'altra cosa", "È un'altra cosa."], ["come noi", "Come noi!"]],
   warm: [
     { it:"il gesso", en:"the plaster", c:["#9aa6b2","#7a8692","#5e6873"] },
     { it:"il buco", en:"the hole", c:["#5e4128","#47301d","#352315"] },
@@ -391,6 +396,7 @@ calchi: {
 scavi: {
   meta: { id:"scavi", n:6, it:"Pompei ritrovata", en:"Pompeii rediscovered", key:"lingualecta:pompei:scavi:v1", last:true,
     hero:"via" },
+  phrases: [["prendi il treno", "Prendo il treno."], ["più tardi", "Più tardi."], ["la prossima volta", "La prossima volta!"], ["ogni anno", "Ogni anno."], ["ti aspetta", "Ti aspetto!"]],
   warm: [
     { it:"lo scavo", en:"the excavation, the dig", c:["#a0724a","#7d5636","#5f4128"] },
     { it:"il re", en:"the king", c:["#c9a03a","#a07d26","#7d611c"] },

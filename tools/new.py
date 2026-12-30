@@ -24,6 +24,7 @@ def main():
   {i}: {{
   meta: {{ id:"{i}", n:{n + 1}, it:"___", en:"___", key:"lingualecta:{c}:{i}:v1", hero:"cover{n + 1}"{'' if last else f', nextId:"{ids[n + 1]}"'} }},
   /* four words that the story needs, at least one of them an everyday word. Each comes back 3 times in this lesson, 2 of them in a later lesson */
+  phrases: [["___", "___"]],   /* 1 to 6 useful phrases that stand in the story: [the words there, the phrase in STORY in ll-core.js] */
   warm: [
     {{ it:"___", en:"___", c:["#d9663f","#a8432a","#86331f"] }},
     {{ it:"___", en:"___", c:["#3f7fa3","#1d4a6b","#163a55"] }},

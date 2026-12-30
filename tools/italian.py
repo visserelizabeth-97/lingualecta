@@ -33,9 +33,9 @@ def main():
     if len(sys.argv) != 2: sys.exit(__doc__)
     c = sys.argv[1]; read = lambda p: open(f'{C.R}/{p}', encoding='utf-8').read(); parts = []
     if c == 'shared':
-        core, day = re.split(r'`, DAY = `', read('lessons/shared/ll-core.js')); D = [l.split('|') for l in day.split('`')[0].split('\n') if '|' in l]
+        core, day = re.split(r'`, DAY = `', read('lessons/shared/ll-core.js')); core, story = core.split('`, STORY = `'); D = [l.split('|') for l in day.split('`')[0].split('\n') if '|' in l]
         W = [l.split('|') for l in core.split('\n') if l.count('|') >= 3 and not l.startswith(('#', ' ', '/'))]
-        parts = [('Common words and phrases', [(f'{l[0]}: {l[2]}', f'{l[1]}: {l[3]}') for l in W]), ('Phrases of the day', [(l[0], ' · '.join([l[1]] + l[3:])) for l in D]), ('Lines for every kind of place', strings(read('scenes/places.js')))]
+        parts = [('Common words and phrases', [(f'{l[0]}: {l[2]}', f'{l[1]}: {l[3]}') for l in W]), ('Useful phrases in the stories', [tuple(l.split('|')[:2]) for l in story.split('\n') if '|' in l]), ('Phrases of the day', [(l[0], ' · '.join([l[1]] + l[3:])) for l in D]), ('Lines for every kind of place', strings(read('scenes/places.js')))]
     else:
         d = C.js_json(c, 'inspect.js', c) if os.path.exists(f'{C.R}/lessons/{c}/course.js') else sys.exit(f'no course lessons/{c}')
         parts = [(l['meta']['it'], walk(l['words'], []) + walk(l['steps'], [])) for l in d['lessons'].values()]
