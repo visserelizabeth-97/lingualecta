@@ -1,6 +1,6 @@
 # Streak page, fox lines and prizes: when does what appear (30 Dec 2026)
 
-Status: approved by the user on 30 Dec 2026, not built yet (it waits for the work on the exercises). The screens are on the design page: https://claude.ai/artifact/4rF2TtW3Y3gTyMnUun7GEs
+Status: approved by the user and built on 30 Dec 2026. The rules are in `lessons/shared/ll-moments.js`, the look in `ll-moments.css`, the streak page in `app/streak.js`, the test in `tools/lib/moments.js`. **Change a rule here first, then in the code.** The screens are on the design page: https://claude.ai/artifact/4rF2TtW3Y3gTyMnUun7GEs
 Starting point of the user: never too often, never annoying, rather too few than too many.
 
 ## One free spot
@@ -55,9 +55,3 @@ On other days only the small flame on the end page goes up by one. The chosen go
 ## Tested on made-up learners (60 days)
 
 One or two lessons a day, with and without missed days: 4 to 7 extra screens in the first week, after that 1 to 2 a week, prizes included. Never two on one day. The fox lines and the comeback were not in this test.
-
-## Must change in the site
-
-- `LAniCelebrate` now opens 0.9 seconds after the app loads, on any page, also over something that is open. `LFreezeNote` can open on top of it.
-- The gold flame and "Fiamma d'oro" go away: orange until day 30.
-- Italian lines without English under them; a tap shows the English.

@@ -23,6 +23,7 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `shared/ll-know.js` | **The one memory**: every word, phrase and grammar step of the learner. No other file keeps a score |
 | `shared/ll-core.js` | The 300 common words and the everyday phrases |
 | `shared/ll-progress.js`, `shared/ll-progress.css` | The last page of a round of Practise and of a scene |
+| `shared/ll-moments.js`, `shared/ll-moments.css` | **The extra screens** between the last question and the end page: streak, prizes, goal, surprise phrase, comeback. At most one a day. Rules: `docs/project/streak-and-popups-rules-2026-12.md` |
 | `shared/ll-prereq.js` | The "Before you start" pop-up of the two CRISPR courses |
 | `shared/ll-courses.js` | **The list of courses.** The app and the lessons both read it |
 | `shared/ll-finds.js`, `shared/ll-finds.css` | How the rewards work: locks, finds, the fox looks for sets of courses, the gold card (also used by the app) |
@@ -50,7 +51,8 @@ How to write a good course is in `skills/new-course/`, how to choose the exercis
 ## Rewards
 
 - Every finished lesson opens one lock on the treasure chest. When all locks are open, the chest opens and shows the one find of the course.
-- A fox look is for finishing a whole set of courses: `SETS` in `shared/ll-finds.js`. The outfit is drawn in `shared/ll-look.js`.
+- A fox look is for finishing a whole set of courses: `SETS` in `shared/ll-finds.js`. The outfit is drawn in `shared/ll-look.js`. It is shown right after the chest of the last course of the set; there is nothing to choose.
+- The animals, and what each one needs: `GROUP` and `NEED` in `shared/ll-moments.js`.
 
 A course can also add things of its own, before `startCourse()`:
 

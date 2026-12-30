@@ -45,7 +45,7 @@ Looser than it looks: when a story really needs something else, the story wins. 
 - **2 questions about the story, 1 grammar spot, 1 word spot. Never two in a row, never the same exercise twice in a lesson, each at most 2 times in a course (Completa and Abbina 3).**
 - **At most 1 where you write or say it all yourself** (scrivi, traduci, dillo, cosa, detta), **in the second half**, with a word or sentence that was just read. **At most 1 to listen and speak.**
 - **At least half of the lessons have something playful, a third something to hear or say.**
-- Ripeti: always **a phrase from `ll-core.js`** that you can use yourself. It goes to the learner's phrases.
+- Ripeti: always **a phrase from `ll-core.js`** that you can use yourself. It goes to the learner's phrases (all rules for phrases: `docs/phrases.md`).
 - Mistakes do not come back at the end of a lesson. A wrong word or grammar step comes back in the miniscene and in Practise. A wrong answer about the story shows the sentence from the story.
 
 **Miniscenes**
@@ -66,6 +66,7 @@ Looser than it looks: when a story really needs something else, the story wins. 
 - **At least 3 answers** (forms of a word, true or false and Veloce! may have 2).
 - The wrong answers are close: the same kind of word, the same length, and possible in that sentence. In a story question they come from the same story.
 - **The right one is not longer than the others** and not always in the same place (the app mixes).
+- Never a phrase of the day as a wrong answer: no insults. Never two phrases that mean almost the same (`CLASH` in `ll-core.js`).
 - No joke answers that nobody would choose. In a scene a wrong answer may be funny, as long as somebody could really say it.
 - No word that looks like its English when that is the question. No capital or full stop that gives the first or last word away (the app removes them).
 - In what you listen to, the sentences differ in one thing, and that thing is what you hear.

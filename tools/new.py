@@ -144,7 +144,7 @@ SCENES["{c}/big"] = {{ at: "___", kind: "___", cover: {{ ph: ["___", "___", ["__
   PHRASE("end", {{ fmt: "libero", star: 2, speak: 1, head: "___", who: "___", line: "___", lineEn: "___", example: "___", good: ["___"], re: "___" }}),
   {{ fmt: "scrivi", before: "___", answer: "___", after: ".", cue: "___", en: "___" }}
 ], last: () => PARA("___", "___"),
-  end: {{ can: "___", p: ["___"] }} }};
+  end: {{ can: "___", p: ["___", "___"] }} }};
 }}
 '''
     entry = f'''{{ id:"{c}", dir:"{c}", key:"lingualecta:{c}:course", topic:"{topic}",

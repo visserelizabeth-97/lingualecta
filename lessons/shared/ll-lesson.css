@@ -418,24 +418,11 @@ button.prize{cursor:pointer}
 .lookfox svg{overflow:visible;display:block;width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
 .lookfox.hop{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
 .lookwrap{position:relative}
-.lookfox svg{transition:filter 1s ease}
 .lookfox.sil svg{filter:brightness(0) invert(.7) opacity(.42)}
 .lq{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-size:64px;font-weight:700;color:#fff;opacity:.9;text-shadow:0 0 18px rgba(247,217,138,.8);animation:qpulse 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes qpulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
-.lookwrap:has(.lookfox.shake) .lq{animation:none;opacity:0;transition:opacity .4s}
-.lookfox.shake{animation:lshake .75s ease-in-out}
-@keyframes lshake{0%,100%{transform:none}15%{transform:rotate(-7deg) scale(1.03)}30%{transform:rotate(7deg) scale(1.05)}45%{transform:rotate(-6deg) scale(1.07)}60%{transform:rotate(5deg) scale(1.08)}80%{transform:rotate(-3deg) scale(1.1)}}
-.lookfox.revealed{animation:lpop .9s cubic-bezier(.3,1.6,.5,1) both,lbob 2.8s ease-in-out .9s infinite}
-@keyframes lpop{0%{transform:scale(1.1)}35%{transform:scale(.86)}70%{transform:scale(1.12) rotate(-3deg)}100%{transform:none}}
-@keyframes lbob{0%,100%{transform:none}50%{transform:translateY(-7px) rotate(2deg)}}
 .lookwrap.lit::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:conic-gradient(from 0deg,rgba(247,217,138,0) 0 10%,rgba(247,217,138,.35) 12% 16%,rgba(247,217,138,0) 18% 35%,rgba(247,217,138,.35) 37% 41%,rgba(247,217,138,0) 43% 60%,rgba(247,217,138,.35) 62% 66%,rgba(247,217,138,0) 68% 85%,rgba(247,217,138,.35) 87% 91%,rgba(247,217,138,0) 93%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 12s linear infinite;pointer-events:none}
-.lburst{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,#fff 0,#f7d98a 40%,rgba(247,217,138,0) 70%);opacity:0;pointer-events:none}
-.lookwrap.burstgo .lburst{animation:lburst .9s ease-out}
-@keyframes lburst{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
-.lookname b.npop{display:inline-block;animation:namepop .7s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes namepop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
-.go.reveal{background:linear-gradient(90deg,#f7d98a,#fff3cf,#f7d98a);background-size:200% 100%;animation:shine 2.2s linear infinite,nudge 2.4s ease-in-out infinite;color:#0b1626}
-@keyframes shine{to{background-position:-200% 0}}
 .go.appear{animation:namepop .5s cubic-bezier(.3,1.7,.5,1) both}
 .recs{text-align:left;margin:22px 0 10px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .recs h3{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
@@ -451,8 +438,6 @@ button.prize{cursor:pointer}
 .lookname{display:flex;flex-direction:column;gap:2px;margin:4px 0 6px}
 .lookname span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:600}
 .lookname b{font-size:26px;letter-spacing:-.01em}
-.lookdesc{font-size:16px;margin:0 0 16px;line-height:1.45}
-.lookdesc span{display:block;font-size:14px;opacity:.7;margin-top:4px}
 .setbox h3{font-family:var(--serif);font-size:24px;font-weight:600;margin:2px 0 6px;color:#fff}
 .setrow{display:flex;flex-direction:column;gap:8px;margin:16px 0 0}
 .setc{display:flex;align-items:center;gap:12px;text-align:left;border-radius:16px;padding:12px 14px;background:#fff;color:#0b1626;font-weight:600;text-decoration:none}

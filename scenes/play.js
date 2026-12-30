@@ -134,6 +134,7 @@ function about(x, sc) {
   if (x.pairs) { const ids = x.pairs.map(([it, en]) => { const e = x.fmt === "figure" ? (LLPics.WORDS[it] || {}).en || "" : en, id = LLKnow.id(it, e); info[id] = { it, en: e, c: sc.course }; return id; }); return { ...x, ids, asks: ids, info, type: "w" }; }
   const right = x.fmt === "detta" ? x.line : x.target || (x.options ? (x.options[0].t || x.options[0]) : x.answer) || "", whole = x.before !== undefined ? LLEx.join(x.before, right, x.after) : right, ph = P.find(t => norm(t) === norm(whole)), met = x.before !== undefined ? wordOf(right) : "", word = x.word ? LLKnow.id(...x.word) : met && LLKnow.stage(met) >= 0 ? met : "";
   if (x.word) info[word] = { it: x.word[0], en: x.word[1], c: sc.course };
+  if (ph) info["p:" + ph] = { c: sc.course };
   const asks = [ph && "p:" + ph, word].filter(Boolean); return { ...x, ids: asks, asks, info, type: (asks[0] || "w")[0], sent: x.sent || whole };
 }
 /* a mistake in a sentence of the story: then the word in it that they know least comes back at the end */
@@ -150,7 +151,7 @@ const CRED = c => `<a class="cred" href="${c[1]}" target="_blank" rel="noopener"
 const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ""}></div>${CRED(c)}</figure>`;
 
 /* ---------- the player: a miniscene shows one exercise at a time, a big scene is one long page ----------
-   scene = { steps, big, end(player), won } · shut = what the close button does · live = false: nothing makes a sound before the first tap (a new page may not) */
+   scene = { steps, big, end(player, then), won } · shut = what the close button does · live = false: nothing makes a sound before the first tap (a new page may not) */
 class Player {
   constructor(box, scene, shut, live) {
     this.sc = scene; this.used = new Set(); this.ids = new Set(); this.fmts = {}; this.wrong = []; this.spots = 0; this.was = 0; this.S = LLMake.session(1);
@@ -193,12 +194,20 @@ class Player {
     const s = L[i], x = about(s.spot ? fill(s, i, this) : s, this.sc), fmt = x.fmt; x.star = starOf(x); this.was = x.star; this.fmts[fmt] = (this.fmts[fmt] || 0) + 1; (x.ids || []).forEach(id => this.ids.add(id)); if (x.sent) this.used.add(x.sent); if (x.type === "g" && x.ids[0]) this.gram = x.ids[0];
     const c = this.part(), t = (this.sc.story || {})[i]; if (t) this.tale(t); c.dataset.spot = s.spot || "";
     LLEx.open(c, LLEx.ready(x), { live: this.live, moved: () => this.down(), next: () => this.run(i + 1), done: res => { this.hold = false; this.bar((i + 1) / L.length);
-      const ids = this.S.answer(x, res); if (!res.ok && !res.free && !ids.length) { const w = weakWord(x, new Set(this.wrong.map(y => y.id))); if (w) ids.push(w); } ids.forEach(id => this.wrong.push({ id, star: x.star, fmt })); } }); this.down();
+      const fresh = (x.asks || []).filter(id => id[0] === "p" && (this.sc.phrases || []).includes(id.slice(2)) && LLKnow.stage(id) < 0), ids = this.S.answer(x, res); fresh.forEach(id => this.plus(id, c)); if (!res.ok && !res.free && !ids.length) { const w = weakWord(x, new Set(this.wrong.map(y => y.id))); if (w) ids.push(w); } ids.forEach(id => this.wrong.push({ id, star: x.star, fmt })); } }); this.down();
+  }
+  /* a phrase of the scene (end.p) that the learner just said, built or wrote, for the first time ever: it is saved now, and a green label right under it says so. Nowhere else, also not on the last page.
+     On the screen stands something else than the phrase (another good answer)? Then the phrase stands in the label. A tap opens its card */
+  plus(id, c) {
+    const it = id.slice(2), all = [...c.querySelectorAll(".x-mine,.x-line,.x-in,.x-why")], n = all[all.length - 1]; LLKnow.save(id, { c: this.sc.course }); if (!n) return;
+    const same = all.some(m => norm(m.value || (m.matches(".x-line") ? [...m.children].map(t => t.textContent).join(" ") : m.textContent)).includes(norm(it)));
+    if (same && n.matches(".x-mine")) { const u = el(`<span class="uph" role="button" tabindex="0" data-ph="${esc(it)}"></span>`); u.append(...n.childNodes); n.append(u); }
+    const b = el(`<button type="button" class="plus1" data-ph="${esc(it)}">${ic('<path d="m5 12.500 4.500 4.500L19 7.500"/>', 15)}<span>Added to your phrases${same ? "" : `<i lang="it">${esc(it)}</i>`}</span></button>`); b.onclick = () => phraseSheet(it); (n.closest(".x-form") || n).after(b); this.down();
   }
   /* the end of the story, then the mistakes once more (ll-again.js), then the last page */
-  last() { const go = () => { if (this.over) return; this.ended = true; LLAgain.run({ place: this.part(), wrong: this.wrong, used: this.used, session: this.S, step: this.gram, base: "../images/", bar: p => this.bar(p), moved: first => { if (first) this.hold = true; this.down(); }, end: () => { if (!this.over) this.finish(); } }); };
+  last() { const go = () => { if (this.over) return; this.ended = true; LLAgain.run({ place: this.part(), wrong: this.wrong.filter(y => LLKnow.stage(y.id) >= 0), used: this.used, session: this.S, step: this.gram, base: "../images/", bar: p => this.bar(p), moved: first => { if (first) this.hold = true; this.down(); }, end: () => { if (!this.over) this.finish(); } }); };
     if (!this.sc.last) return go(); this.part(); this.html(this.sc.last()); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = go; this.add(b); }
-  finish() { this.bar(1); this.part(); this.done = true; this.sc.end(this); this.over = true; ACTIVE = null; this.dock.innerHTML = ""; const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }
+  finish() { this.bar(1); this.part(); this.done = true; this.over = true; ACTIVE = null; this.dock.innerHTML = ""; this.sc.end(this, () => { const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }); }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
 

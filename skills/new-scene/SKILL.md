@@ -7,7 +7,7 @@ description: Write scenes for Italian in Action in LinguaLecta - the miniscene a
 
 In Italian in Action the learner is the main character and uses the Italian of a lesson. More listening, speaking and typing than in a lesson.
 
-**Read first: `docs/exercises.md`** (all exercises, how to choose and mix them, never obvious, English, good answers) and the finished example **`scenes/pizza.js`**. The user gives a topic, nothing more: you choose the exercises.
+**Read first: `docs/exercises.md`** (all exercises, how to choose and mix them, never obvious, English, good answers) **`docs/phrases.md`** (which phrases a scene gives, and how many) and the finished example **`scenes/pizza.js`**. The user gives a topic, nothing more: you choose the exercises.
 
 | | Miniscene | Big scene |
 |---|---|---|
@@ -25,7 +25,7 @@ A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at 
 
 1. Read the lessons of the course (`course.js`: stories, `warm`, `phrases`). List per lesson the words and sentences that matter. `python3 tools/check.py <course> --quick --plan` lists the lesson words that never come back: the scenes have to use those. `python3 tools/needs.py` shows which topics, places and exercises are used least.
 2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
-3. Choose the exercises with "How to choose" in `docs/exercises.md`: what do people really do there, what makes the learner recall, listen, speak, and what is the playful moment. At least one form is used in a way no other scene did. Write a table for yourself: step, exercise, stars, which word or phrase it repeats.
+3. Choose the exercises with "How to choose" in `docs/exercises.md`: what do people really do there, what makes the learner recall, listen, speak, and what is the playful moment. Decide now which 1 or 2 sentences (big scene: 2 or 3) the learner takes home, and give each its own exercise where they say, build or write it. At least one form is used in a way no other scene did. Write a table for yourself: step, exercise, stars, which word or phrase it repeats.
 4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the sentences of `end.p` in `PHRASES` with the meaning of every word (both in `lessons/shared/ll-scenes.js`). A course made with `tools/new.py` has the empty form already.
 5. **Read each scene as somebody who knows no Italian: can you guess the answers? Then they are too easy.** Read only the Italian lines from top to bottom: are they one story?
 6. `python3 tools/check.py <course>`: a robot plays every scene with every phrase and grammar step it can get, and makes mistakes on purpose. It checks the mix (`tools/lib/mix.js`). It prints what can stand in the phrase step: read the scene once with each of them. Then `python3 tools/preview.py scenes <course>=all` and play them yourself at 375 px.
@@ -135,7 +135,10 @@ Every scene ends with the same page as a round of Practise (`LLProgress.page`): 
 
 - `can`: what you can do now, after "Now you can". Something practical, not a fact.
 - `t`: one dry, funny line of the fox about what happened, in English. Only in a miniscene.
-- `p`: one to three sentences that the learner **says** in this scene and can use in a real street. They go to the phrases by themselves, but only when it went well. There is no "Save a phrase" button.
+- `p`: the new phrases (user, 30 Dec 2026). **You say it, so you get it**: only sentences that the learner says, builds or writes in this scene, and can use in a real street.
+  - A miniscene has 1, at most 2. A big scene has 2 or 3, in different exercises.
+  - They are added by themselves, right after that exercise, with "✓ Added to your phrases" under the answer. You write nothing for it. It never stands on the last page, and who has the phrase already sees nothing.
+  - Each one also stands in `PHRASES` in `ll-scenes.js`. All rules: `docs/phrases.md`.
 
 ## Topics
 
@@ -153,7 +156,7 @@ Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops a
 - The small round picture of the person who speaks stays, and nothing somebody says is written on top of a photo.
 - A scene of a finished course, or of a lesson that is done, starts at once, with the opening of a lesson. Another scene first shows a card with "Do the course first".
 - Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
-- Reward: every 5 **full** scenes (the big scene of a course) an animal, until the four are won (5, 10, 15, 20: rhino, elephant, tiger, jaguar), after that a streak freeze every 5. These animals are won nowhere else, also not with courses (`EVERY` and `ANIMALS` in `ll-scenes.js`). You choose from three at most. The animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
+- Reward: every 5 **full** scenes (the big scene of a course) an animal, until the four are won (5, 10, 15, 20: rhino, elephant, tiger, jaguar), after that a streak freeze every 5. These animals are won nowhere else, also not with courses (`EVERY` and `ANIMALS` in `ll-scenes.js`). You choose from three at most. The animals are grey shapes with their names; only the one you tap shows itself (`LLMoments.choose`, before the last page). A scene counts once. It is not a Discovery.
 - One typeface everywhere: Inter. Only the titles of chapters are in the serif.
 - Dropped exercises, do not bring them back: On the phone, The interpreter, Is that my number?, Follow the voice, Say it without the text, What is it?, Check the bill.
 

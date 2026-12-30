@@ -19,17 +19,21 @@ var N = 12, TYPING = 4;
 var NEW = { w:{ round:2, first:3, only:3, day:4, dayOnly:6, room:12 }, p:{ round:1, first:2, only:2, day:2, dayOnly:4, room:8 } };
 var FRESH = 4;                    /* at most so many things in a round that were never right before: new ones and the ones a lesson just showed */
 var SLIPS = 8;                    /* so many mistakes waiting in the common words (or in the phrases): first those, no new ones */
+var OWN = 2;                      /* phrases the learner added that were never asked: at most so many in a round, the oldest first. They go before new everyday phrases */
 var WAY = 8;                      /* at most so many phrases are on their way at once */
 var SHARE = { all:{ w:2, p:1, g:1 }, words:{ w:6 }, phrases:{ p:5 }, grammar:{ g:1, w:3 }, mistakes:{ w:6, p:6, g:1 } };
 var mix = MK.mix;
 
-/* everything that can be asked, in order of need: [step, thing]. step: 0 mistake · 1 due · 2 new · 4 started, not asked today · 5 mastered, longest ago · 5.5 done today already · 6 more new: only when there is nothing else */
+/* everything that can be asked, in order of need: [step, thing]. step: 0 mistake · 1 due · 2 new · 4 started, not asked today · 5 mastered, longest ago · 5.2 added phrases that still wait · 5.5 done today already · 6 more new: only when there is nothing else */
 function line(type, o){
   var t = K.day(), due = K.due(type), rank = {}, out = [], allow = 0;
+  /* the phrases the learner added: two at a time (one when many are on their way). The rest waits, and comes sooner only when there is nothing else to ask */
+  var mine = type === "p" ? due.filter(function(x){ return K.unasked(x.id); }).sort(function(a, b){ return a.s - b.s; }) : [], going = type === "p" ? K.list("p").filter(function(x){ return x.n < 3 && !K.unasked(x.id); }).length : 0, late = mine.splice(going >= WAY ? 1 : OWN);
+  late.forEach(function(x){ rank[x.id] = 1; out.push([5.2, x]); }); due = due.filter(function(x){ return !rank[x.id]; });
   if(NEW[type]){
-    var L = NEW[type], today = K.list(type).filter(function(x){ return x.common && x.m === t && x.sit !== "day" && x.sit !== "scene"; }).length, start = K.list("w").length + K.list("p").length < 8;
+    var L = NEW[type], today = K.list(type).filter(function(x){ return x.common && x.m === t && x.sit !== "day" && x.sit !== "scene" && !K.unasked(x.id); }).length, start = K.list("w").length + K.list("p").length < 8;
     var slips = K.list(type).filter(function(x){ return x.x && (type !== "w" || x.common); }).length, most = o.only ? L.only : start ? L.first : L.round;
-    allow = slips >= SLIPS ? 0 : Math.min(most, Math.max(0, (o.only ? L.dayOnly : L.day) - today)); if(due.length >= L.room) allow = Math.min(allow, today ? 0 : 1); }
+    allow = slips >= SLIPS ? 0 : Math.min(most, Math.max(0, (o.only ? L.dayOnly : L.day) - today)); if(due.length >= L.room) allow = Math.min(allow, today ? 0 : 1); if(mine.length) allow = Math.random() < .7 ? 0 : Math.min(allow, 1); }
   due.forEach(function(x){ rank[x.id] = 1; out.push([x.x ? 0 : 1, x]); });
   var known = K.list(type).filter(function(x){ return !rank[x.id] && x.d !== t; });
   function add(step, list){ list.forEach(function(x){ out.push([step, x]); }); }
@@ -37,7 +41,7 @@ function line(type, o){
     var fresh = C.WORDS.filter(function(w){ return K.stage(w.id) < 0; }); if(o.hard) fresh = fresh.filter(function(w){ return w.level !== "A1"; }).concat(fresh.filter(function(w){ return w.level === "A1"; }));
     add(2, fresh.slice(0, allow)); add(6, fresh.slice(allow));
   } else if(type === "p"){
-    var way = K.list("p").filter(function(x){ return x.n < 3; }).length, sit = C.SITS.find(function(s){ return s.ph.some(function(p){ return K.stage(p.id) < 0; }); });
+    var way = going + mine.length, sit = C.SITS.find(function(s){ return s.ph.some(function(p){ return K.stage(p.id) < 0; }); });
     var next = sit ? sit.ph.filter(function(p){ return K.stage(p.id) < 0; }) : [];
     var free = Math.max(0, Math.min(allow, WAY - way)); add(2, next.slice(0, free)); add(6, next.slice(free, Math.max(0, WAY - way)));
   }

@@ -49,7 +49,9 @@ find:{ id:"fago", pool:"bestiary", item:"fago", c:"#7a56ea", it:"Il fago", en:"T
 - In `lessons/shared/ll-look.js`: `LOOKS["Name"] = { d, b, c, h }`: definitions, behind the fox, on the body, in front of the head. Start from `LOOKS["Chef"]` or `LOOKS["Scientist"]` for size and place.
 - A whole outfit, not one hat: body, something on the head, one small detail that makes you smile. Face, eyes and white cheeks stay free; the ears stay visible.
 - All animals wear the looks. Check the fox, the pug, the elephant and the dragon.
-- Connect it in `SETS` in `lessons/shared/ll-finds.js`: `courses`, `say`, `wear`, `it`, `en`. Is the name new? Then also in `LLLOOKS` in `app/app.js`.
+- Connect it in `SETS` in `lessons/shared/ll-finds.js`: `courses`, `thing` ("my chef's hat", for "Only 1 more lesson until my chef's hat!"), `cheer` (one short Italian line with its English, for the screen where the look appears) and `wear`. Is the name new? Then also in `LLLOOKS` in `app/app.js`.
+
+A new animal: `GROUP` in `lessons/shared/ll-moments.js` and its drawing in `images/animals/`. Winning it is shown by the same screens as the others; make no pop-up of your own.
 
 ## Before you say it is done
 

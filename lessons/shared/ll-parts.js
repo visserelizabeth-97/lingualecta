@@ -127,7 +127,7 @@ function phraseSheet(ph){
     <div class="sbtns"><button class="sbtn phadd js-ph"></button></div>`);
   const add = sh.querySelector(".js-ph"), draw = ()=>{ const on = LLKnow.has(id); add.classList.toggle("on", on); add.setAttribute("aria-pressed", on); add.textContent = on ? "✓ Added" : "+ Phrase"; };
   const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(ph);
-  add.onclick = ()=>{ if(LLKnow.has(id)) LLKnow.drop(id); else { LLKnow.save(id); SFX.pick(); } draw(); };
+  add.onclick = ()=>{ if(LLKnow.has(id)) LLKnow.drop(id); else { LLKnow.save(id, { c:typeof APP_ID !== "undefined" ? APP_ID : typeof LLHere !== "undefined" ? LLHere : "" }); SFX.pick(); } draw(); };   /* c: the Phrases page shows it under its course */
   draw();
 }
 /* verb forms: only the three tenses an A2 learner needs (14 Dec 2026) */
