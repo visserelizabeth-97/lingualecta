@@ -458,10 +458,10 @@ const RULE = {
 const GRAM = [];
 /* a short way to write those lines: GR("place" or ["place", "place"], [[step, first line, English, who, before, word, after, English, answer, English, other good words], …]) */
 const GR = (at, L) => L.forEach(([id, f, fEn, who, a, w, b, en, r, rEn, alts]) => GRAM.push({ id, at: [].concat(at), f: [f, fEn], who, gap: [a, w, b], en, re: [r, rEn], alts }));
-/* the step of this learner: the one that is due, or else the weakest one that is not mastered yet. Nothing met? Then the step that the scene asks for.
+/* the step of this learner: the one that is due, or else the weakest one they have met, also when everything is mastered: never a new step then. Nothing met? Then the step that the scene asks for (it does not count).
    First the lines of this scene (sc.at), then those of the kind of place (sc.kind, places.js) */
 const gramStep = (want, p) => { const lines = id => { const L = GRAM.filter(g => g.id === id && g.at.includes(p.sc.at)); return L.length ? L : GRAM.filter(g => g.id === id && g.at.includes(p.sc.kind)).map(g => ({ ...g, kind: 1 })); };
-  const can = Object.keys(RULE).filter(id => lines(id).length && !(p.usedG || []).includes(id)).map(id => "g:" + id), next = LLKnow.due("g", { among: can })[0] || LLKnow.list("g").filter(x => can.includes(x.id) && x.n < 3).sort((x, y) => x.n - y.n)[0];
+  const can = Object.keys(RULE).filter(id => lines(id).length && !(p.usedG || []).includes(id)).map(id => "g:" + id), next = LLKnow.due("g", { among: can })[0] || LLKnow.list("g").filter(x => can.includes(x.id)).sort((x, y) => x.n - y.n || (x.d < y.d ? -1 : 1))[0];
   p.gs = p.gs || {}; const id = p.again ? p.gs[want] : next ? next.id.slice(2) : want; p.gs[want] = id; p.usedG = [...(p.usedG || []), id];
   /* more than one line for this step here? Then each scene of the course gets another one */
   const L = lines(id); return { ...L[(p.sc.n || 0) % L.length], r: RULE[id], met: LLKnow.stage("g:" + id) >= 0 }; };
