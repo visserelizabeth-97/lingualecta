@@ -44,7 +44,7 @@ var sc = typeof SCENES === "undefined" ? null : SCENES[KEY_], fills = []; if (sc
   GRAM.filter(g => g.at.includes(sc.at)).forEach(g => [g.f[0], ...g.gap, g.re[0]].forEach(t => wd(t || "")));
   if (LS.BY[KEY_].big) { if (!sc.cover || !sc.story || !sc.story[0]) say("a big scene needs a cover and a first story line (story[0])"); if (Object.values(sc.story || {}).filter(x => x.fact).length !== 1) say("a big scene has one fact from the course: fact: [it, en] in one of the story parts"); if (Object.values(sc.story || {}).filter(x => x.title).length < 4) say("a big scene has 4 or 5 chapters: title in the story parts"); if (!sc.last) say("a big scene ends with a last picture: last"); }
 }
-if (typeof NOMEAN !== "undefined") [...NOMEAN].filter(w => !/^(luca|anna|paolo|firenze)$/.test(w)).forEach(w => say("word without a meaning in ll-words.js: " + w));
+if (typeof NOMEAN !== "undefined") [...NOMEAN].filter(w => !/^(luca|leo|anna|paolo|firenze)$/.test(w)).forEach(w => say("word without a meaning in ll-words.js: " + w));
 [...new Set(bad)].forEach(x => __print("!! " + x));
 __print("JSON" + JSON.stringify({ heads, again, asked, spots: spots.map(x => [x.fmt, x.star, (x.ids || [])[0]]), fills, store: __store }));
 })();
