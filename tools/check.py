@@ -70,9 +70,28 @@ def cards(c, d):
         for s in l['steps']:
             b = s.get('blocks') or []
             f = [x.get('f') for x in b if x['k'] == 'fig' and x.get('f') in d['cards']]
-            if f and [x for x in b if x['k'] not in ('label', 'h', 'fig')]: err(f'{c}/{i}', f'text next to the interactive card {f[0]}: put it in a story step after the card')
+            f += [x['k'] for x in b if x['k'] in d['stepcards'] and (x['k'] != 'map' or x.get('tour'))]
+            if len(f) > 1 or f and [x for x in b if x['k'] not in ('label', 'h', 'fig', *d['stepcards'])]: err(f'{c}/{i}', f'text next to the interactive card {f[0]}: put it in a story step after the card')
             for x in b:
                 if re.search(r'\b(tocca|clicca|premi|trascina|scorri) (?!a |ai |al |alla )', x.get('it') or '', re.I): err(f'{c}/{i}', f"a text explains a button: «{x['it']}»")
+
+def visuals(c, d):
+    """docs/visuals.md: Read more in at least 1 lesson and at most half of them, the right length, and every photo there"""
+    more = set()
+    for i, l in d['lessons'].items():
+        for s in l['steps']:
+            b = s.get('blocks') or []
+            if sum(x['k'] in ('more', 'meet') for x in b) > 1: err(f'{c}/{i}', 'two visuals that fold open in one step: spread them')
+            for x in b:
+                for f in ('p', 'old', 'now'):
+                    if x['k'] in ('quote', 'compare', 'prints', 'desk', 'original', 'meet', 'more') and x.get(f) and not (x['k'] == 'original' and f == 'old') and x[f] not in d['photos']: err(f'{c}/{i}', f"{x['k']}: no photo «{x[f]}» in PHOTOS")
+                if x['k'] in ('more', 'meet'):
+                    n = len(re.findall(r"\w+", ' '.join(p[0] for p in x['paras']).replace("'", '')))
+                    lo, hi = (80, 110) if x['k'] == 'more' else (25, 45)
+                    if not lo <= n <= hi and '___' not in str(x): err(f'{c}/{i}', f"{'Read more' if x['k'] == 'more' else 'Meet'}: {n} Italian words, it should be {lo} to {hi}")
+                if x['k'] == 'more': more.add(i)
+    if not more: err(c, 'no lesson with Read more: at least 1 per course (docs/visuals.md)')
+    if len(more) > len(d['lessons']) / 2: err(c, f"Read more in {len(more)} of {len(d['lessons'])} lessons: at most half (docs/visuals.md)")
 
 def sounds(c, d):
     """Ascolta e abbina: 4 different words that the learner has already read in this lesson"""
@@ -462,7 +481,7 @@ def main():
     for c in a or all_: blanks(c)
     if a and (o := [e for e in dict.fromkeys(errors) if 'still open (___)' in e]): sys.exit('\n'.join('ERROR ' + e for e in o) + '\n\nFirst write everything that is marked ___. After that this plays the lessons and scenes.')
     info = {c: js_json(c, 'inspect.js', c) for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; mixture(c, d); sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); wordplan(c, d); colours(c); recs(c)
+    for c, d in info.items(): K += content(c, d) or []; mixture(c, d); sharp(c, d); sounds(c, d); told(c, d); cards(c, d); visuals(c, d); wording(c, d); wordplan(c, d); colours(c); recs(c)
     across(info)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values()))); app(info)

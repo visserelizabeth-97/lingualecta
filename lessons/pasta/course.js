@@ -74,6 +74,7 @@ const LESSONS = {
       { k:"p", it:"Molte persone raccontano una storia: Marco Polo ha portato la pasta dalla Cina in Italia.", en:"Many people tell a story: Marco Polo brought pasta from China to Italy." }
   ]},
   /* question 1 · format 1 "Scegli la risposta" */
+  {"type": "story", "cta": "Continua", "blocks": [{"k": "journey", "title": "Il viaggio di Marco Polo", "view": [376, 52, 299, 165], "aria": "Mappa: il viaggio di Marco Polo da Venezia alla Cina, e il ritorno per mare.", "stops": [{"t": "Venezia, 1271", "it": "Marco Polo parte. Ha circa diciassette anni.", "en": "Marco Polo leaves. He is about seventeen.", "at": [12.3, 45.4], "name": "Venezia", "d": [0, -8]}, {"t": "Acri", "it": "Arriva in nave ad Acri.", "en": "He reaches Acre by ship.", "at": [35.1, 32.9], "name": "Acri", "d": [-4, 15], "via": [[23, 36]], "sea": 1}, {"t": "Hormuz", "it": "Attraversa la Persia, con i cammelli.", "en": "He crosses Persia, with camels.", "at": [56.5, 27.1], "name": "Hormuz", "d": [2, 16], "via": [[36.2, 36.9], [46, 38]]}, {"t": "Kashgar", "it": "Passa le montagne altissime del Pamir.", "en": "He crosses the very high Pamir mountains.", "at": [76, 39.5], "name": "Kashgar", "d": [0, -8], "via": [[60, 34]]}, {"t": "Shangdu, circa 1275", "it": "Incontra Kublai Khan nel suo palazzo d'estate.", "en": "He meets Kublai Khan in his summer palace.", "at": [116.2, 42.4], "name": "Shangdu", "d": [0, -8], "via": [[95, 40]]}, {"t": "Quanzhou, 1292", "it": "Dopo molti anni in Cina, parte con le navi.", "en": "After many years in China, he leaves by ship.", "at": [118.6, 24.9], "name": "Quanzhou", "d": [-6, -8], "via": [[116.4, 39.9]]}, {"t": "Sumatra", "it": "Le navi si fermano a Sumatra.", "en": "The ships stop at Sumatra.", "at": [97, 5], "name": "Sumatra", "d": [0, 17], "via": [[110, 10], [104, 1]], "sea": 1}, {"t": "Venezia, 1295", "it": "Torna a casa dopo ventiquattro anni!", "en": "He comes home after twenty-four years!", "at": [12.3, 45.4], "via": [[80, 4], [62, 20], [56.5, 26], [46, 38], [41, 41], [29, 41], [23, 36]], "sea": 1}]}]},
   { type:"quiz", q:"scegli", cta:"Continua", ask:"Secondo la storia, che cosa ha portato Marco Polo dalla Cina?", askEn:"According to the story, what did Marco Polo bring from China?",
     opts:[ { it:"Il riso", en:"Rice" }, { it:"La pasta", en:"Pasta" }, { it:"Il tè", en:"Tea" } ], ok:1,
     good:"Giusto!", bad:"Quasi!", fact:"Così dice la storia. Ma è vera?", factEn:"That's what the story says. But is it true?" },
@@ -106,11 +107,11 @@ const LESSONS = {
     factEn:"About 4,000 years! In 2005, in China, archaeologists found a bowl of noodles under three metres of earth." },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Allora, chi l'ha inventata?" },
-      { k:"ptl", items:[
-        { w:"4.000 anni fa", it:"Noodles in Cina", en:"Noodles in China", ic:"bowl" },
-        { w:"1154", it:"Pasta secca in Sicilia", en:"Dried pasta in Sicily", ic:"ship" },
-        { w:"1295", it:"Marco Polo torna a Venezia", en:"Marco Polo comes back to Venice", ic:"polo" },
-        { w:"1929", it:"Nasce la leggenda", en:"The legend is born", ic:"news", hot:true } ] },
+      { k:"time", items:[
+        { t:"4.000 anni fa", it:"Noodles in Cina", en:"Noodles in China", art:"tBowl" },
+        { t:"1154", it:"Pasta secca in Sicilia", en:"Dried pasta in Sicily", art:"tShip" },
+        { t:"1295", it:"Marco Polo torna a Venezia", en:"Marco Polo comes back to Venice", art:"tPolo" },
+        { t:"1929", it:"Nasce la leggenda", en:"The legend is born", art:"tNews", hot:true } ] },
       { k:"p", it:"Nessuno da solo! Tante persone, in tanti posti, hanno fatto la pasta.", en:"No one on their own! Many people, in many places, made pasta." }
   ]},
   /* question 4 · format 6 "Ascolta e scegli" (listening) */
@@ -120,9 +121,9 @@ const LESSONS = {
     good:"Giusto! Hai sentito bene.", bad:"No: un solo inventore.", skipped:"Nessun problema! Era: un solo inventore." } },
   { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"La pasta oggi" },
-      { k:"photobare", f:"spaghetti" },
       { k:"p", it:"Oggi la pasta è il simbolo dell'Italia. Ma come è diventata così famosa?", en:"Today pasta is the symbol of Italy. But how did it become so famous?" },
-      { k:"p", it:"Tutto comincia in una città del sud: Napoli.", en:"It all begins in a city in the south: Naples." }
+      { k:"p", it:"Tutto comincia in una città del sud: Napoli.", en:"It all begins in a city in the south: Naples." },
+      {"k": "more", "p": "spaghetti", "title": "The spaghetti tree", "paras": [["È il primo aprile 1957. In Inghilterra milioni di persone guardano la BBC. In televisione c'è una famiglia svizzera che lavora tra gli alberi. Ma sui rami non ci sono mele: ci sono spaghetti!", "It's the first of April 1957. In England millions of people are watching the BBC. On television there is a Swiss family working among the trees. But there are no apples on the branches: there is spaghetti!"], ["La famiglia prende gli spaghetti dai rami e li mette al sole. Che bella giornata di lavoro!", "The family takes the spaghetti from the branches and puts it in the sun. What a lovely day's work!"], ["Molti ci credono, perché in quegli anni pochi inglesi mangiano la pasta. Tanti chiamano la BBC: «Come posso avere un albero di spaghetti?» Era uno scherzo, naturalmente: il primo aprile si fanno scherzi a tutti!", "Many believe it, because in those years few English people eat pasta. Lots of them phone the BBC: “How can I get a spaghetti tree?” It was a joke, of course: on the first of April people play jokes on everybody!"]]}
   ]},
   { type:"end" }
 ],
@@ -173,7 +174,7 @@ napoli: {
         good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La pasta al sole" },
-      { k:"photo", f:"factory" },
+      { k:"desk", p:"factory", t:"'800", place:"Napoli" },
       { k:"p", it:"Per le strade di Napoli la pasta è appesa ad asciugare, al sole e al vento.", en:"In the streets of Naples the pasta hangs out to dry, in the sun and the wind." },
       { k:"p", it:"La pasta secca dura tanto tempo. È perfetta per una città grande e povera.", en:"Dried pasta lasts a long time. It's perfect for a big, poor city." }
     ]},
@@ -414,25 +415,15 @@ const PHOTOS = {
    ONLY IN THIS COURSE
    ============================================================ */
 const SHAPE = { spaghetti:"../../images/220667a266ac.svg", penne:"../../images/da20736d6c57.svg", farfalle:"../../images/02b177fb2acb.svg", fusilli:"../../images/039b1890cd0f.svg", conchiglie:"../../images/289d2f8a8dcb.svg", orecchiette:"../../images/494b7eeab5bc.svg" };
-function ptl(items){
-  const IC = {
-    bowl:'<svg viewBox="0 0 100 100"><use href="#ciotola" width="100" height="100"/></svg>',
-    ship:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2.5 4.5H5.5z"/><path d="M12 3v12M12 4l6 8h-6"/><path d="M12 6l-5 7h5"/></svg>',
-    polo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
-    news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 01-2 2"/><path d="M6 8h9M6 12h9M6 16h6"/></svg>'
-  };
-  return `<div class="ptl">${items.map((t,k)=>`<div class="pti ${t.hot?"hot":""}" style="animation-delay:${.2+k*.45}s">
-      <div class="ptd">${IC[t.ic]||""}</div>
-      <div class="ptb"><div class="ptw">${esc(t.w)}</div><div class="ptt" data-say="${esc(t.it)}">${words(t.it)}</div><p class="en">${esc(t.en)}</p></div>
-    </div>`).join("")}</div>`;
-}
-BLOCKS.ptl = b => ptl(b.items);
-BAR_BEFORE.push("ptl");
-
 /* ============================================================
    DRAWINGS
    ============================================================ */
 const FIG = {
+  /* the small pictures of the timeline */
+  tBowl:'<svg viewBox="0 0 100 100"><use href="#ciotola" width="100" height="100"/></svg>',
+  tShip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2.5 4.5H5.5z"/><path d="M12 3v12M12 4l6 8h-6"/><path d="M12 6l-5 7h5"/></svg>',
+  tPolo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+  tNews:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 01-2 2"/><path d="M6 8h9M6 12h9M6 16h6"/></svg>',
   venezia: ()=>`<div class="fig venice"><svg viewBox="0 0 400 260" role="img" aria-label="Disegno: Venezia nel Medioevo. Le cupole di San Marco, il campanile, le colonne con il leone, le case rosse e due navi nel canale.">
   <defs>
     <linearGradient id="vzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5d9a"/><stop offset=".7" stop-color="#7fa6cf"/><stop offset="1" stop-color="#cfdceb"/></linearGradient>
@@ -547,6 +538,9 @@ const RECS = [
    - Italy has more than 300 pasta shapes (italia.it; AIDEPI). Italians eat about 23 kg of pasta a year each; 6 in 10 eat it every day (AGI, 2021).
    - Carbonara: first records from the 1950s; today's Roman recipe = pasta, guanciale, eggs, pecorino romano, black pepper, no cream;
      the "carbonari" (charcoal makers) origin of the name is one theory only. About 25 minutes (the app's Cookbook).
+   Visuals (30 Dec 2026):
+   - Marco Polo's journey 1271-1295: the route on the map is approximate; some places are disputed.
+   - Spaghetti tree: BBC Panorama, 1 April 1957. Wikipedia, Spaghetti-tree hoax; hoaxes.org.
    The Italian should be checked by a native speaker before wider release.
    ============================================================ */
 

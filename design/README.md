@@ -12,3 +12,5 @@ The `.dc.html` files need the claude.ai design viewer to show exactly as on the 
 | collections | LinguaLecta collections: inside views and locked sign |
 | streak | LinguaLecta streak |
 | app-layouts | LinguaLecta app layouts |
+
+`lesson-visuals/` is different: a working page with the options for visuals in lessons (quotes, maps, timelines, Meet, Read more). Open `lesson-visuals/index.html` in a browser. The chosen ones are built: `docs/visuals.md`.

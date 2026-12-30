@@ -11,6 +11,7 @@ The user decides the topic and agrees to the plan. You do the rest, also choosin
 
 - Title in Italian and English, topic page, and one sentence on why it is surprising.
 - 4 to 8 lessons. Per lesson: title, the one question that pulls you in, 2–4 facts, a photo or drawing, one interactive thing.
+- **The visuals, one line per lesson**: go through the whole list in `docs/visuals.md` for every lesson and name the ones that fit (or "none"). Also say which lessons get a Read more: at least 1, at most half of the course.
 - The question table (lesson × 3 places) and one line per scene (place, what happens, the playful exercise). **You choose and mix the exercises yourself; the user gives only the topic.** Read `docs/exercises.md` (all exercises, how to choose, ideas per topic) and [exercise-formats.md](exercise-formats.md) (how to write the questions of a lesson) now.
 - **The word plan**, a small table: per lesson the 4 words, which of them are everyday words (at least 1, better 2), and in which later lesson or scene each one returns.
 - One situation of everyday phrases that belongs to the topic (`ll-core.js`: 48 phrases in 6 situations, and 24 extra). None fits (health, travel, the phone)? Suggest a new situation with 8 phrases.
@@ -66,6 +67,8 @@ An old course on the topic may exist in the git history (`app/courses/`, removed
 
 ## 5. A lesson
 
+**Before you write each lesson, open `docs/visuals.md` and go through all visuals again**, now with the story in your hand: is there a quote, an old and a new picture, a size, a trip, a row of dates, a person to meet? Use what fits, at most two per lesson besides Read more.
+
 `hero` → `warmup` → story cards with 2 questions of yours, 1 grammar spot and 1 word spot between them → `end`.
 
 The word spot: a word that this learner met before, in any course, and that has to come back today. The app looks for it in the story **above** the spot, so put it late in the lesson (question 3 or 4) and write enough sentences of 5 to 11 words. The first times the learner taps the word, later they write it. You write only the `fallback`: a normal question for learners without such a word.
@@ -86,7 +89,7 @@ The grammar spot fills itself: the app looks up which grammar step the learner i
   - Text in the card looks like all text: only Italian, 18px, every word tappable, also titles and names. English only after a tap on EN, never beside or below the Italian by itself.
   - How: `STEPPERS`, `ixHead` and `ixText` in `ll-lesson.js`. `check.py` finds text beside a card, texts that explain a button and words without a meaning.
 - Never two questions in a row. The grammar spot comes right after the card that shows a clear plural, article or verb.
-- One interactive or moving thing per lesson if it explains something: a photo with labels (`spots`), a map, a before/after, a slider, an animation. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
+- One interactive or moving thing per lesson if it explains something: a visual from `docs/visuals.md`, a photo with labels (`spots`), a slider, an animation. Never build your own map, timeline, before/after or quote. Drawings in `FIG`, own story pieces with `BLOCKS.name`, cards with steps with `STEPPERS.name`. They work by tapping, and stand still when the phone asks for less motion.
 - Scenes for Italian in Action: skill `new-scene`, one miniscene per lesson except the last, and one big scene. They are the practice of the course, so a course is not finished without them. Look at the whole list in `docs/exercises.md`, not only at what the last course used: many exercises wait for a topic that fits them. **A new exercise: ask the user first.**
 - **Not too easy, not obvious** (user, 30 Dec 2026). Cover the story and answer every question: can you guess it? Then the wrong answers are too weak. At least 3 answers, all possible, about the same length, from the same story. The rules: "Never obvious" in `docs/exercises.md`.
 - **English never appears by itself**, also not after an answer or in a reaction: only after a tap on EN.
@@ -120,7 +123,7 @@ The grammar spot fills itself: the app looks up which grammar step the learner i
 5. Fill in its entry in `lessons/shared/ll-courses.js`. The top of that file explains every field. This puts it in the app, the search, Home and Discoveries.
 6. The reward: skill `new-reward`.
 7. Put the new course in `RECS` of one or two related courses.
-8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, checks the mix of the questions and answers that give themselves away, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
+8. `python3 tools/check.py <folder>` until there are 0 errors and 0 notes. It plays every lesson, checks the mix of the questions and answers that give themselves away, and counts the lessons with Read more, and lists every word without a meaning, with its sentence. Give each word the meaning it has there.
 9. `python3 tools/preview.py <folder>`, and look at every lesson at phone size: photos, drawings, the place of the labels, the longest question.
 10. The scenes: skill `new-scene`.
 11. Read all Italian once more from start to end, only as a reader. Then `python3 tools/italian.py <folder>`: a page with all Italian and its English, for a native speaker.

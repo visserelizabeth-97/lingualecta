@@ -116,15 +116,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 @keyframes labin{from{opacity:0;transform:var(--t) scale(.9)}to{opacity:1;transform:var(--t)}}
 .spotcap{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.4}
 .spotcap a{color:inherit}
-/* map */
-.map{margin:6px -6px 8px;border-radius:22px;overflow:hidden;background:#0f2234}
-.map svg{display:block;width:100%;height:auto}
-.map .grow{animation:mapin 1.6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes mapin{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
-.map .ice{opacity:0;animation:fadein 1.2s ease .9s forwards}
-@keyframes breathe{50%{fill-opacity:.62}}
-.map .lab{opacity:0;animation:fadein .8s ease forwards;font-family:var(--sans);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:22px;fill:#fff;paint-order:stroke;stroke:rgba(15,34,52,.75);stroke-width:3px}
-.map .pin{opacity:0;animation:fadein .5s ease forwards}
+/* what the colours of a map mean */
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:0 0 16px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 /* the fox */
@@ -476,12 +468,11 @@ button.prize{cursor:pointer}
 .hero.photo .hcred{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 64px);z-index:2;font-size:12px;color:#fff;opacity:.75;text-decoration:none}
 @keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1)}}
 @keyframes steam{0%{transform:translateY(20px) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateY(-160px) scale(1.4);opacity:0}}
-@keyframes ptin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 /* drawings */
 .fig.fold,.fig.shapes,.fig.sughi{border:0;border-radius:0;overflow:visible}
 .fig.shapes{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:none;padding:0}
 @media (prefers-reduced-motion:reduce){
-  .hero.photo .himg,.hero.photo .steam i,.pti,.ingr,.fig .bub circle{animation:none}
+  .hero.photo .himg,.hero.photo .steam i,.ingr,.fig .bub circle{animation:none}
   .hero.photo .steam i{opacity:0}
 }
 .fig.venice{background:none;padding:0}

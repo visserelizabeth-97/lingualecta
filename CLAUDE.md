@@ -14,6 +14,7 @@ Live: https://visserelizabeth-97.github.io/lingualecta/ (GitHub Pages, from `mai
 | `scenes/` | Italian in Action: the page, the player, `places.js` (lines for every kind of place), one file with scenes per course |
 | `lessons/shared/ll-know.js` | **the one memory** of what a learner knows: words, phrases, grammar. No other file keeps a score |
 | `lessons/shared/ll-ex.js` | **every exercise**, for lessons, scenes and Practise. All exercises, how to choose and mix them, and the link to the approved page: **`docs/exercises.md`** |
+| `lessons/shared/ll-visuals.js` | **every visual of a lesson**: quotes, then and now, archives, scale, maps, timelines, Meet, Read more. When to use which: **`docs/visuals.md`**. Maps are in `ll-maps.js` |
 | `lessons/shared/ll-answers.js` | is an answer right? The only place that decides |
 | `lessons/shared/ll-core.js` | the 300 common words and the everyday phrases |
 | `docs/phrases.md` | **all rules for phrases**: lessons, scenes, Practise, the Phrases page, the phrase of the day |
@@ -33,6 +34,7 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 - Work on a branch. Commit when a piece is done. Push, open or merge a pull request only when the user asks ("make it live").
 - Decide small things yourself; do not give the user lists of options unless they ask.
 - The user gives only a topic. Choose and mix the exercises yourself with `docs/exercises.md`: learning and fun in balance, never obvious, English never by itself, a good answer never wrong. Phrases: `docs/phrases.md`.
+- **Before you write or rebuild a lesson, go through all visuals in `docs/visuals.md`** and use each one that fits the story. Read more: at least 1 lesson per course, at most half of its lessons.
 - Never invent a fact, source, quote or photo credit.
 
 ## Which model does what

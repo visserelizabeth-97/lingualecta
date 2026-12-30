@@ -156,7 +156,7 @@ SCENES["pizza/big"] = { at: "dinner", kind: "restaurant", cover: { ph: ["../imag
     { t: "Per una persona.", en: "For one person." },
     { t: "Per una pizza.", en: "For one pizza.", re: ["Il tavolo è per te, non per la pizza!", "The table is for you, not for the pizza!"] },
     { t: "Per due persone.", en: "For two people.", re: ["Due? Ma tu sei solo una persona!", "Two? But you're only one person!"] }],
-    re: ["Perfetto! Un tavolo in strada o vicino al forno?", "Perfect! A table in the street or near the oven?"] },
+    re: ["Perfetto! Un tavolo in strada o vicino al forno?", "Perfect! A table in the street or near the oven?"], flow: 1 },
   { fmt: "ordina", head: "Tell the waiter. Put the words in order.", ask: "A table near the oven, please.", target: "Un tavolo vicino al forno, per favore.", extra: ["una", "alla"], re: ["Va bene! Il forno è caldissimo stasera.", "All right! The oven is very hot tonight.", "cameriere"] },
   { fmt: "menu", head: "You want a pizza with mozzarella. Tap it.", who: "cameriere", line: "Oggi la Diavola e la Marinara sono finite.", lineEn: "Today the Diavola and the Marinara are sold out.", title: "Le pizze", ok: 0,
     lines: [["Margherita", "6 €", "pomodoro, mozzarella, basilico"], ["Diavola", "7 €", "pomodoro, mozzarella, salame piccante"], ["Marinara", "5 €", "pomodoro, aglio, origano, olio"], ["Ortolana", "8 €", "pomodoro, verdure, olio"]],

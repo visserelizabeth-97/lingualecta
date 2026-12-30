@@ -13,6 +13,8 @@ Each course is one page with several lessons: `lessons/pasta/?l=napoli`. The pag
 | `shared/ll-lesson.css` | How every lesson looks |
 | `shared/ll-parts.js`, `shared/ll-parts.css` | What lessons, scenes and Practise share, so it looks the same everywhere: the card of a word (`wordSheet`) and the words you can tap (`wd`), "Ascolta e abbina", the small sounds |
 | `shared/ll-ex.js`, `shared/ll-ex.css` | **Every exercise**, the same in lessons, scenes and Practise. Rules and list: `docs/exercises.md` |
+| `shared/ll-visuals.js`, `shared/ll-visuals.css` | **Every visual**: quotes, then and now, archives, scale, maps, timelines, Meet, Read more. List and rules: `docs/visuals.md` |
+| `shared/ll-maps.js` | The shape of the world and of Italy, only loaded by courses with a map |
 | `shared/ll-answers.js` | Is what somebody typed or said right? The only place that decides: a typo is not a mistake, a good answer is never wrong |
 | `shared/ll-pics.js` | All small drawings and people, and which drawing belongs to which word |
 | `shared/ll-make.js`, `ll-mix.js`, `ll-fun.js`, `ll-again.js`, `ll-sentences.js` | Make the questions of Practise and the open steps of the scenes: one thing, several things together, playful ones, mistakes that come back, neutral sentences |
@@ -54,7 +56,7 @@ How to write a good course is in `skills/new-course/`, how to choose the exercis
 
 A course can also add things of its own, before `startCourse()`:
 
-- a story piece: `BLOCKS.map = b => mapFig();`
+- a story piece: `BLOCKS.name = b => "…";` (first look in `docs/visuals.md`: maps, timelines, quotes and scale are there already)
 - a question format: `XQ.name = { done, html }`
 - an interactive card, worked by the green button at the bottom of the page: `STEPPERS.name = { n, get, set, label }`, with `ixHead` and `ixText` for its title and text. It stands alone in its story step
 - its own version of a function in `ll-lesson.js`: define one with the same name (the ice-age course does this with `heroHTML`)

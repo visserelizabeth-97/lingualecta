@@ -1,8 +1,4 @@
 /* LinguaLecta course: I marchi italiani. Drawings of this course only; everything else is in lessons/shared/ll-lesson.css */
-.ixpin:focus{outline:none}
-.ixpin:focus circle{stroke-width:5}
-.ixart{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#fff;border-radius:12px}
-.ixart svg{width:40px;height:40px}
 .ixstage{display:grid;place-items:center;background:linear-gradient(160deg,#f3f7f8,#dfecef);border-radius:14px;padding:8px}
 .ixbig{width:72%;height:auto}
 .ixcols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
@@ -19,28 +15,9 @@
 .ixkey:active{transform:translateY(2px);box-shadow:0 1px 0 #2f4a3e}
 .ixkey.wide{flex:0 0 150px}
 .ixkey[aria-label]{flex-basis:56px}
-.ixyl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ixyi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;background:#f3f0ea;opacity:.35;filter:grayscale(1);transition:all .25s}
-.ixyi.on{opacity:1;filter:none;background:#fff;border:1px solid var(--line)}
-.ixyi b{display:block;font-size:13px}
-.ixyi>span:last-child{font-size:13px;line-height:1.25}
-.ixyi .ixart{width:34px;height:34px}
-.ixyi .ixart svg{width:30px;height:30px}
 
 /* animation upgrade (27 Dec 2026) */
 @media (prefers-reduced-motion:no-preference){
-  .ixpin.drop{animation:ixdrop .55s cubic-bezier(.3,1.5,.5,1) both}
-  @keyframes ixdrop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
-  .ixring{fill:none;stroke:#b5532e;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ixpulse 1.8s ease-out infinite}
-  @keyframes ixpulse{from{transform:scale(1);opacity:.7}to{transform:scale(2);opacity:0}}
-  .ixpin.act{animation:ixhop .5s ease}
-  @keyframes ixhop{40%{transform:translateY(-8px)}}
-  .pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1) both}
-  @keyframes ixpop{from{transform:scale(.4)}}
-  .ixconf circle{animation:ixfall 1.4s ease-in both}
-  @keyframes ixfall{from{transform:translateY(-30px);opacity:0}60%{opacity:1}to{transform:translateY(240px);opacity:0}}
-  .ixwaves path{animation:ixwave 3s ease-in-out infinite alternate}
-  @keyframes ixwave{to{transform:translateX(12px)}}
   .ixfire.on g{transform-box:fill-box;transform-origin:50% 100%;animation:ixflick .35s ease-in-out infinite alternate}
   @keyframes ixflick{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
   .ixbub circle{animation:ixbub 1.6s ease-in infinite}
@@ -74,9 +51,7 @@
   @keyframes ixstamp{from{transform:scale(1.8) translateY(-6px);opacity:0}}
   .ixding.on{animation:ixding 1s ease both}
   @keyframes ixding{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}80%{opacity:1}100%{opacity:0}}
-  .ixyi.pop{animation:ixpop .5s cubic-bezier(.3,1.6,.5,1)}
 }
-.ixcheer{margin-top:10px;padding:10px 12px;border-radius:14px;background:#e6f3ea;color:#245a32;font-weight:700}
 .ixroad{position:relative;overflow:hidden}
 .ixmove{position:relative;display:grid;place-items:center}
 .ixlane{position:absolute;left:0;right:0;bottom:16px;height:3px;background:repeating-linear-gradient(90deg,#c9d6da 0 18px,transparent 18px 32px)}
@@ -85,9 +60,6 @@
 .ixroll{height:12px;margin:0 -4px 6px;border-radius:6px;background:linear-gradient(#3a4a42,#2f4a3e)}
 .ixcarriage .ixpaper{transition:transform .18s ease;margin-left:40%}
 .ixding{position:absolute;right:8px;top:2px;font-weight:800;color:#b5532e;opacity:0}
-.ixtrack{position:relative}
-.ixticks{position:absolute;left:9px;right:9px;top:24px;height:8px;pointer-events:none}
-.ixticks span{position:absolute;width:2px;height:8px;background:#c9b48a;border-radius:1px}
 @media (prefers-reduced-motion:reduce){
   .ixcoffee{transform:scaleY(0)}
   .ixcoffee.full{transform:scaleY(.42)}

@@ -68,7 +68,7 @@ function readMarks(p){
 }
 function sayAll(sec){
   if(!canSpeak) return;
-  const ps = [...sec.querySelectorAll("[data-say]")];
+  const ps = [...sec.querySelectorAll("[data-say]")].filter(p=>!p.closest("[inert]"));   /* not what is still closed: Read more, Meet */
   const run = ++sayQueue;
   speechSynthesis.cancel();
   let i = 0;
@@ -162,7 +162,8 @@ function photo(k){ const p = PHOTOS[k]; return `<figure class="photo"><img src="
    STEPPERS.<name of the figure> = { n:()=>number of stages, get:()=>stage now (0 to n-1), set:k=>go to stage k, label:"Next",
      icon:"›" (after the label), back:"‹" (leave out: no button back), wait:()=>true (no button for now: the learner has to do something in the card) } */
 const STEPPERS = {};
-function stepFig(){ const st = STEPS[S.step]; if(!st || st.type!=="story") return null; const b = st.blocks.find(b=>b.k==="fig" && STEPPERS[b.f]); return b ? STEPPERS[b.f] : null; }
+const STEPBLOCKS = {};   /* the same for a shared visual (ll-visuals.js): STEPBLOCKS.journey = block => ({ n, get, set, label }), or null when this one has no steps */
+function stepFig(){ const st = STEPS[S.step]; if(!st || st.type!=="story") return null; for(const b of st.blocks){ const sp = b.k==="fig" ? STEPPERS[b.f] : STEPBLOCKS[b.k] && STEPBLOCKS[b.k](b); if(sp) return sp; } return null; }
 function zoomGo(k){
   const sp = stepFig(); if(!sp) return;
   k = Math.max(0, Math.min(sp.n()-1, k)); if(k === sp.get()) return;
@@ -1166,7 +1167,7 @@ function whenSized(node){
 }
 /* the photos of the next steps are fetched while you read this one */
 function fetchAhead(){
-  STEPS.slice(S.step+1, S.step+4).forEach(st=>[...(st.blocks||[]).filter(b=>/^photo/.test(b.k)).map(b=>b.f), ...(st.photos||[])].forEach(k=>{ const p = PHOTOS[k]; if(p && !p.got){ p.got = new Image(); p.got.src = p.src; } }));
+  STEPS.slice(S.step+1, S.step+4).forEach(st=>[...(st.blocks||[]).flatMap(b=>/^photo/.test(b.k) ? [b.f] : [b.p, b.old, b.now]), ...(st.photos||[])].forEach(k=>{ const p = PHOTOS[k]; if(p && !p.got){ p.got = new Image(); p.got.src = p.src; } }));
 }
 /* No scrolling for the last bit (user, 28 Dec 2026). A step that is a little too high for the screen gets a little less air, and then its photo gives up the rest.
    A step that is really longer than the screen stays as it is, and scrolls. */

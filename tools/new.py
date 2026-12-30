@@ -15,12 +15,16 @@ def main():
     if os.path.exists(D): sys.exit(f'lessons/{c} exists already')
     def lesson(n, i):
         last = n == len(ids) - 1
-        story = lambda title, extra='', cta='Continua': f'''  {{ type:"story", cta:"{cta}", blocks:[
+        more = f''',
+      /* a side story of 80 to 110 Italian words: in at least 1 lesson, in at most half of them */
+      {{ k:"more", p:"cover{n + 1}", title:"___", paras:[["___", "___"], ["___", "___"]] }}''' if n == 0 else ''
+        story = lambda title, extra='', cta='Continua', more='': f'''  {{ type:"story", cta:"{cta}", blocks:[
       {extra or f'{{ k:"h", t:"{title}" }},'}
       {{ k:"p", it:"___", en:"___" }},
-      {{ k:"p", it:"___", en:"___" }}
+      {{ k:"p", it:"___", en:"___" }}{more}
   ]}},'''
         return f'''  /* ---------- lesson {n + 1}: ___ ---------- */
+  /* visuals: go through the whole list in docs/visuals.md before you write, and use what fits: ___ */
   {i}: {{
   meta: {{ id:"{i}", n:{n + 1}, it:"___", en:"___", key:"lingualecta:{c}:{i}:v1", hero:"cover{n + 1}"{'' if last else f', nextId:"{ids[n + 1]}"'} }},
   /* four words that the story needs, at least one of them an everyday word. Each comes back 3 times in this lesson, 2 of them in a later lesson */
@@ -41,7 +45,7 @@ def main():
 {story('___')}
   /* the grammar spot: the app fills it. The fallback is for learners who get no grammar this time */
   {{ type:"quiz", q:"slot", cta:"Continua", own:PG, fallback:{{ type:"quiz", q:"completa", cta:"Continua", before:"___", after:".", en:"___", opts:["___","___","___"], ok:0, good:"Giusto!", bad:"Quasi!", say:"___", sayEn:"___" }} }},
-{story('___')}
+{story('___', more=more)}
   /* question 2: ___ */
   {{ type:"quiz", q:"___", cta:"Continua" }},
 {story('___')}
