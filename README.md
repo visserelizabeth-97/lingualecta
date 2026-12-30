@@ -6,6 +6,10 @@ Lessons: one folder per course in `lessons/`, with everything they have in commo
 
 Main app (Home, Library, Discoveries, Italian): `index.html` is a small frame, the code is in `app/`. See [app/README.md](app/README.md).
 
+## Design pages
+
+- [Streak page, fox lines and prizes](https://claude.ai/artifact/4rF2TtW3Y3gTyMnUun7GEs): how all these screens look (private: sign in to Claude to see it). When each one appears: [the rules](docs/project/streak-and-popups-rules-2026-12.md).
+
 ## Photos
 
 Most photos in `images/` are there twice: `photo.avif` (about half the size, this is what the pages use) and `photo.jpg` (for older phones, see `lessons/shared/ll-photos.js`). Keep both.

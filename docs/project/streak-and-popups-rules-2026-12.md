@@ -1,6 +1,6 @@
 # Streak page, fox lines and prizes: when does what appear (30 Dec 2026)
 
-Status: a proposal, not built. The screens are on the design page: https://claude.ai/artifact/4rF2TtW3Y3gTyMnUun7GEs
+Status: approved by the user on 30 Dec 2026, not built yet (it waits for the work on the exercises). The screens are on the design page: https://claude.ai/artifact/4rF2TtW3Y3gTyMnUun7GEs
 Starting point of the user: never too often, never annoying, rather too few than too many.
 
 ## One free spot
