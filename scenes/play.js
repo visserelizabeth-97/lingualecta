@@ -175,13 +175,13 @@ class Player {
   fit() { const c = this.card, d = c && $(".tl1 .lph div", c); if (!d) return; const now = d.offsetHeight, goal = this.ph && this.ph.d === d ? this.ph.h : now, over = Math.ceil(c.offsetHeight - now + goal - (this.talk.clientHeight - this.head));
     const h = Math.min(goal, Math.max(112, goal - over)); if (over > 0 && h < goal) { this.ph = { d, h }; d.style.height = h + "px"; } }
   /* hold: the page stays at the start of this part until the learner touches it */
-  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { this.fit(); const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, top = Math.max(0, c.offsetTop - h); this.glide(Math.min(end, this.hold || this.done || c.offsetHeight <= T.clientHeight - h ? top : end)); }); }
+  down() { const c = this.card; if (!c) return; requestAnimationFrame(() => { this.fit(); const T = this.talk, h = this.head, end = T.scrollHeight - T.clientHeight, a = this.asked && this.asked.isConnected ? c.getBoundingClientRect().top - this.asked.getBoundingClientRect().top : 0, top = Math.max(0, c.offsetTop - a - h); this.glide(Math.min(end, this.hold || this.done || c.offsetHeight + a <= T.clientHeight - h ? top : end)); }); }
   /* an empty place for the next exercise: a miniscene clears the screen, a big scene goes on below, until the story has ended */
   part() { this.gy = null; this.hold = true; if (!this.sc.big || this.ended) { this.talk.innerHTML = ""; this.talk.scrollTop = 0; } else $$(".x-cont", this.talk).forEach(b => b.remove());
     this.card = el(`<div class="${this.sc.big && !this.ended ? "lcard" : "mx"}"></div>`); this.card.addEventListener("pointerdown", () => { this.hold = false; }, { once: true }); this.talk.append(this.card); return this.card; }
   html(h) { const w = el(`<div>${h}</div>`); this.card.append(w); $$(".lp", w).forEach(b => { b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(b.dataset.it); }; }); return w; }
   add(n) { this.card.append(n); this.down(); return n; }
-  /* a photo and one line of the story, and the exercise right below it */
+  /* a photo and one line of the story, then Continue. The exercise comes after that tap, so its sound never plays while the learner still reads */
   tale(s) { this.html(`${s.title ? `<h2 class="lh" lang="it">${wd(s.title)}</h2>` : s.label ? `<p class="lab" lang="it">${wd(s.label)}</p>` : ""}${s.ph ? PHO(...s.ph) : ""}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
   /* the same opening as a lesson */
   hero({ ph: [src, alt, c, pos], line, steam }) {
@@ -189,10 +189,13 @@ class Player {
     const see = () => R.toggle("dark", h.offsetHeight - T.scrollTop > this.head); T.addEventListener("scroll", see, { passive: true });
     $(".next", h).onclick = e => { this.take(); h.style.height = h.offsetHeight + "px"; e.currentTarget.remove(); R.remove("onhero"); this.run(0); };
   }
-  run(i) {
+  run(i, told) {
     if (this.over) return; const L = this.sc.steps; if (i === L.length) return this.last();
+    const t = (this.sc.story || {})[i]; if (t && !told) { this.asked = null; this.part(); this.tale(t); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.disabled = true; hush(); this.run(i, true); }; this.add(b); return; }
     const s = L[i], x = about(s.spot ? fill(s, i, this) : s, this.sc), fmt = x.fmt; x.star = starOf(x); this.was = x.star; this.fmts[fmt] = (this.fmts[fmt] || 0) + 1; (x.ids || []).forEach(id => this.ids.add(id)); if (x.sent) this.used.add(x.sent); if (x.type === "g" && x.ids[0]) this.gram = x.ids[0];
-    const c = this.part(), t = (this.sc.story || {})[i]; if (t) this.tale(t); c.dataset.spot = s.spot || "";
+    /* flow: 1 on the exercise before = its last line is a question and this exercise is the answer. No Continue in between, and the question stays on the screen */
+    const q = this.sc.big && i && L[i - 1].flow ? $$(".x-why,.x-who", this.card) : []; this.asked = [...q].find(n => n.matches(".x-why")) || q[q.length - 1];
+    const c = this.part(); c.dataset.spot = s.spot || "";
     LLEx.open(c, LLEx.ready(x), { live: this.live, moved: () => this.down(), next: () => this.run(i + 1), done: res => { this.hold = false; this.bar((i + 1) / L.length);
       const fresh = (x.asks || []).filter(id => id[0] === "p" && (this.sc.phrases || []).includes(id.slice(2)) && LLKnow.stage(id) < 0), ids = this.S.answer(x, res); fresh.forEach(id => this.plus(id, c)); if (!res.ok && !res.free && !ids.length) { const w = weakWord(x, new Set(this.wrong.map(y => y.id))); if (w) ids.push(w); } ids.forEach(id => this.wrong.push({ id, star: x.star, fmt })); } }); this.down();
   }
@@ -205,7 +208,7 @@ class Player {
     const b = el(`<button type="button" class="plus1" data-ph="${esc(it)}">${ic('<path d="m5 12.500 4.500 4.500L19 7.500"/>', 15)}<span>Added to your phrases${same ? "" : `<i lang="it">${esc(it)}</i>`}</span></button>`); b.onclick = () => phraseSheet(it); (n.closest(".x-form") || n).after(b); this.down();
   }
   /* the end of the story, then the mistakes once more (ll-again.js), then the last page */
-  last() { const go = () => { if (this.over) return; this.ended = true; LLAgain.run({ place: this.part(), wrong: this.wrong.filter(y => LLKnow.stage(y.id) >= 0), used: this.used, session: this.S, step: this.gram, base: "../images/", bar: p => this.bar(p), moved: first => { if (first) this.hold = true; this.down(); }, end: () => { if (!this.over) this.finish(); } }); };
+  last() { this.asked = null; const go = () => { if (this.over) return; this.ended = true; LLAgain.run({ place: this.part(), wrong: this.wrong.filter(y => LLKnow.stage(y.id) >= 0), used: this.used, session: this.S, step: this.gram, base: "../images/", bar: p => this.bar(p), moved: first => { if (first) this.hold = true; this.down(); }, end: () => { if (!this.over) this.finish(); } }); };
     if (!this.sc.last) return go(); this.part(); this.html(this.sc.last()); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = go; this.add(b); }
   finish() { this.bar(1); this.part(); this.done = true; this.over = true; ACTIVE = null; this.dock.innerHTML = ""; this.sc.end(this, () => { const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }); }
 }

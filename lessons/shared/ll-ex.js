@@ -100,7 +100,9 @@ class Ex {
     if(n) this.add(n).classList.add("x-pop"); const say = r.say || it.say || it.line; const v = say && r.quietly !== true ? this.say(say, 0, it.sayWho) : Promise.resolve();
     if(it.made) it.made(this); if(re){ const w = this.who(re[2] || it.who || "volpe", re[0], re[1], false, true); w.classList.add("x-pop"); v.then(() => { if(!this.gone && !w.said) w.play(); }); }
     const res = { ok:!!r.ok, first:!!r.ok && r.first !== false, given:r.given, detail:r.detail, free:!!r.unscored }; this.result = res;
-    if(this.o.next){ const b = this.add('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.disabled = true; LLEx.voice.stop(); this.o.next(res); }; if(b.focus) try{ b.focus({ preventScroll:true }); }catch(e){} }
+    /* flow: they ask you something at the end, and the next exercise is your answer: it comes by itself, without Continue */
+    if(this.o.next && it.flow) setTimeout(() => { if(!this.gone) this.o.next(res); }, 900);
+    else if(this.o.next){ const b = this.add('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.disabled = true; LLEx.voice.stop(); this.o.next(res); }; if(b.focus) try{ b.focus({ preventScroll:true }); }catch(e){} }
     if(this.o.done) this.o.done(res); if(this.o.moved) this.o.moved(); }
 
   /* ---------- choose one: the right answer is shown at once ---------- */

@@ -100,10 +100,10 @@ No new grammar steps now: they come with the next level (B1).
 ## How a big scene is built
 
 1. **Opening, like a lesson:** a photo fills the screen, the title and one short English sentence ("It's evening in Naples. You're hungry."), and the blue button "Azione!". This goes by itself.
-2. **The first part:** a new photo, one normal, full Italian sentence that sets the scene ("Arrivi in una piccola pizzeria a Napoli."), and right below it the first exercise: one clear thing to do, no typing, no speaking, but you have to understand the Italian.
+2. **The first part:** a new photo, one normal, full Italian sentence that sets the scene ("Arrivi in una piccola pizzeria a Napoli."), Continue, and then the first exercise: one clear thing to do, no typing, no speaking, but you have to understand the Italian.
 3. **First half:** listen, tap, build, speak. Never two exercises in a row at the start where the learner makes a whole sentence without help (the user: "daunting").
 4. **Second half:** words and sentences come back, and the learner types words they have already heard, tapped or said in this scene. End with one of those.
-5. **It must feel like a story, not like a row of exercises:** 4 or 5 chapters with an Italian title (*Il tavolo*, *L'ordine*), then mostly a photo, one to three short sentences, and the exercise. Photos at the turns of the story, not at every exercise. Right below the text comes the exercise.
+5. **It must feel like a story, not like a row of exercises:** 4 or 5 chapters with an Italian title (*Il tavolo*, *L'ordine*), then mostly a photo, one to three short sentences, and the exercise. Photos at the turns of the story, not at every exercise. After the text comes Continue, and then the exercise.
 6. **One or two playful moments** where the exercise itself is the picture: make it, choose what you like. They need no photo.
 7. **One little surprising fact from the course** ("Lo sapevi?", `fact`) under one of the photos. Never a new fact.
 
@@ -112,6 +112,8 @@ No new grammar steps now: they come with the next level (B1).
 The player does these for every exercise; keep them when you change `play.js` or `ll-ex.js`.
 
 - **No hurry, anywhere, and no waiting either:** the screen never waits for a voice. The other person answers after about one second. No clock, no "quickly".
+- **Sound never starts while there is still something to read.** A sound that plays by itself comes right after a tap on Continue (or Azione!). So story text always gets its own Continue, and the exercise with its voice opens after it. The player does this; `check.py` tests it.
+- **No Continue between a question and your answer.** When somebody ends an exercise with a question and the next exercise is the answer, put `flow: 1` on the first one: the next opens by itself and the question stays on the screen. Only when the next one is an `ordina` without a voice or story text ("Un tavolo in strada o vicino al forno?").
 - Every speaking exercise has "I can't speak right now", every listening exercise "I can't listen right now". It counts for the rest of the scene.
 - **Every Italian word can be tapped for its meaning, and every sentence for its English.** Not on an answer that still has to be chosen. Every word needs a meaning in `lessons/shared/ll-words.js`; `check.py` lists the missing ones.
 - Speech bubbles: the first person has the vanilla of the fox chat, every next person another soft colour. Never green or red: those mean right and wrong. Text is dark ink, never blue.
