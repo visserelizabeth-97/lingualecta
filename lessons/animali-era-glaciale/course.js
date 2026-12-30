@@ -50,10 +50,10 @@ const LESSONS = {
     pairs:[ { w:"era", m:"was", ex:"Il mammut era grande.", exEn:"The mammoth was big.", hl:["era"] }, { w:"aveva", m:"had", ex:"Il mammut aveva il pelo lungo.", exEn:"The mammoth had long fur.", hl:["aveva"] } ] } },
   phrases: [["fa molto freddo", "Fa molto freddo!"], ["tutto il giorno", "Tutto il giorno."], ["lo sai", "Lo sai?"], ["c'è ancora il latte", "C'è ancora latte?"], ["ha 42.000 anni", "Quanti anni hai?"]],
   warm: [
-  { it:"il mammut", en:"the mammoth", c:["#3f7fa3","#1d4a6b","#163a55"] },
-  { it:"la neve", en:"the snow", c:["#6cb3cf","#3b84a6","#2b6a88"] },
-  { it:"il pelo", en:"the fur", c:["#c9774a","#9a4e2a","#7b3d20"] },
-  { it:"le zanne", en:"the tusks", c:["#d3a656","#a77a2c","#86601f"] }
+  { it:"il mammut", en:"the mammoth", ex:"Al museo c'è un *mammut*.|There's a mammoth at the museum.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+  { it:"la neve", en:"the snow", ex:"La *neve* è bianca e fredda.|The snow is white and cold.", c:["#6cb3cf","#3b84a6","#2b6a88"] },
+  { it:"il pelo", en:"the fur", ex:"Il mio cane ha il *pelo* lungo.|My dog has long fur.", c:["#c9774a","#9a4e2a","#7b3d20"] },
+  { it:"le zanne", en:"the tusks", ex:"L'elefante ha due *zanne* bianche.|The elephant has two white tusks.", c:["#d3a656","#a77a2c","#86601f"] }
 ],
   spots: [
   { x:24, y:34, side:"t", it:"le zanne", en:"the tusks" },
@@ -145,10 +145,10 @@ smilodonte: {
       pairs:[ { w:"il", m:"one · masculine", ex:"il gatto", exEn:"the cat" }, { w:"la", m:"one · feminine", ex:"la bocca", exEn:"the mouth" }, { w:"le", m:"many · feminine", ex:"le zampe", exEn:"the paws" } ] } },
   phrases: [["non c'è più", "Non c'è più."], ["attenzione", "Attenzione!"], ["per questo", "Per questo!"], ["era diverso", "È diverso."], ["facile", "È facile!"]],
   warm: [
-    { it:"i denti", en:"the teeth", c:["#c98a4b","#9c5d2a","#7a461f"] },
-    { it:"la bocca", en:"the mouth", c:["#c4612f","#9a4423","#7b361c"] },
-    { it:"il gatto", en:"the cat", c:["#d3a656","#a77a2c","#86601f"] },
-    { it:"il lago", en:"the lake", c:["#3f7fa3","#1d4a6b","#163a55"] }
+    { it:"i denti", en:"the teeth", ex:"Dopo cena mi lavo i *denti*.|After dinner I brush my teeth.", c:["#c98a4b","#9c5d2a","#7a461f"] },
+    { it:"la bocca", en:"the mouth", ex:"Il bambino apre la *bocca*.|The child opens his mouth.", c:["#c4612f","#9a4423","#7b361c"] },
+    { it:"il gatto", en:"the cat", ex:"Il *gatto* dorme sul divano.|The cat is sleeping on the sofa.", c:["#d3a656","#a77a2c","#86601f"] },
+    { it:"il lago", en:"the lake", ex:"Ogni estate nuoto nel *lago*.|Every summer I swim in the lake.", c:["#3f7fa3","#1d4a6b","#163a55"] }
   ],
   spots: [
     { x:35, y:17, side:"r", it:"l'orecchio", en:"the ear" },
@@ -229,10 +229,10 @@ bradipo: {
       pairs:[ { w:"c'era", m:"there was", ex:"C'era un albero.", exEn:"There was a tree." }, { w:"c'erano", m:"there were", ex:"C'erano tante foglie.", exEn:"There were lots of leaves." } ] } },
   phrases: [["era troppo grande", "È troppo grande."], ["è molto lento", "È molto lento."], ["ma no", "Ma no!"], ["dorme tanto", "Dormo tanto."], ["strano", "Che strano!"]],
   warm: [
-    { it:"il bradipo", en:"the sloth", c:["#8a6240","#5e4026","#4a321c"] },
-    { it:"l'albero", en:"the tree", c:["#5f8a45","#3f6a2e","#2f5222"] },
-    { it:"le foglie", en:"the leaves", c:["#7aa35a","#557d3b","#41622c"] },
-    { it:"gli artigli", en:"the claws", c:["#c9a46a","#9a7740","#7a5c30"] }
+    { it:"il bradipo", en:"the sloth", ex:"Il *bradipo* è un animale molto lento.|The sloth is a very slow animal.", c:["#8a6240","#5e4026","#4a321c"] },
+    { it:"l'albero", en:"the tree", ex:"Leggo un libro sotto un *albero*.|I'm reading a book under a tree.", c:["#5f8a45","#3f6a2e","#2f5222"] },
+    { it:"le foglie", en:"the leaves", ex:"In autunno le *foglie* cadono.|In autumn the leaves fall.", c:["#7aa35a","#557d3b","#41622c"] },
+    { it:"gli artigli", en:"the claws", ex:"Il gatto ha gli *artigli* piccoli.|The cat has small claws.", c:["#c9a46a","#9a7740","#7a5c30"] }
   ],
   spots: [
     { x:39, y:19, side:"l", it:"la bocca", en:"the mouth" },
@@ -315,9 +315,9 @@ metalupo: {
   phrases: [["sorpresa", "Che sorpresa!"], ["più grande", "Più grande, per favore."], ["è notte", "È notte."], ["lo stesso", "Lo stesso per me!"], ["più forte", "Più forte, per favore."]],
   warm: [
     { it:"il lupo", en:"the wolf", c:["#7d6b5c","#4a3f38","#3a312b"] },
-    { it:"il branco", en:"the pack", c:["#3f7fa3","#1d4a6b","#163a55"] },
+    { it:"il branco", en:"the pack", ex:"I lupi vivono in *branco*.|Wolves live in a pack.", c:["#3f7fa3","#1d4a6b","#163a55"] },
     { it:"la testa", en:"the head", c:["#c9774a","#9a4e2a","#7b3d20"] },
-    { it:"il cranio", en:"the skull", c:["#d3a656","#a77a2c","#86601f"] }
+    { it:"il cranio", en:"the skull", ex:"Il *cranio* protegge il cervello.|The skull protects the brain.", c:["#d3a656","#a77a2c","#86601f"] }
   ],
   spots: [],
   steps: [

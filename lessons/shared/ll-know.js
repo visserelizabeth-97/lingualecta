@@ -11,6 +11,7 @@
    LLKnow.id("la pala")                 → "w:pala"
    LLKnow.met(id, x)                    the learner has seen it. x = { it, en, ex: a short sentence, exEn, form: the word in that sentence, cue: English of that form, c: course }
    LLKnow.answer(id, ok, helped, x)     an answer. helped = there was something to choose or to tap. Gives { was, now }: the stage before and after
+   LLKnow.mixed(id, other)              these two were mixed up · fast(n) the score of Veloce!, gives the one before
    LLKnow.due(type, { among, course })  what should be asked today, the most urgent first. among = only these ids (the words of a story)
    LLKnow.save(id, x) / drop(id)        the learner saves it, or takes it away · LLKnow.saved(type) = the saved ones, newest first
    LLKnow.get(id) · stage(id) · list(type) · counts(type) · waiting() · snap() · today()                                                                                      */
@@ -42,17 +43,21 @@ function met(i, x){ load(); var r = make(i, x); keep(); return r; }
 
 function answer(i, ok, helped, x){
   load(); var r = make(i, x), was = r.n, t = day(), slip = r.w === t;
-  if(!ok){ r.x = 1; r.w = t; r.t = t; }
+  if(!ok){ if(!slip) r.f = (r.f || 0) + 1; r.x = 1; r.w = t; r.t = t; }                    /* f = on how many days it went wrong: from three on it comes in another way (ll-make.js) */
   else { var wrong = r.x; r.k = (r.k || 0) + 1; delete r.x;
     if(r.n < 3){
       if(r.d === t){ if(wrong) r.t = later(1); }                                      /* counted today already */
       else if(r.n === 2 && (helped || slip)){ if(slip) r.t = later(1); }              /* the last step is without help: it stays on the list */
-      else { r.n++; r.d = t; r.t = later(NEXT[r.n]); } }
+      else { r.n++; r.d = t; r.t = later(NEXT[r.n]); if(r.f) r.f--; } }
     else if(wrong){ r.t = later(NEXT[2]); }
     else if(r.t && r.t <= t){ r.g = (r.g || 0) + 1; r.d = t; r.t = r.g > 1 ? "" : later(MONTH); } }
   keep(); return { was:was, now:r.n };
 }
 
+/* i was mixed up with j: next time j is one of the answers again */
+function mixed(i, j){ load(); if(S.v[i] && i !== j){ S.v[i].q = j; keep(); } }
+/* Veloce: how many were right the last time. Gives the score of the time before */
+function fast(n){ load(); var was = S.r.fast; S.r.fast = n; S.r.fastDay = day(); keep(); return was === undefined ? null : was; }
 /* one thing with all that is known about it */
 function view(i){ var r = S.v[i], c = core(i); return r || c ? Object.assign({ id:i, n:0 }, c, r, { id:i, met:!!r, common:!!c, coreEx:c && c.ex ? c : null }) : null; }
 function get(i){ load(); return view(i); }
@@ -80,10 +85,10 @@ function saved(type){ return list(type).filter(function(r){ return r.s; }).sort(
 /* { id: stage } of everything: to see afterwards what grew in a round or a scene */
 function snap(){ load(); var o = {}; Object.keys(S.v).forEach(function(i){ o[i] = S.v[i].n; }); return o; }
 /* rounds of Practise done today */
-function round(done){ load(); var t = day(); if(S.r.d !== t) S.r = { d:t, n:0 }; if(done){ S.r.n++; keep(); } return S.r.n; }
+function round(done){ load(); var t = day(); if(S.r.d !== t){ S.r.d = t; S.r.n = 0; } if(done){ S.r.n++; keep(); } return S.r.n; }
 /* today counts for the streak: after a lesson, a scene or a round of Practise */
 function today(){ try{ var L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"), t = day(); if(L.indexOf(t) < 0){ L.push(t); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
 function reset(){ raw = null; S = { v:{}, r:{} }; try{ localStorage.removeItem(KEY); }catch(e){} }
 
-window.LLKnow = { TWO:TWO, day:day, bare:bare, id:id, met:met, answer:answer, due:due, waiting:waiting, get:get, stage:stage, list:list, counts:counts, save:save, drop:drop, has:has, saved:saved, snap:snap, round:round, today:today, reset:reset };
+window.LLKnow = { TWO:TWO, mixed:mixed, fast:fast, day:day, bare:bare, id:id, met:met, answer:answer, due:due, waiting:waiting, get:get, stage:stage, list:list, counts:counts, save:save, drop:drop, has:has, saved:saved, snap:snap, round:round, today:today, reset:reset };
 })();

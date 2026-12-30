@@ -75,9 +75,9 @@ const LESSONS = {
   hero:"maiale", nextId:"zanzare" },
   phrases: [["non sono d'accordo", "Non sono d'accordo."], ["e tu, che cosa pensi", "E tu, che cosa pensi?"], ["che idea furba", "Che idea furba!"], ["hanno la febbre", "Ho la febbre."], ["hanno un'idea", "Ho un'idea!"], ["sta bene", "Sto bene."]],
   warm: [
-  { it:"il maiale", en:"the pig", c:["#d9819a","#b8607b","#934a61"] },
-  { it:"la fattoria", en:"the farm", c:["#6f9a4a","#527a35","#3e5e28"] },
-  { it:"ammalarsi", en:"to get ill", c:["#c0503a","#94392a","#742d21"] },
+  { it:"il maiale", en:"the pig", ex:"Il *maiale* mangia tutto.|The pig eats everything.", c:["#d9819a","#b8607b","#934a61"] },
+  { it:"la fattoria", en:"the farm", ex:"Nella *fattoria* ci sono dieci mucche.|There are ten cows on the farm.", c:["#6f9a4a","#527a35","#3e5e28"] },
+  { it:"ammalarsi", en:"to get ill", ex:"Con questo freddo è facile *ammalarsi*.|In this cold it's easy to get ill.", c:["#c0503a","#94392a","#742d21"] },
   { it:"la porta", en:"the door", c:["#a0724a","#7d5636","#5f4128"] }
 ],
   spots: [],
@@ -135,10 +135,10 @@ zanzare: {
     hero:"zanzara", nextId:"lupi" },
   phrases: [["per ora", "Per ora."], ["di solito", "Di solito, sì."], ["attenzione", "Attenzione!"], ["fa paura", "Fa paura!"], ["non c'è più", "Non c'è più."]],
   warm: [
-    { it:"la zanzara", en:"the mosquito", c:["#4a5a6b","#36434f","#28323b"] },
-    { it:"la gabbia", en:"the cage", c:["#8a8278","#6b645c","#504b45"] },
-    { it:"la malattia", en:"the disease", c:["#c0503a","#94392a","#742d21"] },
-    { it:"scomparire", en:"to disappear", c:["#6a52a3","#523e82","#3d2e61"] }
+    { it:"la zanzara", en:"the mosquito", ex:"C'è una *zanzara* in camera!|There's a mosquito in the bedroom!", c:["#4a5a6b","#36434f","#28323b"] },
+    { it:"la gabbia", en:"the cage", ex:"L'uccello non è più nella *gabbia*.|The bird is no longer in the cage.", c:["#8a8278","#6b645c","#504b45"] },
+    { it:"la malattia", en:"the disease", ex:"L'influenza è una *malattia* comune.|The flu is a common illness.", c:["#c0503a","#94392a","#742d21"] },
+    { it:"scomparire", en:"to disappear", ex:"Il mago fa *scomparire* il coniglio.|The magician makes the rabbit disappear.", c:["#6a52a3","#523e82","#3d2e61"] }
   ],
   spots: [],
   steps: [
@@ -200,7 +200,7 @@ lupi: {
   phrases: [["ho un po' paura", "Ho un po' paura."], ["forse", "Forse."], ["è giusto", "Non è giusto!"], ["non c'è più", "Non c'è più."], ["si può", "Si può?"]],
   warm: [
     { it:"il lupo", en:"the wolf", c:["#6b7480","#4f5762","#3b4149"] },
-    { it:"il cucciolo", en:"the pup, the puppy", c:["#c9a06a","#a37e4c","#7f6138"] },
+    { it:"il cucciolo", en:"the pup, the puppy", ex:"Il *cucciolo* gioca con la scarpa.|The puppy is playing with the shoe.", c:["#c9a06a","#a37e4c","#7f6138"] },
     { it:"bianco", en:"white", c:["#9aa6b2","#7a8692","#5e6873"] },
     { it:"tornare", en:"to come back", c:["#3f7fbf","#2a5f99","#214a78"] }
   ],
@@ -261,10 +261,10 @@ gemelle: {
     hero:"embrione", nextId:"decide" },
   phrases: [["stanno bene", "Sto bene."], ["per sempre", "Per sempre!"], ["è sicura", "È sicuro?"], ["è una domanda difficile", "È una domanda difficile."], ["chi decide", "Chi decide?"], ["si può", "Si può?"]],
   warm: [
-    { it:"l'embrione", en:"the embryo", c:["#d07a9a","#a8587a","#86455f"] },
-    { it:"le gemelle", en:"the twin girls", c:["#e0a03a","#b47d1d","#8f6214"] },
-    { it:"la prigione", en:"the prison", c:["#5e6873","#47505a","#353c44"] },
-    { it:"nascere", en:"to be born", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"l'embrione", en:"the embryo", ex:"L'*embrione* cresce ogni giorno.|The embryo grows every day.", c:["#d07a9a","#a8587a","#86455f"] },
+    { it:"le gemelle", en:"the twin girls", ex:"Le *gemelle* hanno lo stesso vestito.|The twin girls have the same dress.", c:["#e0a03a","#b47d1d","#8f6214"] },
+    { it:"la prigione", en:"the prison", ex:"Il ladro è in *prigione*.|The thief is in prison.", c:["#5e6873","#47505a","#353c44"] },
+    { it:"nascere", en:"to be born", ex:"Il bambino sta per *nascere*.|The baby is about to be born.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [
@@ -322,9 +322,9 @@ decide: {
   phrases: [["non ho ancora deciso", "Non ho ancora deciso."], ["alla prossima", "Alla prossima!"], ["chi paga", "Chi paga?"], ["per esempio", "Per esempio?"], ["fare male", "Mi fa male!"], ["è sicuro", "È sicuro?"]],
   warm: [
     { it:"decidere", en:"to decide", c:["#3f6fa3","#2a5079","#203e5e"] },
-    { it:"la regola", en:"the rule", c:["#8a5aa6","#6a4382","#503263"] },
-    { it:"giusto", en:"right, fair", c:["#4f9a5a","#2f7240","#245a32"] },
-    { it:"vietare", en:"to ban", c:["#c0503a","#94392a","#742d21"] }
+    { it:"la regola", en:"the rule", ex:"Questa *regola* è facile.|This rule is easy.", c:["#8a5aa6","#6a4382","#503263"] },
+    { it:"giusto", en:"right, fair", ex:"Il prezzo è *giusto*.|The price is fair.", c:["#4f9a5a","#2f7240","#245a32"] },
+    { it:"vietare", en:"to ban", ex:"Vogliono *vietare* le macchine in centro.|They want to ban cars in the centre.", c:["#c0503a","#94392a","#742d21"] }
   ],
   spots: [],
   steps: [

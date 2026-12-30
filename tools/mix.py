@@ -7,7 +7,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 CODE = r'''
 var window=this,_s={},localStorage={getItem:k=>k in _s?_s[k]:null,setItem:(k,v)=>{_s[k]=String(v)},removeItem:k=>{delete _s[k]}};
-["ll-know","ll-core","ll-grammar","ll-mix"].forEach(f=>load("lessons/shared/"+f+".js"));
+["ll-know","ll-core","ll-grammar","ll-sentences","ll-mix"].forEach(f=>load("lessons/shared/"+f+".js"));
 var M=LLMix,K=LLKnow,bad={},n=0;
 function no(ok,msg){ n++; if(!ok) bad[msg]=(bad[msg]||0)+1; }
 var ALL=M.all(), IDS=[...new Set([].concat(...ALL.map(s=>s.ids)))];
@@ -34,7 +34,7 @@ for(var L=0;L<240;L++){ var share=[.25,.5,.8,1][L%4], top=[1,2,3][L%3], only=L%5
     else if(x.fmt==="errore"){ no(M.grade(x,x.ok).ok&&!M.grade(x,x.ok?0:1).ok,"errore, "+what); no(!M.good(x.toks.join(" ")),"the mistake is good Italian: "+x.toks.join(" ")); }
     else { var a=x.fmt==="scrivi"?x.answer:x.s.it, g=M.grade(x,a); no(g.ok&&!g.slip&&g.parts.length===x.asks.length&&g.parts.every(p=>p.ok),"right answer is not right, "+what); no(!M.grade(x,"").ok&&!M.grade(x,"banana").ok,"nonsense is right, "+what); x.s.also.forEach(t=>{ if(x.fmt!=="scrivi"&&x.fmt!=="detta") no(M.grade(x,t).ok,"other good answer is wrong: "+t); });
       if(x.tiles){ var T=x.tiles.map(t=>t.replace("’","'")); no(x.s.toks.every(t=>T.includes(t.t)),"a tile is missing, "+what); } }
-    if(k<3){ var ag=M.again(x.asks[0],x); if(ag) no(ag.s.it!==x.s.it&&ag.asks.includes(x.asks[0]),"comes back wrong, "+what); }
+    if(k<3){ var ag=M.about(x.asks[0],{min:x.hard,free:1,used:new Set([x.s.it])}); if(ag) no(ag.s.it!==x.s.it&&ag.asks.includes(x.asks[0])&&ag.hard>=x.hard,"comes back wrong, "+what); }
     if(x.back) no(r.slice(0,k-2).some(y=>y.s.it===x.s.it),"both ways too soon, "+what); });
   no(Object.keys(steps).length<2,"two new grammar steps in one round"); }
 /* each part by itself */

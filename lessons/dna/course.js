@@ -75,10 +75,10 @@ const LESSONS = {
   hero:"coverCastello", nextId:"lettere" },
   phrases: [["nessuno lo sa", "Nessuno lo sa."], ["ma dove", "Ma dove?"], ["è vero", "È vero!"], ["guarda", "Guarda!"], ["a volte", "A volte."], ["non lo sa", "Non lo so."]],
   warm: [
-  { it:"il corpo", en:"the body", c:["#3f9a7a","#2a7258","#1f5a45"] },
-  { it:"la cellula", en:"the cell", c:["#4f86c6","#2f5f99","#244a78"] },
-  { it:"il castello", en:"the castle", c:["#8a6a4a","#6b4f34","#523c27"] },
-  { it:"la scoperta", en:"the discovery", c:["#d08a3a","#a8661f","#864f16"] }
+  { it:"il corpo", en:"the body", ex:"Il *corpo* ha bisogno di acqua.|The body needs water.", c:["#3f9a7a","#2a7258","#1f5a45"] },
+  { it:"la cellula", en:"the cell", ex:"La *cellula* è piccolissima.|The cell is tiny.", c:["#4f86c6","#2f5f99","#244a78"] },
+  { it:"il castello", en:"the castle", ex:"Il *castello* è sulla collina.|The castle is on the hill.", c:["#8a6a4a","#6b4f34","#523c27"] },
+  { it:"la scoperta", en:"the discovery", ex:"È una *scoperta* importante.|It's an important discovery.", c:["#d08a3a","#a8661f","#864f16"] }
 ],
   spots: [],
   steps: [
@@ -146,9 +146,9 @@ lettere: {
   phrases: [["facile da ricordare", "Facile da ricordare!"], ["come lo sappiamo", "Come lo sai?"], ["vanno bene", "Va bene!"], ["una scala", "Dove sono le scale?"], ["quasi ogni", "Quasi ogni giorno."]],
   warm: [
     { it:"la lettera", en:"the letter", c:["#3f9a5a","#2a7240","#1f5a32"] },
-    { it:"la coppia", en:"the pair", c:["#d9534f","#a83a36","#86302c"] },
+    { it:"la coppia", en:"the pair", ex:"Compro una *coppia* di candele.|I'm buying a pair of candles.", c:["#d9534f","#a83a36","#86302c"] },
     { it:"il libro", en:"the book", c:["#3f7fbf","#2a5f99","#214a78"] },
-    { it:"il miliardo", en:"the billion", c:["#e0a03a","#b47d1d","#8f6214"] }
+    { it:"il miliardo", en:"the billion", ex:"Un *miliardo* ha nove zeri.|A billion has nine zeros.", c:["#e0a03a","#b47d1d","#8f6214"] }
   ],
   spots: [],
   steps: [
@@ -214,10 +214,10 @@ elica: {
     hero:"coverElica", nextId:"ricetta" },
   phrases: [["è troppo piccolo", "È troppo piccolo."], ["non lo sa", "Non lo so."], ["non si vede", "Non si vede."], ["la chiave", "La chiave, per favore."], ["mi gira la testa", "Mi gira la testa!"]],
   warm: [
-    { it:"la scala", en:"the staircase, the ladder", c:["#8a5aa6","#663f7d","#4f3061"] },
+    { it:"la scala", en:"the staircase, the ladder", ex:"Il gatto dorme sulla *scala*.|The cat is sleeping on the staircase.", c:["#8a5aa6","#663f7d","#4f3061"] },
     { it:"la foto", en:"the photo", c:["#3f7fa3","#1d4a6b","#163a55"] },
-    { it:"la forma", en:"the shape", c:["#3f9a7a","#2a7258","#1f5a45"] },
-    { it:"la scienziata", en:"the scientist (woman)", c:["#d0603a","#a8432a","#86331f"] }
+    { it:"la forma", en:"the shape", ex:"La torta ha la *forma* di un cuore.|The cake has the shape of a heart.", c:["#3f9a7a","#2a7258","#1f5a45"] },
+    { it:"la scienziata", en:"the scientist (woman)", ex:"La *scienziata* beve il terzo caffè.|The scientist is drinking her third coffee.", c:["#d0603a","#a8432a","#86331f"] }
   ],
   spots: [],
   steps: [
@@ -292,10 +292,10 @@ ricetta: {
     hero:"coverRicetta", nextId:"errore" },
   phrases: [["per esempio", "Per esempio?"], ["a che cosa servono", "A che cosa serve?"], ["è uguale", "È uguale."], ["alla volta", "Uno alla volta!"], ["vuol dire", "Che vuol dire?"], ["lo sai", "Lo sai?"]],
   warm: [
-    { it:"la ricetta", en:"the recipe", c:["#d9663f","#a8432a","#86331f"] },
-    { it:"il gene", en:"the gene", c:["#3f9a5a","#2a7240","#1f5a32"] },
-    { it:"la proteina", en:"the protein", c:["#4f86c6","#2f5f99","#244a78"] },
-    { it:"simile", en:"similar", c:["#8a5aa6","#663f7d","#4f3061"] }
+    { it:"la ricetta", en:"the recipe", ex:"Mi dai la *ricetta* della torta?|Can you give me the recipe for the cake?", c:["#d9663f","#a8432a","#86331f"] },
+    { it:"il gene", en:"the gene", ex:"Studiamo un *gene* molto raro.|We're studying a very rare gene.", c:["#3f9a5a","#2a7240","#1f5a32"] },
+    { it:"la proteina", en:"the protein", ex:"Questa *proteina* è molto importante.|This protein is very important.", c:["#4f86c6","#2f5f99","#244a78"] },
+    { it:"simile", en:"similar", ex:"Il tuo cappotto è *simile* al mio.|Your coat is similar to mine.", c:["#8a5aa6","#663f7d","#4f3061"] }
   ],
   spots: [],
   steps: [
@@ -370,9 +370,9 @@ errore: {
   phrases: [["che cosa succede", "Che cosa succede?"], ["di solito", "Di solito, sì."], ["fanno male", "Mi fa male!"], ["a volte", "A volte."], ["è vero", "È vero!"], ["è un'altra storia", "È un'altra storia!"]],
   warm: [
     { it:"l'errore", en:"the mistake", c:["#d9534f","#a83a36","#86302c"] },
-    { it:"il sangue", en:"the blood", c:["#b3261e","#86190f","#6b140c"] },
-    { it:"la malattia", en:"the illness", c:["#7a5aa6","#563c7d","#432f61"] },
-    { it:"correggere", en:"to correct", c:["#3f9a7a","#2a7258","#1f5a45"] }
+    { it:"il sangue", en:"the blood", ex:"Il *sangue* è rosso.|Blood is red.", c:["#b3261e","#86190f","#6b140c"] },
+    { it:"la malattia", en:"the illness", ex:"L'influenza è una *malattia* comune.|The flu is a common illness.", c:["#7a5aa6","#563c7d","#432f61"] },
+    { it:"correggere", en:"to correct", ex:"Devo *correggere* questa frase.|I have to correct this sentence.", c:["#3f9a7a","#2a7258","#1f5a45"] }
   ],
   spots: [],
   steps: [

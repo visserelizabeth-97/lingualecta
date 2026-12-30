@@ -1,5 +1,5 @@
 /* LinguaLecta: exercises that COMBINE words, phrases and grammar the learner has already met (lessons/shared/ll-mix.js).
-   NOT USED BY ANY PAGE YET. It waits until the design page of the exercises is approved. Test: python3 tools/mix.py
+   Used by ll-make.js, which makes the questions for Practise and the scenes. Test: python3 tools/mix.py
 
    How it works
    1  Sentences are BUILT, not cut up. A frame ("Quanto costa" + the thing) is filled with words from the lists below.
@@ -13,7 +13,7 @@
    LLMix.round({ n, kinds, step })   n exercises, from easy to hard. kinds = only these formats (LLMix.HEAR = only listening). step = the grammar step to follow
    LLMix.grade(item, given)          { ok, slip, parts:[{ id, ok }], fix, hint }. given = the text, or the number of the option or word that was tapped
    LLMix.session()                   .answer(item, given) grades AND writes to the memory (ll-know.js). One session per round
-   LLMix.again(id, item)             another, easier exercise about the part that went wrong
+   LLMix.about(id, { min, max })     one exercise about this word, phrase or step, together with other things that are known
    LLMix.add([{ it, en }])           sentences of a course, only for listening
    LLMix.all() · eligible()          every sentence · the ones this learner can have now
 
@@ -198,7 +198,7 @@ function build() {
     const s = { it, en, f, toks, is, end: o.end || ".", p: o.p || "", also: o.also || [], ids: uniq([].concat(...toks.map(tags))) }; [it].concat(s.also).forEach(x => SAY[plain(x)] = s); ALL.push(s); });
   N.forEach(n => [n.it, n.pl].forEach(x => { if (x) FORMS[plain(x)] = n.id || "~"; })); A.forEach(x => Object.values(x.f).forEach(y => FORMS[plain(y)] = x.id)); V.forEach(v => ["it", "io", "tu", "lui", "loro"].forEach(k => FORMS[plain(v[k])] = v.id));
   C.WORDS.forEach(x => [x.it, x.form].forEach(y => { const k = plain(y); if (!FORMS[k]) FORMS[k] = x.id; }));
-  C.WORDS.forEach(x => story({ it: x.ex, en: x.exEn }, x.id)); extra.forEach(x => story(x)); return ALL; }
+  C.WORDS.forEach(x => story({ it: x.ex, en: x.exEn }, x.id)); if (window.LLSentences) window.LLSentences.ALL.forEach(x => story(x, Object.keys(x.at)[0])); extra.forEach(x => story(x)); return ALL; }
 /* every id a word needs */
 function tags(x) { return [x.w, x.p].filter(Boolean).concat(Object.keys(x.g || {}).map(i => "g:" + i)); }
 
@@ -280,12 +280,12 @@ const HARD = { completa: 1, ascolta: 1, senti: 2, errore: 2, ordina: 2, componi:
 const HEAR = ["senti", "ascolta", "componi", "detta"];
 
 /* ---------- a round ---------- */
-function setup(o) { o = Object.assign({ n: 6, stage: K.stage, get: K.get }, o); const t = K.day(), memo = {};
+function setup(o, keep) { o = Object.assign({ n: 6, stage: K.stage, get: K.get }, o); const t = K.day(), memo = {};
   /* what needs it most: a mistake, then what is due, then what is on its way */
   o.want = i => i in memo ? memo[i] : memo[i] = (() => { const r = o.get(i), n = o.stage(i); return !r ? 0 : r.x ? 5 : r.t && r.t <= t ? 3 : n < 3 ? 1.2 : .3; })();
   o.need = L => L.reduce((a, i) => a + o.want(i), 0);
   if (o.step) o.step = "g:" + o.step.replace(/^g:/, "");
-  else { const L = K.list("g").map(x => x.id).filter(i => build().some(s => s.ids.includes(i))); o.step = mix(L).sort((a, b) => o.want(b) - o.want(a))[0] || ""; }
+  else if (!keep) { const L = K.list("g").map(x => x.id).filter(i => build().some(s => s.ids.includes(i))); o.step = mix(L).sort((a, b) => o.want(b) - o.want(a))[0] || ""; }
   return o; }
 function level(s, o) { return Math.min(...active(s, o).map(o.stage)); }
 /* how hard this one may be: never typing something you have only just met */
@@ -307,9 +307,12 @@ function round(o) { o = setup(o); const L = eligible(o), out = [], seen = {}, fr
     if (x.fmt === "detta" && left > 3 && cap3(x.s, o) > 2 && x.s.f !== "story" && !o.kinds) back.push({ s: x.s, at });
     if (x.hard > 2) typed++; used[x.s.it] = 1; frame[x.s.f] = (frame[x.s.f] || 0) + 1; x.asks.forEach(i => seen[i] = (seen[i] || 0) + 1); out.push(x); }
   return out; }
-/* the part that went wrong, once more: another sentence, one step easier */
-function again(id, item, o) { o = setup(Object.assign({ step: id[0] === "g" ? id : "" }, o)); const L = mix(eligible(o).filter(s => s.ids.includes(id) && s.it !== item.s.it)).sort((a, b) => (a.f === item.s.f) - (b.f === item.s.f));
-  for (const s of L) for (const f of mix(Object.keys(HARD)).filter(f => HARD[f] <= Math.max(1, item.hard - 1)).sort((a, b) => (a === item.fmt) - (b === item.fmt))) { const x = MAKE[f](s, o); if (x && x.asks.includes(id)) { x.hard = HARD[f]; x.once = true; return x; } }
+/* one exercise about one thing, in a sentence with other things the learner knows. o = { min, max: how hard, step: the grammar of this round, used: Set of sentences that were there already,
+   cost(fmt): what we would rather not have, also: another id that should be in it, free: a mistake comes back, so it may be as hard as it was } */
+function about(id, o) { o = setup(Object.assign({ min: 1, max: 3, cost: () => 0, used: new Set() }, o, { step: id[0] === "g" ? id : o.step || "" }), true);
+  const L = mix(eligible(o).filter(s => s.ids.includes(id) && !o.used.has(s.it))).slice(0, 60).sort((a, b) => (o.also ? b.ids.includes(o.also) - a.ids.includes(o.also) : 0) || o.need(b.ids) - o.need(a.ids)).slice(0, 14);
+  const F = mix(Object.keys(HARD)).filter(f => HARD[f] >= o.min && HARD[f] <= o.max && o.cost(f) < 50).sort((a, b) => o.cost(a) - o.cost(b));
+  for (const f of F) for (const s of L) { if (!o.free && HARD[f] > cap3(s, o) && f !== "scrivi") continue; const x = MAKE[f](s, o); if (x && x.asks.includes(id) && (o.free || ripe(x, o))) { x.hard = HARD[f]; return x; } }
   return null; }
 
 /* ---------- looking at an answer ---------- */
@@ -352,5 +355,5 @@ function session() { const T = {}; return { answer(item, given) { const r = grad
   r.parts.forEach(p => { if (p.id[0] !== "g") return say(p.id, p.ok); const t = T[p.id] = T[p.id] || { y: 0, n: 0 }; if (!p.ok) { t.n++; return say(p.id, false); } t.y++; if (t.y > 1 && t.y >= 3 * t.n) say(p.id, true); }); return r; } }; }
 
 function add(L) { extra = extra.concat(L); ALL = null; }
-window.LLMix = { round, again, grade, session, add, all: build, eligible, make: (f, s, o) => MAKE[f](s, setup(o)), good: t => (build(), good(t)), HEAR, HARD, FORMATS: Object.keys(HARD), NOUNS: N, ADJ: A, VERBS: V };
+window.LLMix = { round, about, grade, session, add, all: build, eligible, make: (f, s, o) => MAKE[f](s, setup(o)), good: t => (build(), good(t)), HEAR, HARD, FORMATS: Object.keys(HARD), NOUNS: N, ADJ: A, VERBS: V };
 })();

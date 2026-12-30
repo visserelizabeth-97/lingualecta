@@ -78,7 +78,7 @@ const LESSONS = {
   phrases: [["prendo solo il pane, grazie", "Prendo solo il pane, grazie."], ["è mattina presto", "È presto!"], ["piove", "Piove!"], ["a mezzogiorno", "Ci vediamo a mezzogiorno!"], ["a casa", "Sono a casa."]],
   warm: [
   { it:"il pane", en:"the bread", c:["#c98a3a","#a06a26","#7d521c"] },
-  { it:"il fornaio", en:"the baker", c:["#b5532e","#8c3c1f","#6e2f18"] },
+  { it:"il fornaio", en:"the baker", ex:"Il *fornaio* si alza alle tre.|The baker gets up at three.", c:["#b5532e","#8c3c1f","#6e2f18"] },
   { it:"la strada", en:"the street", c:["#7d7468","#5f584f","#47423b"] },
   { it:"la pietra", en:"the stone", c:["#6b7480","#4f5762","#3b4149"] }
 ],
@@ -148,10 +148,10 @@ muri: {
     hero:"coverMuri", nextId:"anfiteatro" },
   phrases: [["più o meno", "Più o meno."], ["fino a tardi", "Fino a tardi!"], ["a volte", "A volte."], ["forse", "Forse."], ["lo sai", "Lo sai?"]],
   warm: [
-    { it:"il muro", en:"the wall", c:["#b5532e","#8c3c1f","#6e2f18"] },
-    { it:"la scritta", en:"the writing, the inscription", c:["#c0392b","#962d22","#73231a"] },
-    { it:"votare", en:"to vote", c:["#3f6fa3","#2a5079","#203e5e"] },
-    { it:"il messaggio", en:"the message", c:["#8a5aa6","#6a4382","#503263"] }
+    { it:"il muro", en:"the wall", ex:"C'è una foto sul *muro*.|There's a photo on the wall.", c:["#b5532e","#8c3c1f","#6e2f18"] },
+    { it:"la scritta", en:"the writing, the inscription", ex:"Non riesco a leggere la *scritta*.|I can't read the writing.", c:["#c0392b","#962d22","#73231a"] },
+    { it:"votare", en:"to vote", ex:"Domenica andiamo a *votare*.|On Sunday we're going to vote.", c:["#3f6fa3","#2a5079","#203e5e"] },
+    { it:"il messaggio", en:"the message", ex:"Ho un *messaggio* per te.|I have a message for you.", c:["#8a5aa6","#6a4382","#503263"] }
   ],
   spots: [],
   steps: [
@@ -209,10 +209,10 @@ anfiteatro: {
     hero:"amphi", nextId:"vesuvio" },
   phrases: [["andiamo a vederli", "Andiamo a vedere!"], ["in fondo", "In fondo a destra."], ["senti", "Senti!"], ["vicina", "È qui vicino?"], ["prima", "Prima tu!"]],
   warm: [
-    { it:"il gladiatore", en:"the gladiator", c:["#9a6b3a","#7a5229","#5d3e1f"] },
-    { it:"l'anfiteatro", en:"the amphitheatre", c:["#b5532e","#8c3c1f","#6e2f18"] },
-    { it:"combattere", en:"to fight", c:["#c0392b","#962d22","#73231a"] },
-    { it:"la rissa", en:"the brawl, the riot", c:["#5e6873","#47505a","#353c44"] }
+    { it:"il gladiatore", en:"the gladiator", ex:"Nel film c'è un *gladiatore*.|There's a gladiator in the film.", c:["#9a6b3a","#7a5229","#5d3e1f"] },
+    { it:"l'anfiteatro", en:"the amphitheatre", ex:"Questo *anfiteatro* è molto grande.|This amphitheatre is very big.", c:["#b5532e","#8c3c1f","#6e2f18"] },
+    { it:"combattere", en:"to fight", ex:"Due galli vogliono *combattere*.|Two roosters want to fight.", c:["#c0392b","#962d22","#73231a"] },
+    { it:"la rissa", en:"the brawl, the riot", ex:"C'è una *rissa* davanti al bar.|There's a brawl in front of the bar.", c:["#5e6873","#47505a","#353c44"] }
   ],
   spots: [],
   steps: [
@@ -272,9 +272,9 @@ vesuvio: {
   phrases: [["verso mezzogiorno", "Verso mezzogiorno."], ["dall'altra parte", "Dall'altra parte!"], ["forse", "Forse."], ["cambia tutto", "Cambia tutto!"]],
   warm: [
     { it:"il vulcano", en:"the volcano", c:["#c0503a","#94392a","#742d21"] },
-    { it:"la cenere", en:"the ash", c:["#7d7468","#5f584f","#47423b"] },
-    { it:"la nuvola", en:"the cloud", c:["#6b7a86","#505c66","#3c454d"] },
-    { it:"scappare", en:"to run away, to escape", c:["#3f6fa3","#2a5079","#203e5e"] }
+    { it:"la cenere", en:"the ash", ex:"Nel camino c'è la *cenere*.|There's ash in the fireplace.", c:["#7d7468","#5f584f","#47423b"] },
+    { it:"la nuvola", en:"the cloud", ex:"Una *nuvola* grigia copre il sole.|A grey cloud is covering the sun.", c:["#6b7a86","#505c66","#3c454d"] },
+    { it:"scappare", en:"to run away, to escape", ex:"Il gatto vuole *scappare*.|The cat wants to run away.", c:["#3f6fa3","#2a5079","#203e5e"] }
   ],
   spots: [],
   steps: [
@@ -337,10 +337,10 @@ calchi: {
     hero:"coverCalchi", nextId:"scavi" },
   phrases: [["che cosa resta", "Che cosa resta?"], ["strani", "Che strano!"], ["un'altra cosa", "È un'altra cosa."], ["come noi", "Come noi!"]],
   warm: [
-    { it:"il gesso", en:"the plaster", c:["#9aa6b2","#7a8692","#5e6873"] },
-    { it:"il buco", en:"the hole", c:["#5e4128","#47301d","#352315"] },
-    { it:"la forma", en:"the shape", c:["#8a5aa6","#6a4382","#503263"] },
-    { it:"l'archeologo", en:"the archaeologist", c:["#a0724a","#7d5636","#5f4128"] }
+    { it:"il gesso", en:"the plaster", ex:"La statua è di *gesso*.|The statue is made of plaster.", c:["#9aa6b2","#7a8692","#5e6873"] },
+    { it:"il buco", en:"the hole", ex:"Ho un *buco* nel calzino.|I have a hole in my sock.", c:["#5e4128","#47301d","#352315"] },
+    { it:"la forma", en:"the shape", ex:"La torta ha la *forma* di un cuore.|The cake has the shape of a heart.", c:["#8a5aa6","#6a4382","#503263"] },
+    { it:"l'archeologo", en:"the archaeologist", ex:"Un *archeologo* trova una moneta.|An archaeologist finds a coin.", c:["#a0724a","#7d5636","#5f4128"] }
   ],
   spots: [],
   steps: [
@@ -398,10 +398,10 @@ scavi: {
     hero:"via" },
   phrases: [["prendi il treno", "Prendo il treno."], ["più tardi", "Più tardi."], ["la prossima volta", "La prossima volta!"], ["ogni anno", "Ogni anno."], ["ti aspetta", "Ti aspetto!"]],
   warm: [
-    { it:"lo scavo", en:"the excavation, the dig", c:["#a0724a","#7d5636","#5f4128"] },
-    { it:"il re", en:"the king", c:["#c9a03a","#a07d26","#7d611c"] },
+    { it:"lo scavo", en:"the excavation, the dig", ex:"Allo *scavo* lavorano dieci persone.|Ten people are working at the dig.", c:["#a0724a","#7d5636","#5f4128"] },
+    { it:"il re", en:"the king", ex:"Il *re* vive in un castello.|The king lives in a castle.", c:["#c9a03a","#a07d26","#7d611c"] },
     { it:"il biglietto", en:"the ticket", c:["#3f7fbf","#2a5f99","#214a78"] },
-    { it:"il visitatore", en:"the visitor", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"il visitatore", en:"the visitor", ex:"Ogni *visitatore* riceve una mappa.|Every visitor gets a map.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [

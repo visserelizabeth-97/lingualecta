@@ -109,10 +109,10 @@ const LESSONS = {
   hero:"coverYogurt", nextId:"saline" },
   phrases: [["sembra impossibile", "Sembra impossibile!"], ["nessuno lo sa", "Nessuno lo sa."], ["sono un grande problema", "È un grande problema."], ["strano", "Che strano!"], ["vuol dire", "Che vuol dire?"], ["come fanno", "Come si fa?"]],
   warm: [
-  { it:"il virus", en:"the virus", c:["#7a5aa6","#563c7d","#432f61"] },
-  { it:"il batterio", en:"the bacterium", c:["#4f9a5a","#2f7240","#245a32"] },
+  { it:"il virus", en:"the virus", ex:"Il computer ha un *virus*!|The computer has a virus!", c:["#7a5aa6","#563c7d","#432f61"] },
+  { it:"il batterio", en:"the bacterium", ex:"Un *batterio* è molto piccolo.|A bacterium is very small.", c:["#4f9a5a","#2f7240","#245a32"] },
   { it:"la guerra", en:"the war", c:["#c0503a","#94392a","#742d21"] },
-  { it:"il nemico", en:"the enemy", c:["#3f6fa3","#2a5079","#203e5e"] }
+  { it:"il nemico", en:"the enemy", ex:"Il gatto è il *nemico* del topo.|The cat is the enemy of the mouse.", c:["#3f6fa3","#2a5079","#203e5e"] }
 ],
   spots: [],
   steps: [
@@ -180,9 +180,9 @@ saline: {
   phrases: [["finalmente", "Finalmente!"], ["molto strano", "Che strano!"], ["lontano", "È lontano?"], ["non lo sa", "Non lo so."], ["come funziona", "Come funziona?"]],
   warm: [
     { it:"il sale", en:"salt", c:["#d07a9a","#a8587a","#86455f"] },
-    { it:"ripetere", en:"to repeat", c:["#3f7fbf","#2a5f99","#214a78"] },
+    { it:"ripetere", en:"to repeat", ex:"Puoi *ripetere* la domanda?|Can you repeat the question?", c:["#3f7fbf","#2a5f99","#214a78"] },
     { it:"strano", en:"strange", c:["#7a5aa6","#563c7d","#432f61"] },
-    { it:"rosa", en:"pink", c:["#e07a8a","#b3576a","#8f4454"] }
+    { it:"rosa", en:"pink", ex:"Anna ha un cappello *rosa*.|Anna has a pink hat.", c:["#e07a8a","#b3576a","#8f4454"] }
   ],
   spots: [],
   steps: [
@@ -250,10 +250,10 @@ memoria: {
     hero:"fagi", nextId:"forbici" },
   phrases: [["come funziona", "Come funziona?"], ["non trovo mai i miei occhiali", "Non trovo i miei occhiali!"], ["è uguale", "È uguale."], ["un po'", "Un po'."], ["per tutti", "Per tutti!"], ["ricordano tutto", "Ricordo tutto!"]],
   warm: [
-    { it:"la memoria", en:"the memory", c:["#3f7fa3","#1d4a6b","#163a55"] },
-    { it:"tagliare", en:"to cut", c:["#c0503a","#94392a","#742d21"] },
+    { it:"la memoria", en:"the memory", ex:"Mio nonno ha una buona *memoria*.|My grandfather has a good memory.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+    { it:"tagliare", en:"to cut", ex:"Puoi *tagliare* il pane?|Can you cut the bread?", c:["#c0503a","#94392a","#742d21"] },
     { it:"riconoscere", en:"to recognise", c:["#4f9a5a","#2f7240","#245a32"] },
-    { it:"la copia", en:"the copy", c:["#d08a3a","#a8661f","#864f16"] }
+    { it:"la copia", en:"the copy", ex:"Faccio una *copia* della chiave.|I'm making a copy of the key.", c:["#d08a3a","#a8661f","#864f16"] }
   ],
   spots: [],
   steps: [
@@ -330,10 +330,10 @@ forbici: {
     hero:"coverForbici", nextId:"taglio" },
   phrases: [["è la prima volta", "È la prima volta."], ["fanno una passeggiata", "Facciamo una passeggiata?"], ["proprio lì", "Proprio lì!"], ["dove vuoi tu", "Dove vuoi tu!"], ["lo sai", "Lo sai?"], ["che cosa succede", "Che cosa succede?"]],
   warm: [
-    { it:"la guida", en:"the guide", c:["#3f9a7a","#2a7258","#1f5a45"] },
-    { it:"il premio", en:"the prize", c:["#d0a03a","#a87d1f","#866214"] },
+    { it:"la guida", en:"the guide", ex:"La *guida* parla italiano e inglese.|The guide speaks Italian and English.", c:["#3f9a7a","#2a7258","#1f5a45"] },
+    { it:"il premio", en:"the prize", ex:"Il primo *premio* è un viaggio.|The first prize is a trip.", c:["#d0a03a","#a87d1f","#866214"] },
     { it:"trovare", en:"to find", c:["#3f7fbf","#2a5f99","#214a78"] },
-    { it:"preciso", en:"precise", c:["#8a5aa6","#663f7d","#4f3061"] }
+    { it:"preciso", en:"precise", ex:"Il mio orologio è *preciso*.|My watch is precise.", c:["#8a5aa6","#663f7d","#4f3061"] }
   ],
   spots: [],
   steps: [
@@ -404,10 +404,10 @@ taglio: {
   hero:"coverTaglio", nextId:"victoria" },
   phrases: [["anche io", "Anche io!"], ["è proprio quello che vogliamo", "È proprio quello che voglio!"], ["non sempre", "Non sempre."], ["è difficile", "È difficile!"], ["di solito", "Di solito, sì."], ["in fretta", "Ho fretta!"]],
   warm: [
-  { it:"riparare", en:"to repair", c:["#1f8073","#16605a","#104a44"] },
-  { it:"la matita", en:"the pencil", c:["#e0a03a","#b47d1d","#8f6214"] },
-  { it:"la gomma", en:"the eraser", c:["#d07a9a","#a8587a","#86455f"] },
-  { it:"lo strumento", en:"the tool", c:["#3f6fa3","#2a5079","#203e5e"] }
+  { it:"riparare", en:"to repair", ex:"Devo *riparare* la bicicletta.|I have to repair the bicycle.", c:["#1f8073","#16605a","#104a44"] },
+  { it:"la matita", en:"the pencil", ex:"Scrivo con la *matita*.|I write with the pencil.", c:["#e0a03a","#b47d1d","#8f6214"] },
+  { it:"la gomma", en:"the eraser", ex:"Hai una *gomma*? Ho sbagliato.|Do you have an eraser? I made a mistake.", c:["#d07a9a","#a8587a","#86455f"] },
+  { it:"lo strumento", en:"the tool", ex:"Il martello è uno *strumento* utile.|The hammer is a useful tool.", c:["#3f6fa3","#2a5079","#203e5e"] }
 ],
   spots: [],
   steps: [
@@ -473,10 +473,10 @@ victoria: {
     hero:"sangue", nextId:"kj" },
   phrases: [["funziona", "Funziona!"], ["vuol dire", "Che vuol dire?"], ["in ospedale", "Dov'è l'ospedale?"], ["difficile", "È difficile!"], ["ecco il trucco", "Ecco il trucco!"]],
   warm: [
-    { it:"la cura", en:"the cure, the treatment", c:["#1f8073","#16605a","#104a44"] },
-    { it:"il paziente", en:"the patient", c:["#3f7fbf","#2a5f99","#214a78"] },
+    { it:"la cura", en:"the cure, the treatment", ex:"C'è una *cura* per il raffreddore?|Is there a cure for the common cold?", c:["#1f8073","#16605a","#104a44"] },
+    { it:"il paziente", en:"the patient", ex:"Il *paziente* aspetta il medico.|The patient is waiting for the doctor.", c:["#3f7fbf","#2a5f99","#214a78"] },
     { it:"il dolore", en:"the pain", c:["#c0503a","#94392a","#742d21"] },
-    { it:"guarire", en:"to get better, to heal", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"guarire", en:"to get better, to heal", ex:"Voglio *guarire* presto.|I want to get better soon.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [
@@ -542,8 +542,8 @@ kj: {
   warm: [
     { it:"il bambino", en:"the child, the baby", c:["#e0a03a","#b47d1d","#8f6214"] },
     { it:"raro", en:"rare", c:["#8a5aa6","#663f7d","#4f3061"] },
-    { it:"il fegato", en:"the liver", c:["#a8432a","#86331f","#6b2818"] },
-    { it:"su misura", en:"made to measure", c:["#1f8073","#16605a","#104a44"] }
+    { it:"il fegato", en:"the liver", ex:"Troppo vino fa male al *fegato*.|Too much wine is bad for the liver.", c:["#a8432a","#86331f","#6b2818"] },
+    { it:"su misura", en:"made to measure", ex:"Luca ha un vestito *su misura*.|Luca has a made-to-measure suit.", c:["#1f8073","#16605a","#104a44"] }
   ],
   spots: [],
   steps: [
@@ -610,10 +610,10 @@ piatto: {
     hero:"pomodori" },
   phrases: [["andiamo piano", "Andiamo piano."], ["secondo te", "Secondo te?"], ["è sicuro", "È sicuro?"], ["sono d'accordo", "Sono d'accordo."], ["chi decide", "Chi decide?"]],
   warm: [
-    { it:"il pomodoro", en:"the tomato", c:["#d0503a","#a8392a","#86301f"] },
+    { it:"il pomodoro", en:"the tomato", ex:"Metto un *pomodoro* nel panino.|I'm putting a tomato in the sandwich.", c:["#d0503a","#a8392a","#86301f"] },
     { it:"il mercato", en:"the market", c:["#d08a3a","#a8661f","#864f16"] },
     { it:"la legge", en:"the law", c:["#3f6fa3","#2a5079","#203e5e"] },
-    { it:"comprare", en:"to buy", c:["#4f9a5a","#2f7240","#245a32"] }
+    { it:"comprare", en:"to buy", ex:"Devo *comprare* il latte.|I have to buy milk.", c:["#4f9a5a","#2f7240","#245a32"] }
   ],
   spots: [],
   steps: [

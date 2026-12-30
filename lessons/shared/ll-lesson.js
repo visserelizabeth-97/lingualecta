@@ -1268,6 +1268,8 @@ function slotScore(st, a){
 /* a word from the four cards, with a short sentence of this lesson, for the day it comes back in Practise */
 function warmExtra(w){
   const b = LLKnow.bare(w.it), P = PRACTICE[LESSON.id], x = { c:APP_ID };
+  /* a neutral sentence of its own (warm: ex): the only kind that Practise and the scenes use */
+  if(w.ex){ const p = w.ex.split("|"), form = /\*([^*]+)\*/.exec(p[0])[1]; return Object.assign(x, { ex:p[0].replace(/\*/g, ""), exEn:p[1], form, cue:w.en, nt:1 }); }
   const s = P && P.sents.find(s=>LLKnow.bare(s.gap)===b); if(s) return Object.assign(x, { ex:s.it, exEn:s.en, form:s.gap, cue:w.en });
   storyLines(RAW_STEPS || STEPS).some(l=>{ const t = l.it.split(/\s+/), k = t.findIndex(f=>LLKnow.bare(f.replace(/[.,!?:;]+$/, ""))===b); if(k < 0 || t.length > 10) return false; Object.assign(x, { ex:l.it, exEn:l.en, form:t[k].replace(/[.,!?:;]+$/, ""), cue:w.en }); return true; });
   return x;

@@ -111,7 +111,7 @@ class Ex {
       if(++this.tries > 1) return end(false, false, this.given || v, Object.assign(r, { best:"" })); this.given = v; inp.classList.add("noo"); f.querySelectorAll(".x-why").forEach(x => x.remove()); f.insertBefore(this.hint(r.hint || hintFor(v, r, o)), ck); inp.oninput = () => inp.classList.remove("noo"); inp.focus({ preventScroll:true }); if(this.o.moved) this.o.moved(); };
     sh.onclick = () => { if(o.example){ inp.placeholder = o.example; inp.value = ""; sh.remove(); return; } end(false, false, this.given || inp.value.trim(), { best:"" }); }; if(this.o.live !== false && !/Mobi|Android/i.test(navigator.userAgent)) setTimeout(() => { try{ inp.focus({ preventScroll:true }); }catch(e){} }, 80); return f; }
   /* put in order. o = { tiles, target, end } */
-  build(o){ const need = o.target.split(/\s+/), L = this.add('<div class="x-line" aria-label="Your sentence"></div>'), B = this.add('<div class="x-bank"></div>'), sh = this.add('<button type="button" class="x-sb">Show the answer</button>'), same = (a, b) => A.plain(a) === A.plain(b); let at = [], busy = false; const seen = [o.target, ...(o.alt || [])];
+  build(o){ const need = o.need || o.target.split(/\s+/), L = this.add('<div class="x-line" aria-label="Your sentence"></div>'), B = this.add('<div class="x-bank"></div>'), sh = this.add('<button type="button" class="x-sb">Show the answer</button>'), same = (a, b) => A.plain(a) === A.plain(b); let at = [], busy = false; const seen = [o.target, ...(o.alt || [])];
     const bs = o.tiles.map((t, k) => { const b = el(`<button type="button" class="x-t" lang="it">${esc(t)}</button>`); b.onclick = () => { if(busy || this.over || at.includes(k) || at.length >= need.length) return; at.push(k); if(!o.silent) this.say(strip(t)); draw(); if(at.length === need.length) test(); }; B.append(b); return b; });
     const draw = cls => { L.innerHTML = ""; at.forEach((k, i) => { const b = el(`<button type="button" class="x-t ${cls ? cls(i) : ""}" lang="it">${esc(o.tiles[k])}</button>`); b.onclick = () => { if(busy || this.over) return; at = at.filter(x => x !== k); draw(); }; L.append(b); }); bs.forEach((b, k) => { b.classList.toggle("used", at.includes(k)); b.disabled = at.includes(k); }); };
     const end = (ok, first, given) => { B.remove(); sh.remove(); const T = ok ? at.map(k => o.tiles[k]) : need; L.innerHTML = T.map(t => `<span class="x-t ${ok ? "yes" : ""}" lang="it">${tap(t)}</span>`).join(""); this.finish({ ok, first, given, say:o.target, kind:ok ? "" : "Almost! This is the right order." }); };
@@ -153,7 +153,7 @@ const FORM = {
   italiano(x, it){ x.term(it.term, "en"); x.choose(txt(it), at(it)); },
   rispondi(x, it){ x.who(it.who || "volpe", it.line, it.lineEn); x.choose(txt(it), at(it), { cls:"x-me" }); },
   quando(x, it){ x.term(it.term, "it", true); x.choose(txt(it), at(it)); },
-  completa(x, it){ before(x, it); x.gap(it.before, it.after, { cue:it.cue, en:it.en }); const L = txt(it); x.choose(L, at(it), { cls:cols(L), then:() => x.fill(L[at(it)]) }); },
+  completa(x, it){ before(x, it); if(it.ask) x.ask(it.ask); x.gap(it.before, it.after, { cue:it.cue, en:it.en }); const L = txt(it); x.choose(L, at(it), { cls:cols(L), then:() => x.fill(L[at(it)]) }); },
   bene(x, it){ FORM.completa(x, it); },
   tocca(x, it){ if(it.pic){ x.$(".x-h").textContent = it.head || "Find this in the sentence."; x.add(`<div class="x-pic" role="img" aria-label="Picture">${X.pic(it.pic)}</div>`); } else x.term(it.ask, "en"); toks(x, it, i => { const ok = i === it.ok; x.finish({ ok, given:i, say:it.say || it.toks.join(" ") }); }); },
   errore(x, it){ before(x, it); const p = toks(x, it, i => { const ok = i === it.ok; if(ok && it.write){ x.$(".x-h").textContent = "Now write it right."; return x.type({ good:[it.write].concat(it.alt || []), strict:true, end:(ok2, v, r) => { x.box.insertBefore(x.line(tap(it.fix), it.en), p); p.remove(); x.finish({ ok:ok2, first:!x.tries, given:v, show:ok2 ? "" : it.write, slip:ok2 && r.slip ? it.write : "", say:it.fix }); } }); }
@@ -164,8 +164,8 @@ const FORM = {
   abbina(x, it){ x.match(it.pairs.length, { l:k => `<span lang="it">${esc(it.pairs[k][0])}</span>`, r:k => `<span lang="${it.lang || "en"}">${esc(it.pairs[k][1])}</span>`, right:k => x.say(it.pairs[k][0]) }); },
   suoni(x, it){ sounds(x, it, k => it.pairs[k][0], k => `<span lang="it">${esc(it.pairs[k][0])}</span>`); },
   figure(x, it){ sounds(x, it, k => it.pairs[k][0], k => X.pic(it.pairs[k][1]), true); },
-  ordina(x, it){ before(x, it); const h = it.ask || it.head2; if(h) x.ask(h); x.build({ tiles:it.tiles, target:it.target, alt:it.alt, check:mixed(it) }); },
-  componi(x, it){ x.sound(it.line, { text(){ x.box.insertBefore(x.ask(it.en || it.line), x.$(".x-h").nextSibling); } }); x.build({ tiles:it.tiles, target:it.target, alt:it.alt, check:mixed(it), silent:!quiet.ear }); },
+  ordina(x, it){ before(x, it); const h = it.ask || it.head2; if(h) x.ask(h); x.build({ tiles:it.tiles, target:it.target, need:it.need, alt:it.alt, check:mixed(it) }); },
+  componi(x, it){ x.sound(it.line, { text(){ x.box.insertBefore(x.ask(it.en || it.line), x.$(".x-h").nextSibling); } }); x.build({ tiles:it.tiles, target:it.target, need:it.need, alt:it.alt, check:mixed(it), silent:!quiet.ear }); },
   scrivi(x, it){ before(x, it); if(it.ask) x.ask(it.ask); x.gap(it.before, it.after, { cue:it.cue, en:it.en }); typed(x, it, { strict:it.type === "g", end:null }); const f = x.finish; x.finish = r => { x.fill(it.answer); f.call(x, r); }; },
   inglese(x, it){ const n = x.ask(it.term, "it"); n.prepend(x.small(it.term)); x.type({ good:good(it), lang:"en" }); },
   traduci(x, it){ before(x, it); x.ask(it.ask); typed(x, it, { area:it.answer.length > 22 }); },

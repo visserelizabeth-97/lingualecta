@@ -49,9 +49,9 @@ const LESSONS = {
   phrases: [["non è vera", "Non è vero!"], ["in realtà", "In realtà…"], ["da tanto tempo", "Da tanto tempo!"], ["torna a casa", "Torno a casa."], ["lo sai", "Lo sai?"]],
   warm: [
   { it:"la pasta", en:"pasta", c:["#e0a93a","#b47d1d","#8f6214"] },
-  { it:"il viaggio", en:"the journey", c:["#3f7fa3","#1d4a6b","#163a55"] },
-  { it:"il mercante", en:"the merchant", c:["#b5532e","#8c3a1d","#6e2d16"] },
-  { it:"la leggenda", en:"the legend", c:["#7a5aa6","#563c7d","#432f61"] }
+  { it:"il viaggio", en:"the journey", ex:"Il *viaggio* dura tre ore.|The journey takes three hours.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+  { it:"il mercante", en:"the merchant", ex:"Il *mercante* vende tappeti.|The merchant sells carpets.", c:["#b5532e","#8c3a1d","#6e2d16"] },
+  { it:"la leggenda", en:"the legend", ex:"È una storia vera o una *leggenda*?|Is it a true story or a legend?", c:["#7a5aa6","#563c7d","#432f61"] }
 ],
   spots: [
   { x:35, y:22, side:"r", it:"il cappello", en:"the cap" },
@@ -137,9 +137,9 @@ napoli: {
   phrases: [["per fortuna", "Per fortuna!"], ["costa poco", "Costa poco."], ["è più facile", "È più facile."], ["è perfetta", "È perfetto!"], ["tanta gente", "C'è tanta gente!"], ["per questo", "Per questo!"]],
   warm: [
     { it:"la foglia", en:"the leaf", c:["#6f9a3e","#4b7128","#3a581f"] },
-    { it:"la macchina", en:"the machine", c:["#5b6f80","#3c4d5c","#2d3a46"] },
+    { it:"la macchina", en:"the machine", ex:"La *macchina* del caffè è rotta.|The coffee machine is broken.", c:["#5b6f80","#3c4d5c","#2d3a46"] },
     { it:"la strada", en:"the street", c:["#c98a4b","#9c5d2a","#7a461f"] },
-    { it:"le mani", en:"the hands", c:["#b5532e","#8c3a1d","#6e2d16"] }
+    { it:"le mani", en:"the hands", ex:"Ho le *mani* fredde.|My hands are cold.", c:["#b5532e","#8c3a1d","#6e2d16"] }
   ],
   spots: [
     { x:56, y:22, side:"r", it:"gli spaghetti", en:"the spaghetti" },
@@ -211,9 +211,9 @@ forme: {
     hero:"fusilli", nextId:"carbonara", spotPhoto:"shapes" },
   phrases: [["che pasta preferisci", "Che pasta preferisci?"], ["a volte", "A volte."], ["a casa", "Sono a casa."], ["va bene", "Va bene!"], ["è perfetta", "È perfetto!"], ["a mano", "È fatto a mano?"]],
   warm: [
-    { it:"la forma", en:"the shape", c:["#e0a93a","#b47d1d","#8f6214"] },
-    { it:"il sugo", en:"the sauce", c:["#c4452f","#9a3423","#7b2a1c"] },
-    { it:"la farfalla", en:"the butterfly", c:["#7a5aa6","#563c7d","#432f61"] },
+    { it:"la forma", en:"the shape", ex:"La torta ha la *forma* di un cuore.|The cake has the shape of a heart.", c:["#e0a93a","#b47d1d","#8f6214"] },
+    { it:"il sugo", en:"the sauce", ex:"Il *sugo* è troppo salato.|The sauce is too salty.", c:["#c4452f","#9a3423","#7b2a1c"] },
+    { it:"la farfalla", en:"the butterfly", ex:"Una *farfalla* gialla vola in giardino.|A yellow butterfly is flying in the garden.", c:["#7a5aa6","#563c7d","#432f61"] },
     { it:"l'orecchio", en:"the ear", c:["#d98a6b","#ad6146","#8a4b36"] }
   ],
   spots: [
@@ -289,8 +289,8 @@ carbonara: {
   warm: [
     { it:"l'uovo", en:"the egg", c:["#e0a93a","#b47d1d","#8f6214"] },
     { it:"il formaggio", en:"the cheese", c:["#d3a656","#a77a2c","#86601f"] },
-    { it:"il pepe", en:"the pepper", c:["#5b5048","#3d342e","#2b2521"] },
-    { it:"la padella", en:"the frying pan", c:["#3f7fa3","#1d4a6b","#163a55"] }
+    { it:"il pepe", en:"the pepper", ex:"Metti un po' di *pepe* sull'uovo.|Put a little pepper on the egg.", c:["#5b5048","#3d342e","#2b2521"] },
+    { it:"la padella", en:"the frying pan", ex:"La *padella* è ancora calda.|The frying pan is still hot.", c:["#3f7fa3","#1d4a6b","#163a55"] }
   ],
   spots: [],
   steps: [

@@ -48,9 +48,9 @@ const LESSONS = {
   hero:"coverPortafoglio", nextId:"pomodoro", spotPhoto:"venditore" },
   phrases: [["costa poco", "Costa poco."], ["lo sai", "Lo sai?"], ["da dove arriva", "Da dove arriva?"], ["molto antico", "È molto antico!"], ["a casa", "Sono a casa."], ["piace a tutti", "Piace a tutti!"]],
     warm: [
-  { it:"la pizza", en:"pizza", c:["#d9663f","#a8432a","#86331f"] },
-  { it:"il venditore", en:"the seller", c:["#3f7fa3","#1d4a6b","#163a55"] },
-  { it:"il portafoglio", en:"the wallet", c:["#8a5a32","#6b4224","#53331c"] },
+  { it:"la pizza", en:"pizza", ex:"Stasera mangiamo la *pizza*.|Tonight we're eating pizza.", c:["#d9663f","#a8432a","#86331f"] },
+  { it:"il venditore", en:"the seller", ex:"Il *venditore* ha molti ombrelli.|The seller has a lot of umbrellas.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+  { it:"il portafoglio", en:"the wallet", ex:"Ho perso il *portafoglio*!|I've lost my wallet!", c:["#8a5a32","#6b4224","#53331c"] },
   { it:"la strada", en:"the street", c:["#c98a4b","#9c5d2a","#7a461f"] }
 ],
   spots: [
@@ -128,10 +128,10 @@ pomodoro: {
     hero:"sanmarzano", nextId:"margherita", spotPhoto:"sanmarzano" },
   phrases: [["piano piano", "Piano piano."], ["attenzione", "Attenzione!"], ["da tanto tempo", "Da tanto tempo!"], ["hanno paura", "Ho paura!"], ["forse", "Forse."]],
     warm: [
-    { it:"il pomodoro", en:"the tomato", c:["#d9463b","#a82f26","#86251e"] },
+    { it:"il pomodoro", en:"the tomato", ex:"Metto un *pomodoro* nel panino.|I'm putting a tomato in the sandwich.", c:["#d9463b","#a82f26","#86251e"] },
     { it:"la pianta", en:"the plant", c:["#6f9a3e","#4b7128","#3a581f"] },
-    { it:"il veleno", en:"the poison", c:["#7a5aa6","#563c7d","#432f61"] },
-    { it:"l'oro", en:"gold", c:["#e0a93a","#b47d1d","#8f6214"] }
+    { it:"il veleno", en:"the poison", ex:"Attento, c'è il *veleno*!|Careful, there's poison!", c:["#7a5aa6","#563c7d","#432f61"] },
+    { it:"l'oro", en:"gold", ex:"Questo anello è d'*oro*.|This ring is made of gold.", c:["#e0a93a","#b47d1d","#8f6214"] }
   ],
   spots: [
     { x:70, y:30, side:"l", it:"il pomodoro rosso", en:"the red tomato" },
@@ -199,10 +199,10 @@ margherita: {
     hero:"margherita", nextId:"forno", spotPhoto:"margherita" },
   phrases: [["piace di più", "Mi piace di più."], ["vuole provare", "Voglio provare!"], ["è una bella storia", "È una bella storia!"], ["forse", "Forse."], ["in realtà", "In realtà…"], ["è buonissima", "È buonissimo!"]],
     warm: [
-    { it:"la regina", en:"the queen", c:["#7a5aa6","#563c7d","#432f61"] },
-    { it:"il re", en:"the king", c:["#3f7fa3","#1d4a6b","#163a55"] },
-    { it:"la bandiera", en:"the flag", c:["#3d8a52","#286b3a","#1f532d"] },
-    { it:"il basilico", en:"basil", c:["#6f9a3e","#4b7128","#3a581f"] }
+    { it:"la regina", en:"the queen", ex:"La *regina* porta una corona.|The queen is wearing a crown.", c:["#7a5aa6","#563c7d","#432f61"] },
+    { it:"il re", en:"the king", ex:"Il *re* vive in un castello.|The king lives in a castle.", c:["#3f7fa3","#1d4a6b","#163a55"] },
+    { it:"la bandiera", en:"the flag", ex:"La *bandiera* italiana ha tre colori.|The Italian flag has three colours.", c:["#3d8a52","#286b3a","#1f532d"] },
+    { it:"il basilico", en:"basil", ex:"Il *basilico* cresce sul balcone.|The basil is growing on the balcony.", c:["#6f9a3e","#4b7128","#3a581f"] }
   ],
   spots: [
     { x:40, y:62, side:"t", it:"il pomodoro", en:"the tomato" },
@@ -286,10 +286,10 @@ forno: {
     hero:"forno", spotPhoto:"forno" },
   phrases: [["la pizza è pronta", "La pizza è pronta!"], ["attenzione", "Attenzione!"], ["subito", "Subito!"], ["c'è una fetta anche per me", "C'è una fetta anche per me?"], ["quali", "Quali?"], ["un minuto", "Un minuto!"]],
     warm: [
-    { it:"la farina", en:"flour", c:["#d3a656","#a77a2c","#86601f"] },
-    { it:"l'impasto", en:"the dough", c:["#e0a93a","#b47d1d","#8f6214"] },
-    { it:"il forno", en:"the oven", c:["#b5532e","#8c3a1d","#6e2d16"] },
-    { it:"la pala", en:"the peel (pizza shovel)", c:["#8a5a32","#6b4224","#53331c"] }
+    { it:"la farina", en:"flour", ex:"Per la torta serve la *farina*.|You need flour for the cake.", c:["#d3a656","#a77a2c","#86601f"] },
+    { it:"l'impasto", en:"the dough", ex:"Questo *impasto* è per il pane.|This dough is for the bread.", c:["#e0a93a","#b47d1d","#8f6214"] },
+    { it:"il forno", en:"the oven", ex:"La torta è nel *forno*.|The cake is in the oven.", c:["#b5532e","#8c3a1d","#6e2d16"] },
+    { it:"la pala", en:"the peel (pizza shovel)", ex:"Il pizzaiolo prende la *pala*.|The pizza maker takes the peel.", c:["#8a5a32","#6b4224","#53331c"] }
   ],
   spots: [
     { x:42, y:45, side:"r", it:"il fuoco", en:"the fire" },
