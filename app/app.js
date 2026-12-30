@@ -286,9 +286,9 @@ function PQRound({items:Q,title,onRestart,onClose}){
  let box=(0,vn.useRef)(null),bar=(0,vn.useRef)(null),[was]=(0,vn.useState)(()=>LLKnow.snap()),[end,setEnd]=(0,vn.useState)(null);
  (0,vn.useEffect)(()=>{let on=!0,at=0,got=0,wrong=[],used=new Set(Q.map(x=>x.sent).filter(Boolean)),S=LLMake.session(),place=box.current,to=p=>{bar.current&&(bar.current.style.width=`${100*p}%`)};
   LLEx.voice={say:(t,slow)=>on?pqVoice(t,slow):Promise.resolve(),stop(){try{speechSynthesis.cancel()}catch{}}};LLEx.tap=pqHtml;
-  let top=()=>{let c=place.closest(".sheet-card");c&&(c.scrollTop=0)},moved=first=>{if(first===!0)return top();let e=place.querySelector(".x-cont,.x-why");e&&e.scrollIntoView&&e.scrollIntoView({block:"nearest",behavior:"smooth"})};
-  let next=()=>{if(!on)return;place.innerHTML="";if(at===Q.length){LLKnow.round(1);LLKnow.today();return LLAgain.run({place,wrong,used,session:S,step:(Q.find(x=>x.type==="g")||{ids:[""]}).ids[0],base:"images/",moved,bar:to,end:()=>on&&LLMoments.spot({kind:"practise"},()=>on&&setEnd({got}))})}
-   let x=Q[at++];LLEx.open(place,x,{next,moved,done:res=>{to(at/Q.length);res.ok&&got++;S.answer(x,res).forEach(id=>wrong.push({id,star:x.star,fmt:x.fmt}))}});top()};
+  let top=()=>{let c=place.closest(".sheet-card");c&&(c.scrollTop=0)},moved=first=>{if(first===!0)return top();let e=place.querySelector(".x-end")||place.querySelector(".x-cont,.x-why");e&&e.scrollIntoView&&e.scrollIntoView({block:"nearest",behavior:"smooth"})};
+  let next=()=>{if(!on)return;if(at===Q.length){LLKnow.round(1);LLKnow.today();return LLAgain.run({place,here:place,wrong,used,session:S,step:(Q.find(x=>x.type==="g")||{ids:[""]}).ids[0],base:"images/",moved,track:bar.current.parentNode,end:()=>on&&LLMoments.spot({kind:"practise"},()=>on&&setEnd({got}))})}
+   place.innerHTML="";let x=Q[at++];LLEx.open(place,x,{next,moved,done:res=>{to(at/Q.length);res.ok&&got++;S.answer(x,res).forEach(id=>wrong.push({id,star:x.star,fmt:x.fmt}))}});top()};
   next();return()=>{on=!1;try{speechSynthesis.cancel()}catch{}place.innerHTML=""}},[]);
  if(end)return(0,pi.jsx)(PQEnd,{got:end.got,n:Q.length,was,title,onRestart,onClose},"end");
  return LLh("div",{className:"pq",key:"q"},LLh("div",{className:"pq-bar",role:"progressbar","aria-label":title},LLh("i",{ref:bar,style:{width:0}})),LLh("div",{ref:box,className:"pq-q"}))}
