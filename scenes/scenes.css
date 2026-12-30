@@ -237,3 +237,9 @@ img,svg{display:block;max-width:100%}
 @keyframes plop{from{opacity:0;transform:translateY(-26px) scale(1.25)}}
 .x-g.row{grid-template-columns:repeat(4,1fr)!important;gap:6px}.x-g.row .x-o{padding:6px 2px;font-size:13px!important}.x-g.row svg{height:34px}
 @media (prefers-reduced-motion:reduce){.pie .t{animation:none}}
+/* the phrase you just said is yours now: green right under it, big for a moment and then quiet */
+.x-mine .uph{border-bottom-color:#2f7a4a}
+.xx .plus1{align-self:flex-end;display:flex;align-items:center;gap:7px;min-height:44px;margin:-8px 0;padding:6px 14px 6px 11px;border:0;border-radius:22px;background:none;font-size:15px;font-weight:600;line-height:1.3;text-align:left;color:#2f7a4a;animation:plus1 2.4s .45s cubic-bezier(.2,1,.3,1) backwards}
+.plus1 svg{flex:none}.plus1 i{display:block;font-style:normal;font-weight:500}
+@keyframes plus1{0%{transform:translateY(-10px) scale(.7);opacity:0;background:#2f7a4a;color:#fff}14%{transform:scale(1.05);opacity:1}22%{transform:none}72%{background:#2f7a4a;color:#fff}100%{background:rgba(47,122,74,0);color:#2f7a4a}}
+@media (prefers-reduced-motion:reduce){.xx .plus1{animation:none}}

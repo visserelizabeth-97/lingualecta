@@ -27,10 +27,11 @@ There is **one memory** for words, phrases and grammar: `LLKnow` in `lessons/sha
 
 - The 300 common words, the 48 phrases (and 24 extra) are in `lessons/shared/ll-core.js`, the 22 grammar steps in `ll-grammar.js`.
 - Useful phrases in the stories (`STORY` in `ll-core.js`, 1 to 6 per lesson) have a thin green line in the lesson. A tap opens a card; only "+ Phrase" adds one, never by itself.
+- A scene adds its phrases by itself, at the moment you say them. Every phrase keeps its course (`c`), for "From La pizza" on the Phrases page. Added phrases come to Practise two at a time (`OWN` in `round.js`). All rules: `docs/phrases.md`.
 - The phrase of the day on the Italian page has its own list, `DAY` in `ll-core.js` (60 lively, 30 funny). **It is never one of the phrases to learn or of a scene, and one in three is funny** (a joke, teasing, a mild insult). It comes to Practise only when the learner saves it. `check.py` watches this.
 - A round of Practise: `LLRound.build(kind)` gives 12 questions, `LLRound.answer(…)` tells the memory. The questions come from `ll-make.js`, their screens from `ll-ex.js` (both in `lessons/shared/`; the rules: `docs/exercises.md`). A round counts for the streak.
 - The last page of a round **and** of a scene is the same: `LLProgress.page` in `lessons/shared/ll-progress.js`.
-- The Italian page is `LItalian`; Words and Phrases are one page, `LKnown`; Grammar is `LGrammar`. All three have the same top, the same groups (Learning, Started, Mastered, Still to come) and three rows before "More".
+- The Italian page is `LItalian`; Words and Phrases are one page, `LKnown`; Grammar is `LGrammar`. All three have the same top, the same groups (Learning, Started, Mastered, Still to come; Phrases also has "Your phrases") and three rows before "More".
 
 ## Good to know
 

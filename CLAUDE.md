@@ -16,6 +16,7 @@ Live: https://visserelizabeth-97.github.io/lingualecta/ (GitHub Pages, from `mai
 | `lessons/shared/ll-ex.js` | **every exercise**, for lessons, scenes and Practise. All exercises, how to choose and mix them, and the link to the approved page: **`docs/exercises.md`** |
 | `lessons/shared/ll-answers.js` | is an answer right? The only place that decides |
 | `lessons/shared/ll-core.js` | the 300 common words and the everyday phrases |
+| `docs/phrases.md` | **all rules for phrases**: lessons, scenes, Practise, the Phrases page, the phrase of the day |
 | `lessons/shared/ll-moments.js` | **every extra screen**: streak, prizes, surprise phrase, comeback, what the fox says about them. The rules: `docs/project/streak-and-popups-rules-2026-12.md` |
 | `lessons/shared/ll-scenes.js` | **the list of scenes**, the one place where a scene is added |
 | `app/` | the main app: Home, Library, Discoveries, Italian |
@@ -31,7 +32,7 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 - Run `python3 tools/check.py` after every change (a minute). Errors must be fixed.
 - Work on a branch. Commit when a piece is done. Push, open or merge a pull request only when the user asks ("make it live").
 - Decide small things yourself; do not give the user lists of options unless they ask.
-- The user gives only a topic. Choose and mix the exercises yourself with `docs/exercises.md`: learning and fun in balance, never obvious, English never by itself, a good answer never wrong.
+- The user gives only a topic. Choose and mix the exercises yourself with `docs/exercises.md`: learning and fun in balance, never obvious, English never by itself, a good answer never wrong. Phrases: `docs/phrases.md`.
 - Never invent a fact, source, quote or photo credit.
 
 ## Which model does what

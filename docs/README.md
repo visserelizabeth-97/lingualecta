@@ -1,6 +1,6 @@
 # LinguaLecta planning docs
 
-**[exercises.md](exercises.md): all exercises and their rules, with the link to the approved design page.** That one is always up to date; the rest is an archive.
+**[exercises.md](exercises.md): all exercises and their rules, with the link to the approved design page.** **[phrases.md](phrases.md): all rules for phrases.** These two are always up to date; the rest is an archive.
 
 Archive of the research and plans from 12 December 2026.
 

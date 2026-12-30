@@ -64,10 +64,10 @@ function open(s, live = true) {
     <button class="vb go1">Azione!</button><a class="vb gh" href="../lessons/${s.c.dir}/">${d ? "Finish the course first" : "Do the course first"}</a>`, () => { if (FROM && !live) leave(s); });
   $(".go1", x).onclick = () => play(s, true);
 }
-const FILES = {};
+const FILES = {}; let LLHere = "";   /* the course of the scene that is open: a phrase remembers where it comes from (ll-parts.js) */
 const load = dir => FILES[dir] = FILES[dir] || new Promise((ok, no) => { const s = document.createElement("script"); s.src = `${dir}.js`; s.onload = ok; s.onerror = () => { delete FILES[dir]; s.remove(); no(); }; document.head.append(s); });
 async function play(s, live) {
-  if (away) away(); $$(".scin").forEach(x => x.remove());
+  LLHere = s.c.id; if (away) away(); $$(".scin").forEach(x => x.remove());
   const o = el('<div class="scin" role="dialog" aria-modal="true"></div>'); if (s.big) o.classList.add("now"); o.setAttribute("aria-label", s.it); document.body.append(o); document.body.classList.add("lock");
   const shut = () => { if (DIRECT) return; o.remove(); document.body.classList.remove("lock"); };   /* from a course the scene stays until the course is back, so this page is never seen */
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }

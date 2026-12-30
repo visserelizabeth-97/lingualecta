@@ -77,7 +77,7 @@ const W = {
 };
 /* ---------- phrases ---------- */
 const clash = (p, q) => q.id === p.id || q.en === p.en || (p.clash || []).includes(q.id) || (q.clash || []).includes(p.id);
-function wrongs(p, n, ok){ const out = [], r = K.get(p.id) || {}, L = mix(K.list("p").map(q => C.P[q.id] || q).filter(q => !/^(day|story)$/.test(q.sit))).concat(mix(Object.values(C.P).filter(q => !/^(day|story|scene)$/.test(q.sit))));
+function wrongs(p, n, ok){ const out = [], r = K.get(p.id) || {}, L = mix(K.list("p").map(q => C.P[q.id] || q).filter(q => !/^(day|story|scene)$/.test(q.sit))).concat(mix(Object.values(C.P).filter(q => !/^(day|story|scene)$/.test(q.sit))));
   L.sort((a, b) => (b.id === r.q) - (a.id === r.q) || (b.sit === p.sit) - (a.sit === p.sit)).forEach(q => { if(out.length < n && q.it && !clash(p, q) && out.every(z => z.id !== q.id && z.en !== q.en) && (!ok || ok(q))) out.push(q); }); return out; }
 const pt = (p, L, f) => L.map(q => ({ t: f(q), id: q.id }));
 /* the word of a phrase that says most, with its meaning */

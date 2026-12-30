@@ -297,7 +297,7 @@ XQ.ripeti = {
   }
 };
 /* the phrase you said goes to your phrases */
-function xqKeep(i){ const id = "p:" + STEPS[i].line; if(LLCore.P[id] && !LLKnow.has(id)) LLKnow.save(id); }
+function xqKeep(i){ const id = "p:" + STEPS[i].line; if(LLCore.P[id] && !LLKnow.has(id)) LLKnow.save(id, { c:APP_ID }); }
 function xqSaid(i){ xqKeep(i); const a = Object.assign({}, S.qa[i] || {}); a.end = true; a.rec = false; try{ XQREC && XQREC.abort(); }catch(e){} SFX.pick(); xqSet(i, a); }
 function xqMic(i){
   const st = STEPS[i]; if(!XQSR) return xqSaid(i);

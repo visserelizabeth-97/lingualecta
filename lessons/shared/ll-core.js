@@ -705,6 +705,16 @@ Che peccato!;Che noia!;Meno male!;Che caldo!;Fa freddo.;Tutto a posto?;Che bello
 Dai, andiamo!;Un attimo!;A presto!;Scusi!;Che noia!;Ho tanto sonno.
 Acqua in bocca!;Che bello!;Non capisco.
 Come ti chiami?;Mi chiamo Anna.;Piacere!;Di dove sei?;Sono di Londra.;Che lavoro fai?;Abito a Milano.;Come stai?
+Un minuto!;Un attimo!
+Che vuol dire?;Che cosa significa?
+Costa moltissimo!;È troppo caro.;Costa un occhio della testa.
+Fa molto freddo!;Fa freddo.
+Va bene!;Non c'è problema.;Tutto a posto?
+Andiamo piano.;Vai piano!;Piano piano.;Più lentamente, per favore.
+Alla prossima!;A presto!;Ci vediamo dopo!;Arrivederci!;A domani!
+Ho bisogno di aiuto.;Aiuto!;Puoi aiutarmi?
+Ho già fame!;Ho una fame da lupo!
+Sto bene.;Bene, grazie. E tu?
 `;
 function groups(t){ var G = []; t.trim().split("\n").forEach(function(l){ var p = l.replace(/^# /, "").split("|"); if(l[0] === "#") G.push({ head:p, list:[] }); else G[G.length - 1].list.push(p); }); return G; }
 /* the 300 words. ex = the sentence, form = the word as it stands there, cue = the English of that form */

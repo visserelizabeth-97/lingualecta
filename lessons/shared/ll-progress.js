@@ -12,7 +12,7 @@
 "use strict";
 var K = window.LLKnow;
 /* the next goal is always near: 300 words are far away, 10 are not */
-var GOALS = { w:[5, 10, 25, 50, 100, 150, 200, 300], p:[3, 6, 12, 24, 48, 72], g:[3, 6, 10, 15, 22] };
+var GOALS = { w:[5, 10, 25, 50, 100, 150, 200, 300], p:[3, 6, 12, 24, 48, 72, 100, 150, 200, 300], g:[3, 6, 10, 15, 22] };
 var ICON = {
   w:'<rect x="5" y="4" width="12" height="15" rx="2"/><path d="M8 4V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2"/><path d="M8 9h6M8 12h4"/>',
   p:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',

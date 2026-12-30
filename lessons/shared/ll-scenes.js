@@ -9,7 +9,7 @@
             photo = a file in images/, or "" when there is no fitting one yet (then the drawing of the topic is shown).
             A course without scenes in this list keeps its old practice ("Practise this lesson", "Ripassa il corso").
    TOPICS   practical topics, each big scene has one. A topic without scenes is not shown.
-   PHRASES  what a learner says in the scenes and takes home (the last page adds them to the phrases by itself): [Italian, English, the meaning of each word]. They also work on the Phrases page */
+   PHRASES  what a learner says in the scenes and takes home (added by themselves, at the moment they are said: plus() in scenes/play.js): [Italian, English, the meaning of each word]. They also work on the Phrases page */
 (function(){
 var LIST = [
   ["pizza/portafoglio", "In fila per la pizza", "In line for pizza"],
@@ -35,7 +35,6 @@ var PHRASES = {}, GLOSSES = {};
   ["Ancora un po' di basilico, per favore.", "A little more basil, please.", "more, still|a|bit|of|basil|for|favour"],
   ["Dov'è il mio portafoglio?", "Where is my wallet?", "where is|the|my|wallet"],
   ["Un tavolo vicino al forno, per favore.", "A table near the oven, please.", "a|table|near|to the|oven|for|favour"],
-  ["La volpe non mangia il formaggio.", "The fox doesn't eat cheese.", "the|fox|not|eats|the|cheese"],
   ["Scusi, è la mia pizza!", "Excuse me, it's my pizza!", "excuse me|is|the|my|pizza"],
   ["Una Margherita e una bottiglia d'acqua, per favore.", "A Margherita and a bottle of water, please.", "a|Margherita|and|a|bottle|of water|for|favour"],
 ].forEach(function(p){ PHRASES[p[0]] = p[1]; GLOSSES[p[0]] = p[2].split("|"); });
