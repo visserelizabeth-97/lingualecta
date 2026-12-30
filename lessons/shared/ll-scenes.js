@@ -15,7 +15,15 @@ var LIST = [
   ["pizza/portafoglio", "In fila per la pizza", "In line for pizza"],
   ["pizza/pomodoro", "Al mercato", "At the market"],
   ["pizza/margherita", "Verde, bianco, rosso", "Green, white, red"],
-  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, make it yourself, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"]
+  ["pizza/big", "Una serata in pizzeria", "An evening at the pizzeria", "eat", "cover-pizza-forno.avif", "Order a pizza, make it yourself, and pay the bill.", "table book menu bill pay message wallet flag queen oven tavolo conto portafoglio bandiera regina forno"],
+  ["animali-glaciali/mammut", "Che freddo!", "It's so cold!"],
+  ["animali-glaciali/smilodonte", "Mal di denti", "Toothache"],
+  ["animali-glaciali/bradipo", "Piano, piano…", "Slowly, slowly…"],
+  ["animali-glaciali/big", "Una giornata con i giganti", "A day with the giants", "nature", "ig-lyuba-7d1a2c.avif", "Build a snow mammoth, and find out what is moving in the snow.", "museum ticket snow lake wolf dog mammoth sloth cat teeth winter cold neve lago lupo cane mammut bradipo freddo museo"],
+  ["pasta-pizza/marcopolo", "Un biglietto per Venezia", "A ticket to Venice"],
+  ["pasta-pizza/napoli", "Con le mani", "With your hands"],
+  ["pasta-pizza/forme", "Piccole orecchie", "Little ears"],
+  ["pasta-pizza/big", "Una cena tra amici", "Dinner with friends", "friends", "cover-pasta-carbonara.avif", "Cook a carbonara with friends in Rome, without cream.", "cook recipe kitchen eggs cheese pepper pan grandmother cucina ricetta uova formaggio pepe padella nonna carbonara"]
 ];
 var TOPICS = [
   ["eat", "Mangiare e bere", "Eating and drinking", '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6"/><path d="M17 21v-7h-2.500V8c0-3 1-5 2.500-5z"/>', "restaurant ristorante bar menu order waiter food eat drink hungry coffee"],
@@ -37,6 +45,16 @@ var PHRASES = {}, GLOSSES = {};
   ["Un tavolo vicino al forno, per favore.", "A table near the oven, please.", "a|table|near|to the|oven|for|favour"],
   ["Scusi, è la mia pizza!", "Excuse me, it's my pizza!", "excuse me|is|the|my|pizza"],
   ["Una Margherita e una bottiglia d'acqua, per favore.", "A Margherita and a bottle of water, please.", "a|Margherita|and|a|bottle|of water|for|favour"],
+  ["Cerco un cappello caldo, per favore.", "I'm looking for a warm hat, please.", "I look for|a|hat|warm|for|favour"],
+  ["Ho mal di denti.", "I have toothache.", "I have|pain|of|teeth"],
+  ["Posso fare una foto?", "Can I take a photo?", "can I|to make|a|photo"],
+  ["Prima vado al lago.", "First I'm going to the lake.", "first|I go|to the|lake"],
+  ["È vicino al lago!", "He's near the lake!", "he is|near|to the|lake"],
+  ["Quanto dura il viaggio?", "How long is the journey?", "how much|it lasts|the|journey"],
+  ["Una forchetta, per favore.", "A fork, please.", "a|fork|for|favour"],
+  ["Mezzo chilo di orecchiette, per favore.", "Half a kilo of orecchiette, please.", "half|kilo|of|orecchiette (little ears)|for|favour"],
+  ["Voglio cucinare con te!", "I want to cook with you!", "I want|to cook|with|you"],
+  ["Niente panna, per favore!", "No cream, please!", "nothing, no|cream|for|favour"],
 ].forEach(function(p){ PHRASES[p[0]] = p[1]; GLOSSES[p[0]] = p[2].split("|"); });
 
 /* ---------- the scenes ---------- */

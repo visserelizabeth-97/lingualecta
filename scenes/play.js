@@ -87,7 +87,7 @@ const GR = (at, L) => L.forEach(([id, f, fEn, who, a, w, b, en, r, rEn]) => GRAM
 /* the lines of this scene (sc.at) go first, then those of the kind of place (sc.kind, places.js) */
 const gramLines = (sc, id) => { const L = GRAM.filter(g => g.id === id && g.at.includes(sc.at)); return L.length ? L : GRAM.filter(g => g.id === id && g.at.includes(sc.kind)).map(g => ({ ...g, kind: 1 })); };
 /* forms that learners really mix up. The other ones come from LLMake.traps */
-const MIXED = { "dov'è": ["dove", "com'è"], "c'è": ["ci sono", "è"], chi: ["che", "dove"], non: ["no", "niente"] };
+const MIXED = { "dov'è": ["dove", "com'è"], "c'è": ["ci sono", "è"], chi: ["che", "dove"], non: ["no", "niente"], antica: ["antico", "antiche"] };
 const forms = w => { const L = (MIXED[w.toLowerCase()] || LLMake.traps([w], 2)).slice(0, 2); return /^[A-ZÀ-Ý]/.test(w) ? L.map(t => t[0].toUpperCase() + t.slice(1)) : L; };
 /* it grows with the learner: choose the form, build the sentence, write the word */
 function gramItem(g, sc, star) {
@@ -215,6 +215,8 @@ class Player {
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
 
+/* made: APPEAR(drawing) = when everything is right, this drawing appears under the answers (the snow mammoth) */
+const APPEAR = svg => x => { const g = x.$(".x-g"), p = el(`<div class="pie">${svg}</div>`); $$(".dim,.noo", g).forEach(b => b.remove()); g.after(p); move(p, [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }], 420); x.o.moved && x.o.moved(); };
 /* you, seen from behind, walking home: for the last page of a big scene. (x, y) is between the feet */
 const WALKER = (x, y, s = 1) => `<g class="walk"><g transform="translate(${x} ${y}) scale(${s})"><rect class="lg1" x="-13" y="-36" width="11" height="36" rx="5" fill="#33476b"/><rect class="lg2" x="2" y="-36" width="11" height="36" rx="5" fill="#2b3c5c"/><path d="M-22-82q22-12 44 0l3 50q-25 8-50 0z" fill="#e8dccb"/><path d="M-22-80q-9 20-6 38M22-80q9 20 6 38" fill="none" stroke="#e8dccb" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="-101" r="15" fill="#4a2c1d"/><path d="M-15-101q-1 22 15 22t15-22z" fill="#4a2c1d"/><rect x="-18" y="-76" width="36" height="42" rx="10" fill="var(--v)"/><rect x="-12" y="-56" width="24" height="15" rx="5" fill="var(--v2)"/><path d="M-18-68h36" stroke="var(--vd)" stroke-width="3"/></g></g>`;
 /* the drawing of the last page: 400 x 270 */
