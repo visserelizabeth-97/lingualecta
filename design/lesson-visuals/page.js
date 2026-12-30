@@ -126,9 +126,10 @@ const S=[
  ["A","Medallions",stage("sa",WR),1],["B","The parade",stage("sb",FA)],["C","Showcase",stage("sc",GA,1)],["D","How long?",long(RO),1]]],
 ["meet","Meet …","One quiet line in the story. Tap it for a little text about the person; who isn't curious just reads on.",[
  ["B","Tap to meet",`${bi("Nel 1863 un archeologo di Napoli dirige gli scavi.","In 1863 an archaeologist from Naples is in charge of the digs.")}<details class="card mb" style="margin:14px 0"><summary>${face(fio)}<span><span class="lb">Meet:</span><span class="nm">Giuseppe Fiorelli</span></span><span class="plus" aria-hidden="true">+</span></summary><div class="rt">${MEET}</div></details>${bi("Nella cenere trova dei buchi strani…","In the ash he finds strange holes…")}<p class="src">${cFio}</p>`,2]]],
-["more","Read more","About 90 words of extra story. My choice is A: the reader never leaves the page.",[
- ["A","Unfold",`<details class="card ra"><summary><img src="${IMG}3d037c88ded2.jpg" alt="Un dipinto di Pompei: si vende il pane"><span><span class="lb">Leggi di più</span><span class="nm" style="font-size:21px">81 pani nel forno</span></span><span class="plus" aria-hidden="true">+</span></summary><div class="rt">${TXT}</div></details><p class="src">Foto: Marie-Lan Nguyen · Public domain</p>`,1],
- ["B","Open a card",`<button class="rmt" id="op"><img src="${IMG}d2b663eb0e18.jpg" alt="Una panetteria di Pompei"><span class="x"><span class="sm">Leggi di più</span><span class="nm">81 pani nel forno</span></span></button><p class="src">${cBak}</p>`]]]];
+["more","Read more","About 90 words of extra story. My choice is C: as small as A when closed, but you get to see the photo well, and the reader never leaves the page.",[
+ ["A","Unfold",`<details class="card ra"><summary><img src="${IMG}3d037c88ded2.jpg" alt="Un dipinto di Pompei: si vende il pane"><span><span class="lb">Read more</span><span class="nm" style="font-size:21px">81 loaves in the oven</span></span><span class="plus" aria-hidden="true">+</span></summary><div class="rt">${TXT}</div></details><p class="src">Foto: Marie-Lan Nguyen · Public domain</p>`],
+ ["B","Open a card",`<button class="rmt" id="op"><img src="${IMG}d2b663eb0e18.jpg" alt="Una panetteria di Pompei"><span class="x"><span class="sm">Read more</span><span class="nm">81 loaves in the oven</span></span></button><p class="src">${cBak}</p>`],
+ ["C","The photo grows",`<div class="card gr"><button class="gh" id="gb" aria-expanded="false" aria-controls="gt"><img src="${IMG}d2b663eb0e18.jpg" alt="Una panetteria di Pompei, con il forno e le macine"><span class="gn" lang="en"><span class="lb">Read more</span><span class="nm" style="font-size:21px">81 loaves in the oven</span></span><span class="plus" aria-hidden="true">+</span></button><div class="gt" id="gt" inert><div><div class="rt">${TXT}</div></div></div></div><p class="src">${cBak}</p>`,1]]]];
 $("#main").innerHTML=S.map(s=>`<section id="${s[0]}"><h2>${s[1]}</h2><p>${s[2]}</p><div class="opts">${s[3].map(o=>`<article class="opt"><h3>${o[0]} · ${o[1]}${o[3]?`<span class="pick">${o[3]==2?"Your choice":"My choice"}</span>`:""}</h3><div class="ph" lang="it">${o[2]}</div><button class="keep" data-k="${s[1]}: ${o[0]} (${o[1]})" aria-pressed="${!!o[3]}"></button></article>`).join("")}</div></section>`).join("");
 $("#nav").insertAdjacentHTML("beforeend",S.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join(""));
 
@@ -158,6 +159,7 @@ const act=e=>{const b=e.target.closest("button,[role=button]");if(!b)return;cons
  else if(b.closest("[data-italy]"))town(b.closest("[data-italy]"),+d.i); else if(b.closest("[data-stage]"))stg(b.closest("[data-stage]"),+d.i)};
 $("#main").addEventListener("click",act);
 $("#main").addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.matches("[role=button]")){e.preventDefault();act(e)}});
-$("#dlg").innerHTML=`<img src="${IMG}d2b663eb0e18.jpg" alt=""><div class="rt"><span class="nm" style="margin-bottom:12px">81 pani nel forno</span>${TXT}<button class="btn" id="cl">Close</button></div>`;
+$("#dlg").innerHTML=`<img src="${IMG}d2b663eb0e18.jpg" alt=""><div class="rt"><span class="nm" style="margin-bottom:12px">81 loaves in the oven</span>${TXT}<button class="btn" id="cl">Close</button></div>`;
+$("#gb").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-expanded")!="true";b.setAttribute("aria-expanded",on);b.parentNode.classList.toggle("on",on);$("#gt").inert=!on};
 $("#op").onclick=()=>$("#dlg").showModal();$("#cl").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target.id=="dlg")e.target.close()};
 }
