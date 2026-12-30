@@ -26,10 +26,10 @@ def main():
   /* four words that the story needs, at least one of them an everyday word. Each comes back 3 times in this lesson, 2 of them in a later lesson */
   phrases: [["___", "___"]],   /* 1 to 6 useful phrases that stand in the story: [the words there, the phrase in STORY in ll-core.js] */
   warm: [
-    {{ it:"___", en:"___", c:["#d9663f","#a8432a","#86331f"] }},
-    {{ it:"___", en:"___", c:["#3f7fa3","#1d4a6b","#163a55"] }},
-    {{ it:"___", en:"___", c:["#8a5a32","#6b4224","#53331c"] }},
-    {{ it:"___", en:"___", c:["#6f9a3e","#4b7128","#3a581f"] }}
+    {{ it:"___", en:"___", ex:"___ *___* ___.|___", c:["#d9663f","#a8432a","#86331f"] }},
+    {{ it:"___", en:"___", ex:"___ *___* ___.|___", c:["#3f7fa3","#1d4a6b","#163a55"] }},
+    {{ it:"___", en:"___", ex:"___ *___* ___.|___", c:["#8a5a32","#6b4224","#53331c"] }},
+    {{ it:"___", en:"___", ex:"___ *___* ___.|___", c:["#6f9a3e","#4b7128","#3a581f"] }}
   ],
   steps: [
   {{ type:"hero", cta:"Inizia" }},
@@ -113,12 +113,19 @@ startCourse();
     page = re.sub(r'<!-- a pizza outline.*?</symbol>', f'<!-- the drawing of the course: ___ -->\n    <symbol id="{c}line" viewBox="0 0 240 170"><circle cx="120" cy="85" r="60" fill="none" stroke="currentColor" stroke-width="6"/></symbol>', page, flags=re.S)
     mini = '\n\n'.join(f'''/* ---------- after lesson {n + 1}: ___ ---------- */
 SCENES["{c}/{i}"] = {{ at: "___", kind: "___", steps: [
-  /* five exercises of different formats (skills/new-scene/formats.md), and the phrase spot where the story has room for it: ___ */
-  F.gram("___"),
-  F.phrase("end")
+  /* 4 exercises of the story, all different (docs/exercises.md), the right answer first. PRACTISE is filled by the app for this learner */
+  {{ fmt: "rispondi", speak: 1, who: "___", line: "___", lineEn: "___", options: [
+    {{ t: "___", en: "___" }},
+    {{ t: "___", en: "___", re: ["___", "___"] }},
+    {{ t: "___", en: "___", re: ["___", "___"] }}], re: ["___", "___"] }},
+  PRACTISE,
+  {{ fmt: "___" }},
+  {{ fmt: "___" }},
+  PRACTISE,
+  {{ fmt: "scrivi", before: "___", answer: "___", after: ".", cue: "___", en: "___" }}
 ], end: {{ can: "___", t: "___", p: ["___"] }} }};''' for n, i in enumerate(ids[:-1]))
     scenes = f'''/* Italian in Action: the scenes of "{it}". Made with tools/new.py; what still has to be written is marked ___
-   The formats (F) are explained in play.js, the rules in skills/new-scene/. The kinds of place are in places.js: at = the name of this place, kind = what kind of place it is. */
+   The exercises are explained in docs/exercises.md, the rules in skills/new-scene/. The kinds of place are in places.js: at = the name of this place, kind = what kind of place it is. */
 {{
 {mini}
 
@@ -126,10 +133,14 @@ SCENES["{c}/{i}"] = {{ at: "___", kind: "___", steps: [
 SCENES["{c}/big"] = {{ at: "___", kind: "___", cover: {{ ph: ["___", "___", ["___", "___"], "50% 50%"], line: "___" }}, story: {{
   0: {{ title: "___", ph: ["___", "___", ["___", "___"]], it: "___", en: "___" }}
 }}, steps: [
-  /* the words of the last lesson, and every word that did not come back yet: ___ */
-  F.gram("___"),
-  F.phrase("end")
-], end: {{ can: "___", t: "___", p: ["___"] }} }};
+  /* 9 to 11 steps: the words of the last lesson, and every word that did not come back yet: ___ */
+  {{ fmt: "rispondi", who: "___", line: "___", lineEn: "___", options: ["___", "___", "___"], re: ["___", "___"] }},
+  {{ fmt: "___" }},
+  GRAMMAR("g41.1"),
+  PHRASE("end", {{ fmt: "libero", star: 2, speak: 1, head: "___", who: "___", line: "___", lineEn: "___", example: "___", good: ["___"], re: "___" }}),
+  {{ fmt: "scrivi", before: "___", answer: "___", after: ".", cue: "___", en: "___" }}
+], last: () => PARA("___", "___"),
+  end: {{ can: "___", p: ["___"] }} }};
 }}
 '''
     entry = f'''{{ id:"{c}", dir:"{c}", key:"lingualecta:{c}:course", topic:"{topic}",

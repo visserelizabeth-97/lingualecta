@@ -1,21 +1,18 @@
-# Exercise formats
+# How to write the questions of a lesson
 
-Open this only when you choose or write the questions of a lesson. The picture version for the user, with a phone screen per format: https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua. This file says how to build them.
+Open this when you choose or write the questions of a lesson. **How to choose and mix, and the rules for every exercise: `docs/exercises.md`. Read that first.** The user sees all exercises on this page: https://claude.ai/artifact/21L87snhyhZFh8jRvb7kVH.
 
 ## Choosing
 
-1. Per lesson: 2 questions from this list, 1 grammar spot and 1 word spot with a question from this list behind it. Never the same format twice in a lesson, never two questions in a row.
-2. The 3 questions (your 2 and the one behind the word spot) come from at least 2 groups. At most 1 from "Listen and speak".
-3. Per course: each format at most 2 times; `completa` and `abbina` at most 3.
-4. Not the same format in the same place in two lessons in a row.
-5. Start with the formats that the last course used least (`python3 tools/check.py <last course>` counts them).
-6. Take the format that fits the content: a photo, a surprising number, a common mistake. Not the other way round.
+1. Per lesson: 2 questions about the story, 1 grammar spot and 1 word spot with a question behind it. Never the same exercise twice in a lesson, never two questions in a row.
+2. The 3 questions (your 2 and the one behind the word spot) are of different kinds: understand the story, words, listen and speak, story games, photos. At most 1 from "Listen and speak", at most 1 where you write or say it all yourself, and that one in the second half.
+3. Per course: each at most 2 times; `completa` and `abbina` at most 3. Not the same one in the same place in two lessons in a row.
+4. Learning and fun: every lesson asks at least 2 of its 4 words, at least half of the lessons have a playful question, a third something to hear or say.
+5. Take what fits the content: a photo, a surprising number, a common mistake. Not the other way round. And start with what the last courses used least (`python3 tools/needs.py`).
+6. The fallbacks of the grammar spot differ too. No question that another course already asks.
+7. **Any exercise with an L in `docs/exercises.md` can stand in a lesson:** `{ type:"quiz", q:"ex", cta:"Continua", ex:{ fmt:"situa", … } }`, written as in a scene, the right answer first. Use this for Quale immagine, Tap what you hear, Make it yourself, Che cos'è, Dillo, Ascolta e scrivi, Scrivi in italiano, They get it wrong.
 
-7. The fallbacks of the grammar spot differ too: not the same format in every lesson.
-8. No question that another course already asks (`check.py` tells).
-9. Together the questions ask at least 2 of the 4 words of the lesson.
-
-`python3 tools/check.py <course>` checks rules 1 to 4 and 8.
+`python3 tools/check.py <course>` checks this. The rules are not a cage: when the story really needs something else, say why in a comment.
 
 Make a table first (lesson × place) and fill it in before writing questions. A good example, Pompei:
 
@@ -35,9 +32,11 @@ Make a table first (lesson × place) and fill it in before writing questions. A 
 - **The app mixes the answers** every time, so `ok` in the file may be in any place. Numbers are the exception: they stand from small to large. So in one course, let the right number be the smallest once, the middle once and the largest once.
 - **Italian words can be tapped** after answering, also in the wrong answers. The page does it.
 - `good` and `bad` are short: "Giusto!", "Quasi!", or "No: novanta secondi!". No pills or tags elsewhere.
-- Everything in a question must be answerable from the story or by a good guess.
-- **A guess always looks the same.** If the story has not given the answer yet, the question is in the gold card with the label "Take a guess". Only that label: no "Indovina!", no extra explanation.
-  - `numero`, `stima`, `confronto` and `tessere` get the card by themselves.
+- Everything in a question must be answerable from the story or by a good guess, and **not without the story**: wrong answers are possible, close to the right one and about as long.
+- The bold English instruction above a question comes by itself (`TODO` in `ll-lesson.js`). Another one: `head:"…"`.
+- English shows only after a tap on EN. After a wrong answer about the story the page shows the sentence it came from.
+- **A guess always looks the same.** If the story has not given the answer yet, the instruction says "Take a guess." Nothing else: no "Indovina!", no extra explanation.
+  - `numero`, `stima`, `confronto` and `tessere` say it by themselves.
   - Any other format (`vf`, `scegli`, `foto`…): add `guess:true` when the answer is not in the story before it.
   - Did the story already give the answer to a `numero`, `stima` or `confronto`? Add `guess:false`, or better: ask before you tell.
 
@@ -45,7 +44,7 @@ Make a table first (lesson × place) and fill it in before writing questions. A 
 
 ### 1 · Scegli la risposta (`scegli`)
 
-- Good for: One question about the story just read, 2–3 answers.
+- Good for: One question about the story just read, 3 answers.
 - Needs: Nothing special. `ok` is the number of the right answer, counted from 0.
 - Avoid: A wrong answer that anyone could rule out without reading, or a right answer that is the only long one.
 
@@ -62,7 +61,7 @@ From `lessons/pompei/`, lesson `vesuvio`:
 
 From `lessons/pizza/`, lesson `pomodoro`:
 ```js
-{type:"quiz", q:"vf", cta:"Continua", stmt:"Il pomodoro arriva in Europa dalla Cina.", en:"The tomato comes to Europe from China.", ok:"f", good:"Giusto! È falso.", bad:"No, è falso!", fact:"Arriva dall'America, sulle navi degli spagnoli, nel Cinquecento.", factEn:"It comes from America, on the Spaniards' ships, in the 1500s."}
+{type:"quiz", q:"vf", cta:"Continua", guess:true, stmt:"All'inizio molti europei hanno paura del pomodoro.", en:"At first, many Europeans are afraid of the tomato.", ok:"v", good:"Giusto! È vero.", bad:"E invece è vero!", fact:"Arriva dall'America nel Cinquecento, sulle navi degli spagnoli. E sembra una pianta pericolosa!", factEn:"It comes from America in the 1500s, on the Spaniards' ships. And it looks like a dangerous plant!"}
 ```
 
 ## Words
@@ -92,7 +91,7 @@ From `lessons/pompei/`, lesson `mattina`:
 ### 7 · Tocca la parola (`tocca`)
 
 - Good for: Finding one word in a sentence.
-- Needs: A sentence of 5–11 words in `toks`; `ok` counts from 0. `ask` is always "Tocca la parola che vuol dire «flag».": the page makes the card "Tap the word · flag" of it.
+- Needs: A sentence of 5–11 words in `toks`; `ok` counts from 0. `ask` is always "Tocca la parola che vuol dire «flag».": the page shows the word big, under "Find this word in the sentence."
 - Avoid: Words that look like the English word (too easy).
 
 From `lessons/pompei/`, lesson `muri`:
@@ -103,7 +102,7 @@ From `lessons/pompei/`, lesson `muri`:
 ### 9 · Scrivi la parola (`scrivi`)
 
 - Good for: Typing a word the learner already met three times.
-- Needs: A short word (4–8 letters) without a second possible answer. Accents do not count.
+- Needs: A short word (4–8 letters) that is not easy to guess from the sentence alone. Other good answers in `alt:["…"]`. The app shows the English word between brackets, forgives accents and typos, and gives a hint and one more try.
 - Avoid: Early in the first lesson of a course.
 
 From `lessons/pompei/`, lesson `calchi`:
@@ -121,7 +120,7 @@ From `lessons/pompei/`, lesson `calchi`:
 
 From `lessons/pompei/`, lesson `muri`:
 ```js
-{type:"quiz", q:"ascolta", cta:"Continua", line:"Sui muri ci sono messaggi d'amore.", before:"Sui muri ci sono messaggi d'", after:".", en:"On the walls there are love messages.", opts:["amore", "acqua", "oro"], ok:0, good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore."}
+{type:"quiz", q:"ascolta", cta:"Continua", line:"Sui muri ci sono messaggi d'amore.", before:"Sui muri ci sono messaggi d'", after:".", en:"On the walls there are love messages.", opts:["amore", "affari", "auguri"], ok:0, good:"Giusto! Hai sentito bene.", bad:"No: messaggi d'amore.", skipped:"Nessun problema! Era: sui muri ci sono messaggi d'amore."}
 ```
 
 ### P · Ascolta e abbina (`suoni`)
@@ -141,12 +140,12 @@ From `lessons/pompei/`, lesson `calchi`:
 ### G · Ripeti a voce (`ripeti`)
 
 - Good for: Saying a sentence out loud.
-- Needs: A sentence of 4–6 words that sums up the lesson.
+- Needs: A phrase of 2–6 words from `ll-core.js` that you can use in real life and that fits the lesson. After this it is in the learner's phrases.
 - Avoid: Names and numbers: the phone hears them badly.
 
 From `lessons/pompei/`, lesson `scavi`:
 ```js
-{type:"quiz", q:"ripeti", cta:"Continua", line:"Pompei resta sotto la cenere.", en:"Pompeii stays under the ash."}
+{ type:"quiz", q:"ripeti", cta:"Continua", line:"La prossima volta!", en:"Next time!" }
 ```
 
 ## Story games
@@ -181,7 +180,7 @@ From `lessons/pompei/`, lesson `vesuvio`:
 
 From `lessons/pizza/`, lesson `pomodoro`:
 ```js
-{type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something from the kitchen is talking.", clues:["Anch'io vengo dall'America.", "Cresco sotto terra.", "Con me fai le patatine fritte."], cluesEn:["I come from America too.", "I grow under the ground.", "With me you make chips."], opts:["il basilico", "la patata", "l'aglio"], ok:1, tag:"Bravissimo!", solved:"Sono la patata! Anche la patata arriva dall'America, come il pomodoro.", solvedEn:"I'm the potato! The potato comes from America too, like the tomato."}
+{type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? Something from the kitchen is talking.", clues:["Anch'io vengo dall'America.", "Cresco sotto terra.", "Con me fai le patatine fritte."], cluesEn:["I come from America too.", "I grow under the ground.", "With me you make chips."], opts:["il basilico", "la patata", "l'aglio"], ok:1, solved:"Sono la patata! Anche la patata arriva dall'America, come il pomodoro.", solvedEn:"I'm the potato! The potato comes from America too, like the tomato."}
 ```
 
 ### D · Fai una stima (`stima`)
@@ -192,7 +191,7 @@ From `lessons/pizza/`, lesson `pomodoro`:
 
 From `lessons/pizza/`, lesson `forno`:
 ```js
-{type:"quiz", q:"stima", cta:"Continua", ask:"Quanti gradi ci sono nel forno a legna?", askEn:"How many degrees is it in the wood-fired oven?", min:0, max:600, step:10, start:200, truth:485, near:40, unit:"gradi", pre:"circa ", aria:"Quanti gradi?", fact:"Circa 485 gradi! Il forno di casa, invece, arriva a circa 250 gradi.", factEn:"About 485 degrees! A home oven, on the other hand, only gets to about 250 degrees."}
+{type:"quiz", q:"stima", cta:"Continua", ask:"Quanti gradi ci sono nel forno a legna?", askEn:"How many degrees is it in the wood-fired oven?", min:0, max:600, step:10, start:200, truth:485, near:40, unit:"gradi", aria:"Quanti gradi?", fact:"Circa 485 gradi! Il forno di casa, invece, arriva a circa 250 gradi.", factEn:"About 485 degrees! A home oven, on the other hand, only gets to about 250 degrees."}
 ```
 
 ### E · Parla con la volpe (`chat`)
@@ -203,7 +202,7 @@ From `lessons/pizza/`, lesson `forno`:
 
 From `lessons/pizza/`, lesson `margherita`:
 ```js
-{type:"quiz", q:"chat", cta:"Continua", turns:[{fox:{it:"Guarda la pizza della regina! Di che colore è?", en:"Look at the queen's pizza! What colour is it?"}, opts:[{it:"Rossa, bianca e verde.", en:"Red, white and green.", ok:true}, {it:"Gialla e nera.", en:"Yellow and black."}, {it:"Tutta blu.", en:"All blue."}]}, {fox:{it:"Giusto! E dove vedi questi tre colori?", en:"Right! And where do you see these three colours?"}, opts:[{it:"Sulla bandiera italiana!", en:"On the Italian flag!", ok:true}, {it:"Nel mare.", en:"In the sea."}, {it:"Sulla luna.", en:"On the moon."}]}], end:{it:"Esatto! Una pizza con i colori dell'Italia!", en:"Exactly! A pizza in Italy's colours!"}}
+{type:"quiz", q:"chat", cta:"Continua", turns:[{fox:{it:"Guarda la pizza della regina! Di che colore è?", en:"Look at the queen's pizza! What colour is it?"}, opts:[{it:"Rossa, bianca e verde.", en:"Red, white and green.", ok:true}, {it:"Rossa, bianca e gialla.", en:"Red, white and yellow."}, {it:"Rossa, nera e verde.", en:"Red, black and green."}]}, {fox:{it:"Giusto! E dove vedi questi tre colori?", en:"Right! And where do you see these three colours?"}, opts:[{it:"Sulla bandiera italiana!", en:"On the Italian flag!", ok:true}, {it:"Sulla bandiera francese!", en:"On the French flag!"}, {it:"Sulla bandiera spagnola!", en:"On the Spanish flag!"}]}], end:{it:"Esatto! Una pizza con i colori dell'Italia!", en:"Exactly! A pizza in Italy's colours!"}}
 ```
 
 ## Photos
@@ -216,7 +215,7 @@ From `lessons/pizza/`, lesson `margherita`:
 
 From `lessons/pompei/`, lesson `anfiteatro`:
 ```js
-{type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore", "Una pentola", "Una lanterna"], ok:0, fact:"È un elmo da gladiatore, trovato a Pompei. La griglia protegge il viso.", factEn:"It's a gladiator's helmet, found in Pompeii. The grille protects the face."}
+{type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore", "Una maschera da teatro", "Una lanterna da strada"], ok:0, fact:"È un elmo da gladiatore, trovato a Pompei. La griglia protegge il viso.", factEn:"It's a gladiator's helmet, found in Pompeii. The grille protects the face."}
 ```
 
 ### I · Quale foto? (`foto`)
@@ -243,15 +242,16 @@ From `lessons/pompei/`, lesson `mattina`:
 
 ## Course specials
 
-### Scegli gli ingredienti (`pick`)
+### Choose all that fit (`pick`)
 
-- Good for: Choosing several right things from a tray (recipe lessons).
-- Needs: 8–9 items with a drawing each: `k` is the name in `ING`; wrong ones have a `why`. Max once per course.
-- Avoid: Outside recipes: use another format.
+- Good for: Choosing several right things. In a recipe the ingredients; elsewhere what goes in the suitcase, which animals lived in the Ice Age, what a scientist needs, what you may not bring to a museum.
+- Needs: 8 or 9 items, 4 or 5 right. `k` is the name of a drawing in `ING` or `LLPics.ING` (leave it out when there is none: then all without). Wrong ones have a `why`. At most once per course.
+- Avoid: Wrong things that nobody would choose. Each wrong one could belong there.
+- The answer is not in the story yet? `guess:true`.
 
 From `lessons/pizza/`, lesson `forno`:
 ```js
-{type:"quiz", q:"pick", cta:"Continua", ask:"Quali sono i quattro ingredienti dell'impasto?", askEn:"Which are the four ingredients of the dough? Tap them.", items:[{k:"farina", it:"la farina", en:"flour", ok:1}, {k:"uova", it:"le uova", en:"eggs", why:"Niente uova! Nell'impasto della pizza non ci sono.", whyEn:"No eggs! There are none in pizza dough."}, {k:"acqua", it:"l'acqua", en:"water", ok:1}, {k:"burro", it:"il burro", en:"butter", why:"Niente burro: la pizza napoletana non lo usa.", whyEn:"No butter: Neapolitan pizza doesn't use it."}, {k:"sale", it:"il sale", en:"salt", ok:1}, {k:"latte", it:"il latte", en:"milk", why:"Niente latte: solo acqua.", whyEn:"No milk: just water."}, {k:"lievito", it:"il lievito", en:"yeast", ok:1}, {k:"zucchero", it:"lo zucchero", en:"sugar", why:"Niente zucchero! A Napoli qualcuno si arrabbia.", whyEn:"No sugar! Someone in Naples would get angry."}], fact:"Ecco i quattro ingredienti: la farina, l'acqua, il sale e il lievito. Niente di più!", factEn:"Here are the four ingredients: flour, water, salt and yeast. Nothing more!"}
+{type:"quiz", q:"pick", guess:true, cta:"Continua", ask:"Quali sono i quattro ingredienti dell'impasto?", askEn:"Which are the four ingredients of the dough? Tap them.", items:[{k:"farina", it:"la farina", en:"flour", ok:1}, {k:"uova", it:"le uova", en:"eggs", why:"Niente uova! Nell'impasto della pizza non ci sono.", whyEn:"No eggs! There are none in pizza dough."}, {k:"acqua", it:"l'acqua", en:"water", ok:1}, {k:"burro", it:"il burro", en:"butter", why:"Niente burro: la pizza napoletana non lo usa.", whyEn:"No butter: Neapolitan pizza doesn't use it."}, {k:"sale", it:"il sale", en:"salt", ok:1}, {k:"latte", it:"il latte", en:"milk", why:"Niente latte: solo acqua.", whyEn:"No milk: just water."}, {k:"lievito", it:"il lievito", en:"yeast", ok:1}, {k:"zucchero", it:"lo zucchero", en:"sugar", why:"Niente zucchero! A Napoli qualcuno si arrabbia.", whyEn:"No sugar! Someone in Naples would get angry."}], fact:"Ecco i quattro ingredienti: la farina, l'acqua, il sale e il lievito. Niente di più!", factEn:"Here are the four ingredients: flour, water, salt and yeast. Nothing more!"}
 ```
 
 ## The two open spots (`slot`)
@@ -293,10 +293,6 @@ Then turn 1 again, with the next new step.
 
 Rules in Spotlights are in English with the Italian forms highlighted. The 22 steps, how to write a new one, and what comes later: [grammar-steps.md](grammar-steps.md).
 
-## Only for practice, not in lessons
+## A new question
 
-Practise has its own formats, `PQ…` in `app/app.js`. "Trova l'errore" is one of them.
-
-## A new format
-
-Only if the user asks for one, or agrees to one. Show it as a picture first. Then `XQ.name = { done(st, a), html(st, i) }` in the course's `course.js`; if a second course uses it, move it to `lessons/shared/ll-lesson.js`. Add it here with a real example.
+Only when the topic really needs it, and after the user said yes: see "A new exercise" in `docs/exercises.md`. Useful in scenes or Practise too? Then in `lessons/shared/ll-ex.js`. Only about the story? `XQ.name = { done(st, a), html(st, i) }` in the course's `course.js`; if a second course uses it, in `lessons/shared/ll-lesson.js`. Add it here with a real example.

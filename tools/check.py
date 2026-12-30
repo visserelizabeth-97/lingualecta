@@ -19,7 +19,7 @@ note = lambda w, m: notes.append(f'{w}: {m}')
 
 def js(course, script, *a):
     args = json.dumps(['.', *map(str, a)] + [''] * (6 - len(a)))
-    p = subprocess.run([JSC, '-e', f'var __ARGS={args};var __FN=[];', LIB + 'dom.js', LIB + script], cwd=f'{R}/lessons/{course}', capture_output=True, text=True, timeout=300)
+    p = subprocess.run([JSC, '-e', f'var __ARGS={args};var __FN=[];', LIB + 'dom.js', LIB + 'robot.js', LIB + script], cwd=f'{R}/lessons/{course}', capture_output=True, text=True, timeout=300)
     return p.stdout + p.stderr
 def js_json(course, script, *a):
     out = js(course, script, *a); m = re.search(r'^JSON(.*)$', out, re.M)
@@ -252,6 +252,33 @@ def content(c, d):
     print(f"  {c}: {len(keys)} lessons · " + ' '.join(f'{q} {n}' for q, n in used.most_common()))
     return keys
 
+HEAVY = {'scrivi', 'traduci', 'dillo', 'cosa', 'detta'}   # you do it all yourself
+PLAY = {'tessere', 'riddle', 'confronto', 'numero', 'stima', 'toccafoto', 'foto', 'chat', 'pick'} | {'lista', 'crea', 'menu', 'dichi', 'sbaglia', 'chi', 'storia', 'situa', 'figure', 'libero'}
+EARS = {'ascolta', 'suoni', 'ripeti', 'senti', 'quale', 'figure', 'componi', 'detta', 'prezzo', 'situa', 'chi', 'storia', 'lista', 'crea', 'sbaglia', 'dichi'}
+def mixture(c, d):
+    """the questions of a course: learning and fun in balance, nothing hard too early, no answer that gives itself away (docs/exercises.md)"""
+    say = note if c in OLD else err; kind = lambda f: f['ex']['fmt'] if f.get('q') == 'ex' else f.get('q'); play = ears = 0; every = set()
+    for i, l in d['lessons'].items():
+        w = f'{c}/{i}'; Q = [s.get('fallback') or {} if s['q'] == 'slot' else s for s in l['steps'] if s['type'] == 'quiz']; K = [kind(f) for f in Q]; every |= set(K); play += bool(PLAY & set(K)); ears += bool(EARS & set(K))
+        hard = [n for n, k in enumerate(K) if k in HEAVY]
+        if len(hard) > 1: say(w, f'{len(hard)} questions where you write or say it all yourself (1 at most)')
+        if hard and hard[0] < len(K) / 2: say(w, f'{K[hard[0]]} comes too early: only in the second half of a lesson')
+        for f in Q:
+            o = f.get('opts') or (f.get('ex') or {}).get('options'); T = [x if isinstance(x, str) else x.get('it') or x.get('t') or '' for x in o] if isinstance(o, list) else []; ok = 0 if f.get('q') == 'ex' else f.get('ok')
+            if f.get('q') == 'chat': rows = [([x['it'] for x in t['opts']], next((n for n, x in enumerate(t['opts']) if x.get('ok')), 0)) for t in f['turns']]
+            else: rows = [(T, ok)] if T and isinstance(ok, int) and f.get('q') not in ('numero', 'grammar') else []
+            for T, ok in rows:
+                rest = [len(t) for n, t in enumerate(T) if n != ok]
+                if len(T) < 3: say(w, f"{kind(f)}: fewer than 3 answers: {' / '.join(T)}")
+                elif len(T[ok]) > 14 and len(T[ok]) > 1.6 * max(rest): say(w, f'{kind(f)}: the right answer is much longer than the others, so it gives itself away: «{T[ok]}»')
+            if f.get('q') == 'ripeti' and 'p:' + f['line'] not in d['phraseids']: err(w, f"ripeti: «{f['line']}» is not a phrase in ll-core.js. You say something you can use in real life, and it goes to your phrases")
+        for x in l.get('words') or []:
+            if not x.get('ex') and x['id'] not in d['core']: err(w, f"«{x['it']}» needs a neutral sentence for Practise: ex:\"Il *pane* è caldo.|The bread is warm.\"")
+    n = len(d['lessons'])
+    if play * 2 < n: say(c, f'only {play} of {n} lessons have a playful question (half at least)')
+    if ears * 3 < n: say(c, f'only {ears} of {n} lessons have something to hear or say (a third at least)')
+    if len(every) < min(12, n + 4): say(c, f'only {len(every)} different kinds of questions in {n} lessons ({min(12, n + 4)} at least)')
+
 def sets(d):
     ids = {c['id'] for c in d['courses']}; K = [k for c in d['courses'] for k in (c['id'], c['key'])] + ['find ' + c['find']['id'] for c in d['courses']]
     for k in {k for k in K if K.count(k) > 1}: err('ll-courses.js', f'used twice: {k}')
@@ -331,7 +358,7 @@ def scenes(only):
         if len(mine) != mine[0]['n']: err(i, f"{len(mine)} scenes in ll-scenes.js, but a course with {mine[0]['n']} lessons needs {mine[0]['n'] - 1} miniscenes and the big scene")
     def robot(j):
         k, seed, done = j
-        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), json.dumps(done) if done else ""])};', LIB + 'dom.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
+        p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), json.dumps(done) if done else ""])};', LIB + 'dom.js', LIB + 'robot.js', LIB + 'mix.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
         m = re.search(r'^JSON(.*)$', out, re.M)
         if not m: err('scene ' + k, 'stopped: ' + out.strip()[:300]); return
         for x in out.splitlines():
@@ -412,8 +439,9 @@ def main():
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
     syntax(); memory(); small(); print('Questions per course:')
     for c in a or all_: blanks(c)
+    if a and (o := [e for e in dict.fromkeys(errors) if 'still open (___)' in e]): sys.exit('\n'.join('ERROR ' + e for e in o) + '\n\nFirst write everything that is marked ___. After that this plays the lessons and scenes.')
     info = {c: js_json(c, 'inspect.js', c) for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []
-    for c, d in info.items(): K += content(c, d) or []; sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); wordplan(c, d); colours(c); recs(c)
+    for c, d in info.items(): K += content(c, d) or []; mixture(c, d); sharp(c, d); sounds(c, d); told(c, d); cards(c, d); wording(c, d); wordplan(c, d); colours(c); recs(c)
     across(info)
     for k in {k for k in K if k and K.count(k) > 1}: err('lessons', f'two lessons save under the same name: {k}')
     if info: sets(next(iter(info.values()))); app(info)

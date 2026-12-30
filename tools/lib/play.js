@@ -2,6 +2,7 @@
    args: pageDir search - - seed mode(lesson|course) - */
 var A=__ARGS;var dir=A[0];
 globalThis.__store=A[2]?JSON.parse(__read(A[2])):{};
+globalThis.queueMicrotask=f=>{Promise.resolve().then(f)};
 var html=__read(dir+"/index.html");location.pathname="/lessons/x/";location.search=A[1];
 function H(s){var a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(b>>>0).toString(16)+(a>>>0).toString(16)}
 var idx=0,DUMP=A[6]?+A[6]:-1,OUT=[];
@@ -19,6 +20,9 @@ var MISS={};(function(){var o=words;words=function(t){var r=o.apply(this,argumen
 var COV={};(globalThis.__FN||[]).forEach(n=>{var f=globalThis[n];if(typeof f==="function"){COV[n]=0;var w=function(...a){COV[n]++;return f.apply(this,a)};try{globalThis[n]=w}catch(e){}}});
 snap("load");
 var rs=+A[4]||1,rnd=n=>{rs=(rs*48271)%2147483647;return rs%n};
+/* an exercise of ll-ex.js in a lesson (q:"ex"): the robot of the scenes answers it */
+var EXO=null,exAct=ROBOT(rnd,x=>OUT.push("  !! "+x));if(window.LLEx){var mkEl=document.createElement;document.createElement=function(t){var e=mkEl.call(document,t);if(t==="template"&&!e.content)e.content=e;return e};var exOpen=LLEx.open;LLEx.open=function(){EXO=exOpen.apply(LLEx,arguments);return EXO}}
+function exDo(){for(var i=0;i<400&&EXO&&!EXO.over&&EXO.box.isConnected;i++){drainMicrotasks();exAct(EXO);for(var k=0;k<10;k++){__advance(100);drainMicrotasks()}}if(EXO&&EXO.over)snap("ex "+EXO.it.fmt)}
 var SKIP=/^(closeBtn|enTop|rdGo|rdPause|rdStop|go)$/;
 function cands(){var root=document.querySelector(".sheet-back,.pq-sheet")||null;if(!root){var pr=document.getElementById("prBox");if(pr&&!pr.hidden)root=pr}
  if(!root){var ss=document.querySelectorAll("#view section");root=ss[ss.length-1]||document.getElementById("view")}
@@ -31,7 +35,7 @@ function act(){var c=cands();if(!c.length)return false;var e=c[rnd(c.length)],l=
 function goVisible(){var g=document.getElementById("go"),c=document.querySelector(".cta");return g&&!g.hidden&&!g.disabled&&c&&!c.hidden&&!/\b(hidden|off|wait)\b/.test(c.className)}
 if(A[5]==="course"){try{course()}catch(e){OUT.push("  !! "+e)}__advance(500);snap("course()");for(var i=0;i<40;i++)if(!act())break;document.getElementById("closeBtn").click();__advance(300);snap("close")}
 else{
- var guardN=0;while(guardN++<70){var st0=S.step,n=6+rnd(5);for(var i=0;i<n;i++)if(!act())break;
+ var guardN=0;while(guardN++<70){var st0=S.step,n=6+rnd(5);if(STEPS[st0]&&STEPS[st0].q==="ex"){drainMicrotasks();exDo()}for(var i=0;i<n;i++)if(!act())break;
   if(guardN===3){["enTop","rdGo","rdPause","rdPause","rdStop"].forEach(id=>{var b=document.getElementById(id);if(b){__fire(b,"click");__advance(300);snap("top "+id)}})}
   for(var i=0;i<40&&typeof quizDone==="function"&&STEPS[S.step]&&STEPS[S.step].type==="quiz"&&!quizDone(STEPS[S.step],S.qa[S.step]);i++){var gg=document.getElementById("go");if(goVisible()&&rnd(3)===0){__fire(gg,"click");__advance(1500);snap("go in question")}else if(!act())break}
   var pb=document.getElementById("prBox");if(pb&&!pb.hidden){for(var i=0;i<60&&!pb.hidden;i++)act();if(!pb.hidden){prClose();__advance(100);snap("prClose")}}

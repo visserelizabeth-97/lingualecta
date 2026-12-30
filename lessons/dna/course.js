@@ -254,7 +254,7 @@ elica: {
     /* grammar slot; without grammar, the choose-the-answer question is asked */
     { type:"quiz", q:"slot", cta:"Continua", own:PG,
       fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Chi ha fatto la Foto 51?", askEn:"Who took Photo 51?",
-        opts:[ { it:"Rosalind Franklin e il suo studente", en:"Rosalind Franklin and her student" }, { it:"James Watson", en:"James Watson" }, { it:"Friedrich Miescher", en:"Friedrich Miescher" } ], ok:0,
+        opts:[ { it:"Rosalind Franklin e il suo studente", en:"Rosalind Franklin and her student" }, { it:"James Watson e Francis Crick", en:"James Watson and Francis Crick" }, { it:"Friedrich Miescher e il suo studente", en:"Friedrich Miescher and his student" } ], ok:0,
         good:"Giusto!", bad:"Quasi!", fact:"Rosalind Franklin, con il suo studente, nel 1952.", factEn:"Rosalind Franklin, with her student, in 1952." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La doppia elica" },

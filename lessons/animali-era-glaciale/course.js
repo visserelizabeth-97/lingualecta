@@ -173,7 +173,7 @@ smilodonte: {
     ]},
     /* question 1 · format 1 "Scegli la risposta" */
     { type:"quiz", q:"slot", of:"word", cta:"Continua", fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cos'era lo smilodonte?", askEn:"What was Smilodon?",
-      opts:[ { it:"Una tigre", en:"A tiger" }, { it:"Un grande gatto", en:"A big cat" }, { it:"Un lupo", en:"A wolf" } ], ok:1,
+      opts:[ { it:"Una grande tigre", en:"A big tiger" }, { it:"Un grande gatto", en:"A big cat" }, { it:"Un grande lupo", en:"A big wolf" } ], ok:1,
       good:"Giusto!", bad:"Quasi!", fact:"Era un grande gatto, non una tigre. Pesava come una tigre siberiana.", factEn:"It was a big cat, not a tiger. It weighed as much as a Siberian tiger." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"I denti" },

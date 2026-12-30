@@ -562,7 +562,7 @@ function quizBody(st, i){
     const last = [...s0].reverse().find(k=>!st.items[k].ok), lw = last!=null && !done ? st.items[last] : null;
     return qhead(st.ask, st.askEn) + `
       <div class="pkgrid">${mixed(st.items,i).map(k=>{ const t = st.items[k], on = s0.includes(k), c = on ? (t.ok?"right":"wrong") : (done?"dim":"");
-        return `<${on||done?"div":"button"} class="pkc ${c}" ${on||done?"":`data-pk="${i}" data-o="${k}"`}>${ING[t.k]||""}<b>${on||done?words(t.it):esc(t.it)}</b><span class="en">${esc(t.en)}</span>${on?`<i class="pkm">${t.ok?"✓":"✕"}</i>`:""}</${on||done?"div":"button"}>`; }).join("")}</div>
+        return `<${on||done?"div":"button"} class="pkc ${c}" ${on||done?"":`data-pk="${i}" data-o="${k}"`}>${ING[t.k]||(window.LLPics && LLPics.ING[t.k])||""}<b>${on||done?words(t.it):esc(t.it)}</b><span class="en">${esc(t.en)}</span>${on?`<i class="pkm">${t.ok?"✓":"✕"}</i>`:""}</${on||done?"div":"button"}>`; }).join("")}</div>
       <p class="pkcount">${done?"":`${got} / ${need}`}</p>
       ${lw ? `<div class="qfb bad"><b data-say="${esc(lw.why)}">${words(lw.why)}</b><p class="en">${esc(lw.whyEn)}</p></div>` : ""}
       ${done ? `<div class="qfb good"><b>${s0.length===need?"Perfetto!":"Ecco!"}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;

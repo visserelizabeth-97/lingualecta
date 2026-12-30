@@ -638,7 +638,7 @@ piatto: {
     /* grammar slot; without grammar, the choose-the-answer question is asked */
     { type:"quiz", q:"slot", cta:"Continua", own:PG2,
       fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Che cosa c'è nel DNA del pomodoro GABA?", askEn:"What is in the GABA tomato's DNA?",
-        opts:[ { it:"Solo il suo DNA, con un piccolo taglio", en:"Only its own DNA, with a small cut" }, { it:"DNA di pesce", en:"Fish DNA" }, { it:"DNA di un virus", en:"A virus's DNA" } ], ok:0,
+        opts:[ { it:"Solo il suo DNA", en:"Only its own DNA" }, { it:"Anche DNA di pesce", en:"Fish DNA too" }, { it:"Anche DNA di un virus", en:"A virus's DNA too" } ], ok:0,
         good:"Giusto!", bad:"Quasi!", fact:"Solo il suo DNA: gli scienziati hanno spento un pezzo di un gene.", factEn:"Only its own DNA: the scientists switched off a part of one gene." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"E in Europa?" },

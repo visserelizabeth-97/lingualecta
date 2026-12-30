@@ -338,7 +338,7 @@ carbonara: {
     { type:"quiz", q:"chat", cta:"Continua",
       turns:[
         { fox:{ it:"Gli spaghetti sono pronti! Che cosa facciamo adesso?", en:"The spaghetti is ready! What do we do now?" },
-          opts:[ { it:"Spegniamo il fuoco e mettiamo la pasta nella padella.", en:"We turn off the heat and put the pasta in the pan.", ok:true },
+          opts:[ { it:"Spegniamo il fuoco.", en:"We turn off the heat.", ok:true },
                  { it:"Aggiungiamo la panna!", en:"We add the cream!" },
                  { it:"Mettiamo le uova nell'acqua.", en:"We put the eggs in the water." } ] },
         { fox:{ it:"Giusto! E perché spegniamo il fuoco?", en:"Right! And why do we turn off the heat?" },

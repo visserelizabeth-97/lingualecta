@@ -226,7 +226,7 @@ anfiteatro: {
       { k:"fox", it:"Lo sai? È più vecchio del Colosseo di più di cento anni!", en:"Did you know? It's more than a hundred years older than the Colosseum!" }
     ]},
     /* question 1 · format H "Scopri la foto" */
-    { type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore","Una pentola","Una lanterna"], ok:0,
+    { type:"quiz", q:"tessere", cta:"Continua", p:"helmet", title:"Che cos'è?", opts:["Un elmo da gladiatore","Una maschera da teatro","Una lanterna da strada"], ok:0,
       fact:"È un elmo da gladiatore, trovato a Pompei. La griglia protegge il viso.", factEn:"It's a gladiator's helmet, found in Pompeii. The grille protects the face." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Lo spettacolo" },

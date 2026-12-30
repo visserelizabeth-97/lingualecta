@@ -7,7 +7,7 @@
 | `app.css` | All styles of the main app | first |
 | `catalog.js` | The planned courses ("coming soon"). The courses in `lessons/` come from `lessons/shared/ll-courses.js` | first |
 | `react.js` | React (not ours, do not edit) | first |
-| `round.js` | Practise: which 10 questions a learner gets, and what counts (`LLRound`). Tested by `tools/lib/round.js` | first |
+| `round.js` | Practise: which 12 questions a learner gets, and what counts (`LLRound`). Tested by `tools/lib/round.js` | first |
 | `pictures.js` | Drawings: icons, covers, badges, map scenes | first |
 | `app.js` | All pages: Home, Library, Discoveries, Italian, and the reader for the classics (Pinocchio) | first |
 | `dictionary.js` | The dictionary and the Pinocchio glossary | just after the first page, or when a page needs it |
@@ -27,7 +27,7 @@ There is **one memory** for words, phrases and grammar: `LLKnow` in `lessons/sha
 - The 300 common words, the 48 phrases (and 24 extra) are in `lessons/shared/ll-core.js`, the 22 grammar steps in `ll-grammar.js`.
 - Useful phrases in the stories (`STORY` in `ll-core.js`, 1 to 6 per lesson) have a thin green line in the lesson. A tap opens a card; only "+ Phrase" adds one, never by itself.
 - The phrase of the day on the Italian page has its own list, `DAY` in `ll-core.js` (60 lively, 30 funny). **It is never one of the phrases to learn or of a scene, and one in three is funny** (a joke, teasing, a mild insult). It comes to Practise only when the learner saves it. `check.py` watches this.
-- A round of Practise: `LLRound.build(kind)` gives 10 questions, `LLRound.answer(…)` tells the memory. The screens of the question formats are `PQ…` in `app.js`. A round counts for the streak.
+- A round of Practise: `LLRound.build(kind)` gives 12 questions, `LLRound.answer(…)` tells the memory. The questions come from `ll-make.js`, their screens from `ll-ex.js` (both in `lessons/shared/`; the rules: `docs/exercises.md`). A round counts for the streak.
 - The last page of a round **and** of a scene is the same: `LLProgress.page` in `lessons/shared/ll-progress.js`.
 - The Italian page is `LItalian`; Words and Phrases are one page, `LKnown`; Grammar is `LGrammar`. All three have the same top, the same groups (Learning, Started, Mastered, Still to come) and three rows before "More".
 
