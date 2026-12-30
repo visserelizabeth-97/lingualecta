@@ -66,6 +66,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - **Italian page and its three pages** (user, 29 Dec 2026): sand background with bars; Grammar shows "Next" under the number; "Recently saved" has 3 rows. Words, Phrases and Grammar look the same: Learning, Started, Mastered, Still to come, at most 3 rows and then "More". No "Ready for tomorrow", no "From your scenes".
 - **What to translate or find stands in a card** (user, 30 Dec 2026), the same in Practise, lessons and scenes (`lessons/shared/ll-ask.css`, `PQAsk` in `app.js`): a small coloured label with an icon ("Translate", "Tap the word", "When do you say this?") and below it, big, only the word or sentence. Never "Come si dice «…»?" or "Quale parola vuol dire «…»?" as a title.
 - On the pages Words, Phrases and Grammar the number stands next to the title of each group: "Learning 12".
+- **Phrase of the day** (user, 30 Dec 2026): fun phrases with their own list (`DAY` in `ll-core.js`), never one of the 48 phrases, the 24 extra or a phrase of a scene. One in three is funny: a joke, teasing or an insult. An insult has a note that says so ("An insult: only as a joke."); nothing vulgar. New ones: always two lively ones with every funny one.
 - **Saving:** a learner saves a word with "Save" on its card. One word everywhere, not "My Words".
 - A sentence to listen to has at most 8 words.
 - A listen button is only the round sound icon. English shows after a tap on EN, not by itself. Italian first, English below in muted colour.

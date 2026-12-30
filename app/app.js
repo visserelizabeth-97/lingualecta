@@ -472,8 +472,8 @@ function LHome(){let{state:e,ready:a,user:u}=oe();if(!a)return LLh("div",{classN
 function LLib(){return LLh("div",{className:"lb-grid"},tm.map(t=>{let inner=[LLh("span",{key:"i",className:t.photo?"lb-img":`lb-img ll-drawn hue-${t.hue}`},t.photo?LLh("img",{src:llSmall(t.photo.src),onError:llFull(t.photo.src),alt:"",loading:"lazy",style:{objectPosition:t.photo.position}}):(0,pi.jsx)(on,{name:t.motif,className:"ll-motif"})),LLh("span",{key:"b",className:"lb-bar"},LLh("span",{className:"lb-it"},t.titleIt),LLh("span",{className:"lb-en"},t.title))];return t.comingSoon?LLh("div",{key:t.id,className:"lb-tile soon","aria-label":`${t.title}: coming soon`},inner,LLh("span",{key:"s",className:"ll-cont-tag lb-soon"},"Coming soon")):(0,pi.jsx)(ae,{href:`/topics/${t.id}`,className:"lb-tile",children:inner},t.id)}))}
 /* ===== LinguaLecta: Home F, Italian page, Phrases, Discoveries G (hand-written additions, 13 Dec 2026) ===== */
 var llBare=t=>t.replace(/[!?.,;:]+$/,"");
-/* the phrase of the day: one of the first situation that still has phrases you do not master */
-function llPhraseToday(){let d=new Date,k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5),left=s=>s.ph.filter(p=>LLKnow.stage(p.id)<3),S=LLCore.SITS.find(s=>left(s).length)||LLCore.SITS[0],a=left(S).length?left(S):S.ph;return a[(k+d.getFullYear())%a.length]}
+/* the phrase of the day has its own list (DAY in ll-core.js), never one of the phrases to learn */
+function llPhraseToday(){let d=new Date;return LLCore.ofDay(Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5))}
 var LLI={
  words:'<rect x="5" y="4" width="12" height="15" rx="2"></rect><path d="M8 4V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2"></path><path d="M8 9h6M8 12h4"></path>',
  grammar:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"></path><path d="M8 8h6M8 11h4"></path>',
@@ -530,7 +530,7 @@ function LGMore({S,onClose}){let M=S.more||{},T=M.table;
   M.tip?LLh("div",{className:"gm-tip"},LLh("b",null,"Tip"),LLh("span",null,llGmText(M.tip))):null,
   LLh("button",{type:"button",className:"gr-big gm-ok",onClick:onClose},"Got it")))}
 /* ---- Home F ---- */
-function LHomeHead(){let{state:e,user:i,ready:t}=oe(),p=llPhraseToday(),I=t?llStreakInfo(e):{n:0,best:0},n=I.n,fk=llFlameKind(n),[sp,setSp]=(0,vn.useState)(!1),[pulse]=(0,vn.useState)(()=>{try{return!localStorage.getItem("lingualecta:pillpulse")}catch{return!1}});(0,vn.useEffect)(()=>{if(pulse)try{localStorage.setItem("lingualecta:pillpulse","1")}catch{}},[]);return LLh("header",{className:"header home-header hhf"},sp&&(0,LI.createPortal)((0,pi.jsx)(LStreakPage,{e,onClose:()=>setSp(!1)}),document.body),LLh("div",{className:"wrap hhf-in"},
+function LHomeHead(){let{state:e,user:i,ready:t}=oe(),I=t?llStreakInfo(e):{n:0,best:0},n=I.n,fk=llFlameKind(n),[sp,setSp]=(0,vn.useState)(!1),[pulse]=(0,vn.useState)(()=>{try{return!localStorage.getItem("lingualecta:pillpulse")}catch{return!1}});(0,vn.useEffect)(()=>{if(pulse)try{localStorage.setItem("lingualecta:pillpulse","1")}catch{}},[]);return LLh("header",{className:"header home-header hhf"},sp&&(0,LI.createPortal)((0,pi.jsx)(LStreakPage,{e,onClose:()=>setSp(!1)}),document.body),LLh("div",{className:"wrap hhf-in"},
  LLh("span",{className:"hhf-spacer"}),
  LLh("span",{className:"hhf-right"},LLh("button",{type:"button",className:"hhf-streak k-"+fk+(pulse?" pulse":""),"aria-label":`${n} days in a row. Open your streak`,onClick:()=>setSp(!0)},LLsvg(llFlameSvg(fk,22),"hhf-fl"),LLh("b",null,n),LLh("svg",{className:"hhf-chev",viewBox:"0 0 24 24",width:14,height:14,"aria-hidden":"true"},LLh("path",{d:"M9 5l7 7-7 7",fill:"none",stroke:"currentColor",strokeWidth:2.6,strokeLinecap:"round",strokeLinejoin:"round"}))),
   (0,pi.jsx)(ae,{href:"/account",className:"profile-btn"+(I.best>=365?" laurel":""),"aria-label":(t&&i?"Your profile":"Sign in")+(I.best>=365?" · 365-day streak":""),children:LLh("svg",{viewBox:"0 0 24 24",width:22,height:22,"aria-hidden":"true"},LLh("circle",{cx:12,cy:8.2,r:4,fill:"currentColor"}),LLh("path",{d:"M4.5 20.5c.6-4.1 3.7-6.6 7.5-6.6s6.9 2.5 7.5 6.6",fill:"currentColor"}))}))))}
@@ -558,6 +558,7 @@ function LThing({id,onClose}){let x=LLKnow.get(id)||{},t=id[0],n=LLKnow.stage(id
  return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"ks"},
   LLh("div",{className:"ks-h"},LLh("h2",{lang:"it"},data.it),LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe(data.it,.8)},LLic("sound",16,2))),
   LLh("p",{className:"ks-en"},data.en),
+  data.note&&LLh("p",{className:"pd-note"},data.note),
   n>=0&&LLh("p",{className:"ks-st"},(0,pi.jsx)(LDots,{t,n}),LLSTAGE[n]),
   ex&&LLh("button",{type:"button",className:"ks-ex",onClick:()=>xe(ex,.85)},LLh("b",{lang:"it"},ex),LLh("span",null,data.exEn)),
   t==="p"&&data.w&&data.w.length>1&&LLh("div",{className:"ks-w"},data.w.map(([a,b],i)=>LLh("button",{key:i,type:"button",onClick:()=>xe(llBare(a),.85)},LLh("b",{lang:"it"},llBare(a)),LLh("span",null,b)))),
@@ -919,6 +920,7 @@ function LPhraseDay({p}){let{touch}=oe(),[open,setOpen]=(0,vn.useState)(!1),[pla
   LLh("span",{className:"pd-top"},LLh("span",{className:"it2-k"},"Phrase of the day"),play&&LLh("span",{className:"pd-wave","aria-hidden":"true"},LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null))),
   LLh("button",{type:"button",className:"pd-ph",lang:"it",onClick:tap,"aria-expanded":open},open?p.w.map(([t,g],i)=>LLh("span",{key:i,className:"pd-w"},LLh("b",null,t),LLh("span",{lang:"en"},g))):p.it),
   open&&LLh("p",{className:"pd-en"},p.en),
+  open&&p.note&&LLh("p",{className:"pd-note"},p.note),
   LLh("span",{className:"pd-foot"},open?null:LLh("span",{className:"pd-hint"},"Tap to translate"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),"aria-pressed":saved,onClick:()=>{saved?LLKnow.drop(p.id):LLKnow.save(p.id);setSaved(!saved);touch()}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))}
 /* ===== LinguaLecta: a milestone opens a new animal → confetti + choose 1 of 2-3 (14 Dec 2026) ===== */
 var LLCHEER_K={first:"WORDS MASTERED",streak:"DAYS IN A ROW",scenes:"FULL SCENES",fantasy:"DAYS IN A ROW"};

@@ -281,7 +281,7 @@ def shared(files, test):
 S = 'lessons/shared/ll-'
 def memory():
     """the shared memory (ll-know.js) with a made-up calendar, the lists of common words and phrases, and the grammar path"""
-    d = shared([S + 'core', S + 'know'], 'know.js'); print(f"Memory: {d.get('words')} common words, {d.get('phrases')} phrases.")
+    d = shared([S + 'core', S + 'know', S + 'courses', S + 'scenes'], 'know.js'); print(f"Memory: {d.get('words')} common words, {d.get('phrases')} phrases, {d.get('day')} phrases of the day.")
     print(f"Grammar path: {shared([S + 'core', S + 'know', S + 'grammar'], 'grammar.js').get('steps')} steps.")
     shared([S + 'core', S + 'know', S + 'grammar', 'app/round'], 'round.js'); print('Rounds of Practise: played.')
     for d in ('app', 'lessons/shared', 'scenes'):
