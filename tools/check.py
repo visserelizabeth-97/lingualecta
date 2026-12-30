@@ -362,7 +362,7 @@ def places():
     if not m: return err('places.js', 'does not load: ' + (p.stdout + p.stderr).strip()[:300])
     d = json.loads(m.group(1)); G = set(d['gloss']); rules = re.findall(r'^  "(g[\d.]+)":', open(R + '/scenes/play.js', encoding='utf-8').read(), re.M)
     for f in os.listdir(R + '/scenes'):   # the lines of one story never hide under the name of a kind of place
-        if f not in ('play.js', 'places.js', 'page.js', 'pics.js') and f.endswith('.js'):
+        if f not in ('play.js', 'places.js', 'page.js') and f.endswith('.js'):
             t = open(f'{R}/scenes/{f}', encoding='utf-8').read()
             for at in set(re.findall(r'\bat: \[([^\]]*)\]', t) + re.findall(r'\b(?:PHR|GR)\((\[[^\]]*\]|"[^"]*")', t)):
                 for n in re.findall(r'"([^"]+)"', at):

@@ -23,7 +23,7 @@ def main():
     print('\nQUESTION FORMATS IN LESSONS, least used first\n  ' + ' · '.join(f'{k} {v}' for k, v in sorted(q.items(), key=lambda x: x[1])))
     t = open(C.R + '/lessons/shared/ll-scenes.js', encoding='utf-8').read(); T = re.findall(r'^\s*\["(\w+)", "[^"]*", "([^"]*)", \'<', t, re.M); used = collections.Counter(re.findall(r'/big", "[^"]*", "[^"]*", "(\w+)"', t))
     print('\nTOPICS OF BIG SCENES, least used first\n  ' + ' · '.join(f'{b} {used[a]}' for a, b in sorted(T, key=lambda x: used[x[0]])))
-    files = [f for f in os.listdir(C.R + '/scenes') if f.endswith('.js') and f not in ('play.js', 'places.js', 'page.js', 'pics.js')]; S = ''.join(open(f'{C.R}/scenes/{f}', encoding='utf-8').read() for f in files)
+    files = [f for f in os.listdir(C.R + '/scenes') if f.endswith('.js') and f not in ('play.js', 'places.js', 'page.js')]; S = ''.join(open(f'{C.R}/scenes/{f}', encoding='utf-8').read() for f in files)
     allF = set(re.findall(r'\bF\.(\w+)\(', open(C.R + '/skills/new-scene/formats.md', encoding='utf-8').read())) | {'phrase'}; f = collections.Counter(re.findall(r'\bF\.(\w+)\(', S))
     print('\nFORMATS IN SCENES, least used first\n  ' + ' · '.join(f'{k} {f[k]}' for k in sorted(allF, key=lambda k: f[k])))
     kinds = sorted(set(re.findall(r'^GR\("(\w+)"', open(C.R + '/scenes/places.js', encoding='utf-8').read(), re.M))); k = collections.Counter(re.findall(r'kind: "(\w+)"', S))

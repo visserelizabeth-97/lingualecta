@@ -6,7 +6,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const el = h => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const root = document.documentElement, FOX = "../images/48a74b311806.svg", LS = window.LLScenes;
+const root = document.documentElement, LS = window.LLScenes;
+/* the drawings and the people: lessons/shared/ll-pics.js */
+const { ING, PEOPLE: P, av, CAT, WOLF, MAMMOTH, SPECS, FACE, GIRL } = LLPics;
 
 /* every Italian word can be tapped for its meaning: wd() in ll-parts.js */
 /* the card that opens is the one of the lessons (wordSheet in ll-parts.js). Only the word: the sentence stays as it is. These lines are what that file needs from this page */
@@ -21,39 +23,6 @@ const I = {
   sound: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
 };
 const PLAY = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg>';
-
-/* ---------- people (drawn, flat) ---------- */
-const P = {
-  cameriere: { n: "Il cameriere", to: "the waiter", s: "#e8b88f", h: "#2c211b", c: "#fff", x: '<path d="M33 63l7 4 7-4v9l-7-4-7 4z" fill="#2c211b"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#2c211b"/>', v: [.82, .96] },
-  venditore: { n: "Il venditore", to: "the seller", s: "#dca578", h: "#3b2a20", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M29 60q11 9 22 0l-3 8q-8 4-16 0z" fill="#c4412f"/>', v: [.72, 1.02] },
-  nonna: { n: "La nonna", to: "your grandmother", sub: "she", s: "#efc7a6", h: "#d6d2cd", c: "#a3477a", x: '<circle cx="40" cy="14" r="8" fill="#c9c4be"/><g fill="none" stroke="#6b4a2a" stroke-width="1.700"><circle cx="33.500" cy="39" r="5.400"/><circle cx="46.500" cy="39" r="5.400"/><path d="M38.900 39h2.200"/></g>', v: [1.18, .84] },
-  giulia: { n: "Giulia", sub: "she", s: "#e9b994", h: "#5a3220", c: "#2f8060", long: 1, v: [1.2, .98] },
-  anna: { n: "Anna", sub: "she", s: "#c98f66", h: "#241a17", c: "#d98a2b", long: 1, v: [1.28, .98] },
-  luca: { n: "Luca", s: "#e3ae83", h: "#6a4325", c: "#3a6ea8", v: [.86, 1] },
-  signora: { n: "Una signora", to: "the lady", sub: "she", s: "#efc7a6", h: "#8b8178", c: "#3f6b8f", long: 1, v: [1.05, .95] },
-  nonno: { n: "Il nonno", to: "your grandfather", s: "#ecc3a0", h: "#d6d2cd", c: "#7a5a3a", x: '<path d="M33.500 46q6.500-4 13 0-3 3.500-6.500 1.800-3.500 1.700-6.500-1.800z" fill="#e2deda"/>', v: [.7, .86] },
-  leo: { n: "Leo", s: "#e9b994", h: "#c98a3a", c: "#3f8a6a", x: '<g fill="#d08f66"><circle cx="30.500" cy="43" r=".9"/><circle cx="33" cy="44.500" r=".9"/><circle cx="47" cy="44.500" r=".9"/><circle cx="49.500" cy="43" r=".9"/></g>', v: [1.55, 1] },
-  guida: { n: "La guida", to: "the guide", sub: "she", s: "#d9a27a", h: "#33241c", c: "#4f7a5a", long: 1, x: '<path d="M22 27q18-16 36 0l3 2H19z" fill="#d8b160"/><path d="M27 25q0-13 13-13t13 13z" fill="#e6c67d"/>', v: [1.12, .97] },
-  commessa: { n: "La commessa", to: "the shop assistant", sub: "she", s: "#eabf9b", h: "#7a3f22", c: "#2f6a8f", long: 1, x: '<rect x="46" y="67" width="14" height="6" rx="1.500" fill="#fff"/>', v: [1.22, 1] },
-  cassiera: { n: "La cassiera", to: "the woman at the desk", sub: "she", s: "#e3b48d", h: "#2c211b", c: "#7a4a6b", x: '<g fill="none" stroke="#2b2622" stroke-width="1.700"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [1.1, .98] },
-  dottoressa: { n: "La dottoressa", to: "the doctor", sub: "she", s: "#c98f66", h: "#241a17", c: "#fff", long: 1, x: '<path d="M31 61q0 13 9 13t9-13" fill="none" stroke="#3a6ea8" stroke-width="2.500"/><circle cx="40" cy="75" r="3" fill="#8a9299"/>', v: [1.06, .94] },
-  infermiere: { n: "L'infermiere", to: "the nurse", s: "#e3ae83", h: "#4a2c1d", c: "#7fb3c4", x: '<path d="M52 66v8M48 70h8" stroke="#fff" stroke-width="2.600"/>', v: [.92, 1] },
-  farmacista: { n: "Il farmacista", to: "the pharmacist", s: "#efc7a6", h: "#8b8178", c: "#fff", x: '<path d="M52 65v9M47.500 69.500h9" stroke="#2f8060" stroke-width="3"/><g fill="none" stroke="#6b4a2a" stroke-width="1.500"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [.8, .94] },
-  bibliotecaria: { n: "La bibliotecaria", to: "the librarian", sub: "she", s: "#e9b994", h: "#a5522d", c: "#6b7a4a", long: 1, x: '<g fill="none" stroke="#5a2f1e" stroke-width="1.700"><circle cx="33.500" cy="39" r="5"/><circle cx="46.500" cy="39" r="5"/><path d="M38.500 39h3"/></g>', v: [1.14, .9] },
-  poliziotto: { n: "Il poliziotto", to: "the policeman", s: "#dca578", h: "#2c211b", c: "#2c4468", x: '<path d="M23 25q1-12 17-12t17 12z" fill="#2c4468"/><path d="M22 26q18-6 36 0l-2 4q-16-5-32 0z" fill="#1b2c46"/><circle cx="40" cy="19" r="2.600" fill="#f2c14e"/>', v: [.76, .98] },
-  sarto: { n: "Il sarto", to: "the tailor", s: "#ecc3a0", h: "#8b8178", c: "#4a3a30", x: '<path d="M30 61q-3 9 0 18M50 61q3 9 0 18" fill="none" stroke="#f2c14e" stroke-width="3"/>', v: [.84, .92] },
-  portiere: { n: "Il portiere", to: "the night porter", s: "#c98f66", h: "#1d1612", c: "#7a2433", x: '<path d="M33 63l7 4 7-4v8l-7-4-7 4z" fill="#f2c14e"/>', v: [.74, .92] },
-  giornalista: { n: "La giornalista", to: "the journalist", sub: "she", s: "#e9b994", h: "#1f1a18", c: "#c4562a", long: 1, x: '<path d="M58 80V64" stroke="#3a3a3a" stroke-width="4"/><rect x="53.500" y="52" width="9" height="13" rx="4.500" fill="#3a3a3a"/>', v: [1.18, 1.03] },
-  meccanico: { n: "Il meccanico", to: "the mechanic", s: "#dca578", h: "#3b2a20", c: "#3a5a7a", x: '<path d="M24 26q1-12 16-12t16 12z" fill="#c8332b"/><path d="M38 26h23q-1-5-9-5z" fill="#a3261f"/><path d="M29 41q3 12 11 12t11-12q-2 6-11 6t-11-6z" fill="#3b2a20" opacity=".35"/>', v: [.7, 1.02] },
-  fornaio: { n: "Il fornaio", to: "the baker", s: "#efc7a6", h: "#6a4325", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#f1ebe0"/><path d="M34 47q6-3 12 0-3 3-6 1.500-3 1.500-6-1.500z" fill="#6a4325"/>', v: [.78, .97] },
-  pizzaiolo: { n: "Il pizzaiolo", to: "the pizza maker", s: "#dca578", h: "#1f1a18", c: "#fff", x: '<path d="M24 27q-3-14 16-14t16 14z" fill="#fff" stroke="#ddd4c6"/><rect x="24" y="25" width="32" height="5" rx="2" fill="#c4412f"/><path d="M32.500 47q7.500-5 15 0-3 3.500-7.500 1.500-4.500 2-7.500-1.500z" fill="#1f1a18"/>', v: [.74, 1.02] },
-  signore: { n: "Un signore", to: "the man", s: "#ecc3a0", h: "#8b8178", c: "#4b6b4a", x: '<path d="M33 63l7 4 7-4v8l-7-4-7 4z" fill="#8a2f2a"/><path d="M33.500 46q6.500-4 13 0-3 3-6.500 1.400-3.500 1.600-6.500-1.400z" fill="#8b8178"/>', v: [.72, .92] },
-  volpe: { n: "La volpe", to: "the fox", fox: 1, v: [1.5, 1.04] },
-  tu: { v: [1, .94] }
-};
-const av = k => { const p = P[k];
-  if (p.fox) return `<span class="av" style="background:#fff3df"><img src="${FOX}" alt="" style="padding:3px"></span>`;
-  return `<span class="av"><svg viewBox="0 0 80 80" aria-hidden="true">${p.long ? `<path d="M22 66q-4-46 18-46t18 46z" fill="${p.h}"/>` : ""}<path d="M10 82q1-23 30-23t30 23z" fill="${p.c}"/><path d="M34 50h12v11q-6 5-12 0z" fill="${p.s}"/><ellipse cx="40" cy="38" rx="15" ry="17" fill="${p.s}"/><path d="M24.500 36q-1-18 15.500-18t15.500 18q-4-9-11-10.500-12 1-20 10.500z" fill="${p.h}"/><circle cx="33.500" cy="39" r="1.900" fill="#2a1c14"/><circle cx="46.500" cy="39" r="1.900" fill="#2a1c14"/><path d="M35 ${k === "cameriere" ? 50 : 47.5}q5 4 10 0" fill="none" stroke="#8c4a35" stroke-width="1.900" stroke-linecap="round"/>${p.x || ""}</svg></span>`; };
 
 /* ---------- voice ---------- */
 const SS = window.speechSynthesis;
@@ -210,8 +179,6 @@ class Phone {
     if (!this.ok(t)) return x("stop"); if (isOk(i)) { b.classList.add("ok"); list.forEach(y => { y.onclick = null; }); r(i); } else { this.wrong = true; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 1100); } })); w.catch(() => {}); return w; }
 }
 
-/* ---------- small drawings for "listen and take the right things" ---------- */
-const ING={"farina": "<svg viewBox=\"0 0 80 60\"><path d=\"M24 14 Q40 8 56 14 L60 52 Q40 58 20 52Z\" fill=\"#efe6d2\" stroke=\"#c9b892\" stroke-width=\"1.4\"/><path d=\"M24 14 Q32 20 40 14 Q48 20 56 14\" fill=\"none\" stroke=\"#c9b892\" stroke-width=\"1.4\"/><path d=\"M30 30 h20 M30 36 h20\" stroke=\"#b8a37a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M14 54 Q20 46 28 54Z\" fill=\"#fff\" stroke=\"#e0d6c2\"/></svg>", "acqua": "<svg viewBox=\"0 0 80 60\"><path d=\"M26 10 H54 L50 54 H30Z\" fill=\"#dcefff\" stroke=\"#9ec3e0\" stroke-width=\"1.4\"/><path d=\"M28 26 H52 L50 52 H30Z\" fill=\"#8cc4ec\" opacity=\".8\"/><path d=\"M33 30 v16\" stroke=\"#fff\" stroke-width=\"2.4\" opacity=\".7\" stroke-linecap=\"round\"/></svg>", "sale": "<svg viewBox=\"0 0 80 60\"><path d=\"M30 16 Q40 8 50 16 V20 H30Z\" fill=\"#b9c2c9\"/><rect x=\"28\" y=\"20\" width=\"24\" height=\"34\" rx=\"6\" fill=\"#f6f8fa\" stroke=\"#c9d3dc\" stroke-width=\"1.4\"/><g fill=\"#9aa6b0\"><circle cx=\"36\" cy=\"14\" r=\"1.1\"/><circle cx=\"40\" cy=\"12.6\" r=\"1.1\"/><circle cx=\"44\" cy=\"14\" r=\"1.1\"/></g><path d=\"M33 26 v20\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><g fill=\"#fff\" stroke=\"#d6dde3\" stroke-width=\".8\"><rect x=\"58\" y=\"44\" width=\"4\" height=\"4\"/><rect x=\"63\" y=\"48\" width=\"3.4\" height=\"3.4\"/><rect x=\"56\" y=\"50\" width=\"3\" height=\"3\"/></g></svg>", "lievito": "<svg viewBox=\"0 0 80 60\"><path d=\"M22 26 L46 18 L62 26 L38 34Z\" fill=\"#f3e2b8\"/><path d=\"M22 26 L38 34 V50 L22 42Z\" fill=\"#d9bf86\"/><path d=\"M38 34 L62 26 V42 L38 50Z\" fill=\"#e8d29e\"/><g fill=\"#c9ab6c\" opacity=\".7\"><circle cx=\"30\" cy=\"38\" r=\"1.3\"/><circle cx=\"48\" cy=\"40\" r=\"1.2\"/><circle cx=\"54\" cy=\"34\" r=\"1.1\"/><circle cx=\"42\" cy=\"26\" r=\"1.2\"/></g></svg>", "uova": "<svg viewBox=\"0 0 80 60\"><ellipse cx=\"30\" cy=\"34\" rx=\"14\" ry=\"18\" fill=\"#f6ead8\" stroke=\"#d6c3a6\" stroke-width=\"1.4\"/><ellipse cx=\"52\" cy=\"36\" rx=\"13\" ry=\"16\" fill=\"#efdcc0\" stroke=\"#d1b58f\" stroke-width=\"1.4\"/><path d=\"M24 24 Q27 20 31 20\" stroke=\"#fff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></svg>", "burro": "<svg viewBox=\"0 0 80 60\"><path d=\"M14 34 L44 24 L68 32 L38 42Z\" fill=\"#fff1a8\"/><path d=\"M14 34 L38 42 V52 L14 44Z\" fill=\"#f1d36a\"/><path d=\"M38 42 L68 32 V42 L38 52Z\" fill=\"#f7e28a\"/><path d=\"M8 48 H72\" stroke=\"#c9d3dc\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>", "latte": "<svg viewBox=\"0 0 80 60\"><path d=\"M32 6 H48 V14 L54 22 V54 H26 V22 L32 14Z\" fill=\"#fff\" stroke=\"#c9d3dc\" stroke-width=\"1.4\"/><rect x=\"31\" y=\"4\" width=\"18\" height=\"5\" rx=\"1.5\" fill=\"#3f7fa3\"/><rect x=\"26\" y=\"30\" width=\"28\" height=\"12\" fill=\"#cfe4f3\"/><path d=\"M30 26 v24\" stroke=\"#eef3f7\" stroke-width=\"2.4\"/></svg>", "zucchero": "<svg viewBox=\"0 0 80 60\"><g stroke=\"#d6dde3\" stroke-width=\"1.2\"><path d=\"M16 34 L30 28 L42 34 L28 40Z\" fill=\"#fff\"/><path d=\"M16 34 L28 40 V52 L16 46Z\" fill=\"#eef2f5\"/><path d=\"M28 40 L42 34 V46 L28 52Z\" fill=\"#f7f9fb\"/><path d=\"M38 22 L52 16 L64 22 L50 28Z\" fill=\"#fff\"/><path d=\"M38 22 L50 28 V40 L38 34Z\" fill=\"#eef2f5\"/><path d=\"M50 28 L64 22 V34 L50 40Z\" fill=\"#f7f9fb\"/></g></svg>"};
 
 /* ============================================================
    THE EXERCISES
@@ -543,3 +510,8 @@ class Lesson extends Phone {
   html(h) { const w = el(`<div>${h}</div>`); this.add(w); $$(".lp", w).forEach(b => { const it = b.dataset.it; b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(it); if (w.parentNode === this.box) this.down(); }; }); return w; }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
+
+/* you, seen from behind, walking home: for the last page of a big scene. (x, y) is between the feet */
+const WALKER = (x, y, s = 1) => `<g class="walk"><g transform="translate(${x} ${y}) scale(${s})"><rect class="lg1" x="-13" y="-36" width="11" height="36" rx="5" fill="#33476b"/><rect class="lg2" x="2" y="-36" width="11" height="36" rx="5" fill="#2b3c5c"/><path d="M-22-82q22-12 44 0l3 50q-25 8-50 0z" fill="#e8dccb"/><path d="M-22-80q-9 20-6 38M22-80q9 20 6 38" fill="none" stroke="#e8dccb" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="-101" r="15" fill="#4a2c1d"/><path d="M-15-101q-1 22 15 22t15-22z" fill="#4a2c1d"/><rect x="-18" y="-76" width="36" height="42" rx="10" fill="var(--v)"/><rect x="-12" y="-56" width="24" height="15" rx="5" fill="var(--v2)"/><path d="M-18-68h36" stroke="var(--vd)" stroke-width="3"/></g></g>`;
+/* the drawing of the last page: 400 x 270 */
+const LAST = (alt, d) => `<div class="lfig"><svg viewBox="0 0 400 270" role="img" aria-label="A drawing: ${alt}">${d}</svg></div>`;
