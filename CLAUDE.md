@@ -16,6 +16,7 @@ Live: https://visserelizabeth-97.github.io/lingualecta/ (GitHub Pages, from `mai
 | `lessons/shared/ll-ex.js` | **every exercise**, for lessons, scenes and Practise. All exercises, how to choose and mix them, and the link to the approved page: **`docs/exercises.md`** |
 | `lessons/shared/ll-answers.js` | is an answer right? The only place that decides |
 | `lessons/shared/ll-core.js` | the 300 common words and the everyday phrases |
+| `lessons/shared/ll-moments.js` | **every extra screen**: streak, prizes, surprise phrase, comeback, what the fox says about them. The rules: `docs/project/streak-and-popups-rules-2026-12.md` |
 | `lessons/shared/ll-scenes.js` | **the list of scenes**, the one place where a scene is added |
 | `app/` | the main app: Home, Library, Discoveries, Italian |
 | `images/` | photos (`x.avif` with `x.jpg` next to it) and finds (`find-<id>.svg`); `images/small/` = light copies for small cards |

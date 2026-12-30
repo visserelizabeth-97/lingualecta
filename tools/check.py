@@ -9,7 +9,7 @@
 
 ERROR = must be fixed. note = breaks a rule for good lessons; fix it in a new course, leave old ones unless asked.
 """
-import json, os, re, subprocess, sys, collections
+import glob, json, os, re, subprocess, sys, collections
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LIB = R + '/tools/lib/'
 JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
@@ -335,6 +335,19 @@ def moments():
     d = json.loads(m.group(1)); print('Extra screens in 120 days: ' + ', '.join(f'{n} ({k.replace("/0", "").replace("/", " a day, misses one in ")})' for k, n in d['screens'].items()) + '.')
     for w, x in d['bad']: err(f'moments {w}', x)
 
+def clashes():
+    """the extra screens stand on every page: a bare class like .shade{…} of a page would also change them"""
+    use = set()
+    for f in ('moments', 'progress'):
+        c = re.sub(r'/\*.*?\*/', '', open(f'{R}/{S}{f}.css', encoding='utf-8').read(), flags=re.S)
+        use |= set(re.findall(r'\.([a-z][\w-]*)', c))
+    use -= {'go', 'sheet-card'}   # the button and the card that the last page shares with lessons and the app, on purpose
+    for p in glob.glob(f'{R}/{S}*.css') + glob.glob(f'{R}/lessons/*/course.css') + [f'{R}/scenes/scenes.css', f'{R}/app/app.css']:
+        if re.search(r'll-(moments|progress)\.css$', p): continue
+        c = re.sub(r'/\*.*?\*/', '', open(p, encoding='utf-8').read(), flags=re.S)
+        for s in re.findall(r'(?:^|[},{])\s*\.([a-z][\w-]*)\s*(?=[,{])', c):
+            if s in use: err(os.path.relpath(p, R), f'the style .{s} also changes the extra screens or the last page: give one of the two another name')
+
 def card_photos():
     """names of the photos on the small cards: one per course, one per topic and one per scene"""
     t = ''.join(open(f'{R}/{f}', encoding='utf-8').read() for f in ('lessons/shared/ll-courses.js', 'app/catalog.js', 'app/app.js'))
@@ -445,7 +458,7 @@ def main():
     all_ = sorted(c for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js'))
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
-    syntax(); memory(); moments(); small(); print('Questions per course:')
+    syntax(); memory(); moments(); clashes(); small(); print('Questions per course:')
     for c in a or all_: blanks(c)
     if a and (o := [e for e in dict.fromkeys(errors) if 'still open (___)' in e]): sys.exit('\n'.join('ERROR ' + e for e in o) + '\n\nFirst write everything that is marked ___. After that this plays the lessons and scenes.')
     info = {c: js_json(c, 'inspect.js', c) for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []

@@ -56,7 +56,7 @@ function reward(big){ var M = window.LLMoments;
   return [a ? a[0] : g[0] === 7 ? "freeze" : "", M.days(g[0] - s.n) + " in a row for " + g[1] + "!"];
 }
 /* the same, but close: a big box with a grey picture */
-function near(x){ return '<div class="lpg-near ' + x.k + '"><span>' + x.pic + "</span><p>" + x.en + "</p>" + (x.seg ? '<span class="lpg-seg">' + Array(x.seg[1]).fill(0).map(function(_, i){ return "<i" + (i < x.seg[0] ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" : '<span class="lpg-bar"><i style="--w:' + x.p + '%;--o:0%"></i></span>') + "<small>" + x.sub + "</small></div>"; }
+function near(x){ return '<div class="lpg-near n-' + x.k + '"><span>' + x.pic + "</span><p>" + x.en + "</p>" + (x.seg ? '<span class="lpg-seg">' + Array(x.seg[1]).fill(0).map(function(_, i){ return "<i" + (i < x.seg[0] ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" : '<span class="lpg-bar"><i style="--w:' + x.p + '%;--o:0%"></i></span>') + "<small>" + x.sub + "</small></div>"; }
 function next(r, base){ return r ? '<p class="lpg-next">' + (r[0] === "freeze" ? ic("freeze", 26) : r[0] ? '<img src="' + (base || "") + "animals/" + r[0] + '.svg" alt="">' : "") + "<span>" + r[1] + "</span></p>" : ""; }
 
 /* what a thing is called: words and phrases in Italian, a grammar step by its name */

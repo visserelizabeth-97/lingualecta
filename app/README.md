@@ -8,6 +8,7 @@
 | `catalog.js` | The planned courses ("coming soon"). The courses in `lessons/` come from `lessons/shared/ll-courses.js` | first |
 | `react.js` | React (not ours, do not edit) | first |
 | `round.js` | Practise: which 12 questions a learner gets, and what counts (`LLRound`). Tested by `tools/lib/round.js` | first |
+| `streak.js` | The streak page, "Your path", "Your week" and "Bring back your streak" (`LLStreak`) | first |
 | `pictures.js` | Drawings: icons, covers, badges, map scenes | first |
 | `app.js` | All pages: Home, Library, Discoveries, Italian, and the reader for the classics (Pinocchio) | first |
 | `dictionary.js` | The dictionary and the Pinocchio glossary | just after the first page, or when a page needs it |
@@ -34,7 +35,8 @@ There is **one memory** for words, phrases and grammar: `LLKnow` in `lessons/sha
 ## Good to know
 
 - Italian in Action has its own page, `scenes/`. The app only has the blue button on Home (`LAction`), the card on the Italian page (`LActionCard`) and the scenes in the Library search (`mI`). They read `lessons/shared/ll-scenes.js`.
-- A streak freeze won with scenes comes on top of the two of the streak (`llStreakInfo`). Four animals are won with full scenes only (every 5). Which ones and how many scenes: `ANIMALS` and `EVERY` in `ll-scenes.js`; Discoveries reads that too.
+- **Extra screens and fox lines** (streak, prizes, comeback): only through `LLMoments` in `lessons/shared/ll-moments.js`, never a pop-up of your own. The rules: `docs/project/streak-and-popups-rules-2026-12.md`.
+- A streak freeze won with scenes comes on top of the two of the streak (`LLProgress.streak`). Four animals are won with full scenes only (every 5). Which animals and what they need: `ANIMALS` and `EVERY` in `ll-scenes.js`; the other animals: `GROUP` and `NEED` in `ll-moments.js`. Discoveries reads both.
 - The finds and fox looks of the courses in `lessons/` come from `lessons/shared/ll-courses.js` (finds) and `ll-finds.js` (looks).
 - A locked find or look whose course does not exist yet says "placeholder". That word is `LLSOONTXT` in `app.js`. It goes away by itself when the course is added to `ll-courses.js`.
 - The files share their names through one object, `LLAPP`. The first lines of `app.js` say what it takes from each file, and the last line of each file says what it gives.
