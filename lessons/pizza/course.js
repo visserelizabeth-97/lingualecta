@@ -46,7 +46,7 @@ const LESSONS = {
   portafoglio: {
   meta: { id:"portafoglio", n:1, it:"Pizza a portafoglio", en:"Street pizza in old Naples", key:"lingualecta:pizza:portafoglio:v1",
   hero:"coverPortafoglio", nextId:"pomodoro", spotPhoto:"venditore" },
-  phrases: [["costa poco", "Costa poco."]],
+  phrases: [["costa poco", "Costa poco."], ["lo sai", "Lo sai?"], ["da dove arriva", "Da dove arriva?"]],
     warm: [
   { it:"la pizza", en:"pizza", c:["#d9663f","#a8432a","#86331f"] },
   { it:"il venditore", en:"the seller", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -126,7 +126,7 @@ const LESSONS = {
 pomodoro: {
   meta: { id:"pomodoro", n:2, it:"Il pomodoro arriva dall'America", en:"The tomato comes from America", key:"lingualecta:pizza:pomodoro:v1",
     hero:"sanmarzano", nextId:"margherita", spotPhoto:"sanmarzano" },
-  phrases: [["piano piano", "Piano piano."], ["attenzione", "Attenzione!"]],
+  phrases: [["piano piano", "Piano piano."], ["attenzione", "Attenzione!"], ["da tanto tempo", "Da tanto tempo!"]],
     warm: [
     { it:"il pomodoro", en:"the tomato", c:["#d9463b","#a82f26","#86251e"] },
     { it:"la pianta", en:"the plant", c:["#6f9a3e","#4b7128","#3a581f"] },
@@ -197,7 +197,7 @@ pomodoro: {
 margherita: {
   meta: { id:"margherita", n:3, it:"La Margherita", en:"A pizza for the queen?", key:"lingualecta:pizza:margherita:v1",
     hero:"margherita", nextId:"forno", spotPhoto:"margherita" },
-  phrases: [["piace di più", "Mi piace di più."]],
+  phrases: [["piace di più", "Mi piace di più."], ["vuole provare", "Voglio provare!"]],
     warm: [
     { it:"la regina", en:"the queen", c:["#7a5aa6","#563c7d","#432f61"] },
     { it:"il re", en:"the king", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -284,7 +284,7 @@ margherita: {
 forno: {
   meta: { id:"forno", n:4, it:"Facciamo la pizza", en:"Let's make a pizza", key:"lingualecta:pizza:forno:v1", last:true,
     hero:"forno", spotPhoto:"forno" },
-  phrases: [["la pizza è pronta", "La pizza è pronta!"]],
+  phrases: [["la pizza è pronta", "La pizza è pronta!"], ["attenzione", "Attenzione!"], ["subito", "Subito!"], ["c'è una fetta anche per me", "C'è una fetta anche per me?"]],
     warm: [
     { it:"la farina", en:"flour", c:["#d3a656","#a77a2c","#86601f"] },
     { it:"l'impasto", en:"the dough", c:["#e0a93a","#b47d1d","#8f6214"] },

@@ -46,6 +46,7 @@ const LESSONS = {
   marcopolo: {
   meta: { id:"marcopolo", n:1, it:"Chi ha inventato la pasta?", en:"Who invented pasta?", key:"lingualecta:pasta:marcopolo:v1",
   hero:"polotravel", nextId:"napoli", spotPhoto:"polo" },
+  phrases: [["non è vera", "Non è vero!"], ["in realtà", "In realtà…"], ["da tanto tempo", "Da tanto tempo!"]],
   warm: [
   { it:"la pasta", en:"pasta", c:["#e0a93a","#b47d1d","#8f6214"] },
   { it:"il viaggio", en:"the journey", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -133,6 +134,7 @@ const LESSONS = {
 napoli: {
   meta: { id:"napoli", n:2, it:"I mangiamaccheroni", en:"The macaroni-eaters of Naples", key:"lingualecta:pasta:napoli:v1",
     hero:"coverNapoli", nextId:"forme", spotPhoto:"boys" },
+  phrases: [["per fortuna", "Per fortuna!"], ["costa poco", "Costa poco."], ["è più facile", "È più facile."], ["è perfetta", "È perfetto!"]],
   warm: [
     { it:"la foglia", en:"the leaf", c:["#6f9a3e","#4b7128","#3a581f"] },
     { it:"la macchina", en:"the machine", c:["#5b6f80","#3c4d5c","#2d3a46"] },
@@ -207,6 +209,7 @@ napoli: {
 forme: {
   meta: { id:"forme", n:3, it:"Perché tante forme?", en:"Why so many shapes?", key:"lingualecta:pasta:forme:v1",
     hero:"fusilli", nextId:"carbonara", spotPhoto:"shapes" },
+  phrases: [["che pasta preferisci", "Che pasta preferisci?"], ["a volte", "A volte."], ["a casa", "Sono a casa."]],
   warm: [
     { it:"la forma", en:"the shape", c:["#e0a93a","#b47d1d","#8f6214"] },
     { it:"il sugo", en:"the sauce", c:["#c4452f","#9a3423","#7b2a1c"] },
@@ -282,6 +285,7 @@ forme: {
 carbonara: {
   meta: { id:"carbonara", n:4, it:"La carbonara", en:"Let's cook a carbonara", key:"lingualecta:pasta:carbonara:v1", last:true,
     hero:"carbonara", spotPhoto:"carbonara" },
+  phrases: [["buon appetito", "Buon appetito!"], ["niente di più", "Niente di più, grazie."], ["quali", "Quali?"], ["attenzione", "Attenzione!"], ["non troppo", "Non troppo, grazie."]],
   warm: [
     { it:"l'uovo", en:"the egg", c:["#e0a93a","#b47d1d","#8f6214"] },
     { it:"il formaggio", en:"the cheese", c:["#d3a656","#a77a2c","#86601f"] },

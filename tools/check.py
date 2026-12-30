@@ -215,7 +215,7 @@ def content(c, d):
         for part, ph, known, there in l['phrases']:   # the thin green lines
             if not known: err(w, f'the useful phrase «{ph}» is not in ll-core.js (STORY or PHRASES)')
             if not there: err(w, f'the useful phrase «{part}» does not stand in the story')
-        if len(l['phrases']) > 2 or not l['phrases'] and any(x['phrases'] for x in d['lessons'].values()): err(w, f"{len(l['phrases'])} useful phrases: 1 or 2 in every lesson")
+        if not 1 <= len(l['phrases']) <= 5: err(w, f"{len(l['phrases'])} useful phrases: 1 to 5 in every lesson")
         qs = [s for s in l['steps'] if s['type'] == 'quiz']; G = [q for q in qs if q['q'] == 'slot' and q.get('of') != 'word']; W = [q for q in qs if q['q'] == 'slot' and q.get('of') == 'word']
         # the word spot counts as the question that is written in it: most learners see that one, and the rules for formats hold for it too
         mix = [(q.get('fallback') or {}).get('q', '?') if q in W else q['q'] for q in qs if q not in G]

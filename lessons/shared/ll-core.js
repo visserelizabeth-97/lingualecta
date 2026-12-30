@@ -417,6 +417,112 @@ Costa poco.|It's cheap.|it costs;little
 Attenzione!|Careful!|attention
 Mi piace di più.|I like it better.|to me;it pleases;of;more
 La pizza è pronta!|The pizza is ready!|the;pizza;is;ready
+Lo sai?|Did you know?|it;you know
+Da dove arriva?|Where does it come from?|from;where;it arrives
+Voglio provare!|I want to try it!|I want;to try
+Subito!|Right away!|immediately
+C'è una fetta anche per me?|Is there a slice for me too?|there is;a;slice;also;for;me
+# animali-era-glaciale
+Fa molto freddo!|It's very cold!|it makes;very;cold
+Non c'è più.|It's all gone.|not;there is;any more
+È troppo grande.|It's too big.|it is;too;big
+Che sorpresa!|What a surprise!|what a;surprise
+Tutto il giorno.|All day long.|all;the;day
+Per questo!|That's why!|for;this
+È molto lento.|It's very slow.|it is;very;slow
+Ma no!|No, not at all!|but;no
+Più grande, per favore.|A bigger one, please.|more;big;for;favour
+# pasta
+Non è vero!|That's not true!|not;it is;true
+Per fortuna!|Luckily!|by;luck
+Che pasta preferisci?|Which pasta do you prefer?|which;pasta;you prefer
+In realtà…|Actually…|in;reality
+Da tanto tempo!|For a long time now!|since;so much;time
+È più facile.|It's easier.|it is;more;easy
+È perfetto!|It's perfect!|it is;perfect
+A volte.|Sometimes.|at;times
+Sono a casa.|I'm at home.|I am;at;home
+Niente di più, grazie.|Nothing more, thanks.|nothing;of;more;thanks
+Quali?|Which ones?|which
+Non troppo, grazie.|Not too much, thanks.|not;too much;thanks
+# dna
+Nessuno lo sa.|Nobody knows.|nobody;it;knows
+Facile da ricordare!|Easy to remember!|easy;to;remember
+È troppo piccolo.|It's too small.|it is;too;small
+Per esempio?|For example?|for;example
+Che cosa succede?|What's happening?|what;thing;it happens
+Ma dove?|But where?|but;where
+È vero!|That's true!|it is;true
+Come lo sai?|How do you know?|how;it;you know
+A che cosa serve?|What is it for?|for;what;thing;it is useful
+È uguale.|It's the same.|it is;equal
+Di solito, sì.|Usually, yes.|of;usual;yes
+Mi fa male!|It hurts!|to me;it does;bad
+# crispr
+Sembra impossibile!|It seems impossible!|it seems;impossible
+Finalmente!|At last!|finally
+Come funziona?|How does it work?|how;it works
+È la prima volta.|It's the first time.|it is;the;first;time
+Anche io!|Me too!|also;I
+Funziona!|It works!|it works
+Non basta.|It's not enough.|not;it is enough
+Andiamo piano.|Let's take it slowly.|let's go;slowly
+È un grande problema.|It's a big problem.|it is;a;big;problem
+Che strano!|How strange!|how;strange
+Non trovo i miei occhiali!|I can't find my glasses!|not;I find;the;my;glasses
+Facciamo una passeggiata?|Shall we go for a stroll?|we do;a;walk
+Proprio lì!|Right there!|right;there
+È proprio quello che voglio!|That's exactly what I want!|it is;exactly;that;which;I want
+Non sempre.|Not always.|not;always
+È difficile!|It's difficult!|it is;difficult
+Sto male.|I feel ill.|I am, I stay;badly
+È pericoloso!|It's dangerous!|it is;dangerous
+Torno a casa.|I'm going home.|I return;to;home
+Secondo te?|In your opinion?|according to;you
+È sicuro?|Is it safe?|it is;safe
+# crispr-chi
+Non sono d'accordo.|I don't agree.|not;I am;in agreement
+E tu, che cosa pensi?|And what do you think?|and;you;what;thing;you think
+Per ora.|For now.|for;now
+Ho un po' paura.|I'm a bit scared.|I have;a;bit;fear
+Sto bene.|I'm fine.|I am, I stay;well
+Non ho ancora deciso.|I haven't decided yet.|not;I have;yet;decided
+Alla prossima!|See you next time!|to the;next
+Che idea furba!|What a clever idea!|what a;idea;clever
+Fa paura!|It's scary!|it makes;fear
+Forse.|Maybe.|maybe
+Non è giusto!|That's not fair!|not;it is;right, fair
+Per sempre!|Forever!|for;always
+È una domanda difficile.|That's a difficult question.|it is;a;question;difficult
+Chi paga?|Who's paying?|who;pays
+# marchi
+Ho già fame!|I'm hungry already!|I have;already;hunger
+Che buon profumo!|That smells good!|what a;good;smell
+Naturalmente!|Of course!|naturally
+Ho bisogno di aiuto.|I need help.|I have;need;of;help
+Tutti insieme!|All together!|all;together
+Vai piano!|Go slowly!|go;slowly
+Porta fortuna!|It brings good luck!|it brings;luck
+Che rumore!|What a noise!|what a;noise
+Porto gli occhiali.|I wear glasses.|I wear;the;glasses
+Più tardi.|Later.|more;late
+Il caffè è pronto!|The coffee is ready!|the;coffee;is;ready
+C'è un caffè anche per me?|Is there a coffee for me too?|there is;a;coffee;also;for;me
+È fatto a mano?|Is it handmade?|it is;made;by;hand
+Quasi ogni giorno.|Almost every day.|almost;every;day
+La prossima volta!|Next time!|the;next;time
+# pompei
+Prendo solo il pane, grazie.|Just the bread for me, thanks.|I take;only;the;bread;thanks
+Più o meno.|More or less.|more;or;less
+Andiamo a vedere!|Let's go and see!|let's go;to;see
+Verso mezzogiorno.|Around midday.|towards;midday
+Che cosa resta?|What's left?|what;thing;it stays
+Prendo il treno.|I'm taking the train.|I take;the;train
+È presto!|It's early!|it is;early
+Piove!|It's raining!|it rains
+Fino a tardi!|Until late!|until;to;late
+In fondo a destra.|At the end, on the right.|at;the end;on;right
+Dall'altra parte!|On the other side!|from the other;side
 `, DAY = `
 # lively
 Che figata!|So cool!|what a;cool thing|Slang, among friends.

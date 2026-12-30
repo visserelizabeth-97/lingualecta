@@ -48,6 +48,7 @@ const LESSONS = {
   nextId:"smilodonte", spotPhoto:"mammut",
   note:{ title:"era · aveva", rule:"Per un animale che non c'è più usiamo era e aveva.", ruleEn:"For an animal that no longer exists we use “was” (era) and “had” (aveva).", hl:["era","aveva"],
     pairs:[ { w:"era", m:"was", ex:"Il mammut era grande.", exEn:"The mammoth was big.", hl:["era"] }, { w:"aveva", m:"had", ex:"Il mammut aveva il pelo lungo.", exEn:"The mammoth had long fur.", hl:["aveva"] } ] } },
+  phrases: [["fa molto freddo", "Fa molto freddo!"], ["tutto il giorno", "Tutto il giorno."]],
   warm: [
   { it:"il mammut", en:"the mammoth", c:["#3f7fa3","#1d4a6b","#163a55"] },
   { it:"la neve", en:"the snow", c:["#6cb3cf","#3b84a6","#2b6a88"] },
@@ -142,6 +143,7 @@ smilodonte: {
     nextId:"bradipo", spotPhoto:"smilo",
     note:{ title:"il · la · le", rule:"«The» in italiano cambia: il, la o le.", ruleEn:"“The” changes in Italian: il, la or le.", hl:["il","la","le"],
       pairs:[ { w:"il", m:"one · masculine", ex:"il gatto", exEn:"the cat" }, { w:"la", m:"one · feminine", ex:"la bocca", exEn:"the mouth" }, { w:"le", m:"many · feminine", ex:"le zampe", exEn:"the paws" } ] } },
+  phrases: [["non c'è più", "Non c'è più."], ["attenzione", "Attenzione!"], ["per questo", "Per questo!"]],
   warm: [
     { it:"i denti", en:"the teeth", c:["#c98a4b","#9c5d2a","#7a461f"] },
     { it:"la bocca", en:"the mouth", c:["#c4612f","#9a4423","#7b361c"] },
@@ -225,6 +227,7 @@ bradipo: {
     nextId:"metalupo", spotPhoto:"megaterio",
     note:{ title:"c'era · c'erano", rule:"C'era per una cosa. C'erano per tante cose.", ruleEn:"C'era (there was) for one thing. C'erano (there were) for many things.", hl:["c'era","c'erano"],
       pairs:[ { w:"c'era", m:"there was", ex:"C'era un albero.", exEn:"There was a tree." }, { w:"c'erano", m:"there were", ex:"C'erano tante foglie.", exEn:"There were lots of leaves." } ] } },
+  phrases: [["era troppo grande", "È troppo grande."], ["è molto lento", "È molto lento."], ["ma no", "Ma no!"]],
   warm: [
     { it:"il bradipo", en:"the sloth", c:["#8a6240","#5e4026","#4a321c"] },
     { it:"l'albero", en:"the tree", c:["#5f8a45","#3f6a2e","#2f5222"] },
@@ -309,6 +312,7 @@ metalupo: {
     nextId:null, last:true,
     note:{ title:"più … di", rule:"Per confrontare due cose usiamo più … di.", ruleEn:"To compare two things we use più … di (more … than). di + il = del.", hl:["più","di","del"],
       pairs:[ { w:"più grande", m:"bigger", ex:"L'elefante è più grande del cane.", exEn:"The elephant is bigger than the dog." }, { w:"più forte", m:"stronger", ex:"Il leone è più forte del gatto.", exEn:"The lion is stronger than the cat." } ] } },
+  phrases: [["sorpresa", "Che sorpresa!"], ["più grande", "Più grande, per favore."]],
   warm: [
     { it:"il lupo", en:"the wolf", c:["#7d6b5c","#4a3f38","#3a312b"] },
     { it:"il branco", en:"the pack", c:["#3f7fa3","#1d4a6b","#163a55"] },

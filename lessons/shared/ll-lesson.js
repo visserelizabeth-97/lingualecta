@@ -120,12 +120,13 @@ function words(text){
   return out + esc(text.slice(i));
 }
 /* useful phrases of the story: a thin green line under the words, the first time they stand in the story or in what the fox says. A tap opens the card (phraseSheet in ll-parts.js) */
+const phraseAt = (t, part)=>{ const m = new RegExp("(^|[^a-zà-ÿ])" + part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-zà-ÿ])", "i").exec(t); return m ? m.index + m[1].length : -1; };   /* whole words */
 function storyWords(it){
-  const L = (LESSONS[LESSON.id].phrases || []).map(([part, ph])=>{ const has = t=>t.toLowerCase().indexOf(part.toLowerCase());
+  const L = (LESSONS[LESSON.id].phrases || []).map(([part, ph])=>{ const has = t=>phraseAt(t, part);
     const first = STEPS.flatMap(s=>s.type==="story" ? s.blocks : []).find(b=>(b.k==="p" || b.k==="fox") && has(b.it) >= 0);
     return first && first.it===it ? [has(it), part.length, ph] : null; }).filter(Boolean).sort((a, b)=>a[0]-b[0]);
   let out = "", i = 0;
-  L.forEach(([at, n, ph])=>{ out += words(it.slice(i, at)) + `<span class="uph" role="button" tabindex="0" aria-label="${esc(ph)} Useful phrase" data-ph="${esc(ph)}">${words(it.slice(at, at + n))}</span>`; i = at + n; });
+  L.forEach(([at, n, ph])=>{ if(at < i) return; out += words(it.slice(i, at)) + `<span class="uph" role="button" tabindex="0" aria-label="${esc(ph)} Useful phrase" data-ph="${esc(ph)}">${words(it.slice(at, at + n))}</span>`; i = at + n; });
   return out + words(it.slice(i));
 }
 function para(it, en){
