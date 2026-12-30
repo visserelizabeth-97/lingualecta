@@ -63,7 +63,7 @@ page = 'index.html' if what == 'app' else 'scenes/index.html' if what == 'scenes
 rd = lambda u: open(os.path.normpath(f'{base}/{u}'), encoding='utf-8').read()
 def js(u):
     t = rd(u)
-    t = t.replace('return (base || "") + "images/find-" + FINDS[id].id + ".svg";', 'return window.__FI[FINDS[id].id];').replace('dir+"48a74b311806.svg"', json.dumps(uri('48a74b311806.svg'))).replace("(base||\"../../images/\")+'animals/'+ani+'.svg\"", "window.__AN[ani]+'\"")
+    t = t.replace('return (base || "") + "images/find-" + FINDS[id].id + ".svg";', 'return window.__FI[FINDS[id].id];').replace('dir+"48a74b311806.svg"', json.dumps(uri('48a74b311806.svg'))).replace("(base||\"../../images/\")+'animals/'+ani+'.svg\"", "window.__AN[ani]+'\"").replace("(base || \"\") + \"animals/\" + r[0] + '.svg\"", "window.__AN[r[0]]+'\"")
     t = re.sub(r'(?:\.\./\.\./)?images/([\w/-]+\.(?:svg|avif|jpg|png|webp))', lambda m: uri(m.group(1)), t)
     if u.endswith('app/app.js'):   # files that load later, page changes, and moves to a lesson page
         a = 'let s=document.createElement("script");s.src='; assert a in t

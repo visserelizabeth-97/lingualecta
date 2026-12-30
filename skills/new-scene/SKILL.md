@@ -205,7 +205,7 @@ A scene is good without them. The app fills them for this learner, from the shar
 
 ## The last page
 
-Every scene ends with the same page as a round of Practise (`LLProgress.page`): the whole fox in its costume says "Now you can …!", then the bars and the list "Today's progress". You write only:
+Every scene ends with the same page as a round of Practise (`LLProgress.page`): the whole fox in its costume says "Now you can …!", then (big scene) the bar of all big scenes, and the words, phrases and grammar that grew. You write only:
 
 `end: { can:"order a pizza", t:"I ate half of it.", p:["Ancora un po' di basilico, per favore."] }`
 

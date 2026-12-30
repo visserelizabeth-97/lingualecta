@@ -73,9 +73,9 @@ async function play(s, live) {
   const shut = () => { if (DIRECT) return; o.remove(); document.body.classList.remove("lock"); };   /* from a course the scene stays until the course is back, so this page is never seen */
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
   const S = SCENES[s.k], from = fromLine(s), steps = stepsOf(S);
-  /* the last page, the same as after a round of Practise: the fox says what you can do now, three bars, and what got stronger. The phrases of the scene (S.end.p) count when you got them right */
+  /* the last page, the same as after a round of Practise: the fox says what you can do now, the bar of all big scenes, and what got stronger. The phrases of the scene (S.end.p) count when you got them right */
   const was = LLKnow.snap(), last = p => { p.done = true; confetti(p); LS.learned(S.end.p, p.said || {});
-    p.add(LLProgress.page({ was, scene: true, kind: "Italian in Action", base: "../images/", look: "Adventurer", speak, say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}` })); };
+    p.add(LLProgress.page({ was, scene: true, big: s.big && { n: LS.count() + (LS.played(s) ? 0 : 1), first: !LS.played(s) }, kind: "Italian in Action", base: "../images/", look: "Adventurer", speak, say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}` })); };
   const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, cover: S.cover, story: S.story, from, steps,
     end: last,
     won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (s.big && !goBack(s)) grow(); } } };

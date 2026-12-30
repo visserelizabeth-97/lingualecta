@@ -426,12 +426,7 @@ window.__nav=Kc;
 /* ===== LinguaLecta: Home, collections, streak (hand-written additions) ===== */
 var LLh=(t,p,...c)=>(0,pi.jsx)(t,{...(p||{}),children:c.length===0?void 0:c.length===1?c[0]:c});
 var llDayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function llDays(){let S=new Set;try{JSON.parse(localStorage.getItem("lingualecta:days")||"[]").forEach(k=>S.add(k))}catch{}return S}
-function llStreakInfo(e){let S=llDays(),t=new Date;t.setHours(12,0,0,0);let a=[...S].sort(),o={n:0,best:0,fr:0,frozen:new Set,S,today:!1};if(!a.length)return o;
- let d=new Date(a[0]+"T12:00:00"),end=new Date(t),run=0,best=0,fr=0,ex=0,won=LLScenes.state().freezes,frozen=new Set;end.setDate(end.getDate()-1);
- let hit=()=>{run++;best=Math.max(best,run);run%7===0&&(fr=Math.min(2,fr+1))};
- for(let i=0;d<=end&&i<4000;i++){let k=llDayKey(d);ex+=won.filter(x=>x===k).length;S.has(k)?hit():run>0&&fr+ex>0?(fr>0?fr--:ex--,frozen.add(k)):(run=0);d.setDate(d.getDate()+1)}
- let dt=S.has(llDayKey(t));dt&&hit();ex+=won.filter(x=>x===llDayKey(t)).length;return{n:run,best,fr:fr+ex,frozen,S,today:dt}}
+function llStreakInfo(){return LLProgress.streak()}
 function llFlameKind(n){return n<=0?"grey":n<7?"orange":n<30?"gold":n<100?"blue":"purple"}
 var LLFLC={grey:["#f3ede4","#d9cdbb","#b3a48f"],orange:["#ffb347","#f2711c","#c4401a"],gold:["#fff1a8","#f2c45c","#c98a1a"],blue:["#c9f2ff","#5ad7ff","#1b6bd8"],purple:["#f1d9ff","#b77cff","#6b3fb0"]};
 function llFlameSvg(k,size){let c=LLFLC[k]||LLFLC.orange,id="llf"+k+size;return`<svg width="${size}" height="${Math.round(size*56/48)}" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="M24 2 C27 14 40 20 40 36 C40 47 33 54 24 54 C15 54 8 47 8 36 C8 27 13 22 16 16 C17 22 20 25 23 25 C21 16 21 8 24 2 Z" fill="url(#${id})"/><path d="M24 30 C26 36 31 38 31 44 C31 49 28 52 24 52 C20 52 17 49 17 44 C17 40 19 38 21 35 C22 38 23 39 24 39 C23 36 23 33 24 30 Z" fill="${c[0]}" opacity=".85"/></svg>`}
@@ -505,7 +500,10 @@ function LPractise({kind}){let[open,setOpen]=(0,vn.useState)(null);return LLh("d
 var LLACTPLAY=LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"}));
 function llNextScene(){return LLScenes.recommended()[0]||LLScenes.BIG.find(s=>!LLScenes.played(s))||LLScenes.BIG[0]}
 function LAction(){let p=llNextScene().c.photo.src;return LLh("a",{className:"lpr-big lact",href:"scenes/"},LLh("img",{className:"lpr-bic",src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lpr-bt"},LLh("b",null,"Italian in Action"),LLh("span",null,"Play your next scene")),LLh("span",{className:"lpr-play"},LLACTPLAY))}
-function LActionCard(){let s=llNextScene(),p=s.img||s.c.photo.src;return LLh("section",{className:"lacts"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Italian in Action"),LLh("a",{href:"scenes/",className:"ll-more"},"See all")),
+/* all big scenes ever played: the same row as Words, Phrases and Grammar. It opens the page with all scenes */
+function LSceneBar(){let n=LLScenes.count();return LLh("div",{className:"kbars"},LLh("a",{href:"scenes/",className:"kbar",style:{"--c":"#2f6aa8"}},LLh("span",{className:"kbar-ic"},LLh("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",dangerouslySetInnerHTML:{__html:LLScenes.CIAK}})),
+ LLh("span",{className:"kbar-t"},LLh("b",null,"Scenes"),LLh("small",null,n>0?LLh("strong",null,n):LLScenes.BIG.length,n>0?" played":" to play")),LLh("span",{className:"kb","aria-hidden":"true"},LLh("i",{style:{width:LLProgress.scenes(n)+"%"}}))))}
+function LActionCard(){let s=llNextScene(),p=s.img||s.c.photo.src;return LLh("section",{className:"lacts"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Italian in Action")),(0,pi.jsx)(LSceneBar,{}),
  LLh("a",{className:"lactc",href:`scenes/?s=${s.k}&from=italian`},LLh("img",{src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lactt"},LLh("b",{lang:"it"},s.it),LLh("span",null,LLScenes.recommended()[0]===s?"Recommended for you":`${s.en} \xB7 ${s.min} min`)),LLh("span",{className:"lactg"},"Azione!")))}
 /* ---- the Grammar Spotlight card ---- */
 function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),[more,setMore]=(0,vn.useState)(!1),hl=t=>llGmHl(t,S.hl);
