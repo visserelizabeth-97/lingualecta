@@ -42,6 +42,16 @@ K.reset(); know(400, 3); all("knows everything"); day();
 /* somebody who practises a round a day: things get mastered, and every phrase is there */
 K.reset(); for(var d = 0; d < 14; d++){ var L = R.build("all"); check("a round a day", "all", L); play(L, .9); K.round(1); day(); }
 var w = K.counts("w"), p = K.counts("p"); if(w.mastered < 8 || p.mastered < 3) err("a round a day", "too little gets mastered in two weeks", [w, p]); if(p.all - p.mastered > 8) err("a round a day", "too many phrases on their way", p);
+/* somebody who practises only grammar (or only words, only phrases) day after day, with one, two or six steps; once also right after a round of everything */
+["grammar", "words", "phrases"].forEach(function(kind){ [1, 2, 6].forEach(function(many){ for(var i = 0; i < 6; i++){
+  var who = "only " + kind + ", " + many + " grammar steps"; K.reset(); LLGrammar.STEPS.slice(0, many).forEach(function(s){ K.met("g:" + s.id); });
+  try { for(var d = 0; d < 8; d++){
+    if(i % 2) play(R.build("all"), .85);
+    var L = R.build(kind), own = L.filter(function(x){ return x.type === kind.charAt(0); }).length; check(who, kind, L);
+    if(kind === "grammar" && own < 8) err(who, "a grammar round is mostly something else", own);
+    play(L, .85); day(); } }
+  catch(e){ err(who, "the round crashes", String(e)); }
+} }); });
 /* both grammar questions must be right */
 K.reset(); K.met("g:g41.1"); var g = R.build("gstep:g41.1"), two = g.filter(function(x){ return x.two; }); if(two.length !== 2) err("grammar", "two questions count", two); R.answer(g, two[0], true); if(K.stage("g:g41.1") !== 0) err("grammar", "one right answer is not enough"); R.answer(g, two[1], true); if(K.stage("g:g41.1") !== 1) err("grammar", "two right answers are a step");
 K.reset(); K.met("g:g41.1"); g = R.build("gstep:g41.1"); R.answer(g, g[0], false); R.answer(g, g[1], true); R.answer(g, g[2], true); if(K.stage("g:g41.1") !== 0) err("grammar", "two right and one wrong is too early"); R.answer(g, g[3], true); if(K.stage("g:g41.1") !== 1) err("grammar", "a round with one mistake is still a step");
