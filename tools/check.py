@@ -9,7 +9,7 @@
 
 ERROR = must be fixed. note = breaks a rule for good lessons; fix it in a new course, leave old ones unless asked.
 """
-import json, os, re, subprocess, sys, collections
+import glob, json, os, re, subprocess, sys, collections
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); LIB = R + '/tools/lib/'
 JSC = '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
@@ -303,10 +303,10 @@ def reward(c, d):
         for i in done: s[d['lessons'][i]['meta']['key']] = json.dumps({'done': True, 'step': 12, 'total': 13, 'found': []})
         return json.dumps(s)
     a = js_json(c, 'reward.js', '?l=' + ids[-1], store(ids[:-1]))
-    if a and not (a['locks'] == a['open'] == len(ids) and a['card'] and a['got'] and a['full']): err(c, f'the last lesson does not open the chest: {a}')
+    if a and not (a['locks'] == a['open'] == len(ids) and a['card'] and a['got'] and a['full'] and not a['extra'] and bool(a['look']) == a['wants']): err(c, f'the last lesson does not open the chest: {a}')
     if len(ids) > 1:
         a = js_json(c, 'reward.js', '?l=' + ids[0], store([]))
-        if a and (a['open'] != 1 or a['card'] or a['got']): err(c, f'the first lesson should open exactly one lock: {a}')
+        if a and (a['open'] != 1 or a['card'] or a['got'] or a['extra'] != 1): err(c, f'the first lesson should open exactly one lock: {a}')
 
 def shared(files, test):
     """runs a test in tools/lib with only these files of lessons/shared/ and an empty memory"""
@@ -326,6 +326,27 @@ def memory():
     for d in ('app', 'lessons/shared', 'scenes'):
         for f in os.listdir(f'{R}/{d}'):
             if f.endswith('.js') and f != 'll-know.js' and 'lingualecta:know' in open(f'{R}/{d}/{f}', encoding='utf-8').read(): err(f'{d}/{f}', 'touches the memory itself: only ll-know.js may do that')
+
+def moments():
+    """what appears when: the streak screen, prizes, the comeback (tools/lib/moments.js)"""
+    p = subprocess.run([JSC, LIB + 'dom.js', '-e', '__parsePage("<html><head></head><body></body></html>");var _s=__store,matchMedia=()=>({matches:true});', *(f'{R}/{S}{f}.js' for f in ('courses', 'finds', 'grammar', 'core', 'know', 'scenes', 'look', 'progress', 'moments')), LIB + 'moments.js'], cwd=R, capture_output=True, text=True, timeout=300)
+    m = re.search(r'^JSON(.*)$', p.stdout, re.M)
+    if not m: return err('moments.js', 'stopped: ' + (p.stdout + p.stderr).strip()[:400])
+    d = json.loads(m.group(1)); print('Extra screens in 120 days: ' + ', '.join(f'{n} ({k.replace("/0", "").replace("/", " a day, misses one in ")})' for k, n in d['screens'].items()) + '.')
+    for w, x in d['bad']: err(f'moments {w}', x)
+
+def clashes():
+    """the extra screens stand on every page: a bare class like .shade{…} of a page would also change them"""
+    use = set()
+    for f in ('moments', 'progress'):
+        c = re.sub(r'/\*.*?\*/', '', open(f'{R}/{S}{f}.css', encoding='utf-8').read(), flags=re.S)
+        use |= set(re.findall(r'\.([a-z][\w-]*)', c))
+    use -= {'go', 'sheet-card'}   # the button and the card that the last page shares with lessons and the app, on purpose
+    for p in glob.glob(f'{R}/{S}*.css') + glob.glob(f'{R}/lessons/*/course.css') + [f'{R}/scenes/scenes.css', f'{R}/app/app.css']:
+        if re.search(r'll-(moments|progress)\.css$', p): continue
+        c = re.sub(r'/\*.*?\*/', '', open(p, encoding='utf-8').read(), flags=re.S)
+        for s in re.findall(r'(?:^|[},{])\s*\.([a-z][\w-]*)\s*(?=[,{])', c):
+            if s in use: err(os.path.relpath(p, R), f'the style .{s} also changes the extra screens or the last page: give one of the two another name')
 
 def card_photos():
     """names of the photos on the small cards: one per course, one per topic and one per scene"""
@@ -437,7 +458,7 @@ def main():
     all_ = sorted(c for c in os.listdir(R + '/lessons') if os.path.exists(f'{R}/lessons/{c}/course.js'))
     for c in a:
         if c not in all_: sys.exit(f'no course lessons/{c}. Choose from: ' + ' '.join(all_))
-    syntax(); memory(); small(); print('Questions per course:')
+    syntax(); memory(); moments(); clashes(); small(); print('Questions per course:')
     for c in a or all_: blanks(c)
     if a and (o := [e for e in dict.fromkeys(errors) if 'still open (___)' in e]): sys.exit('\n'.join('ERROR ' + e for e in o) + '\n\nFirst write everything that is marked ___. After that this plays the lessons and scenes.')
     info = {c: js_json(c, 'inspect.js', c) for c in (a or all_)}; info = {c: d for c, d in info.items() if d}; K = []

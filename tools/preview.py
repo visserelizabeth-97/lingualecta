@@ -64,9 +64,10 @@ rd = lambda u: open(os.path.normpath(f'{base}/{u}'), encoding='utf-8').read()
 def js(u):
     t = rd(u)
     t = t.replace('return (base || "") + "images/find-" + FINDS[id].id + ".svg";', 'return window.__FI[FINDS[id].id];').replace('dir+"48a74b311806.svg"', json.dumps(uri('48a74b311806.svg'))).replace("(base||\"../../images/\")+'animals/'+ani+'.svg\"", "window.__AN[ani]+'\"").replace("(base || \"\") + \"animals/\" + r[0] + '.svg\"", "window.__AN[r[0]]+'\"")
+    t = t.replace('M.base + "images/animals/" + k + ".svg"', 'window.__AN[k]')
     t = re.sub(r'(?:\.\./\.\./)?images/([\w/-]+\.(?:svg|avif|jpg|png|webp))', lambda m: uri(m.group(1)), t)
     if u.endswith('app/app.js'):   # files that load later, page changes, and moves to a lesson page
-        a = 'let s=document.createElement("script");s.src='; assert a in t
+        a = 'let s=document.createElement("script");s.async=!1;s.src='; assert a in t
         t = t.replace(a, 'if(window.__C[file]){try{(0,eval)(window.__C[file]);LLDONE[file]=1;return ok()}catch(e){console.error("LOAD "+file+" "+e);return no()}}' + a)
         t = t.replace('var da=LLAPP.catalog', 'window.__go=Kc;var da=LLAPP.catalog', 1).replace('location.replace(to)', '(window.__to=to)')
     if u == 'page.js':                 # the scenes of all courses are in the page already, and links stay here

@@ -1,5 +1,7 @@
 # Fox looks, animals, collections and streak (14 Dec 2026)
 
+**Replaced on 30 Dec 2026:** the streak page, `LFreezeNote`, `LAniCelebrate`, the gold flame and choosing an animal. How it is now: `streak-and-popups-rules-2026-12.md`.
+
 > **Changed on 28 December 2026 (user):** one find per course instead of one per lesson. Each lesson opens a lock on the chest; the last lock opens the chest. A fox look is for a set of courses: Chef = pasta + pizza, Scientist = DNA + CRISPR + CRISPR: chi decide?. The other looks wait for a set. Things without a course yet say "placeholder". Learners keep everything they had. The rules live in `lessons/shared/ll-finds.js`; where the notes below say something else, they are out of date.
 
 ## Unlock rules (user, 14 Dec) — the full list is the "What unlocks what" artboard on the streak board

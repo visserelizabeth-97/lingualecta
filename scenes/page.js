@@ -3,7 +3,7 @@
    scenes/?s=pizza/margherita       opens that scene (from the Library, Home or the course page)
    scenes/?s=…&from=lesson          from a lesson or the course page (from=course): only the scene, never this page. It starts at once and goes back to that lesson or course afterwards
    from = where the close button and "Done" go back to: lesson, course, library, italian. Without it: this page */
-const page = $("#page"), Q = new URLSearchParams(location.search), FROM = Q.get("from"), ASKED = LS.BY[Q.get("s")], DIRECT = ASKED && (FROM === "lesson" || FROM === "course"), IMG = "../";
+const page = $("#page"), Q = new URLSearchParams(location.search), FROM = Q.get("from"), ASKED = LS.BY[Q.get("s")], DIRECT = ASKED && (FROM === "lesson" || FROM === "course"), IMG = "../"; LLMoments.base = IMG;
 const CHEV = ic('<path d="m9 6 6 6-6 6"/>', 16);
 /* on the cards: the light copy of a photo (images/small/), or the big one when there is none */
 const thumb = src => `<img src="${IMG + src.replace(/^images\/([\w-]+)\.(avif|jpg)$/, "images/small/$1.avif")}" data-full="${IMG + src}" alt="">`;
@@ -73,23 +73,16 @@ async function play(s, live) {
   try { await load(s.c.dir); } catch (e) { o.innerHTML = '<div class="sorry"><p>This scene could not load. Are you online?</p><button class="vb">Try again</button><button class="vb gh">Close</button></div>'; const [a, b] = $$("button", o); a.onclick = () => play(s, true); b.onclick = () => { shut(); leave(s); }; return; }
   const S = SCENES[s.k];
   /* the last page, the same as after a round of Practise: the fox says what you can do now, the bar of all big scenes, and what got stronger. */
-  const was = LLKnow.snap(), last = p => { confetti(p);
-    p.add(LLProgress.page({ was, scene: true, big: s.big && { n: LS.count() + (LS.played(s) ? 0 : 1), first: !LS.played(s) }, kind: "Italian in Action", base: "../images/", look: "Adventurer", speak, say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}` })); };
+  const was = LLKnow.snap(), last = (p, then) => { const first = !LS.played(s); LS.finish(s);   /* finished: first the free spot (ll-moments.js), then the last page */
+    LLMoments.spot({ kind: "scene" }, () => { confetti(p);
+      p.add(LLProgress.page({ was, scene: true, big: s.big && { n: LS.count(), first }, kind: "Italian in Action", base: "../images/", look: "Adventurer", speak, say: `Now you can<br>${S.end.can}!${S.end.t ? `<small>${S.end.t}</small>` : ""}` })); then(); }); };
   const sc = { at: S.at, kind: S.kind || S.at, course: s.c.id, n: s.n, title: s.it, titleEn: s.en, big: s.big, phrases: S.end.p, cover: S.cover, story: S.story, steps: S.steps, last: S.last,
     end: last,
-    won: () => { const r = LS.finish(s); shut(); if (r) reward(r, () => leave(s)); else { leave(s); if (s.big && !goBack(s)) grow(); } } };
+    won: () => { shut(); leave(s); if (s.big && !goBack(s)) grow(); } };
   new Player(o, sc, () => { shut(); leave(s); }, live);
 }
 /* back on the page: the gold line grows a little */
 const grow = () => { const i = $(".ysb i"), w = i.style.width; scrollTo(0, 0); i.style.width = Math.max(3, parseFloat(w) - 100 / LS.EVERY) + "%"; i.getBoundingClientRect(); setTimeout(() => { i.style.width = w; }, 60); $(".ys1 b").classList.add("pop"); };
-
-/* ---------- every fifth full scene ---------- */
-function reward(r, done) {
-  const fr = r.kind === "freeze", A = LS.animals(), one = A.length === 1, o = el(`<div class="rwd" role="dialog" aria-modal="true" aria-label="Reward"><small>${r.n} full scenes played</small><h2 lang="it">Complimenti!</h2>${fr ? `<span class="rbig">${SNOW}</span><b>You won a streak freeze</b><p>Miss a day? Your streak stays.</p>` : `<b>You won a new animal</b><p>${one ? "Now you have them all." : "Choose one."}</p><div class="rch n${A.length}">${A.map(a => `<button data-a="${a[0]}" aria-pressed="${one}"><img src="../images/animals/${a[0]}.svg" alt=""><span>${a[1]}</span></button>`).join("")}</div>`}<button class="vb rok"${fr || one ? "" : " disabled"}>${fr || one ? "Great!" : "This one!"}</button></div>`);
-  document.body.append(o); document.body.classList.add("lock"); confetti({ r: o }); let a = !fr && one ? A[0][0] : ""; const k = $(".rok", o);
-  $$("[data-a]", o).forEach(b => b.onclick = () => { a = b.dataset.a; $$("[data-a]", o).forEach(x => x.setAttribute("aria-pressed", x === b)); k.disabled = false; });
-  k.onclick = () => { if (a) LS.takeAnimal(a); o.remove(); document.body.classList.remove("lock"); done(); };
-}
 
 if (DIRECT) { $(".tabbar").remove(); play(ASKED, false); }
 else { draw(); if (ASKED) open(ASKED, false); }

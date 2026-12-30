@@ -153,7 +153,7 @@ Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops a
 - The small round picture of the person who speaks stays, and nothing somebody says is written on top of a photo.
 - A scene of a finished course, or of a lesson that is done, starts at once, with the opening of a lesson. Another scene first shows a card with "Do the course first".
 - Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
-- Reward: every 5 **full** scenes (the big scene of a course) an animal, until the four are won (5, 10, 15, 20: rhino, elephant, tiger, jaguar), after that a streak freeze every 5. These animals are won nowhere else, also not with courses (`EVERY` and `ANIMALS` in `ll-scenes.js`). You choose from three at most. The animals are greyed out; only the one you tap shows its colours. A scene counts once. It is not a Discovery.
+- Reward: every 5 **full** scenes (the big scene of a course) an animal, until the four are won (5, 10, 15, 20: rhino, elephant, tiger, jaguar), after that a streak freeze every 5. These animals are won nowhere else, also not with courses (`EVERY` and `ANIMALS` in `ll-scenes.js`). You choose from three at most. The animals are grey shapes with their names; only the one you tap shows itself (`LLMoments.choose`, before the last page). A scene counts once. It is not a Discovery.
 - One typeface everywhere: Inter. Only the titles of chapters are in the serif.
 - Dropped exercises, do not bring them back: On the phone, The interpreter, Is that my number?, Follow the voice, Say it without the text, What is it?, Check the bill.
 

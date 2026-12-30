@@ -10,6 +10,8 @@
    DAY      the phrases of the day, only for the Italian page:  phrase|English|the meaning of every word|(a note: who you can say it to)
             Never one of the PHRASES or of a scene. In two lists: lively, and funny (jokes, teasing, insults). Every third day is a funny one,
             so for every funny phrase there are two lively ones. An insult always has a note, and nothing vulgar. check.py watches this
+   SURPRISE after a lesson, at most once in 15 lessons:  course/lesson|phrase|English|what the words say (or nothing)|the meaning of every word
+            It must really fit that story, be something Italians say every day, and never stand at the last lesson of a course. No good match? Then no phrase
    CLASH    phrases that could be an answer to the same question: they are never each other's wrong answer
    Add a line and it takes part everywhere: Practise, the Italian page, lessons and scenes. Numbers on the pages are counted from here.
    The sentences are ours (29 Dec 2026). A native speaker has not read them yet. */
@@ -677,6 +679,17 @@ Non sei una cima!|You're no genius!|not;you are;a;mountain top|An insult: only a
 Attaccati al tram!|Tough luck, sort it out yourself!|hold on;to the;tram|Not very polite.
 Che pasticcione!|What a clumsy mess-maker!|what a;mess-maker|To a woman: Che pasticciona!
 Sei brutto come la fame!|You're as ugly as sin!|you are;ugly;as;the;hunger|An insult: only as a joke. To a woman: brutta.
+`, SURPRISE = `
+animali-glaciali/mammut|Fa un freddo cane!|It's freezing!|It's dog cold!|it makes;a;cold;dog
+pasta-pizza/napoli|Come il cacio sui maccheroni!|Just perfect!|Like cheese on macaroni!|like;the;cheese;on the;macaroni
+pizza/margherita|Sei una buona forchetta!|You love your food!|You're a good fork!|you are;a;good;fork
+dna/ricetta|Tale padre, tale figlio!|Like father, like son!||such;father;such;son
+crispr1/memoria|Hai una memoria da elefante!|You never forget a thing!|You have an elephant's memory!|you have;a;memory;like;an elephant
+crispr2/maiali|È sano come un pesce!|He's in perfect health!|He's as healthy as a fish!|he is;healthy;as;a;fish
+marchi-italiani/moka|Ci prendiamo un caffè?|Shall we have a coffee?||for ourselves;we take;a;coffee
+marchi-italiani/cinquecento|Chi va piano va sano e va lontano!|Slow and steady wins the race!|Who goes slowly goes safely and goes far!|who;goes;slowly;goes;safely;and;goes;far
+pompei/muri|Anche i muri hanno orecchie!|Careful, somebody may be listening!|Even the walls have ears!|even;the;walls;have;ears
+pompei/vesuvio|Sei un vulcano!|You're full of energy!|You're a volcano!|you are;a;volcano
 `;
 var CLASH = `
 Buongiorno!;Buonasera!;Come stai?;Tutto a posto?;Che bello!;Piacere!;Che caldo!
@@ -709,9 +722,12 @@ var T = {}; groups(STORY).forEach(function(g){ T[g.head[0]] = g.list.map(functio
 /* only somebody who saves a phrase of the day gets it in Practise */
 var D = {}; groups(DAY).forEach(function(g){ D[g.head[0]] = g.list.map(function(p){ var m = p[2].split(";"), i = "p:" + p[0]; if(P[i]) throw "DAY: already one of the phrases " + i;
   return P[i] = { id:i, it:p[0], en:p[1], note:p[3] || "", sit:"day", clash:[], w:p[0].split(" ").map(function(t, n){ return [t, m[n]]; }) }; }); });
+/* a surprise after a lesson (LLMoments): { "course/lesson": phrase }. lit = what the words say */
+var U = {}; SURPRISE.trim().split("\n").forEach(function(l){ var p = l.split("|"), m = p[4].split(";"), i = "p:" + p[1];
+  U[p[0]] = P[i] = P[i] || { id:i, it:p[1], en:p[2], note:"", sit:"day", clash:[], w:p[1].split(" ").map(function(t, n){ return [t, m[n]]; }) }; U[p[0]].lit = p[3]; });
 /* n = the number of the day: lively, lively, funny */
 function ofDay(n){ var k = Math.floor(n / 3), r = n % 3; return r === 2 ? D.funny[k % D.funny.length] : D.lively[(k * 2 + r) % D.lively.length]; }
 CLASH.trim().split("\n").forEach(function(l){ var L = l.split(";").map(function(x){ return "p:" + x; }); L.forEach(function(i){ if(!P[i]) throw "CLASH: no phrase " + i; L.forEach(function(j){ if(j !== i && P[i].clash.indexOf(j) < 0) P[i].clash.push(j); }); }); });
 /* GROUPS and WORDS: the common words. SITS: the situations with their phrases; the last one (extra) comes only after the others. STORY: those of the stories, per course. DAY: the phrases of the day, in no other list */
-window.LLCore = { GROUPS:G, WORDS:ALL, W:W, SITS:S, P:P, STORY:T, DAY:D, ofDay:ofDay };
+window.LLCore = { GROUPS:G, WORDS:ALL, W:W, SITS:S, P:P, STORY:T, DAY:D, SURPRISE:U, ofDay:ofDay };
 })();

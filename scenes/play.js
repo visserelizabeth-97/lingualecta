@@ -150,7 +150,7 @@ const CRED = c => `<a class="cred" href="${c[1]}" target="_blank" rel="noopener"
 const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ""}></div>${CRED(c)}</figure>`;
 
 /* ---------- the player: a miniscene shows one exercise at a time, a big scene is one long page ----------
-   scene = { steps, big, end(player), won } · shut = what the close button does · live = false: nothing makes a sound before the first tap (a new page may not) */
+   scene = { steps, big, end(player, then), won } · shut = what the close button does · live = false: nothing makes a sound before the first tap (a new page may not) */
 class Player {
   constructor(box, scene, shut, live) {
     this.sc = scene; this.used = new Set(); this.ids = new Set(); this.fmts = {}; this.wrong = []; this.spots = 0; this.was = 0; this.S = LLMake.session(1);
@@ -198,7 +198,7 @@ class Player {
   /* the end of the story, then the mistakes once more (ll-again.js), then the last page */
   last() { const go = () => { if (this.over) return; this.ended = true; LLAgain.run({ place: this.part(), wrong: this.wrong, used: this.used, session: this.S, step: this.gram, base: "../images/", bar: p => this.bar(p), moved: first => { if (first) this.hold = true; this.down(); }, end: () => { if (!this.over) this.finish(); } }); };
     if (!this.sc.last) return go(); this.part(); this.html(this.sc.last()); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = go; this.add(b); }
-  finish() { this.bar(1); this.part(); this.done = true; this.sc.end(this); this.over = true; ACTIVE = null; this.dock.innerHTML = ""; const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }
+  finish() { this.bar(1); this.part(); this.done = true; this.over = true; ACTIVE = null; this.dock.innerHTML = ""; this.sc.end(this, () => { const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }); }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
 

@@ -36,11 +36,11 @@ window.llLessonFox=function(base){
   }).catch(function(){return file});
   return {src:file,wait:wait};
 };
-/* the whole fox (or the chosen animal) in its outfit, as a drawing of 100 x 112. other = the outfit when the learner has not chosen one */
-window.llFoxWhole=function(base,other){
-  var ani=get("lingualecta:animal")||"fox", L=LOOKS[get("lingualecta:foxlook")]||LOOKS[other]||LOOKS.Scholar;
+/* the whole fox (or the chosen animal) in its outfit, as a drawing of 100 x 112. other = the outfit when the learner has not chosen one, only = always this outfit */
+window.llFoxWhole=function(base,other,only){
+  var ani=get("lingualecta:animal")||"fox", worn=only||get("lingualecta:foxlook"), L=LOOKS[worn]||LOOKS[other]||LOOKS.Scholar;
   if(!/^[a-z_]+$/.test(ani))ani="fox";
-  var F=FIT[ani+"/"+get("lingualecta:foxlook")]||FIT[ani]||[13,11,74,72], up=function(x){return '<g transform="translate(0 7)">'+x+'</g>'};
+  var F=FIT[ani+"/"+worn]||FIT[ani]||[13,11,74,72], up=function(x){return '<g transform="translate(0 7)">'+x+'</g>'};
   var head=ani==="fox"?'<g transform="translate(14 6) scale(0.0857142857) translate(-509 25)">'+FOX+'</g>':'<image href="'+(base||"../../images/")+'animals/'+ani+'.svg" x="'+F[0]+'" y="'+F[1]+'" width="'+F[2]+'" height="'+(F[3]||F[2])+'"/>';
   return '<svg viewBox="0 0 100 112" aria-hidden="true"><defs>'+L.d+'</defs>'+up(L.b||"")+(L.c||"")+up(head+L.h)+'</svg>';
 };

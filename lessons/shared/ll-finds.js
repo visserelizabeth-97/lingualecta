@@ -7,12 +7,11 @@
 var COURSES = {}, FINDS = {};
 window.LLCourses.forEach(function(c){ COURSES[c.id] = { n:c.lessons.length, dir:c.dir, it:c.short || c.titleIt, key:c.key }; FINDS[c.id] = c.find; });
 var POOLS = { museum:"Museum", cookbook:"Cookbook", laboratorium:"Laboratorium", bestiary:"Bestiary", madeinitaly:"Made in Italy", gallery:"Gallery", herbarium:"Herbarium", halloffame:"Hall of Fame" };
-/* a fox look for a whole set of courses. Looks without a set wait until there are enough courses for one */
+/* a fox look for a whole set of courses. Looks without a set wait until there are enough courses for one.
+   thing: "Only 1 more lesson until my chef's hat!" · cheer: under the new look · wear: what is said when the learner puts it on */
 var SETS = {
-  "Chef": { courses:["pasta-pizza","pizza"], say:"Chef!", wear:"Che bello! Ora hai il cappello da chef!",
-    it:"Giacca bianca, fazzoletto rosso e cappello da cuoco: pronto per la cucina!", en:"A white jacket, a red neckerchief and a chef's hat: ready for the kitchen!" },
-  "Scientist": { courses:["dna","crispr1","crispr2"], say:"Scienziata!", wear:"Che bello! Ora hai il camice da laboratorio!",
-    it:"Camice bianco, penne nel taschino e occhiali da laboratorio: pronta per la scienza!", en:"A white lab coat, pens in the pocket and safety goggles: ready for science!" }
+  "Chef": { courses:["pasta-pizza","pizza"], thing:"my chef's hat", cheer:["Pronti per la cucina!", "Ready for the kitchen!"], wear:"Che bello! Ora hai il cappello da chef!" },
+  "Scientist": { courses:["dna","crispr1","crispr2"], thing:"my lab coat", cheer:["Pronti per il laboratorio!", "Ready for the lab!"], wear:"Che bello! Ora hai il camice da laboratorio!" }
 };
 function read(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 /* what the learner did in a course: { lesson: { done, step } } */
