@@ -47,7 +47,8 @@ function answer(i, ok, helped, x){
   else { var wrong = r.x; r.k = (r.k || 0) + 1; delete r.x;
     if(r.n < 3){
       if(r.d === t){ if(wrong) r.t = later(1); }                                      /* counted today already */
-      else if(r.n === 2 && (helped || slip)){ if(slip) r.t = later(1); }              /* the last step is without help: it stays on the list */
+      else if(r.n > 0 && slip) r.t = later(1);                                       /* went wrong today: it comes back tomorrow */
+      else if(r.n === 2 && helped){}                                                 /* the last step is without help: it stays on the list */
       else { r.n++; r.d = t; r.t = later(NEXT[r.n]); if(r.f) r.f--; } }
     else if(wrong){ r.t = later(NEXT[2]); }
     else if(r.t && r.t <= t){ r.g = (r.g || 0) + 1; r.d = t; r.t = r.g > 1 ? "" : later(MONTH); } }

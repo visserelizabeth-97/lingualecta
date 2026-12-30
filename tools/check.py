@@ -295,7 +295,8 @@ def memory():
     """the shared memory (ll-know.js) with a made-up calendar, the lists of common words and phrases, and the grammar path"""
     d = shared([S + 'core', S + 'know', S + 'courses', S + 'scenes'], 'know.js'); print(f"Memory: {d.get('words')} common words, {d.get('phrases')} phrases, {d.get('day')} phrases of the day.")
     print(f"Grammar path: {shared([S + 'core', S + 'know', S + 'grammar'], 'grammar.js').get('steps')} steps.")
-    shared([S + 'core', S + 'know', S + 'grammar', 'app/round'], 'round.js'); print('Rounds of Practise: played.')
+    d = shared(['tools/lib/page'] + [S + f for f in ('core', 'know', 'grammar', 'words', 'answers', 'sentences', 'pics', 'mix', 'ex', 'make', 'fun', 'again')] + ['app/round'], 'round.js')
+    print(f"Practise: {d.get('rounds')} rounds of 12 with {d.get('made')} kinds of exercises; {d.get('things')} different things in a round, {d.get('often')} of them more than once.")
     for d in ('app', 'lessons/shared', 'scenes'):
         for f in os.listdir(f'{R}/{d}'):
             if f.endswith('.js') and f != 'll-know.js' and 'lingualecta:know' in open(f'{R}/{d}/{f}', encoding='utf-8').read(): err(f'{d}/{f}', 'touches the memory itself: only ll-know.js may do that')

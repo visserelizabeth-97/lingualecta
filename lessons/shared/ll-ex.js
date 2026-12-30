@@ -6,6 +6,7 @@
        next   what the button Continue does. Without it there is no button (a lesson has its own)
        again  "Once more" above it · live:false = make no sound by itself yet
    LLEx.quiet = { ear, mouth }   "I can't listen right now" and "I can't speak right now" hold for everything that comes after
+   LLEx.tap(text)   a page may give its own: Italian you can tap for its meaning. Otherwise wd() of ll-parts.js
    LLEx.STAR[fmt]   how hard: 1 choose · 2 build or work it out by ear · 3 do it yourself
 
    THE ITEMS. Every item may have: head (another instruction), say (what sounds after the answer), en (the English of the sentence: NEVER shown by itself, only after a tap on it), why (one short line), who + line + lineEn (somebody says something first)
@@ -35,7 +36,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp
 const mix = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 /* Italian you can tap for its meaning (wd in ll-parts.js). Only where that does not give the answer away */
-const tap = t => { try{ return wd(t); }catch(e){ return esc(t); } };
+const tap = t => { try{ return LLEx.tap ? LLEx.tap(t) : wd(t); }catch(e){ return esc(t); } };
 const strip = t => String(t).replace(/^[«"“]+|[.,!?;:…»"”]+$/g, "");
 const LOUD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>';
 const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
