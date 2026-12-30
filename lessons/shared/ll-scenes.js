@@ -69,20 +69,14 @@ function recommended(){
   return a.map(function(s, i){ return [r(s), i, s]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; }).map(function(x){ return x[2]; });
 }
 /* every fifth full scene gives a reward: one of these animals (the user's own drawings) as long as there are any, after that a streak freeze.
-   These animals are won nowhere else; Discoveries reads this list too: [images/animals/<key>.svg, English, Italian]. A scene counts once */
+   These animals are won nowhere else. ll-moments.js shows the prize and Discoveries reads this list too: [images/animals/<key>.svg, English, Italian]. A scene counts once */
 var EVERY = 5, ANIMALS = [["rhino", "Rhino", "Il rinoceronte"], ["elephant", "Elephant", "L'elefante"], ["tiger", "Tiger", "La tigre"], ["jaguar", "Jaguar", "Il giaguaro"]];
 function rewardAt(n){ return n <= EVERY * ANIMALS.length ? "animal" : "freeze"; }
 function finish(s){
   var x = state(), first = !x.played[s.k]; x.played[s.k] = day(); save(x);
   LLKnow.today();
-  var n = count(); if(!first || !s.big || n % EVERY) return null;
-  if(rewardAt(n) === "freeze"){ x.freezes.push(day()); save(x); }
-  return { n:n, kind:rewardAt(n) };
+  var n = count(); if(first && s.big && n % EVERY === 0 && rewardAt(n) === "freeze"){ x.freezes.push(day()); save(x); }
 }
-/* the animals to choose from: those the learner does not have yet, three at a time. Closed without choosing? Then the app asks again */
-function have(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:animals") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function animals(){ var h = have(); return ANIMALS.filter(function(a){ return !h.includes(a[0]); }).slice(0, 3); }
-function takeAnimal(k){ var h = have(); if(!h.includes(k)) h.push(k); localStorage.setItem("lingualecta:animals", JSON.stringify(h)); }
 
 /* ---------- the phrases of the scenes are in the shared memory (ll-know.js), like every word and grammar step.  A scene counts them itself (scenes/play.js) ---------- */
 Object.keys(PHRASES).forEach(function(it){ var g = GLOSSES[it], i = "p:" + it; if(!window.LLCore.P[i]) window.LLCore.P[i] = { id:i, it:it, en:PHRASES[it], sit:"scene", clash:[], w:it.split(" ").map(function(t, n){ return [t, g[n]]; }) }; });
@@ -98,6 +92,6 @@ function find(q){
     .filter(Boolean).sort(function(a, b){ return b[0] - a[0]; }).map(function(x){ return x[1]; });
 }
 window.LLScenes = { ALL:ALL, BIG:BIG, BY:BY, TOPICS:TOPICS, PHRASES:PHRASES, GLOSSES:GLOSSES, CIAK:'<path d="M4 10.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 3.2 7 18.8 3.4l.8 3.5z"/><path d="m8.2 5.9 2.3 3M13 4.8l2.3 3"/>',
-  of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, EVERY:EVERY, ANIMALS:ANIMALS, rewardAt:rewardAt, finish:finish, animals:animals, takeAnimal:takeAnimal,
+  of:of, state:state, save:save, day:day, played:played, count:count, did:did, full:full, known:known, recommended:recommended, EVERY:EVERY, ANIMALS:ANIMALS, rewardAt:rewardAt, finish:finish,
   find:find };
 })();

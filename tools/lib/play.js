@@ -24,7 +24,7 @@ var rs=+A[4]||1,rnd=n=>{rs=(rs*48271)%2147483647;return rs%n};
 var EXO=null,exAct=ROBOT(rnd,x=>OUT.push("  !! "+x));if(window.LLEx){var mkEl=document.createElement;document.createElement=function(t){var e=mkEl.call(document,t);if(t==="template"&&!e.content)e.content=e;return e};var exOpen=LLEx.open;LLEx.open=function(){EXO=exOpen.apply(LLEx,arguments);return EXO}}
 function exDo(){for(var i=0;i<400&&EXO&&!EXO.over&&EXO.box.isConnected;i++){drainMicrotasks();exAct(EXO);for(var k=0;k<10;k++){__advance(100);drainMicrotasks()}}if(EXO&&EXO.over)snap("ex "+EXO.it.fmt)}
 var SKIP=/^(closeBtn|enTop|rdGo|rdPause|rdStop|go)$/;
-function cands(){var root=document.querySelector(".sheet-back,.pq-sheet")||null;if(!root){var pr=document.getElementById("prBox");if(pr&&!pr.hidden)root=pr}
+function cands(){var root=document.querySelector(".mo,.sheet-back,.pq-sheet")||null;if(!root){var pr=document.getElementById("prBox");if(pr&&!pr.hidden)root=pr}
  if(!root){var ss=document.querySelectorAll("#view section");root=ss[ss.length-1]||document.getElementById("view")}
  var l=root.querySelectorAll("*").filter(e=>!e.disabled&&!SKIP.test(e.id)&&!e.closest("[hidden]")&&(typeof e.onclick==="function"||e.at.has("onclick")||e.localName==="input"||e.localName==="button"||(e._l&&e._l.click)));
  var w=root.querySelectorAll(".w");if(w.length)l.push(w[rnd(w.length)]);if(root.classList.contains("sheet-back"))l.push(root);return l}
@@ -48,7 +48,7 @@ else{
   if(S.step===st0){OUT.push("  STUCK "+st0);S.step=st0+1;try{renderStep(S.step)}catch(e){OUT.push("  !! "+e)}__advance(500);snap("jump")}
  }
  ["","chest","addDisc","lockNext"].forEach(id=>{if(!id){__advance(4000);return}var b=document.getElementById(id);if(b){__fire(b,"click");__advance(6000);snap("end "+id)}});for(var i=0;i<30;i++)if(!act())break;
- ["revealLook","wearLook"].forEach(id=>{var b=document.getElementById(id);if(b){__fire(b,"click");__advance(3000);snap("end "+id)}});
+ ["wearLook"].forEach(id=>{var b=document.getElementById(id);if(b){__fire(b,"click");__advance(3000);snap("end "+id)}});
  OUT.push("steps "+STEPS.length+" reached "+S.step+" done "+S.done);
 }
 if(A[5]==="lesson"){

@@ -32,30 +32,31 @@ function sum(t, snap, goal){
 }
 function scenes(n){ return n ? Math.max(4, 100 * n / (20 * Math.ceil(n / 20))) : 0; }
 
-/* the days in a row. A missed day is saved by a freeze: one for every seven days (two at most), and the ones won with scenes. now = today counts, also when it is not written down yet */
+/* the days in a row. A missed day is saved by a freeze: one for every seven days (two at most), and the ones won with scenes.
+   A day that was won back (LLMoments) costs nothing. now = today counts, also when it is not written down yet. lost = the streaks that ended: { n, day: the first missed day } */
 function streak(now){
-  var S = new Set(), t = new Date(), won = window.LLScenes ? LLScenes.state().freezes : [], frozen = new Set(), run = 0, best = 0, fr = 0, ex = 0; t.setHours(12, 0, 0, 0);
+  var S = new Set(), t = new Date(), won = window.LLScenes ? LLScenes.state().freezes : [], frozen = new Set(), kept = window.LLMoments ? LLMoments.read().k || [] : [], lost = [], run = 0, best = 0, fr = 0, ex = 0; t.setHours(12, 0, 0, 0);
   try{ JSON.parse(localStorage.getItem("lingualecta:days") || "[]").forEach(function(k){ S.add(k); }); }catch(e){}
   if(now) S.add(K.day(t));
-  var a = Array.from(S).sort(); if(!a.length) return { n:0, best:0, fr:0, frozen:frozen, S:S, today:false };
+  var a = Array.from(S).sort(); if(!a.length) return { n:0, best:0, fr:0, frozen:frozen, S:S, today:false, lost:lost };
   function hit(){ run++; best = Math.max(best, run); if(run % 7 === 0) fr = Math.min(2, fr + 1); }
   function add(k){ ex += won.filter(function(x){ return x === k; }).length; }
   var d = new Date(a[0] + "T12:00:00"), end = new Date(t); end.setDate(end.getDate() - 1);
-  for(var i = 0; d <= end && i < 4000; i++){ var k = K.day(d); add(k); if(S.has(k)) hit(); else if(run > 0 && fr + ex > 0){ if(fr > 0) fr--; else ex--; frozen.add(k); } else run = 0; d.setDate(d.getDate() + 1); }
+  for(var i = 0; d <= end && i < 4000; i++){ var k = K.day(d); add(k); if(S.has(k)) hit(); else if(run > 0 && kept.indexOf(k) >= 0) frozen.add(k); else if(run > 0 && fr + ex > 0){ if(fr > 0) fr--; else ex--; frozen.add(k); } else { if(run) lost.push({ n:run, day:k }); run = 0; } d.setDate(d.getDate() + 1); }
   var dt = S.has(K.day(t)); if(dt) hit(); add(K.day(t));
-  return { n:run, best:best, fr:fr + ex, frozen:frozen, S:S, today:dt };
+  return { n:run, best:best, fr:fr + ex, frozen:frozen, S:S, today:dt, lost:lost };
 }
 
-/* the next reward that is really there to win: [picture, text]. After a big scene its animals or a streak freeze; otherwise the Arctic Fox (20 mastered words), then the days in a row (the numbers of LLAGRP in app.js, and 100 days for the Centurion) */
-var DAYS = [[10, ["wolf", "pug"]], [15, ["wolf", "pug"]], [30, ["dragon", "kraken", "griffin"]], [60, ["dragon", "kraken", "griffin"]], [90, ["dragon", "kraken", "griffin"]], [100, null]];
-function picked(){ try{ var a = JSON.parse(localStorage.getItem("lingualecta:animals") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function reward(big){
-  if(big){ var E = LLScenes.EVERY, left = E - big.n % E, won = big.first && left === E, at = won ? big.n : big.n + left, an = LLScenes.rewardAt(at) === "animal", A = LLScenes.animals()[0];
+/* the next reward that is really there to win: [picture, text]. After a big scene its animals or a streak freeze; otherwise the Arctic Fox (20 mastered words), then the days in a row (the numbers are in ll-moments.js) */
+function reward(big){ var M = window.LLMoments;
+  if(big){ var E = LLScenes.EVERY, left = E - big.n % E, won = big.first && left === E, at = won ? big.n : big.n + left, an = LLScenes.rewardAt(at) === "animal", A = M.left("scenes")[0];
     return [an ? A && A[0] : "freeze", won ? "You won a " + (an ? "new animal!" : "streak freeze!") : left + " more for a " + (an ? "new animal!" : "streak freeze!")]; }
   var m = 20 - K.counts("w").mastered; if(m > 0) return ["arctic_fox", m + " more mastered " + (m === 1 ? "word" : "words") + " for the Arctic Fox!"];
-  var s = streak(true), have = picked(), g = DAYS.find(function(x){ return x[0] > s.best; }); if(!g) return null;
-  var d = g[0] - s.n; return [g[1] && g[1].find(function(k){ return have.indexOf(k) < 0; }), d + " more " + (d === 1 ? "day" : "days") + " in a row for " + (g[1] ? "a new animal!" : "the Centurion look!")];
+  var s = streak(true), g = M.nextDay(s); if(!g) return null; var a = g[2] && M.left(g[2])[0];
+  return [a ? a[0] : g[0] === 7 ? "freeze" : "", M.days(g[0] - s.n) + " in a row for " + g[1] + "!"];
 }
+/* the same, but close: a big box with a grey picture */
+function near(x){ return '<div class="lpg-near ' + x.k + '"><span>' + x.pic + "</span><p>" + x.en + "</p>" + (x.seg ? '<span class="lpg-seg">' + Array(x.seg[1]).fill(0).map(function(_, i){ return "<i" + (i < x.seg[0] ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" : '<span class="lpg-bar"><i style="--w:' + x.p + '%;--o:0%"></i></span>') + "<small>" + x.sub + "</small></div>"; }
 function next(r, base){ return r ? '<p class="lpg-next">' + (r[0] === "freeze" ? ic("freeze", 26) : r[0] ? '<img src="' + (base || "") + "animals/" + r[0] + '.svg" alt="">' : "") + "<span>" + r[1] + "</span></p>" : ""; }
 
 /* what a thing is called: words and phrases in Italian, a grammar step by its name */
@@ -69,12 +70,12 @@ function page(o){
   /* which ones are mastered now: three at most, one of every kind first */
   var nth = { w:0, p:0, g:0 }, top = up.filter(function(i){ return now[i] === 3 && i[0] in nth; }).map(function(i){ return [nth[i[0]]++, "wpg".indexOf(i[0]), i]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).map(function(x){ return x[2]; }).map(function(i){ return [i[0], nameOf(i)]; }).filter(function(x){ return x[1]; });
   var got = top.slice(0, 3).map(function(x){ var n = x[1], it = n[2] === "it", tag = it && o.speak ? "button" : "div"; return "<li><" + tag + (tag === "button" ? ' type="button" data-say="' + esc(n[0]) + '"' : "") + ' class="' + (n[0].length + n[1].length > 28 ? "long" : "") + '" style="--c:' + COLOR[x[0]] + '">' + ic("star", 18) + "<b" + (it ? ' lang="it"' : "") + ">" + esc(n[0]) + "</b><small>" + esc(n[1]) + "</small></" + tag + "></li>"; }).join("");
-  var B = o.big, r = next(reward(B), o.base);
+  var B = o.big, M = window.LLMoments, x = M.only("end", o.scene ? "scene" : "word"), r = x ? near(x) : next(reward(B), o.base), box = x && x.k === "scene";
   var d = document.createElement("div"); d.className = "lpg" + (o.scene ? " scene" : "");
-  d.innerHTML = (o.close ? '<button type="button" class="lpg-x" aria-label="Close">×</button>' : "") + '<div class="lpg-in"><p class="lpg-k">' + (o.scene ? ic("scene", 15) : "") + esc(o.kind) + '</p><div class="lpg-fox"><span>' + llFoxWhole(o.base, o.look) + "</span><h2>" + o.say + "</h2></div>" +
-    (B ? '<div class="lpg-sc"><p><b>' + B.n + "</b> " + (B.n === 1 ? "scene" : "scenes") + ' played</p><span class="lpg-bar"><i style="--w:' + scenes(B.n).toFixed(1) + "%;--o:" + scenes(B.n - (B.first ? 1 : 0)).toFixed(1) + '%"></i></span>' + r + "</div>" : "") +
+  d.innerHTML = (o.close ? '<button type="button" class="lpg-x" aria-label="Close">×</button>' : "") + '<div class="lpg-in"><p class="lpg-k">' + (o.scene ? ic("scene", 15) : "") + esc(o.kind) + M.badge() + '</p><div class="lpg-fox"><span>' + llFoxWhole(o.base, o.look) + "</span><h2>" + o.say + "</h2></div>" +
+    (box ? r : "") + (B && !box ? '<div class="lpg-sc"><p><b>' + B.n + "</b> " + (B.n === 1 ? "scene" : "scenes") + ' played</p><span class="lpg-bar"><i style="--w:' + scenes(B.n).toFixed(1) + "%;--o:" + scenes(B.n - (B.first ? 1 : 0)).toFixed(1) + '%"></i></span>' + (x ? "" : r) + "</div>" : "") +
     (tiles ? '<div class="lpg-tiles n' + kinds.length + '">' + tiles + "</div>" : "") +
-    (got ? '<div class="lpg-got"><h3>You mastered' + (top.length > 3 ? "<small>and " + (top.length - 3) + " more</small>" : "") + "</h3><ul>" + got + "</ul></div>" : "") + (B ? "" : r) + "</div>" +
+    (got ? '<div class="lpg-got"><h3>You mastered' + (top.length > 3 ? "<small>and " + (top.length - 3) + " more</small>" : "") + "</h3><ul>" + got + "</ul></div>" : "") + (box || B && !x ? "" : r) + "</div>" +
     (o.main ? '<div class="lpg-foot"><button type="button" class="lpg-main">' + o.main[0] + "</button>" + (o.other ? '<button type="button" class="lpg-other">' + o.other[0] + "</button>" : "") + "</div>" : "");
   function on(c, f){ var b = d.querySelector(c); if(b && f) b.onclick = f; }
   on(".lpg-x", o.close); on(".lpg-main", o.main && o.main[1]); on(".lpg-other", o.other && o.other[1]);

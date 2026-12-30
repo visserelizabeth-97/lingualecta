@@ -16,7 +16,10 @@ const ING = {};         /* small drawings for the "pick the right ones" question
 const SIDE = { t:"translate(-50%, calc(-100% - 16px))", b:"translate(-50%, 16px)", l:"translate(calc(-100% - 16px), -50%)", r:"translate(16px, -50%)" };
 const FOX_HEAD = "../../images/48a74b311806.svg";
 let FOX_SRC = FOX_HEAD;
-try{ const r = window.llLessonFox && window.llLessonFox("../../images/"); if(r){ FOX_SRC = r.src; if(r.wait) r.wait.then(u=>{ FOX_SRC = u; document.querySelectorAll("img.foximg").forEach(i=>{ i.src = u; }); }); } }catch(e){}
+function setFox(){ const put = u=>{ FOX_SRC = u; document.querySelectorAll("img.foximg").forEach(i=>{ i.src = u; }); };
+  try{ const r = window.llLessonFox && window.llLessonFox("../../images/"); if(r){ put(r.src); if(r.wait) r.wait.then(put); } }catch(e){} }
+setFox();
+LLMoments.base = "../../";
 function courseSum(){ try{ return JSON.parse(localStorage.getItem(COURSE.key)) || {}; }catch(e){ return {}; } }
 
 /* ============================================================
@@ -821,10 +824,11 @@ function endHTML(){
   const ef = found ? { it:"Ecco la tua scoperta!", en:"Here's your discovery!" }
     : all ? { it:"È l'ultimo lucchetto! Che cosa c'è nello scrigno?", en:"It's the last lock! What's in the chest?" }
     : { it:"Ogni lezione apre un lucchetto dello scrigno.", en:"Every lesson opens a lock on the chest." };
-  const t = locksText(open, n);
+  const t = locksText(open, n), only = all ? null : LLMoments.only("end", "lesson");   /* the fox: "Only 1 more … until …!", when a prize is close */
   return `<div class="end">
+    ${LLMoments.badge()}
     <h2>${words("Lezione completata!")}</h2>
-    ${fox(ef.it, ef.en)}
+    ${only ? `<div class="foxrow"><img class="foximg" src="${FOX_SRC}" alt="La volpe di LinguaLecta"><div class="bubble plain">${esc(only.en)}</div></div>` : fox(ef.it, ef.en)}
     ${prizeHTML(locks, found, all)}
     ${found ? "" : `<div class="lockmsg ${fresh?"wait":""}" id="lockMsg" aria-live="polite"><b>${all ? t : `${open} di ${n} lucchetti aperti. ${t}`}</b></div>`}
     <button class="go nudge ${fresh && !all ? "wait" : ""}" id="lockNext" ${all && !found ? "hidden" : ""}>Continua <span aria-hidden="true">↓</span></button>
@@ -872,7 +876,7 @@ function openPrize(root, then){
   }, t + 1900*T);
   ad.onclick = ()=>{
     if(ad.disabled) return; ad.disabled = true;
-    setCourse("find"); ad.textContent = inPool();
+    setCourse("find"); LLMoments.count("chest"); ad.textContent = inPool();
     SFX.done(); confetti(); sparkle(ad); say("Aggiunta alle tue scoperte!");
     if(then) setTimeout(then, 1400);
   };
@@ -888,11 +892,7 @@ function showAfter(){
 const LOOK_KEY = "lingualecta:foxlook";
 function lookName(){ return LLFinds.setOf(APP_ID); }
 function lookWorn(){ try{ return localStorage.getItem(LOOK_KEY)===lookName(); }catch(e){ return false; } }
-function lookSVG(){
-  const L = window.llSetLook(lookName());
-  return `<svg viewBox="0 0 100 112" role="img" aria-label="La volpe con il look ${lookName()}"><defs>${L.d}</defs><g transform="translate(0 7)">${L.b}</g>${L.c}<g transform="translate(0 7)"><image href="${FOX_HEAD}" x="14" y="6" width="72" height="72"/>${L.h}</g></svg>`;
-}
-function lookDesc(){ const s = LLFinds.SETS[lookName()]; return `${s.it}<span>${s.en}</span>`; }
+function lookSVG(){ return llFoxWhole("../../images/", "", lookName()); }
 function lookHTML(){
   const name = lookName(); if(!name) return "";
   const cs = LLFinds.SETS[name].courses, open = LLFinds.lookOpen(name);
@@ -902,11 +902,10 @@ function lookHTML(){
     <p class="cen">Finisci tutti i corsi del gruppo per vederlo.</p><p class="cen2">Finish every course in this set to see your new look.</p>
     <div class="setrow">${cs.map(id=>{ const c = LLFinds.COURSES[id], ok = LLFinds.full(id); return ok ? `<span class="setc ok"><i aria-hidden="true">✓</i>${esc(c.it)}</span>` : `<a class="setc" href="../${c.dir}/"><i aria-hidden="true">${LLFinds.count(id)}/${c.n}</i>${esc(c.it)}<span class="arr" aria-hidden="true">→</span></a>`; }).join("")}</div>
   </div>`;
-  const worn = lookWorn(), shown = worn || !!courseSum().look;
-  return `<div class="lookwrap ${shown?"lit":""}" id="lookWrap"><span class="lburst" aria-hidden="true"></span><div class="lookfox ${shown?"":"sil"}" id="lookFox">${lookSVG()}</div>${shown?"":`<span class="lq" id="lookQ" aria-hidden="true">?</span>`}</div>
-    <div class="lookname" id="lookName"><span>New fox look</span><b>${shown?name+"!":"???"}</b></div>
-    <p class="lookdesc" id="lookDesc">${shown?lookDesc():`Un nuovo look ti aspetta…<span>You finished the whole set! A new look is waiting for you…</span>`}</p>
-    ${shown ? `<button class="go ${worn?"worn":"nudge"}" id="wearLook">${worn?"✓ You're wearing it":"Put it on"}</button>` : `<button class="go nudge reveal" id="revealLook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Reveal</button>`}`;
+  const worn = lookWorn();   /* the learner has seen it already: LLMoments.newLook, right after the chest */
+  return `<div class="lookwrap lit" id="lookWrap"><div class="lookfox" id="lookFox">${lookSVG()}</div></div>
+    <div class="lookname"><span>New fox look</span><b>${name}!</b></div>
+    <button class="go ${worn?"worn":"nudge"}" id="wearLook">${worn?"✓ You're wearing it":"Put it on"}</button>`;
 }
 function completeHTML(){
   if(!allDone()){
@@ -918,14 +917,13 @@ function completeHTML(){
       ${left.map(l=>`<button class="go ice small" data-open="${l.id}">${esc(l.it)} <span class="arr" aria-hidden="true">→</span></button>`).join("")}
     </div></div>`;
   }
-  const waiting = lookName() && LLFinds.lookOpen(lookName()) && !lookWorn();   /* first the look, then what to read next */
   return `<div class="nextbig"><div class="cdone">
     <div class="ck">Course complete!!!</div>
     <h2>${words("Corso completato!")}</h2>
     <p class="cen">${COURSE.done.it}</p><p class="cen2">${COURSE.done.en}</p>
     ${lookHTML()}
   </div></div>
-  <div class="recs" id="recs" ${waiting?"hidden":""}>
+  <div class="recs">
     <h3>What next?</h3>
     <p class="recsub">Ti potrebbero piacere · You might like</p>
     ${RECS.map(r=>`<a class="rec" href="${r.href}"><img src="${r.img}" alt="" loading="lazy"><span><b>${esc(r.it)}</b><i>${esc(r.en)}</i></span><span class="arr" aria-hidden="true">→</span></a>`).join("")}
@@ -1138,12 +1136,18 @@ function next(){
   if(S.step >= STEPS.length-1) return;
   S.step++; S.total = STEPS.length; save(); logDay();
   const st = STEPS[S.step];
+  if(st.type!=="end") return put(st);
+  S.done = true; save(); saveCourse(LESSON.nextId || LESSON.id);   /* finished: first the free spot (ll-moments.js), then the end page */
+  LLMoments.spot({ kind:"lesson", course:APP_ID, id:LESSON.id, last:LESSON.last || (allDone() && !courseSum().find) }, ()=>{ setFox(); put(st); });
+}
+/* the next step comes below the one before */
+function put(st){
   const node = renderStep(S.step);
   $("#feed").insertBefore(node, cta);
   wire(node);
   watchEnd();
   updateChrome();
-  if(st.type==="end"){ $("#feed").classList.add("finished"); S.done = true; save(); saveCourse(LESSON.nextId || LESSON.id); SFX.done(); confetti(); }
+  if(st.type==="end"){ $("#feed").classList.add("finished"); SFX.done(); confetti(); }
   else SFX.next();
   if(st.type==="quiz" && st.q==="chat" && !noteShut(st, S.step)) setTimeout(()=>say(st.turns[0].fox.it), 700);
   stopSnowSoon();
@@ -1247,35 +1251,20 @@ function wire(root){
   if(root.querySelector(".end")){
     const ch = root.querySelector("#chest"), ln = root.querySelector("#lockNext");
     if(ch && PRIZE.fresh) openLock(root);
-    if(ch && PRIZE.all) ch.onclick = ()=>openPrize(root, showAfter);
+    if(ch && PRIZE.all) ch.onclick = ()=>openPrize(root, ()=>LLMoments.newLook(lookName(), ()=>{ setFox(); showAfter(); }));
     if(ln) ln.onclick = ()=>{ SFX.next(); showAfter(); };
   }
   const pn = root.querySelector("#prNo"); if(pn) pn.onclick = ()=>{ SFX.next(); showAfterNext(true); };
   const nl = root.querySelector("#nextLesson");
   if(nl) nl.onclick = ()=>{ SFX.next(); if(LESSON.nextId) openLesson(LESSON.nextId); };
   root.querySelectorAll(".cdone [data-open]").forEach(b=>b.onclick=()=>{ SFX.next(); openLesson(b.dataset.open); });
-  const rv = root.querySelector("#revealLook");
-  if(rv) rv.onclick = ()=>{
-    rv.disabled = true; rv.classList.remove("nudge");
-    const f = $("#lookFox"), wrap = $("#lookWrap");
-    f.classList.add("shake"); SFX.tap();
-    setTimeout(()=>{
-      setCourse("look");
-      f.classList.remove("shake","sil"); f.classList.add("revealed"); wrap.classList.add("lit","burstgo"); const q = $("#lookQ"); if(q) q.remove();
-      const nm = $("#lookName b"); nm.textContent = lookName() + "!"; nm.classList.add("npop");
-      $("#lookDesc").innerHTML = lookDesc();
-      SFX.reveal(); confetti(); say(LLFinds.SETS[lookName()].say);
-      setTimeout(()=>{ rv.outerHTML = `<button class="go nudge appear" id="wearLook">Put it on</button>`; wire($("#after")); }, 900);
-    }, 750);
-  };
   const wl = root.querySelector("#wearLook");
   if(wl) wl.onclick = ()=>{
     if(lookWorn()) return;
-    try{ localStorage.setItem(LOOK_KEY, lookName()); }catch(e){}
+    try{ localStorage.setItem(LOOK_KEY, lookName()); }catch(e){} setFox();
     wl.textContent = "✓ You're wearing it"; wl.classList.add("worn"); wl.classList.remove("nudge");
     const f = $("#lookFox"); if(f){ f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); }
     SFX.done(); confetti(); say(LLFinds.SETS[lookName()].wear);
-    const rc = $("#recs"); if(rc){ setTimeout(()=>{ rc.hidden = false; rc.classList.add("in"); rc.scrollIntoView({ behavior:"smooth", block:"start" }); }, 1100); }
   };
   root.querySelectorAll(".js-saytext").forEach(b=>b.onclick=()=>say(b.dataset.t));
   root.querySelectorAll(".qopt[data-q]").forEach(b=>b.onclick=()=>{
