@@ -116,6 +116,20 @@ function wordSheet(w){
   if(add) add.onclick = ()=>{ if(addToMyWords(word, mean, short ? { ex:sentence.trim(), exEn:sentEn.trim(), form, cue:en } : {})){ add.disabled = true; add.textContent = "Saved ✓"; SFX.pick(); } };
   const tb = sh.querySelector(".js-tenses"); if(tb) tb.onclick = ()=>tenseSheet(lemma, key.replace(/^c'/,""));
 }
+/* the card of a useful phrase in a story. The learner chooses: only "+ Phrase" adds it, a second tap takes it away */
+function phraseSheet(ph){
+  const id = "p:" + ph, x = LLCore.P[id]; if(!x) return;
+  const sh = openSheet(`
+    <div class="phk">Useful phrase</div>
+    <div class="sw"><b>${esc(ph)}</b>${canSpeak?`<button class="round js-sw" aria-label="Ascolta">${SPEAKER}</button>`:""}</div>
+    <div class="sen">${esc(x.en)}</div>
+    ${x.w.length > 1 ? `<div class="phw">${x.w.map(([a, b])=>`<span><b>${esc(a.replace(/[.,!?]+$/, ""))}</b><small>${esc(b)}</small></span>`).join("")}</div>` : ""}
+    <div class="sbtns"><button class="sbtn phadd js-ph"></button></div>`);
+  const add = sh.querySelector(".js-ph"), draw = ()=>{ const on = LLKnow.has(id); add.classList.toggle("on", on); add.setAttribute("aria-pressed", on); add.textContent = on ? "✓ Added" : "+ Phrase"; };
+  const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(ph);
+  add.onclick = ()=>{ if(LLKnow.has(id)) LLKnow.drop(id); else { LLKnow.save(id); SFX.pick(); } draw(); };
+  draw();
+}
 /* verb forms: only the three tenses an A2 learner needs (14 Dec 2026) */
 const TENSE3 = [ { k:0, it:"Presente", en:"now" }, { k:1, it:"Passato", en:"what happened" }, { k:2, it:"Imperfetto", en:"how it was, what used to happen" } ];
 function tenseSheet(lemma, form){
@@ -141,9 +155,11 @@ function tenseSheet(lemma, form){
   draw();
 }
 document.addEventListener("click", e=>{
+  const u = e.target.closest(".uph"); if(u){ SFX.tap(); say(u.dataset.ph); phraseSheet(u.dataset.ph); return; }
   const w = e.target.closest(".w[data-w]");
   if(!w) return;
   w.classList.add("hl"); SFX.tap(); say(w.textContent);
   wordSheet(w);
 });
+document.addEventListener("keydown", e=>{ if((e.key==="Enter" || e.key===" ") && e.target.classList && e.target.classList.contains("uph")){ e.preventDefault(); e.target.click(); } });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && popEl){ e.stopPropagation(); closePop(); } });

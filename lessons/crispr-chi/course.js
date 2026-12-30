@@ -73,6 +73,7 @@ const LESSONS = {
   maiali: {
   meta: { id:"maiali", n:1, it:"Il maiale che non si ammala", en:"The pig that doesn't get ill", key:"lingualecta:crispr-chi:maiali:v1",
   hero:"maiale", nextId:"zanzare" },
+  phrases: [["non sono d'accordo", "Non sono d'accordo."], ["e tu, che cosa pensi", "E tu, che cosa pensi?"], ["che idea furba", "Che idea furba!"], ["hanno la febbre", "Ho la febbre."], ["hanno un'idea", "Ho un'idea!"], ["sta bene", "Sto bene."]],
   warm: [
   { it:"il maiale", en:"the pig", c:["#d9819a","#b8607b","#934a61"] },
   { it:"la fattoria", en:"the farm", c:["#6f9a4a","#527a35","#3e5e28"] },
@@ -132,6 +133,7 @@ const LESSONS = {
 zanzare: {
   meta: { id:"zanzare", n:2, it:"Le zanzare di Terni", en:"The mosquitoes of Terni", key:"lingualecta:crispr-chi:zanzare:v1",
     hero:"zanzara", nextId:"lupi" },
+  phrases: [["per ora", "Per ora."], ["di solito", "Di solito, sì."], ["attenzione", "Attenzione!"], ["fa paura", "Fa paura!"], ["non c'è più", "Non c'è più."]],
   warm: [
     { it:"la zanzara", en:"the mosquito", c:["#4a5a6b","#36434f","#28323b"] },
     { it:"la gabbia", en:"the cage", c:["#8a8278","#6b645c","#504b45"] },
@@ -195,6 +197,7 @@ zanzare: {
 lupi: {
   meta: { id:"lupi", n:3, it:"Il ritorno del metalupo", en:"The return of the dire wolf", key:"lingualecta:crispr-chi:lupi:v1",
     hero:"coverLupi", nextId:"gemelle" },
+  phrases: [["ho un po' paura", "Ho un po' paura."], ["forse", "Forse."], ["è giusto", "Non è giusto!"], ["non c'è più", "Non c'è più."], ["si può", "Si può?"]],
   warm: [
     { it:"il lupo", en:"the wolf", c:["#6b7480","#4f5762","#3b4149"] },
     { it:"il cucciolo", en:"the pup, the puppy", c:["#c9a06a","#a37e4c","#7f6138"] },
@@ -256,6 +259,7 @@ lupi: {
 gemelle: {
   meta: { id:"gemelle", n:4, it:"Due gemelle in Cina", en:"Twin girls in China", key:"lingualecta:crispr-chi:gemelle:v1",
     hero:"embrione", nextId:"decide" },
+  phrases: [["stanno bene", "Sto bene."], ["per sempre", "Per sempre!"], ["è sicura", "È sicuro?"], ["è una domanda difficile", "È una domanda difficile."], ["chi decide", "Chi decide?"], ["si può", "Si può?"]],
   warm: [
     { it:"l'embrione", en:"the embryo", c:["#d07a9a","#a8587a","#86455f"] },
     { it:"le gemelle", en:"the twin girls", c:["#e0a03a","#b47d1d","#8f6214"] },
@@ -315,6 +319,7 @@ gemelle: {
 decide: {
   meta: { id:"decide", n:5, it:"Chi decide?", en:"Who decides?", key:"lingualecta:crispr-chi:decide:v1", last:true,
     hero:"atene" },
+  phrases: [["non ho ancora deciso", "Non ho ancora deciso."], ["alla prossima", "Alla prossima!"], ["chi paga", "Chi paga?"], ["per esempio", "Per esempio?"], ["fare male", "Mi fa male!"], ["è sicuro", "È sicuro?"]],
   warm: [
     { it:"decidere", en:"to decide", c:["#3f6fa3","#2a5079","#203e5e"] },
     { it:"la regola", en:"the rule", c:["#8a5aa6","#6a4382","#503263"] },

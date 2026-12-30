@@ -73,6 +73,7 @@ const LESSONS = {
   castello: {
   meta: { id:"castello", n:1, it:"Il DNA in un castello", en:"DNA in a castle", key:"lingualecta:dna:castello:v1",
   hero:"coverCastello", nextId:"lettere" },
+  phrases: [["nessuno lo sa", "Nessuno lo sa."], ["ma dove", "Ma dove?"], ["è vero", "È vero!"], ["guarda", "Guarda!"], ["a volte", "A volte."], ["non lo sa", "Non lo so."]],
   warm: [
   { it:"il corpo", en:"the body", c:["#3f9a7a","#2a7258","#1f5a45"] },
   { it:"la cellula", en:"the cell", c:["#4f86c6","#2f5f99","#244a78"] },
@@ -142,6 +143,7 @@ const LESSONS = {
 lettere: {
   meta: { id:"lettere", n:2, it:"Quattro lettere", en:"Four letters", key:"lingualecta:dna:lettere:v1",
     hero:"coverLettere", nextId:"elica" },
+  phrases: [["facile da ricordare", "Facile da ricordare!"], ["come lo sappiamo", "Come lo sai?"], ["vanno bene", "Va bene!"], ["una scala", "Dove sono le scale?"], ["quasi ogni", "Quasi ogni giorno."]],
   warm: [
     { it:"la lettera", en:"the letter", c:["#3f9a5a","#2a7240","#1f5a32"] },
     { it:"la coppia", en:"the pair", c:["#d9534f","#a83a36","#86302c"] },
@@ -210,6 +212,7 @@ lettere: {
 elica: {
   meta: { id:"elica", n:3, it:"La scala a chiocciola", en:"The spiral staircase", key:"lingualecta:dna:elica:v1",
     hero:"coverElica", nextId:"ricetta" },
+  phrases: [["è troppo piccolo", "È troppo piccolo."], ["non lo sa", "Non lo so."], ["non si vede", "Non si vede."], ["la chiave", "La chiave, per favore."], ["mi gira la testa", "Mi gira la testa!"]],
   warm: [
     { it:"la scala", en:"the staircase, the ladder", c:["#8a5aa6","#663f7d","#4f3061"] },
     { it:"la foto", en:"the photo", c:["#3f7fa3","#1d4a6b","#163a55"] },
@@ -287,6 +290,7 @@ elica: {
 ricetta: {
   meta: { id:"ricetta", n:4, it:"Il libro di ricette", en:"The recipe book", key:"lingualecta:dna:ricetta:v1",
     hero:"coverRicetta", nextId:"errore" },
+  phrases: [["per esempio", "Per esempio?"], ["a che cosa servono", "A che cosa serve?"], ["è uguale", "È uguale."], ["alla volta", "Uno alla volta!"], ["vuol dire", "Che vuol dire?"], ["lo sai", "Lo sai?"]],
   warm: [
     { it:"la ricetta", en:"the recipe", c:["#d9663f","#a8432a","#86331f"] },
     { it:"il gene", en:"the gene", c:["#3f9a5a","#2a7240","#1f5a32"] },
@@ -363,6 +367,7 @@ ricetta: {
 errore: {
   meta: { id:"errore", n:5, it:"Un errore di stampa", en:"A misprint", key:"lingualecta:dna:errore:v1", last:true,
     hero:"coverErrore" },
+  phrases: [["che cosa succede", "Che cosa succede?"], ["di solito", "Di solito, sì."], ["fanno male", "Mi fa male!"], ["a volte", "A volte."], ["è vero", "È vero!"], ["è un'altra storia", "È un'altra storia!"]],
   warm: [
     { it:"l'errore", en:"the mistake", c:["#d9534f","#a83a36","#86302c"] },
     { it:"il sangue", en:"the blood", c:["#b3261e","#86190f","#6b140c"] },

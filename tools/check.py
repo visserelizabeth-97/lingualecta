@@ -212,6 +212,18 @@ def content(c, d):
         w = f'{c}/{i}'; T = [s['type'] for s in l['steps']]; keys.append(l['meta'].get('key'))
         if T[:2] != ['hero', 'warmup'] or T[-1] != 'end': err(w, 'must start with hero, warmup and finish with end')
         if l['warm'] != 4: note(w, f"{l['warm']} warm-up words (4 is the rule)")
+        for part, ph, known, there in l['phrases']:   # the thin green lines
+            if not known: err(w, f'the useful phrase «{ph}» is not in ll-core.js (STORY or PHRASES)')
+            if not there: err(w, f'the useful phrase «{part}» does not stand in the story')
+        spot = []
+        for part, *_ in l['phrases']:   # two green lines never touch the same words: the second one would not be shown
+            for n, b in enumerate(b for s in l['steps'] if s['type'] == 'story' for b in s['blocks'] if b['k'] in ('p', 'fox')):
+                m = re.search(r'(?<![a-zà-ÿ])' + re.escape(part) + r'(?![a-zà-ÿ])', b['it'], re.I)
+                if m: spot.append((n, m.start(), m.end(), part, b['it'])); break
+        spot.sort()
+        for x, y in zip(spot, spot[1:]):
+            if x[0] == y[0] and y[1] <= x[2] + 1: err(w, f'the green lines «{x[3]}» and «{y[3]}» stand on or right next to each other')
+        if not 1 <= len(l['phrases']) <= 6: err(w, f"{len(l['phrases'])} useful phrases: 1 to 6 in every lesson")
         qs = [s for s in l['steps'] if s['type'] == 'quiz']; G = [q for q in qs if q['q'] == 'slot' and q.get('of') != 'word']; W = [q for q in qs if q['q'] == 'slot' and q.get('of') == 'word']
         # the word spot counts as the question that is written in it: most learners see that one, and the rules for formats hold for it too
         mix = [(q.get('fallback') or {}).get('q', '?') if q in W else q['q'] for q in qs if q not in G]
