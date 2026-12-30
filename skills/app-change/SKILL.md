@@ -15,7 +15,7 @@ description: Change how the LinguaLecta app or its lessons look or work - Home, 
 | Italian in Action: page, player, exercises | `scenes/`; the list and the rewards: `lessons/shared/ll-scenes.js`. Read the skill `new-scene` first |
 | Courses / locks, finds and looks / drawings of looks | `lessons/shared/` `ll-courses.js` / `ll-finds.js` / `ll-look.js` |
 | Grammar steps and what a learner gets next | `lessons/shared/ll-grammar.js` |
-| The card of a word and "Ascolta e abbina", the same in lessons and scenes | `lessons/shared/ll-parts.js` and `.css` |
+| The card of a word (the same in lessons, scenes and Practise) and "Ascolta e abbina" | `lessons/shared/ll-parts.js` and `.css` |
 | What a learner knows (one memory), the common words and phrases, the last page | `lessons/shared/` `ll-know.js` / `ll-core.js` / `ll-progress.js` |
 | Practise: which 10 questions | `app/round.js` |
 | Meanings and verb tables | `lessons/shared/ll-words.js` (all courses), `GLOSS` in a `course.js` (one) |

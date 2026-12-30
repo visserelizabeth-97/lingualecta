@@ -8,15 +8,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const root = document.documentElement, FOX = "../images/48a74b311806.svg", LS = window.LLScenes;
 
-/* ---------- every Italian word can be tapped for its meaning ----------
-   wd("Un tavolo vicino al forno") wraps the words that have a meaning in ll-words.js. Fixed expressions stay together.
-   Not used on an answer that still has to be chosen: there a meaning would give it away. NOMEAN collects words without a meaning, for tools/check.py */
-const NOMEAN = new Set(), EXPR = Object.keys(GLOSS).filter(k => /[ ']./.test(k)).sort((a, b) => b.length - a.length);
-const wd = t => { t = String(t); const re = /[A-Za-zÀ-ÿ]+['’]?/g, low = t.toLowerCase().replace(/’/g, "'"); let out = "", i = 0, m;
-  while ((m = re.exec(t))) { let k = low.slice(m.index, re.lastIndex), end = re.lastIndex; const x = EXPR.find(e => low.startsWith(e, m.index) && !/[a-zà-ÿ]/.test(low[m.index + e.length] || " ")); if (x) { k = x; end = m.index + x.length; }
-    if (!Object.prototype.hasOwnProperty.call(GLOSS, k)) { if (k.endsWith("'") && GLOSS[k.slice(0, -1)]) k = k.slice(0, -1); else { NOMEAN.add(k); continue; } }
-    out += esc(t.slice(i, m.index)) + `<span class="w" data-w="${esc(k)}">${esc(t.slice(m.index, end))}</span>`; i = re.lastIndex = end; }
-  return out + esc(t.slice(i)); };
+/* every Italian word can be tapped for its meaning: wd() in ll-parts.js */
 /* the card that opens is the one of the lessons (wordSheet in ll-parts.js). Only the word: the sentence stays as it is. These lines are what that file needs from this page */
 const canSpeak = !!window.speechSynthesis, say = t => { speak(t); };
 const FUNC = new Set("il lo la i gli le l' un uno una un' napoli italia america margherita marinara diavola ortolana giulia anna luca leo".split(" "));

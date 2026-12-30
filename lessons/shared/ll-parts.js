@@ -1,8 +1,8 @@
-/* LinguaLecta: the parts that lessons and scenes (Italian in Action) share, so they look and work exactly the same (lessons/shared/ll-parts.js, look: ll-parts.css)
+/* LinguaLecta: the parts that lessons, scenes (Italian in Action) and Practise share, so they look and work exactly the same (lessons/shared/ll-parts.js, look: ll-parts.css)
    - the small sounds of a tap and a right answer (SFX)
    - the card of a word: its meaning, listen, verb forms, add to saved words. Opens on every <span class="w" data-w="key in GLOSS">
    - "Ascolta e abbina": sounds on the left, words on the right (matchHTML)
-   Loaded after ll-words.js. The page itself gives: esc(text), say(text), canSpeak, and FUNC (words that cannot be saved). */
+   Loaded after ll-words.js (in the app before it: there ll-words.js comes when Practise needs it). The page itself gives: esc(text), say(text), canSpeak, and FUNC (words that cannot be saved). */
 
 /* ---------- sounds (no files) ---------- */
 let AC = null;
@@ -43,6 +43,17 @@ function matchHTML(pairs, order, right, s, attr, wrap){
   return `<div class="abb"><div>${pairs.map((p,k)=>t("it",k,k)).join("")}</div><div>${order.map(k=>t("w",k)).join("")}</div></div>
         ${s.txt ? "" : `<button class="showans js-notlisten">I can't listen right now</button>`}`;
 }
+
+/* ---------- every Italian word can be tapped for its meaning ----------
+   For scenes and Practise. wd("Un tavolo vicino al forno") wraps the words that have a meaning in ll-words.js. Fixed expressions stay together.
+   Not used on an answer that still has to be chosen: there a meaning would give it away. NOMEAN collects words without a meaning, for tools/check.py */
+const NOMEAN = new Set(); let EXPR = null;
+const exprs = () => EXPR || (EXPR = Object.keys(GLOSS).filter(k => /[ ']./.test(k)).sort((a, b) => b.length - a.length));   /* not before the first word: in the app ll-words.js comes later */
+const wd = t => { t = String(t); const re = /[A-Za-zÀ-ÿ]+['’]?/g, low = t.toLowerCase().replace(/’/g, "'"); let out = "", i = 0, m;
+  while ((m = re.exec(t))) { let k = low.slice(m.index, re.lastIndex), end = re.lastIndex; const x = exprs().find(e => low.startsWith(e, m.index) && !/[a-zà-ÿ]/.test(low[m.index + e.length] || " ")); if (x) { k = x; end = m.index + x.length; }
+    if (!Object.prototype.hasOwnProperty.call(GLOSS, k)) { if (k.endsWith("'") && GLOSS[k.slice(0, -1)]) k = k.slice(0, -1); else { NOMEAN.add(k); continue; } }
+    out += esc(t.slice(i, m.index)) + `<span class="w" data-w="${esc(k)}">${esc(t.slice(m.index, end))}</span>`; i = re.lastIndex = end; }
+  return out + esc(t.slice(i)); };
 
 /* ---------- the card of a word ---------- */
 let popEl = null;
@@ -130,9 +141,9 @@ function tenseSheet(lemma, form){
   draw();
 }
 document.addEventListener("click", e=>{
-  const w = e.target.closest(".w");
+  const w = e.target.closest(".w[data-w]");
   if(!w) return;
   w.classList.add("hl"); SFX.tap(); say(w.textContent);
   wordSheet(w);
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePop(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && popEl){ e.stopPropagation(); closePop(); } });
