@@ -25,7 +25,9 @@ Last question (of a lesson, a round of Practise or a scene) → **the free spot*
 | Fox look | the last course of a set, right after the chest · Centurion with the purple flame: day 100 |
 | Golden laurel | day 365 |
 
-Animal: first dark with silhouettes ("Turn on the light"), then choose, then "Il lupo è tuo!" and "Make it my animal". With one animal left, skip the choice. The same screens after a scene, instead of the present ones.
+Animals and legendary creatures: only grey silhouettes, without a name ("Tap one to see who it is"). The tap is the choice: only the chosen one is unveiled, at once ("Il lupo è tuo!", "Make it my animal"). The others stay a silhouette, here and in Discoveries. With one animal left there is one silhouette to tap. The same screens after a scene, instead of the present ones. The Arctic Fox: one silhouette.
+
+Fox look: nothing to choose. One grey silhouette, "Show me!", then the look.
 
 ## Small screens: only in the free spot
 
