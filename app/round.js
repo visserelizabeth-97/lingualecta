@@ -4,7 +4,9 @@
    LLRound.build(kind, { hard })   kind = all · words · phrases · grammar · mistakes · gstep:<id>. hard = the learner starts at A2 or higher
    LLRound.answer(items, item, ok, detail)   sends an answer to the memory
 
-   What comes first: mistakes (at most 3) → what is due → new common words and phrases (only with room) → more new ones → started ones that were not asked today → mastered longest ago.
+   What comes first: mistakes (at most 3) → a few new common words and phrases → what is due → started ones that were not asked today → mastered longest ago → the same things once more in another question.
+   Never too much that is new (NEW, FRESH below): a round that is not full repeats, it does not add more new things.
+   Words, phrases and grammar each have their own queue: many story words waiting do not stop the phrases.
    What a question looks like follows from the stage:
      words     0 what it means · 1 in a sentence (read or heard) · 2 write it
      phrases   new: what it means, later in the round the reply · 0 the reply · 1 put it in order, or only hear it (one or two words: when do you say it) · 2 write it from the English
@@ -13,7 +15,13 @@
 (function(){
 "use strict";
 var K = window.LLKnow, C = window.LLCore, G = window.LLGrammar;
-var TEN = 10, ROOM = 20;          /* new things only when fewer than ROOM things are waiting */
+var TEN = 10;
+/* new common words and phrases. round = at most in one round · day = at most on one day (words of a lesson count too) · room = more only when fewer than this many of that kind are due.
+   One a day always comes, also with a long queue, so that everybody gets through the lists. first = somebody who knows almost nothing yet; only = a round of only words or only phrases */
+var NEW = { w:{ round:2, first:3, only:3, day:4, dayOnly:6, room:12 }, p:{ round:1, first:2, only:2, day:2, dayOnly:4, room:8 } };
+var FRESH = 5;                    /* at most so many things in a round that were never right before: new ones and the ones a lesson just showed */
+var SLIPS = 8;                    /* so many mistakes waiting in the common words (or in the phrases): first those, no new ones */
+var STORY = 2;                    /* so many words from lessons come in every round, also when many common words are due */
 var WAY = 8;                      /* at most so many phrases are on their way at once */
 var SHARE = { w:5, p:3, g:2 };    /* how the ten are divided in "Everything" */
 var HEAR = 8, READ = 12, BUILD = 7;   /* the longest sentence to listen to, to read, and to build by ear */
@@ -152,23 +160,27 @@ function gramPair(id, stage, more){
 }
 
 /* ---- choosing ---- */
-/* everything that can be asked, in order of need: [step, thing]. step: 0 mistake · 1 due · 2 new · 3 more new · 4 started, not asked today · 5 mastered, longest ago */
+/* everything that can be asked, in order of need: [step, thing]. step: 0 mistake · 1 due · 2 new · 4 started, not asked today · 5 mastered, longest ago · 5.5 done today already · 6 more new: only when a round can not be filled in any other way */
 function line(type, o){
-  var t = K.day(), due = K.due(type), rank = {}, out = [], room = K.waiting() < ROOM;
+  var t = K.day(), due = K.due(type), rank = {}, out = [], allow = 0;
+  if(NEW[type]){
+    var L = NEW[type], today = K.list(type).filter(function(x){ return x.common && x.m === t && x.sit !== "day" && x.sit !== "scene"; }).length, start = K.list("w").length + K.list("p").length < 8;
+    var slips = K.list(type).filter(function(x){ return x.x && (type !== "w" || x.common); }).length, most = o.only ? L.only : start ? L.first : L.round;
+    allow = slips >= SLIPS ? 0 : Math.min(most, Math.max(0, (o.only ? L.dayOnly : L.day) - today)); if(due.length >= L.room) allow = Math.min(allow, today ? 0 : 1); }
   due.forEach(function(x){ rank[x.id] = 1; out.push([x.x ? 0 : 1, x]); });
   var known = K.list(type).filter(function(x){ return !rank[x.id] && x.d !== t; });
   function add(step, list){ list.forEach(function(x){ out.push([step, x]); }); }
   if(type === "w"){
     var fresh = C.WORDS.filter(function(w){ return K.stage(w.id) < 0; }); if(o.hard) fresh = fresh.filter(function(w){ return w.level !== "A1"; }).concat(fresh.filter(function(w){ return w.level === "A1"; }));
-    add(2, room ? fresh.slice(0, 2) : []); add(3, fresh.slice(room ? 2 : 0));
+    add(2, fresh.slice(0, allow)); add(6, fresh.slice(allow));
   } else if(type === "p"){
     var way = K.list("p").filter(function(x){ return x.n < 3; }).length, sit = C.SITS.find(function(s){ return s.ph.some(function(p){ return K.stage(p.id) < 0; }); });
     var next = sit ? sit.ph.filter(function(p){ return K.stage(p.id) < 0; }) : [];
-    add(2, room && way < WAY ? next.slice(0, Math.min(2, WAY - way)) : []); add(3, next.slice(room ? 2 : 0, Math.max(0, WAY - way)));
+    var free = Math.max(0, Math.min(allow, WAY - way)); add(2, next.slice(0, free)); add(6, next.slice(free, Math.max(0, WAY - way)));
   }
   add(4, mix(known.filter(function(x){ return x.n < 3; })));
   add(5, known.filter(function(x){ return x.n > 2; }).sort(function(a, b){ return (a.d || "") < (b.d || "") ? -1 : 1; }));
-  if(o.today) add(5, mix(K.list(type).filter(function(x){ return !rank[x.id] && x.d === t; })));   /* only grammar: rather a step of today again than words and phrases */
+  add(o.today ? 5 : 5.5, mix(K.list(type).filter(function(x){ return !rank[x.id] && x.d === t; })));   /* what you did today, once more: better than ever more new things. Only grammar: sooner than words and phrases */
   return out.sort(function(a, b){ return a[0] - b[0]; });
 }
 /* the questions for one thing */
@@ -182,17 +194,18 @@ function unit(type, x, step){
 function build(kind, o){
   o = o || {}; kind = kind || "all";
   if(kind.indexOf("gstep:") === 0){ var id = kind.slice(6), step = gramPair(id, K.stage("g:" + id), true); return arrange(step.slice(0, TEN), true); }
-  var only = { words:"w", phrases:"p", grammar:"g" }[kind], Q = { w:line("w", o), p:line("p", o), g:line("g", { hard:o.hard, today:only === "g" }) }, used = {}, units = [], n = { w:0, p:0, g:0, all:0 }, bad = 0, easy = 0, typed = 0, typing = 4;
+  var only = { words:"w", phrases:"p", grammar:"g" }[kind], Q = { w:line("w", { hard:o.hard, only:only === "w" }), p:line("p", { hard:o.hard, only:only === "p" }), g:line("g", { hard:o.hard, today:only === "g" }) }, used = {}, units = [], n = { w:0, p:0, g:0, all:0 }, bad = 0, easy = 0, fresh = 0, typed = 0, typing = 4;
   /* take from one line: only the steps up to `max`, at most `share` questions of this kind */
   function take(type, min, max, share, worst){
     Q[type].forEach(function(q){
       var x = q[1]; if(used[x.id] || q[0] < min || q[0] > max || n.all >= TEN || n[type] >= share) return;
       if(q[0] === 0 && bad >= worst) return;
+      var raw = K.stage(x.id) < 1; if(raw && fresh >= FRESH && kind !== "mistakes" && max < 6) return;
       var first = K.stage(x.id) < 1 && type === "w" && easy < 4;       /* four easy words are one question: Abbina */
       var u = unit(type, x, q[0]), add = first && easy ? 0 : u.length;
       if(n.all + add > TEN) return;
       var t = u.filter(function(i){ return i.fmt === "scrivi"; }).length; if(t && typed + t > typing) return; typed += t;      /* four times typing in one round is enough; what is left waits for the next one */
-      used[x.id] = 1; if(q[0] === 0) bad++; if(first) easy++;
+      used[x.id] = 1; if(raw) fresh++; if(q[0] === 0) bad++; if(first) easy++;
       units.push({ type:type, x:x, items:u, easy:first }); n[type] += add; n.all += add; });
   }
   /* fewer than four easy words are single questions after all: then there may be one or two too many */
@@ -200,9 +213,18 @@ function build(kind, o){
   function all(max){ var s = only ? { w:TEN, p:TEN, g:TEN } : SHARE;
     if(kind === "mistakes") ["w", "p", "g"].forEach(function(t){ take(t, 0, 0, TEN, TEN); });
     var worst = kind === "mistakes" ? TEN : only ? TEN : 3;
-    each(function(t){ take(t, 0, 1, s[t], worst); }); each(function(t){ take(t, 2, 2, s[t], worst); });
-    each(function(t){ take(t, 0, 1, TEN, worst); }); if(!only || only === "p") take("p", 3, 3, only ? TEN : 6, worst); if(only !== "p" && only !== "g") take("w", 3, 3, 4, worst); if(only) again();
-    each(function(t){ take(t, 0, 4, TEN, worst); }); typing = TEN; each(function(t){ take(t, 0, 5, TEN, TEN); }); }
+    if(kind !== "mistakes" && !only){ take("w", 0, 0, 1, 1); take("p", 0, 0, s.p, 2); }   /* the mistakes are not all words */
+    each(function(t){ take(t, 0, 0, s[t], worst); }); each(function(t){ take(t, 2, 2, s[t], worst); }); if(!only || only === "w") story(); each(function(t){ take(t, 0, 1, s[t], worst); });
+    each(function(t){ take(t, 0, 2, TEN, worst); }); if(only) again();
+    each(function(t){ take(t, 0, 4, TEN, worst); }); each(function(t){ take(t, 0, 5, TEN, TEN); }); more(2); more(3); each(function(t){ take(t, 5, 5.5, TEN, TEN); }); more(4); typing = TEN; each(function(t){ take(t, 0, 5.5, TEN, TEN); }); if(only !== "g") each(function(t){ take(t, 6, 6, TEN, TEN); }); }
+  /* words of the lessons: one that a lesson just showed, and one that is on its way */
+  function story(){ var L = Q.w; [function(x){ return x.n < 1; }, function(x){ return x.n > 0; }].forEach(function(f){
+    Q.w = L.filter(function(q){ return q[0] === 1 && !q[1].common && f(q[1]); }).slice(0, STORY / 2); take("w", 1, 1, TEN, 3); }); Q.w = L; }
+  /* not full? Then the same things once more, each time another question: at most `most` for one thing. What you have just met stays easy */
+  function more(most){ units.slice().forEach(function(u){ if(n.all >= TEN || u.type === "g" || u.items.length >= most) return;
+    var have = u.items.map(function(x){ return x.id; }), s = K.stage(u.x.id), it = null;
+    for(var i = 0; i < 12 && !it; i++){ it = u.type === "w" ? wordItem(u.x, s < 1 || i % 2 ? 1 : 2) : phraseItem(u.x, s < 1 || i % 2 ? 1 : 2); if(have.indexOf(it.id) >= 0 || it.fmt === "scrivi" && typed >= typing) it = null; }
+    if(it){ it.again = true; if(it.fmt === "scrivi") typed++; u.items.push(it); n.all++; n[u.type]++; } }); }
   /* only words: a new word comes back in its sentence, instead of ever more new words */
   function again(){ if(only !== "w") return; units.slice().forEach(function(u){ if(n.all >= TEN || K.stage(u.x.id) > 0 || u.items.length > 1) return; u.items.push(Object.assign(wordItem(u.x, 1), { again:true })); n.all++; }); }
   all();
@@ -216,8 +238,9 @@ function pack(units){
   if(four) out.push(four);
   units.forEach(function(u){ var one = four && u.easy ? four : u.items[0]; u.items.forEach(function(x, k){ if(k === 0 && one === four) return; if(x.again) x.needs = [one.id]; out.push(x); }); });
   while(out.length > TEN){
-    var r = out.filter(function(x){ return x.lineEn; }), s = r.find(function(x){ return r.some(function(y){ return y !== x && C.P[y.ids[0]].sit === C.P[x.ids[0]].sit; }); });
-    if(s){ var t = r.find(function(y){ return y !== s && C.P[y.ids[0]].sit === C.P[s.ids[0]].sit; }), c = chat([C.P[s.ids[0]], C.P[t.ids[0]]]); c.needs = (s.needs || []).concat(t.needs || []); out = out.filter(function(x){ return x !== s && x !== t; }).concat([c]); }
+    var r = out.filter(function(x){ return x.lineEn && !x.again; }), s = r.find(function(x){ return r.some(function(y){ return y !== x && C.P[y.ids[0]].sit === C.P[x.ids[0]].sit; }); });
+    if(s){ var t = r.find(function(y){ return y !== s && C.P[y.ids[0]].sit === C.P[s.ids[0]].sit; }), c = chat([C.P[s.ids[0]], C.P[t.ids[0]]]); c.needs = (s.needs || []).concat(t.needs || []); out = out.filter(function(x){ return x !== s && x !== t; }).concat([c]);
+      out.forEach(function(x){ if(x.needs && x !== c) x.needs = x.needs.map(function(i){ return i === s.id || i === t.id ? c.id : i; }); }); }
     else { var k = out.map(function(x){ return !x.two && !x.first && (!x.needs || x.again) && x.fmt !== "abbina" && !out.some(function(y){ return (y.needs || []).indexOf(x.id) >= 0; }); }).lastIndexOf(true); out.splice(k < 0 ? out.length - 1 : k, 1); }
   }
   return out;

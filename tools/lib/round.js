@@ -8,9 +8,12 @@ function check(who, kind, L){
   if(new Set(L.map(function(x){ return x.id; })).size !== L.length) err(who + ", " + kind, "the same question twice", L.map(function(x){ return x.id; }));
   if(L.filter(function(x){ return x.fmt === "abbina"; }).length > 1) err(who + ", " + kind, "more than one Abbina");
   var types = new Set(L.map(function(x){ return x.type; })).size, words = {};
+  /* not too much that is new */
+  var fresh = {}, unseen = {}; L.forEach(function(x){ x.ids.forEach(function(i){ var s = K.stage(i); if(s < 1) fresh[i] = 1; if(s < 0) unseen[i] = 1; }); });
+  if(["all", "words", "phrases"].indexOf(kind) >= 0 && (Object.keys(fresh).length > 5 || Object.keys(unseen).length > 5)) err(who + ", " + kind, "too much that is new", Object.keys(fresh));
   L.forEach(function(x, i){
     if(kind === "all" && i > 1 && x.type === L[i - 1].type && x.type === L[i - 2].type && L.filter(function(y){ return y.type === x.type; }).length < 7) err(who + ", " + kind, "three of one kind after each other", L.map(function(y){ return y.type + "/" + y.fmt; }));
-    if(x.type === "w" && kind !== "words") x.ids.forEach(function(w){ if(words[w]) err(who + ", " + kind, "the same word twice", w); words[w] = 1; });
+    if(x.type === "w" && kind !== "words") x.ids.forEach(function(w){ if(words[w] && !x.again) err(who + ", " + kind, "the same word twice", w); words[w] = 1; });
     (x.needs || []).forEach(function(a){ var at = L.findIndex(function(y){ return y.id === a; }); if(at < 0 || at >= i) err(who, "the second question comes before the first", x.id); });
     var o = x.options, w = x.fmt + " " + x.ids[0];
     if(o && (o.length < 2 || !uniq(o) || o.indexOf(x.answer) < 0)) err(who, "wrong options", x);
@@ -54,6 +57,10 @@ var w = K.counts("w"), p = K.counts("p"); if(w.mastered < 8 || p.mastered < 3) e
     play(L, .85); day(); } }
   catch(e){ err(who, "the round crashes", String(e)); }
 } }); });
+/* a lesson (four new words) and a round every day, 60 days: the common words, the phrases and the grammar all get their turn, and never too much new on one day */
+K.reset(); var most = 0; for(var d = 0; d < 60; d++){ for(var i = 0; i < 4; i++) K.met("w:storia" + d + "x" + i, { it:"storia" + d + "x" + i, en:"story " + d + " " + i, c:"pizza" }); if(d % 4 === 0 && LLGrammar.STEPS[d / 4]) K.met("g:" + LLGrammar.STEPS[d / 4].id);
+  var b4 = K.snap(), L = R.build("all"); check("a lesson and a round a day", "all", L); play(L, .85); most = Math.max(most, Object.keys(K.snap()).filter(function(i){ return !(i in b4); }).length); day(); }
+var cw = K.list("w").filter(function(x){ return x.common && x.n > 0; }).length, cp = K.counts("p"), cg = K.counts("g"); if(cw < 40 || cp.all < 20 || cp.mastered < 10 || cg.started + cg.learning + cg.mastered < 8) err("a lesson and a round a day", "the lists do not get their turn", [cw, cp, cg]); if(most > 5) err("a lesson and a round a day", "too much new in a round", most);
 if(ear < 7) err("a round a day", "too few rounds with something to listen to", ear);
 /* both grammar questions must be right */
 K.reset(); K.met("g:g41.1"); var g = R.build("gstep:g41.1"), two = g.filter(function(x){ return x.two; }); if(two.length !== 2) err("grammar", "two questions count", two); R.answer(g, two[0], true); if(K.stage("g:g41.1") !== 0) err("grammar", "one right answer is not enough"); R.answer(g, two[1], true); if(K.stage("g:g41.1") !== 1) err("grammar", "two right answers are a step");

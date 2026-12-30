@@ -63,10 +63,11 @@ function counts(type){ var o = { all:0, fresh:0, started:0, learning:0, mastered
 
 function isDue(r){ return !!r.t && r.t <= day(); }
 function waiting(){ load(); return Object.keys(S.v).filter(function(i){ return isDue(S.v[i]); }).length; }
-/* mistakes first, then common before rare, then what waits longest */
+/* mistakes first, then common before rare, then what waits longest. Story words that were never right yet: those of the last lesson first, so the oldest are the ones that rest */
+function young(a, b, x, y){ return !rare(a, x) || !rare(b, y) ? 0 : !!y.n - !!x.n || (x.n ? 0 : x.m > y.m ? -1 : x.m < y.m ? 1 : 0); }
 function due(type, o){ o = o || {}; load(); var full = waiting(), t = day();
   var L = Object.keys(S.v).filter(function(i){ var r = S.v[i]; return i[0] === type && isDue(r) && (!o.among || o.among.indexOf(i) >= 0) && (!o.course || r.c === o.course || core(i)); })
-    .sort(function(a, b){ var x = S.v[a], y = S.v[b]; return (y.x || 0) - (x.x || 0) || rare(a, x) - rare(b, y) || (x.t < y.t ? -1 : x.t > y.t ? 1 : 0); });
+    .sort(function(a, b){ var x = S.v[a], y = S.v[b]; return (y.x || 0) - (x.x || 0) || rare(a, x) - rare(b, y) || young(a, b, x, y) || (x.t < y.t ? -1 : x.t > y.t ? 1 : 0); });
   if(!o.among && full > REST){ var over = full - REST; L = L.reverse().filter(function(i){ return !(over > 0 && rare(i, S.v[i]) && !S.v[i].x && over--); }).reverse(); }
   return L.map(view); }
 
