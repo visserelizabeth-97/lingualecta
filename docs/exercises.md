@@ -37,6 +37,18 @@ This file is for whoever writes a course, a scene or a change in Practise. **The
 | Weather, nature, animals | situa (which weather), lista (what somebody saw), figure, confronto, riddle, storia |
 | Work, news, science | storia (the steps of a discovery), menu (agenda), sbaglia (wrong time), pick (all that fit), vf |
 
+## No patterns
+
+(User, 30 Dec 2026, after the first big scenes all opened and closed like the pizza one.) For lessons, miniscenes, big scenes and Practise:
+
+- **An example shows how something is written, never which exercises to take or in what order.** `scenes/pizza.js` and every other finished scene or lesson is only that.
+- Start from what happens in the story, not from the last thing you made. Then put its line of exercises next to the others (all scenes, all lessons of the course). Does it look like one of them? Change it.
+- Vary all of it: how it opens, what comes second, where the learner speaks, where `PRACTISE` stands, how it ends. A fix that is the same everywhere is a new pattern.
+- No exercise is forbidden in a place. The rules below stay: easy first, typing later, never two ★★★ in a row.
+- **Checked:** no two big scenes with the same first two or the same last two exercises, no two miniscenes with the same line, at most 2 miniscenes of a course with the same opening.
+- Lessons: the kinds of question and their places change from lesson to lesson, and so do the visuals. Two lessons of a course never have the same line of questions.
+- Practise: every round is made anew. Never a fixed list or a fixed place for an exercise; the playful and special ones get a random place. Keep that when you change `app/round.js`.
+
 ## The mix, per place
 
 Looser than it looks: when a story really needs something else, the story wins. The numbers in bold are checked.
