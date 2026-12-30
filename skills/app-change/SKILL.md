@@ -16,6 +16,7 @@ description: Change how the LinguaLecta app or its lessons look or work - Home, 
 | Courses / locks, finds and looks / drawings of looks | `lessons/shared/` `ll-courses.js` / `ll-finds.js` / `ll-look.js` |
 | Grammar steps and what a learner gets next | `lessons/shared/ll-grammar.js` |
 | The card of a word (the same in lessons, scenes and Practise) and "Ascolta e abbina" | `lessons/shared/ll-parts.js` and `.css` |
+| Everything about phrases: the rules | `docs/phrases.md` |
 | What a learner knows (one memory), the common words and phrases, the last page | `lessons/shared/` `ll-know.js` / `ll-core.js` / `ll-progress.js` |
 | **Every exercise, for lessons, scenes and Practise** | `lessons/shared/ll-ex.js` and `.css`. The rules, all exercises and the approved design page: `docs/exercises.md`. Read it before you change one |
 | The makers of questions, the check of answers, the drawings | `lessons/shared/` `ll-make.js`, `ll-mix.js`, `ll-fun.js`, `ll-again.js`, `ll-sentences.js` / `ll-answers.js` / `ll-pics.js` |
@@ -73,6 +74,8 @@ Search `docs/` for the subject first: many choices were made by the user already
 - **Mistakes** (user, 30 Dec 2026): at the end of every scene and round of Practise, never in lessons. The fox says it in one of 5 ways, every mistake comes back in a new question with at least as many stars, then one more round that you may skip (`ll-again.js`).
 - On the pages Words, Phrases and Grammar the number stands next to the title of each group: "Learning 12".
 - **Useful phrases in a lesson** (user, 30 Dec 2026): anywhere in the story, a thin green line under the words, 1 to 6 per lesson. A tap opens a card with the sound, the English and "+ Phrase". **Always the learner's choice**: a lesson never adds a phrase by itself. No separate step for it.
+- **Phrases in a scene** (user, 30 Dec 2026): you say it, so you get it. "✓ Added to your phrases" stands right under the answer, only at the moment the phrase is really added, never on the last page. 1 or 2 in a miniscene, 2 or 3 in a big scene.
+- **The Phrases page** has "Your phrases" between Mastered and Still to come: one row per course ("From La pizza"). Code that saves a phrase gives the course along (`c`). Added phrases come to Practise two at a time. All rules for phrases: `docs/phrases.md`; a new rule goes there first.
 - **Phrase of the day** (user, 30 Dec 2026): fun phrases with their own list (`DAY` in `ll-core.js`), never one of the 48 phrases, the 24 extra or a phrase of a scene. One in three is funny: a joke, teasing or an insult. An insult has a note that says so ("An insult: only as a joke."); nothing vulgar. New ones: always two lively ones with every funny one.
 - **Saving:** a learner saves a word with "Save" on its card. One word everywhere, not "My Words".
 - A sentence to listen to has at most 8 words.

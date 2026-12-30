@@ -482,14 +482,17 @@ var llChev=()=>LLic("chev",18,2.2);
 function LKnown({t}){let{state:e,touch}=oe(),[open,setOpen]=(0,vn.useState)(null),[grp,setGrp]=(0,vn.useState)(null),L=LLKnow.list(t).filter(x=>x.it);
  let of=n=>L.filter(x=>x.n===n).sort((a,b)=>(b.d||"")<(a.d||"")?-1:1);
  let row=x=>{let n=LLKnow.stage(x.id);return LLh("button",{key:x.id,type:"button",onClick:()=>setOpen(x.id)},LLh("span",null,LLh("b",{lang:"it"},x.it),LLh("small",null,x.en)),n>0&&(0,pi.jsx)(LDots,{t,n}))};
- let left=x=>LLKnow.stage(x.id)<1,hard=llLevel(e)==="A2",fresh=t==="w"?of(0).filter(x=>!x.common):[];
+ /* the phrases a learner took home: per course (x.c, from its lessons and scenes), and those of the day. The everyday phrases stay under "Still to come" */
+ let own=t==="p"?[...window.LLCourses.map(c=>({k:"c:"+c.id,name:"From "+c.short,list:L.filter(x=>x.c===c.id)})),{k:"day",name:"From the phrase of the day",list:L.filter(x=>x.sit==="day"&&!x.c)}].filter(g=>g.list.length):[],took=new Set(own.flatMap(g=>g.list.map(x=>x.id)));
+ let left=x=>LLKnow.stage(x.id)<1&&!took.has(x.id),hard=llLevel(e)==="A2",fresh=t==="w"?of(0).filter(x=>!x.common):[];
  let G=(t==="w"?LLCore.GROUPS.slice().sort((a,b)=>hard?(b.level==="A2")-(a.level==="A2"):0).map(g=>({k:"g"+g.n,name:g.name,list:g.words.filter(left)})):LLCore.SITS.map(s=>({k:s.id,name:s.en,list:s.ph.filter(left)}))).filter(g=>g.list.length);
  if(fresh.length)G.unshift({k:"new",name:"From your stories",list:fresh});
- let one=t==="w"?"word":"phrase",S=G.find(g=>g.k===grp);
+ let one=t==="w"?"word":"phrase",S=own.concat(G).find(g=>g.k===grp),mine=own.includes(S),group=g=>LLh("button",{key:g.k,type:"button",onClick:()=>setGrp(g.k)},LLh("span",null,LLh("b",null,g.name),LLh("small",null,g.list.length," ",one,g.list.length>1&&"s")),LLh("span",{className:"kl-c"},llChev()));
  return LLh("div",{className:"wrap kp"},(0,pi.jsx)(LTop,{t}),
   [[2,"Learning"],[1,"Started"],[3,"Mastered"]].map(([n,title])=>(0,pi.jsx)(LGroup,{title,n:of(n).length,rows:of(n).map(row)},n)),
-  (0,pi.jsx)(LGroup,{title:"Still to come",rows:G.map(g=>LLh("button",{key:g.k,type:"button",onClick:()=>setGrp(g.k)},LLh("span",null,LLh("b",null,g.name),LLh("small",null,g.list.length," ",one,g.list.length>1&&"s")),LLh("span",{className:"kl-c"},llChev())))}),
-  S&&(0,pi.jsx)(Sheet,{onClose:()=>setGrp(null),children:LLh("div",{className:"ks"},LLh("h2",null,S.name),LLh("p",{className:"ks-sub"},"They come to Practise by themselves."),LLh("div",{className:"kl"},S.list.map(row)))}),
+  (0,pi.jsx)(LGroup,{title:"Your phrases",n:took.size,rows:own.map(group)}),
+  (0,pi.jsx)(LGroup,{title:"Still to come",rows:G.map(group)}),
+  S&&(0,pi.jsx)(Sheet,{onClose:()=>setGrp(null),children:LLh("div",{className:"ks"},LLh("h2",null,S.name),LLh("p",{className:"ks-sub"},mine?"New ones come to Practise two at a time.":"They come to Practise by themselves."),LLh("div",{className:"kl"},S.list.map(row)))}),
   open&&(0,pi.jsx)(LThing,{id:open,onClose:()=>{setOpen(null);touch()}}))}
 /* ---- Grammar: the steps come from lessons/shared/ll-grammar.js ---- */
 function llGWords(S){return(S.hl||[]).join(" · ")}

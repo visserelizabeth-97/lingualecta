@@ -14,6 +14,7 @@
    LLKnow.mixed(id, other)              these two were mixed up · fast(n) the score of Veloce!, gives the one before
    LLKnow.due(type, { among, course })  what should be asked today, the most urgent first. among = only these ids (the words of a story)
    LLKnow.save(id, x) / drop(id)        the learner saves it, or takes it away · LLKnow.saved(type) = the saved ones, newest first
+   LLKnow.unasked(id)                   a phrase the learner added that was never asked yet
    LLKnow.get(id) · stage(id) · list(type) · counts(type) · waiting() · snap() · today()                                                                                      */
 (function(){
 "use strict";
@@ -68,7 +69,9 @@ function counts(type){ var o = { all:0, fresh:0, started:0, learning:0, mastered
   Object.keys(S.v).forEach(function(i){ if(i[0] !== type) return; o.all++; o[["fresh", "started", "learning", "mastered"][S.v[i].n]]++; }); return o; }
 
 function isDue(r){ return !!r.t && r.t <= day(); }
-function waiting(){ load(); return Object.keys(S.v).filter(function(i){ return isDue(S.v[i]); }).length; }
+/* a phrase the learner added that was never asked yet. However many there are, they come two at a time (app/round.js), so at most two count as waiting */
+function unasked(i){ load(); var r = S.v[i]; return !!r && i[0] === "p" && !!r.s && !r.n && !r.k && !r.x; }
+function waiting(){ load(); var n = 0, p = 0; Object.keys(S.v).forEach(function(i){ if(isDue(S.v[i])) unasked(i) ? p++ : n++; }); return n + Math.min(2, p); }
 /* mistakes first, then common before rare, then what waits longest. Story words that were never right yet: those of the last lesson first, so the oldest are the ones that rest */
 function young(a, b, x, y){ return !rare(a, x) || !rare(b, y) ? 0 : !!y.n - !!x.n || (x.n ? 0 : x.m > y.m ? -1 : x.m < y.m ? 1 : 0); }
 function due(type, o){ o = o || {}; load(); var full = waiting(), t = day();
@@ -79,7 +82,8 @@ function due(type, o){ o = o || {}; load(); var full = waiting(), t = day();
 
 /* saved by the learner */
 function save(i, x){ load(); var r = make(i, x); r.s = Date.now(); keep(); }
-function drop(i){ load(); var r = S.v[i]; if(!r) return; if(i[0] === "w" && !core(i) || !r.k && !r.x) delete S.v[i]; else delete r.s; keep(); }
+/* taken away: what is not one of the common words or everyday phrases goes away completely, also when it was asked already */
+function drop(i){ load(); var r = S.v[i], c = core(i); if(!r) return; if(!c || /^(scene|story|day)$/.test(c.sit) || !r.k && !r.x) delete S.v[i]; else delete r.s; keep(); }
 function has(i){ load(); return !!(S.v[i] && S.v[i].s); }
 function saved(type){ return list(type).filter(function(r){ return r.s; }).sort(function(a, b){ return b.s - a.s; }); }
 
@@ -91,5 +95,5 @@ function round(done){ load(); var t = day(); if(S.r.d !== t){ S.r.d = t; S.r.n =
 function today(){ try{ var L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"), t = day(); if(L.indexOf(t) < 0){ L.push(t); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
 function reset(){ raw = null; S = { v:{}, r:{} }; try{ localStorage.removeItem(KEY); }catch(e){} }
 
-window.LLKnow = { TWO:TWO, mixed:mixed, fast:fast, day:day, bare:bare, id:id, met:met, answer:answer, due:due, waiting:waiting, get:get, stage:stage, list:list, counts:counts, save:save, drop:drop, has:has, saved:saved, snap:snap, round:round, today:today, reset:reset };
+window.LLKnow = { TWO:TWO, mixed:mixed, fast:fast, day:day, bare:bare, id:id, met:met, answer:answer, due:due, waiting:waiting, unasked:unasked, get:get, stage:stage, list:list, counts:counts, save:save, drop:drop, has:has, saved:saved, snap:snap, round:round, today:today, reset:reset };
 })();
