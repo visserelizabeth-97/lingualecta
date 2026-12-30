@@ -97,7 +97,7 @@ Dropped: On the phone, The interpreter, Is that my number?, Follow the voice.
 
 ## Where it stands
 
-- **Italian page:** its own card under Words, Grammar and Phrases, with "See all". "Practise" belongs to those three, not to Italian in Action. The card has one flat colour, no gradient.
+- **Italian page:** its own card under Words, Grammar and Phrases, with the row "Scenes" (how many big scenes were ever played) and no "See all" (user, 30 Dec 2026). "Practise" belongs to those three, not to Italian in Action. The card has one flat colour, no gradient.
 - **Course page:** the same card, in the place of "Ripassa il corso".
 - **Home:** under "Practise Italian", a flat blue button of the same kind as Review and right above it, with a small photo of the course that is recommended first and the line "Play your next scene" (never the name of a scene). It opens the Italian in Action page.
 - **Write the missing word** has a neutral background (white and cream), not light blue.

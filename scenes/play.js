@@ -140,7 +140,7 @@ class Phone {
   down() { requestAnimationFrame(() => this.glide(this.talk.scrollHeight - this.talk.clientHeight)); }
   /* one soft scroll. A new goal on the way only bends it, so two movements never pull at the same time */
   glide(y) { const T = this.talk; if (calm()) { T.scrollTop = y; return; } const run = this.gy == null; this.gy = Math.max(0, y); if (!run) return; let at = T.scrollTop, was = 0;
-    const f = now => { if (this.gy == null || this.over) { this.gy = null; return; } const dt = was ? Math.min(50, now - was) : 16, d = this.gy - at; was = now; at += d * (1 - Math.exp(-dt / 95)); if (Math.abs(d) < 1) { T.scrollTop = this.gy; this.gy = null; return; } T.scrollTop = at; requestAnimationFrame(f); }; requestAnimationFrame(f); }
+    const f = now => { if (this.gy == null) return; const dt = was ? Math.min(50, now - was) : 16, d = this.gy - at; was = now; at += d * (1 - Math.exp(-dt / 95)); if (Math.abs(d) < 1) { T.scrollTop = this.gy; this.gy = null; return; } T.scrollTop = at; requestAnimationFrame(f); }; requestAnimationFrame(f); }
   btn(label, fn, cls = "") { this.dock.innerHTML = ""; const b = el(`<button class="next ${cls}">${label}</button>`); if (cls === "gh") b.style.cssText = "background:#fff;color:var(--v);border:1.5px solid var(--v)"; b.onclick = fn; this.dock.append(b); return b; }
   go(label) { const t = this.t; return new Promise((r, x) => this.btn(label, () => { hush(); this.dock.innerHTML = ""; this.ok(t) ? r() : x("stop"); })); }
   /* the colour of a person: the first one (and always the fox) vanilla, the next ones t2, t3, t4. It stays the same in the whole scene */

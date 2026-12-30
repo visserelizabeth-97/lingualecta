@@ -3,6 +3,9 @@
             One word per line, in groups:  # name of the group|level
    PHRASES  the everyday phrases:  phrase|English|what somebody says before it|its English|the meaning of every word, with ; between them
             In situations:  # id|name|English|who talks to you|how it ends|its English
+   DAY      the phrases of the day, only for the Italian page:  phrase|English|the meaning of every word|(a note: who you can say it to)
+            Never one of the PHRASES or of a scene. In two lists: lively, and funny (jokes, teasing, insults). Every third day is a funny one,
+            so for every funny phrase there are two lively ones. An insult always has a note, and nothing vulgar. check.py watches this
    CLASH    phrases that could be an answer to the same question: they are never each other's wrong answer
    Add a line and it takes part everywhere: Practise, the Italian page, lessons and scenes. Numbers on the pages are counted from here.
    The sentences are ours (29 Dec 2026). A native speaker has not read them yet. */
@@ -404,6 +407,99 @@ Costa un occhio della testa.|It costs an arm and a leg.|Quanto costa questa bors
 Ho una fame da lupo!|I'm starving!|Hai fame?|Are you hungry?|I have;a;hunger;like a;wolf
 Chi dorme non piglia pesci.|The early bird catches the worm.|Uffa, mi sono svegliato alle undici…|Ugh, I woke up at eleven…|who;sleeps;not;catches;fish
 Dai, andiamo!|Come on, let's go!|Il film comincia tra cinque minuti!|The film starts in five minutes!|come on;let's go
+`, DAY = `
+# lively
+Che figata!|So cool!|what a;cool thing|Slang, among friends.
+Boh!|No idea!|who knows
+Mamma mia!|Oh my goodness!|mum;my
+Che barba!|What a bore!|what a;beard
+Figurati!|Don't mention it!|imagine
+Ci sta!|Fair enough!|there;it fits
+Che ne so!|How should I know!|what;of it;I know
+Dai, non ci credo!|Come on, I don't believe it!|come on;not;in it;I believe
+Ma va!|You're kidding!|but;go
+Crepi il lupo!|Thanks for wishing me luck!|may he die;the;wolf|The answer to "In bocca al lupo!"
+Non mi va.|I don't feel like it.|not;to me;it goes
+Che schifo!|Yuck!|what;disgust
+È acqua passata.|It's water under the bridge.|it is;water;passed
+Sono al verde.|I'm broke.|I am;at the;green
+Ho l'acquolina in bocca!|My mouth is watering!|I have;the little water;in;mouth
+Sono a pezzi.|I'm exhausted.|I am;in;pieces
+Non ne posso più!|I can't take it any more!|not;of it;I can;more
+È un gioco da ragazzi.|It's child's play.|it is;a;game;for;kids
+Tocca a te!|It's your turn!|it touches;to;you
+Che casino!|What a mess!|what a;mess|Informal: not at work.
+Facciamo due passi.|Let's go for a walk.|we do;two;steps
+Facciamo quattro chiacchiere.|Let's have a chat.|we do;four;chats
+Detto, fatto!|No sooner said than done!|said;done
+Meglio tardi che mai.|Better late than never.|better;late;than;never
+L'appetito vien mangiando.|The more you eat, the more you want.|the appetite;comes;eating
+Ho un chiodo fisso.|I can't get it out of my head.|I have;a;nail;fixed
+Ti voglio bene.|I care about you a lot.|to you;I want;good|For family and friends. To a partner: Ti amo.
+È stato un colpo di fulmine!|It was love at first sight!|it has;been;a;stroke;of;lightning
+Ho la pelle d'oca!|I've got goose bumps!|I have;the;skin;of goose
+Sogni d'oro!|Sweet dreams!|dreams;of gold
+Sei forte!|You're great!|you are;strong
+Affare fatto!|It's a deal!|deal;done
+Qua la mano!|Let's shake on it!|here;the;hand
+Fuochino!|You're getting warmer!|little fire|In a guessing game. Still far away? Then it's "Acqua!" (water).
+Ho una gran voglia di gelato!|I'm really craving ice cream!|I have;a;great;wish;for;ice cream
+Siamo alla frutta.|We've hit rock bottom.|we are;at the;fruit
+È la ciliegina sulla torta!|It's the icing on the cake!|it is;the;little cherry;on the;cake
+Per un pelo!|That was close!|by;a;hair
+Salute!|Bless you!|health|Also "Cheers!", with a glass in your hand.
+Viva la pizza!|Long live pizza!|long live;the;pizza
+Non fa una piega.|That makes perfect sense.|not;it makes;a;crease
+Chi trova un amico trova un tesoro.|A good friend is worth gold.|who;finds;a;friend;finds;a;treasure
+Tutto fa brodo.|Every little helps.|everything;makes;broth
+Sono in alto mare.|I'm nowhere near finished.|I am;in;high;sea
+Mi gira la testa.|My head is spinning.|to me;it turns;the;head
+Non sto nella pelle!|I'm bursting with excitement!|not;I stay;in the;skin
+Ti tengo d'occhio!|I've got my eye on you!|you;I keep;by eye
+Ride bene chi ride ultimo.|He who laughs last laughs best.|laughs;well;who;laughs;last
+Il mondo è piccolo!|It's a small world!|the;world;is;small
+Beato te!|Lucky you!|blessed;you|To a woman: Beata te!
+Su con la vita!|Cheer up!|up;with;the;life
+Volere è potere.|Where there's a will, there's a way.|to want;is;to be able
+Ogni promessa è debito.|A promise is a promise.|every;promise;is;debt
+A tutta birra!|Full speed ahead!|at;full;beer
+Non c'è due senza tre.|Good and bad things come in threes.|not;there is;two;without;three
+Va a gonfie vele!|It's going brilliantly!|it goes;with;swollen;sails
+Accidenti!|Darn it!|accidents
+Che faccia tosta!|What a nerve!|what a;face;hard
+Lascia perdere!|Forget it!|let;lose
+Buonanotte al secchio!|Well, that's the end of that!|good night;to the;bucket
+# funny
+Sei fuori come un balcone!|You're completely crazy!|you are;out;like;a;balcony|A joke among friends.
+Non rompere le scatole!|Stop bothering me!|not;break;the;boxes|Not very polite.
+Che pizza!|What a drag!|what a;pizza
+Sei una testa di rapa!|You're a blockhead!|you are;a;head;of;turnip|An insult: only as a joke.
+Ma che cavolo dici?|What on earth are you saying?|but;what;cabbage;you say|Informal, among friends.
+Hai gli occhi foderati di prosciutto!|You can't see what's right in front of you!|you have;the;eyes;lined;with;ham|Teasing, among friends.
+Sei furbo come una volpe!|You're as sly as a fox!|you are;sly;as;a;fox|To a woman: Sei furba come una volpe!
+Fai ridere i polli!|You're ridiculous!|you make;laugh;the;chickens|An insult: only as a joke.
+Vai a quel paese!|Get lost!|go;to;that;village|Rude! Good to understand, better not to say.
+Sono pieno come un uovo!|I'm stuffed!|I am;full;as;an;egg|A woman says: Sono piena come un uovo!
+Non capisci un tubo!|You don't understand a thing!|not;you understand;a;pipe|Not very polite.
+Dormi come un ghiro!|You sleep like a log!|you sleep;like;a;dormouse
+Sei un pesce lesso!|You're so dull!|you are;a;fish;boiled|An insult: only as a joke.
+Mi fai venire il latte alle ginocchia!|You bore me to tears!|to me;you make;come;the;milk;to the;knees|Not very polite.
+Sei una buona forchetta!|You love your food!|you are;a;good;fork|A compliment, really.
+Hai un cervello di gallina!|You're a birdbrain!|you have;a;brain;of;hen|An insult: only as a joke.
+Non fare il salame!|Don't be a silly sausage!|not;do;the;salami|Teasing, among friends.
+Col cavolo!|Not a chance!|with the;cabbage|Informal, among friends.
+Sei lento come una lumaca!|You're as slow as a snail!|you are;slow;as;a;snail|To a woman: Sei lenta come una lumaca!
+Sei un mammone!|You're a mummy's boy!|you are;a;mummy's boy|Teasing, among friends.
+Hai le mani di pasta frolla!|You're a butterfingers!|you have;the;hands;of;dough;crumbly|Teasing, among friends.
+Hai una faccia da schiaffi!|Your face is asking for a slap!|you have;a;face;for;slaps|An insult: only as a joke.
+Parli ostrogoto?|Are you talking gibberish?|you speak;Ostrogothic|Teasing, among friends.
+Vuoi la botte piena e la moglie ubriaca!|You want to have your cake and eat it!|you want;the;barrel;full;and;the;wife;drunk
+Sei un rompiscatole!|You're a pain in the neck!|you are;a;box-breaker|An insult: only as a joke.
+Hai la testa fra le nuvole!|You've got your head in the clouds!|you have;the;head;among;the;clouds
+Non sei una cima!|You're no genius!|not;you are;a;mountain top|An insult: only as a joke.
+Attaccati al tram!|Tough luck, sort it out yourself!|hold on;to the;tram|Not very polite.
+Che pasticcione!|What a clumsy mess-maker!|what a;mess-maker|To a woman: Che pasticciona!
+Sei brutto come la fame!|You're as ugly as sin!|you are;ugly;as;the;hunger|An insult: only as a joke. To a woman: brutta.
 `;
 var CLASH = `
 Buongiorno!;Buonasera!;Come stai?;Tutto a posto?;Che bello!;Piacere!;Che caldo!
@@ -431,7 +527,12 @@ var W = {}; ALL.forEach(function(w){ W[w.id] = w; });
 var S = groups(PHRASES).map(function(g){ var h = g.head; return { id:h[0], it:h[1], en:h[2], who:h[3], end:{ it:h[4], en:h[5] }, extra:h[0] === "espressioni",
   ph:g.list.map(function(p){ var m = p[4].split(";"); return { id:"p:" + p[0], it:p[0], en:p[1], cue:[p[2], p[3]], sit:h[0], w:p[0].split(" ").map(function(t, i){ return [t, m[i]]; }) }; }) }; });
 var P = {}; S.forEach(function(s){ s.ph.forEach(function(p){ P[p.id] = p; p.clash = []; }); });
+/* only somebody who saves a phrase of the day gets it in Practise */
+var D = {}; groups(DAY).forEach(function(g){ D[g.head[0]] = g.list.map(function(p){ var m = p[2].split(";"), i = "p:" + p[0]; if(P[i]) throw "DAY: already one of the phrases " + i;
+  return P[i] = { id:i, it:p[0], en:p[1], note:p[3] || "", sit:"day", clash:[], w:p[0].split(" ").map(function(t, n){ return [t, m[n]]; }) }; }); });
+/* n = the number of the day: lively, lively, funny */
+function ofDay(n){ var k = Math.floor(n / 3), r = n % 3; return r === 2 ? D.funny[k % D.funny.length] : D.lively[(k * 2 + r) % D.lively.length]; }
 CLASH.trim().split("\n").forEach(function(l){ var L = l.split(";").map(function(x){ return "p:" + x; }); L.forEach(function(i){ if(!P[i]) throw "CLASH: no phrase " + i; L.forEach(function(j){ if(j !== i && P[i].clash.indexOf(j) < 0) P[i].clash.push(j); }); }); });
-/* GROUPS and WORDS: the common words. SITS: the situations with their phrases; the last one (extra) comes only after the others */
-window.LLCore = { GROUPS:G, WORDS:ALL, W:W, SITS:S, P:P };
+/* GROUPS and WORDS: the common words. SITS: the situations with their phrases; the last one (extra) comes only after the others. DAY: the phrases of the day, in no other list */
+window.LLCore = { GROUPS:G, WORDS:ALL, W:W, SITS:S, P:P, DAY:D, ofDay:ofDay };
 })();

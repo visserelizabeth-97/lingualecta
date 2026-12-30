@@ -35,4 +35,11 @@ is("rounds", [K.round(), K.round(1), K.round(1), (on(406), K.round())], [0, 1, 2
 LLCore.WORDS.forEach(function(w){ if(w.ex.split(/\s+/).length > 8) bad.push([w.it, "the sentence has more than 8 words"]); if(!w.en || !w.exEn) bad.push([w.it, "has no English"]); if(K.id(w.it) !== w.id) bad.push([w.it, "is not the word without its article"]); });
 if(new Set(LLCore.WORDS.map(function(w){ return w.id; })).size !== LLCore.WORDS.length) bad.push(["words", "a common word is in the list twice"]);
 LLCore.SITS.forEach(function(s){ if(!s.extra && s.ph.length !== 8) bad.push([s.id, "a situation has 8 phrases"]); s.ph.forEach(function(p){ if(p.w.some(function(w){ return !w[1]; }) || !p.cue[1]) bad.push([p.it, "a word has no meaning, or there is no question before it"]); }); });
-print("JSON" + JSON.stringify({ bad:bad, words:LLCore.WORDS.length, phrases:Object.keys(LLCore.P).length }));
+/* the phrases of the day: their own list, two lively ones for every funny one, every third day funny */
+var D = LLCore.DAY, dayAll = D.lively.concat(D.funny), flat = function(t){ return t.toLowerCase().replace(/[^a-zà-ÿ ]/g, "").trim(); }, learn = {}, seen = {};
+LLCore.SITS.forEach(function(s){ s.ph.forEach(function(p){ learn[flat(p.it)] = learn[p.en] = 1; }); }); Object.keys(LLScenes.PHRASES).forEach(function(t){ learn[flat(t)] = 1; });
+if(D.lively.length !== 2 * D.funny.length) bad.push(["phrases of the day", D.lively.length + " lively and " + D.funny.length + " funny: it has to be two to one"]);
+dayAll.forEach(function(p){ var k = flat(p.it); if(learn[k] || learn[p.en]) bad.push([p.it, "a phrase of the day is never one of the phrases to learn or of a scene, also not with the same English"]); if(seen[k] || seen[p.en]) bad.push([p.it, "twice in the phrases of the day"]); seen[k] = seen[p.en] = 1;
+  if(!p.en || p.w.some(function(w){ return !w[1]; })) bad.push([p.it, "a word of a phrase of the day has no meaning"]); });
+for(var n = 20000, had = {}; n < 20000 + dayAll.length; n++){ var q = LLCore.ofDay(n); if(had[q.id]) bad.push([q.it, "comes back before all phrases of the day have been there"]); had[q.id] = 1; if((D.funny.indexOf(q) >= 0) !== (n % 3 === 2)) bad.push([q.it, "every third day is funny, the others are not"]); }
+print("JSON" + JSON.stringify({ bad:bad, words:LLCore.WORDS.length, phrases:LLCore.SITS.reduce(function(a, s){ return a + s.ph.length; }, 0), day:dayAll.length }));

@@ -426,12 +426,7 @@ window.__nav=Kc;
 /* ===== LinguaLecta: Home, collections, streak (hand-written additions) ===== */
 var LLh=(t,p,...c)=>(0,pi.jsx)(t,{...(p||{}),children:c.length===0?void 0:c.length===1?c[0]:c});
 var llDayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-function llDays(){let S=new Set;try{JSON.parse(localStorage.getItem("lingualecta:days")||"[]").forEach(k=>S.add(k))}catch{}return S}
-function llStreakInfo(e){let S=llDays(),t=new Date;t.setHours(12,0,0,0);let a=[...S].sort(),o={n:0,best:0,fr:0,frozen:new Set,S,today:!1};if(!a.length)return o;
- let d=new Date(a[0]+"T12:00:00"),end=new Date(t),run=0,best=0,fr=0,ex=0,won=LLScenes.state().freezes,frozen=new Set;end.setDate(end.getDate()-1);
- let hit=()=>{run++;best=Math.max(best,run);run%7===0&&(fr=Math.min(2,fr+1))};
- for(let i=0;d<=end&&i<4000;i++){let k=llDayKey(d);ex+=won.filter(x=>x===k).length;S.has(k)?hit():run>0&&fr+ex>0?(fr>0?fr--:ex--,frozen.add(k)):(run=0);d.setDate(d.getDate()+1)}
- let dt=S.has(llDayKey(t));dt&&hit();ex+=won.filter(x=>x===llDayKey(t)).length;return{n:run,best,fr:fr+ex,frozen,S,today:dt}}
+function llStreakInfo(){return LLProgress.streak()}
 function llFlameKind(n){return n<=0?"grey":n<7?"orange":n<30?"gold":n<100?"blue":"purple"}
 var LLFLC={grey:["#f3ede4","#d9cdbb","#b3a48f"],orange:["#ffb347","#f2711c","#c4401a"],gold:["#fff1a8","#f2c45c","#c98a1a"],blue:["#c9f2ff","#5ad7ff","#1b6bd8"],purple:["#f1d9ff","#b77cff","#6b3fb0"]};
 function llFlameSvg(k,size){let c=LLFLC[k]||LLFLC.orange,id="llf"+k+size;return`<svg width="${size}" height="${Math.round(size*56/48)}" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="M24 2 C27 14 40 20 40 36 C40 47 33 54 24 54 C15 54 8 47 8 36 C8 27 13 22 16 16 C17 22 20 25 23 25 C21 16 21 8 24 2 Z" fill="url(#${id})"/><path d="M24 30 C26 36 31 38 31 44 C31 49 28 52 24 52 C20 52 17 49 17 44 C17 40 19 38 21 35 C22 38 23 39 24 39 C23 36 23 33 24 30 Z" fill="${c[0]}" opacity=".85"/></svg>`}
@@ -472,8 +467,8 @@ function LHome(){let{state:e,ready:a,user:u}=oe();if(!a)return LLh("div",{classN
 function LLib(){return LLh("div",{className:"lb-grid"},tm.map(t=>{let inner=[LLh("span",{key:"i",className:t.photo?"lb-img":`lb-img ll-drawn hue-${t.hue}`},t.photo?LLh("img",{src:llSmall(t.photo.src),onError:llFull(t.photo.src),alt:"",loading:"lazy",style:{objectPosition:t.photo.position}}):(0,pi.jsx)(on,{name:t.motif,className:"ll-motif"})),LLh("span",{key:"b",className:"lb-bar"},LLh("span",{className:"lb-it"},t.titleIt),LLh("span",{className:"lb-en"},t.title))];return t.comingSoon?LLh("div",{key:t.id,className:"lb-tile soon","aria-label":`${t.title}: coming soon`},inner,LLh("span",{key:"s",className:"ll-cont-tag lb-soon"},"Coming soon")):(0,pi.jsx)(ae,{href:`/topics/${t.id}`,className:"lb-tile",children:inner},t.id)}))}
 /* ===== LinguaLecta: Home F, Italian page, Phrases, Discoveries G (hand-written additions, 13 Dec 2026) ===== */
 var llBare=t=>t.replace(/[!?.,;:]+$/,"");
-/* the phrase of the day: one of the first situation that still has phrases you do not master */
-function llPhraseToday(){let d=new Date,k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5),left=s=>s.ph.filter(p=>LLKnow.stage(p.id)<3),S=LLCore.SITS.find(s=>left(s).length)||LLCore.SITS[0],a=left(S).length?left(S):S.ph;return a[(k+d.getFullYear())%a.length]}
+/* the phrase of the day has its own list (DAY in ll-core.js), never one of the phrases to learn */
+function llPhraseToday(){let d=new Date;return LLCore.ofDay(Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5))}
 var LLI={
  words:'<rect x="5" y="4" width="12" height="15" rx="2"></rect><path d="M8 4V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2"></path><path d="M8 9h6M8 12h4"></path>',
  grammar:'<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"></path><path d="M8 8h6M8 11h4"></path>',
@@ -505,7 +500,10 @@ function LPractise({kind}){let[open,setOpen]=(0,vn.useState)(null);return LLh("d
 var LLACTPLAY=LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"}));
 function llNextScene(){return LLScenes.recommended()[0]||LLScenes.BIG.find(s=>!LLScenes.played(s))||LLScenes.BIG[0]}
 function LAction(){let p=llNextScene().c.photo.src;return LLh("a",{className:"lpr-big lact",href:"scenes/"},LLh("img",{className:"lpr-bic",src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lpr-bt"},LLh("b",null,"Italian in Action"),LLh("span",null,"Play your next scene")),LLh("span",{className:"lpr-play"},LLACTPLAY))}
-function LActionCard(){let s=llNextScene(),p=s.img||s.c.photo.src;return LLh("section",{className:"lacts"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Italian in Action"),LLh("a",{href:"scenes/",className:"ll-more"},"See all")),
+/* all big scenes ever played: the same row as Words, Phrases and Grammar. It opens the page with all scenes */
+function LSceneBar(){let n=LLScenes.count();return LLh("div",{className:"kbars"},LLh("a",{href:"scenes/",className:"kbar",style:{"--c":"#2f6aa8"}},LLh("span",{className:"kbar-ic"},LLh("svg",{viewBox:"0 0 24 24",width:20,height:20,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",dangerouslySetInnerHTML:{__html:LLScenes.CIAK}})),
+ LLh("span",{className:"kbar-t"},LLh("b",null,"Scenes"),LLh("small",null,n>0?LLh("strong",null,n):LLScenes.BIG.length,n>0?" played":" to play")),LLh("span",{className:"kb","aria-hidden":"true"},LLh("i",{style:{width:LLProgress.scenes(n)+"%"}}))))}
+function LActionCard(){let s=llNextScene(),p=s.img||s.c.photo.src;return LLh("section",{className:"lacts"},LLh("div",{className:"ll-h-row"},LLh("h2",null,"Italian in Action")),(0,pi.jsx)(LSceneBar,{}),
  LLh("a",{className:"lactc",href:`scenes/?s=${s.k}&from=italian`},LLh("img",{src:llSmall(p),onError:llFull(p),alt:""}),LLh("span",{className:"lactt"},LLh("b",{lang:"it"},s.it),LLh("span",null,LLScenes.recommended()[0]===s?"Recommended for you":`${s.en} \xB7 ${s.min} min`)),LLh("span",{className:"lactg"},"Azione!")))}
 /* ---- the Grammar Spotlight card ---- */
 function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),[more,setMore]=(0,vn.useState)(!1),hl=t=>llGmHl(t,S.hl);
@@ -530,7 +528,7 @@ function LGMore({S,onClose}){let M=S.more||{},T=M.table;
   M.tip?LLh("div",{className:"gm-tip"},LLh("b",null,"Tip"),LLh("span",null,llGmText(M.tip))):null,
   LLh("button",{type:"button",className:"gr-big gm-ok",onClick:onClose},"Got it")))}
 /* ---- Home F ---- */
-function LHomeHead(){let{state:e,user:i,ready:t}=oe(),p=llPhraseToday(),I=t?llStreakInfo(e):{n:0,best:0},n=I.n,fk=llFlameKind(n),[sp,setSp]=(0,vn.useState)(!1),[pulse]=(0,vn.useState)(()=>{try{return!localStorage.getItem("lingualecta:pillpulse")}catch{return!1}});(0,vn.useEffect)(()=>{if(pulse)try{localStorage.setItem("lingualecta:pillpulse","1")}catch{}},[]);return LLh("header",{className:"header home-header hhf"},sp&&(0,LI.createPortal)((0,pi.jsx)(LStreakPage,{e,onClose:()=>setSp(!1)}),document.body),LLh("div",{className:"wrap hhf-in"},
+function LHomeHead(){let{state:e,user:i,ready:t}=oe(),I=t?llStreakInfo(e):{n:0,best:0},n=I.n,fk=llFlameKind(n),[sp,setSp]=(0,vn.useState)(!1),[pulse]=(0,vn.useState)(()=>{try{return!localStorage.getItem("lingualecta:pillpulse")}catch{return!1}});(0,vn.useEffect)(()=>{if(pulse)try{localStorage.setItem("lingualecta:pillpulse","1")}catch{}},[]);return LLh("header",{className:"header home-header hhf"},sp&&(0,LI.createPortal)((0,pi.jsx)(LStreakPage,{e,onClose:()=>setSp(!1)}),document.body),LLh("div",{className:"wrap hhf-in"},
  LLh("span",{className:"hhf-spacer"}),
  LLh("span",{className:"hhf-right"},LLh("button",{type:"button",className:"hhf-streak k-"+fk+(pulse?" pulse":""),"aria-label":`${n} days in a row. Open your streak`,onClick:()=>setSp(!0)},LLsvg(llFlameSvg(fk,22),"hhf-fl"),LLh("b",null,n),LLh("svg",{className:"hhf-chev",viewBox:"0 0 24 24",width:14,height:14,"aria-hidden":"true"},LLh("path",{d:"M9 5l7 7-7 7",fill:"none",stroke:"currentColor",strokeWidth:2.6,strokeLinecap:"round",strokeLinejoin:"round"}))),
   (0,pi.jsx)(ae,{href:"/account",className:"profile-btn"+(I.best>=365?" laurel":""),"aria-label":(t&&i?"Your profile":"Sign in")+(I.best>=365?" · 365-day streak":""),children:LLh("svg",{viewBox:"0 0 24 24",width:22,height:22,"aria-hidden":"true"},LLh("circle",{cx:12,cy:8.2,r:4,fill:"currentColor"}),LLh("path",{d:"M4.5 20.5c.6-4.1 3.7-6.6 7.5-6.6s6.9 2.5 7.5 6.6",fill:"currentColor"}))}))))}
@@ -558,6 +556,7 @@ function LThing({id,onClose}){let x=LLKnow.get(id)||{},t=id[0],n=LLKnow.stage(id
  return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"ks"},
   LLh("div",{className:"ks-h"},LLh("h2",{lang:"it"},data.it),LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe(data.it,.8)},LLic("sound",16,2))),
   LLh("p",{className:"ks-en"},data.en),
+  data.note&&LLh("p",{className:"pd-note"},data.note),
   n>=0&&LLh("p",{className:"ks-st"},(0,pi.jsx)(LDots,{t,n}),LLSTAGE[n]),
   ex&&LLh("button",{type:"button",className:"ks-ex",onClick:()=>xe(ex,.85)},LLh("b",{lang:"it"},ex),LLh("span",null,data.exEn)),
   t==="p"&&data.w&&data.w.length>1&&LLh("div",{className:"ks-w"},data.w.map(([a,b],i)=>LLh("button",{key:i,type:"button",onClick:()=>xe(llBare(a),.85)},LLh("b",{lang:"it"},llBare(a)),LLh("span",null,b)))),
@@ -919,6 +918,7 @@ function LPhraseDay({p}){let{touch}=oe(),[open,setOpen]=(0,vn.useState)(!1),[pla
   LLh("span",{className:"pd-top"},LLh("span",{className:"it2-k"},"Phrase of the day"),play&&LLh("span",{className:"pd-wave","aria-hidden":"true"},LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null))),
   LLh("button",{type:"button",className:"pd-ph",lang:"it",onClick:tap,"aria-expanded":open},open?p.w.map(([t,g],i)=>LLh("span",{key:i,className:"pd-w"},LLh("b",null,t),LLh("span",{lang:"en"},g))):p.it),
   open&&LLh("p",{className:"pd-en"},p.en),
+  open&&p.note&&LLh("p",{className:"pd-note"},p.note),
   LLh("span",{className:"pd-foot"},open?null:LLh("span",{className:"pd-hint"},"Tap to translate"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),"aria-pressed":saved,onClick:()=>{saved?LLKnow.drop(p.id):LLKnow.save(p.id);setSaved(!saved);touch()}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))}
 /* ===== LinguaLecta: a milestone opens a new animal → confetti + choose 1 of 2-3 (14 Dec 2026) ===== */
 var LLCHEER_K={first:"WORDS MASTERED",streak:"DAYS IN A ROW",scenes:"FULL SCENES",fantasy:"DAYS IN A ROW"};

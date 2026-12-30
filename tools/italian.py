@@ -2,7 +2,7 @@
 """A page to read for a native speaker: all Italian of one course and its scenes, with the English next to it.
 
   python3 tools/italian.py pizza          makes _preview_italian_pizza.html
-  python3 tools/italian.py shared         the 300 common words, the phrases and the lines for every kind of place
+  python3 tools/italian.py shared         the 300 common words, the phrases, the phrases of the day and the lines for every kind of place
 """
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -33,8 +33,9 @@ def main():
     if len(sys.argv) != 2: sys.exit(__doc__)
     c = sys.argv[1]; read = lambda p: open(f'{C.R}/{p}', encoding='utf-8').read(); parts = []
     if c == 'shared':
-        W = [l.split('|') for l in read('lessons/shared/ll-core.js').split('\n') if l.count('|') >= 3 and not l.startswith(('#', ' ', '/'))]
-        parts = [('Common words and phrases', [(f'{l[0]}: {l[2]}', f'{l[1]}: {l[3]}') for l in W]), ('Lines for every kind of place', strings(read('scenes/places.js')))]
+        core, day = re.split(r'`, DAY = `', read('lessons/shared/ll-core.js')); D = [l.split('|') for l in day.split('`')[0].split('\n') if '|' in l]
+        W = [l.split('|') for l in core.split('\n') if l.count('|') >= 3 and not l.startswith(('#', ' ', '/'))]
+        parts = [('Common words and phrases', [(f'{l[0]}: {l[2]}', f'{l[1]}: {l[3]}') for l in W]), ('Phrases of the day', [(l[0], ' · '.join([l[1]] + l[3:])) for l in D]), ('Lines for every kind of place', strings(read('scenes/places.js')))]
     else:
         d = C.js_json(c, 'inspect.js', c) if os.path.exists(f'{C.R}/lessons/{c}/course.js') else sys.exit(f'no course lessons/{c}')
         parts = [(l['meta']['it'], walk(l['words'], []) + walk(l['steps'], [])) for l in d['lessons'].values()]

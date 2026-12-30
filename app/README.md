@@ -25,6 +25,7 @@ There is **one memory** for words, phrases and grammar: `LLKnow` in `lessons/sha
 | Mastered | right on three days, the last time without help |
 
 - The 300 common words, the 48 phrases (and 24 extra) are in `lessons/shared/ll-core.js`, the 22 grammar steps in `ll-grammar.js`.
+- The phrase of the day on the Italian page has its own list, `DAY` in `ll-core.js` (60 lively, 30 funny). **It is never one of the phrases to learn or of a scene, and one in three is funny** (a joke, teasing, a mild insult). It comes to Practise only when the learner saves it. `check.py` watches this.
 - A round of Practise: `LLRound.build(kind)` gives 10 questions, `LLRound.answer(…)` tells the memory. The screens of the question formats are `PQ…` in `app.js`. A round counts for the streak.
 - The last page of a round **and** of a scene is the same: `LLProgress.page` in `lessons/shared/ll-progress.js`.
 - The Italian page is `LItalian`; Words and Phrases are one page, `LKnown`; Grammar is `LGrammar`. All three have the same top, the same groups (Learning, Started, Mastered, Still to come) and three rows before "More".
