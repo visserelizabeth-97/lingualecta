@@ -16,7 +16,8 @@
     cucino: "I cook", cucini: "you cook", verdure: "vegetables", sorella: "sister", aiutarti: "help you", gelato: "ice cream", gelati: "ice creams", menù: "menu", bere: "to drink", desideri: "you would like", giacca: "jacket", specchio: "mirror", biglietti: "tickets",
     treni: "trains", ritardo: "delay", valigia: "suitcase", parto: "I leave", capisci: "you understand", capisco: "I understand", binario: "platform", mappe: "maps", eccole: "here they are", statua: "statue", quadro: "painting", quadri: "paintings", donna: "woman",
     aperto: "open", significa: "it means", finisce: "it ends", chiude: "it closes", coperte: "blankets", camera: "room", riposo: "rest", riposa: "rest, he rests", devi: "you have to", dormi: "you sleep", dormo: "I sleep", gamba: "leg", molta: "a lot of", dottoressa: "doctor (a woman)",
-    abbastanza: "enough", finito: "finished", so: "I know", vendo: "I sell", piegano: "they fold", piccante: "spicy", ortolana: "with vegetables" }).forEach(([w, en]) => add(w, en));
+    abbastanza: "enough", biscotto: "biscuit", biscotti: "biscuits", eccoli: "here they are", bicchiere: "glass", aiuti: "you help", cerco: "I look for, I'm looking for", sedia: "chair", vederti: "to see you", gondole: "gondolas (Venetian boats)", guanti: "gloves", apri: "open, you open", aaaah: "aaah", belli: "beautiful", curo: "I treat",
+    amica: "friend (a woman)", andato: "gone", foglio: "sheet of paper", mangiate: "you eat (you all)", siete: "you are (you all)", brutta: "ugly", ehi: "hey", farfalla: "butterfly", poverino: "poor thing", uscita: "exit", preferito: "favourite", finito: "finished", so: "I know", vendo: "I sell", piegano: "they fold", piccante: "spicy", ortolana: "with vegetables" }).forEach(([w, en]) => add(w, en));
   Object.entries({ vendo: "vendere", piegano: "piegare", torno: "tornare", parlo: "parlare", parli: "parlare", cucino: "cucinare", cucini: "cucinare", parto: "partire", dormi: "dormire", dormo: "dormire", riposa: "riposare", devi: "dovere" }).forEach(([w, v]) => { if (!LEMMA[w]) LEMMA[w] = v; });
   Object.values(LLCore.P).forEach(p => p.w.forEach(([t, en]) => add(t.toLowerCase().replace(/[.,!?…]/g, ""), en))); }
 
@@ -216,4 +217,28 @@ PHR("doctor", "middle", [
 PHR("doctor", "end", [
   ["Grazie mille!", "dottoressa", "Ecco la medicina.", "Here's the medicine.", "Prego! Adesso riposa.", "You're welcome! Now rest."],
   ["Arrivederci!", "dottoressa", "Abbiamo finito.", "We're done.", "Ciao, buona giornata!", "Bye, have a nice day!"]
+]);
+
+/* ---------- at a friend's home. start = you come in, middle = you eat, end = you go home ---------- */
+GR("home", [
+  ["g01.1", "Vuoi un biscotto?", "Would you like a biscuit?", "giulia", "Sì, due", "biscotti", ", per favore!", "Yes, two biscuits, please!", "Eccoli!", "Here they are!"],
+  ["g41.1", "Ti serve qualcosa?", "Do you need something?", "giulia", "Sì, dov'è", "il", "bicchiere?", "Yes, where is the glass?", "È lì, vicino all'acqua.", "It's there, near the water."],
+  ["g41.2", "Mi aiuti in cucina?", "Will you help me in the kitchen?", "giulia", "Certo! Dove sono", "i", "piatti?", "Of course! Where are the plates?", "Sono lì, a sinistra.", "They're there, on the left."],
+  ["g08.1", "Ti serve qualcosa?", "Do you need something?", "giulia", "", "C'è", "ancora un po' di pane?", "Is there any bread left?", "Certo! È qui.", "Of course! It's here."],
+  ["g43.1", "Vuoi un caffè?", "Would you like a coffee?", "giulia", "No, grazie. La sera", "non", "bevo il caffè.", "No, thanks. I don't drink coffee in the evening.", "Hai ragione! È tardi.", "You're right! It's late."],
+  ["g05.1", "Ti piace la mia cucina?", "Do you like my kitchen?", "giulia", "Sì, è molto", "bella", "!", "Yes, it's very beautiful! (bello)", "Grazie! Ma è un po' piccola.", "Thank you! But it's a bit small."],
+  ["g03.2", "Che cosa cerchi?", "What are you looking for?", "giulia", "Io", "cerco", "la mia borsa.", "I'm looking for my bag. (cercare)", "È sulla sedia!", "It's on the chair!"],
+  ["g43.2", "Guarda questa vecchia foto!", "Look at this old photo!", "giulia", "Che bella!", "Chi", "è questa donna?", "How lovely! Who is this woman?", "È mia madre!", "It's my mother!"]
+]);
+PHR("home", "start", [
+  ["Come stai?", "giulia", "Ciao, che bello vederti!", "Hi, how nice to see you!", "Bene, grazie! Entra!", "Fine, thanks! Come in!"],
+  ["Che bello!", "giulia", "Ecco, questa è casa mia!", "Here, this is my home!", "Grazie! Vieni, entra.", "Thank you! Come on in."]
+]);
+PHR("home", "middle", [
+  ["È buonissimo!", "giulia", "Ti piace?", "Do you like it?", "Grazie! È facile, sai?", "Thank you! It's easy, you know?"],
+  ["Buon appetito!", "giulia", "Ecco, è tutto pronto!", "There, everything is ready!", "Grazie, anche a te!", "Thank you, you too!"]
+]);
+PHR("home", "end", [
+  ["Grazie mille!", "giulia", "Questo è per te!", "This is for you!", "Figurati! Torna presto!", "You're welcome! Come back soon!"],
+  ["A presto!", "giulia", "Vai già a casa?", "Are you going home already?", "A presto! Buon ritorno!", "See you soon! Have a safe trip home!"]
 ]);
