@@ -87,7 +87,7 @@ const GR = (at, L) => L.forEach(([id, f, fEn, who, a, w, b, en, r, rEn]) => GRAM
 /* the lines of this scene (sc.at) go first, then those of the kind of place (sc.kind, places.js) */
 const gramLines = (sc, id) => { const L = GRAM.filter(g => g.id === id && g.at.includes(sc.at)); return L.length ? L : GRAM.filter(g => g.id === id && g.at.includes(sc.kind)).map(g => ({ ...g, kind: 1 })); };
 /* forms that learners really mix up. The other ones come from LLMake.traps */
-const MIXED = { "dov'è": ["dove", "com'è"], "c'è": ["ci sono", "è"], chi: ["che", "dove"], non: ["no", "niente"], antica: ["antico", "antiche"] };
+const MIXED = { "dov'è": ["dove", "com'è"], "c'è": ["ci sono", "è"], chi: ["che", "dove"], non: ["no", "niente"], antica: ["antico", "antiche"], mangio: ["mangi", "mangia"], cerco: ["cerchi", "cerca"] };
 const forms = w => { const L = (MIXED[w.toLowerCase()] || LLMake.traps([w], 2)).slice(0, 2); return /^[A-ZÀ-Ý]/.test(w) ? L.map(t => t[0].toUpperCase() + t.slice(1)) : L; };
 /* it grows with the learner: choose the form, build the sentence, write the word */
 function gramItem(g, sc, star) {
@@ -181,7 +181,7 @@ class Player {
     this.card = el(`<div class="${this.sc.big && !this.ended ? "lcard" : "mx"}"></div>`); this.card.addEventListener("pointerdown", () => { this.hold = false; }, { once: true }); this.talk.append(this.card); return this.card; }
   html(h) { const w = el(`<div>${h}</div>`); this.card.append(w); $$(".lp", w).forEach(b => { b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(b.dataset.it); }; }); return w; }
   add(n) { this.card.append(n); this.down(); return n; }
-  /* a photo and one line of the story, then Continue. The exercise comes after that tap, so its sound never plays while the learner still reads */
+  /* a photo and one line of the story, then Continue (not at the start of the scene: see run). The exercise comes after that tap, so its sound never plays while the learner still reads */
   tale(s) { this.html(`${s.title ? `<h2 class="lh" lang="it">${wd(s.title)}</h2>` : s.label ? `<p class="lab" lang="it">${wd(s.label)}</p>` : ""}${s.ph ? PHO(...s.ph) : ""}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
   /* the same opening as a lesson */
   hero({ ph: [src, alt, c, pos], line, steam }) {
@@ -191,12 +191,13 @@ class Player {
   }
   run(i, told) {
     if (this.over) return; const L = this.sc.steps; if (i === L.length) return this.last();
-    const t = (this.sc.story || {})[i]; if (t && !told) { this.asked = null; this.part(); this.tale(t); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.disabled = true; hush(); this.run(i, true); }; this.add(b); return; }
+    const t = (this.sc.story || {})[i]; if (t && i && !told) { this.asked = null; this.part(); this.tale(t); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.disabled = true; hush(); this.run(i, true); }; this.add(b); return; }
     const s = L[i], x = about(s.spot ? fill(s, i, this) : s, this.sc), fmt = x.fmt; x.star = starOf(x); this.was = x.star; this.fmts[fmt] = (this.fmts[fmt] || 0) + 1; (x.ids || []).forEach(id => this.ids.add(id)); if (x.sent) this.used.add(x.sent); if (x.type === "g" && x.ids[0]) this.gram = x.ids[0];
     /* flow: 1 on the exercise before = its last line is a question and this exercise is the answer. No Continue in between, and the question stays on the screen */
     const q = this.sc.big && i && L[i - 1].flow ? $$(".x-why,.x-who", this.card) : []; this.asked = [...q].find(n => n.matches(".x-why")) || q[q.length - 1];
-    const c = this.part(); c.dataset.spot = s.spot || "";
-    LLEx.open(c, LLEx.ready(x), { live: this.live, moved: () => this.down(), next: () => this.run(i + 1), done: res => { this.hold = false; this.bar((i + 1) / L.length);
+    /* the very first line of the story stands above the first exercise, without Continue. The voice then waits for a tap: the learner is still reading */
+    let c = this.part(); const start = !i && t; if (start) { this.tale(t); c = el("<div></div>"); this.card.append(c); } c.dataset.spot = s.spot || "";
+    LLEx.open(c, LLEx.ready(x), { live: this.live && !start, moved: () => this.down(), next: () => this.run(i + 1), done: res => { this.hold = false; this.bar((i + 1) / L.length);
       const fresh = (x.asks || []).filter(id => id[0] === "p" && (this.sc.phrases || []).includes(id.slice(2)) && LLKnow.stage(id) < 0), ids = this.S.answer(x, res); fresh.forEach(id => this.plus(id, c)); if (!res.ok && !res.free && !ids.length) { const w = weakWord(x, new Set(this.wrong.map(y => y.id))); if (w) ids.push(w); } ids.forEach(id => this.wrong.push({ id, star: x.star, fmt })); } }); this.down();
   }
   /* a phrase of the scene (end.p) that the learner just said, built or wrote, for the first time ever: it is saved now, and a green label right under it says so. Nowhere else, also not on the last page.

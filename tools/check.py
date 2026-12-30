@@ -382,6 +382,22 @@ def small():
         if not os.path.exists(p): err(f'images/{n}', 'no light copy for the small cards: run bash tools/small.sh')
         elif os.path.getsize(p) > 150 * 1024: err(f'images/small/{n}.avif', f'too heavy for a small card: {os.path.getsize(p) // 1024} KB (at most 150)')
 
+def lineups():
+    """No copies: every scene has its own order of exercises (docs/exercises.md, "No patterns")"""
+    seen = {}
+    for f in sorted(os.listdir(R + '/scenes')):
+        if not f.endswith('.js') or f in ('play.js', 'places.js'): continue
+        t = open(f'{R}/scenes/{f}', encoding='utf-8').read(); minis = {}
+        for k, body in re.findall(r'^SCENES\["([^"]+)"\] = .*?steps: \[\n(.*?)\n\]', t, re.S | re.M):
+            q = [a if a in ('PRACTISE', 'GRAMMAR') else c or b for a, b, c in re.findall(r'^  (?:(PRACTISE|GRAMMAR)|PHRASE\(.*?fmt: "(\w+)"|\{ fmt: "(\w+)")', body, re.M)]
+            keys = [('the first two exercises', tuple(q[:2])), ('the last two exercises', tuple(q[-2:]))] if k.endswith('/big') else [('all exercises in the same order', tuple(q))]
+            for what, x in keys:
+                if (what, x) in seen: err('scene ' + k, f"the same as {seen[what, x]}: {what} ({', '.join(x)}). Give this scene an order of its own")
+                seen[what, x] = k
+            if not k.endswith('/big'): minis.setdefault(q[0], []).append(k)
+        for x, ks in minis.items():
+            if len(ks) > 2: err(f, f"{len(ks)} miniscenes start with {x}: {', '.join(ks)} (2 at most in a course)")
+
 def scenes(only):
     """Italian in Action: every scene in ll-scenes.js is right, and a robot plays it to the end (tools/lib/scenes.js)"""
     code = 'globalThis.window=globalThis;var localStorage={getItem:()=>null,setItem(){}};for(const f of ["courses","finds","core","know","scenes"])load("lessons/shared/ll-"+f+".js");print("JSON"+JSON.stringify(LLScenes.ALL.map(s=>({k:s.k,dir:s.c.dir,id:s.c.id,img:s.img,ok:s.big?!!s.topic:s.n>0,last:!s.big&&s.n===s.c.lessons.length,n:s.c.lessons.length}))))'
@@ -396,6 +412,7 @@ def scenes(only):
     for i in {s['id'] for s in L}:
         mine = [s for s in L if s['id'] == i]
         if len(mine) != mine[0]['n']: err(i, f"{len(mine)} scenes in ll-scenes.js, but a course with {mine[0]['n']} lessons needs {mine[0]['n'] - 1} miniscenes and the big scene")
+    lineups()
     def robot(j):
         k, seed, done = j
         p = subprocess.run([JSC, '-e', f'var __ARGS={json.dumps([k, str(seed), json.dumps(done) if done else ""])};', LIB + 'dom.js', LIB + 'robot.js', LIB + 'mix.js', LIB + 'scenes.js'], cwd=R + '/scenes', capture_output=True, text=True, timeout=300); out = p.stdout + p.stderr
