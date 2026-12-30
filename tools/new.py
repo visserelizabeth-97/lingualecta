@@ -98,7 +98,6 @@ const PHOTOS = {{
 }};
 const FIG = {{
 }};
-const PRACTICE = {{}};   /* stays empty: the scenes are the practice */
 /* what to read next */
 const RECS = [
   {{ href:"../___/", it:"___", en:"___", img:"___" }}

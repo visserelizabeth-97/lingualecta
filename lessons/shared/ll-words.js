@@ -72,7 +72,7 @@ const GLOSS = {
   "chiama":"calls, names (chiamare)", "chiamano":"call (chiamare = to call)", "chiamiamo":"we call", "chiave":"key", "chiede":"asks",
   "chiedi":"you ask, ask! (chiedere)", "chiedono":"they ask", "chili":"kilos", "chilo":"kilo", "chilometri":"kilometres", "chimica":"chemistry", "chiudere":"to close",
   "chiudi":"close", "chiusa":"closed", "chiuse":"closed", "chiuso":"closed", "ci":"there (ci sono = there are)", "ci sono":"there are", "ciao":"hi, bye", "cibo":"food",
-  "cielo":"sky", "cima":"top", "cina":"China", "cinese":"Chinese", "cinquanta":"fifty (gli anni Cinquanta = the 1950s)", "cinque":"five", "cinquecento":"the 1500s",
+  "cielo":"sky", "biciclette":"bicycles", "valigie":"suitcases", "sovietica":"Soviet", "continente":"continent", "unghie":"nails (fingernails)", "affari":"business", "auguri":"good wishes", "cima":"top", "cina":"China", "cinese":"Chinese", "cinquanta":"fifty (gli anni Cinquanta = the 1950s)", "cinque":"five", "cinquecento":"the 1500s",
   "cioccolato":"chocolate", "ciotola":"bowl", "cipolla":"onion", "circa":"about", "cittadini":"citizens", "città":"city, town", "classe":"class", "coda":"tail",
   "colazione":"breakfast", "collega":"colleague", "colline":"hills", "colora":"colour", "colorano":"colour (colorare)", "colorate":"coloured", "colore":"colour",
   "colori":"colours", "colossal":"Colossal (an American company)", "colosseo":"Colosseum", "colpa":"fault (per colpa di = because of)", "coltelli":"knives",

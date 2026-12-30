@@ -48,9 +48,6 @@ else{
  OUT.push("steps "+STEPS.length+" reached "+S.step+" done "+S.done);
 }
 if(A[5]==="lesson"){
- for(var rd=0;rd<3;rd++){try{prStart(rd,null)}catch(e){OUT.push("  !! prStart "+e);break}__advance(300);snap("prStart "+rd);
-  for(var i=0;i<140&&!document.getElementById("prBox").hidden;i++){var c=cands().filter(e=>e.id!=="prX"&&!e.at.has("data-w"));if(!c.length)break;var e=c[rnd(c.length)];if(e.localName==="input"){e.value="pane";__fire(e,"input")}else __fire(e,"click");__advance(1500);snap("pr "+lab(e));if(document.getElementById("prAgain")||/prEnd|prdone/.test(document.getElementById("prBox").innerHTML)&&rnd(3)===0)break}
-  try{prClose()}catch(e){}__advance(100)}
  var __TK=Object.keys(SEEN).sort();var nT=0;for(var f of __TK){if(!LEMMA[f]||!VERBS[LEMMA[f]]||++nT%3)continue;try{tenseSheet(LEMMA[f],f)}catch(e){OUT.push("  !! tense "+f+" "+e)}snap("tense "+f);closePop()}
  Object.keys(FIG).sort().forEach(k=>{var r;try{r=typeof FIG[k]==="function"?FIG[k]():FIG[k]}catch(e){OUT.push("  !! FIG "+k+" "+e)}});
 }

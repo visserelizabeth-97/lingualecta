@@ -206,7 +206,6 @@ def content(c, d):
         if s and not os.path.exists(f'{R}/{s}'): err(c, f'photo missing: {s}')
         if s and not p.get('alt'): note(c, f'photo {k} has no alt text')
         if s and not s.endswith('.svg') and not p.get('credit'): note(c, f'photo {k} has no credit')
-    if not d['scenewords'] and set(d['practice']) != set(d['lessons']): note(c, f"PRACTICE is missing for: {sorted(set(d['lessons']) - set(d['practice']))}")
     used, keys, prev, bare = collections.Counter(), [], [], []
     for i, l in d['lessons'].items():
         w = f'{c}/{i}'; T = [s['type'] for s in l['steps']]; keys.append(l['meta'].get('key'))
