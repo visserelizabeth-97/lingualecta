@@ -422,6 +422,11 @@ Da dove arriva?|Where does it come from?|from;where;it arrives
 Voglio provare!|I want to try it!|I want;to try
 Subito!|Right away!|immediately
 C'è una fetta anche per me?|Is there a slice for me too?|there is;a;slice;also;for;me
+È molto antico!|It's very old!|it is;very;ancient
+Piace a tutti!|Everyone likes it!|it pleases;to;everyone
+Ho paura!|I'm scared!|I have;fear
+È una bella storia!|That's a lovely story!|it is;a;beautiful;story
+Un minuto!|Just a minute!|a;minute
 # animali-era-glaciale
 Fa molto freddo!|It's very cold!|it makes;very;cold
 Non c'è più.|It's all gone.|not;there is;any more
@@ -432,6 +437,14 @@ Per questo!|That's why!|for;this
 È molto lento.|It's very slow.|it is;very;slow
 Ma no!|No, not at all!|but;no
 Più grande, per favore.|A bigger one, please.|more;big;for;favour
+C'è ancora latte?|Is there any milk left?|there is;still;milk
+È diverso.|It's different.|it is;different
+Dormo tanto.|I sleep a lot.|I sleep;a lot
+È notte.|It's night-time.|it is;night
+Lo stesso per me!|The same for me!|the;same;for;me
+Più forte, per favore.|Louder, please.|more;strong, loud;for;favour
+Quanti anni hai?|How old are you?|how many;years;you have
+È facile!|It's easy!|it is;easy
 # pasta
 Non è vero!|That's not true!|not;it is;true
 Per fortuna!|Luckily!|by;luck
@@ -445,6 +458,8 @@ Sono a casa.|I'm at home.|I am;at;home
 Niente di più, grazie.|Nothing more, thanks.|nothing;of;more;thanks
 Quali?|Which ones?|which
 Non troppo, grazie.|Not too much, thanks.|not;too much;thanks
+C'è tanta gente!|It's so crowded!|there is;so much;people
+Va bene!|All right!|it goes;well
 # dna
 Nessuno lo sa.|Nobody knows.|nobody;it;knows
 Facile da ricordare!|Easy to remember!|easy;to;remember
@@ -458,6 +473,14 @@ A che cosa serve?|What is it for?|for;what;thing;it is useful
 È uguale.|It's the same.|it is;equal
 Di solito, sì.|Usually, yes.|of;usual;yes
 Mi fa male!|It hurts!|to me;it does;bad
+Guarda!|Look!|look
+Non si vede.|You can't see it.|not;one;sees
+La chiave, per favore.|The key, please.|the;key;for;favour
+Mi gira la testa!|My head is spinning!|to me;it turns;the;head
+Uno alla volta!|One at a time!|one;at the;time
+Che vuol dire?|What does that mean?|what;it wants;to say
+È un'altra storia!|That's another story!|it is;another;story
+Dove sono le scale?|Where are the stairs?|where;they are;the;stairs
 # crispr
 Sembra impossibile!|It seems impossible!|it seems;impossible
 Finalmente!|At last!|finally
@@ -480,6 +503,16 @@ Sto male.|I feel ill.|I am, I stay;badly
 Torno a casa.|I'm going home.|I return;to;home
 Secondo te?|In your opinion?|according to;you
 È sicuro?|Is it safe?|it is;safe
+Come si fa?|How do you do it?|how;one;does
+Un po'.|A little.|a;bit
+Dove vuoi tu!|Wherever you like!|where;you want;you
+Ho fretta!|I'm in a hurry!|I have;hurry
+Dov'è l'ospedale?|Where is the hospital?|where is;the hospital
+Sono d'accordo.|I agree.|I am;in agreement
+Chi decide?|Who decides?|who;decides
+Per tutti!|For everyone!|for;everyone
+Ricordo tutto!|I remember everything!|I remember;everything
+Ecco il trucco!|Here's the trick!|here is;the;trick
 # crispr-chi
 Non sono d'accordo.|I don't agree.|not;I am;in agreement
 E tu, che cosa pensi?|And what do you think?|and;you;what;thing;you think
@@ -495,6 +528,8 @@ Non è giusto!|That's not fair!|not;it is;right, fair
 Per sempre!|Forever!|for;always
 È una domanda difficile.|That's a difficult question.|it is;a;question;difficult
 Chi paga?|Who's paying?|who;pays
+Ho la febbre.|I have a fever.|I have;the;fever
+Si può?|May I?|one;can
 # marchi
 Ho già fame!|I'm hungry already!|I have;already;hunger
 Che buon profumo!|That smells good!|what a;good;smell
@@ -511,6 +546,23 @@ C'è un caffè anche per me?|Is there a coffee for me too?|there is;a;coffee;als
 È fatto a mano?|Is it handmade?|it is;made;by;hand
 Quasi ogni giorno.|Almost every day.|almost;every;day
 La prossima volta!|Next time!|the;next;time
+È appena finito.|It has just finished.|it is;just;finished
+Costa moltissimo!|It costs a fortune!|it costs;very much
+Ho un'idea!|I have an idea!|I have;an idea
+La domenica mattina.|On Sunday mornings.|the;Sunday;morning
+Che cosa mangi a pranzo?|What do you have for lunch?|what;thing;you eat;at;lunch
+Aiuto!|Help!|help
+Andiamo al mare!|Let's go to the seaside!|let's go;to the;sea
+Ancora una volta!|One more time!|again;one;time
+Quasi sempre.|Almost always.|almost;always
+Buon viaggio!|Have a good trip!|good;trip
+Adesso partiamo!|We're leaving now!|now;we leave
+Che gentile!|How kind!|how;kind
+È il primo!|It's the first one!|it is;the;first
+Non ho soldi con me.|I have no money on me.|not;I have;money;with;me
+Uno o due?|One or two?|one;or;two
+Che colore?|What colour?|what;colour
+Dove sono i miei occhiali da sole?|Where are my sunglasses?|where;they are;the;my;glasses;for;sun
 # pompei
 Prendo solo il pane, grazie.|Just the bread for me, thanks.|I take;only;the;bread;thanks
 Più o meno.|More or less.|more;or;less
@@ -523,6 +575,15 @@ Piove!|It's raining!|it rains
 Fino a tardi!|Until late!|until;to;late
 In fondo a destra.|At the end, on the right.|at;the end;on;right
 Dall'altra parte!|On the other side!|from the other;side
+Ci vediamo a mezzogiorno!|See you at midday!|each other;we see;at;midday
+Senti!|Listen!|listen
+È un'altra cosa.|That's something else.|it is;another;thing
+Ogni anno.|Every year.|every;year
+Ti aspetto!|I'll wait for you!|you;I wait for
+È qui vicino?|Is it near here?|it is;here;near
+Prima tu!|You first!|first;you
+Cambia tutto!|It changes everything!|it changes;everything
+Come noi!|Like us!|like;us
 `, DAY = `
 # lively
 Che figata!|So cool!|what a;cool thing|Slang, among friends.
@@ -569,7 +630,7 @@ Non fa una piega.|That makes perfect sense.|not;it makes;a;crease
 Chi trova un amico trova un tesoro.|A good friend is worth gold.|who;finds;a;friend;finds;a;treasure
 Tutto fa brodo.|Every little helps.|everything;makes;broth
 Sono in alto mare.|I'm nowhere near finished.|I am;in;high;sea
-Mi gira la testa.|My head is spinning.|to me;it turns;the;head
+Che giornata!|What a day!|what a;day
 Non sto nella pelle!|I'm bursting with excitement!|not;I stay;in the;skin
 Ti tengo d'occhio!|I've got my eye on you!|you;I keep;by eye
 Ride bene chi ride ultimo.|He who laughs last laughs best.|laughs;well;who;laughs;last

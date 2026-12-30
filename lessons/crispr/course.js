@@ -107,7 +107,7 @@ const LESSONS = {
   yogurt: {
   meta: { id:"yogurt", n:1, it:"Una guerra nello yogurt", en:"A war in the yogurt", key:"lingualecta:crispr1:yogurt:v1",
   hero:"coverYogurt", nextId:"saline" },
-  phrases: [["sembra impossibile", "Sembra impossibile!"], ["nessuno lo sa", "Nessuno lo sa."], ["sono un grande problema", "È un grande problema."]],
+  phrases: [["sembra impossibile", "Sembra impossibile!"], ["nessuno lo sa", "Nessuno lo sa."], ["sono un grande problema", "È un grande problema."], ["strano", "Che strano!"], ["vuol dire", "Che vuol dire?"], ["come fanno", "Come si fa?"]],
   warm: [
   { it:"il virus", en:"the virus", c:["#7a5aa6","#563c7d","#432f61"] },
   { it:"il batterio", en:"the bacterium", c:["#4f9a5a","#2f7240","#245a32"] },
@@ -177,7 +177,7 @@ const LESSONS = {
 saline: {
   meta: { id:"saline", n:2, it:"Le saline di Alicante", en:"The salt pans of Alicante", key:"lingualecta:crispr1:saline:v1",
     hero:"coverSaline", nextId:"memoria" },
-  phrases: [["finalmente", "Finalmente!"], ["molto strano", "Che strano!"]],
+  phrases: [["finalmente", "Finalmente!"], ["molto strano", "Che strano!"], ["lontano", "È lontano?"], ["non lo sa", "Non lo so."], ["come funziona", "Come funziona?"]],
   warm: [
     { it:"il sale", en:"salt", c:["#d07a9a","#a8587a","#86455f"] },
     { it:"ripetere", en:"to repeat", c:["#3f7fbf","#2a5f99","#214a78"] },
@@ -248,7 +248,7 @@ saline: {
 memoria: {
   meta: { id:"memoria", n:3, it:"La memoria dei batteri", en:"The bacteria's memory", key:"lingualecta:crispr1:memoria:v1",
     hero:"fagi", nextId:"forbici" },
-  phrases: [["come funziona", "Come funziona?"], ["non trovo mai i miei occhiali", "Non trovo i miei occhiali!"]],
+  phrases: [["come funziona", "Come funziona?"], ["non trovo mai i miei occhiali", "Non trovo i miei occhiali!"], ["è uguale", "È uguale."], ["un po'", "Un po'."], ["per tutti", "Per tutti!"], ["ricordano tutto", "Ricordo tutto!"]],
   warm: [
     { it:"la memoria", en:"the memory", c:["#3f7fa3","#1d4a6b","#163a55"] },
     { it:"tagliare", en:"to cut", c:["#c0503a","#94392a","#742d21"] },
@@ -328,7 +328,7 @@ memoria: {
 forbici: {
   meta: { id:"forbici", n:4, it:"Le forbici con il GPS", en:"Scissors with GPS", key:"lingualecta:crispr1:forbici:v1",
     hero:"coverForbici", nextId:"taglio" },
-  phrases: [["è la prima volta", "È la prima volta."], ["fanno una passeggiata", "Facciamo una passeggiata?"], ["proprio lì", "Proprio lì!"]],
+  phrases: [["è la prima volta", "È la prima volta."], ["fanno una passeggiata", "Facciamo una passeggiata?"], ["proprio lì", "Proprio lì!"], ["dove vuoi tu", "Dove vuoi tu!"], ["lo sai", "Lo sai?"], ["che cosa succede", "Che cosa succede?"]],
   warm: [
     { it:"la guida", en:"the guide", c:["#3f9a7a","#2a7258","#1f5a45"] },
     { it:"il premio", en:"the prize", c:["#d0a03a","#a87d1f","#866214"] },
@@ -402,7 +402,7 @@ forbici: {
 taglio: {
   meta: { id:"taglio", n:5, it:"Taglia, cuci, correggi", en:"Cut, stitch, correct", key:"lingualecta:crispr2:taglio:v1",
   hero:"coverTaglio", nextId:"victoria" },
-  phrases: [["anche io", "Anche io!"], ["è proprio quello che vogliamo", "È proprio quello che voglio!"], ["non sempre", "Non sempre."], ["è difficile", "È difficile!"]],
+  phrases: [["anche io", "Anche io!"], ["è proprio quello che vogliamo", "È proprio quello che voglio!"], ["non sempre", "Non sempre."], ["è difficile", "È difficile!"], ["di solito", "Di solito, sì."], ["in fretta", "Ho fretta!"]],
   warm: [
   { it:"riparare", en:"to repair", c:["#1f8073","#16605a","#104a44"] },
   { it:"la matita", en:"the pencil", c:["#e0a03a","#b47d1d","#8f6214"] },
@@ -471,7 +471,7 @@ taglio: {
 victoria: {
   meta: { id:"victoria", n:6, it:"La cura di Victoria", en:"Victoria's cure", key:"lingualecta:crispr2:victoria:v1",
     hero:"sangue", nextId:"kj" },
-  phrases: [["funziona", "Funziona!"]],
+  phrases: [["funziona", "Funziona!"], ["vuol dire", "Che vuol dire?"], ["in ospedale", "Dov'è l'ospedale?"], ["difficile", "È difficile!"], ["ecco il trucco", "Ecco il trucco!"]],
   warm: [
     { it:"la cura", en:"the cure, the treatment", c:["#1f8073","#16605a","#104a44"] },
     { it:"il paziente", en:"the patient", c:["#3f7fbf","#2a5f99","#214a78"] },
@@ -538,7 +538,7 @@ victoria: {
 kj: {
   meta: { id:"kj", n:7, it:"Il piccolo KJ", en:"Little KJ", key:"lingualecta:crispr2:kj:v1",
     hero:"kj", nextId:"piatto" },
-  phrases: [["non basta", "Non basta."], ["sta molto male", "Sto male."], ["è pericolosa", "È pericoloso!"], ["torna finalmente a casa", "Torno a casa."]],
+  phrases: [["non basta", "Non basta."], ["sta molto male", "Sto male."], ["è pericolosa", "È pericoloso!"], ["torna finalmente a casa", "Torno a casa."], ["di provare", "Voglio provare!"], ["va bene", "Va bene!"]],
   warm: [
     { it:"il bambino", en:"the child, the baby", c:["#e0a03a","#b47d1d","#8f6214"] },
     { it:"raro", en:"rare", c:["#8a5aa6","#663f7d","#4f3061"] },
@@ -608,7 +608,7 @@ kj: {
 piatto: {
   meta: { id:"piatto", n:8, it:"CRISPR nel piatto", en:"CRISPR on your plate", key:"lingualecta:crispr2:piatto:v1", last:true,
     hero:"pomodori" },
-  phrases: [["andiamo piano", "Andiamo piano."], ["secondo te", "Secondo te?"], ["è sicuro", "È sicuro?"]],
+  phrases: [["andiamo piano", "Andiamo piano."], ["secondo te", "Secondo te?"], ["è sicuro", "È sicuro?"], ["sono d'accordo", "Sono d'accordo."], ["chi decide", "Chi decide?"]],
   warm: [
     { it:"il pomodoro", en:"the tomato", c:["#d0503a","#a8392a","#86301f"] },
     { it:"il mercato", en:"the market", c:["#d08a3a","#a8661f","#864f16"] },
