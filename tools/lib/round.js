@@ -17,9 +17,11 @@ function check(who, kind, L){
     if(o && x.type !== "g" && o.length !== 3) err(who, "three options", x);
     if(x.fmt === "completa" || x.fmt === "ascolta" || x.fmt === "scrivi") if(!x.answer || /[.,!?]$/.test(x.answer)) err(who, "the answer", x);
     if(x.fmt === "ascolta" && x.line.split(/\s+/).length > 8) err(who, "too long to listen to", x);
+    if(x.fmt === "senti" && (!x.line || x.line.split(/\s+/).length > 8)) err(who, "too long to listen to", x);
+    if(x.fmt === "componi" && (!x.en || x.line.split(/\s+/).length > 7 || R.norm(x.line) !== R.norm(x.target))) err(who, "build what you hear", x);
     if(x.fmt === "tocca" && (!x.toks[x.ok] || x.toks.length < 3)) err(who, "tocca", x);
     if(x.fmt === "errore" && !x.toks[x.ok]) err(who, "errore", x);
-    if(x.fmt === "ordina"){ var t = x.tiles.slice(); x.target.split(/\s+/).forEach(function(q){ var k = t.indexOf(q); if(k < 0) err(who, "a tile is missing", x); t.splice(k, 1); }); if(!t.length || t.length > 3 || !uniq(t)) err(who, "wrong tiles", x); }
+    if(x.fmt === "ordina" || x.fmt === "componi"){ var t = x.tiles.slice(); x.target.split(/\s+/).forEach(function(q){ var k = t.indexOf(q); if(k < 0) err(who, "a tile is missing", x); t.splice(k, 1); }); if(!t.length || t.length > 3 || !uniq(t)) err(who, "wrong tiles", x); }
     if(x.fmt === "abbina" && (x.pairs.length !== 4 || !uniq(x.pairs.map(function(p){ return p[1]; })) || x.order.slice().sort().join() !== "0,1,2,3")) err(who, "abbina", x);
     if(x.fmt === "chat") x.turns.forEach(function(t){ if(t.opts.length !== 3 || t.opts.filter(function(q){ return q.ok; }).length !== 1 || !uniq(t.opts.map(function(q){ return q.it; }))) err(who, "chat", t); });
     if((x.fmt === "scrivi" || x.fmt === "completa") && x.say && R.norm([x.before, x.answer, x.after].join(" ").replace(/' /g, "'")) !== R.norm(x.say.replace(/' /g, "'")) && x.before + x.after) err(who, "the parts are not the sentence", x);
@@ -40,7 +42,7 @@ K.reset(); know(80, -1); day(); all("halfway");
 LLCore.WORDS.slice(0, 40).forEach(function(w, i){ if(i % 2) K.answer(w.id, false); }); LLGrammar.STEPS.slice(0, 3).forEach(function(s){ K.answer("g:" + s.id, false); }); all("many mistakes");
 K.reset(); know(400, 3); all("knows everything"); day();
 /* somebody who practises a round a day: things get mastered, and every phrase is there */
-K.reset(); for(var d = 0; d < 14; d++){ var L = R.build("all"); check("a round a day", "all", L); play(L, .9); K.round(1); day(); }
+var ear = 0; K.reset(); for(var d = 0; d < 14; d++){ var L = R.build("all"); check("a round a day", "all", L); if(L.some(function(x){ return x.fmt === "senti" || x.fmt === "componi" || x.fmt === "ascolta"; })) ear++; play(L, .9); K.round(1); day(); }
 var w = K.counts("w"), p = K.counts("p"); if(w.mastered < 8 || p.mastered < 3) err("a round a day", "too little gets mastered in two weeks", [w, p]); if(p.all - p.mastered > 8) err("a round a day", "too many phrases on their way", p);
 /* somebody who practises only grammar (or only words, only phrases) day after day, with one, two or six steps; once also right after a round of everything */
 ["grammar", "words", "phrases"].forEach(function(kind){ [1, 2, 6].forEach(function(many){ for(var i = 0; i < 6; i++){
@@ -52,6 +54,7 @@ var w = K.counts("w"), p = K.counts("p"); if(w.mastered < 8 || p.mastered < 3) e
     play(L, .85); day(); } }
   catch(e){ err(who, "the round crashes", String(e)); }
 } }); });
+if(ear < 7) err("a round a day", "too few rounds with something to listen to", ear);
 /* both grammar questions must be right */
 K.reset(); K.met("g:g41.1"); var g = R.build("gstep:g41.1"), two = g.filter(function(x){ return x.two; }); if(two.length !== 2) err("grammar", "two questions count", two); R.answer(g, two[0], true); if(K.stage("g:g41.1") !== 0) err("grammar", "one right answer is not enough"); R.answer(g, two[1], true); if(K.stage("g:g41.1") !== 1) err("grammar", "two right answers are a step");
 K.reset(); K.met("g:g41.1"); g = R.build("gstep:g41.1"); R.answer(g, g[0], false); R.answer(g, g[1], true); R.answer(g, g[2], true); if(K.stage("g:g41.1") !== 0) err("grammar", "two right and one wrong is too early"); R.answer(g, g[3], true); if(K.stage("g:g41.1") !== 1) err("grammar", "a round with one mistake is still a step");

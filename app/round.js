@@ -6,8 +6,8 @@
 
    What comes first: mistakes (at most 3) → what is due → new common words and phrases (only with room) → more new ones → started ones that were not asked today → mastered longest ago.
    What a question looks like follows from the stage:
-     words     0 what it means · 1 in a sentence · 2 write it
-     phrases   new: what it means, later in the round the reply · 0 the reply · 1 put it in order (one or two words: when do you say it) · 2 write it from the English
+     words     0 what it means · 1 in a sentence (read or heard) · 2 write it
+     phrases   new: what it means, later in the round the reply · 0 the reply · 1 put it in order, or only hear it (one or two words: when do you say it) · 2 write it from the English
      grammar   always two questions of a step, both must be right (a whole round about one step: three right for every mistake) · 0 choose · 1 find the mistake, put in order · 2 fill it in yourself
    An item: { id, fmt, type: w | p | g, ids, what the format needs }. The formats are described above each PQ… in app.js. */
 (function(){
@@ -16,7 +16,7 @@ var K = window.LLKnow, C = window.LLCore, G = window.LLGrammar;
 var TEN = 10, ROOM = 20;          /* new things only when fewer than ROOM things are waiting */
 var WAY = 8;                      /* at most so many phrases are on their way at once */
 var SHARE = { w:5, p:3, g:2 };    /* how the ten are divided in "Everything" */
-var HEAR = 8, READ = 12;          /* the longest sentence to listen to, and to read */
+var HEAR = 8, READ = 12, BUILD = 7;   /* the longest sentence to listen to, to read, and to build by ear */
 
 function mix(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function norm(t){ return String(t || "").toLowerCase().replace(/[’`]/g, "'").replace(/[.!?,;:«»"()…]/g, "").replace(/\s+/g, " ").trim(); }
@@ -40,6 +40,20 @@ function traps(words, n, have){
   [0, 1].forEach(function(again){ cand.forEach(function(c){ var k = norm(c.t); if(out.length >= n || !k || seen[k] || !again && used[c.i]) return; seen[k] = used[c.i] = 1; out.push(c.t); }); });
   return out;
 }
+
+/* ---- only by ear: the sentence is not on the page. pool = other sentences [it, en] ---- */
+/* what you hear, and three meanings. The wrong ones belong to sentences that look most like this one, so one word is not enough */
+function hear(line, en, pool, type, id){
+  var mine = norm(line).split(" "), q = /\?$/.test(line), seen = [norm(en)], out = [];
+  pool.map(function(s){ var w = norm(s[0]).split(" "), both = w.filter(function(t){ return mine.indexOf(t) >= 0; }).length;
+      return { it:s[0], en:s[1], n:2 * both + (w[0] === mine[0] ? 1 : 0) - .5 * Math.abs(w.length - mine.length) - (/\?$/.test(s[0]) === q ? 0 : 6) + 1.5 * Math.random() }; })
+    .sort(function(a, b){ return b.n - a.n; })
+    .forEach(function(s){ if(out.length < 2 && s.en && norm(s.it) !== norm(line) && seen.indexOf(norm(s.en)) < 0){ seen.push(norm(s.en)); out.push(s.en); } });
+  return out.length < 2 ? null : item({ fmt:"senti", line:line, options:mix([en].concat(out)), answer:en }, type, [id]);
+}
+/* build what you hear, with two wrong tiles */
+function rebuild(line, en, type, id){ var t = line.trim().split(/\s+/), w = traps(t, 2);
+  return w.length < 2 || !en ? null : item({ fmt:"componi", tiles:mix(t.concat(w)), target:t.join(" "), line:line, say:line, en:en }, type, [id]); }
 
 /* ---- words ---- */
 var KIND = { 0:"v", 1:"v", 5:"v", 4:"a", 9:"a" };   /* the groups of LLCore with verbs, and with describing and small words. The others are things */
@@ -73,7 +87,11 @@ function wordItem(x, stage){
   if(stage === 1){
     if(!s) return item({ fmt:"scegli", part:"en", term:plain(x.en), tk:"en", options:mix([x.it].concat(others(x, 2).map(function(y){ return y.it; }))), answer:x.it, say:x.it }, "w", [x.id]);
     var can = ["completa"]; if(s.n === 1 && s.toks.length >= 4) can.push("tocca"); if(s.toks.length <= HEAR) can.push("ascolta");
-    var f = mix(can)[0];
+    if(s.toks.length <= HEAR && x.exEn) can.push("senti"); if(s.toks.length <= BUILD && x.exEn) can.push("componi");
+    var f = mix(can)[0], has = " " + norm(s.word) + " ";
+    if(f === "senti" || f === "componi"){
+      var e = f === "componi" ? rebuild(x.ex, x.exEn, "w", x.id) : hear(x.ex, x.exEn, C.WORDS.concat(K.list("w")).filter(function(y){ return y.ex && y.exEn && size(y.ex) <= HEAR && (" " + norm(y.ex) + " ").indexOf(has) < 0; }).map(function(y){ return [y.ex, y.exEn]; }), "w", x.id);
+      if(e) return e; f = "completa"; }
     if(f === "tocca") return item({ fmt:f, toks:s.toks, ok:s.k, ask:cue, say:x.ex, en:x.exEn }, "w", [x.id]);
     var cap = /^[A-ZÀ-Ý]/.test(s.word), opts = [s.word].concat(others(x, 2, function(y){ return norm(x.ex).indexOf(norm(y.it)) < 0; }).map(function(y){ var w = y.form && !/\s/.test(y.form) ? y.form.toLowerCase() : K.bare(y.it); return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; }));
     return item(f === "ascolta" ? { fmt:f, line:x.ex, before:s.before, after:s.after, answer:s.word, options:mix(opts), en:x.exEn } : { fmt:f, before:s.before, after:s.after, answer:s.word, options:mix(opts), cue:cue, say:x.ex, en:x.exEn }, "w", [x.id]);
@@ -105,7 +123,10 @@ function chat(ps){ var s = C.SITS.find(function(x){ return x.id === ps[0].sit; }
 function phraseItem(p, stage){
   if(stage === 3) stage = Math.random() < .5 ? 1 : 2;
   if(stage < 1) return p.cue ? reply(p) : about(p);
-  if(stage === 1) return size(p.it) > 2 ? order(p) : p.cue ? when(p) : about(p);
+  if(stage === 1){ var n = size(p.it), can = [n > 2 ? order(p) : p.cue ? when(p) : about(p)];
+    if(n <= HEAR) can.push(hear(p.it, p.en, wrongs(p, 40).map(function(q){ return [q.it, q.en]; }), "p", p.id));
+    if(n > 2 && n <= BUILD) can.push(rebuild(p.it, p.en, "p", p.id));
+    return mix(can.filter(Boolean))[0]; }
   return write(p);
 }
 

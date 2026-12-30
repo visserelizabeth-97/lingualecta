@@ -278,55 +278,59 @@ var ss=E(we());
 /* ===== Practise: a round of 10 questions =====
    Which questions: app/round.js. What the learner knows: lessons/shared/ll-know.js. The last page: lessons/shared/ll-progress.js.
    Here is only how the questions look and work. The formats:
-   abbina {pairs:[[it,en,id]],order} · scegli {term, tk | line, lineEn | ask, options, answer, say, note:[it,en]} · ascolta {line,before,after,answer,options,en} · completa {before,after,answer,options,cue,say,en}
-   tocca {toks,ok,ask,say,en} · scrivi {before,after,answer,alt,cue,ask,say,en,showEn} · ordina {tiles,target,head,say} · errore {toks,ok,fix,en} · chat {turns:[{fox:{it,en},opts:[{it,en,ok}]}],end} */
+   abbina {pairs:[[it,en,id]],order} · scegli {term, tk | line, lineEn | ask, options, answer, say, note:[it,en]} · ascolta {line,before,after,answer,options,en} · senti {line,options,answer}: only the sound, choose what it means · completa {before,after,answer,options,cue,say,en}
+   tocca {toks,ok,ask,say,en} · scrivi {before,after,answer,alt,cue,ask,say,en,showEn} · ordina {tiles,target,head,say} · componi {tiles,target,line,say,en}: ordina with only the sound · errore {toks,ok,fix,en} · chat {turns:[{fox:{it,en},opts:[{it,en,ok}]}],end} */
 var pqNorm=LLRound.norm,pqFlat=t=>pqNorm(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 var pqSay=(t,r)=>{try{xe(t,r||.85)}catch{}};
 /* Italian you can tap: every word opens its little card (a word without a meaning is plain text). Never before the answer when the meaning would give it away */
 var pqTap=(t,k)=>t?(0,pi.jsx)(ph,{text:String(t),id:"pq",className:"pron"},k):null;
-var PQ_LABEL={abbina:"Abbina le coppie",ascolta:"Ascolta e scegli",completa:"Completa la frase",tocca:"Tocca la parola",scrivi:"Scrivi la parola",ordina:"Metti in ordine",errore:"Trova l'errore",scegli:"Scegli la risposta",chat:"Parla con la volpe"};
+var PQ_LABEL={abbina:"Abbina le coppie",ascolta:"Ascolta e scegli",senti:"Ascolta e scegli",componi:"Ascolta e ordina",completa:"Completa la frase",tocca:"Tocca la parola",scrivi:"Scrivi la parola",ordina:"Metti in ordine",errore:"Trova l'errore",scegli:"Scegli la risposta",chat:"Parla con la volpe"};
 function PQRound({items:r,title,onRestart,onClose}){
- let[v,setV]=(0,vn.useState)(0),[res,setRes]=(0,vn.useState)({}),[en,setEn]=(0,vn.useState)(!1),[was]=(0,vn.useState)(()=>LLKnow.snap());
+ let[v,setV]=(0,vn.useState)(0),[res,setRes]=(0,vn.useState)({}),[en,setEn]=(0,vn.useState)(!1),[was]=(0,vn.useState)(()=>LLKnow.snap()),[mute,setMute]=(0,vn.useState)(!1);
  if(v>=r.length)return(0,pi.jsx)(PQEnd,{r,res,was,title,onRestart,onClose});
  let it=r[v],x=res[it.id];
- /* skipped ("I can't listen right now") counts for nothing */
- let done=(ok,detail,skipped)=>{if(x)return;setRes({...res,[it.id]:{ok:!!ok,skipped:!!skipped}});if(!skipped)LLRound.answer(r,it,!!ok,detail)};
+ let done=(ok,detail)=>{if(x)return;setRes({...res,[it.id]:{ok:!!ok}});LLRound.answer(r,it,!!ok,detail)};
  let next=()=>{if(v+1===r.length){LLKnow.round(1);LLKnow.today()}setV(v+1)};
- let C={abbina:PQMatch,tocca:PQTocca,scrivi:PQWrite,ordina:PQOrder,errore:PQError,chat:PQChat}[it.fmt]||PQChoice,sayAll=it.say||(x?it.line:"");
+ let C={abbina:PQMatch,tocca:PQTocca,scrivi:PQWrite,ordina:PQOrder,componi:PQOrder,errore:PQError,chat:PQChat}[it.fmt]||PQChoice,sayAll=it.say||(x?it.line:"");
  return LLh("div",{className:"pq"+(en?" en":"")},
   LLh("div",{className:"pq-top"},LLh("span",{className:"pq-k"},title," · ",PQ_LABEL[it.fmt]),LLh("span",{className:"pq-n"},v+1," / ",r.length)),
   LLh("div",{className:"pq-bar","aria-hidden":"true"},LLh("i",{style:{width:`${100*(v+(x?1:0))/r.length}%`}})),
   LLh("div",{className:"pq-tools"},sayAll&&(x||pqHearable(it))&&LLh("button",{type:"button",className:"pq-chip icon","aria-label":"Listen",onClick:()=>pqSay(sayAll)},LLic("sound",16,2)),LLh("button",{type:"button",className:"pq-chip"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN")),
-  (0,pi.jsx)(C,{it,x,done,en},it.id),
+  (0,pi.jsx)(C,{it,x,done,en,mute,onMute:()=>setMute(!0)},it.id),
   x&&LLh("button",{type:"button",className:"pq-cta",onClick:next,autoFocus:!0},v+1<r.length?"Continua":"See how it went"))}
 /* the sound button before the answer: only when the sound does not give the answer away */
 function pqHearable(it){return it.fmt==="tocca"||it.fmt==="scegli"&&!!it.term&&it.tk!=="Come si dice"}
 /* the last page: the fox, three bars and what was mastered. After three rounds on one day it is enough, but nothing stops you */
 function PQEnd({r,res,was,title,onRestart,onClose}){let box=(0,vn.useRef)(null);
- (0,vn.useEffect)(()=>{let n=r.filter(x=>!res[x.id].skipped).length,got=r.filter(x=>res[x.id].ok).length,full=LLKnow.round()>=3,again=["Another round",onRestart],stop=[full?"Done":"Close",onClose];
-  let page=LLProgress.page({was,kind:title,base:"images/",say:(n?`${got} of ${n} right!`:"See you next time!")+(full?"<small>Enough for today. See you tomorrow!</small>":got<n?"<small>The others come back soon.</small>":""),main:full?stop:again,other:full?again:stop,speak:pqSay});
+ (0,vn.useEffect)(()=>{let n=r.length,got=r.filter(x=>res[x.id].ok).length,full=LLKnow.round()>=3,again=["Another round",onRestart],stop=[full?"Done":"Close",onClose];
+  let page=LLProgress.page({was,kind:title,base:"images/",say:`${got} of ${n} right!`+(full?"<small>Enough for today. See you tomorrow!</small>":got<n?"<small>The others come back soon.</small>":""),main:full?stop:again,other:full?again:stop,speak:pqSay});
   box.current.replaceChildren(page)},[]);
  return LLh("div",{ref:box,className:"pq-last"})}
-function PQFb({x,it,good,bad,line,lineEn}){if(!x)return null;return LLh("div",{className:"pq-fb "+(x.skipped?"skip":x.ok?"good":"bad")},LLh("b",null,x.skipped?"Nessun problema!":x.ok?(good||"Giusto!"):(bad||"Quasi!")),line&&LLh("p",{lang:"it"},pqTap(line)),lineEn&&LLh("p",{className:"pq-en2"},lineEn))}
+function PQFb({x,it,good,bad,line,lineEn}){if(!x)return null;return LLh("div",{className:"pq-fb "+(x.ok?"good":"bad")},LLh("b",null,x.ok?(good||"Giusto!"):(bad||"Quasi!")),line&&LLh("p",{lang:"it"},pqTap(line)),lineEn&&LLh("p",{className:"pq-en2"},lineEn))}
 function PQSent({before,after,fill,state,cue}){return LLh("p",{className:"pq-sent",lang:"it"},pqTap(before),before?" ":"",LLh("span",{className:"pq-blank "+(state||"")},fill?pqTap(fill):" "),after?(/^[.,!?;:]/.test(after)?"":" "):"",pqTap(after),cue&&LLh("span",{className:"pq-cue"}," (",cue,")"))}
 /* somebody says something: the same bubble as in the talks with the fox */
 function PQBubble({it,en,show}){let[open,setOpen]=(0,vn.useState)(!1);return LLh("div",{className:"pq-cfox"},(0,pi.jsx)(Pe,{size:40,expression:"sly"}),LLh("div",{className:"pq-cb fox",lang:"it",onClick:ev=>{let w=ev.target.closest(".w");setOpen(w?!0:!open);w||pqSay(it)}},pqTap(it),(open||show)&&LLh("span",{className:"pq-cen"},en)))}
-/* pick one: Completa, Ascolta e scegli, Scegli */
+/* the big sound button of everything you do by ear, with a slow one */
+function PQPlay({line}){return LLh("div",{className:"pq-play"},LLh("button",{type:"button",className:"pq-playbig","aria-label":"Play",onClick:()=>pqSay(line,.85)},LLic("sound",40,2)),LLh("button",{type:"button",className:"pq-playslow",onClick:()=>pqSay(line,.55)},"slow"))}
+/* "I can't listen right now": the same question with text, and so for the rest of the round (mute). ascolta and componi then show the English, senti the Italian */
+function PQMute({onMute}){return LLh("button",{type:"button",className:"showans",onClick:()=>{try{speechSynthesis.cancel()}catch{}onMute()}},"I can't listen right now")}
+/* pick one: Completa, Ascolta e scegli (a word, or what it means), Scegli */
 /* the card with what to translate, find or say (ll-ask.css, the same in lessons and scenes) */
 function PQAsk({it,label,icon,lang,children}){return LLh("div",{className:"askc","data-k":it.type},LLh("span",{className:"askl "+(icon||"")},label||"Translate"),LLh("b",{lang:lang||"en"},children))}
-function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt==="ascolta",sc=it.fmt==="scegli",talk=sc&&it.line,first=sc&&it.first;
+function PQChoice({it,x,done,en,mute,onMute}){let[pk,setPk]=(0,vn.useState)(null),ear=it.fmt==="senti",byEar=ear||it.fmt==="ascolta",lis=byEar&&!mute,sc=it.fmt==="scegli"||ear,talk=sc&&!ear&&it.line,first=sc&&it.first;
  (0,vn.useEffect)(()=>{let t=lis||talk?it.line:first?it.term:"";if(t){let k=setTimeout(()=>pqSay(t,.85),350);return()=>clearTimeout(k)}},[it.id]);
  let pick=o=>{if(x)return;setPk(o);done(o===it.answer);pqSay(it.say||it.line)};
- let st=o=>!x?"":o===it.answer?"right":o===pk?"wrong":"dim",full=it.before!==void 0,itOpts=!it.term||!!it.tk;
+ let st=o=>!x?"":o===it.answer?"right":o===pk?"wrong":"dim",full=it.before!==void 0,itOpts=!ear&&(!it.term||!!it.tk);
  return LLh("div",{className:"pq-body"},
-  lis&&LLh("div",{className:"pq-play"},LLh("button",{type:"button",className:"pq-playbig","aria-label":"Play",onClick:()=>pqSay(it.line,.85)},LLic("sound",40,2)),LLh("button",{type:"button",className:"pq-playslow",onClick:()=>pqSay(it.line,.55)},"slow")),
+  lis&&(0,pi.jsx)(PQPlay,{line:it.line}),
+  ear&&(mute?(0,pi.jsx)(PQAsk,{it,lang:"it",children:x?pqTap(it.line):it.line}):LLh("h3",{className:"pq-h"},"What do you hear?")),
   talk&&(0,pi.jsx)(PQBubble,{it:it.line,en:it.lineEn,show:en}),
   it.term?(0,pi.jsx)(PQAsk,{it,label:it.tk==="when"?"When do you say this?":"",icon:it.tk==="when"?"when":"",lang:it.tk==="en"?"en":"it",children:x&&it.tk!=="en"?pqTap(it.term):it.term}):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
   full&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
-  (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
+  (en||x||byEar&&mute)&&it.en&&LLh("p",{className:"pq-en2 show"},it.en),
   LLh("div",{className:"pq-opts"+(sc?" col":"")},it.options.map((o,k)=>LLh(x?"div":"button",{key:o+k,type:x?void 0:"button",className:"pq-opt "+st(o),onClick:x?void 0:()=>pick(o)},sc&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term&&!it.tk?"":"ABC"[k]),x&&itOpts?pqTap(o):o))),
-  lis&&!x&&LLh("button",{type:"button",className:"showans",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
-  (0,pi.jsx)(PQFb,{x,it,line:it.note&&it.note[0],lineEn:it.note&&it.note[1]}))}
+  lis&&!x&&(0,pi.jsx)(PQMute,{onMute}),
+  (0,pi.jsx)(PQFb,{x,it,line:ear?!mute&&it.line:it.note&&it.note[0],lineEn:it.note&&it.note[1]}))}
 /* Abbina le coppie */
 function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(0,vn.useState)([]),[bad,setBad]=(0,vn.useState)(null),[miss,setMiss]=(0,vn.useState)({});
  let tap=(side,k)=>{if(x||ok.includes(k))return;setBad(null);if(!sel||sel.side===side){setSel({side,k});side==="it"&&pqSay(it.pairs[k][0]);return}
@@ -355,15 +359,19 @@ function PQWrite({it,x,done,en}){let[val,setVal]=(0,vn.useState)(""),[acc,setAcc
   LLh("form",{className:"pq-write",onSubmit:k=>{k.preventDefault();check()}},LLh("input",{className:"pq-input"+(x?x.ok?" ok":" no":""),lang:"it",value:val,disabled:!!x,autoComplete:"off",autoCapitalize:"off",spellCheck:!1,"aria-label":"Your answer",placeholder:"Scrivi qui…",onChange:k=>setVal(k.target.value)}),!x&&LLh("button",{className:"pq-cta small",disabled:!val.trim()},"Controlla")),
   !x&&LLh("button",{type:"button",className:"showans",onClick:()=>{setShown(!0);end(!1)}},"Show the answer"),
   (0,pi.jsx)(PQFb,{x,it,good:acc?"Giusto! Attento all'accento:":"Giusto!",bad:shown?"Ecco la risposta:":"Quasi! La risposta è:",line:x&&(!x.ok||acc)?it.answer:null}))}
-/* Metti in ordine (with wrong tiles) */
-function PQOrder({it,x,done}){let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>({t,k})),[it.id]),[o,setO]=(0,vn.useState)([]),[shown,setShown]=(0,vn.useState)(!1),need=it.target.split(/\s+/).length;
+/* Metti in ordine (with wrong tiles): from the English, or from what you hear (componi) */
+function PQOrder({it,x,done,en,mute,onMute}){let ear=it.fmt==="componi",lis=ear&&!mute;
+ (0,vn.useEffect)(()=>{if(lis){let k=setTimeout(()=>pqSay(it.line),350);return()=>clearTimeout(k)}},[it.id]);
+ let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>({t,k})),[it.id]),[o,setO]=(0,vn.useState)([]),[shown,setShown]=(0,vn.useState)(!1),need=it.target.split(/\s+/).length;
  /* stuck? show the sentence in the right order: it comes back soon */
  let show=()=>{if(x)return;let used=[],n=it.target.split(/\s+/).map(w=>{let k=tiles.findIndex(q=>!used.includes(q.k)&&q.t===w);used.push(k);return k});setO(n);setShown(!0);done(!1);pqSay(it.say)};
- let add=k=>{if(x||o.includes(k)||o.length>=need)return;let n=[...o,k];setO(n);pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say)},350)}};
- return LLh("div",{className:"pq-body"},(0,pi.jsx)(PQAsk,{it,children:it.head}),
+ let add=k=>{if(x||o.includes(k)||o.length>=need)return;let n=[...o,k];setO(n);lis||pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say)},350)}};
+ return LLh("div",{className:"pq-body"},lis?[(0,pi.jsx)(PQPlay,{line:it.line},"p"),LLh("h3",{key:"h",className:"pq-h"},"Build what you hear")]:(0,pi.jsx)(PQAsk,{it,children:it.head||it.en}),
   LLh("div",{className:"pq-line"},o.length?o.map(k=>x?LLh("span",{key:k,className:"pq-tile "+(x.ok?"ok":shown?"":"no")},pqTap(tiles[k].t)):LLh("button",{key:k,type:"button",className:"pq-tile",onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):null),
   LLh("div",{className:"pq-bank"},tiles.map(({t,k})=>LLh("button",{key:k,type:"button",className:"pq-tile"+(o.includes(k)?" ghost":""),disabled:!!x||o.includes(k),onClick:()=>add(k)},t))),
+  lis&&(en||x)&&LLh("p",{className:"pq-en2 show"},it.en),
   !x&&LLh("button",{type:"button",className:"showans",onClick:show},"Show the answer"),
+  lis&&!x&&(0,pi.jsx)(PQMute,{onMute}),
   (0,pi.jsx)(PQFb,{x,it,bad:shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:",line:x?it.target:null}))}
 /* Trova l'errore */
 function PQError({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
