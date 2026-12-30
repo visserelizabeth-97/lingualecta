@@ -104,7 +104,7 @@ function pairs(xs){ return item({ fmt:"abbina", pairs:xs.map(function(x){ return
 /* ---- phrases ---- */
 function noClash(p, q){ return q.id !== p.id && q.en !== p.en && (p.clash || []).indexOf(q.id) < 0 && (q.clash || []).indexOf(p.id) < 0; }
 /* n other phrases that can never be a good answer too */
-function wrongs(p, n, ok){ var out = [], met = mix(K.list("p")).filter(function(q){ return q.sit !== "day"; }), all = mix(Object.keys(C.P).map(function(i){ return C.P[i]; }).filter(function(q){ return q.sit !== "scene"; })).filter(function(q){ return q.sit !== "day"; });
+function wrongs(p, n, ok){ var out = [], met = mix(K.list("p")).filter(function(q){ return !/^(day|story)$/.test(q.sit); }), all = mix(Object.keys(C.P).map(function(i){ return C.P[i]; }).filter(function(q){ return !/^(day|story|scene)$/.test(q.sit); }));
   met.concat(all).forEach(function(q){ if(out.length < n && q.it && noClash(p, q) && out.every(function(z){ return z.id !== q.id && z.en !== q.en; }) && (!ok || ok(q))) out.push(q); }); return out; }
 function about(p, part){ return item({ fmt:"scegli", part:part, term:p.it, options:mix([p.en].concat(wrongs(p, 2).map(function(q){ return q.en; }))), answer:p.en, say:p.it }, "p", [p.id]); }
 function reply(p){ return item({ fmt:"scegli", line:p.cue[0], lineEn:p.cue[1], options:mix([p.it].concat(wrongs(p, 2).map(function(q){ return q.it; }))), answer:p.it, say:p.it, en:p.en }, "p", [p.id]); }

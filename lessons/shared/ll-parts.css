@@ -4,6 +4,13 @@
 /* ---------- a word you can tap ---------- */
 .w{border-radius:4px;transition:background .15s;cursor:pointer}
 .w:active,.w.hl{background:rgba(127,184,207,.35)}
+/* a useful phrase in a story, and its card. Green is phrases */
+.uph{cursor:pointer;border-bottom:2px solid #7fb08d;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.uph:active{background:#e7f4ea}.uph:focus-visible{outline:2px solid #2f7a4a;outline-offset:3px;border-radius:4px}
+.phk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2f7a4a;margin-bottom:4px}
+.phw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.phw span{display:flex;flex-direction:column;background:#eef5ee;border-radius:10px;padding:6px 10px}.phw b{font-size:15px;font-weight:600}.phw small{font-size:13px;color:#7a6d60}
+.sheet .sbtn.phadd{min-height:44px;background:#2f7a4a;border-color:#2f7a4a;color:#fff}.sheet .sbtn.phadd.on{background:#e7f4ea;border-color:#b9d8c1;color:#2f7a4a}
 
 /* ---------- the card of a word ---------- */
 @keyframes fadein{to{opacity:1}}

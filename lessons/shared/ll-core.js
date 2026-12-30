@@ -3,6 +3,10 @@
             One word per line, in groups:  # name of the group|level
    PHRASES  the everyday phrases:  phrase|English|what somebody says before it|its English|the meaning of every word, with ; between them
             In situations:  # id|name|English|who talks to you|how it ends|its English
+   STORY    useful phrases from the stories, per course:  # course  and then  phrase|English|the meaning of every word
+            In the lesson they have a thin green line. A learner gets one only by tapping "+ Phrase", never by itself.
+            Where the line stands: phrases:[["costa poco", "Costa poco."]] in the lesson (course.js): the words in the story, and the phrase.
+            It may also be one of the PHRASES ("Piano piano."): then it does not stand here
    DAY      the phrases of the day, only for the Italian page:  phrase|English|the meaning of every word|(a note: who you can say it to)
             Never one of the PHRASES or of a scene. In two lists: lively, and funny (jokes, teasing, insults). Every third day is a funny one,
             so for every funny phrase there are two lively ones. An insult always has a note, and nothing vulgar. check.py watches this
@@ -407,6 +411,12 @@ Costa un occhio della testa.|It costs an arm and a leg.|Quanto costa questa bors
 Ho una fame da lupo!|I'm starving!|Hai fame?|Are you hungry?|I have;a;hunger;like a;wolf
 Chi dorme non piglia pesci.|The early bird catches the worm.|Uffa, mi sono svegliato alle undici…|Ugh, I woke up at eleven…|who;sleeps;not;catches;fish
 Dai, andiamo!|Come on, let's go!|Il film comincia tra cinque minuti!|The film starts in five minutes!|come on;let's go
+`, STORY = `
+# pizza
+Costa poco.|It's cheap.|it costs;little
+Attenzione!|Careful!|attention
+Mi piace di più.|I like it better.|to me;it pleases;of;more
+La pizza è pronta!|The pizza is ready!|the;pizza;is;ready
 `, DAY = `
 # lively
 Che figata!|So cool!|what a;cool thing|Slang, among friends.
@@ -527,12 +537,14 @@ var W = {}; ALL.forEach(function(w){ W[w.id] = w; });
 var S = groups(PHRASES).map(function(g){ var h = g.head; return { id:h[0], it:h[1], en:h[2], who:h[3], end:{ it:h[4], en:h[5] }, extra:h[0] === "espressioni",
   ph:g.list.map(function(p){ var m = p[4].split(";"); return { id:"p:" + p[0], it:p[0], en:p[1], cue:[p[2], p[3]], sit:h[0], w:p[0].split(" ").map(function(t, i){ return [t, m[i]]; }) }; }) }; });
 var P = {}; S.forEach(function(s){ s.ph.forEach(function(p){ P[p.id] = p; p.clash = []; }); });
+var T = {}; groups(STORY).forEach(function(g){ T[g.head[0]] = g.list.map(function(p){ var m = p[2].split(";"), i = "p:" + p[0]; if(P[i]) throw "STORY: already one of the phrases " + i;
+  return P[i] = { id:i, it:p[0], en:p[1], sit:"story", clash:[], w:p[0].split(" ").map(function(t, n){ return [t, m[n]]; }) }; }); });
 /* only somebody who saves a phrase of the day gets it in Practise */
 var D = {}; groups(DAY).forEach(function(g){ D[g.head[0]] = g.list.map(function(p){ var m = p[2].split(";"), i = "p:" + p[0]; if(P[i]) throw "DAY: already one of the phrases " + i;
   return P[i] = { id:i, it:p[0], en:p[1], note:p[3] || "", sit:"day", clash:[], w:p[0].split(" ").map(function(t, n){ return [t, m[n]]; }) }; }); });
 /* n = the number of the day: lively, lively, funny */
 function ofDay(n){ var k = Math.floor(n / 3), r = n % 3; return r === 2 ? D.funny[k % D.funny.length] : D.lively[(k * 2 + r) % D.lively.length]; }
 CLASH.trim().split("\n").forEach(function(l){ var L = l.split(";").map(function(x){ return "p:" + x; }); L.forEach(function(i){ if(!P[i]) throw "CLASH: no phrase " + i; L.forEach(function(j){ if(j !== i && P[i].clash.indexOf(j) < 0) P[i].clash.push(j); }); }); });
-/* GROUPS and WORDS: the common words. SITS: the situations with their phrases; the last one (extra) comes only after the others. DAY: the phrases of the day, in no other list */
-window.LLCore = { GROUPS:G, WORDS:ALL, W:W, SITS:S, P:P, DAY:D, ofDay:ofDay };
+/* GROUPS and WORDS: the common words. SITS: the situations with their phrases; the last one (extra) comes only after the others. STORY: those of the stories, per course. DAY: the phrases of the day, in no other list */
+window.LLCore = { GROUPS:G, WORDS:ALL, W:W, SITS:S, P:P, STORY:T, DAY:D, ofDay:ofDay };
 })();

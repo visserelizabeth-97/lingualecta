@@ -46,7 +46,8 @@ const LESSONS = {
   portafoglio: {
   meta: { id:"portafoglio", n:1, it:"Pizza a portafoglio", en:"Street pizza in old Naples", key:"lingualecta:pizza:portafoglio:v1",
   hero:"coverPortafoglio", nextId:"pomodoro", spotPhoto:"venditore" },
-  warm: [
+  phrases: [["costa poco", "Costa poco."]],
+    warm: [
   { it:"la pizza", en:"pizza", c:["#d9663f","#a8432a","#86331f"] },
   { it:"il venditore", en:"the seller", c:["#3f7fa3","#1d4a6b","#163a55"] },
   { it:"il portafoglio", en:"the wallet", c:["#8a5a32","#6b4224","#53331c"] },
@@ -125,7 +126,8 @@ const LESSONS = {
 pomodoro: {
   meta: { id:"pomodoro", n:2, it:"Il pomodoro arriva dall'America", en:"The tomato comes from America", key:"lingualecta:pizza:pomodoro:v1",
     hero:"sanmarzano", nextId:"margherita", spotPhoto:"sanmarzano" },
-  warm: [
+  phrases: [["piano piano", "Piano piano."], ["attenzione", "Attenzione!"]],
+    warm: [
     { it:"il pomodoro", en:"the tomato", c:["#d9463b","#a82f26","#86251e"] },
     { it:"la pianta", en:"the plant", c:["#6f9a3e","#4b7128","#3a581f"] },
     { it:"il veleno", en:"the poison", c:["#7a5aa6","#563c7d","#432f61"] },
@@ -195,7 +197,8 @@ pomodoro: {
 margherita: {
   meta: { id:"margherita", n:3, it:"La Margherita", en:"A pizza for the queen?", key:"lingualecta:pizza:margherita:v1",
     hero:"margherita", nextId:"forno", spotPhoto:"margherita" },
-  warm: [
+  phrases: [["piace di più", "Mi piace di più."]],
+    warm: [
     { it:"la regina", en:"the queen", c:["#7a5aa6","#563c7d","#432f61"] },
     { it:"il re", en:"the king", c:["#3f7fa3","#1d4a6b","#163a55"] },
     { it:"la bandiera", en:"the flag", c:["#3d8a52","#286b3a","#1f532d"] },
@@ -281,7 +284,8 @@ margherita: {
 forno: {
   meta: { id:"forno", n:4, it:"Facciamo la pizza", en:"Let's make a pizza", key:"lingualecta:pizza:forno:v1", last:true,
     hero:"forno", spotPhoto:"forno" },
-  warm: [
+  phrases: [["la pizza è pronta", "La pizza è pronta!"]],
+    warm: [
     { it:"la farina", en:"flour", c:["#d3a656","#a77a2c","#86601f"] },
     { it:"l'impasto", en:"the dough", c:["#e0a93a","#b47d1d","#8f6214"] },
     { it:"il forno", en:"the oven", c:["#b5532e","#8c3a1d","#6e2d16"] },

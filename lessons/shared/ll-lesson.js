@@ -119,9 +119,18 @@ function words(text){
   }
   return out + esc(text.slice(i));
 }
+/* useful phrases of the story: a thin green line under the words, the first time they stand in the story or in what the fox says. A tap opens the card (phraseSheet in ll-parts.js) */
+function storyWords(it){
+  const L = (LESSONS[LESSON.id].phrases || []).map(([part, ph])=>{ const has = t=>t.toLowerCase().indexOf(part.toLowerCase());
+    const first = STEPS.flatMap(s=>s.type==="story" ? s.blocks : []).find(b=>(b.k==="p" || b.k==="fox") && has(b.it) >= 0);
+    return first && first.it===it ? [has(it), part.length, ph] : null; }).filter(Boolean).sort((a, b)=>a[0]-b[0]);
+  let out = "", i = 0;
+  L.forEach(([at, n, ph])=>{ out += words(it.slice(i, at)) + `<span class="uph" role="button" tabindex="0" aria-label="${esc(ph)} Useful phrase" data-ph="${esc(ph)}">${words(it.slice(at, at + n))}</span>`; i = at + n; });
+  return out + words(it.slice(i));
+}
 function para(it, en){
   return `<div class="para">
-    <p class="p" data-say="${esc(it)}">${words(it)}</p>
+    <p class="p" data-say="${esc(it)}">${storyWords(it)}</p>
     <p class="en">${esc(en)}</p></div>`;
 }
 /* one Listen and one EN button for the whole page */
@@ -135,7 +144,7 @@ function spots(){
     <p class="spotcap">Foto: <a href="${p.url}" target="_blank" rel="noopener">${esc(p.credit)}</a></p>`;
 }
 function fox(it, en){
-  return `<div class="foxrow"><img class="foximg" src="${FOX_SRC}" alt="La volpe di LinguaLecta"><div class="bubble"><div class="bt" data-say="${esc(it)}">${words(it)}</div><p class="en">${esc(en)}</p></div></div>`;
+  return `<div class="foxrow"><img class="foximg" src="${FOX_SRC}" alt="La volpe di LinguaLecta"><div class="bubble"><div class="bt" data-say="${esc(it)}">${storyWords(it)}</div><p class="en">${esc(en)}</p></div></div>`;
 }
 
 /* ============================================================

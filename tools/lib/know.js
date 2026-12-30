@@ -37,7 +37,8 @@ if(new Set(LLCore.WORDS.map(function(w){ return w.id; })).size !== LLCore.WORDS.
 LLCore.SITS.forEach(function(s){ if(!s.extra && s.ph.length !== 8) bad.push([s.id, "a situation has 8 phrases"]); s.ph.forEach(function(p){ if(p.w.some(function(w){ return !w[1]; }) || !p.cue[1]) bad.push([p.it, "a word has no meaning, or there is no question before it"]); }); });
 /* the phrases of the day: their own list, two lively ones for every funny one, every third day funny */
 var D = LLCore.DAY, dayAll = D.lively.concat(D.funny), flat = function(t){ return t.toLowerCase().replace(/[^a-zà-ÿ ]/g, "").trim(); }, learn = {}, seen = {};
-LLCore.SITS.forEach(function(s){ s.ph.forEach(function(p){ learn[flat(p.it)] = learn[p.en] = 1; }); }); Object.keys(LLScenes.PHRASES).forEach(function(t){ learn[flat(t)] = 1; });
+LLCore.SITS.forEach(function(s){ s.ph.forEach(function(p){ learn[flat(p.it)] = learn[p.en] = 1; }); }); Object.keys(LLCore.STORY).forEach(function(c){ LLCore.STORY[c].forEach(function(p){ if(learn[p.en]) bad.push([p.it, "another phrase has the same English"]); learn[flat(p.it)] = learn[p.en] = 1; if(p.w.some(function(w){ return !w[1]; })) bad.push([p.it, "a word of a useful phrase has no meaning"]); }); });
+Object.keys(LLScenes.PHRASES).forEach(function(t){ learn[flat(t)] = 1; });
 if(D.lively.length !== 2 * D.funny.length) bad.push(["phrases of the day", D.lively.length + " lively and " + D.funny.length + " funny: it has to be two to one"]);
 dayAll.forEach(function(p){ var k = flat(p.it); if(learn[k] || learn[p.en]) bad.push([p.it, "a phrase of the day is never one of the phrases to learn or of a scene, also not with the same English"]); if(seen[k] || seen[p.en]) bad.push([p.it, "twice in the phrases of the day"]); seen[k] = seen[p.en] = 1;
   if(!p.en || p.w.some(function(w){ return !w[1]; })) bad.push([p.it, "a word of a phrase of the day has no meaning"]); });
