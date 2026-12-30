@@ -29,7 +29,7 @@
 .sheet .tseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.16)}
 /* verb forms: one line per person, Italian on the left, English on the right */
 .sheet .vlist{display:flex;flex-direction:column;margin-top:4px}
-.sheet .vrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:center;min-height:46px;padding:8px 12px;border:0;border-bottom:1px solid #efe6d8;background:none;text-align:left;color:var(--ink)}
+.sheet .vrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:center;min-height:46px;padding:8px 12px;border:0;border-bottom:1px solid #efe6d8;background:none;text-align:left;color:var(--ink);border-radius:0}
 .sheet .vrow:last-child{border-bottom:0}
 .sheet .vr-it{display:grid;grid-template-columns:50px minmax(0,1fr);align-items:baseline}
 .sheet .vrow small{font-size:14px;color:var(--muted)}

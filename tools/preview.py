@@ -74,7 +74,7 @@ def js(u):
         t = '\n'.join('</script><script>' + rd(f) for f in sorted(os.listdir(root + '/scenes')) if f.endswith('.js') and f'src="{f}"' not in rd('index.html')) + '</script><script>' + t; return t
     return t.replace('</script', '<\\/script')
 later = {os.path.relpath(f, root + '/app')[:-3]: js(os.path.relpath(f, root)) for f in glob.glob(root + '/app/dictionary.js') + glob.glob(root + '/app/practice.js')} if what == 'app' else {}
-if later: later['words'] = js('lessons/shared/ll-words.js').replace('const GLOSS', 'var GLOSS', 1).replace('const LEMMA', 'var LEMMA', 1)   # eval keeps a const to itself
+if later: later['words'] = re.sub(r'(?m)^const ', 'var ', js('lessons/shared/ll-words.js'))   # eval keeps a const to itself
 h = rd(os.path.basename(page)); defer = []
 h = re.sub(r'<link[^>]*(?:googleapis|icon)[^>]*>', '', h)
 h = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: '<style>' + re.sub(r'url\((?!["\']?data)[^)]*\)', 'none', rd(m.group(1))) + '</style>', h)
