@@ -71,7 +71,7 @@ function wordItem(x, stage){
   if(stage < 1) return meaning(x);
   if(stage === 3) stage = Math.random() < .5 ? 1 : 2;
   if(stage === 1){
-    if(!s) return item({ fmt:"scegli", term:plain(x.en), tk:"en", options:mix([x.it].concat(others(x, 2).map(function(y){ return y.it; }))), answer:x.it, say:x.it }, "w", [x.id]);
+    if(!s) return item({ fmt:"scegli", part:"en", term:plain(x.en), tk:"en", options:mix([x.it].concat(others(x, 2).map(function(y){ return y.it; }))), answer:x.it, say:x.it }, "w", [x.id]);
     var can = ["completa"]; if(s.n === 1 && s.toks.length >= 4) can.push("tocca"); if(s.toks.length <= HEAR) can.push("ascolta");
     var f = mix(can)[0];
     if(f === "tocca") return item({ fmt:f, toks:s.toks, ok:s.k, ask:cue, say:x.ex, en:x.exEn }, "w", [x.id]);
@@ -147,6 +147,7 @@ function line(type, o){
   }
   add(4, mix(known.filter(function(x){ return x.n < 3; })));
   add(5, known.filter(function(x){ return x.n > 2; }).sort(function(a, b){ return (a.d || "") < (b.d || "") ? -1 : 1; }));
+  if(o.today) add(5, mix(K.list(type).filter(function(x){ return !rank[x.id] && x.d === t; })));   /* only grammar: rather a step of today again than words and phrases */
   return out.sort(function(a, b){ return a[0] - b[0]; });
 }
 /* the questions for one thing */
@@ -160,7 +161,7 @@ function unit(type, x, step){
 function build(kind, o){
   o = o || {}; kind = kind || "all";
   if(kind.indexOf("gstep:") === 0){ var id = kind.slice(6), step = gramPair(id, K.stage("g:" + id), true); return arrange(step.slice(0, TEN), true); }
-  var only = { words:"w", phrases:"p", grammar:"g" }[kind], Q = { w:line("w", o), p:line("p", o), g:line("g", o) }, used = {}, units = [], n = { w:0, p:0, g:0, all:0 }, bad = 0, easy = 0, typed = 0, typing = 4;
+  var only = { words:"w", phrases:"p", grammar:"g" }[kind], Q = { w:line("w", o), p:line("p", o), g:line("g", { hard:o.hard, today:only === "g" }) }, used = {}, units = [], n = { w:0, p:0, g:0, all:0 }, bad = 0, easy = 0, typed = 0, typing = 4;
   /* take from one line: only the steps up to `max`, at most `share` questions of this kind */
   function take(type, min, max, share, worst){
     Q[type].forEach(function(q){
@@ -179,7 +180,7 @@ function build(kind, o){
     if(kind === "mistakes") ["w", "p", "g"].forEach(function(t){ take(t, 0, 0, TEN, TEN); });
     var worst = kind === "mistakes" ? TEN : only ? TEN : 3;
     each(function(t){ take(t, 0, 1, s[t], worst); }); each(function(t){ take(t, 2, 2, s[t], worst); });
-    each(function(t){ take(t, 0, 1, TEN, worst); }); take("p", 3, 3, only === "w" ? 0 : only ? TEN : 6, worst); if(only !== "p" && only !== "g") take("w", 3, 3, 4, worst); if(only) again();
+    each(function(t){ take(t, 0, 1, TEN, worst); }); if(!only || only === "p") take("p", 3, 3, only ? TEN : 6, worst); if(only !== "p" && only !== "g") take("w", 3, 3, 4, worst); if(only) again();
     each(function(t){ take(t, 0, 4, TEN, worst); }); typing = TEN; each(function(t){ take(t, 0, 5, TEN, TEN); }); }
   /* only words: a new word comes back in its sentence, instead of ever more new words */
   function again(){ if(only !== "w") return; units.slice().forEach(function(u){ if(n.all >= TEN || K.stage(u.x.id) > 0 || u.items.length > 1) return; u.items.push(Object.assign(wordItem(u.x, 1), { again:true })); n.all++; }); }
