@@ -33,3 +33,5 @@
 @keyframes tlgrow{from{transform:scaleX(0)}to{transform:none}}
 .tlr-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
 .walker.lit svg{filter:brightness(.6) saturate(.85) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+/* the timeline of lesson 1: text follows right below it */
+.lv-say{margin-bottom:22px}

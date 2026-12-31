@@ -2,7 +2,7 @@
    When to use which, and how to write them: docs/visuals.md. Go through that whole list before you write a lesson.
    Each is a piece of a story step: { k:"quote", … }. Drawings (art, big, one) are names in FIG of the course, or an <svg> itself. Loaded after ll-lesson.js, before course.js. */
 const LV = new Map();   /* what the learner did in a card: [its number on the page, the stage it is at, what was tapped] */
-const lvOf = b => { if(!LV.has(b)) LV.set(b, { id:"lv"+LV.size, at:0, seen:{} }); return LV.get(b); };
+const lvOf = b => { if(!LV.has(b)) LV.set(b, { id:"lv"+LV.size, at:b.open || 0, seen:{} }); return LV.get(b); };
 const lvBlock = id => { for(const [b, s] of LV) if(s.id===id) return [b, s]; return []; };
 const lvArt = a => !a ? "" : a[0]==="<" ? a : typeof FIG[a]==="function" ? FIG[a]() : FIG[a] || "";
 const lvText = (it, en) => `<p class="p" data-say="${esc(it)}">${words(it)}</p><p class="en">${esc(en)}</p>`;
@@ -78,7 +78,8 @@ function lvGo(id, i){ const [b, s] = lvBlock(id); s.at = i; lvTap(); lvDraw(b); 
 /* ---------- time ----------
    moments:  { k:"time", items:[{ t:"1748", it, en, art, hot:1 (the one it is about) }] }
    stages:   { k:"stages", look:"parade", items:[{ t:"1950", name, it, en, art }] }   pictures next to each other, tap one
-             { k:"stages", look:"long", ends:["600 a.C.", "Oggi"], items:[{ t:"1669 anni", when:"79–1748", n:1669, c:"#b5532e", name, it, en, art }] }   also shows how long each stage was: n = the years */
+             { k:"stages", look:"long", ends:["600 a.C.", "Oggi"], items:[{ t:"1669 anni", when:"79–1748", n:1669, c:"#b5532e", name, it, en, art }] }   also shows how long each stage was: n = the years
+   open:1 = the second one is open at the start (without it: the first) */
 BLOCKS.time = b => `<ol class="lv-time${b.items.some(t=>t.art) ? "" : " bare"}">${b.items.map(t=>`<li${t.hot ? ' class="hot"' : ""}><span class="lv-dot">${lvArt(t.art)}</span><div><b>${words(t.t)}</b><p data-say="${esc(t.it)}">${words(t.it)}</p><p class="en">${esc(t.en)}</p></div></li>`).join("")}</ol>`;
 const LVC = ["#ecd9b8", "#d9e0c4", "#f0d5d0", "#e6cfa6", "#cfe0e6"];
 BLOCKS.stages = b => { const s = lvOf(b), A = b.items, a = A[s.at], long = b.look==="long";

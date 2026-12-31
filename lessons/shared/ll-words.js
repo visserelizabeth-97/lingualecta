@@ -178,7 +178,7 @@ const GLOSS = {
   "ingresso":"entrance", "inizio":"beginning", "insetto":"insect", "insieme":"together", "institute":"institute (English; Roslin Institute)", "insulti":"insults",
   "intanto":"meanwhile", "intatto":"intact", "intelligenti":"clever", "intera":"whole, entire", "interi":"whole", "intorno":"around",
   "invece":"instead, on the other hand", "inventa":"invents (inventare)", "inventata":"invented", "inventato":"invented (inventare)", "inventore":"inventor",
-  "inverno":"winter", "io":"I", "is":"(English: è)", "isola":"island", "italia":"Italy", "italiana":"Italian", "italiane":"Italian", "italiani":"Italians",
+  "inverno":"winter", "io":"I", "ippopotami":"hippos", "is":"(English: è)", "isola":"island", "italia":"Italy", "italiana":"Italian", "italiane":"Italian", "italiani":"Italians",
   "italiano":"Italian", "ivrea":"Ivrea (a town in Piedmont)", "james":"James (a name)", "jansen":"Jansen (a name)", "jefferson":"Jefferson",
   "jeffersonii":"jeffersonii (named after Jefferson)", "jennifer":"Jennifer (a name)", "jiankui":"Jiankui (a Chinese name)",
   "juan":"Juan (San Juan, a city in Puerto Rico)", "karl":"Karl (a name)", "khaleesi":"Khaleesi (a name from Game of Thrones)", "kiran":"Kiran (a name)",
