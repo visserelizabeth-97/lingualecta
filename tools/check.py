@@ -75,6 +75,9 @@ def cards(c, d):
             for x in b:
                 if re.search(r'\b(tocca|clicca|premi|trascina|scorri) (?!a |ai |al |alla )', x.get('it') or '', re.I): err(f'{c}/{i}', f"a text explains a button: «{x['it']}»")
 
+# the user asked for more than half here (31 Dec 2026)
+MORE_MAX = {'animali-era-glaciale': 3}
+
 def visuals(c, d):
     """docs/visuals.md: Read more in at least 1 lesson and at most half of them, the right length, and every photo there"""
     more = set()
@@ -91,7 +94,7 @@ def visuals(c, d):
                     if not lo <= n <= hi and '___' not in str(x): err(f'{c}/{i}', f"{'Read more' if x['k'] == 'more' else 'Meet'}: {n} Italian words, it should be {lo} to {hi}")
                 if x['k'] == 'more': more.add(i)
     if not more: err(c, 'no lesson with Read more: at least 1 per course (docs/visuals.md)')
-    if len(more) > len(d['lessons']) / 2: err(c, f"Read more in {len(more)} of {len(d['lessons'])} lessons: at most half (docs/visuals.md)")
+    if len(more) > MORE_MAX.get(c, len(d['lessons']) / 2): err(c, f"Read more in {len(more)} of {len(d['lessons'])} lessons: at most half (docs/visuals.md)")
 
 def sounds(c, d):
     """Ascolta e abbina: 4 different words that the learner has already read in this lesson"""
