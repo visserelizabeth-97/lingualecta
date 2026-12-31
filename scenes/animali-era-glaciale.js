@@ -41,8 +41,11 @@ SCENES["animali-glaciali/smilodonte"] = { at: "dentist", kind: "doctor", steps: 
 
 /* ---------- after lesson 3: to the park, to see a very slow animal ---------- */
 SCENES["animali-glaciali/bradipo"] = { at: "zoo", kind: "street", steps: [
-  { fmt: "menu", head: "You want to see the sloth eat. Tap the right line.", who: "volpe", line: "Io arrivo alle undici. Prima dormo!", lineEn: "I'll be there at eleven. First I'm going to sleep!", title: "Oggi al parco", ok: 1,
-    lines: [["Il bradipo mangia le foglie", "10:00"], ["Il bradipo mangia la frutta", "12:00"], ["Il bradipo dorme sull'albero", "14:00"], ["Il lupo mangia la carne", "16:00"]], why: "At ten the sloth eats too, but the fox is still asleep." },
+  { fmt: "rispondi", head: "You’re at the zoo. Tell the guide what you want.", speak: 1, who: "guida", line: "Il bradipo mangia tra poco. Che cosa vuoi fare?", lineEn: "The sloth is eating soon. What do you want to do?", options: [
+    { t: "Voglio vedere il bradipo!", en: "I want to see the sloth!" },
+    { t: "Voglio mangiare il bradipo!", en: "I want to eat the sloth!", re: ["Mangiare il bradipo? Ma no, poverino!", "Eat the sloth? No, poor thing!"] },
+    { t: "Voglio essere il bradipo!", en: "I want to be the sloth!", re: ["Anch'io! Dorme tutto il giorno.", "Me too! He sleeps all day."] }],
+    re: ["Vieni! È su quell'albero.", "Come with me! He's in that tree."] },
   PRACTISE,
   { fmt: "abbina", pairs: [["il bradipo", "the sloth"], ["l'albero", "the tree"], ["le foglie", "the leaves"], ["gli artigli", "the claws"]] },
   { fmt: "detta", line: "Il bradipo scende dall'albero.", en: "The sloth is coming down from the tree." },

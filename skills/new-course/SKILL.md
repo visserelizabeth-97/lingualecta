@@ -116,6 +116,8 @@ The grammar spot fills itself: the app looks up which grammar step the learner i
 
 ## 7. Building it
 
+**First the script of every lesson in English, then stop** (user, 31 Dec 2026). After the plan is approved, show the full story text of each lesson in English, screen by screen, with its facts checked, but without questions, Italian or code. Build nothing before the user has approved it; after changes, show the changed script again. The same when an old lesson gets a new story. A small correction in a text needs no approval. The script of the big scene is shown and approved too (skill `new-scene`).
+
 1. `python3 tools/new.py <folder> "Titolo" "English title" <topic> <lesson1> <lesson2> …` makes an empty form with every part in place: the lessons with both open spots, the scenes, and the lines in the two lists. What still has to be written is marked `___`; `check.py` says which lines are open. Look in `lessons/pizza/course.js` how a part looks when it is written.
 2. Keep the names under which progress is saved (`COURSE.key`, `meta.key`) as the form made them.
 3. `index.html`: title, descriptions, and the course drawing (`<symbol id=…>`, the same name as `COURSE.icon`).

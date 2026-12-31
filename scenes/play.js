@@ -148,7 +148,7 @@ const weakWord = (x, used) => String(x.sent || x.line || "").split(/\s+/).map(t 
 const PARA = (it, en) => `<div class="lp" role="button" tabindex="0" data-it="${esc(it)}" data-say="${esc(it)}">${wd(it)}<span class="en">${esc(en)}</span></div>`;
 /* a photo always has its credit: [name, address] */
 const CRED = c => `<a class="cred" href="${c[1]}" target="_blank" rel="noopener">Photo: ${esc(c[0])}</a>`;
-const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ""}></div>${CRED(c)}</figure>`;
+const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" alt="${esc(alt)}"${pos ? ` style="object-position:${pos}"` : ""}></div>${c && c[0] ? CRED(c) : ""}</figure>`;
 
 /* ---------- the player: a miniscene shows one exercise at a time, a big scene is one long page ----------
    scene = { steps, big, end(player, then), won } · shut = what the close button does · live = false: nothing makes a sound before the first tap (a new page may not) */
@@ -208,10 +208,11 @@ class Player {
     if (same && n.matches(".x-mine")) { const u = el(`<span class="uph" role="button" tabindex="0" data-ph="${esc(it)}"></span>`); u.append(...n.childNodes); n.append(u); }
     const b = el(`<button type="button" class="plus1" data-ph="${esc(it)}">${ic('<path d="m5 12.500 4.500 4.500L19 7.500"/>', 15)}<span>Added to your phrases${same ? "" : `<i lang="it">${esc(it)}</i>`}</span></button>`); b.onclick = () => phraseSheet(it); (n.closest(".x-form") || n).after(b); this.down();
   }
-  /* the end of the story. The fox with the mistakes comes in right below it (ll-again.js), or else Continue. Then the last page. A miniscene has no such ending: there the fox comes below the last exercise */
-  last() { this.asked = null; const L = this.sc.last; if (L) { this.part(); this.html(L()); } const end = () => { if (!this.over) this.finish(); };
-    LLAgain.run({ here: this.card, place: () => { this.ended = true; return this.part(); }, wrong: this.wrong.filter(y => LLKnow.stage(y.id) >= 0), used: this.used, session: this.S, step: this.gram, base: "../images/", track: $(".bar", this.r), moved: first => { this.hold = !!first; this.down(); }, end,
-      none: () => { if (!L) return end(); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = end; this.add(b); } }); }
+  /* the end of the story: the last picture and Continue. After that tap the fox asks about the mistakes, right below it (ll-again.js), and the questions go on below on the same page. Then the last page.
+     A miniscene has no last picture: there the fox comes after the Continue of the last exercise, and the questions take turns on the screen, like its exercises */
+  last() { this.asked = null; const L = this.sc.last, end = () => { if (!this.over) this.finish(); };
+    const go = () => LLAgain.run({ here: this.card, page: this.sc.big, place: () => { if (!this.sc.big) this.ended = true; return this.part(); }, wrong: this.wrong.filter(y => LLKnow.stage(y.id) >= 0), used: this.used, session: this.S, step: this.gram, base: "../images/", track: $(".bar", this.r), moved: first => { this.hold = !!first; this.down(); }, end, none: end });
+    if (!L) return go(); this.part(); this.html(L()); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.remove(); go(); }; this.add(b); }
   finish() { this.bar(1); this.ended = true; this.part(); this.done = true; this.over = true; ACTIVE = null; this.dock.innerHTML = ""; this.sc.end(this, () => { const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }); }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };

@@ -33,6 +33,7 @@ Read `lessons/README.md` or `app/README.md` before the first change there. `buil
 - Run `python3 tools/check.py` after every change (a minute). Errors must be fixed.
 - Work on a branch. Commit when a piece is done. Push, open or merge a pull request only when the user asks ("make it live").
 - Decide small things yourself; do not give the user lists of options unless they ask.
+- **Script first:** before a lesson or a big scene is built or gets another story, show its full script in English and wait until the user approves it (skills `new-course` and `new-scene`).
 - The user gives only a topic. Choose and mix the exercises yourself with `docs/exercises.md`: learning and fun in balance, never obvious, English never by itself, a good answer never wrong. Phrases: `docs/phrases.md`.
 - **Before you write or rebuild a lesson, go through all visuals in `docs/visuals.md`** and use each one that fits the story. Read more: at least 1 lesson per course, at most half of its lessons.
 - Never invent a fact, source, quote or photo credit.

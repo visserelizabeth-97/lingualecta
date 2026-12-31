@@ -4,13 +4,13 @@ var MIX = function (sc, big) {
   var out = [], say = x => out.push("mix: " + x), S = sc.steps, n = S.length, X = window.LLEx;
   var open = s => s.spot && !(s.spot === "p" && s.other), it = s => s.spot === "p" && s.other ? s.other : s, fmt = s => open(s) ? "" : it(s).fmt;
   var star = s => open(s) ? 0 : it(s).star || X.STAR[fmt(s)] || 2, typed = s => X.TYPES.includes(fmt(s)) && !(fmt(s) === "libero" && it(s).speak), ear = s => X.EARS.includes(fmt(s)) || !!it(s).hear, own = s => typed(s) || ["dillo", "libero"].includes(fmt(s));
-  var PLAY = ["lista", "crea", "menu", "dichi", "sbaglia", "chi", "storia", "situa", "figure", "libero", "chat"], funny = s => PLAY.includes(fmt(s)) || (it(s).options || []).some(o => o && o.re);
+  var PLAY = ["lista", "crea", "dichi", "sbaglia", "chi", "storia", "situa", "figure", "libero", "chat"], funny = s => PLAY.includes(fmt(s)) || (it(s).options || []).some(o => o && o.re);
   S.forEach((s, i) => { if (!open(s) && !X.FORM[fmt(s)]) say("unknown exercise in step " + (i + 1) + ": " + fmt(s)); });
   if (sc.steps.some((s, i) => typed(s) && i < Math.floor(n / 2))) say("typing in the first half (only in the second half)");
   S.forEach((s, i) => { if (i && star(s) === 3 && star(S[i - 1]) === 3) say("two exercises with three stars in a row: step " + i + " and " + (i + 1)); });
   if (!S.slice(-2).some(s => star(s) === 3 || open(s))) say("the last two steps have no exercise with three stars");
   if (star(S[0]) > (big ? 1 : 2)) say("the first exercise is too hard: " + fmt(S[0]));
-  if (!S.some(ear)) say("nothing to listen to"); if (!S.some(own)) say("nothing to say or write yourself"); if (!S.some(funny)) say("nothing playful (a choice where people react, a list, a menu, whose is it …)");
+  if (!S.some(ear)) say("nothing to listen to"); if (!S.some(own)) say("nothing to say or write yourself"); if (!S.some(funny)) say("nothing playful (a choice where people react, a list, whose is it …)");
   if (!S.some(s => it(s).re || (it(s).options || []).some(o => o && o.re))) say("nobody reacts to what you say (re)");
   var count = {}; S.map(fmt).filter(Boolean).forEach(f => count[f] = (count[f] || 0) + 1);
   if (!big) {

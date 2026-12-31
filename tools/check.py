@@ -272,7 +272,7 @@ def content(c, d):
     return keys
 
 HEAVY = {'scrivi', 'traduci', 'dillo', 'cosa', 'detta'}   # you do it all yourself
-PLAY = {'tessere', 'riddle', 'confronto', 'numero', 'stima', 'toccafoto', 'foto', 'chat', 'pick'} | {'lista', 'crea', 'menu', 'dichi', 'sbaglia', 'chi', 'storia', 'situa', 'figure', 'libero'}
+PLAY = {'tessere', 'riddle', 'confronto', 'numero', 'stima', 'toccafoto', 'foto', 'chat', 'pick'} | {'lista', 'crea', 'dichi', 'sbaglia', 'chi', 'storia', 'situa', 'figure', 'libero'}
 EARS = {'ascolta', 'suoni', 'ripeti', 'senti', 'quale', 'figure', 'componi', 'detta', 'prezzo', 'situa', 'chi', 'storia', 'lista', 'crea', 'sbaglia', 'dichi'}
 def mixture(c, d):
     """the questions of a course: learning and fun in balance, nothing hard too early, no answer that gives itself away (docs/exercises.md)"""
