@@ -19,7 +19,7 @@ This file is for whoever writes a course, a scene or a change in Practise. **The
 2. **Ask what people really do with this topic.** Point to where it hurts, listen for a platform, pack a suitcase, recognise somebody, ask for another size. That gives the playful exercises. Look in the table "Ideas per topic".
 3. **Choose for the learning first, then make it fun.** For each word: first recognise it (★), then build with it (★★), later make it yourself (★★★). For each lesson and scene: something to listen to or say, something to recall without help, and something playful.
 4. **Go through the whole list below, not only the ones you know.** `python3 tools/needs.py` shows what was used least. Many exercises were built for topics that did not exist yet: use one when the topic asks for it, never force it in.
-5. **Be creative: an exercise is a form, not a topic.** "Make it yourself" was a pizza; it can be a person, a room, a suitcase, a skeleton. "Read the menu" can be train times or a medicine label. Every new lesson and scene uses at least one form in a way no other one did.
+5. **Be creative: an exercise is a form, not a topic.** "Make it yourself" was a pizza; it can be a person, a room, a suitcase, a skeleton. "What did they get wrong?" can be an order, a guest list or a suitcase. Every new lesson and scene uses at least one form in a way no other one did.
 6. **Try to answer without knowing Italian or the story.** Can you? Then the wrong answers are too easy: see "Never obvious".
 7. Run the check, and look at it on a phone.
 
@@ -27,15 +27,15 @@ This file is for whoever writes a course, a scene or a change in Practise. **The
 
 | Topic | Exercises that feel real there |
 |---|---|
-| Eating and drinking | menu, lista (shopping), crea (make the dish), dichi (whose plate), libero (order what you like), sbaglia (wrong order), prezzo |
+| Eating and drinking | lista (shopping), crea (make the dish), dichi (whose plate), libero (order what you like), sbaglia (wrong order), prezzo |
 | Shops | prezzo, lista, situa (which bag), sbaglia (wrong size or colour), libero, bene (questo, questa) |
-| Travel | menu (train times, hotel list), lista (what goes in the suitcase), prezzo (platform, room number, time), situa (which way), quale |
-| Museums, history | menu (opening hours, plan), storia (what happened first), situa (which painting), toccafoto, tessere, confronto, stima |
+| Travel | lista (what goes in the suitcase), prezzo (platform, room number, time), situa (which way), quale |
+| Museums, history | storia (what happened first), situa (which painting), toccafoto, tessere, confronto, stima |
 | Friends, family | chi (who is it), crea (a person), dichi (whose is it), chat, libero, traduci as a message |
-| Health | lista or toccafoto (where does it hurt), menu (medicine label), detta (the appointment), sbaglia (wrong day) |
+| Health | lista or toccafoto (where does it hurt), detta (the appointment), sbaglia (wrong day) |
 | Phone, messages | a message (traduci with `who` and `line`), detta (a number or name), quale, componi |
 | Weather, nature, animals | situa (which weather), lista (what somebody saw), figure, confronto, riddle, storia |
-| Work, news, science | storia (the steps of a discovery), menu (agenda), sbaglia (wrong time), pick (all that fit), vf |
+| Work, news, science | storia (the steps of a discovery), sbaglia (wrong time), pick (all that fit), vf |
 
 ## No patterns
 
@@ -71,7 +71,15 @@ Looser than it looks: when a story really needs something else, the story wins. 
 
 **Practise** makes its own rounds (`app/round.js`): 12 questions, one grammar step per round, few different things that come back both ways (Italian → English and English → Italian), at most two ★★★ in a row, one or two playful ones, Veloce! about once in three rounds. **Only neutral sentences**: everybody understands them, also without the lesson.
 
-**In all scenes and rounds** the mistakes come back at the end, by themselves. A small fox comes in below what is on the screen (never on an empty screen of its own) and says so in one of 5 lines that all say "before you go". The progress bar stays full and gets a yellow piece, one part per question; it never starts again. Each one comes back in a new question with a new sentence and never fewer stars; after that one more round that you may skip.
+**In all scenes and rounds** the mistakes come back at the end, by themselves. First there is always a Continue; only after that tap a small fox comes in below what is on the screen (never on an empty screen of its own). It always asks the same, "Repeat your mistakes?", with two buttons: Practise and Skip (user, 31 Dec 2026). In a big scene the questions go on below, on the same long page that scrolls down; in a miniscene and in Practise they take turns on the screen, like the exercises there. The progress bar stays full and gets a yellow piece, one part per question; it never starts again. Each one comes back in a new question with a new sentence and never fewer stars; after that one more round, with the same two buttons.
+
+## Every Italian word can be tapped
+
+(User, 31 Dec 2026.) In every exercise a tap on an Italian word shows its meaning, also on the words that are part of the question: "le regole", "i soldi", "i lupi bianchi" in "Who talks about what?". Only where the meaning gives the answer away, as on an answer you still have to choose, the words open right after answering (`words()` in `ll-ex.js` does that by itself). A new exercise shows its Italian with `tap()`, never with `esc()`.
+
+## Where the instruction stands
+
+**"Say it in Italian." stands right above the sentence you have to say**, under the speech bubble of the other person, never above that bubble (user, 31 Dec 2026). The same for "Write it in Italian" and "Put the words in order": first what somebody says to you, then what to do, then your sentence. `near()` in `ll-ex.js` does this in lessons, scenes and Practise; a new exercise with `ask` uses it too.
 
 ## Never obvious
 
@@ -140,7 +148,6 @@ Word + form ("la borsa" → two → "le borse"), phrase + own words ("Quanto cos
 | `lista` | Tap what you hear | ★★ | L M B | `line, en, things:[[it, 1 or 0, drawing], …]`. Say one thing that should not be tapped |
 | `crea` | Make it yourself: a person | ★★ | L M B P | `line, en, parts:[[it, { hair:"neri" }], …], want:[numbers]`. Anything else: `lista` with `kind:"crea"` and `made` (see the pizza in `scenes/pizza.js`) |
 | `sbaglia` | They get it wrong | ★★ | L M B P | `mine, mineEn, who, line, lineEn, title, things:[…], ok`. After it: put it right (`dillo`) |
-| `menu` | Read the menu | ★★ | M B | `title, lines:[[it, right side, small text], …], ok`, a condition that rules one out |
 | `dichi` | The next table | ★★ | M B | `talk, names, things:[{ it, pic, who:0 or 1 }]` |
 | `inglese` | Scrivi in inglese | ★★ | M P | `term, answer` ("car; machine") |
 | `detta` | Ascolta e scrivi | ★★ | L M B P | `line, en`. Use it often |
@@ -149,7 +156,7 @@ Word + form ("la borsa" → two → "le borse"), phrase + own words ("Quanto cos
 | `cosa` | Che cos'è? | ★★★ | L M B P | `pic, answer, alt`. Say in the head that the article belongs to it |
 | `traduci` | Scrivi in italiano, Send a message | ★★★ | L M B P | `ask, answer, alt`; as a message: with `who, line, lineEn` |
 | `dillo` | Dillo in italiano, Answer in Italian | ★★★ | L M B P | `ask, …SAID(all good answers)`. Can't speak now? They type it |
-| `libero` | Say what you like | ★★★ | M B P | `before, after` or `who, line, menu`; `example, good:[every normal word], re` (may be a function). `speak:1`. With a menu to look at: `star:2` |
+| `libero` | Say what you like | ★★★ | M B P | `before, after` or `who, line`; `example, good:[every normal word], re` (may be a function). `speak:1`. When the choices are said in the line: `star:2` |
 
 A drawing is a name in `LLPics.ING`; a person a name in `LLPics.PEOPLE`. Missing? Draw it there (one line), so every place can use it. How good it has to be: "Drawings" in `docs/visuals.md`.
 

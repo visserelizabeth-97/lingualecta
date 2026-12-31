@@ -17,14 +17,15 @@ In Italian in Action the learner is the main character and uses the Italian of a
 | Where you find it | only at the end of its lesson | on the Italian in Action page, Home, the Italian page, the course page, the Library search |
 | Story | light: the fox plays a small trick, a joke at the end | one evening or morning in which everything from the course comes back. Just you: no fox |
 
-After the last step the mistakes come back by themselves, and then the last page. You write nothing for that.
+After the last step comes Continue, then the fox asks "Repeat your mistakes?" (Practise or Skip), then the mistakes come back by themselves, and then the last page. You write nothing for that.
 
 A course with 5 lessons gets 4 miniscenes and 1 big scene. Write all of them at once: `check.py` wants the complete set.
 
 ## Steps
 
 1. Read the lessons of the course (`course.js`: stories, `warm`, `phrases`). List per lesson the words and sentences that matter. `python3 tools/check.py <course> --quick --plan` lists the lesson words that never come back: the scenes have to use those. `python3 tools/needs.py` shows which topics, places and exercises are used least.
-2. Think of a place where you need those words in real life: a queue, a market, a doctor, a museum. Not a retelling of the lesson.
+2. Think of a situation where people really use those words: a queue, a doctor, a museum, dinner with friends, a day at work. Not a retelling of the lesson. Then the test of "Natural, or it does not go in".
+   **Big scene: first the script in English, then stop** (user, 31 Dec 2026). Show the whole talk, line by line: who says what, where it happens, the small surprise and the end, without exercises. Build nothing before the user has approved it; after changes, show the changed script again. An approval counts for that script only. The same when an existing big scene gets another story. Miniscenes need no approval.
 3. Choose the exercises with "How to choose" in `docs/exercises.md`: what do people really do there, what makes the learner recall, listen, speak, and what is the playful moment. Decide now which 1 or 2 sentences (big scene: 2 or 3) the learner takes home, and give each its own exercise where they say, build or write it. At least one form is used in a way no other scene did. Write a table for yourself: step, exercise, stars, which word or phrase it repeats. **Then put its order next to that of the other scenes: "No patterns" in `docs/exercises.md`. The pizza scenes show how to write a step, never which exercises to take or in what order.**
 4. Write the scenes in `scenes/<course>.js`, the lines in `LIST`, and the sentences of `end.p` in `PHRASES` with the meaning of every word (both in `lessons/shared/ll-scenes.js`). A course made with `tools/new.py` has the empty form already.
 5. **Read each scene as somebody who knows no Italian: can you guess the answers? Then they are too easy.** Read only the Italian lines from top to bottom: are they one story?
@@ -66,7 +67,7 @@ SCENES["pizza/margherita"] = { at: "pizzeria", kind: "restaurant", steps: [
 | `GRAMMAR("g41.2")` | big scene, once, second half | the grammar step this learner is on, in a line that fits the place. The name is for a learner without any |
 | `PHRASE("end", { … })` | big scene, once | an everyday phrase that is due and fits this moment ("start", "middle" or "end"). The exercise behind it is for everybody else |
 
-- `GRAMMAR` and `PHRASE` take their lines from `scenes/places.js` (street, market, restaurant, shop, station, hotel, museum, doctor), so a known kind of place needs none. A new kind needs 8 lines for grammar and at least 6 phrases, from 2 situations, for all three moments.
+- `GRAMMAR` and `PHRASE` take their lines from `scenes/places.js` (street, market, restaurant, shop, station, hotel, museum, doctor, home, work), so a known kind of place needs none. A new kind needs 8 lines for grammar and at least 6 phrases, from 2 situations, for all three moments.
 - Lines in `places.js` fit every story: no price, no number above two, no time, no name, no dish. Lines with the flavour of your story stand in your own file, under your own `at`: `GR("dinner", [[step, first line, English, who, before, word, after, English, answer, English]])` and `PHR("dinner", "end", [["Il conto, per favore.", who, what they say first, English, what they answer, English]])`. They go first. The phrase must be one of `ll-core.js`.
 - Keep a word that you ask elsewhere in the scene out of those lines, and do not let the first line say the answer.
 - `PRACTISE` uses neutral sentences and lines of the place. What it asks is not asked elsewhere in the scene.
@@ -86,6 +87,22 @@ The 8 grammar steps that have a line in a place, with their rule (`RULE` in `pla
 
 No new grammar steps now: they come with the next level (B1).
 
+## Natural, or it does not go in
+
+(User, 31 Dec 2026: ten tomatoes and a hospital, a wolf on the radio and a stranger in your castle room were "too far-fetched".) For big scenes **and** miniscenes:
+
+- **The test, for the story and for every line: could this really happen on a normal day, and would people really say it like this?** Read the talk aloud. One "no" = write it again.
+- **It does not have to be an adventure.** A talk between friends is a scene too: at dinner, in a bar, over an article, with different opinions. So is a day at work or a visit.
+- **You may play a role**, when that is the natural way into the topic: a new researcher on the first day in a lab, an astronaut, a journalist, a cook. The opening sentence says who you are. Then everything fits that role: the place, what you are asked, what colleagues say to each other.
+- **The practical Italian comes first.** Start from what the learner wants to be able to say (introduce yourself, give your opinion, ask whose it is), then find the situation where people say that. The topic of the course is what they talk about.
+- **At most one surprise, a small one that everybody knows**: a lost bag, somebody else's yogurt, a mistake in a recipe. No chain of coincidences, no danger, nobody who turns up by magic.
+- People answer what was said, know only what they can know, and nobody explains science like a book: one short sentence, the way you would tell a friend.
+- The jokes are in the wrong answers and in what people say back. The story itself stays believable. (The fox may be silly in a miniscene; the people around her are normal.)
+- **A normal title, and a link with the course** (user, 31 Dec 2026). The title sounds like something people say: "Un caffè con gli amici", "Una cena in famiglia". It makes the link with the course itself when that still sounds normal ("Una carbonara tra amici", "Il primo giorno al laboratorio"). When it does not ("Un caffè e tre lupi bianchi"), keep the normal title and put the link in the subtitle: the sentence on the opening photo and "what you do" in `LIST` ("you talk with two friends about white wolves"). Title and subtitle belong together. Show them with the script.
+- **What the story talks about, you see** (user, 31 Dec 2026): when somebody shows an article, a photo or a message, draw it (`images/sc-<name>.svg`, "Drawings: the standard" in `docs/visuals.md`), and never before a question it would answer.
+- **Wrong answers are believable too** in a listening exercise: three titles that could all be in the newspaper, not one that makes sense and two that do not.
+- Write the script in English first, only the lines. Does it work as a talk without the exercises? Then the Italian and the exercises.
+
 ## The story
 
 - **Every exercise is the next thing that happens.** The waiter asks "in strada o vicino al forno?", so the next exercise is your answer.
@@ -95,7 +112,7 @@ No new grammar steps now: they come with the next level (B1).
 - **What stood in a miniscene comes back in the big scene with less help**: chosen or built there, said or written here. The same sentence in the same exercise is not repetition.
 - One small surprise (your pizza goes to the wrong table) that the learner solves in Italian. Something from an early chapter comes back later (the wallet, the lady).
 - **Answers that do not fit are possible, and the person reacts to what you really said**: "Al pomodoro? Sono tutte al pomodoro! Quale vuoi?" Then you try again.
-- Loose exercises (Abbina, Ascolta e abbina) are never first, and there are at most two in a big scene. Often none is better: test words inside the story (dichi, lista, menu).
+- Loose exercises (Abbina, Ascolta e abbina) are never first, and there are at most two in a big scene. Often none is better: test words inside the story (dichi, lista).
 
 ## How a big scene is built
 
@@ -115,10 +132,11 @@ The player does these for every exercise; keep them when you change `play.js` or
 - **Sound never starts while there is still something to read.** A sound that plays by itself comes right after a tap on Continue (or Azione!). So story text gets its own Continue, and the exercise with its voice opens after it. Only the first sentence of a scene stands on one screen with the first exercise, without Continue (user, 30 Dec 2026: alone it is too little); there the voice waits for a tap on the bubble. An exercise with the big sound button may stand there too. The player does this; `check.py` tests it.
 - **No Continue between a question and your answer.** When somebody ends an exercise with a question and the next exercise is the answer, put `flow: 1` on the first one: the next opens by itself and the question stays on the screen. Only when the next one is an `ordina` without a voice or story text ("Un tavolo in strada o vicino al forno?").
 - Every speaking exercise has "I can't speak right now", every listening exercise "I can't listen right now". It counts for the rest of the scene.
-- **Every Italian word can be tapped for its meaning, and every sentence for its English.** Not on an answer that still has to be chosen. Every word needs a meaning in `lessons/shared/ll-words.js`; `check.py` lists the missing ones.
+- **Every Italian word can be tapped for its meaning, and every sentence for its English.** Also the words inside an exercise ("le regole", "i soldi"). On an answer that still has to be chosen: right after answering. Every word needs a meaning in `lessons/shared/ll-words.js`; `check.py` lists the missing ones.
 - Speech bubbles: the first person has the vanilla of the fox chat, every next person another soft colour. Never green or red: those mean right and wrong. Text is dark ink, never blue.
 - What was said stays on the screen. All chats in the app look and work the same: change one, change the other.
 - A photo that is too high for the screen makes itself lower (`fit()`). Look at it at 375 × 664.
+- "Say it in Italian." stands right above your sentence, under the other person's bubble (`near()` in `ll-ex.js`). So a `head` of dillo, traduci or ordina must read well after what the person said.
 - Never say how many exercises there are.
 
 ## Italian and tone
@@ -160,6 +178,6 @@ Each big scene has one practical topic in `TOPICS`: Eating and drinking, Shops a
 - Library search shows courses first (white, tag "Course"), then scenes (blue, clapperboard, tag "Scene").
 - Reward: every 5 **full** scenes (the big scene of a course) an animal, until the four are won (5, 10, 15, 20: rhino, elephant, tiger, jaguar), after that a streak freeze every 5. These animals are won nowhere else, also not with courses (`EVERY` and `ANIMALS` in `ll-scenes.js`). You choose from three at most. The animals are grey shapes with their names; only the one you tap shows itself (`LLMoments.choose`, before the last page). A scene counts once. It is not a Discovery.
 - One typeface everywhere: Inter. Only the titles of chapters are in the serif.
-- Dropped exercises, do not bring them back: On the phone, The interpreter, Is that my number?, Follow the voice, Say it without the text, What is it?, Check the bill.
+- Dropped exercises, do not bring them back: On the phone, The interpreter, Is that my number?, Follow the voice, Say it without the text, What is it?, Check the bill, **Read the menu** (a list with prices or times where you tap a line; user, 31 Dec 2026).
 
 The whole story of the design: `docs/project/italian-in-action-2026-12.md`.
