@@ -59,3 +59,8 @@
 - Home: the big card says where the learner is ("La pizza · Lesson 3 of 4") or how long a new course is ("4 short lessons"). "Trending" keeps its name; it shows only courses that are not started yet, with the number of lessons. The Words, Grammar and Phrases tiles (13 Dec) are gone from Home.
 - Practise says "10 quick questions" in place of "11 to review": a round always has 10 questions.
 - Italian: a tile that is still at zero shows what there is to learn (300 words, 22 steps, 48 phrases). Grammar is counted in "steps", not "patterns".
+
+## Unfinished courses (user, 31 Dec 2026)
+- Home: with two or more unfinished courses their big cards stand side by side, last visited first; you scroll right. "All" stands next to the fox and opens the page `/unfinished`. With one or none: one card, no "All".
+- Every unfinished course has the see-through tag "Continue" on its photo, also when the next lesson has not been opened yet.
+- The page `/unfinished` ("Pick up where you left off") exists only with two or more unfinished courses; otherwise the address opens Home. The fox asks "Quale corso vuoi finire per primo?"; a tap shows the English. Code: `llUnfinished`, `LCont`, `LUnfinished` in `app/app.js`.

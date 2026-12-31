@@ -599,3 +599,8 @@ button.ll-more{border:0;background:none;font:inherit;font-size:14.5px;font-weigh
 /* the fox on Home: "Only 1 more … until …!". A tap shows the prize */
 .ll-say{flex-wrap:wrap}.ll-say-b{flex:0 1 auto;max-width:calc(100% - 84px);font-family:inherit;text-align:left;text-wrap:balance;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.ll-say-b:after{content:"";position:absolute;inset:-6px 0}.ll-say-b.long{margin-top:0;font-size:16px;line-height:1.25}
 .ll-near{display:flex;align-items:center;gap:16px;flex:1 0 100%;margin:4px 6px 24px 0;padding:14px 18px;border:1px solid #e2d7c4;border-radius:22px;background:#fffcf6}.ll-near>div{flex:1;min-width:0}.ll-near small{display:block;margin-top:8px;font-size:15px;color:#6b5f53}.ll-near-p{display:flex;justify-content:center;flex:none;min-width:76px}.ll-near-p .mo-art,.ll-near-p .mo-look,.ll-near-p .mo-chest{width:84px;height:auto}.ll-near-p .mo-art+.mo-art{margin-left:-14px}
+/* more than one unfinished course: the big cards side by side on Home, with "All" next to the fox; and the page with all of them */
+.ll-crail{scroll-snap-type:x mandatory;padding-bottom:46px;margin-bottom:-36px}.ll-crail .ll-cont{flex:0 0 calc(100% - 68px);scroll-snap-align:start}
+.ll-say.has-all .ll-say-b{max-width:calc(100% - 112px)}.ll-say.has-all .ll-say-b.long{font-size:15px}
+.ll-all{position:absolute;right:0;top:20px;display:grid;place-items:center end;min-width:44px;height:44px}
+.ll-unf .ll-say{margin:18px 0 10px 6px}.ll-unf .ll-say-b{max-width:236px}.ll-unf-list{display:grid;gap:16px;padding-bottom:16px}

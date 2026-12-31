@@ -58,6 +58,7 @@ Search `docs/` for the subject first: many choices were made by the user already
 - The orange practice button has the same words on Home and on the Italian page: "Practise", with "12 quick questions" under it (a round always has 12). No "to review" number.
 - Home (user, 28 Dec 2026): the big card says where the learner is ("La pizza · Lesson 3 of 4") or how long the course is ("4 short lessons"). Trending keeps its name, shows only courses that are not started yet, with the number of lessons. No Words, Grammar and Phrases tiles on Home; they are on the Italian page.
 - Italian page: a tile that is still at zero shows what there is to learn (300 words, 22 steps, 48 phrases). Grammar is counted in "steps", never "patterns".
+- Unfinished courses (user, 31 Dec 2026): every one has the see-through tag "Continue" on its big card. With two or more, the cards stand side by side on Home, with "All" next to the fox, which opens the page `/unfinished`. That page does not exist with one or none.
 - Library and Discoveries stay as they are (user, 28 Dec 2026, after seeing alternatives).
 - Small photo cards (Trending, Library, topic pages) show the light copy in `images/small/`, never the full photo: `LCover` with `small`. After a new course or topic photo: `bash tools/small.sh`.
 - Library: a topic with at least one course, also a planned one, is a normal tile that opens. Only a topic without any course is faded, with the see-through label "Coming soon" (same style as "Continue" on Home).
