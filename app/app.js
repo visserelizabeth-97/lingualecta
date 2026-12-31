@@ -334,18 +334,21 @@ var llDayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+S
 function llStreakInfo(){return LLProgress.streak()}
 var llPlayable=c=>!!c.externalHref||c.modules.some(m=>!m.comingSoon);
 /* where a learner is in a course from lessons/ (the list is lessons/shared/ll-courses.js); null for other courses.
-   L = saved lessons, n = finished, all, any = started, cur = current lesson [id,it,en,picture], mid = halfway, t = last visit, p = part done (0-1) */
+   L = saved lessons, n = finished, all, any = started, cur = current lesson [id,it,en,picture], t = last visit, p = part done (0-1) */
 function llSum(id){let k=window.LLCourses.find(c=>c.id===id);if(!k)return null;let c=null;try{c=JSON.parse(localStorage.getItem(k.key))}catch{}
  let L=LLFinds.lessonsOf(id),S=k.lessons,is=x=>!!(L[x[0]]&&L[x[0]].done),n=S.filter(is).length,cur=S.find(x=>x[0]===(c&&c.cur))||S.find(x=>!is(x))||S[0],cs=L[cur[0]]||{},all=n===S.length;
  let part=cs.done?0:Math.min(.95,(cs.step||0)/Math.max(1,cs.total||13));
- return{L,n,all,cur,mid:!cs.done&&(cs.step||0)>0,t:c&&c.t||0,p:all?1:Math.min(1,(n+part)/S.length),any:n>0||Object.values(L).some(x=>x&&x.step>0)}}
+ return{L,n,all,cur,t:c&&c.t||0,p:all?1:Math.min(1,(n+part)/S.length),any:n>0||Object.values(L).some(x=>x&&x.step>0)}}
 function LLink({c,href,className,children}){return c&&c.externalHref?LLh("a",{href:c.externalHref,className},children):(0,pi.jsx)(ae,{href:href||`/courses/${c.id}`,className,children})}
 /* small cards use the light copy images/small/<name>.avif (made by tools/small.sh); if it is missing the full photo is shown */
 var llSmall=u=>u&&u.replace(/^images\/([\w-]+)\.(?:avif|jpg)$/,"images/small/$1.avif"),llFull=u=>e=>{let i=e.currentTarget;if(!i.dataset.full){i.dataset.full=1;i.src=u}};
 function LCover({c,src,className,small}){let u=src||c&&c.photo&&c.photo.src;return u?LLh("img",{src:small?llSmall(u):u,onError:small?llFull(u):void 0,alt:"",className,loading:"lazy",style:c&&c.photo&&!src?{objectPosition:c.photo.position}:void 0}):LLh("span",{className:`${className} ll-drawn hue-${c?c.hue:"gold"}`},(0,pi.jsx)(on,{name:c?c.motif:"star",className:"ll-motif"}))}
-/* the Home card: the course the learner is in the middle of (last visited first); otherwise the next one in the list after the course finished last */
-function llContinue(){let A=window.LLCourses.map(k=>({k,c:et(k.id),s:llSum(k.id)})),last=l=>l.reduce((a,b)=>!a||b.s.t>=a.s.t?b:a,null),now=last(A.filter(x=>x.s.any&&!x.s.all));
- if(now)return{c:now.c,src:now.s.cur[3],title:now.s.cur[1],en:now.s.cur[2],p:now.s.p,mid:now.s.mid,where:`${now.k.short||now.c.titleIt} \xB7 Lesson ${now.k.lessons.indexOf(now.s.cur)+1} of ${now.k.lessons.length}`};
+/* the cards of all courses the learner started and did not finish, last visited first (Home and the page /unfinished) */
+function llUnfinished(){return window.LLCourses.map(k=>({k,s:llSum(k.id)})).filter(x=>x.s.any&&!x.s.all).sort((a,b)=>b.s.t-a.s.t).map(({k,s})=>{let c=et(k.id);
+ return{c,src:s.cur[3],title:s.cur[1],en:s.cur[2],p:s.p,where:`${k.short||c.titleIt} \xB7 Lesson ${k.lessons.indexOf(s.cur)+1} of ${k.lessons.length}`}})}
+/* the first card on Home: the unfinished course visited last; otherwise the next one in the list after the course finished last */
+function llContinue(){let now=llUnfinished()[0];if(now)return now;
+ let A=window.LLCourses.map(k=>({k,c:et(k.id),s:llSum(k.id)})),last=l=>l.reduce((a,b)=>!a||b.s.t>=a.s.t?b:a,null);
  let i=A.indexOf(last(A.filter(x=>x.s.all))),nx=[...A.slice(i+1),...A.slice(0,i+1)].find(x=>!x.s.all),f=nx||A[0];
  return{c:f.c,src:f.k.lessons[0][3],title:f.c.titleIt,en:f.c.title,p:nx?0:1,forYou:!!nx,size:nx&&`${f.k.lessons.length} short lessons`}}
 /* Trending on Home: courses the learner has not started yet (all of them when there are none left); skip = the course on the big card */
@@ -362,10 +365,20 @@ function LFoxSay({mid}){let[en,setEn]=(0,vn.useState)(!1),[near]=(0,vn.useState)
   near&&en&&LLh("div",{className:"ll-near"},LLsvg(near.pic,"ll-near-p"),LLh("div",null,LLh("span",{className:"mo-bar"},LLh("i",{style:{width:near.p+"%"}})),LLh("small",null,near.sub))))}
 /* what starts the next lesson, a round of Practise or a scene, from the page of the streak */
 var llPNow=0,llGo={l(){let k=llContinue();location.href=k.c.externalHref||"?go=library"},p(){llPNow=1;Kc("/words")},s(){location.href=`scenes/?s=${llNextScene().k}&from=home`}};
-function LHome(){let{state:e,ready:a,user:u}=oe();(0,vn.useEffect)(()=>{if(a)LLStreak.comeback(llGo)},[a]);if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let k=llContinue(),T=llTrending(e,k.c.id);
+/* the big card of a course: "Continue" on the photo when the learner has started it */
+function LCont({k}){return (0,pi.jsx)(LLink,{c:k.c,href:k.href,className:"ll-cont",children:[(0,pi.jsx)(LCover,{c:k.c,src:k.src,className:"ll-cont-img"},"i"),LLh("span",{key:"g",className:"ll-cont-shade"}),k.where&&LLh("span",{key:"c",className:"ll-cont-tag"},LLh("svg",{viewBox:"0 0 24 24",width:13,height:13,"aria-hidden":"true"},LLh("path",{d:"M12 4a8 8 0 1 0 8 8",fill:"none",stroke:"currentColor",strokeWidth:2.6,strokeLinecap:"round"}),LLh("path",{d:"M10.5 8.6v6.8l5.4-3.4z",fill:"currentColor"})),"Continue"),LLh("span",{key:"t",className:"ll-cont-text"},k.where&&LLh("span",{className:"ll-cont-where"},k.where),LLh("span",{className:"ll-cont-title"},k.title),LLh("span",{className:"ll-cont-en"},k.en),k.size&&LLh("span",{className:"ll-cont-where"},k.size),!k.forYou&&LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*k.p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]})}
+/* All unfinished courses (/unfinished, from "All" on Home). It only exists when there are two or more; otherwise Home opens */
+var LLASK=["Quale corso vuoi finire per primo?","Which course do you want to finish first?"];
+function LUnfinished(){let U=llUnfinished(),few=U.length<2,[en,setEn]=(0,vn.useState)(!1);(0,vn.useEffect)(()=>{if(few)Kc("/",!0)},[few]);if(few)return null;
+ return LLh("div",{className:"wrap kp ll-unf"},
+  (0,pi.jsx)(ae,{href:"/",className:"kback",children:[LLh("svg",{key:"i",viewBox:"0 0 24 24",width:18,height:18,fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true"},LLh("path",{d:"m15 6-6 6 6 6"})),"Home"]}),
+  LLh("h1",null,"Pick up where you left off"),
+  LLh("div",{className:"ll-say"},LLh("span",{className:"ll-say-fox"},(0,pi.jsx)(LFoxAlive,{size:64})),LLh("button",{type:"button",className:"ll-say-b",lang:en?"en":"it",onClick:()=>setEn(v=>!v)},LLh("i",{"aria-hidden":"true"}),LLASK[+en])),
+  LLh("div",{className:"ll-unf-list"},U.map(x=>(0,pi.jsx)(LCont,{k:x},x.c.id))))}
+function LHome(){let{state:e,ready:a,user:u}=oe();(0,vn.useEffect)(()=>{if(a)LLStreak.comeback(llGo)},[a]);if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let U=llUnfinished(),k=U[0]||llContinue(),T=llTrending(e,k.c.id);
  let nm=llName(e,u);return LLh("div",{className:"wrap ll-home"},
-  k&&LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-say"},LLh("span",{className:"ll-say-fox"},(0,pi.jsx)(LFoxAlive,{size:64})),(0,pi.jsx)(LFoxSay,{mid:!k.forYou})),
-   (0,pi.jsx)(LLink,{c:k.c,href:k.href,className:"ll-cont",children:[(0,pi.jsx)(LCover,{c:k.c,src:k.src,className:"ll-cont-img"},"i"),LLh("span",{key:"g",className:"ll-cont-shade"}),k.mid&&LLh("span",{key:"c",className:"ll-cont-tag"},LLh("svg",{viewBox:"0 0 24 24",width:13,height:13,"aria-hidden":"true"},LLh("path",{d:"M12 4a8 8 0 1 0 8 8",fill:"none",stroke:"currentColor",strokeWidth:2.6,strokeLinecap:"round"}),LLh("path",{d:"M10.5 8.6v6.8l5.4-3.4z",fill:"currentColor"})),"Continue"),LLh("span",{key:"t",className:"ll-cont-text"},k.where&&LLh("span",{className:"ll-cont-where"},k.where),LLh("span",{className:"ll-cont-title"},k.title),LLh("span",{className:"ll-cont-en"},k.en),k.size&&LLh("span",{className:"ll-cont-where"},k.size),!k.forYou&&LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*k.p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]})),
+  k&&LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-say"+(U.length>1?" has-all":"")},LLh("span",{className:"ll-say-fox"},(0,pi.jsx)(LFoxAlive,{size:64})),(0,pi.jsx)(LFoxSay,{mid:!k.forYou}),U.length>1&&(0,pi.jsx)(ae,{href:"/unfinished",className:"ll-more ll-all","aria-label":"All unfinished courses",children:"All"})),
+   U.length>1?LLh("div",{className:"ll-rail ll-crail"},U.map(x=>(0,pi.jsx)(LCont,{k:x},x.c.id))):(0,pi.jsx)(LCont,{k})),
   LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-h-row"},LLh("h2",{className:"ll-h"},"Trending"),(0,pi.jsx)(ae,{href:"/library",className:"ll-more",children:"All"})),
    LLh("div",{className:"ll-rail"},T.map(c=>(0,pi.jsx)(LLink,{c,className:"ll-tcard",children:[(0,pi.jsx)(LCover,{c,small:!0,className:"ll-tcard-img"},"i"),LLh("span",{key:"g",className:"ll-tcard-shade"}),LLh("span",{key:"n",className:"ll-tcard-text"},LLh("span",{className:"ll-tcard-title"},c.titleIt),LLh("span",{className:"ll-tcard-en"},c.title),LLh("span",{className:"ll-tcard-n"},llLessonN(c),llLessonN(c)===1?" lesson":" lessons"))]},c.id)))),
   LLh("section",{className:"ll-sec"},LLh("h2",{className:"ll-h"},"Practise Italian"),(0,pi.jsx)(LAction,{}),(0,pi.jsx)(LPractise,{})))}
@@ -823,7 +836,7 @@ function LPhraseDay({p}){let{touch}=oe(),[open,setOpen]=(0,vn.useState)(!1),[pla
   open&&p.note&&LLh("p",{className:"pd-note"},p.note),
   LLh("span",{className:"pd-foot"},open?null:LLh("span",{className:"pd-hint"},"Tap to translate"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),"aria-pressed":saved,onClick:()=>{saved?LLKnow.drop(p.id):LLKnow.save(p.id);setSaved(!saved);touch()}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))}
 function LTabs(){let e=Ox(),I=d=>(0,pi.jsx)("svg",{viewBox:"0 0 24 24",width:26,height:26,fill:"none",stroke:"currentColor",strokeWidth:1.8,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:d.map((x,k)=>(0,pi.jsx)("path",{d:x},k))}),
-T=[{h:"/",l:"Home",on:e==="/",i:["M3 10.5 12 3l9 7.5","M5 9.5V21h5v-6h4v6h5V9.5"]},
+T=[{h:"/",l:"Home",on:e==="/"||e==="/unfinished",i:["M3 10.5 12 3l9 7.5","M5 9.5V21h5v-6h4v6h5V9.5"]},
 {h:"/library",l:"Library",on:e.startsWith("/library")||e.startsWith("/topics")||e.startsWith("/courses")||e.startsWith("/classics"),i:["M4 4.5h5v15H4z","M10 4.5h5v15h-5z","M16 6l4-1 3 14-4 1z"]},
 {h:"/atlas",l:"Discoveries",on:e.startsWith("/atlas"),i:["M7 4h10l4 5.5L12 21 3 9.5z","M3 9.5h18","M10 4 8 9.5 12 21l4-11.5L14 4"]},
 {h:"/words",l:"Italian",on:["/words","/mywords","/phrases","/grammar"].includes(e),flag:!0}];
@@ -840,7 +853,7 @@ function LLWait({need,view}){let[,again]=(0,LLR.useState)(0),[bad,setBad]=(0,LLR
 if(ok)return view();
 return(0,pi.jsx)("div",{className:"narrow section muted",children:bad?(0,pi.jsxs)(pi.Fragment,{children:[(0,pi.jsx)("p",{children:"This page couldn't load. Check your connection and try again."}),(0,pi.jsx)("button",{className:"btn",onClick:()=>setBad(!1),children:"Try again"})]}):"Loading\u2026"})}
 addEventListener("load",()=>setTimeout(()=>LLPRACTISE.forEach(f=>llLoad(f).catch(()=>{})),1500));
-function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(e==="/words")return(0,pi.jsx)(LItalian,{},e);if(e==="/mywords")return(0,pi.jsx)(LKnown,{t:"w"},e);if(e==="/phrases")return(0,pi.jsx)(LKnown,{t:"p"},e);if(e==="/grammar")return(0,pi.jsx)(LGrammar,{},e);if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(ClReader,{params:{bookId:a[1]}})},e);if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}
+function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/unfinished")return(0,pi.jsx)(LUnfinished,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(e==="/words")return(0,pi.jsx)(LItalian,{},e);if(e==="/mywords")return(0,pi.jsx)(LKnown,{t:"w"},e);if(e==="/phrases")return(0,pi.jsx)(LKnown,{t:"p"},e);if(e==="/grammar")return(0,pi.jsx)(LGrammar,{},e);if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(LLWait,{need:["dictionary"],view:()=>(0,pi.jsx)(ClReader,{params:{bookId:a[1]}})},e);if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}
 function YM(){return(0,pi.jsxs)(Mx,{children:[(0,pi.jsx)(Fx,{}),(0,pi.jsx)("main",{children:(0,pi.jsx)(QM,{})}),(0,pi.jsx)(LTabs,{})]})}
 (0,WC.createRoot)(document.getElementById("root")).render((0,pi.jsx)(YM,{}));
 })(window.LLAPP=window.LLAPP||{});
