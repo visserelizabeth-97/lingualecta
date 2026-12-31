@@ -2,7 +2,7 @@
 
 **The rule (user, 30 December 2026): before you write a lesson, go through this whole list and see if any of them fits the story.** Every lesson, every time, also when you rebuild an old one. A visual that fits goes in; none is forced in.
 
-**Read more: in at least 1 lesson of every course, and in at most half of its lessons.** `python3 tools/check.py` gives an error when a course has too few or too many.
+**Read more: in at least 1 lesson of every course, and in at most half of its lessons.** `python3 tools/check.py` gives an error when a course has too few or too many. One exception, asked for by the user: Ice Age animals has it in 3 of its 4 lessons.
 
 The options the user chose from are in `design/lesson-visuals/` (open `index.html`). Code: `lessons/shared/ll-visuals.js` (the fields of each one stand above it), look: `ll-visuals.css`, maps: `ll-maps.js`. All courses share them, so never build a second map, timeline or quote in a course.
 

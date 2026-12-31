@@ -64,6 +64,14 @@ const LESSONS = {
   { type:"hero", cta:"Inizia" },
   { type:"warmup", cta:"Continua" },
   { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"L'era glaciale" },
+      { k:"fig", f:"glacier" },
+      { k:"p", it:"Siamo nell'era glaciale. La Terra è molto più fredda di oggi.", en:"We're in the Ice Age. The Earth is much colder than today." },
+      { k:"p", it:"In Canada e nel nord dell'Europa c'è un mare di ghiaccio. In alcuni posti è alto circa tre chilometri!", en:"In Canada and the north of Europe there is a sea of ice. In some places it is about three kilometres high!" },
+      { k:"p", it:"Questo freddo dura circa 100.000 anni.", en:"This cold lasts about 100,000 years." },
+      { k:"p", it:"Ma non c'è solo ghiaccio. Ci sono anche grandi pianure, e lì vivono animali giganti.", en:"But there isn't only ice. There are also great plains, and giant animals live there." }
+  ]},
+  { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Siberia, 40.000 anni fa" },
       { k:"fig", f:"blizzard" },
       { k:"p", it:"Siamo in Siberia, 40.000 anni fa. È inverno e fa molto freddo.", en:"We're in Siberia, 40,000 years ago. It's winter and it's very cold." },
@@ -126,7 +134,11 @@ const LESSONS = {
       {"k": "map", "base": "wrangel", "labels": [["Mar Glaciale Artico", 239.8, 77.5, 14], ["Siberia", 78.9, 225.4], ["Alaska", 350.2, 235.7], ["Stretto di Bering", 247.2, 258.1, 13]], "pins": [{"t": "Isola di Wrangel", "xy": [170.4, 122.7]}], "aria": "Mappa: l'isola di Wrangel è nel Mar Glaciale Artico, a nord della Siberia e vicino all'Alaska."},
       { k:"p", it:"Sono morti circa 4.000 anni fa.", en:"They died out about 4,000 years ago." },
       {"k": "time", "items": [{"t": "4.500 anni fa", "it": "Gli egiziani costruiscono le piramidi.", "en": "The Egyptians build the pyramids.", "art": "tPiramidi"}, {"t": "4.000 anni fa", "it": "Muoiono gli ultimi mammut.", "en": "The last mammoths die.", "art": "tMammut", "hot": 1}, {"t": "Oggi", "it": "Troviamo le loro ossa nel ghiaccio.", "en": "We find their bones in the ice.", "art": "tOssa"}]},
-      { k:"p", it:"In Egitto, le piramidi c'erano già!", en:"In Egypt, the pyramids were already there!" }
+      { k:"p", it:"In Egitto, le piramidi c'erano già!", en:"In Egypt, the pyramids were already there!" },
+      { k:"more", p:"wrangel", title:"When you could walk from Italy to Croatia", paras:[
+        ["Nell'era glaciale tanta acqua era ghiaccio, e nel mare c'era meno acqua. Circa 20.000 anni fa il mare era 120 metri più basso di oggi! Nel nord dell'Adriatico non c'era il mare: c'era una grande pianura. Potevi andare a piedi dall'Italia alla Croazia.", "In the Ice Age a lot of water was ice, and there was less water in the sea. About 20,000 years ago the sea was 120 metres lower than today! In the north of the Adriatic there was no sea: there was a great plain. You could walk from Italy to Croatia."],
+        ["Anche il Lago di Garda racconta questa storia: un enorme ghiacciaio ha dato la forma alla sua valle.", "Lake Garda tells this story too: an enormous glacier gave its valley its shape."],
+        ["Poi la Terra è diventata più calda. Il ghiaccio è diventato acqua e il mare è salito. Circa 10.000 anni fa Wrangel è diventata un'isola, e gli ultimi mammut sono rimasti lì, da soli.", "Then the Earth became warmer. The ice turned into water and the sea rose. About 10,000 years ago Wrangel became an island, and the last mammoths stayed there, alone."] ] }
   ]},
   { type:"end" }
 ],
@@ -264,7 +276,11 @@ bradipo: {
       { k:"fig", f:"claw" },
       { k:"p", it:"Il bradipo gigante aveva artigli lunghi e curvi, come grandi ganci.", en:"The giant sloth had long, curved claws, like big hooks." },
       { k:"p", it:"Con gli artigli prendeva i rami e tirava giù le foglie.", en:"With its claws it grabbed branches and pulled the leaves down." },
-      { k:"p", it:"Per questo camminava in modo strano: sul lato dei piedi!", en:"That's why it walked in a funny way: on the sides of its feet!" }
+      { k:"p", it:"Per questo camminava in modo strano: sul lato dei piedi!", en:"That's why it walked in a funny way: on the sides of its feet!" },
+      { k:"more", p:"scava", title:"Who dug these giant tunnels?", paras:[
+        ["In Brasile ci sono gallerie enormi sotto la terra. Non sono opera di un fiume, e nemmeno delle persone. Sui muri ci sono segni lunghi e profondi: sono segni di artigli!", "In Brazil there are enormous tunnels under the ground. They are not the work of a river, or of people. On the walls there are long, deep marks: they are claw marks!"],
+        ["Chi ha scavato qui? Forse i bradipi giganti, con i loro artigli forti. Ma alcuni scienziati pensano agli armadilli giganti.", "Who dug here? Maybe the giant sloths, with their strong claws. But some scientists think of giant armadillos."],
+        ["Oggi conosciamo più di 1.500 gallerie. Una, in Amazzonia, è lunga circa 600 metri ed era alta quasi due metri. Perché così grande? Nessuno lo sa. Per dormire bastava una casa molto più piccola!", "Today we know more than 1,500 tunnels. One, in the Amazon, is about 600 metres long and was almost two metres high. Why so big? Nobody knows. For sleeping, a much smaller home was enough!"] ] }
     ]},
     /* grammar slot: filled per learner (lessons/shared/ll-grammar.js); without grammar this time, the fallback question is asked */
     { type:"quiz", q:"slot", cta:"Continua",
@@ -455,6 +471,7 @@ const PHOTOS = {
   lion:{ src:"../../images/ig-lion.avif", pos:"55% 40%", alt:"Foto 3", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
   slothnow:{ src:"../../images/ig-sloth-today.avif", alt:"Un bradipo di oggi appeso a un albero", cap:"Un bradipo di oggi, in Costa Rica.", credit:"Charles J. Sharp", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Brown-throated_sloth_(Bradypus_variegatus)_female.jpg" },
   megaterio:{ src:"../../images/ig-megatherium-model.avif", alt:"Un modello di megaterio in piedi sulle zampe di dietro, con artigli lunghi", credit:"Hunsvotti", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg" },
+  scava:{ src:"../../images/ig-megatherium-model.avif", pos:"50% 22%", alt:"Un modello di megaterio in piedi sulle zampe di dietro, con artigli lunghi", credit:"Hunsvotti", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg" },
   megalonyx:{ src:"../../images/ig-megalonyx-skeleton.avif", alt:"Lo scheletro di un bradipo gigante, Megalonyx, in piedi", credit:"Daderot", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" },
   direwolf:{ src:"../../images/ig-direwolf-restoration.avif", alt:"Un disegno di un metalupo che cammina", cap:"Un metalupo, come era forse da vivo.", credit:"Erwin S. Christman", license:"pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
   skullwall:{ src:"../../images/ig-direwolf-wall.avif", alt:"Un muro arancione con tanti crani di metalupo", cap:"Il muro dei crani a La Brea.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" }
@@ -514,6 +531,18 @@ const FIG = {
   tMammut:'<svg viewBox="0 0 240 170"><use href="#mammoth" width="240" height="170" color="#5b3d2b"/></svg>',
   tOssa:'<svg viewBox="0 0 24 24"><g transform="rotate(-40 12 12)" fill="#e9dfcb" stroke="#a99c86" stroke-width="1"><path d="M6 10.500A2.300 2.300 0 1 0 3.500 12A2.300 2.300 0 1 0 6 13.500H18A2.300 2.300 0 1 0 20.500 12A2.300 2.300 0 1 0 18 10.500Z"/></g></svg>',
   mammutAccanto:'<use href="#mammoth" x="24" y="-6.500" width="281" height="199" color="#5b3d2b"/>',
+  /* the wall of ice and the plain in front of it (lesson 1); the mammoths are small on purpose */
+  glacier: ()=>`<div class="fig" style="background:linear-gradient(#a9cfe2,#eaf3f5)"><svg viewBox="0 0 400 210" role="img" aria-label="Un enorme muro di ghiaccio e, davanti, una pianura con piccoli mammut.">
+      <defs><linearGradient id="glw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fcfe"/><stop offset=".45" stop-color="#bfe0ee"/><stop offset="1" stop-color="#6fabc7"/></linearGradient></defs>
+      <circle cx="348" cy="36" r="15" fill="#fff6d8"/>
+      <path d="M0 24 L46 18 L88 28 L132 22 L176 36 L214 34 L248 52 L282 60 L304 84 L330 98 L346 128 L372 160 L0 164Z" fill="url(#glw)"/>
+      <path d="M0 24 L46 18 L88 28 L132 22 L176 36 L214 34 L248 52 L282 60 L304 84 L262 72 L226 58 L182 52 L130 38 L84 44 L40 34 L0 40Z" fill="#fff"/>
+      <g fill="none" stroke="#4f8fae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"><path d="M40 52 L46 92 L38 158"/><path d="M92 60 L86 104 L96 158"/><path d="M146 58 L152 96 L144 158"/><path d="M200 72 L194 116 L204 158"/><path d="M250 84 L256 120 L248 158"/><path d="M300 104 L298 132 L306 158"/></g>
+      <path d="M0 158 C80 148 170 162 250 156 C310 152 360 158 400 154 L400 210 L0 210Z" fill="#b9b06a"/>
+      <path d="M0 180 C100 168 220 188 400 174 L400 210 L0 210Z" fill="#9a9450"/>
+      <g stroke="#77723a" stroke-width="2" stroke-linecap="round">${Array.from({length:22},(_,i)=>`<path d="M${(i*47+9)%396} ${186+(i*7)%20} l-2 -6 m2 6 l3 -5"/>`).join("")}</g>
+      ${[[236,150,.17],[274,154,.13],[308,151,.15]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><use href="#mammoth" width="240" height="170" color="#4a3022"/></g>`).join("")}
+    </svg></div>`,
   blizzard: ()=>`<div class="fig" style="background:linear-gradient(#dfeaf0,#f4f8fa)"><svg viewBox="0 0 400 210" aria-label="Una tempesta di neve. Una grande ombra nella neve.">
       <path d="M0 150 C90 130 160 150 240 138 C310 128 360 140 400 134 L400 210 L0 210Z" fill="#fff"/>
       <g opacity=".16" transform="translate(140 46) scale(.62)"><use href="#mammoth" width="240" height="170" color="#16324a"/></g>
@@ -567,6 +596,9 @@ const RECS = [
    - Tusks up to ~4 m; used to clear snow to reach grass (common reconstruction).
    Visuals (30 Dec 2026):
    - La Brea: bubbles are methane, not heat; digging still goes on; one human found, 1914, about 9-10,000 years old. Wikipedia, La Brea Tar Pits; ucmp.berkeley.edu.
+   - Ice Age (31 Dec 2026): the last glacial period, about 115,000 to 11,700 years ago; about 6 °C colder at the coldest point (Tierney, Nature 2020); ice over Canada about 3 to 4 km thick (models; antarcticglaciers.org).
+   - Read more, lesson 1: sea about 112 to 120 m lower, northern Adriatic dry (Peresani et al., Quaternary International; Sikora et al.); Garda shaped by the Adige-Sarca glacier, perhaps in an older valley (Ravazzi et al. 2014); Wrangel an island since 12,000 to 9,000 years ago (Dehasque et al., Cell 2024: 10,000).
+   - Read more, lesson 3: more than 1,500 paleoburrows; the longest about 600 m, Rondônia, once about 1.8 m high; sloths or giant armadillos, still debated (Lopes et al., Ichnos 2017; Pesquisa FAPESP; Discover Magazine).
    - Scale: a male woolly mammoth was 2.7 to 3.4 m at the shoulder; drawn at 3 m.
    ============================================================ */
 
