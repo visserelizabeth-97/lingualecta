@@ -1417,12 +1417,6 @@ function resolveSlots(){
    Read aloud starts at the first Italian sentence visible on screen and goes on down the page.
    While it talks the button becomes Pause and Stop. EN shows the English on every page. */
 const RD = { list:[], i:0, state:"idle", run:0 };
-const RICON = {
-  listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6" fill="currentColor"/></svg>',
-  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',
-  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>',
-  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
-};
 function readDraw(){
   const box = document.getElementById("readCtl"); if(!box) return;
   if(!canSpeak){ box.innerHTML = ""; return; }
@@ -1489,6 +1483,15 @@ function readStop(){ if(RD.state==="idle") return; RD.state = "idle"; RD.run++; 
 /* any other sound (a tapped word, a listening question) stops the reading first */
 { const _say = say; say = function(t, el){ readStop(); return _say(t, el); }; }
 { const _sayAll = sayAll; sayAll = function(sec){ readStop(); return _sayAll(sec); }; }
+/* a tap next to the words of a sentence: its English comes under it (or goes away again) and you hear it, the same as in a big scene. A word keeps its own card. Not in a question that is still open */
+const tapLine = el => { const p = el && el.closest("#view [data-say]"), q = p && p.closest(".qbody"); return p && p.nextElementSibling && p.nextElementSibling.classList.contains("en") && !p.closest("button,.bubble,.cb") && (!q || p.closest(".para") || q.querySelector(".qfb")) ? p : null; };
+document.addEventListener("click", e=>{
+  if(e.target.closest(".w,.uph,button,a,input,summary")) return;
+  const p = tapLine(e.target); if(!p) return;
+  p.classList.toggle("on"); say(p.dataset.say);
+});
+document.addEventListener("keydown", e=>{ if((e.key==="Enter" || e.key===" ") && e.target.matches && e.target.matches("[data-say].tapen")){ e.preventDefault(); e.target.click(); } });
+const tapReady = ()=>document.querySelectorAll("#view [data-say]:not(.tapen)").forEach(p=>{ if(tapLine(p)){ p.classList.add("tapen"); p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); } });
 /* EN for the whole lesson */
 let EN_ALL = false;
 try{ EN_ALL = localStorage.getItem("ll-en-all")==="1"; }catch(e){}
@@ -1555,14 +1558,15 @@ function startCourse(){
   if(S.view==="course") course(); else lesson();
   if(then && $("#after")){ $("#after").hidden = false; const b = $("#lockNext"); if(b) b.hidden = true; showAfterNext(true); }
   else if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);
-  document.getElementById("enTop").onclick = ()=>{ EN_ALL = !EN_ALL; try{ localStorage.setItem("ll-en-all", EN_ALL?"1":"0"); }catch(e){} enApply(); if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); };
+  document.getElementById("enTop").onclick = ()=>{ EN_ALL = !EN_ALL; try{ localStorage.setItem("ll-en-all", EN_ALL?"1":"0"); }catch(e){} document.querySelectorAll("#view [data-say].on,#view .bubble.on,#view .cb.on").forEach(x=>x.classList.remove("on")); enApply(); if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); };
   new MutationObserver(muts=>{
     let added = false; for(const m of muts) if(m.addedNodes.length){ added = true; break; }
     if(!added) return;
     if(EN_ALL) enApply();
+    tapReady();
     rtoolsSync();
     if(RD.state!=="idle" && RD.list.length && !RD.list[Math.min(RD.i, RD.list.length-1)].isConnected) readStop();
   }).observe(document.getElementById("view"), { childList:true, subtree:true });
-  readDraw(); enApply(); rtoolsSync();
+  readDraw(); enApply(); tapReady(); rtoolsSync();
   cleanCredits();
 }

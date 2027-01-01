@@ -56,6 +56,18 @@ img,svg{display:block;max-width:100%}
 .lp{display:block;width:100%;text-align:left;border:0;background:none;padding:2px 0;font-size:20px;line-height:1.6}
 .lp .en{display:none;font-size:15px;color:var(--muted);line-height:1.4}
 .lp.on .en{display:block}
+.lp.said{color:var(--vd);transition:color .2s}
+/* read aloud and EN next to the bar of a big scene: the buttons of a lesson (ll-lesson.css), in the blue of Italian in Action */
+.rtools{display:flex;align-items:center;gap:6px;flex:none}.rc{display:flex;gap:6px}
+.les .top{gap:8px}
+.tbtn{position:relative;height:34px;min-width:34px;padding:0 9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;flex:none}
+.tbtn::after{content:"";position:absolute;inset:-6px -3px}
+.tbtn svg{width:18px;height:18px}
+.tbtn.on{background:var(--v);border-color:var(--v);color:#fff}
+.tbtn.live{border-color:var(--v);color:var(--v)}
+.les.onhero .rtools{display:none}
+.les.dark .tbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.les.dark .tbtn.on{background:#fff;color:#1d2a3a;border-color:#fff}
 .lfig{border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px;background:#fff}
 .lfig svg{width:100%;height:auto}
 .lab{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
