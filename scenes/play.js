@@ -30,8 +30,8 @@ setTimeout(() => { if (!itV.length) root.classList.add("novoice"); }, 2500);
 const good = () => itV.find(v => /premium|enhanced|natural|google/i.test(v.name)) || itV.find(v => /alice|federica|emma|elsa|luca/i.test(v.name)) || itV[0];
 /* speak = now, and stops what is being said */
 let VOICE = Promise.resolve();
-const hush = () => { VOICE = Promise.resolve(); if (SS) SS.cancel(); };
-const speak = (t, who, slow) => VOICE = utter(t, who, slow);
+const hush = () => { if (ACTIVE) ACTIVE.quiet(); VOICE = Promise.resolve(); if (SS) SS.cancel(); };
+const speak = (t, who, slow) => { if (ACTIVE) ACTIVE.quiet(); return VOICE = utter(t, who, slow); };
 function utter(t, who = "tu", slow) {
   return new Promise(res => {
     let fin = false; const end = () => { if (!fin) { fin = true; res(); } };
@@ -155,14 +155,44 @@ const PHO = (src, alt, c, pos) => `<figure class="lph"><div><img src="${src}" al
 class Player {
   constructor(box, scene, shut, live) {
     this.sc = scene; this.used = new Set(); this.ids = new Set(); this.fmts = {}; this.wrong = []; this.spots = 0; this.was = 0; this.S = LLMake.session(1);
-    this.r = el(`<div class="ph pp ${scene.big ? "les" : "mini"}"><div class="top"><button class="x" aria-label="Close">×</button><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><div class="talk" aria-live="polite"></div><div class="dock"></div></div>`);
+    this.r = el(`<div class="ph pp ${scene.big ? "les" : "mini"}"><div class="top"><button class="x" aria-label="Close">×</button><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>${scene.big ? `<div class="rtools"><span class="rc"></span><button type="button" class="tbtn ent" aria-label="Show English">EN</button></div>` : ""}</div><div class="talk" aria-live="polite"></div><div class="dock"></div></div>`);
     box.append(this.r); this.talk = $(".talk", this.r); this.dock = $(".dock", this.r);
     $(".x", this.r).onclick = () => { this.stop(); shut(); };
+    if (scene.big) this.tools();
     if (live) this.take(); else this.r.addEventListener("click", () => { if (ACTIVE !== this && !this.over) this.take(); }, true);
     ["touchstart", "wheel"].forEach(e => this.talk.addEventListener(e, () => { this.gy = null; }, { passive: true }));   /* the learner scrolls: stop pulling */
     this.bar(0); scene.cover ? this.hero(scene.cover) : this.run(0);
   }
-  stop() { this.over = true; if (ACTIVE === this) ACTIVE = null; hush(); closePop(); this.talk.innerHTML = ""; }
+  /* read aloud and EN at the top of a big scene, the same as in a lesson (ll-lesson.js). Only for the lines of the story: an exercise keeps its own sound and never shows its English by itself.
+     Read aloud starts at the first line of the story on the screen, or at the last one when there is none, and goes on down */
+  tools() {
+    this.rd = { list: [], i: 0, state: "idle", run: 0 }; this.en = false; try { this.en = localStorage.getItem("ll-en-all") === "1"; } catch (e) {}
+    const b = $(".ent", this.r), draw = () => { b.classList.toggle("on", this.en); b.setAttribute("aria-pressed", this.en); }; draw(); this.readDraw();
+    b.onclick = () => { this.en = !this.en; try { localStorage.setItem("ll-en-all", this.en ? "1" : "0"); } catch (e) {} draw(); $$(".lp", this.talk).forEach(p => p.classList.toggle("on", this.en)); SFX.tap(); };
+  }
+  readDraw() {
+    if (!SS) return; const c = $(".rc", this.r), s = this.rd.state, B = (k, name) => `<button type="button" class="tbtn${s === "idle" ? "" : " live"}" data-r="${k}" aria-label="${name}">${RICON[k]}</button>`;
+    c.innerHTML = s === "idle" ? B("listen", "Read aloud") : (s === "paused" ? B("play", "Resume") : B("pause", "Pause")) + B("stop", "Stop");
+    const go = { listen: () => this.read(), play: () => this.readOn(), stop: hush, pause: () => { this.rd.run++; this.rd.state = "paused"; SS.cancel(); this.unlit(); this.readDraw(); } };
+    $$("button", c).forEach(b => { b.onclick = go[b.dataset.r]; });
+  }
+  unlit() { $$(".lp.said", this.talk).forEach(p => p.classList.remove("said")); }
+  read() {
+    const L = $$(".lp[data-say]", this.talk), T = this.talk.getBoundingClientRect(), k = L.findIndex(p => { const r = p.getBoundingClientRect(); return r.top >= T.top + this.head - 6 && r.top < T.bottom - 20; });
+    if (!L.length) return; hush(); this.rd.list = k < 0 ? L.slice(-1) : L.slice(k); this.rd.i = 0; this.readOn();
+  }
+  async readOn() {
+    const R = this.rd, run = ++R.run; R.state = "playing"; this.readDraw();
+    for (; R.i < R.list.length; R.i++) {
+      const p = R.list[R.i], T = this.talk.getBoundingClientRect(), r = p.getBoundingClientRect(); this.unlit(); p.classList.add("said");
+      if (r.top < T.top + this.head || r.bottom > T.bottom) this.glide(this.talk.scrollTop + r.top - T.top - this.head - 24);
+      await utter(p.dataset.say); if (run !== R.run) return;
+    }
+    this.quiet();
+  }
+  /* any other sound stops the reading */
+  quiet() { const R = this.rd; if (!R || R.state === "idle") return; R.run++; R.state = "idle"; this.unlit(); this.readDraw(); }
+  stop() { this.quiet(); this.over = true; if (ACTIVE === this) ACTIVE = null; hush(); closePop(); this.talk.innerHTML = ""; }
   bar(p) { $(".bar i", this.r).style.width = Math.max(3, p * 100) + "%"; $(".bar", this.r).setAttribute("aria-valuenow", Math.round(p * 100)); }
   take() { ACTIVE = this; }
   get live() { return ACTIVE === this; }
@@ -179,7 +209,7 @@ class Player {
   /* an empty place for the next exercise: a miniscene clears the screen, a big scene goes on below, until the story has ended */
   part() { this.gy = null; this.hold = true; if (!this.sc.big || this.ended) { this.talk.innerHTML = ""; this.talk.scrollTop = 0; } else $$(".x-cont", this.talk).forEach(b => b.remove());
     this.card = el(`<div class="${this.sc.big && !this.ended ? "lcard" : "mx"}"></div>`); this.card.addEventListener("pointerdown", () => { this.hold = false; }, { once: true }); this.talk.append(this.card); return this.card; }
-  html(h) { const w = el(`<div>${h}</div>`); this.card.append(w); $$(".lp", w).forEach(b => { b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(b.dataset.it); }; }); return w; }
+  html(h) { const w = el(`<div>${h}</div>`); this.card.append(w); $$(".lp", w).forEach(b => { if (this.en) b.classList.add("on"); b.onclick = e => { if (e.target.closest(".w")) return; b.classList.toggle("on"); speak(b.dataset.it); }; }); return w; }
   add(n) { this.card.append(n); this.down(); return n; }
   /* a photo and one line of the story, then Continue (not at the start of the scene: see run). The exercise comes after that tap, so its sound never plays while the learner still reads */
   tale(s) { this.html(`${s.title ? `<h2 class="lh" lang="it">${wd(s.title)}</h2>` : s.label ? `<p class="lab" lang="it">${wd(s.label)}</p>` : ""}${s.ph ? PHO(...s.ph) : ""}${PARA(s.it, s.en)}${s.fact ? `<div class="fact"><p class="lab" lang="it">Lo sapevi?</p>${PARA(...s.fact)}</div>` : ""}`).classList.add("tl1"); }
@@ -213,7 +243,7 @@ class Player {
   last() { this.asked = null; const L = this.sc.last, end = () => { if (!this.over) this.finish(); };
     const go = () => LLAgain.run({ here: this.card, page: this.sc.big, place: () => { if (!this.sc.big) this.ended = true; return this.part(); }, wrong: this.wrong.filter(y => LLKnow.stage(y.id) >= 0), used: this.used, session: this.S, step: this.gram, base: "../images/", track: $(".bar", this.r), moved: first => { this.hold = !!first; this.down(); }, end, none: end });
     if (!L) return go(); this.part(); this.html(L()); const b = el('<button type="button" class="x-cont">Continue</button>'); b.onclick = () => { b.remove(); go(); }; this.add(b); }
-  finish() { this.bar(1); this.ended = true; this.part(); this.done = true; this.over = true; ACTIVE = null; this.dock.innerHTML = ""; this.sc.end(this, () => { const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }); }
+  finish() { hush(); if (this.rd) $(".rtools", this.r).hidden = true; this.bar(1); this.ended = true; this.part(); this.done = true; this.over = true; ACTIVE = null; this.dock.innerHTML = ""; this.sc.end(this, () => { const b = el('<button class="next">Done</button>'); b.onclick = this.sc.won; this.dock.append(b); this.down(); }); }
 }
 const confetti = p => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const c = el(`<div class="conf" aria-hidden="true">${Array.from({ length: 34 }, (_, i) => `<i style="left:${(i * 29) % 100}%;background:${["#2f6aa8", "#f2c14e", "#2f8060", "#d9442b", "#8fc3dd"][i % 5]};animation-delay:${(i % 9) * .09}s;transform:rotate(${i * 40}deg)"></i>`).join("")}</div>`); p.r.append(c); setTimeout(() => c.remove(), 3200); };
 

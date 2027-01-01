@@ -45,6 +45,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .p{margin:0 0 6px;font-size:20px;line-height:1.6}
 .en{display:none;margin:2px 0 14px;font-size:15px;color:var(--muted);line-height:1.45}
 .show-en .en{display:block}
+/* a tap on one sentence: its English. With EN on, the tap hides it */
+.tapen{cursor:pointer}.tapen.on+.en{display:block}
+.show-en .tapen.on+.en,.show-en .bubble.on .en,.show-en .cb.on .en{display:none}
 .para{position:relative;margin-bottom:14px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px 3px 8px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
 .chip svg{width:15px;height:15px}
@@ -66,7 +69,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .pagebar{display:flex;gap:8px;margin:2px 0 16px}
 .pagebar .chip{padding:6px 14px 6px 11px;font-size:14px}
 /* warm-up cards */
-.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:0 0 14px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:0 0 30px}
 .vcell{position:relative;min-width:0}
 .vcell>.vcard{display:block;width:100%}
 .vadd{position:absolute;left:50%;bottom:24px;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .25s ease .35s,transform .25s ease .35s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:32px;padding:0 12px 0 4px;border-radius:999px;box-shadow:0 2px 6px rgba(31,26,21,.12);border:1.5px solid var(--line,#e2d7c4);background:#fff;color:var(--ink,#1f1a15);font:600 12.5px/1 var(--sans,Inter,system-ui,sans-serif);cursor:pointer}
